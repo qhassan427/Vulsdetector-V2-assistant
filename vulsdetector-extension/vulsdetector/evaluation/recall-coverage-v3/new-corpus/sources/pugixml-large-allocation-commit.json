@@ -1,0 +1,101 @@
+{
+  "sha": "8b863f56ade659933bc4bfd3a65e3a3a368c92ea",
+  "node_id": "C_kwDOAEsfpdoAKDhiODYzZjU2YWRlNjU5OTMzYmM0YmZkM2E2NWUzYTNhMzY4YzkyZWE",
+  "commit": {
+    "author": {
+      "name": "Arseny Kapoulkine",
+      "email": "arseny.kapoulkine@gmail.com",
+      "date": "2026-05-14T14:50:31Z"
+    },
+    "committer": {
+      "name": "GitHub",
+      "email": "noreply@github.com",
+      "date": "2026-05-14T14:50:31Z"
+    },
+    "message": "Guard against integer overflow when attempting to load large files (#712)\n\nThis fixes two classes of possible integer overflows on 32-bit systems:\n\n- Loading a large stream/file could sometimes result in integer overflow\n  when computing the allocation size; the subsequent read/copy would\n  attempt to fill ~4 GB of space and crash\n\n- Loading a large (1+ GB) UTF8 document in PUGIXML_WCHAR_MODE would\n  result in an integer overflow during wchar_t allocation; the\n  subsequent decoding would attempt to fill ~4 GB of space and crash\n\nIn either case, we detect this early and return status_out_of_memory.",
+    "tree": {
+      "sha": "bb2ac955c27c3953ec876549509db512b8678137",
+      "url": "https://api.github.com/repos/zeux/pugixml/git/trees/bb2ac955c27c3953ec876549509db512b8678137"
+    },
+    "url": "https://api.github.com/repos/zeux/pugixml/git/commits/8b863f56ade659933bc4bfd3a65e3a3a368c92ea",
+    "comment_count": 0,
+    "verification": {
+      "verified": true,
+      "reason": "valid",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJqBeE3CRC1aQ7uu5UhlAAAD8AQABY9cekOXrZsjDocKUajwX1X\nrPKUS6M9o7BcCxNDyE9Lzr7FU5gT+zmANu13CNsq5vuvvjWnH789jF86TAN7sdbs\nEZSgWY4hd3cxpiDQsaf7iubUE7i5tm4ZJXCV5tj3YktdRCt9QnjE2pslVKlwNQET\nDbFV+6eV6pKaZsSFZ8LTEzc0upvjwimEysHFkp8jVOFsIxTtzjxJ/Ip4s9VV5CSK\nhm/hrNKd/vLfa4bdm9Xf8WbV8b0Odz8PiKzuzyY02cf18kPn0N6vgJO5vaV01zzu\nt0cXSnfzSGnhRjQheYTPrhZ+3cFPPge7fO8plSdj4JopeJ3Wc1j5OMngo1moFmFd\na9s5dAofdkLLnSVpfZxmR0AbtdItX4UMXeu2lH8d7VsqNGr1cmXw/h5qEGH7YwJr\nfK1wWBbLZhpUIaPnfKCd5TDgI4qLwTzxlbVGGAVNKpK5xOJdOqv9tJuv7QCr9r0S\niuu6786xGCP8jFuIsr3EoL0wN3VRBrPHJqxvhKemYPVVdP5cWBgBW86KM8OS/VHx\neN4F3C/HLSMn9wvYtKP4whJQKzMogMstJnbzym0GQv6uEIj3rL+uNVRuL5O26G/3\nJxPShjVTELLqYwg1uPZyDgNYmdMt1lBAmbvlz/Lb8jf+Kyqhrk+z8t5Xi8yktKqJ\nBApL+ruKX0Jxg/3JzH1p\n=8NFt\n-----END PGP SIGNATURE-----\n",
+      "payload": "tree bb2ac955c27c3953ec876549509db512b8678137\nparent 05fc589176abfb84b0e25a2e3ef907395d11cec1\nauthor Arseny Kapoulkine <arseny.kapoulkine@gmail.com> 1778770231 -0700\ncommitter GitHub <noreply@github.com> 1778770231 -0700\n\nGuard against integer overflow when attempting to load large files (#712)\n\nThis fixes two classes of possible integer overflows on 32-bit systems:\n\n- Loading a large stream/file could sometimes result in integer overflow\n  when computing the allocation size; the subsequent read/copy would\n  attempt to fill ~4 GB of space and crash\n\n- Loading a large (1+ GB) UTF8 document in PUGIXML_WCHAR_MODE would\n  result in an integer overflow during wchar_t allocation; the\n  subsequent decoding would attempt to fill ~4 GB of space and crash\n\nIn either case, we detect this early and return status_out_of_memory.",
+      "verified_at": "2026-05-14T14:50:32Z"
+    }
+  },
+  "url": "https://api.github.com/repos/zeux/pugixml/commits/8b863f56ade659933bc4bfd3a65e3a3a368c92ea",
+  "html_url": "https://github.com/zeux/pugixml/commit/8b863f56ade659933bc4bfd3a65e3a3a368c92ea",
+  "comments_url": "https://api.github.com/repos/zeux/pugixml/commits/8b863f56ade659933bc4bfd3a65e3a3a368c92ea/comments",
+  "author": {
+    "login": "zeux",
+    "id": 1106629,
+    "node_id": "MDQ6VXNlcjExMDY2Mjk=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/1106629?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/zeux",
+    "html_url": "https://github.com/zeux",
+    "followers_url": "https://api.github.com/users/zeux/followers",
+    "following_url": "https://api.github.com/users/zeux/following{/other_user}",
+    "gists_url": "https://api.github.com/users/zeux/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/zeux/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/zeux/subscriptions",
+    "organizations_url": "https://api.github.com/users/zeux/orgs",
+    "repos_url": "https://api.github.com/users/zeux/repos",
+    "events_url": "https://api.github.com/users/zeux/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/zeux/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "web-flow",
+    "id": 19864447,
+    "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/web-flow",
+    "html_url": "https://github.com/web-flow",
+    "followers_url": "https://api.github.com/users/web-flow/followers",
+    "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+    "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+    "organizations_url": "https://api.github.com/users/web-flow/orgs",
+    "repos_url": "https://api.github.com/users/web-flow/repos",
+    "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/web-flow/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "05fc589176abfb84b0e25a2e3ef907395d11cec1",
+      "url": "https://api.github.com/repos/zeux/pugixml/commits/05fc589176abfb84b0e25a2e3ef907395d11cec1",
+      "html_url": "https://github.com/zeux/pugixml/commit/05fc589176abfb84b0e25a2e3ef907395d11cec1"
+    }
+  ],
+  "stats": {
+    "total": 4,
+    "additions": 4,
+    "deletions": 0
+  },
+  "files": [
+    {
+      "sha": "b8fb8a90fdc617ab96259debe6571812e472eb72",
+      "filename": "src/pugixml.cpp",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 0,
+      "changes": 4,
+      "blob_url": "https://github.com/zeux/pugixml/blob/8b863f56ade659933bc4bfd3a65e3a3a368c92ea/src%2Fpugixml.cpp",
+      "raw_url": "https://github.com/zeux/pugixml/raw/8b863f56ade659933bc4bfd3a65e3a3a368c92ea/src%2Fpugixml.cpp",
+      "contents_url": "https://api.github.com/repos/zeux/pugixml/contents/src%2Fpugixml.cpp?ref=8b863f56ade659933bc4bfd3a65e3a3a368c92ea",
+      "patch": "@@ -2187,6 +2187,7 @@ PUGI_IMPL_NS_BEGIN\n \n \t\t// first pass: get length in wchar_t units\n \t\tsize_t length = D::process(data, data_length, 0, wchar_counter());\n+\t\tif (static_cast<size_t>(-1) / sizeof(char_t) <= length) return false;\n \n \t\t// allocate buffer of suitable length\n \t\tchar_t* buffer = static_cast<char_t*>(xml_memory::allocate((length + 1) * sizeof(char_t)));\n@@ -4933,6 +4934,7 @@ PUGI_IMPL_NS_BEGIN\n \t\tif (size_status != status_ok) return make_parse_result(size_status);\n \n \t\tsize_t max_suffix_size = sizeof(char_t);\n+\t\tif (static_cast<size_t>(-1) - max_suffix_size < size) return make_parse_result(status_out_of_memory);\n \n \t\t// allocate buffer for the whole file\n \t\tchar* contents = static_cast<char*>(xml_memory::allocate(size + max_suffix_size));\n@@ -5022,6 +5024,7 @@ PUGI_IMPL_NS_BEGIN\n \t\t}\n \n \t\tsize_t max_suffix_size = sizeof(char_t);\n+\t\tif (static_cast<size_t>(-1) - max_suffix_size < total) return status_out_of_memory;\n \n \t\t// copy chunk list to a contiguous buffer\n \t\tchar* buffer = static_cast<char*>(xml_memory::allocate(total + max_suffix_size));\n@@ -5061,6 +5064,7 @@ PUGI_IMPL_NS_BEGIN\n \t\tif (static_cast<std::streamsize>(read_length) != length || length < 0) return status_out_of_memory;\n \n \t\tsize_t max_suffix_size = sizeof(char_t);\n+\t\tif ((static_cast<size_t>(-1) - max_suffix_size) / sizeof(T) < read_length) return status_out_of_memory;\n \n \t\t// read stream data into memory (guard against stream exceptions with buffer holder)\n \t\tauto_deleter<void> buffer(xml_memory::allocate(read_length * sizeof(T) + max_suffix_size), xml_memory::deallocate);"
+    }
+  ]
+}

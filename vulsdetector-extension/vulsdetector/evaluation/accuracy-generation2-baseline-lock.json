@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-07-28T12:45:59.123Z",
+  "policy": {
+    "generation1FrozenImmutable": true,
+    "generation1FrozenMayNotBeUsedForTuning": true,
+    "generation2FrozenSealedUntilImplementationLock": true
+  },
+  "immutableArtifacts": {
+    "evaluation/baselines/vulsdetector-gen1-final-source.zip": "54e3fb8a371b828966cc9437431c62753c1558ffdb555adaab4e29017ad613ca",
+    "evaluation/baselines/vulsdetector-0.1.0-gen1-final.vsix": "127b5319a5653b6c12ce691df45b04f3bc7e4a1d92fea78e7e1e1f460bad02da",
+    "evaluation/accuracy-improvement-final-manifest.json": "e251bf088ae83e9e87dc11e5913619ce2d1845d018988bd334c93e8b5dad2ecd",
+    "evaluation/accuracy-improvement-implementation-lock.json": "1807e361ac050920ed255dd958b7446e54616c7f976e92aa93edb7cb15525fa5",
+    "evaluation/results/juliet-frozen-test.json": "dafa381154866516de15bf0a948c1f36029c119f5ba7752897e632f6f1c1474c",
+    "evaluation/results/external-repository-scan-post-interval-evidence.json": "f0d461fcfd5cd435c84e5cb8ed4c5275994ed7ecf3cc63b151993bd19b50ca6f",
+    "evaluation/juliet-accuracy-partitions-v2.json": "d4215cb687d48c073e0629dc91d06c32f0dd1f8e3dc5de3624517725ddfda254"
+  },
+  "sourceBaseline": {
+    "src/adjudication.ts": "7baad75510f552d9bf118b5b6bc36a715c032db8f94c65d812d3ed0e7579f7bd",
+    "src/evidenceContract.ts": "6f88b6bd59f42ad9681253c0cce4c6482f666234d158627b12aac2c70327d885",
+    "src/compilerFacts.ts": "f3f72edb92d1f232553b39f3cc4335be490b6be792c031545aaca4970d1b2202",
+    "src/intervalAnalyzer.ts": "a8d03c23869e5cf5e68bb6b90bc78a6afeca7ee6a29223bb020b7bfa63556af7",
+    "src/extension.ts": "b527c8699e389f4eb833730814712d0aabcc2ec8fce2782941e25b869176b736",
+    "rules/vulsdetector-semgrep-rules-v2.yaml": "3abf78c9f94eeeb921c347cf1d5118317f84cc644be157bc322b7eabcd4cafb9",
+    "scripts/evaluate_juliet.cjs": "9dc8ad179acd49f83de15fe6236d6a609c58968d4e3ffad47f902e94afa37604",
+    "scripts/evaluate_external_repositories.cjs": "ecebcd69337c0355400d30dcb2e228529b1fd96d91ce9f45c8c75a8be032cf13",
+    "package.json": "fe0b2316452cc5e7123f0d9c87448d9fe76f85eabffd82333299875d0c03146a"
+  },
+  "lockSha256": "70764297bc651c7b1e3dea57e4a80909980d3294486670d5c5a733c30e23137e"
+}

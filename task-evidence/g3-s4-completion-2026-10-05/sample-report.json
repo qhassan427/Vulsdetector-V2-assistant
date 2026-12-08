@@ -1,0 +1,538 @@
+{
+  "schemaVersion": 1,
+  "coverage": {
+    "schemaVersion": 1,
+    "status": "incomplete",
+    "scopeKnown": true,
+    "headline": "Analysis coverage incomplete: 2 of 3 files analyzed (1 complete, 1 partial, 1 failed).",
+    "canReportNoFindings": false,
+    "counts": {
+      "discoveryComplete": true,
+      "includedFiles": 3,
+      "excludedFiles": 0,
+      "analyzedFiles": 2,
+      "completeFiles": 1,
+      "partialFiles": 1,
+      "failedFiles": 1,
+      "skippedFiles": 0,
+      "cancelledFiles": 0,
+      "unknownFiles": 0,
+      "scopedComplete": false
+    },
+    "discovery": {
+      "roots": [
+        "/fixture"
+      ],
+      "includedFiles": [
+        "/fixture/a.c",
+        "/fixture/b.c",
+        "/fixture/c.c"
+      ],
+      "includePatterns": [
+        "**/*.{c,cpp,h}"
+      ],
+      "excludePatterns": [
+        "**/tests/**"
+      ],
+      "excludedFiles": [],
+      "discoveryComplete": true,
+      "issues": []
+    },
+    "enabledEngines": [
+      "semgrep"
+    ],
+    "disabledEngines": [
+      "cppcheck",
+      "codeql"
+    ],
+    "requestedConfigurationIds": [
+      "default"
+    ],
+    "observedConfigurationIds": [
+      "default"
+    ],
+    "scopeNotes": [],
+    "issues": [
+      {
+        "file": "/fixture/b.c",
+        "code": "fixture-partial",
+        "message": "Analysis is partial.",
+        "engine": "semgrep",
+        "configurationId": "default"
+      },
+      {
+        "file": "/fixture/c.c",
+        "code": "fixture-failed",
+        "message": "Analysis is failed.",
+        "engine": "semgrep",
+        "configurationId": "default"
+      }
+    ],
+    "engineOutcomes": [
+      {
+        "file": "/fixture/a.c",
+        "engine": "semgrep",
+        "configurationId": "default",
+        "state": "complete",
+        "sourceMode": "raw",
+        "receipt": {
+          "id": "receipt-mixed-0",
+          "sourceUri": "/fixture/a.c",
+          "sourceSha256": "fixture-only",
+          "configurationId": "default",
+          "rulesSha256": "fixture-only",
+          "toolIdentity": "semgrep-1.168.0-fixture",
+          "dependencyState": "unknown"
+        },
+        "issues": [],
+        "findings": [],
+        "mapping": "exact"
+      },
+      {
+        "file": "/fixture/b.c",
+        "engine": "semgrep",
+        "configurationId": "default",
+        "state": "partial",
+        "sourceMode": "raw",
+        "receipt": {
+          "id": "receipt-mixed-1",
+          "sourceUri": "/fixture/b.c",
+          "sourceSha256": "fixture-only",
+          "configurationId": "default",
+          "rulesSha256": "fixture-only",
+          "toolIdentity": "semgrep-1.168.0-fixture",
+          "dependencyState": "unknown"
+        },
+        "issues": [
+          {
+            "code": "fixture-partial",
+            "file": "/fixture/b.c",
+            "message": "Analysis is partial."
+          }
+        ],
+        "findings": [
+          {
+            "file": "/fixture/b.c",
+            "engine": "semgrep",
+            "ruleId": "development-uaf",
+            "cwe": "CWE-416",
+            "startLine": 5,
+            "endLine": 6,
+            "startColumn": 1,
+            "endColumn": 8,
+            "message": "Development example only",
+            "analysisProvenance": {
+              "receiptId": "receipt-mixed-1",
+              "configurationId": "default",
+              "sourceMode": "raw",
+              "mapping": "exact",
+              "originalSpan": {
+                "startLine": 5,
+                "endLine": 6,
+                "startColumn": 1,
+                "endColumn": 8
+              },
+              "observations": [
+                {
+                  "receiptId": "receipt-mixed-1",
+                  "configurationId": "default",
+                  "sourceMode": "raw",
+                  "mapping": "exact",
+                  "originalSpan": {
+                    "startLine": 5,
+                    "endLine": 6,
+                    "startColumn": 1,
+                    "endColumn": 8
+                  }
+                },
+                {
+                  "receiptId": "recovery-example",
+                  "configurationId": "default",
+                  "sourceMode": "c-identifier-rewrite",
+                  "mapping": "exact",
+                  "originalSpan": {
+                    "startLine": 5,
+                    "endLine": 6,
+                    "startColumn": 1,
+                    "endColumn": 8
+                  },
+                  "reverseIdentifiers": {
+                    "new_1": "new"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "mapping": "exact"
+      },
+      {
+        "file": "/fixture/c.c",
+        "engine": "semgrep",
+        "configurationId": "default",
+        "state": "failed",
+        "sourceMode": "raw",
+        "receipt": {
+          "id": "receipt-mixed-2",
+          "sourceUri": "/fixture/c.c",
+          "sourceSha256": "fixture-only",
+          "configurationId": "default",
+          "rulesSha256": "fixture-only",
+          "toolIdentity": "semgrep-1.168.0-fixture",
+          "dependencyState": "unknown"
+        },
+        "issues": [
+          {
+            "code": "fixture-failed",
+            "file": "/fixture/c.c",
+            "message": "Analysis is failed."
+          }
+        ],
+        "findings": [],
+        "mapping": "exact"
+      }
+    ]
+  },
+  "exportedAt": "2026-10-05T06:24:04.591Z",
+  "title": "G3-S4 development example",
+  "summary": {
+    "semgrepCount": 1,
+    "cppcheckStatus": "disabled",
+    "cppcheckCount": 0,
+    "cppcheckAdditionalCount": 0,
+    "codeqlStatus": "disabled",
+    "codeqlCount": 0,
+    "codeqlAdditionalCount": 0,
+    "rankingLabel": "development fixture",
+    "explainerLabel": "none",
+    "campaign": {
+      "schemaVersion": 1,
+      "scanId": "fixture-mixed",
+      "discovery": {
+        "roots": [
+          "/fixture"
+        ],
+        "includedFiles": [
+          "/fixture/a.c",
+          "/fixture/b.c",
+          "/fixture/c.c"
+        ],
+        "includePatterns": [
+          "**/*.{c,cpp,h}"
+        ],
+        "excludePatterns": [
+          "**/tests/**"
+        ],
+        "excludedFiles": [],
+        "discoveryComplete": true,
+        "issues": []
+      },
+      "availableEngines": [
+        "semgrep",
+        "cppcheck",
+        "codeql"
+      ],
+      "enabledEngines": [
+        "semgrep"
+      ],
+      "requestedConfigurationIds": [
+        "default"
+      ],
+      "outcomes": [
+        {
+          "file": "/fixture/a.c",
+          "engine": "semgrep",
+          "configurationId": "default",
+          "state": "complete",
+          "sourceMode": "raw",
+          "receipt": {
+            "id": "receipt-mixed-0",
+            "sourceUri": "/fixture/a.c",
+            "sourceSha256": "fixture-only",
+            "configurationId": "default",
+            "rulesSha256": "fixture-only",
+            "toolIdentity": "semgrep-1.168.0-fixture",
+            "dependencyState": "unknown"
+          },
+          "issues": [],
+          "findings": [],
+          "mapping": "exact"
+        },
+        {
+          "file": "/fixture/b.c",
+          "engine": "semgrep",
+          "configurationId": "default",
+          "state": "partial",
+          "sourceMode": "raw",
+          "receipt": {
+            "id": "receipt-mixed-1",
+            "sourceUri": "/fixture/b.c",
+            "sourceSha256": "fixture-only",
+            "configurationId": "default",
+            "rulesSha256": "fixture-only",
+            "toolIdentity": "semgrep-1.168.0-fixture",
+            "dependencyState": "unknown"
+          },
+          "issues": [
+            {
+              "code": "fixture-partial",
+              "file": "/fixture/b.c",
+              "message": "Analysis is partial."
+            }
+          ],
+          "findings": [
+            {
+              "file": "/fixture/b.c",
+              "engine": "semgrep",
+              "ruleId": "development-uaf",
+              "cwe": "CWE-416",
+              "startLine": 5,
+              "endLine": 6,
+              "startColumn": 1,
+              "endColumn": 8,
+              "message": "Development example only",
+              "analysisProvenance": {
+                "receiptId": "receipt-mixed-1",
+                "configurationId": "default",
+                "sourceMode": "raw",
+                "mapping": "exact",
+                "originalSpan": {
+                  "startLine": 5,
+                  "endLine": 6,
+                  "startColumn": 1,
+                  "endColumn": 8
+                },
+                "observations": [
+                  {
+                    "receiptId": "receipt-mixed-1",
+                    "configurationId": "default",
+                    "sourceMode": "raw",
+                    "mapping": "exact",
+                    "originalSpan": {
+                      "startLine": 5,
+                      "endLine": 6,
+                      "startColumn": 1,
+                      "endColumn": 8
+                    }
+                  },
+                  {
+                    "receiptId": "recovery-example",
+                    "configurationId": "default",
+                    "sourceMode": "c-identifier-rewrite",
+                    "mapping": "exact",
+                    "originalSpan": {
+                      "startLine": 5,
+                      "endLine": 6,
+                      "startColumn": 1,
+                      "endColumn": 8
+                    },
+                    "reverseIdentifiers": {
+                      "new_1": "new"
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "mapping": "exact"
+        },
+        {
+          "file": "/fixture/c.c",
+          "engine": "semgrep",
+          "configurationId": "default",
+          "state": "failed",
+          "sourceMode": "raw",
+          "receipt": {
+            "id": "receipt-mixed-2",
+            "sourceUri": "/fixture/c.c",
+            "sourceSha256": "fixture-only",
+            "configurationId": "default",
+            "rulesSha256": "fixture-only",
+            "toolIdentity": "semgrep-1.168.0-fixture",
+            "dependencyState": "unknown"
+          },
+          "issues": [
+            {
+              "code": "fixture-failed",
+              "file": "/fixture/c.c",
+              "message": "Analysis is failed."
+            }
+          ],
+          "findings": [],
+          "mapping": "exact"
+        }
+      ]
+    },
+    "scannedFiles": 3
+  },
+  "dashboard": {
+    "statusCounts": [
+      {
+        "label": "needs-review",
+        "count": 1
+      }
+    ],
+    "cweCounts": [
+      {
+        "label": "CWE-416",
+        "count": 1
+      }
+    ],
+    "engineCounts": [
+      {
+        "label": "semgrep",
+        "count": 1
+      }
+    ],
+    "topFiles": [
+      {
+        "file": "/fixture/b.c",
+        "total": 1,
+        "confirmed": 1,
+        "uncertain": 0,
+        "filtered": 0
+      }
+    ],
+    "codeqlOnlyFindings": []
+  },
+  "findings": [
+    {
+      "file": "/fixture/b.c",
+      "startLine": 5,
+      "endLine": 6,
+      "cwe": "CWE-416",
+      "engine": "semgrep",
+      "ruleId": "development-uaf",
+      "confidence": "",
+      "status": "uncertain",
+      "reviewQueue": "needs-review",
+      "leadKind": "property-specific",
+      "evidenceReason": "",
+      "confidenceTier": "",
+      "adjudicationScore": "",
+      "adjudicationRationale": "",
+      "securitySeverity": "",
+      "likelihoodTier": "",
+      "likelihoodScore": "",
+      "priorityScore": "",
+      "evidenceLedger": "",
+      "fingerprint": "",
+      "clusterId": "",
+      "clusterSize": 1,
+      "clusterMembers": "",
+      "baselineState": "",
+      "aiTriageVerdict": "",
+      "aiTriageConfidence": "",
+      "aiTriageRationale": "",
+      "aiTriageMissingContext": "",
+      "aiTriageContextRound": "",
+      "aiTriageProvider": "",
+      "focusedSlice": "",
+      "semanticEvidence": "",
+      "evidenceContractOutcome": "unresolved",
+      "evidenceContractId": "",
+      "evidencePropertyPack": "unsupported",
+      "evidenceProperty": "",
+      "evidenceSubject": "",
+      "evidenceContractSummary": "",
+      "evidenceContractFacts": "",
+      "evidenceMissing": "",
+      "evidenceAssumptions": "",
+      "evidenceCoverageComplete": false,
+      "evidenceUnsupportedConstructs": "",
+      "evidenceSourceSha256": "",
+      "evidenceContractSha256": "",
+      "deepEvidenceStatus": "",
+      "deepEvidenceProfile": "",
+      "deepEvidenceDatabaseCache": "",
+      "deepEvidenceCoverage": "",
+      "deepEvidenceDetail": "",
+      "dynamicStatus": "",
+      "dynamicScope": "",
+      "dynamicDetail": "",
+      "notes": "",
+      "explainedBy": "",
+      "message": "Development example only",
+      "analyzerPathSource": "",
+      "analyzerPathLength": 0,
+      "analyzerPath": "",
+      "explanation": "",
+      "taintSource": "",
+      "taintPropagator": "",
+      "taintSink": "",
+      "fixSuggestion": "",
+      "fixReady": false,
+      "fixVerifierStatus": "",
+      "fixVerifierWarnings": "",
+      "fixSyntax": "",
+      "fixSyntaxMessage": "",
+      "fixScanner": "",
+      "fixScannerMessage": "",
+      "fixRegression": "",
+      "fixRegressionMessage": "",
+      "fixProperty": "",
+      "fixPropertyMessage": "",
+      "fixConfiguredTest": "",
+      "fixConfiguredTestMessage": "",
+      "fixWitness": "",
+      "fixWitnessMessage": "",
+      "verificationCertificateId": "",
+      "verificationCertificateIssuedAt": "",
+      "verificationSourceSha256": "",
+      "verificationPatchSha256": "",
+      "verificationRulesSha256": "",
+      "verificationCompiler": "",
+      "verificationConfigurationSha256": "",
+      "verificationConfiguredTestCommandSha256": "",
+      "verificationWitnessCommandSha256": "",
+      "verificationToolVersions": "",
+      "verificationAssumptions": "",
+      "verificationCoverage": "",
+      "verificationCertificateSha256": "",
+      "analysisProvenance": {
+        "receiptId": "receipt-mixed-1",
+        "configurationId": "default",
+        "sourceMode": "raw",
+        "mapping": "exact",
+        "originalSpan": {
+          "startLine": 5,
+          "endLine": 6,
+          "startColumn": 1,
+          "endColumn": 8
+        },
+        "observations": [
+          {
+            "receiptId": "receipt-mixed-1",
+            "configurationId": "default",
+            "sourceMode": "raw",
+            "mapping": "exact",
+            "originalSpan": {
+              "startLine": 5,
+              "endLine": 6,
+              "startColumn": 1,
+              "endColumn": 8
+            }
+          },
+          {
+            "receiptId": "recovery-example",
+            "configurationId": "default",
+            "sourceMode": "c-identifier-rewrite",
+            "mapping": "exact",
+            "originalSpan": {
+              "startLine": 5,
+              "endLine": 6,
+              "startColumn": 1,
+              "endColumn": 8
+            },
+            "reverseIdentifiers": {
+              "new_1": "new"
+            }
+          }
+        ]
+      },
+      "startColumn": 1,
+      "endColumn": 8,
+      "analyzerEvidence": null
+    }
+  ]
+}

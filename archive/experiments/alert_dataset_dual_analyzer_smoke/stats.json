@@ -1,0 +1,37 @@
+{
+  "status": "complete",
+  "input": "D:\\FYP\\megavul.json",
+  "rules": "D:\\FYP\\vulsdetector-semgrep-rules-v2.yaml",
+  "additional_semgrep_configs": [],
+  "pairs_extracted": 5,
+  "offset": 0,
+  "selected_cwes": [],
+  "vulnerable_alerts": 4,
+  "fixed_alerts": 4,
+  "auto_true_positives": 0,
+  "needs_review": 4,
+  "patch_proxy_examples": 10,
+  "pairs_with_vulnerable_alerts": 3,
+  "pairs_with_fixed_alerts": 3,
+  "labels": {
+    "needs_review": 4
+  },
+  "rules_before": {
+    "cwe-119-memcpy-no-bounds": 1,
+    "cwe-125-memcpy-src-unbounded": 1,
+    "cwe-125-memmove-unbounded": 2
+  },
+  "engines_before": {
+    "semgrep": 4
+  },
+  "engines_after": {
+    "semgrep": 4
+  },
+  "dataset_cwes": {
+    "CWE-189": 3,
+    "CWE-20": 1,
+    "CWE-119": 1
+  },
+  "semgrep_error_count_before": 0,
+  "semgrep_error_count_after": 0
+}

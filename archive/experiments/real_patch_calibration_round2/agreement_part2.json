@@ -1,0 +1,29 @@
+{
+  "overlap": 13,
+  "agreements": 12,
+  "raw_agreement": 0.9230769230769231,
+  "expected_agreement": 0.5029585798816568,
+  "cohens_kappa": 0.8452380952380953,
+  "primary_counts": {
+    "uncertain": 8,
+    "false_positive": 1,
+    "true_positive": 4
+  },
+  "audit_counts": {
+    "uncertain": 9,
+    "false_positive": 1,
+    "true_positive": 3
+  },
+  "passes_raw_80_percent": true,
+  "passes_kappa_0_60": true,
+  "calibration_gate_passed": true,
+  "disagreements": [
+    {
+      "review_id": "cal-real-r2-027",
+      "primary": "true_positive",
+      "audit": "uncertain",
+      "primary_reason": "num_strings is read directly from the untrusted file header and is checked only for zero before the expression 8 * num_strings is used as an allocation and read size. Large values can wrap that pre-allocation multiplication, while subsequent loops retain the original num_strings count and index the undersized buffers. The fixed code widens the multiplication and checks representability, corroborating the established CWE-190 path.",
+      "audit_reason": "The value assigned to `mo->num_strings` comes from a 32-bit file field, but the member's declared type and the target `size_t` width are not supplied. Those missing type facts determine whether `8 * mo->num_strings` is evaluated in a wrapping 32-bit type or a safe wider type, so the arithmetic claim cannot be decided under the rubric."
+    }
+  ]
+}

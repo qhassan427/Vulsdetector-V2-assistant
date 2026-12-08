@@ -1,0 +1,85 @@
+rules:
+  - id: embedded-cwe-190-integer-overflow-delay
+    patterns:
+      - pattern-either:
+          - pattern: delay($X * $Y)
+          - pattern: sleep($X * $Y)
+          - pattern: HAL_Delay($X * $Y)
+      # Suppress an immediate guarded call only for an unsigned operand and
+      # small decimal constants whose product fits even in a signed 16-bit int.
+      - pattern-not-inside:
+          patterns:
+            - pattern-inside: |
+                $RET $FN(..., unsigned int $X, ...) {
+                  ...
+                }
+            - pattern: |
+                if ($X <= $BOUND) {
+                  $DELAY($X * $Y);
+                  ...
+                }
+            - metavariable-regex:
+                metavariable: $BOUND
+                regex: '^(?:0|[1-9][0-9]?|1[01][0-9]|12[0-7])$'
+            - metavariable-regex:
+                metavariable: $Y
+                regex: '^(?:0|[1-9][0-9]?|1[01][0-9]|12[0-7])$'
+    message: |
+      [CWE-190] Integer overflow in delay functions. Multiplying variables inside a sleep/delay function on embedded systems (e.g. 16-bit or 32-bit timers) can cause unexpected roll-overs and hang the device.
+    languages: [c, cpp]
+    severity: WARNING
+    metadata:
+      cwe: CWE-190
+      confidence: HIGH
+
+  - id: embedded-cwe-119-out-of-bounds-adc
+    patterns:
+      - pattern-inside: |
+          $VAL = HAL_ADC_GetValue(...);
+          ...
+          $ARR[$VAL] = ...;
+      - pattern: $ARR[$VAL] = ...;
+      # Match the bound to the declared array extent and require an unsigned index.
+      - pattern-not-inside:
+          patterns:
+            - pattern-inside: |
+                $TYPE $ARR[$SIZE] = ...;
+                ...
+            - pattern-inside: |
+                unsigned int $VAL = HAL_ADC_GetValue(...);
+                ...
+            - pattern: |
+                if ($VAL < $SIZE) {
+                  $ARR[$VAL] = ...;
+                  ...
+                }
+            - metavariable-comparison:
+                metavariable: $SIZE
+                comparison: $SIZE > 0
+    message: |
+      [CWE-119] Direct use of raw ADC values as array indices. Raw hardware sensor data (like ADC) can spike beyond expected ranges due to electrical noise, leading to buffer overflows.
+    languages: [c, cpp]
+    severity: ERROR
+    metadata:
+      cwe: CWE-119
+      confidence: HIGH
+
+  - id: embedded-cwe-400-infinite-loop-irq
+    patterns:
+      - pattern: |
+          void $ISR(void) {
+            ...
+            while($COND) {
+              ...
+            }
+          }
+      - metavariable-regex:
+          metavariable: $ISR
+          regex: '(?i)(^ISR_|^ISR$|^IRQHandler$|_(?:ISR|IRQHandler)$)'
+    message: |
+      [CWE-400] Potential infinite loop or blocking delay inside an Interrupt Service Routine (ISR). This can freeze the entire embedded system. ISRs must be kept extremely short and deterministic.
+    languages: [c, cpp]
+    severity: WARNING
+    metadata:
+      cwe: CWE-400
+      confidence: MEDIUM

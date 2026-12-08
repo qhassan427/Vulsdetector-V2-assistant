@@ -1,0 +1,106 @@
+{
+  "overlap": 65,
+  "agreements": 53,
+  "raw_agreement": 0.8153846153846154,
+  "expected_agreement": 0.3320710059171598,
+  "cohens_kappa": 0.7236002834868888,
+  "primary_counts": {
+    "uncertain": 22,
+    "true_positive": 26,
+    "false_positive": 17
+  },
+  "audit_counts": {
+    "uncertain": 20,
+    "false_positive": 23,
+    "true_positive": 22
+  },
+  "passes_raw_80_percent": true,
+  "passes_kappa_0_60": true,
+  "calibration_gate_passed": true,
+  "disagreements": [
+    {
+      "review_id": "counter-r2-002",
+      "primary": "true_positive",
+      "audit": "uncertain",
+      "primary_reason": "The 512-byte destination receives a fixed prefix plus a string previously produced in the same 512-byte buffer; that source can already occupy nearly the whole capacity, so the unbounded sprintf can overflow.",
+      "audit_reason": "The destination is 512 bytes, but the supplied packet gives no bound for the string returned from saviews, so it cannot establish or refute overflow at this particular sprintf."
+    },
+    {
+      "review_id": "counter-r2-005",
+      "primary": "uncertain",
+      "audit": "false_positive",
+      "primary_reason": "The packet does not supply the declaration of matvar->rank or the target size model needed to prove that this multiplication overflows; the shown patch addresses different len_pad arithmetic.",
+      "audit_reason": "rank is derived from a signed 32-bit byte count divided by four; its multiplication by sizeof(size_t) cannot wrap size_t on either the ordinary 32-bit or 64-bit data models. The shown patch addresses a different addition."
+    },
+    {
+      "review_id": "counter-r2-010",
+      "primary": "true_positive",
+      "audit": "uncertain",
+      "primary_reason": "The VLA capacity is computed through a narrowing 32-bit multiplication with no upper bound on the positive repeat count; wrap can make it smaller than main_str->s before strcpy.",
+      "audit_reason": "The destination size is computed from main_str->len and times_to_repeat, but the packet omits the relevant field/type and allocation-limit contracts needed to prove whether the computation can produce a buffer smaller than the source."
+    },
+    {
+      "review_id": "counter-r2-018",
+      "primary": "true_positive",
+      "audit": "uncertain",
+      "primary_reason": "ptr walks the decompressed buffer according to numCacheRects without any remaining-length check before the fixed-size reads, so a short decoded payload can cause the flagged source over-read.",
+      "audit_reason": "The packet shows a four-byte write into unsigned int se but does not establish sizeof(unsigned int) for the target, so the claimed destination overflow cannot be decisively confirmed or refuted."
+    },
+    {
+      "review_id": "counter-r2-019",
+      "primary": "true_positive",
+      "audit": "uncertain",
+      "primary_reason": "The 32-bit product used for the VLA can wrap for an unbounded positive repeat count, leaving the destination smaller than the repeated concatenations.",
+      "audit_reason": "As with record 010, deciding whether repeated strcat exceeds new_str requires missing type/range contracts for main_str->len and the multiplication producing new_size."
+    },
+    {
+      "review_id": "counter-r2-023",
+      "primary": "uncertain",
+      "audit": "true_positive",
+      "primary_reason": "The x offset makes the call suspicious, but the packet does not supply the allocation/capacity contract for im->image[y], which the rubric requires for a decisive bounds label.",
+      "audit_reason": "x is shared across subchunks and case 16 does not reset it. A prior delta subchunk can leave x nonzero (including a completed row width), making buf+x plus state->xsize exceed the row."
+    },
+    {
+      "review_id": "counter-r2-038",
+      "primary": "uncertain",
+      "audit": "true_positive",
+      "primary_reason": "The supplied width check does not directly bound rowbytes times height, but the packet omits the libpng rowbytes contract and target size_t width, so the operand range needed to establish multiplication overflow is unavailable.",
+      "audit_reason": "The earlier check bounds width*height, not the later rowbytes*height allocation. rowbytes is obtained after libpng transformations and is multiplied without a corresponding overflow check; the fix adds that exact check."
+    },
+    {
+      "review_id": "counter-r2-047",
+      "primary": "true_positive",
+      "audit": "false_positive",
+      "primary_reason": "memory_length is increased before allocation of cp, but the flagged call then copies that enlarged length from the old qp->d_memory allocation. On this non-wrapped branch, the source still has only the old capacity, so the read exceeds it by the growth amount.",
+      "audit_reason": "For the claimed destination bound, cp is allocated with the new memory_length and exactly memory_length bytes are written, so the destination is large enough. The real bug is reading beyond the old source allocation."
+    },
+    {
+      "review_id": "counter-r2-049",
+      "primary": "true_positive",
+      "audit": "false_positive",
+      "primary_reason": "The return value is assigned back to local parameter s, but no later statement reads s before the function returns. The assignment itself is therefore useless outside and inside the function.",
+      "audit_reason": "s is a by-value cursor intentionally updated for subsequent parsing within this function; there is no need for the assignment to affect the caller."
+    },
+    {
+      "review_id": "counter-r2-052",
+      "primary": "uncertain",
+      "audit": "false_positive",
+      "primary_reason": "The asserted range would bound the read within iov, but n comes from an unavailable helper contract and assert may be compiled out. The packet therefore does not establish the runtime source bound on all builds.",
+      "audit_reason": "n is asserted within the local iov array's capacity; starting at iov[1] and copying n-2 elements remains within that source array."
+    },
+    {
+      "review_id": "counter-r2-053",
+      "primary": "uncertain",
+      "audit": "false_positive",
+      "primary_reason": "The declaration or macro expansion of log is not supplied. It may be a logging macro/function whose return is intentionally void or a value-returning function, so the claimed ignored return cannot be judged from this packet.",
+      "audit_reason": "The call is used solely to emit a diagnostic immediately before returning an independent error code; the packet gives no contract requiring a logging return value to be consumed."
+    },
+    {
+      "review_id": "counter-r2-063",
+      "primary": "uncertain",
+      "audit": "false_positive",
+      "primary_reason": "The destination capacity is determined by VFP_GetStorage, whose contract is not supplied. Although l is passed by address, the packet does not establish that the helper always reduces it to the returned storage capacity.",
+      "audit_reason": "For the claimed destination overflow, VFP_GetStorage receives l and ptr together, so l denotes the returned storage extent; the later fix clamps l to source remainder, addressing a source read, not destination capacity."
+    }
+  ]
+}

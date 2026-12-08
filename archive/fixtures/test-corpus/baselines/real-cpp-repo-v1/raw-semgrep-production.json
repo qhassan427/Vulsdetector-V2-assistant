@@ -1,0 +1,2203 @@
+{
+  "version": "1.168.0",
+  "results": [
+    {
+      "check_id": "cwe-119-memcpy-no-bounds",
+      "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.cpp",
+      "start": {
+        "line": 194,
+        "col": 5,
+        "offset": 5317
+      },
+      "end": {
+        "line": 194,
+        "col": 33,
+        "offset": 5345
+      },
+      "extra": {
+        "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.\n",
+        "metadata": {
+          "cwe": "CWE-119",
+          "confidence": "MEDIUM",
+          "category": "buffer-overflow"
+        },
+        "severity": "WARNING",
+        "fingerprint": "requires login",
+        "lines": "requires login",
+        "validation_state": "NO_VALIDATOR",
+        "engine_kind": "OSS"
+      }
+    },
+    {
+      "check_id": "cwe-125-memcpy-src-unbounded",
+      "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.cpp",
+      "start": {
+        "line": 194,
+        "col": 5,
+        "offset": 5317
+      },
+      "end": {
+        "line": 194,
+        "col": 33,
+        "offset": 5345
+      },
+      "extra": {
+        "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.\n",
+        "metadata": {
+          "cwe": "CWE-125",
+          "confidence": "MEDIUM",
+          "category": "oob-read"
+        },
+        "severity": "WARNING",
+        "fingerprint": "requires login",
+        "lines": "requires login",
+        "validation_state": "NO_VALIDATOR",
+        "engine_kind": "OSS"
+      }
+    },
+    {
+      "check_id": "cwe-119-memcpy-no-bounds",
+      "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.cpp",
+      "start": {
+        "line": 330,
+        "col": 29,
+        "offset": 9391
+      },
+      "end": {
+        "line": 330,
+        "col": 50,
+        "offset": 9412
+      },
+      "extra": {
+        "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.\n",
+        "metadata": {
+          "cwe": "CWE-119",
+          "confidence": "MEDIUM",
+          "category": "buffer-overflow"
+        },
+        "severity": "WARNING",
+        "fingerprint": "requires login",
+        "lines": "requires login",
+        "validation_state": "NO_VALIDATOR",
+        "engine_kind": "OSS"
+      }
+    },
+    {
+      "check_id": "cwe-125-memcpy-src-unbounded",
+      "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.cpp",
+      "start": {
+        "line": 330,
+        "col": 29,
+        "offset": 9391
+      },
+      "end": {
+        "line": 330,
+        "col": 50,
+        "offset": 9412
+      },
+      "extra": {
+        "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.\n",
+        "metadata": {
+          "cwe": "CWE-125",
+          "confidence": "MEDIUM",
+          "category": "oob-read"
+        },
+        "severity": "WARNING",
+        "fingerprint": "requires login",
+        "lines": "requires login",
+        "validation_state": "NO_VALIDATOR",
+        "engine_kind": "OSS"
+      }
+    },
+    {
+      "check_id": "cwe-22-fopen-non-literal-path",
+      "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.cpp",
+      "start": {
+        "line": 2327,
+        "col": 16,
+        "offset": 61605
+      },
+      "end": {
+        "line": 2327,
+        "col": 39,
+        "offset": 61628
+      },
+      "extra": {
+        "message": "CWE-22: fopen() called with non-literal path. If path contains user input, validate against base directory and reject \"../\" sequences.\n",
+        "metadata": {
+          "cwe": "CWE-22",
+          "confidence": "LOW",
+          "category": "path-traversal"
+        },
+        "severity": "WARNING",
+        "fingerprint": "requires login",
+        "lines": "requires login",
+        "validation_state": "NO_VALIDATOR",
+        "engine_kind": "OSS"
+      }
+    },
+    {
+      "check_id": "cwe-119-memcpy-no-bounds",
+      "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.cpp",
+      "start": {
+        "line": 2468,
+        "col": 5,
+        "offset": 65477
+      },
+      "end": {
+        "line": 2468,
+        "col": 39,
+        "offset": 65511
+      },
+      "extra": {
+        "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.\n",
+        "metadata": {
+          "cwe": "CWE-119",
+          "confidence": "MEDIUM",
+          "category": "buffer-overflow"
+        },
+        "severity": "WARNING",
+        "fingerprint": "requires login",
+        "lines": "requires login",
+        "validation_state": "NO_VALIDATOR",
+        "engine_kind": "OSS"
+      }
+    },
+    {
+      "check_id": "cwe-125-memcpy-src-unbounded",
+      "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.cpp",
+      "start": {
+        "line": 2468,
+        "col": 5,
+        "offset": 65477
+      },
+      "end": {
+        "line": 2468,
+        "col": 39,
+        "offset": 65511
+      },
+      "extra": {
+        "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.\n",
+        "metadata": {
+          "cwe": "CWE-125",
+          "confidence": "MEDIUM",
+          "category": "oob-read"
+        },
+        "severity": "WARNING",
+        "fingerprint": "requires login",
+        "lines": "requires login",
+        "validation_state": "NO_VALIDATOR",
+        "engine_kind": "OSS"
+      }
+    },
+    {
+      "check_id": "cwe-119-memcpy-no-bounds",
+      "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.cpp",
+      "start": {
+        "line": 2647,
+        "col": 9,
+        "offset": 70426
+      },
+      "end": {
+        "line": 2647,
+        "col": 32,
+        "offset": 70449
+      },
+      "extra": {
+        "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.\n",
+        "metadata": {
+          "cwe": "CWE-119",
+          "confidence": "MEDIUM",
+          "category": "buffer-overflow"
+        },
+        "severity": "WARNING",
+        "fingerprint": "requires login",
+        "lines": "requires login",
+        "validation_state": "NO_VALIDATOR",
+        "engine_kind": "OSS"
+      }
+    },
+    {
+      "check_id": "cwe-125-memcpy-src-unbounded",
+      "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.cpp",
+      "start": {
+        "line": 2647,
+        "col": 9,
+        "offset": 70426
+      },
+      "end": {
+        "line": 2647,
+        "col": 32,
+        "offset": 70449
+      },
+      "extra": {
+        "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.\n",
+        "metadata": {
+          "cwe": "CWE-125",
+          "confidence": "MEDIUM",
+          "category": "oob-read"
+        },
+        "severity": "WARNING",
+        "fingerprint": "requires login",
+        "lines": "requires login",
+        "validation_state": "NO_VALIDATOR",
+        "engine_kind": "OSS"
+      }
+    },
+    {
+      "check_id": "cwe-119-memcpy-no-bounds",
+      "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+      "start": {
+        "line": 302,
+        "col": 13,
+        "offset": 8101
+      },
+      "end": {
+        "line": 302,
+        "col": 54,
+        "offset": 8142
+      },
+      "extra": {
+        "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.\n",
+        "metadata": {
+          "cwe": "CWE-119",
+          "confidence": "MEDIUM",
+          "category": "buffer-overflow"
+        },
+        "severity": "WARNING",
+        "fingerprint": "requires login",
+        "lines": "requires login",
+        "validation_state": "NO_VALIDATOR",
+        "engine_kind": "OSS"
+      }
+    },
+    {
+      "check_id": "cwe-125-memcpy-src-unbounded",
+      "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+      "start": {
+        "line": 302,
+        "col": 13,
+        "offset": 8101
+      },
+      "end": {
+        "line": 302,
+        "col": 54,
+        "offset": 8142
+      },
+      "extra": {
+        "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.\n",
+        "metadata": {
+          "cwe": "CWE-125",
+          "confidence": "MEDIUM",
+          "category": "oob-read"
+        },
+        "severity": "WARNING",
+        "fingerprint": "requires login",
+        "lines": "requires login",
+        "validation_state": "NO_VALIDATOR",
+        "engine_kind": "OSS"
+      }
+    }
+  ],
+  "errors": [
+    {
+      "code": 3,
+      "level": "warn",
+      "type": [
+        "PartialParsing",
+        [
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.cpp",
+            "start": {
+              "line": 45,
+              "col": 27,
+              "offset": 0
+            },
+            "end": {
+              "line": 45,
+              "col": 34,
+              "offset": 7
+            }
+          }
+        ]
+      ],
+      "message": "Syntax error at line D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.cpp:45:\n `clang::` was unexpected",
+      "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.cpp",
+      "spans": [
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.cpp",
+          "start": {
+            "line": 45,
+            "col": 27,
+            "offset": 0
+          },
+          "end": {
+            "line": 45,
+            "col": 34,
+            "offset": 7
+          }
+        }
+      ]
+    },
+    {
+      "code": 3,
+      "level": "warn",
+      "type": [
+        "PartialParsing",
+        [
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 71,
+              "col": 1,
+              "offset": 0
+            },
+            "end": {
+              "line": 71,
+              "col": 9,
+              "offset": 8
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 96,
+              "col": 19,
+              "offset": 0
+            },
+            "end": {
+              "line": 96,
+              "col": 22,
+              "offset": 3
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 97,
+              "col": 19,
+              "offset": 0
+            },
+            "end": {
+              "line": 97,
+              "col": 22,
+              "offset": 3
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 98,
+              "col": 19,
+              "offset": 0
+            },
+            "end": {
+              "line": 98,
+              "col": 22,
+              "offset": 3
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 109,
+              "col": 19,
+              "offset": 0
+            },
+            "end": {
+              "line": 109,
+              "col": 22,
+              "offset": 3
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 133,
+              "col": 5,
+              "offset": 0
+            },
+            "end": {
+              "line": 133,
+              "col": 9,
+              "offset": 4
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 147,
+              "col": 5,
+              "offset": 0
+            },
+            "end": {
+              "line": 147,
+              "col": 15,
+              "offset": 10
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 178,
+              "col": 5,
+              "offset": 0
+            },
+            "end": {
+              "line": 178,
+              "col": 9,
+              "offset": 4
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 189,
+              "col": 5,
+              "offset": 0
+            },
+            "end": {
+              "line": 189,
+              "col": 36,
+              "offset": 31
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 476,
+              "col": 5,
+              "offset": 0
+            },
+            "end": {
+              "line": 476,
+              "col": 26,
+              "offset": 21
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 668,
+              "col": 12,
+              "offset": 0
+            },
+            "end": {
+              "line": 668,
+              "col": 17,
+              "offset": 5
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 669,
+              "col": 12,
+              "offset": 0
+            },
+            "end": {
+              "line": 669,
+              "col": 17,
+              "offset": 5
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 673,
+              "col": 5,
+              "offset": 0
+            },
+            "end": {
+              "line": 673,
+              "col": 43,
+              "offset": 38
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 947,
+              "col": 5,
+              "offset": 0
+            },
+            "end": {
+              "line": 947,
+              "col": 13,
+              "offset": 8
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 948,
+              "col": 5,
+              "offset": 0
+            },
+            "end": {
+              "line": 948,
+              "col": 23,
+              "offset": 18
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 972,
+              "col": 5,
+              "offset": 0
+            },
+            "end": {
+              "line": 972,
+              "col": 30,
+              "offset": 25
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 989,
+              "col": 28,
+              "offset": 0
+            },
+            "end": {
+              "line": 989,
+              "col": 44,
+              "offset": 16
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 991,
+              "col": 12,
+              "offset": 0
+            },
+            "end": {
+              "line": 991,
+              "col": 17,
+              "offset": 5
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 1015,
+              "col": 5,
+              "offset": 0
+            },
+            "end": {
+              "line": 1015,
+              "col": 77,
+              "offset": 72
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 1021,
+              "col": 5,
+              "offset": 0
+            },
+            "end": {
+              "line": 1021,
+              "col": 9,
+              "offset": 4
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 1023,
+              "col": 5,
+              "offset": 0
+            },
+            "end": {
+              "line": 1023,
+              "col": 30,
+              "offset": 25
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 1029,
+              "col": 31,
+              "offset": 0
+            },
+            "end": {
+              "line": 1029,
+              "col": 47,
+              "offset": 16
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 1031,
+              "col": 12,
+              "offset": 0
+            },
+            "end": {
+              "line": 1031,
+              "col": 17,
+              "offset": 5
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 1033,
+              "col": 5,
+              "offset": 0
+            },
+            "end": {
+              "line": 1033,
+              "col": 45,
+              "offset": 40
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 1046,
+              "col": 5,
+              "offset": 0
+            },
+            "end": {
+              "line": 1046,
+              "col": 13,
+              "offset": 8
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 1047,
+              "col": 5,
+              "offset": 0
+            },
+            "end": {
+              "line": 1047,
+              "col": 26,
+              "offset": 21
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 1052,
+              "col": 17,
+              "offset": 0
+            },
+            "end": {
+              "line": 1052,
+              "col": 34,
+              "offset": 17
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 1068,
+              "col": 35,
+              "offset": 0
+            },
+            "end": {
+              "line": 1068,
+              "col": 51,
+              "offset": 16
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 1070,
+              "col": 12,
+              "offset": 0
+            },
+            "end": {
+              "line": 1070,
+              "col": 17,
+              "offset": 5
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 1072,
+              "col": 5,
+              "offset": 0
+            },
+            "end": {
+              "line": 1072,
+              "col": 53,
+              "offset": 48
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 1085,
+              "col": 5,
+              "offset": 0
+            },
+            "end": {
+              "line": 1085,
+              "col": 13,
+              "offset": 8
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 1086,
+              "col": 5,
+              "offset": 0
+            },
+            "end": {
+              "line": 1086,
+              "col": 30,
+              "offset": 25
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 1091,
+              "col": 21,
+              "offset": 0
+            },
+            "end": {
+              "line": 1091,
+              "col": 42,
+              "offset": 21
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 1103,
+              "col": 31,
+              "offset": 0
+            },
+            "end": {
+              "line": 1103,
+              "col": 47,
+              "offset": 16
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 1105,
+              "col": 12,
+              "offset": 0
+            },
+            "end": {
+              "line": 1105,
+              "col": 17,
+              "offset": 5
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 1107,
+              "col": 5,
+              "offset": 0
+            },
+            "end": {
+              "line": 1107,
+              "col": 45,
+              "offset": 40
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 1120,
+              "col": 5,
+              "offset": 0
+            },
+            "end": {
+              "line": 1120,
+              "col": 13,
+              "offset": 8
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 1121,
+              "col": 5,
+              "offset": 0
+            },
+            "end": {
+              "line": 1121,
+              "col": 26,
+              "offset": 21
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 1126,
+              "col": 17,
+              "offset": 0
+            },
+            "end": {
+              "line": 1126,
+              "col": 34,
+              "offset": 17
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 1140,
+              "col": 12,
+              "offset": 0
+            },
+            "end": {
+              "line": 1140,
+              "col": 17,
+              "offset": 5
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 1244,
+              "col": 5,
+              "offset": 0
+            },
+            "end": {
+              "line": 1244,
+              "col": 40,
+              "offset": 35
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 1262,
+              "col": 31,
+              "offset": 0
+            },
+            "end": {
+              "line": 1262,
+              "col": 47,
+              "offset": 16
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 1264,
+              "col": 12,
+              "offset": 0
+            },
+            "end": {
+              "line": 1264,
+              "col": 17,
+              "offset": 5
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 1681,
+              "col": 5,
+              "offset": 0
+            },
+            "end": {
+              "line": 1681,
+              "col": 9,
+              "offset": 4
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 1681,
+              "col": 22,
+              "offset": 0
+            },
+            "end": {
+              "line": 1681,
+              "col": 26,
+              "offset": 4
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 1681,
+              "col": 54,
+              "offset": 0
+            },
+            "end": {
+              "line": 1681,
+              "col": 57,
+              "offset": 3
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 1681,
+              "col": 75,
+              "offset": 0
+            },
+            "end": {
+              "line": 1681,
+              "col": 83,
+              "offset": 8
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 1685,
+              "col": 5,
+              "offset": 0
+            },
+            "end": {
+              "line": 1686,
+              "col": 36,
+              "offset": 59
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 1715,
+              "col": 32,
+              "offset": 0
+            },
+            "end": {
+              "line": 1715,
+              "col": 48,
+              "offset": 16
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 1717,
+              "col": 12,
+              "offset": 0
+            },
+            "end": {
+              "line": 1717,
+              "col": 17,
+              "offset": 5
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 1720,
+              "col": 12,
+              "offset": 0
+            },
+            "end": {
+              "line": 1720,
+              "col": 17,
+              "offset": 5
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 1721,
+              "col": 12,
+              "offset": 0
+            },
+            "end": {
+              "line": 1721,
+              "col": 17,
+              "offset": 5
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 1722,
+              "col": 12,
+              "offset": 0
+            },
+            "end": {
+              "line": 1722,
+              "col": 17,
+              "offset": 5
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 1723,
+              "col": 12,
+              "offset": 0
+            },
+            "end": {
+              "line": 1723,
+              "col": 17,
+              "offset": 5
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 1724,
+              "col": 12,
+              "offset": 0
+            },
+            "end": {
+              "line": 1724,
+              "col": 17,
+              "offset": 5
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 1727,
+              "col": 18,
+              "offset": 0
+            },
+            "end": {
+              "line": 1727,
+              "col": 22,
+              "offset": 4
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 1727,
+              "col": 47,
+              "offset": 0
+            },
+            "end": {
+              "line": 1727,
+              "col": 57,
+              "offset": 10
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 1728,
+              "col": 5,
+              "offset": 0
+            },
+            "end": {
+              "line": 1728,
+              "col": 19,
+              "offset": 14
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 1930,
+              "col": 18,
+              "offset": 0
+            },
+            "end": {
+              "line": 1930,
+              "col": 36,
+              "offset": 18
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 2055,
+              "col": 5,
+              "offset": 0
+            },
+            "end": {
+              "line": 2055,
+              "col": 56,
+              "offset": 51
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 2135,
+              "col": 5,
+              "offset": 0
+            },
+            "end": {
+              "line": 2135,
+              "col": 67,
+              "offset": 62
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 2190,
+              "col": 5,
+              "offset": 0
+            },
+            "end": {
+              "line": 2190,
+              "col": 10,
+              "offset": 5
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 2236,
+              "col": 31,
+              "offset": 0
+            },
+            "end": {
+              "line": 2236,
+              "col": 50,
+              "offset": 19
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 2239,
+              "col": 5,
+              "offset": 0
+            },
+            "end": {
+              "line": 2239,
+              "col": 9,
+              "offset": 4
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 2250,
+              "col": 5,
+              "offset": 0
+            },
+            "end": {
+              "line": 2250,
+              "col": 148,
+              "offset": 143
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 2353,
+              "col": 5,
+              "offset": 0
+            },
+            "end": {
+              "line": 2353,
+              "col": 9,
+              "offset": 4
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 2353,
+              "col": 29,
+              "offset": 0
+            },
+            "end": {
+              "line": 2353,
+              "col": 33,
+              "offset": 4
+            }
+          },
+          {
+            "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+            "start": {
+              "line": 2373,
+              "col": 5,
+              "offset": 0
+            },
+            "end": {
+              "line": 2373,
+              "col": 36,
+              "offset": 31
+            }
+          }
+        ]
+      ],
+      "message": "Syntax error at line D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h:71:\n `#       ` was unexpected",
+      "path": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+      "spans": [
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 71,
+            "col": 1,
+            "offset": 0
+          },
+          "end": {
+            "line": 71,
+            "col": 9,
+            "offset": 8
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 96,
+            "col": 19,
+            "offset": 0
+          },
+          "end": {
+            "line": 96,
+            "col": 22,
+            "offset": 3
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 97,
+            "col": 19,
+            "offset": 0
+          },
+          "end": {
+            "line": 97,
+            "col": 22,
+            "offset": 3
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 98,
+            "col": 19,
+            "offset": 0
+          },
+          "end": {
+            "line": 98,
+            "col": 22,
+            "offset": 3
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 109,
+            "col": 19,
+            "offset": 0
+          },
+          "end": {
+            "line": 109,
+            "col": 22,
+            "offset": 3
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 133,
+            "col": 5,
+            "offset": 0
+          },
+          "end": {
+            "line": 133,
+            "col": 9,
+            "offset": 4
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 147,
+            "col": 5,
+            "offset": 0
+          },
+          "end": {
+            "line": 147,
+            "col": 15,
+            "offset": 10
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 178,
+            "col": 5,
+            "offset": 0
+          },
+          "end": {
+            "line": 178,
+            "col": 9,
+            "offset": 4
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 189,
+            "col": 5,
+            "offset": 0
+          },
+          "end": {
+            "line": 189,
+            "col": 36,
+            "offset": 31
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 476,
+            "col": 5,
+            "offset": 0
+          },
+          "end": {
+            "line": 476,
+            "col": 26,
+            "offset": 21
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 668,
+            "col": 12,
+            "offset": 0
+          },
+          "end": {
+            "line": 668,
+            "col": 17,
+            "offset": 5
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 669,
+            "col": 12,
+            "offset": 0
+          },
+          "end": {
+            "line": 669,
+            "col": 17,
+            "offset": 5
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 673,
+            "col": 5,
+            "offset": 0
+          },
+          "end": {
+            "line": 673,
+            "col": 43,
+            "offset": 38
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 947,
+            "col": 5,
+            "offset": 0
+          },
+          "end": {
+            "line": 947,
+            "col": 13,
+            "offset": 8
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 948,
+            "col": 5,
+            "offset": 0
+          },
+          "end": {
+            "line": 948,
+            "col": 23,
+            "offset": 18
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 972,
+            "col": 5,
+            "offset": 0
+          },
+          "end": {
+            "line": 972,
+            "col": 30,
+            "offset": 25
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 989,
+            "col": 28,
+            "offset": 0
+          },
+          "end": {
+            "line": 989,
+            "col": 44,
+            "offset": 16
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 991,
+            "col": 12,
+            "offset": 0
+          },
+          "end": {
+            "line": 991,
+            "col": 17,
+            "offset": 5
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 1015,
+            "col": 5,
+            "offset": 0
+          },
+          "end": {
+            "line": 1015,
+            "col": 77,
+            "offset": 72
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 1021,
+            "col": 5,
+            "offset": 0
+          },
+          "end": {
+            "line": 1021,
+            "col": 9,
+            "offset": 4
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 1023,
+            "col": 5,
+            "offset": 0
+          },
+          "end": {
+            "line": 1023,
+            "col": 30,
+            "offset": 25
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 1029,
+            "col": 31,
+            "offset": 0
+          },
+          "end": {
+            "line": 1029,
+            "col": 47,
+            "offset": 16
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 1031,
+            "col": 12,
+            "offset": 0
+          },
+          "end": {
+            "line": 1031,
+            "col": 17,
+            "offset": 5
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 1033,
+            "col": 5,
+            "offset": 0
+          },
+          "end": {
+            "line": 1033,
+            "col": 45,
+            "offset": 40
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 1046,
+            "col": 5,
+            "offset": 0
+          },
+          "end": {
+            "line": 1046,
+            "col": 13,
+            "offset": 8
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 1047,
+            "col": 5,
+            "offset": 0
+          },
+          "end": {
+            "line": 1047,
+            "col": 26,
+            "offset": 21
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 1052,
+            "col": 17,
+            "offset": 0
+          },
+          "end": {
+            "line": 1052,
+            "col": 34,
+            "offset": 17
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 1068,
+            "col": 35,
+            "offset": 0
+          },
+          "end": {
+            "line": 1068,
+            "col": 51,
+            "offset": 16
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 1070,
+            "col": 12,
+            "offset": 0
+          },
+          "end": {
+            "line": 1070,
+            "col": 17,
+            "offset": 5
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 1072,
+            "col": 5,
+            "offset": 0
+          },
+          "end": {
+            "line": 1072,
+            "col": 53,
+            "offset": 48
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 1085,
+            "col": 5,
+            "offset": 0
+          },
+          "end": {
+            "line": 1085,
+            "col": 13,
+            "offset": 8
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 1086,
+            "col": 5,
+            "offset": 0
+          },
+          "end": {
+            "line": 1086,
+            "col": 30,
+            "offset": 25
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 1091,
+            "col": 21,
+            "offset": 0
+          },
+          "end": {
+            "line": 1091,
+            "col": 42,
+            "offset": 21
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 1103,
+            "col": 31,
+            "offset": 0
+          },
+          "end": {
+            "line": 1103,
+            "col": 47,
+            "offset": 16
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 1105,
+            "col": 12,
+            "offset": 0
+          },
+          "end": {
+            "line": 1105,
+            "col": 17,
+            "offset": 5
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 1107,
+            "col": 5,
+            "offset": 0
+          },
+          "end": {
+            "line": 1107,
+            "col": 45,
+            "offset": 40
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 1120,
+            "col": 5,
+            "offset": 0
+          },
+          "end": {
+            "line": 1120,
+            "col": 13,
+            "offset": 8
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 1121,
+            "col": 5,
+            "offset": 0
+          },
+          "end": {
+            "line": 1121,
+            "col": 26,
+            "offset": 21
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 1126,
+            "col": 17,
+            "offset": 0
+          },
+          "end": {
+            "line": 1126,
+            "col": 34,
+            "offset": 17
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 1140,
+            "col": 12,
+            "offset": 0
+          },
+          "end": {
+            "line": 1140,
+            "col": 17,
+            "offset": 5
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 1244,
+            "col": 5,
+            "offset": 0
+          },
+          "end": {
+            "line": 1244,
+            "col": 40,
+            "offset": 35
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 1262,
+            "col": 31,
+            "offset": 0
+          },
+          "end": {
+            "line": 1262,
+            "col": 47,
+            "offset": 16
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 1264,
+            "col": 12,
+            "offset": 0
+          },
+          "end": {
+            "line": 1264,
+            "col": 17,
+            "offset": 5
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 1681,
+            "col": 5,
+            "offset": 0
+          },
+          "end": {
+            "line": 1681,
+            "col": 9,
+            "offset": 4
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 1681,
+            "col": 22,
+            "offset": 0
+          },
+          "end": {
+            "line": 1681,
+            "col": 26,
+            "offset": 4
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 1681,
+            "col": 54,
+            "offset": 0
+          },
+          "end": {
+            "line": 1681,
+            "col": 57,
+            "offset": 3
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 1681,
+            "col": 75,
+            "offset": 0
+          },
+          "end": {
+            "line": 1681,
+            "col": 83,
+            "offset": 8
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 1685,
+            "col": 5,
+            "offset": 0
+          },
+          "end": {
+            "line": 1686,
+            "col": 36,
+            "offset": 59
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 1715,
+            "col": 32,
+            "offset": 0
+          },
+          "end": {
+            "line": 1715,
+            "col": 48,
+            "offset": 16
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 1717,
+            "col": 12,
+            "offset": 0
+          },
+          "end": {
+            "line": 1717,
+            "col": 17,
+            "offset": 5
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 1720,
+            "col": 12,
+            "offset": 0
+          },
+          "end": {
+            "line": 1720,
+            "col": 17,
+            "offset": 5
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 1721,
+            "col": 12,
+            "offset": 0
+          },
+          "end": {
+            "line": 1721,
+            "col": 17,
+            "offset": 5
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 1722,
+            "col": 12,
+            "offset": 0
+          },
+          "end": {
+            "line": 1722,
+            "col": 17,
+            "offset": 5
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 1723,
+            "col": 12,
+            "offset": 0
+          },
+          "end": {
+            "line": 1723,
+            "col": 17,
+            "offset": 5
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 1724,
+            "col": 12,
+            "offset": 0
+          },
+          "end": {
+            "line": 1724,
+            "col": 17,
+            "offset": 5
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 1727,
+            "col": 18,
+            "offset": 0
+          },
+          "end": {
+            "line": 1727,
+            "col": 22,
+            "offset": 4
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 1727,
+            "col": 47,
+            "offset": 0
+          },
+          "end": {
+            "line": 1727,
+            "col": 57,
+            "offset": 10
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 1728,
+            "col": 5,
+            "offset": 0
+          },
+          "end": {
+            "line": 1728,
+            "col": 19,
+            "offset": 14
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 1930,
+            "col": 18,
+            "offset": 0
+          },
+          "end": {
+            "line": 1930,
+            "col": 36,
+            "offset": 18
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 2055,
+            "col": 5,
+            "offset": 0
+          },
+          "end": {
+            "line": 2055,
+            "col": 56,
+            "offset": 51
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 2135,
+            "col": 5,
+            "offset": 0
+          },
+          "end": {
+            "line": 2135,
+            "col": 67,
+            "offset": 62
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 2190,
+            "col": 5,
+            "offset": 0
+          },
+          "end": {
+            "line": 2190,
+            "col": 10,
+            "offset": 5
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 2236,
+            "col": 31,
+            "offset": 0
+          },
+          "end": {
+            "line": 2236,
+            "col": 50,
+            "offset": 19
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 2239,
+            "col": 5,
+            "offset": 0
+          },
+          "end": {
+            "line": 2239,
+            "col": 9,
+            "offset": 4
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 2250,
+            "col": 5,
+            "offset": 0
+          },
+          "end": {
+            "line": 2250,
+            "col": 148,
+            "offset": 143
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 2353,
+            "col": 5,
+            "offset": 0
+          },
+          "end": {
+            "line": 2353,
+            "col": 9,
+            "offset": 4
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 2353,
+            "col": 29,
+            "offset": 0
+          },
+          "end": {
+            "line": 2353,
+            "col": 33,
+            "offset": 4
+          }
+        },
+        {
+          "file": "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h",
+          "start": {
+            "line": 2373,
+            "col": 5,
+            "offset": 0
+          },
+          "end": {
+            "line": 2373,
+            "col": 36,
+            "offset": 31
+          }
+        }
+      ]
+    }
+  ],
+  "paths": {
+    "scanned": [
+      "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.cpp",
+      "D:\\FYP\\real-repos\\tinyxml2\\tinyxml2.h"
+    ]
+  },
+  "time": {
+    "rules": [],
+    "rules_parse_time": 0.015909433364868164,
+    "profiling_times": {
+      "config_time": 2.626718759536743,
+      "core_time": 2.6055703163146973,
+      "ignores_time": 0.000179290771484375,
+      "total_time": 7.313294172286987
+    },
+    "parsing_time": {
+      "total_time": 0,
+      "per_file_time": {
+        "mean": 0,
+        "std_dev": 0
+      },
+      "very_slow_stats": {
+        "time_ratio": 0,
+        "count_ratio": 0
+      },
+      "very_slow_files": []
+    },
+    "scanning_time": {
+      "total_time": 0.6022467613220215,
+      "per_file_time": {
+        "mean": 0.30112338066101074,
+        "std_dev": 0.004323141256691088
+      },
+      "very_slow_stats": {
+        "time_ratio": 0,
+        "count_ratio": 0
+      },
+      "very_slow_files": []
+    },
+    "matching_time": {
+      "total_time": 0,
+      "per_file_and_rule_time": {
+        "mean": 0,
+        "std_dev": 0
+      },
+      "very_slow_stats": {
+        "time_ratio": 0,
+        "count_ratio": 0
+      },
+      "very_slow_rules_on_files": []
+    },
+    "tainting_time": {
+      "total_time": 0,
+      "per_def_and_rule_time": {
+        "mean": 0,
+        "std_dev": 0
+      },
+      "very_slow_stats": {
+        "time_ratio": 0,
+        "count_ratio": 0
+      },
+      "very_slow_rules_on_defs": []
+    },
+    "fixpoint_timeouts": [],
+    "prefiltering": {
+      "project_level_time": 0,
+      "file_level_time": 0,
+      "rules_with_project_prefilters_ratio": 0,
+      "rules_with_file_prefilters_ratio": 0.8780487804878049,
+      "rules_selected_ratio": 0.5609756097560976,
+      "rules_matched_ratio": 0.5609756097560976
+    },
+    "targets": [],
+    "total_bytes": 0,
+    "max_memory_bytes": 310015488
+  },
+  "engine_requested": "OSS",
+  "skipped_rules": [],
+  "profiling_results": []
+}

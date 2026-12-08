@@ -1,0 +1,25 @@
+rules:
+  - id: vulsdetector-separated-allocation-multiplication
+    languages: [cpp]
+    message: CWE-190
+    severity: ERROR
+    patterns:
+      - pattern-either:
+          - pattern: |
+              $SIZE = $A * $B;
+              ...
+              <... $ALLOC(..., $SIZE, ...) ...>;
+          - pattern: |
+              $TYPE $SIZE = $A * $B;
+              ...
+              <... $ALLOC(..., $SIZE, ...) ...>;
+          - pattern: <... $ALLOC(..., $A * $B, ...) ...>
+      - metavariable-regex:
+          metavariable: $ALLOC
+          regex: '^(?i)(std::malloc|malloc|calloc|realloc|::malloc|::calloc|::realloc)$'
+      - pattern-not-inside: |
+          if (<... $MAX / $A ...>) { ... }
+          ...
+      - pattern-not-inside: |
+          if (<... $MAX / $B ...>) { ... }
+          ...

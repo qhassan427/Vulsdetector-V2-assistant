@@ -1,0 +1,427 @@
+{
+  "schemaVersion": 1,
+  "baseRevision": "71f2fc75",
+  "purpose": "Case-level next-iteration feasibility pilot; no runtime changes or adjudication labels.",
+  "scan": "evaluation/results/external-repository-scan-unseen-c-v53-post12.json",
+  "scanSha256": "c32715ab5068ecd8d38fad24cdea74e896be60573ab18b879010c4ea1eeed479",
+  "sourceRevision": "851a2145e3256f2e67e5dfe24b0e456bf198b741",
+  "reproduction": {
+    "selector": "repositories[repository == jansson].findings where any missingEvidence contains literal pointer, so it has no intrinsic capacity",
+    "sourceCommand": "git -C <jansson checkout> show 851a2145e3256f2e67e5dfe24b0e456bf198b741:<file>",
+    "expectedObservations": 19,
+    "distinctSinkLocations": 14,
+    "ruleDuplication": "Five memcpy locations each produce two rules; the two rules are observations, not independent underlying defects."
+  },
+  "groups": [
+    {
+      "id": "callback-state",
+      "observations": 4,
+      "missingFact": "Object-sensitive callback state: allocated destination extent and current offset; callback buffer/length provenance.",
+      "evidence": [
+        "doc/github_commits.c:29-43,60-73",
+        "src/dump.c:32-48,451-455"
+      ],
+      "potential": "Source contains allocation/initializer/guard relationships worth retrieving.",
+      "blockers": "Callback registration is not a direct caller argument. dumpb size is a caller assertion, not proven allocation. Addition/multiplication overflow and callback source extent remain independent obligations."
+    },
+    {
+      "id": "allocator-contract",
+      "observations": 4,
+      "missingFact": "Allocator returned byte extent and symbolic size arithmetic.",
+      "evidence": [
+        "src/memory.c:20-29,39-71,76-86"
+      ],
+      "potential": "realloc-emulation destination uses newSize and copies min(originalSize,newSize); strndup requests len+1.",
+      "blockers": "do_malloc is mutable callback, jsonp_malloc is a wrapper over it; no unconditional built-in malloc contract. len+1 overflow and source readable extent are not discharged."
+    },
+    {
+      "id": "growable-buffer",
+      "observations": 2,
+      "missingFact": "strbuff.value extent equals strbuff.size and length remains inside it on every incoming path.",
+      "evidence": [
+        "src/strbuffer.c:21-30,60-83"
+      ],
+      "potential": "Explicit overflow checks, growth size, successful realloc, and coupled field updates provide candidate invariant evidence.",
+      "blockers": "Requires cross-function allocator and object-state invariant, branch-sensitive field updates and source data extent. Not a fixed member array."
+    },
+    {
+      "id": "dtoa-cursor",
+      "observations": 7,
+      "missingFact": "Remaining extent of p as it advances through buffer under a symbolic output-length guard.",
+      "evidence": [
+        "src/strconv.c:69-165",
+        "src/dump.c:26-27,251-255"
+      ],
+      "potential": "p=buffer and total-length rejection exist locally; a caller uses a 25-byte local buffer.",
+      "blockers": "Symbolic decpt/digits ranges, path-exclusive writes, p increments/decrement, size/capacity relation, sprintf exponent width and dtoa contract need proof. Existing bare-parameter capacity cannot resolve local p."
+    },
+    {
+      "id": "snprintf-cursor",
+      "observations": 1,
+      "missingFact": "start/end offsets from strchr and loop scanning plus snprintf-produced length within buffer.",
+      "evidence": [
+        "src/strconv.c:185-235"
+      ],
+      "potential": "ret<0 and length>=size guards establish an output-length condition.",
+      "blockers": "Loop/string scan and pointer-difference bounds remain; alternative DTOA_ENABLED branch, not executed with the seven other strconv observations in one configuration."
+    },
+    {
+      "id": "array-invariant",
+      "observations": 1,
+      "missingFact": "array.table allocation element count, entries<=size, and caller-specific src/dest/count bounds.",
+      "evidence": [
+        "src/value.c:503-528,556-603"
+      ],
+      "potential": "Two direct static-helper callers and growth logic are visible.",
+      "blockers": "Member extent and sizeof(json_t*) byte conversion require data model; insertion/removal guards and allocation/growth arithmetic need path reasoning."
+    }
+  ],
+  "observations": [
+    {
+      "id": "JPC-01",
+      "group": "callback-state",
+      "revision": "851a2145e3256f2e67e5dfe24b0e456bf198b741",
+      "file": "doc/github_commits.c",
+      "line": 42,
+      "function": "write_response",
+      "rule": "rules.cwe-119-memcpy-no-bounds",
+      "rootBuffer": "result",
+      "missingEvidence": [
+        "'write_result.data' is a pointer, so it has no intrinsic capacity"
+      ],
+      "sink": "memcpy(result->data + result->pos, ptr, size * nmemb);",
+      "evidenceSha256": "ad0fa4dc72674e73cd941c13a2fb51c9bc784f9be4b46c790867ad740940a7f8",
+      "status": "unsupported-or-unknown",
+      "sourceUrl": "https://github.com/akheron/jansson/blob/851a2145e3256f2e67e5dfe24b0e456bf198b741/doc/github_commits.c#L42"
+    },
+    {
+      "id": "JPC-02",
+      "group": "callback-state",
+      "revision": "851a2145e3256f2e67e5dfe24b0e456bf198b741",
+      "file": "doc/github_commits.c",
+      "line": 42,
+      "function": "write_response",
+      "rule": "rules.cwe-125-memcpy-src-unbounded",
+      "rootBuffer": "result",
+      "missingEvidence": [
+        "'write_result.data' is a pointer, so it has no intrinsic capacity"
+      ],
+      "sink": "memcpy(result->data + result->pos, ptr, size * nmemb);",
+      "evidenceSha256": "bfa4ea2dc73e6a0fc655f3ac84f0907ee29b381a91fbd5c9f82949206b1318a0",
+      "status": "unsupported-or-unknown",
+      "sourceUrl": "https://github.com/akheron/jansson/blob/851a2145e3256f2e67e5dfe24b0e456bf198b741/doc/github_commits.c#L42"
+    },
+    {
+      "id": "JPC-03",
+      "group": "callback-state",
+      "revision": "851a2145e3256f2e67e5dfe24b0e456bf198b741",
+      "file": "src/dump.c",
+      "line": 46,
+      "function": "dump_to_buffer",
+      "rule": "rules.cwe-119-memcpy-no-bounds",
+      "rootBuffer": "buf",
+      "missingEvidence": [
+        "'buffer.data' is a pointer, so it has no intrinsic capacity"
+      ],
+      "sink": "memcpy(&buf->data[buf->used], buffer, size);",
+      "evidenceSha256": "975d4e3f177f062d69cbfd797ef60aa983ad6a68b1617f7887deb7642f8c531c",
+      "status": "unsupported-or-unknown",
+      "sourceUrl": "https://github.com/akheron/jansson/blob/851a2145e3256f2e67e5dfe24b0e456bf198b741/src/dump.c#L46"
+    },
+    {
+      "id": "JPC-04",
+      "group": "callback-state",
+      "revision": "851a2145e3256f2e67e5dfe24b0e456bf198b741",
+      "file": "src/dump.c",
+      "line": 46,
+      "function": "dump_to_buffer",
+      "rule": "rules.cwe-125-memcpy-src-unbounded",
+      "rootBuffer": "buf",
+      "missingEvidence": [
+        "'buffer.data' is a pointer, so it has no intrinsic capacity"
+      ],
+      "sink": "memcpy(&buf->data[buf->used], buffer, size);",
+      "evidenceSha256": "28d8157175546120c9430a3ef3a0b92a2d68d50e9d39f41357a6e063633dfacb",
+      "status": "unsupported-or-unknown",
+      "sourceUrl": "https://github.com/akheron/jansson/blob/851a2145e3256f2e67e5dfe24b0e456bf198b741/src/dump.c#L46"
+    },
+    {
+      "id": "JPC-05",
+      "group": "allocator-contract",
+      "revision": "851a2145e3256f2e67e5dfe24b0e456bf198b741",
+      "file": "src/memory.c",
+      "line": 55,
+      "function": "jsonp_realloc",
+      "rule": "rules.cwe-119-memcpy-no-bounds",
+      "rootBuffer": "newMemory",
+      "missingEvidence": [
+        "'newMemory' is a pointer, so it has no intrinsic capacity"
+      ],
+      "sink": "memcpy(newMemory, ptr, (originalSize < newSize) ? originalSize : newSize);",
+      "evidenceSha256": "d6a745190f8d4c4c12e116d136b58f5b2ddf3d11bf585b6ad14df14d576c0a2b",
+      "status": "unsupported-or-unknown",
+      "sourceUrl": "https://github.com/akheron/jansson/blob/851a2145e3256f2e67e5dfe24b0e456bf198b741/src/memory.c#L55"
+    },
+    {
+      "id": "JPC-06",
+      "group": "allocator-contract",
+      "revision": "851a2145e3256f2e67e5dfe24b0e456bf198b741",
+      "file": "src/memory.c",
+      "line": 55,
+      "function": "jsonp_realloc",
+      "rule": "rules.cwe-125-memcpy-src-unbounded",
+      "rootBuffer": "newMemory",
+      "missingEvidence": [
+        "'newMemory' is a pointer, so it has no intrinsic capacity"
+      ],
+      "sink": "memcpy(newMemory, ptr, (originalSize < newSize) ? originalSize : newSize);",
+      "evidenceSha256": "05f971eff90e6059848fa247b230898616c8763cd7d5b3ff814a5fc6c655c8b9",
+      "status": "unsupported-or-unknown",
+      "sourceUrl": "https://github.com/akheron/jansson/blob/851a2145e3256f2e67e5dfe24b0e456bf198b741/src/memory.c#L55"
+    },
+    {
+      "id": "JPC-07",
+      "group": "allocator-contract",
+      "revision": "851a2145e3256f2e67e5dfe24b0e456bf198b741",
+      "file": "src/memory.c",
+      "line": 71,
+      "function": "jsonp_strndup",
+      "rule": "rules.cwe-119-memcpy-no-bounds",
+      "rootBuffer": "new_str",
+      "missingEvidence": [
+        "'new_str' is a pointer, so it has no intrinsic capacity"
+      ],
+      "sink": "memcpy(new_str, str, len);",
+      "evidenceSha256": "b40069ceb43b7c01df8fc8d36568ba5d76e0e1713bff5d8229fb462f7db4cf5a",
+      "status": "unsupported-or-unknown",
+      "sourceUrl": "https://github.com/akheron/jansson/blob/851a2145e3256f2e67e5dfe24b0e456bf198b741/src/memory.c#L71"
+    },
+    {
+      "id": "JPC-08",
+      "group": "allocator-contract",
+      "revision": "851a2145e3256f2e67e5dfe24b0e456bf198b741",
+      "file": "src/memory.c",
+      "line": 71,
+      "function": "jsonp_strndup",
+      "rule": "rules.cwe-125-memcpy-src-unbounded",
+      "rootBuffer": "new_str",
+      "missingEvidence": [
+        "'new_str' is a pointer, so it has no intrinsic capacity"
+      ],
+      "sink": "memcpy(new_str, str, len);",
+      "evidenceSha256": "fb3c6dd51c7051a8ef12f612ae760e424aeecf0d03f45458c80ec15cca8eecfe",
+      "status": "unsupported-or-unknown",
+      "sourceUrl": "https://github.com/akheron/jansson/blob/851a2145e3256f2e67e5dfe24b0e456bf198b741/src/memory.c#L71"
+    },
+    {
+      "id": "JPC-09",
+      "group": "growable-buffer",
+      "revision": "851a2145e3256f2e67e5dfe24b0e456bf198b741",
+      "file": "src/strbuffer.c",
+      "line": 81,
+      "function": "strbuffer_append_bytes",
+      "rule": "rules.cwe-119-memcpy-no-bounds",
+      "rootBuffer": "strbuff",
+      "missingEvidence": [
+        "'strbuffer_t.value' is a pointer, so it has no intrinsic capacity"
+      ],
+      "sink": "memcpy(strbuff->value + strbuff->length, data, size);",
+      "evidenceSha256": "0208e547571f28a61c0556966ea9a9cd25089b68d6a4bf33b038f82010a29145",
+      "status": "unsupported-or-unknown",
+      "sourceUrl": "https://github.com/akheron/jansson/blob/851a2145e3256f2e67e5dfe24b0e456bf198b741/src/strbuffer.c#L81"
+    },
+    {
+      "id": "JPC-10",
+      "group": "growable-buffer",
+      "revision": "851a2145e3256f2e67e5dfe24b0e456bf198b741",
+      "file": "src/strbuffer.c",
+      "line": 81,
+      "function": "strbuffer_append_bytes",
+      "rule": "rules.cwe-125-memcpy-src-unbounded",
+      "rootBuffer": "strbuff",
+      "missingEvidence": [
+        "'strbuffer_t.value' is a pointer, so it has no intrinsic capacity"
+      ],
+      "sink": "memcpy(strbuff->value + strbuff->length, data, size);",
+      "evidenceSha256": "99104eae205ac84d80ec205b08135190ad11d7966a22268dfee9193b606cf9e9",
+      "status": "unsupported-or-unknown",
+      "sourceUrl": "https://github.com/akheron/jansson/blob/851a2145e3256f2e67e5dfe24b0e456bf198b741/src/strbuffer.c#L81"
+    },
+    {
+      "id": "JPC-11",
+      "group": "dtoa-cursor",
+      "revision": "851a2145e3256f2e67e5dfe24b0e456bf198b741",
+      "file": "src/strconv.c",
+      "line": 123,
+      "function": "jsonp_dtostr",
+      "rule": "rules.cwe-787-memset-overflow",
+      "rootBuffer": "p",
+      "missingEvidence": [
+        "'p' is a pointer, so it has no intrinsic capacity"
+      ],
+      "sink": "memset(p, '0', decpt - vdigits_start);",
+      "evidenceSha256": "78953f21f5016f9ab8074c9547fd8b260d02cdab173859700d5c875fbd56589e",
+      "status": "unsupported-or-unknown",
+      "sourceUrl": "https://github.com/akheron/jansson/blob/851a2145e3256f2e67e5dfe24b0e456bf198b741/src/strconv.c#L123"
+    },
+    {
+      "id": "JPC-12",
+      "group": "dtoa-cursor",
+      "revision": "851a2145e3256f2e67e5dfe24b0e456bf198b741",
+      "file": "src/strconv.c",
+      "line": 126,
+      "function": "jsonp_dtostr",
+      "rule": "rules.cwe-787-memset-overflow",
+      "rootBuffer": "p",
+      "missingEvidence": [
+        "'p' is a pointer, so it has no intrinsic capacity"
+      ],
+      "sink": "memset(p, '0', 0 - decpt);",
+      "evidenceSha256": "97117c84c6dbfe500a78638adba174ad4e5b2458ea3890b278d8735bf7877b27",
+      "status": "unsupported-or-unknown",
+      "sourceUrl": "https://github.com/akheron/jansson/blob/851a2145e3256f2e67e5dfe24b0e456bf198b741/src/strconv.c#L126"
+    },
+    {
+      "id": "JPC-13",
+      "group": "dtoa-cursor",
+      "revision": "851a2145e3256f2e67e5dfe24b0e456bf198b741",
+      "file": "src/strconv.c",
+      "line": 129,
+      "function": "jsonp_dtostr",
+      "rule": "rules.cwe-787-memset-overflow",
+      "rootBuffer": "p",
+      "missingEvidence": [
+        "'p' is a pointer, so it has no intrinsic capacity"
+      ],
+      "sink": "memset(p, '0', 0 - vdigits_start);",
+      "evidenceSha256": "a0617ac2252354c7f631d16b21bd72e42932c05510633e06531df97713c1e8ba",
+      "status": "unsupported-or-unknown",
+      "sourceUrl": "https://github.com/akheron/jansson/blob/851a2145e3256f2e67e5dfe24b0e456bf198b741/src/strconv.c#L129"
+    },
+    {
+      "id": "JPC-14",
+      "group": "dtoa-cursor",
+      "revision": "851a2145e3256f2e67e5dfe24b0e456bf198b741",
+      "file": "src/strconv.c",
+      "line": 147,
+      "function": "jsonp_dtostr",
+      "rule": "rules.cwe-787-memset-overflow",
+      "rootBuffer": "p",
+      "missingEvidence": [
+        "'p' is a pointer, so it has no intrinsic capacity"
+      ],
+      "sink": "memset(p, '0', decpt - digits_len);",
+      "evidenceSha256": "56df3691ebee144a7b5e28f63fa7962ea406a73f0bff8de91a2341328521513b",
+      "status": "unsupported-or-unknown",
+      "sourceUrl": "https://github.com/akheron/jansson/blob/851a2145e3256f2e67e5dfe24b0e456bf198b741/src/strconv.c#L147"
+    },
+    {
+      "id": "JPC-15",
+      "group": "dtoa-cursor",
+      "revision": "851a2145e3256f2e67e5dfe24b0e456bf198b741",
+      "file": "src/strconv.c",
+      "line": 150,
+      "function": "jsonp_dtostr",
+      "rule": "rules.cwe-787-memset-overflow",
+      "rootBuffer": "p",
+      "missingEvidence": [
+        "'p' is a pointer, so it has no intrinsic capacity"
+      ],
+      "sink": "memset(p, '0', vdigits_end - decpt);",
+      "evidenceSha256": "96e1db14a56a1983ba20d589a38cf955ddbd4e6f89674f90626b894bce611930",
+      "status": "unsupported-or-unknown",
+      "sourceUrl": "https://github.com/akheron/jansson/blob/851a2145e3256f2e67e5dfe24b0e456bf198b741/src/strconv.c#L150"
+    },
+    {
+      "id": "JPC-16",
+      "group": "dtoa-cursor",
+      "revision": "851a2145e3256f2e67e5dfe24b0e456bf198b741",
+      "file": "src/strconv.c",
+      "line": 153,
+      "function": "jsonp_dtostr",
+      "rule": "rules.cwe-787-memset-overflow",
+      "rootBuffer": "p",
+      "missingEvidence": [
+        "'p' is a pointer, so it has no intrinsic capacity"
+      ],
+      "sink": "memset(p, '0', vdigits_end - digits_len);",
+      "evidenceSha256": "02b4b70dfa287bd2f5d2a2f4ec5b32b36c9aad39a6806b258564462c0453f003",
+      "status": "unsupported-or-unknown",
+      "sourceUrl": "https://github.com/akheron/jansson/blob/851a2145e3256f2e67e5dfe24b0e456bf198b741/src/strconv.c#L153"
+    },
+    {
+      "id": "JPC-17",
+      "group": "dtoa-cursor",
+      "revision": "851a2145e3256f2e67e5dfe24b0e456bf198b741",
+      "file": "src/strconv.c",
+      "line": 162,
+      "function": "jsonp_dtostr",
+      "rule": "rules.cwe-119-sprintf-unsafe",
+      "rootBuffer": "exp_len",
+      "missingEvidence": [
+        "'p' is a pointer, so it has no intrinsic capacity"
+      ],
+      "sink": "exp_len = sprintf(p, \"%d\", exp);",
+      "evidenceSha256": "069b30ea85bc4585bc97ff9d7ae7ebe2d992b34b8c623a36c59526df68ba8f76",
+      "status": "unsupported-or-unknown",
+      "sourceUrl": "https://github.com/akheron/jansson/blob/851a2145e3256f2e67e5dfe24b0e456bf198b741/src/strconv.c#L162"
+    },
+    {
+      "id": "JPC-18",
+      "group": "snprintf-cursor",
+      "revision": "851a2145e3256f2e67e5dfe24b0e456bf198b741",
+      "file": "src/strconv.c",
+      "line": 230,
+      "function": "jsonp_dtostr",
+      "rule": "rules.cwe-125-memmove-unbounded",
+      "rootBuffer": "start",
+      "missingEvidence": [
+        "'start' is a pointer, so it has no intrinsic capacity"
+      ],
+      "sink": "memmove(start, end, length - (size_t)(end - buffer));",
+      "evidenceSha256": "e16dc41c28574c635830e75c17e6dfa29ba41894fa0aa2a2e73daef15ee29d51",
+      "status": "unsupported-or-unknown",
+      "sourceUrl": "https://github.com/akheron/jansson/blob/851a2145e3256f2e67e5dfe24b0e456bf198b741/src/strconv.c#L230"
+    },
+    {
+      "id": "JPC-19",
+      "group": "array-invariant",
+      "revision": "851a2145e3256f2e67e5dfe24b0e456bf198b741",
+      "file": "src/value.c",
+      "line": 504,
+      "function": "array_move",
+      "rule": "rules.cwe-125-memmove-unbounded",
+      "rootBuffer": "array",
+      "missingEvidence": [
+        "'json_array_t.table' is a pointer, so it has no intrinsic capacity"
+      ],
+      "sink": "memmove(&array->table[dest], &array->table[src], count * sizeof(json_t *));",
+      "evidenceSha256": "16c6d021a5cf6cc94a81bea2e36d707367e3836e4eb7f57551bd854a538c5677",
+      "status": "unsupported-or-unknown",
+      "sourceUrl": "https://github.com/akheron/jansson/blob/851a2145e3256f2e67e5dfe24b0e456bf198b741/src/value.c#L504"
+    }
+  ],
+  "currentImplementationEvidence": [
+    "src/contextLookup.ts:203-205 accepts declaration proposals only; allocation/guard/caller kinds are rejected.",
+    "src/contextLookup.ts:340-343 requires production resolveCapacity to yield a numeric capacity.",
+    "src/workspaceContext.ts:139-168 falls back to callers only for a bare actual parameter, not members or local cursor aliases.",
+    "src/callerCapacity.ts:161-201 returns numeric minimum caller capacity; safety requires all arguments resolved and internal linkage.",
+    "src/functionSummaries.ts:8-15,17-42 retains guards/aliases but has no returned allocation-size contract; mutable indirect allocator is not built-in malloc/calloc."
+  ],
+  "nextExperiment": {
+    "scope": "Offline guard-retrieval pilot for jsonp_dtostr, without runtime verdict changes.",
+    "change": "Add an explicit retrieved_unverified guard-candidate path for source-linked same-function dominating rejection checks; first fixture is src/strconv.c:101-112 with alias p=buffer at 114. Keep this separate from ResolvedCapacityFact because size is not proven actual capacity.",
+    "tests": [
+      "Correct pinned guard and alias are retrievable with source hash and location; outcome remains unresolved until symbolic capacity and cursor obligations are independently proved.",
+      "Reject a guard from the alternative jsonp_dtostr definition or a stale revision.",
+      "Guard-only or nearby size-field evidence must never create byteCapacity, fact_verified, or bounded-safety-evidenced."
+    ],
+    "successCriterion": "Verified retrieval provenance and preserved abstention, not number of alerts resolved."
+  },
+  "limitations": [
+    "Historical v53-post12 observations only; not a fresh scan or evidence that current master still emits each abstention.",
+    "Source read with git show at exact recorded revision; generated untracked build artifacts in source checkout were not used.",
+    "All 19 remain unsupported-or-unknown for automated resolution in this pilot; potential denotes inspectable evidence only, not vulnerability/safety labels.",
+    "No executable proof, dynamic test, build configuration coverage, source-readable-range proof or independent human adjudication performed."
+  ]
+}

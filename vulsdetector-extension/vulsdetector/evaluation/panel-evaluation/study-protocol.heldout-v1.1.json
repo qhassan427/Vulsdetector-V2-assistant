@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 2,
+  "protocolVersion": "panel-heldout-provisional-v1.1",
+  "supersedes": "evaluation/panel-evaluation/study-protocol.json (v1)",
+  "status": "provisional_pre_calibration_pending_human_calibration",
+  "generatedAt": "2026-12-01T10:45:00.000Z",
+  "samplingSeed": 20261127,
+  "calibrationGatePolicy": "No calibration-informed edits, model verdicts, detector tuning, final ranking, or final scoring are permitted on held-out materials until human reviewers finish calibration_pilot (CAL-01..CAL-25) and lock final protocol parameters.",
+  "plannedAllocationFromV1": {
+    "targetTotal": 185,
+    "plannedRange": "150-200",
+    "perRepoCapPlan": {
+      "libsdl-org/SDL_image": 25,
+      "libsdl-org/SDL_ttf": 25,
+      "recastnavigation/recastnavigation": 25,
+      "zeromq/czmq": 25,
+      "yaml/libyaml": 22,
+      "jedisct1/libsodium": 25,
+      "kuba--/zip": 20,
+      "PJK/libcbor": 18
+    }
+  },
+  "realizedProvisionalAllocation": {
+    "realizedTotal": 163,
+    "withinPlannedRange150to200": true,
+    "totalShortfallVs185": 22,
+    "perRepoRealized": {
+      "libsdl-org/SDL_image": 17,
+      "libsdl-org/SDL_ttf": 13,
+      "recastnavigation/recastnavigation": 25,
+      "zeromq/czmq": 25,
+      "yaml/libyaml": 22,
+      "jedisct1/libsodium": 25,
+      "kuba--/zip": 20,
+      "PJK/libcbor": 16
+    },
+    "unavoidableProtocolAdjustmentsAndReasons": [
+      {
+        "repository": "libsdl-org/SDL_image",
+        "plannedQuota": 25,
+        "availableLevel2Families": 17,
+        "realized": 17,
+        "shortfall": 8,
+        "reason": "5 raw findings in src/stb_image.h were unsupported CWEs; the remaining 54 supported alerts across 9 files collapsed via 3 paired memcpy rules to 51 L1 sites and under strict Level-2 (file, enclosingFunction, propertyPack) deduplication to 17 unique families (repeated unrolled decoder writes inside IMG_SaveAVIF_IO_libavif, AnimationEncoder_AddFrame, IMG_LoadLBM_IO, do_layer_surface, unescape_inplace, tjei_huff_expand). All 17 unique families are preserved (note: 2 families in src/tiny_jpeg.h originate from an embedded public-domain single-header JPEG encoder maintained in src/). Missing SDL3 SDK prevents CMake compile_commands.json."
+      },
+      {
+        "repository": "libsdl-org/SDL_ttf",
+        "plannedQuota": 25,
+        "availableLevel2Families": 13,
+        "realized": 13,
+        "shortfall": 12,
+        "reason": "59 supported alerts across 5 C files collapsed to 54 L1 sites and under strict Level-2 (file, enclosingFunction, propertyPack) deduplication to 13 unique families (dense call/draw loops inside CreateDrawSequence across gl/gpu/renderer textengines, TTF_DrawRendererText, and Load_Glyph). Additionally Cppcheck timed out on 1 batch (45-60s cap) and missing SDL3 SDK blocked CMake compile_commands.json."
+      },
+      {
+        "repository": "PJK/libcbor",
+        "plannedQuota": 18,
+        "availableLevel2Families": 16,
+        "realized": 16,
+        "shortfall": 2,
+        "reason": "Out of 38 raw hits, 4 were unsupported CWEs and 2 resided in excluded oss-fuzz/cbor_load_fuzzer.cc; the 32 scoped supported hits collapsed by paired memcpy rules to 18 L1 sites and via shared enclosing functions (cbor_copy_definite, cbor_array_push) to 16 unique Level-2 families."
+      },
+      {
+        "repository": "yaml/libyaml",
+        "plannedQuota": 22,
+        "availableLevel2Families": 35,
+        "realized": 22,
+        "shortfall": 0,
+        "reason": "Fulfilled 22/22 after normalizing the YAML_DECLARE(type) export macro wrapper cleanly when extracting C function identifiers (which previously collapsed 26 distinct exported functions across src/api.c and src/reader.c under a single pseudo-name YAML_DECLARE, leaving only 23 families; normalizing YAML_DECLARE reveals 35 genuine unique families)."
+      }
+    ],
+    "postCalibrationTopUpNote": "Preserves the exact predeclared per-repo caps and strict Level-2 deduplication across the original 8 repositories (yielding 163 alerts within the predeclared 150-200 range). Reallocating the 22 shortfall slots across the 5 surplus repos or drawing from reserve libcheck/check (15 L2 families) is intentionally deferred until after human calibration review."
+  },
+  "crossSplitAndUpstreamAudit": {
+    "calibrationReposExcluded": [
+      "westes/flex",
+      "simdjson/simdjson"
+    ],
+    "reserveComparatorIsolated": [
+      "libical/libical"
+    ],
+    "expansionReserveUntapped": [
+      "libcheck/check"
+    ],
+    "verifiedDistinctUpstreamNeighbors": [
+      "zeromq/czmq vs historical zeromq/libzmq (separate C-binding project/codebase; 0 shared files or lines)",
+      "jedisct1/libsodium vs historical jedisct1/pure-ftpd (same author, separate cryptographic library; 0 shared files or lines)",
+      "libsdl-org/SDL_image unpopulated .gitmodules under external/* (excluded cleanly by directory filter; 0 files scanned under external/)"
+    ]
+  }
+}

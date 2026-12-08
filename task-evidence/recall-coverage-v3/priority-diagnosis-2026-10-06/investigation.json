@@ -1,0 +1,449 @@
+{
+  "schemaVersion": 1,
+  "status": "not-accepted",
+  "scope": "development-only",
+  "finalOutcomesOpened": false,
+  "rulesSha256": "b91a254b1308bd3b5bd1c5b79e88ffebfe28d5f9bded91ec3913bfc34ff214d8",
+  "baselineRulesSha256": "48b3decfb696eca97b7510ef556ad012d22a3653eb72cf7d9d4ab0aea2458669",
+  "campaignSummarySha256": "776a1accc8e96c32cde842ab86a298ece38c5db05bfd40bd94ec20a6af5028b4",
+  "comparisons": {
+    "raw-rule-change": {
+      "vulnerableCases": 5,
+      "safeCases": 5,
+      "baselineOriginHits": 0,
+      "candidateOriginHits": 1,
+      "baselineOriginRecall": 0,
+      "candidateOriginRecall": 0.2,
+      "originRecallDeltaPercentagePoints": 20,
+      "baselineFalseAlarmRate": 0,
+      "candidateFalseAlarmRate": 0,
+      "projects": [
+        {
+          "project": "uriparser/uriparser",
+          "vulnerableCases": 2,
+          "safeCases": 2,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        },
+        {
+          "project": "zeux/pugixml",
+          "vulnerableCases": 1,
+          "safeCases": 1,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        },
+        {
+          "project": "zlib-ng/minizip-ng",
+          "vulnerableCases": 2,
+          "safeCases": 2,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 1
+        }
+      ]
+    },
+    "recovery-only": {
+      "vulnerableCases": 5,
+      "safeCases": 5,
+      "baselineOriginHits": 0,
+      "candidateOriginHits": 0,
+      "baselineOriginRecall": 0,
+      "candidateOriginRecall": 0,
+      "originRecallDeltaPercentagePoints": 0,
+      "baselineFalseAlarmRate": 0,
+      "candidateFalseAlarmRate": 0,
+      "projects": [
+        {
+          "project": "uriparser/uriparser",
+          "vulnerableCases": 2,
+          "safeCases": 2,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        },
+        {
+          "project": "zeux/pugixml",
+          "vulnerableCases": 1,
+          "safeCases": 1,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        },
+        {
+          "project": "zlib-ng/minizip-ng",
+          "vulnerableCases": 2,
+          "safeCases": 2,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        }
+      ]
+    },
+    "structural-only": {
+      "vulnerableCases": 5,
+      "safeCases": 5,
+      "baselineOriginHits": 0,
+      "candidateOriginHits": 0,
+      "baselineOriginRecall": 0,
+      "candidateOriginRecall": 0,
+      "originRecallDeltaPercentagePoints": 0,
+      "baselineFalseAlarmRate": 0,
+      "candidateFalseAlarmRate": 0,
+      "projects": [
+        {
+          "project": "uriparser/uriparser",
+          "vulnerableCases": 2,
+          "safeCases": 2,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        },
+        {
+          "project": "zeux/pugixml",
+          "vulnerableCases": 1,
+          "safeCases": 1,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        },
+        {
+          "project": "zlib-ng/minizip-ng",
+          "vulnerableCases": 2,
+          "safeCases": 2,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        }
+      ]
+    },
+    "candidate-recovery": {
+      "vulnerableCases": 5,
+      "safeCases": 5,
+      "baselineOriginHits": 0,
+      "candidateOriginHits": 1,
+      "baselineOriginRecall": 0,
+      "candidateOriginRecall": 0.2,
+      "originRecallDeltaPercentagePoints": 20,
+      "baselineFalseAlarmRate": 0,
+      "candidateFalseAlarmRate": 0,
+      "projects": [
+        {
+          "project": "uriparser/uriparser",
+          "vulnerableCases": 2,
+          "safeCases": 2,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        },
+        {
+          "project": "zeux/pugixml",
+          "vulnerableCases": 1,
+          "safeCases": 1,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        },
+        {
+          "project": "zlib-ng/minizip-ng",
+          "vulnerableCases": 2,
+          "safeCases": 2,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 1
+        }
+      ]
+    },
+    "combined": {
+      "vulnerableCases": 5,
+      "safeCases": 5,
+      "baselineOriginHits": 0,
+      "candidateOriginHits": 1,
+      "baselineOriginRecall": 0,
+      "candidateOriginRecall": 0.2,
+      "originRecallDeltaPercentagePoints": 20,
+      "baselineFalseAlarmRate": 0,
+      "candidateFalseAlarmRate": 0,
+      "projects": [
+        {
+          "project": "uriparser/uriparser",
+          "vulnerableCases": 2,
+          "safeCases": 2,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        },
+        {
+          "project": "zeux/pugixml",
+          "vulnerableCases": 1,
+          "safeCases": 1,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        },
+        {
+          "project": "zlib-ng/minizip-ng",
+          "vulnerableCases": 2,
+          "safeCases": 2,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 1
+        }
+      ]
+    }
+  },
+  "tests": [
+    {
+      "test": "rule_strlen_last_read_test",
+      "exitCode": 0,
+      "durationMs": 10954
+    },
+    {
+      "test": "rule_recall_regression_test",
+      "exitCode": 0,
+      "durationMs": 10803
+    },
+    {
+      "test": "rule_source_offset_test",
+      "exitCode": 0,
+      "durationMs": 11006
+    },
+    {
+      "test": "corpus_test",
+      "exitCode": 0,
+      "durationMs": 80250
+    },
+    {
+      "test": "adjudication_test",
+      "exitCode": 0,
+      "durationMs": 263
+    },
+    {
+      "test": "evidence_contract_test",
+      "exitCode": 0,
+      "durationMs": 306
+    },
+    {
+      "test": "soundness_audit",
+      "exitCode": 0,
+      "durationMs": 1970
+    }
+  ],
+  "buildReview": {
+    "manifestSha256": "bae5adfe3072356f01b8f2ef42cd71ee55ed10c037da9f1a153b7dd84fe6d32c",
+    "originalFiles": 20448,
+    "dependencyHashes": 2576,
+    "freshSyntax": [
+      {
+        "id": "wabt-ref-resolution-vulnerable-cmake-release",
+        "exitCode": 0,
+        "compiler": "C:\\msys64\\ucrt64\\bin\\clang++.exe",
+        "arguments": [
+          "-D_POSIX_C_SOURCE=200809L",
+          "-D__STDC_FORMAT_MACROS=1",
+          "-D__STDC_LIMIT_MACROS=1",
+          "-IC:/Users/sfaiq/.codex/worktrees/recall-coverage-sol/FYP/vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/snapshots/wabt/cd490a12d331a04478482bd71425970d9d936e45/include",
+          "-ID:/FYP/task-evidence/recall-coverage-v3/priority-build-2026-10-06/builds/cd490a12d331a04478482bd71425970d9d936e45/include",
+          "-Wold-style-cast",
+          "-fno-exceptions",
+          "-O3",
+          "-DNDEBUG",
+          "-std=c++20",
+          "-Wall",
+          "-Wextra",
+          "-Wno-unused-parameter",
+          "-Wpointer-arith",
+          "-Wuninitialized",
+          "-Wimplicit-fallthrough",
+          "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\cd490a12d331a04478482bd71425970d9d936e45\\src\\wast-parser.cc",
+          "-fsyntax-only"
+        ],
+        "cwd": "D:/FYP/task-evidence/recall-coverage-v3/priority-build-2026-10-06/builds/cd490a12d331a04478482bd71425970d9d936e45"
+      },
+      {
+        "id": "wabt-reloc-vulnerable-cmake-release",
+        "exitCode": 0,
+        "compiler": "C:\\msys64\\ucrt64\\bin\\clang++.exe",
+        "arguments": [
+          "-D_POSIX_C_SOURCE=200809L",
+          "-D__STDC_FORMAT_MACROS=1",
+          "-D__STDC_LIMIT_MACROS=1",
+          "-IC:/Users/sfaiq/.codex/worktrees/recall-coverage-sol/FYP/vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/snapshots/wabt/5d0a3a7b6a9ab1c846275db74d09855011fb5e36/include",
+          "-ID:/FYP/task-evidence/recall-coverage-v3/priority-build-2026-10-06/builds/5d0a3a7b6a9ab1c846275db74d09855011fb5e36-owner-tools/include",
+          "-Wold-style-cast",
+          "-fno-exceptions",
+          "-O3",
+          "-DNDEBUG",
+          "-std=c++20",
+          "-Wall",
+          "-Wextra",
+          "-Wno-unused-parameter",
+          "-Wpointer-arith",
+          "-Wuninitialized",
+          "-Wimplicit-fallthrough",
+          "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\5d0a3a7b6a9ab1c846275db74d09855011fb5e36\\src\\binary-reader-objdump.cc",
+          "-fsyntax-only"
+        ],
+        "cwd": "D:/FYP/task-evidence/recall-coverage-v3/priority-build-2026-10-06/builds/5d0a3a7b6a9ab1c846275db74d09855011fb5e36-owner-tools"
+      }
+    ],
+    "readyContexts": 10,
+    "totalContexts": 12,
+    "admitted": false,
+    "fullAstParsingVerified": false,
+    "productStructuralReadinessVerified": false
+  },
+  "diagnoses": [
+    {
+      "id": "uriparser-34402-vulnerable",
+      "project": "uriparser/uriparser",
+      "revision": "a532d840260072ef6b13c39e3e391240ceacfb52",
+      "sourceSha256": "acfbf0c52d8ebbbe3fbc758074a923da6f668bcb393b61cd3f8b60e0fff80bf1",
+      "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c",
+      "label": "vulnerable",
+      "cwe": "CWE-190",
+      "originRegions": [
+        {
+          "startLine": 221,
+          "endLine": 230
+        }
+      ],
+      "functionRegions": [
+        {
+          "startLine": 202,
+          "endLine": 281
+        }
+      ],
+      "cause": "Narrowing strlen to int happens before the bounds check. Raw Semgrep partially parses macros; preprocessing recovery also fails on system-header inline assembler. The structural model does not detect this narrowing/overflow origin.",
+      "next": "Track strlen ranges, narrowing casts and multiplication in the actual configured integer widths."
+    },
+    {
+      "id": "uriparser-34403-vulnerable",
+      "project": "uriparser/uriparser",
+      "revision": "a532d840260072ef6b13c39e3e391240ceacfb52",
+      "sourceSha256": "acfbf0c52d8ebbbe3fbc758074a923da6f668bcb393b61cd3f8b60e0fff80bf1",
+      "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c",
+      "label": "vulnerable",
+      "cwe": "CWE-190",
+      "originRegions": [
+        {
+          "startLine": 180,
+          "endLine": 183
+        }
+      ],
+      "functionRegions": [
+        {
+          "startLine": 160,
+          "endLine": 198
+        }
+      ],
+      "cause": "The returned required length is incremented without proving space remains. This shares the macro-heavy TU above; structural analysis does not transfer the callee range through the increment and member allocator.",
+      "next": "Add bounded callee summaries and checked addition before allocation; preserve unknown for unresolved calls."
+    },
+    {
+      "id": "minizip-path-resolve-vulnerable",
+      "project": "zlib-ng/minizip-ng",
+      "revision": "97d8e65dc839362cb55c65b3ae71caf15e55c4bb",
+      "sourceSha256": "90ccbc67dcf8b8c37c22524758193494b9fc6067283ff3c81837a7197324daec",
+      "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\97d8e65dc839362cb55c65b3ae71caf15e55c4bb\\mz_os.c",
+      "label": "vulnerable",
+      "cwe": "CWE-125",
+      "originRegions": [
+        {
+          "startLine": 176,
+          "endLine": 188
+        }
+      ],
+      "functionRegions": [
+        {
+          "startLine": 129,
+          "endLine": 211
+        }
+      ],
+      "cause": "Raw parsing succeeds. A backwards iterator can move before the output buffer; current structural analysis does not model the loop and pointer convergence.",
+      "next": "Track the base pointer, relative displacement, loop condition and every dereference; add safe stopping and stale-bound controls."
+    },
+    {
+      "id": "minizip-empty-path-vulnerable",
+      "project": "zlib-ng/minizip-ng",
+      "revision": "42b6b8997c3e5bf27ff299d263ffa18f6f765522",
+      "sourceSha256": "f54f7527890dcf9c6baab7edad343fc98c8cab8b2ccf307ec58e639489fc157c",
+      "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\42b6b8997c3e5bf27ff299d263ffa18f6f765522\\mz_os.c",
+      "label": "vulnerable",
+      "cwe": "CWE-125",
+      "originRegions": [
+        {
+          "startLine": 70,
+          "endLine": 71
+        }
+      ],
+      "functionRegions": [
+        {
+          "startLine": 69,
+          "endLine": 74
+        }
+      ],
+      "cause": "Raw parsing succeeds. A strlen-derived length can be zero, making the final-character index negative. The new advisory rule now reaches the reviewed origin.",
+      "next": "Implemented the bounded flow rule; use the range analyzer for mutated lengths and semantic guards."
+    },
+    {
+      "id": "pugixml-large-allocation-vulnerable",
+      "project": "zeux/pugixml",
+      "revision": "05fc589176abfb84b0e25a2e3ef907395d11cec1",
+      "sourceSha256": "e75e2adbd6bbca48a9e38aa0fb3964fb5e872532addd01e2bd088f52d45b1235",
+      "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\pugixml\\05fc589176abfb84b0e25a2e3ef907395d11cec1\\src\\pugixml.cpp",
+      "label": "vulnerable",
+      "cwe": "CWE-190",
+      "originRegions": [
+        {
+          "startLine": 2192,
+          "endLine": 2192
+        },
+        {
+          "startLine": 2197,
+          "endLine": 2200
+        },
+        {
+          "startLine": 4938,
+          "endLine": 4938
+        },
+        {
+          "startLine": 4942,
+          "endLine": 4942
+        },
+        {
+          "startLine": 5027,
+          "endLine": 5027
+        },
+        {
+          "startLine": 5035,
+          "endLine": 5035
+        },
+        {
+          "startLine": 5066,
+          "endLine": 5066
+        },
+        {
+          "startLine": 5069,
+          "endLine": 5069
+        }
+      ],
+      "functionRegions": [
+        {
+          "startLine": 2183,
+          "endLine": 2206
+        },
+        {
+          "startLine": 4926,
+          "endLine": 4953
+        },
+        {
+          "startLine": 4994,
+          "endLine": 5046
+        },
+        {
+          "startLine": 5048,
+          "endLine": 5082
+        }
+      ],
+      "cause": "Raw C++ parsing fails. The required 32-bit wchar configuration cannot provide a usable Clang C++ profile here. Namespace/method mapping and allocation arithmetic remain unsupported. GCC -m32 syntax success elsewhere is not proof of a complete Clang target or link environment.",
+      "next": "Provide a genuine 32-bit C++ toolchain, preserve wchar/ABI settings, and model addition/multiplication in allocation sizes."
+    }
+  ],
+  "ui": {
+    "status": "not-completed",
+    "reason": "Physical Escape stopped the previous desktop test; native testing was not resumed during this backend continuation."
+  },
+  "knownLimits": [
+    "Guarded reads after length decrements can still be missed.",
+    "Semantic and ternary guards are outside the verified guard set.",
+    "Additional unscoped alerts in upstream files have not been independently adjudicated.",
+    "Corpus split minimums and final acceptance have not been met."
+  ]
+}

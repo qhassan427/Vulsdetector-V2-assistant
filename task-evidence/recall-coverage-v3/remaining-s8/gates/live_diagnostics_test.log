@@ -1,0 +1,36 @@
+
+default annotate mode
+  ok   default mode (no parameter) publishes bounded-safety as information
+  ok   default mode publishes unresolved as warning
+  ok   default mode publishes analysis-unavailable visibly
+
+supported violations
+  ok   a violation is an error, not a warning, in every mode
+
+refutations / bounded safety
+  ok   filter hides an alert with bounded-safety evidence
+  ok   annotate keeps it visible, as information rather than a warning
+  ok   off publishes it raw, with no verdict attached
+
+abstentions
+  ok   unresolved stays a warning and names review priority
+  ok   an open condition is carried to the editor
+  ok   analysis-unavailable is never mistaken for safe
+
+things that must never be hidden
+  ok   a finding with NO outcome is published, not swallowed
+  ok   a secret is never adjudicated and never filtered
+
+status line
+  ok   counts each outcome separately
+  ok   a refuted alert is still counted even though it is hidden by filter
+  ok   nothing at all reads as no findings
+
+transitions
+  ok   vulnerable -> bounded-safe -> vulnerable presentation updates cleanly
+
+end to end on a saved file
+  ok   a self-sizeof write is safety-supported, hidden by filter, and informational under annotate
+  ok   an unbounded strcpy into a local stays visible (unresolved)
+
+all live diagnostics tests passed (18 checks)

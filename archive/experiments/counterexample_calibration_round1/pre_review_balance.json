@@ -1,0 +1,46 @@
+{
+  "unique_decisive_development_records": 32,
+  "exact_duplicates_removed": 0,
+  "minimum_per_engine_label": 30,
+  "minimum_groups_per_engine_label": 8,
+  "strata": {
+    "semgrep:true_positive": {
+      "records": 10,
+      "repository_groups": 5,
+      "rules": 5,
+      "count_gate_passed": false,
+      "group_gate_passed": false
+    },
+    "semgrep:false_positive": {
+      "records": 18,
+      "repository_groups": 10,
+      "rules": 6,
+      "count_gate_passed": false,
+      "group_gate_passed": true
+    },
+    "cppcheck:true_positive": {
+      "records": 4,
+      "repository_groups": 4,
+      "rules": 3,
+      "count_gate_passed": false,
+      "group_gate_passed": false
+    },
+    "cppcheck:false_positive": {
+      "records": 0,
+      "repository_groups": 0,
+      "rules": 0,
+      "count_gate_passed": false,
+      "group_gate_passed": false
+    }
+  },
+  "held_out_group_overlap": [],
+  "held_out_content_overlap": 0,
+  "failed_strata": [
+    "semgrep:true_positive",
+    "semgrep:false_positive",
+    "cppcheck:true_positive",
+    "cppcheck:false_positive"
+  ],
+  "training_ready": false,
+  "decision": "Do not train yet; collect more gold records in the failed within-engine strata."
+}

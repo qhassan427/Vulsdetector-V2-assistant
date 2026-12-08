@@ -1,0 +1,39 @@
+
+parsing
+  ok   added lines become a range on the new side
+  ok   a deletion keeps the line it sits at, so warnings beside removed code still count
+  ok   a hunk with no count is a single line
+  ok   the a/ and b/ prefixes are stripped
+  ok   an empty diff parses to nothing rather than throwing
+  ok   a new file (--- /dev/null) is still attributed to its b/ path
+
+scope membership
+  ok   a finding inside a hunk is in scope
+  ok   a finding just outside is pulled in by the margin
+  ok   a finding well outside is not in scope
+  ok   a finding in an untouched file is not in scope
+  ok   a multi-line finding overlapping a hunk is in scope
+  ok   backslash paths match forward-slash ranges
+  ok   a leading ./ does not defeat the match
+  ok   margin 0 excludes what margin 3 included
+
+unavailable diff
+  ok   an unavailable diff puts NOTHING in scope and says why
+  ok   an empty diff is a real answer: a clean tree changes nothing
+
+counting
+  ok   counts only the findings inside the diff
+
+diagnostic scoping
+  ok   mode 'all' reports everything
+  ok   mode 'changed' drops a finding off the diff
+  ok   mode 'changed' keeps a finding on the diff
+  ok   a PROVEN violation is reported wherever it is
+  ok   with no diff available the mode cannot be honoured, so nothing is hidden
+  ok   an undefined scope also fails open
+
+real repository
+  ok   reads a real diff from this checkout
+  ok   a non-repository yields an unavailable scope, not an empty one
+
+all diff scope tests passed (25 checks)

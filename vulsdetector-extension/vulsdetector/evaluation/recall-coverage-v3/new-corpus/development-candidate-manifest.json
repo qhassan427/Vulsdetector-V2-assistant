@@ -1,0 +1,347 @@
+{
+  "schemaVersion": 1,
+  "status": "development-candidates-awaiting-independent-review-and-build-profiles",
+  "cases": [
+    {
+      "id": "uriparser-34402-vulnerable",
+      "project": "uriparser/uriparser",
+      "revision": "a532d840260072ef6b13c39e3e391240ceacfb52",
+      "sourceSha256": "acfbf0c52d8ebbbe3fbc758074a923da6f668bcb393b61cd3f8b60e0fff80bf1",
+      "file": "evaluation/recall-coverage-v3/new-corpus/snapshots/uriparser/a532d840260072ef6b13c39e3e391240ceacfb52/src/UriQuery.c",
+      "label": "vulnerable",
+      "cwe": "CWE-190",
+      "originRegions": [
+        {
+          "startLine": 221,
+          "endLine": 230
+        }
+      ],
+      "functionRegions": [
+        {
+          "startLine": 202,
+          "endLine": 281
+        }
+      ]
+    },
+    {
+      "id": "uriparser-34402-safe",
+      "project": "uriparser/uriparser",
+      "revision": "760ade2947415dbb100053cf793c2f96fe257386",
+      "sourceSha256": "ff4e506665120667291ef700ca21a4b2e00ec3df6550f17aeec8924e2130735d",
+      "file": "evaluation/recall-coverage-v3/new-corpus/snapshots/uriparser/760ade2947415dbb100053cf793c2f96fe257386/src/UriQuery.c",
+      "label": "safe",
+      "cwe": "CWE-190",
+      "originRegions": [
+        {
+          "startLine": 222,
+          "endLine": 231
+        }
+      ],
+      "functionRegions": [
+        {
+          "startLine": 203,
+          "endLine": 282
+        }
+      ]
+    },
+    {
+      "id": "uriparser-34403-vulnerable",
+      "project": "uriparser/uriparser",
+      "revision": "a532d840260072ef6b13c39e3e391240ceacfb52",
+      "sourceSha256": "acfbf0c52d8ebbbe3fbc758074a923da6f668bcb393b61cd3f8b60e0fff80bf1",
+      "file": "evaluation/recall-coverage-v3/new-corpus/snapshots/uriparser/a532d840260072ef6b13c39e3e391240ceacfb52/src/UriQuery.c",
+      "label": "vulnerable",
+      "cwe": "CWE-190",
+      "originRegions": [
+        {
+          "startLine": 180,
+          "endLine": 183
+        }
+      ],
+      "functionRegions": [
+        {
+          "startLine": 160,
+          "endLine": 198
+        }
+      ]
+    },
+    {
+      "id": "uriparser-34403-safe",
+      "project": "uriparser/uriparser",
+      "revision": "bb6b9b3f25fbafeb12dac68574d9f677b09880e3",
+      "sourceSha256": "b1a02bb911b196ba8e87fcbd3bb2648499b99a9f133f232835fcbb664185b05b",
+      "file": "evaluation/recall-coverage-v3/new-corpus/snapshots/uriparser/bb6b9b3f25fbafeb12dac68574d9f677b09880e3/src/UriQuery.c",
+      "label": "safe",
+      "cwe": "CWE-190",
+      "originRegions": [
+        {
+          "startLine": 180,
+          "endLine": 186
+        }
+      ],
+      "functionRegions": [
+        {
+          "startLine": 160,
+          "endLine": 201
+        }
+      ]
+    },
+    {
+      "id": "minizip-path-resolve-vulnerable",
+      "project": "zlib-ng/minizip-ng",
+      "revision": "97d8e65dc839362cb55c65b3ae71caf15e55c4bb",
+      "sourceSha256": "90ccbc67dcf8b8c37c22524758193494b9fc6067283ff3c81837a7197324daec",
+      "file": "evaluation/recall-coverage-v3/new-corpus/snapshots/minizip-ng/97d8e65dc839362cb55c65b3ae71caf15e55c4bb/mz_os.c",
+      "label": "vulnerable",
+      "cwe": "CWE-125",
+      "originRegions": [
+        {
+          "startLine": 176,
+          "endLine": 188
+        }
+      ],
+      "functionRegions": [
+        {
+          "startLine": 129,
+          "endLine": 211
+        }
+      ]
+    },
+    {
+      "id": "minizip-path-resolve-safe",
+      "project": "zlib-ng/minizip-ng",
+      "revision": "3920698d13681c35f2daf929c1c7f70f12d2ab13",
+      "sourceSha256": "f54f7527890dcf9c6baab7edad343fc98c8cab8b2ccf307ec58e639489fc157c",
+      "file": "evaluation/recall-coverage-v3/new-corpus/snapshots/minizip-ng/3920698d13681c35f2daf929c1c7f70f12d2ab13/mz_os.c",
+      "label": "safe",
+      "cwe": "CWE-125",
+      "originRegions": [
+        {
+          "startLine": 176,
+          "endLine": 188
+        }
+      ],
+      "functionRegions": [
+        {
+          "startLine": 129,
+          "endLine": 211
+        }
+      ]
+    },
+    {
+      "id": "minizip-empty-path-vulnerable",
+      "project": "zlib-ng/minizip-ng",
+      "revision": "42b6b8997c3e5bf27ff299d263ffa18f6f765522",
+      "sourceSha256": "f54f7527890dcf9c6baab7edad343fc98c8cab8b2ccf307ec58e639489fc157c",
+      "file": "evaluation/recall-coverage-v3/new-corpus/snapshots/minizip-ng/42b6b8997c3e5bf27ff299d263ffa18f6f765522/mz_os.c",
+      "label": "vulnerable",
+      "cwe": "CWE-125",
+      "originRegions": [
+        {
+          "startLine": 70,
+          "endLine": 71
+        }
+      ],
+      "functionRegions": [
+        {
+          "startLine": 69,
+          "endLine": 74
+        }
+      ]
+    },
+    {
+      "id": "minizip-empty-path-safe",
+      "project": "zlib-ng/minizip-ng",
+      "revision": "341760887456e78ed9b86b5b3008c3ddfbd96f97",
+      "sourceSha256": "3e067810f3af75774eef307ebb591d449885f56c84a86a9358c7ab851952a7cc",
+      "file": "evaluation/recall-coverage-v3/new-corpus/snapshots/minizip-ng/341760887456e78ed9b86b5b3008c3ddfbd96f97/mz_os.c",
+      "label": "safe",
+      "cwe": "CWE-125",
+      "originRegions": [
+        {
+          "startLine": 70,
+          "endLine": 71
+        }
+      ],
+      "functionRegions": [
+        {
+          "startLine": 69,
+          "endLine": 74
+        }
+      ]
+    },
+    {
+      "id": "pugixml-large-allocation-vulnerable",
+      "project": "zeux/pugixml",
+      "revision": "05fc589176abfb84b0e25a2e3ef907395d11cec1",
+      "sourceSha256": "e75e2adbd6bbca48a9e38aa0fb3964fb5e872532addd01e2bd088f52d45b1235",
+      "file": "evaluation/recall-coverage-v3/new-corpus/snapshots/pugixml/05fc589176abfb84b0e25a2e3ef907395d11cec1/src/pugixml.cpp",
+      "label": "vulnerable",
+      "cwe": "CWE-190",
+      "originRegions": [
+        {
+          "startLine": 2192,
+          "endLine": 2192
+        },
+        {
+          "startLine": 2197,
+          "endLine": 2200
+        },
+        {
+          "startLine": 4938,
+          "endLine": 4938
+        },
+        {
+          "startLine": 4942,
+          "endLine": 4942
+        },
+        {
+          "startLine": 5027,
+          "endLine": 5027
+        },
+        {
+          "startLine": 5035,
+          "endLine": 5035
+        },
+        {
+          "startLine": 5066,
+          "endLine": 5066
+        },
+        {
+          "startLine": 5069,
+          "endLine": 5069
+        }
+      ],
+      "functionRegions": [
+        {
+          "startLine": 2183,
+          "endLine": 2206
+        },
+        {
+          "startLine": 4926,
+          "endLine": 4953
+        },
+        {
+          "startLine": 4994,
+          "endLine": 5046
+        },
+        {
+          "startLine": 5048,
+          "endLine": 5082
+        }
+      ]
+    },
+    {
+      "id": "pugixml-large-allocation-safe",
+      "project": "zeux/pugixml",
+      "revision": "8b863f56ade659933bc4bfd3a65e3a3a368c92ea",
+      "sourceSha256": "ce9e127b5af6bdf7ff4ae2ec15b7e0e1bb225bf2a55e6fb345abe47a400e40e2",
+      "file": "evaluation/recall-coverage-v3/new-corpus/snapshots/pugixml/8b863f56ade659933bc4bfd3a65e3a3a368c92ea/src/pugixml.cpp",
+      "label": "safe",
+      "cwe": "CWE-190",
+      "originRegions": [
+        {
+          "startLine": 2190,
+          "endLine": 2193
+        },
+        {
+          "startLine": 2198,
+          "endLine": 2201
+        },
+        {
+          "startLine": 4937,
+          "endLine": 4940
+        },
+        {
+          "startLine": 4944,
+          "endLine": 4944
+        },
+        {
+          "startLine": 5027,
+          "endLine": 5030
+        },
+        {
+          "startLine": 5038,
+          "endLine": 5038
+        },
+        {
+          "startLine": 5067,
+          "endLine": 5070
+        },
+        {
+          "startLine": 5073,
+          "endLine": 5073
+        }
+      ],
+      "functionRegions": [
+        {
+          "startLine": 2183,
+          "endLine": 2207
+        },
+        {
+          "startLine": 4927,
+          "endLine": 4955
+        },
+        {
+          "startLine": 4996,
+          "endLine": 5049
+        },
+        {
+          "startLine": 5051,
+          "endLine": 5086
+        }
+      ]
+    }
+  ],
+  "splits": {
+    "development": {
+      "minimumVulnerable": 40,
+      "minimumSafe": 40,
+      "minimumProjects": 3
+    },
+    "validation": {
+      "minimumVulnerable": 20,
+      "minimumSafe": 20,
+      "minimumProjects": 2
+    },
+    "final": {
+      "minimumVulnerable": 40,
+      "minimumSafe": 40,
+      "minimumProjects": 3
+    }
+  },
+  "caseSplit": {
+    "uriparser-34402-vulnerable": "development",
+    "uriparser-34402-safe": "development",
+    "uriparser-34403-vulnerable": "development",
+    "uriparser-34403-safe": "development",
+    "minizip-path-resolve-vulnerable": "development",
+    "minizip-path-resolve-safe": "development",
+    "minizip-empty-path-vulnerable": "development",
+    "minizip-empty-path-safe": "development",
+    "pugixml-large-allocation-vulnerable": "development",
+    "pugixml-large-allocation-safe": "development"
+  },
+  "finalOutcomesOpened": false,
+  "historicalPartitionsRetuned": false,
+  "review": {
+    "independentReviewer": null,
+    "approvedCases": [],
+    "safeLabelScope": "named-defect-only; origin-scoped admission pending independent review and build receipts"
+  },
+  "counts": {
+    "proposedVulnerable": 5,
+    "proposedScopedSafe": 5,
+    "proposedProjects": 3,
+    "independentlyReviewedVulnerable": 0,
+    "independentlyReviewedWholeTuSafe": 0,
+    "measuredBaselineCases": 0
+  },
+  "provenance": {
+    "pairs": "sources/pairs.json",
+    "labels": "labels.md",
+    "buildProfiles": "sources/build-context.json",
+    "independentReview": "independent-review-checklist.md",
+    "historicalExclusion": "sources/historical-exclusion.json"
+  }
+}

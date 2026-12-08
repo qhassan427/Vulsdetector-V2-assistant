@@ -1,0 +1,944 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The VulsDetector Case</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+<style>
+:root {
+    --ground: #F2F5F5;
+    --surface: #FFFFFF;
+    --surface-sunk: #E9EEEF;
+    --ink: #16232A;
+    --ink-soft: #52656F;
+    --ink-faint: #7C8E97;
+    --rule: #D6DFE1;
+    --rule-strong: #B9C7CB;
+    --accent: #0F6E7E;
+    --accent-soft: #DCEBED;
+    --violation: #B3402B;
+    --violation-soft: #F6E3DE;
+    --safe: #2F6B47;
+    --safe-soft: #DFEDE4;
+    --undecided: #A0690F;
+    --undecided-soft: #F7EBD6;
+    --shadow: 0 1px 2px rgba(22, 35, 42, .06), 0 8px 24px -12px rgba(22, 35, 42, .18);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --ground: #0F1A1F;
+        --surface: #16232A;
+        --surface-sunk: #1C2C33;
+        --ink: #E4ECEE;
+        --ink-soft: #A3B5BC;
+        --ink-faint: #7F949C;
+        --rule: #27383F;
+        --rule-strong: #374C55;
+        --accent: #52B6C6;
+        --accent-soft: #17323A;
+        --violation: #E8846C;
+        --violation-soft: #33201B;
+        --safe: #74C393;
+        --safe-soft: #172C20;
+        --undecided: #E2AC4E;
+        --undecided-soft: #302512;
+        --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px -12px rgba(0, 0, 0, .6);
+    }
+}
+
+:root[data-theme="dark"] {
+    --ground: #0F1A1F;
+    --surface: #16232A;
+    --surface-sunk: #1C2C33;
+    --ink: #E4ECEE;
+    --ink-soft: #A3B5BC;
+    --ink-faint: #7F949C;
+    --rule: #27383F;
+    --rule-strong: #374C55;
+    --accent: #52B6C6;
+    --accent-soft: #17323A;
+    --violation: #E8846C;
+    --violation-soft: #33201B;
+    --safe: #74C393;
+    --safe-soft: #172C20;
+    --undecided: #E2AC4E;
+    --undecided-soft: #302512;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px -12px rgba(0, 0, 0, .6);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+}
+
+.page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px 120px;
+}
+
+/* ---------- masthead ---------- */
+
+.masthead {
+    padding: 72px 0 40px;
+    border-bottom: 2px solid var(--ink);
+}
+
+.eyebrow {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 12px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 20px;
+    font-weight: 500;
+}
+
+h1 {
+    font-family: Spectral, Georgia, serif;
+    font-size: clamp(38px, 6vw, 62px);
+    line-height: 1.06;
+    font-weight: 700;
+    letter-spacing: -.015em;
+    margin: 0 0 22px;
+    text-wrap: balance;
+    max-width: 17ch;
+}
+
+.standfirst {
+    font-family: Spectral, Georgia, serif;
+    font-size: clamp(19px, 2.3vw, 23px);
+    line-height: 1.5;
+    color: var(--ink-soft);
+    max-width: 60ch;
+    margin: 0;
+}
+
+.standfirst strong { color: var(--ink); font-weight: 600; }
+
+.meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    margin-top: 36px;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 12.5px;
+    color: var(--ink-faint);
+}
+
+.meta-strip span strong {
+    display: block;
+    color: var(--ink);
+    font-weight: 500;
+    font-size: 13.5px;
+    margin-top: 2px;
+}
+
+/* ---------- layout with rail ---------- */
+
+.body-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+}
+
+@media (min-width: 1000px) {
+    .body-grid {
+        grid-template-columns: 208px minmax(0, 1fr);
+        gap: 56px;
+        align-items: start;
+    }
+}
+
+.rail { display: none; }
+
+@media (min-width: 1000px) {
+    .rail {
+        display: block;
+        position: sticky;
+        top: 32px;
+        padding-top: 56px;
+    }
+    .rail ol {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+    .rail a {
+        display: grid;
+        grid-template-columns: 26px 1fr;
+        gap: 6px;
+        padding: 7px 8px 7px 0;
+        font-size: 13.5px;
+        line-height: 1.35;
+        color: var(--ink-soft);
+        text-decoration: none;
+        border-radius: 4px;
+        transition: color .15s;
+    }
+    .rail a:hover { color: var(--accent); }
+    .rail a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .rail .num {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 11px;
+        color: var(--ink-faint);
+        padding-top: 2px;
+    }
+}
+
+.spine { max-width: 68ch; padding-top: 56px; }
+
+/* ---------- sections ---------- */
+
+section { margin-bottom: 64px; scroll-margin-top: 24px; }
+
+h2 {
+    font-family: Spectral, Georgia, serif;
+    font-size: clamp(27px, 3.4vw, 34px);
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    margin: 0 0 6px;
+    text-wrap: balance;
+}
+
+.h2-num {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    letter-spacing: .12em;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.section-lede {
+    font-family: Spectral, Georgia, serif;
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0 0 24px;
+    font-style: italic;
+}
+
+h3 {
+    font-family: "IBM Plex Sans", sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -.005em;
+    margin: 32px 0 10px;
+}
+
+p { margin: 0 0 18px; }
+p:last-child { margin-bottom: 0; }
+
+.spine ul, .spine ol.prose-list {
+    margin: 0 0 20px;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+li { padding-left: 4px; }
+li::marker { color: var(--ink-faint); }
+
+code {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: .875em;
+    background: var(--surface-sunk);
+    padding: 1px 5px;
+    border-radius: 3px;
+    color: var(--ink);
+}
+
+strong { font-weight: 600; }
+
+a { color: var(--accent); }
+
+/* ---------- the verdict split (hero panel) ---------- */
+
+.verdict-panel {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 30px;
+    margin: 0 0 28px;
+    box-shadow: var(--shadow);
+}
+
+.verdict-panel .panel-title {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11.5px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0 0 20px;
+}
+
+.split-bar {
+    display: flex;
+    height: 40px;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    border: 1px solid var(--rule);
+}
+
+.split-bar div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--surface);
+}
+
+.seg-violation { background: var(--violation); }
+.seg-safe { background: var(--safe); }
+.seg-undecided { background: var(--undecided); }
+
+.verdict-legend {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 18px;
+}
+
+.vl {
+    border-top: 3px solid;
+    padding-top: 12px;
+}
+.vl.v { border-color: var(--violation); }
+.vl.s { border-color: var(--safe); }
+.vl.u { border-color: var(--undecided); }
+
+.vl .n {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 25px;
+    font-weight: 600;
+    letter-spacing: -.02em;
+    font-variant-numeric: tabular-nums;
+    display: block;
+    line-height: 1.1;
+}
+.vl.v .n { color: var(--violation); }
+.vl.s .n { color: var(--safe); }
+.vl.u .n { color: var(--undecided); }
+
+.vl .lbl {
+    font-size: 13.5px;
+    font-weight: 600;
+    display: block;
+    margin: 6px 0 4px;
+}
+
+.vl .desc {
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink-soft);
+}
+
+/* ---------- facet breakdown ---------- */
+
+.facets {
+    margin-top: 24px;
+    padding-top: 22px;
+    border-top: 1px solid var(--rule);
+}
+
+.facets .panel-title { margin-bottom: 16px; }
+
+.facet-row {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    gap: 14px;
+    align-items: baseline;
+    padding: 9px 0;
+    border-bottom: 1px dotted var(--rule);
+}
+.facet-row:last-child { border-bottom: none; }
+
+.facet-row .fn {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--undecided);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.facet-row .ft { font-size: 14px; line-height: 1.45; }
+.facet-row .ft b { font-weight: 600; }
+.facet-row .ft span { color: var(--ink-soft); display: block; font-size: 13px; }
+
+/* ---------- callout ---------- */
+
+.callout {
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    padding: 20px 24px;
+    margin: 26px 0;
+    border-radius: 0 5px 5px 0;
+}
+
+.callout .ct {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11.5px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 8px;
+    font-weight: 600;
+}
+
+.callout p { margin: 0 0 12px; font-size: 15.5px; line-height: 1.6; }
+.callout p:last-child { margin-bottom: 0; }
+
+.callout.warn {
+    background: var(--undecided-soft);
+    border-left-color: var(--undecided);
+}
+.callout.warn .ct { color: var(--undecided); }
+
+/* ---------- tables ---------- */
+
+.table-wrap {
+    overflow-x: auto;
+    margin: 22px 0;
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    background: var(--surface);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14.5px;
+}
+
+th {
+    text-align: left;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    font-weight: 500;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--rule-strong);
+    white-space: nowrap;
+}
+
+td {
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+    line-height: 1.5;
+}
+
+tbody tr:last-child td { border-bottom: none; }
+
+td.num {
+    font-family: "IBM Plex Mono", monospace;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+td.good { color: var(--safe); }
+td.bad { color: var(--violation); }
+td.mid { color: var(--undecided); }
+
+/* ---------- pipeline ---------- */
+
+.pipeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 26px 0;
+}
+
+.pstep {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    gap: 16px;
+    padding: 16px 18px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-bottom: none;
+    align-items: start;
+}
+.pstep:first-child { border-radius: 5px 5px 0 0; }
+.pstep:last-child { border-bottom: 1px solid var(--rule); border-radius: 0 0 5px 5px; }
+
+.pstep .pn {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--surface);
+    background: var(--accent);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+}
+
+.pstep .pt { font-size: 15px; font-weight: 600; margin-bottom: 3px; }
+.pstep .pd { font-size: 14px; color: var(--ink-soft); line-height: 1.5; }
+
+/* ---------- tried & failed ---------- */
+
+.attempt {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--rule);
+}
+.attempt:last-child { border-bottom: none; }
+
+.attempt .at {
+    font-size: 15px;
+    font-weight: 600;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.verdict-chip {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10.5px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.chip-killed { background: var(--violation-soft); color: var(--violation); }
+.chip-kept { background: var(--safe-soft); color: var(--safe); }
+.chip-null { background: var(--undecided-soft); color: var(--undecided); }
+
+.attempt .ad { font-size: 14px; color: var(--ink-soft); line-height: 1.5; }
+
+/* ---------- Q&A ---------- */
+
+.qa {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    padding: 20px 24px;
+    margin-bottom: 14px;
+}
+
+.qa .q {
+    font-family: Spectral, Georgia, serif;
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 10px;
+    line-height: 1.4;
+}
+
+.qa .a { font-size: 15px; line-height: 1.6; color: var(--ink-soft); margin: 0; }
+.qa .a strong { color: var(--ink); }
+
+/* ---------- closing ---------- */
+
+.closing {
+    border-top: 2px solid var(--ink);
+    padding-top: 32px;
+    margin-top: 72px;
+}
+
+.closing h2 { margin-bottom: 16px; }
+
+footer {
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    color: var(--ink-faint);
+    line-height: 1.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+
+
+<div class="page">
+
+<header class="masthead">
+    <p class="eyebrow">Final Year Project · Supervisor Briefing</p>
+    <h1>A static analyser that admits what it doesn't know</h1>
+    <p class="standfirst">VulsDetector reads C code and sorts security warnings into three outcomes: <strong>proved dangerous</strong>, <strong>proved safe</strong>, and <strong>honestly undecided</strong>. The third one is the point. Most tools guess; this one refuses to, and the refusals are labelled so a developer knows exactly what is missing.</p>
+    <div class="meta-strip">
+        <span>Scans<strong>C and C++</strong></span>
+        <span>Proves verdicts on<strong>C only</strong></span>
+        <span>Decides<strong>~15% of alerts</strong></span>
+        <span>Wrong "safe" verdicts vs. labels<strong>0</strong></span>
+        <span>Wrong verdicts vs. a human<strong>2 of 37</strong></span>
+    </div>
+</header>
+
+<div class="body-grid">
+
+<nav class="rail" aria-label="Contents">
+    <ol>
+        <li><a href="#s1"><span class="num">01</span><span>The problem</span></a></li>
+        <li><a href="#s2"><span class="num">02</span><span>The wrong turn</span></a></li>
+        <li><a href="#s3"><span class="num">03</span><span>The real insight</span></a></li>
+        <li><a href="#s4"><span class="num">04</span><span>How it works</span></a></li>
+        <li><a href="#s5"><span class="num">05</span><span>What makes it different</span></a></li>
+        <li><a href="#s6"><span class="num">06</span><span>What it actually does</span></a></li>
+        <li><a href="#s7"><span class="num">07</span><span>Proving it doesn't lie</span></a></li>
+        <li><a href="#s8"><span class="num">08</span><span>What failed</span></a></li>
+        <li><a href="#s9"><span class="num">09</span><span>The newest work</span></a></li>
+        <li><a href="#s10"><span class="num">10</span><span>Honest limits</span></a></li>
+        <li><a href="#s11"><span class="num">11</span><span>Likely questions</span></a></li>
+    </ol>
+</nav>
+
+<main class="spine">
+
+<section id="s0">
+    <div class="verdict-panel">
+        <p class="panel-title">One real scan · 1,862 alerts across three unseen C repositories</p>
+        <div class="split-bar" role="img" aria-label="Of 1,862 alerts: 44 proved dangerous, 213 proved safe, 1,605 undecided.">
+            <div class="seg-violation" style="flex: 44">44</div>
+            <div class="seg-safe" style="flex: 213">213</div>
+            <div class="seg-undecided" style="flex: 1605">1,605 undecided</div>
+        </div>
+        <div class="verdict-legend">
+            <div class="vl v">
+                <span class="n">44</span>
+                <span class="lbl">Proved dangerous</span>
+                <span class="desc">A real violation, with the evidence and line numbers that show it.</span>
+            </div>
+            <div class="vl s">
+                <span class="n">213</span>
+                <span class="lbl">Proved safe</span>
+                <span class="desc">Ruled out by proof, not by a guess. The developer can stop reading.</span>
+            </div>
+            <div class="vl u">
+                <span class="n">1,605</span>
+                <span class="lbl">Honestly undecided</span>
+                <span class="desc">The tool could not prove either answer — and now says <em>why</em>, in four named groups.</span>
+            </div>
+        </div>
+        <div class="facets">
+            <p class="panel-title">The 1,605, broken down by reason (this is the newest work)</p>
+            <div class="facet-row">
+                <span class="fn">275</span>
+                <span class="ft"><b>One question away</b><span>The tool worked out the exact missing fact. Answer it and the alert resolves.</span></span>
+            </div>
+            <div class="facet-row">
+                <span class="fn">219</span>
+                <span class="ft"><b>Couldn't read the code</b><span>A parsing or indexing gap. Fixable engineering, and each gap is named.</span></span>
+            </div>
+            <div class="facet-row">
+                <span class="fn">517</span>
+                <span class="ft"><b>Nothing established</b><span>The analysis ran but no proof step applied.</span></span>
+            </div>
+            <div class="facet-row">
+                <span class="fn">594</span>
+                <span class="ft"><b>Provably undecidable this way</b><span>The needed value doesn't exist in the source at all. Not a bug — a limit.</span></span>
+            </div>
+        </div>
+    </div>
+    <p style="font-size:14.5px;color:var(--ink-soft);margin-top:-4px">Read that bar honestly and it is the whole project in one image: a small amount of certainty, a large amount of admitted uncertainty, and — this is the part that took the longest — <strong>uncertainty that is sorted and explained instead of dumped in a pile</strong>.</p>
+</section>
+
+<section id="s1">
+    <span class="h2-num">01</span>
+    <h2>The problem it started from</h2>
+    <p class="section-lede">Security tools for C produce far more warnings than any developer can read.</p>
+    <p>Run a standard analyser over a real C codebase and you get thousands of warnings. Most are false alarms. The developer has no way to tell which ones matter without checking each by hand, so in practice the whole report gets ignored. The warnings are technically correct and practically useless.</p>
+    <p>On this project's own benchmark, the configured rules produced <strong>46,540 alerts</strong> while correctly locating only <strong>6.37%</strong> of the real bugs. That is the shape of the problem: enormous noise, poor coverage.</p>
+</section>
+
+<section id="s2">
+    <span class="h2-num">02</span>
+    <h2>The wrong turn — and why it mattered</h2>
+    <p class="section-lede">The obvious fix was to build a smarter filter. It failed, and the failure was informative.</p>
+    <p>The standard assumption is that analysers are imprecise, so a good machine-learning classifier should be able to rank the real bugs above the false alarms. This project started there.</p>
+    <p>It did not work. An alert-ranking model scored an average precision of <strong>0.10</strong> — no better than random. A GraphCodeBERT classifier performed at the base rate, meaning it learned nothing useful.</p>
+    <p>The easy conclusion would have been "the models aren't good enough." That conclusion would have been wrong, and chasing it would have wasted the rest of the project.</p>
+</section>
+
+<section id="s3">
+    <span class="h2-num">03</span>
+    <h2>The real insight</h2>
+    <p class="section-lede">The models weren't weak. The information they were given was incomplete.</p>
+    <p>When careful human reviewers were asked to judge the same alerts using only the small snippet of code around each warning, they refused to answer about <strong>60% of the time</strong> — and they explained why each time. Reading those explanations showed one consistent pattern. They were not saying "this is hard." They were saying <em>"I can't see the piece of information I need."</em></p>
+    <p>A typical one: <em>"the packet does not provide the capacity of <code>sc-&gt;strbuff</code>."</em> To know whether writing 64 bytes into a buffer is dangerous, you must know how big that buffer is — and that size is usually declared in a different file. No model, however large, can infer a number that simply isn't in front of it.</p>
+    <div class="callout">
+        <p class="ct">The reframing</p>
+        <p>The question is not <strong>"can a model classify this alert?"</strong><br>The question is <strong>"can the missing fact be looked up?"</strong></p>
+        <p>All 119 refusals were categorised by which fact was missing. <strong>89.9% of them can be answered just by downloading the source code and reading it</strong> — no compiler, no build system, no test run.</p>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>The missing fact</th><th>How often</th></tr></thead>
+            <tbody>
+                <tr><td>What the called function promises</td><td class="num">54</td></tr>
+                <tr><td>How big the destination buffer is</td><td class="num">53</td></tr>
+                <tr><td>What a macro or constant equals</td><td class="num">36</td></tr>
+                <tr><td>What the caller guarantees</td><td class="num">17</td></tr>
+                <tr><td>How much data the source holds</td><td class="num">11</td></tr>
+                <tr><td>The size or range of a type</td><td class="num">9</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section id="s4">
+    <span class="h2-num">04</span>
+    <h2>How the system works</h2>
+    <p class="section-lede">Look up the missing facts automatically, then decide using proof rather than opinion.</p>
+    <div class="pipeline">
+        <div class="pstep"><span class="pn">0</span><span><span class="pt">Index the repository</span><span class="pd">Every function, type, macro and buffer declaration is catalogued. Across the research phase: 154 checkouts, 118 repositories, 3.7 million functions.</span></span></div>
+        <div class="pstep"><span class="pn">1</span><span><span class="pt">Look up the missing fact</span><span class="pd">Six specialised resolvers answer questions like "how big is this buffer?" Each answer carries a <code>file:line</code> citation. A resolver that cannot answer returns a reason, never a guess.</span></span></div>
+        <div class="pstep"><span class="pn">2</span><span><span class="pt">The model chooses the questions</span><span class="pd">An LLM decides <em>which</em> facts are worth fetching for this alert. It never supplies the facts itself.</span></span></div>
+        <div class="pstep"><span class="pn">3</span><span><span class="pt">A symbolic judge decides</span><span class="pd">Deterministic logic — not the model — checks whether the retrieved facts prove the alert safe, prove it dangerous, or prove neither. "Neither" is a legitimate answer.</span></span></div>
+    </div>
+    <h3>Two rules that everything else follows from</h3>
+    <ul>
+        <li><strong>The model never supplies facts.</strong> Every number comes from a resolver that read the actual source code at the actual commit, and every number carries the line it came from. The model asks questions; the index answers them.</li>
+        <li><strong>Refusing to answer is a real outcome.</strong> Not a failure, not an error — a first-class result that gets recorded and explained, for the machinery and the model alike.</li>
+    </ul>
+</section>
+
+<section id="s5">
+    <span class="h2-num">05</span>
+    <h2>What makes this different from everything else</h2>
+    <p class="section-lede">Almost every comparable system puts the language model in the judge's seat. This one does not.</p>
+    <p>The current wave of research — ZeroFalse, IRIS, and similar — pairs a static analyser with an LLM and lets the LLM make the final call on whether an alert is real. That gets you much broader coverage, because a model will always produce an answer. It also means the answer can be confidently wrong, and you cannot tell which ones are.</p>
+    <p>VulsDetector inverts the roles. The LLM is a research assistant that decides what to look up. The verdict comes from a <strong>sound symbolic judge</strong>: it only says "safe" when it can prove "safe."</p>
+    <div class="callout">
+        <p class="ct">The core guarantee, stated precisely</p>
+        <p>The tool may fail to decide an alert. It may decide fewer alerts than a competing tool. But when it says <strong>"this is safe"</strong>, that verdict is backed by a proof chain with source citations — <strong>not by a model's opinion</strong>.</p>
+        <p>This is the trade the whole project makes: <strong>less coverage, in exchange for verdicts you can trust.</strong></p>
+    </div>
+    <p>The cost of that trade was measured directly rather than assumed. A parallel LLM-judge arm was built and evaluated: it covers roughly <strong>four times</strong> as many alerts — and it is ungrounded, so there is no way to know which of its answers are wrong. Both arms are reported. That comparison is the project's argument for its own design.</p>
+</section>
+
+<section id="s6">
+    <span class="h2-num">06</span>
+    <h2>What it actually achieves</h2>
+    <p class="section-lede">Every figure below comes from a machine-generated report in the repository, not from an estimate.</p>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Measure</th><th>Result</th><th>Reading</th></tr></thead>
+            <tbody>
+                <tr><td>Alerts decided, labelled corpus</td><td class="num">36 / 100</td><td>Just over a third get a definite answer.</td></tr>
+                <tr><td>Alerts decided, unseen code</td><td class="num">226 / 1520</td><td>14.9% on repositories never used in development.</td></tr>
+                <tr><td>Precision against corpus labels</td><td class="num good">1.00</td><td>Both directions. Zero wrong "safe" verdicts.</td></tr>
+                <tr><td>Wrong verdicts found by a human</td><td class="num bad">2 of 37</td><td>The number with real external standing.</td></tr>
+                <tr><td>Worst-case error rate (95% bound)</td><td class="num mid">16.1%</td><td>The honest ceiling on decisive-verdict error.</td></tr>
+                <tr><td>"One question away" alerts</td><td class="num">252</td><td>Not decided, but with the exact gap named.</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="callout warn">
+        <p class="ct">Read these two together — never separately</p>
+        <p><strong>Precision 1.00 against the project's own labels. Two errors in 37 against an independent human reviewer.</strong></p>
+        <p>These are in tension, and both belong in any summary. The first is the best the internal corpus can show. The second is what happened when an outside reader was asked directly. <strong>Where they disagree, the human number is the one that counts.</strong> Never present the 1.00 on its own.</p>
+    </div>
+</section>
+
+<section id="s7">
+    <span class="h2-num">07</span>
+    <h2>Proving the tool doesn't lie</h2>
+    <p class="section-lede">The one unacceptable failure is calling something safe when it isn't. So that specific failure was hunted deliberately.</p>
+    <p>A green test suite proves nothing about soundness — it only proves the tests you thought to write are passing. Three independent methods were used instead.</p>
+
+    <h3>1. Adversarial mutation testing</h3>
+    <p>Take a verdict the tool got right, deliberately break the code underneath it, and check whether the verdict changes. If the tool still says "safe" after the code becomes unsafe, its reasoning was never really reading the code.</p>
+    <p>This found <strong>45 unsafe verdicts across five rounds that the normal test suite had passed for three development cycles</strong> — all fixed, at zero cost to coverage. It included one bug that had already been "fixed" in a neighbouring component.</p>
+
+    <h3>2. Real-code perturbation</h3>
+    <p>The same idea applied to real repository findings rather than hand-written test cases: <strong>240 perturbations, zero surviving bad verdicts</strong>.</p>
+
+    <h3>3. Blind human review — the one that cost something</h3>
+    <p>37 of the tool's own confident verdicts were handed to an independent reviewer who did not know what the tool had said. <strong>Two came back wrong.</strong> One was the project's first confirmed <em>unsafe refutation</em> — a genuinely dangerous write reported as safe, because a checker had read a safe function call sitting in the <em>other branch</em> of an <code>if</code> statement.</p>
+    <div class="callout">
+        <p class="ct">Why this is the strongest part of the project, not the weakest</p>
+        <p>That review <strong>weakened the headline claim</strong> — it moved the honest error bound from an implied 0% to 16.1%. The result was published as-is rather than the review being quietly redesigned until it agreed.</p>
+        <p>The mutation testing also has a <strong>measured blind spot</strong>, and it is stated openly: to break a verdict you need a correct verdict to start from, so a verdict that should never have existed has nothing to perturb. That entire class of bug can only be found by a human — and this is recorded as an open gap, not glossed over.</p>
+    </div>
+</section>
+
+<section id="s8">
+    <span class="h2-num">08</span>
+    <h2>What was tried and didn't work</h2>
+    <p class="section-lede">Roughly half the development cycles produced no improvement. They are all reported.</p>
+    <p>This section exists deliberately. A project that only reports its wins is not showing you its method — and several of these nulls are more informative than the wins.</p>
+    <div class="attempt">
+        <div class="at">Better classifiers <span class="verdict-chip chip-killed">abandoned</span></div>
+        <div class="ad">Average precision 0.10, base-rate performance. Killed the entire original framing — and led to the insight the project is built on.</div>
+    </div>
+    <div class="attempt">
+        <div class="at">Grounded automatic repair <span class="verdict-chip chip-null">no effect</span></div>
+        <div class="ad">Supplying facts helps <em>triage</em> a lot (+0.236) but barely helps <em>fixing</em> code (+0.021). The task boundary was measured rather than assumed.</div>
+    </div>
+    <div class="attempt">
+        <div class="at">Four more proof mechanisms <span class="verdict-chip chip-null">≈ zero each</span></div>
+        <div class="ad">Across two cycles, each returned almost no new coverage. This located a genuine limit: the remaining alerts aren't missing a fact you could look up — the needed value <strong>does not exist in the source at any price</strong>.</div>
+    </div>
+    <div class="attempt">
+        <div class="at">More model capacity <span class="verdict-chip chip-null">no effect</span></div>
+        <div class="ad">Three of four planned improvements moved nothing. The real gains came from unglamorous indexing repairs nobody had planned.</div>
+    </div>
+    <div class="attempt">
+        <div class="at">The LLM advisory layer <span class="verdict-chip chip-killed">declined</span></div>
+        <div class="ad">See section 09 — killed by its own pre-registered measurement.</div>
+    </div>
+    <div class="attempt">
+        <div class="at">Two indexing repairs nobody planned <span class="verdict-chip chip-kept">biggest win</span></div>
+        <div class="ad">A regex that never matched <code>char *foo(...)</code>, and reading files that were silently being skipped. Unglamorous fixes routinely beat sophisticated new subsystems.</div>
+    </div>
+    <div class="callout">
+        <p class="ct">The habit this built</p>
+        <p><strong>Measure the size of a problem before building the solution.</strong> Several proposed subsystems were cancelled after a cheap measurement showed the payoff would be near zero. One planned feature died on its own pilot study. That discipline saved more time than any single feature added.</p>
+    </div>
+</section>
+
+<section id="s9">
+    <span class="h2-num">09</span>
+    <h2>The newest work: making "I don't know" useful</h2>
+    <p class="section-lede">86% of alerts came back undecided. That is honest, but as a flat list it is indistinguishable from a broken tool.</p>
+    <p>Before this work, all 1,605 undecided alerts looked identical in the report. A developer opening it saw a wall of "couldn't decide" with no way to tell the difference between <em>"we need one fact from you"</em> and <em>"this is mathematically impossible for us."</em></p>
+    <p>Now every refusal is <strong>typed at the moment it happens</strong> into one of four named categories — the breakdown at the top of this page — and the report opens on those four groups instead of one pile. The "couldn't read the code" group additionally names each specific gap, so it doubles as a to-do list for improving the tool.</p>
+
+    <h3>The advisory layer that was cancelled</h3>
+    <p>The plan included a second feature: an LLM opinion (<em>likely safe / likely unsafe</em>) shown alongside each undecided alert — strictly advisory, never able to change a verdict or hide an alert.</p>
+    <p>Before writing any of it, a go/no-go threshold was written into the specification and committed: <strong>build it only if the model agrees with a human at least 80% of the time on some group of at least 200 alerts.</strong></p>
+    <p>50 alerts were sampled, hand-labelled before any model saw them, then run through the model once each.</p>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Alert group</th><th>Agreement</th><th>Needed</th></tr></thead>
+            <tbody>
+                <tr><td>One question away</td><td class="num bad">0.13</td><td class="num">0.80</td></tr>
+                <tr><td>Couldn't read the code</td><td class="num bad">0.20</td><td class="num">0.80</td></tr>
+                <tr><td>Nothing established</td><td class="num bad">0.40</td><td class="num">0.80</td></tr>
+                <tr><td>Provably undecidable</td><td class="num bad">0.30</td><td class="num">0.80</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <p>Best result 0.40 against a required 0.80. The program printed <strong><code>PHASE 2: DECLINED</code></strong> and the feature was not built.</p>
+    <div class="callout">
+        <p class="ct">Why this is worth raising first, not hiding</p>
+        <p>The threshold was fixed <em>before</em> the data existed, applied by code rather than judgement, and the result was accepted. This is the difference between a project that measures things and one that decorates decisions it already made.</p>
+        <p>The failure also has a specific, honest shape: the model said <em>"I need more context"</em> on 43 of 50 alerts, while the human called 39 of those same 50 <em>safe</em>. The model was rarely <em>contradicting</em> the human — it was declining to commit where a human was comfortable. That is a much narrower problem than "the model guesses badly," and it is a reasonable place for future work.</p>
+    </div>
+</section>
+
+<section id="s10">
+    <span class="h2-num">10</span>
+    <h2>Honest limits</h2>
+    <p class="section-lede">These belong in the discussion up front. Raising them first is stronger than being asked.</p>
+    <ol class="prose-list">
+        <li><strong>Coverage is modest.</strong> Roughly 15% of alerts on unseen code get a definite answer. This tool makes review <em>triageable</em>; it does not replace manual review.</li>
+        <li><strong>It scans C++, but cannot prove anything about it.</strong> C++ files are fully scanned — every rule fires, alerts are produced normally. But in the one C++ evaluation, <strong>0 of 80 findings got a decisive verdict</strong>; all came back undecided. The reason is structural rather than a defect: the proofs work by reading a <em>declared</em> array size (<code>char buf[64]</code>), and those C++ libraries heap-allocate and pass pointers, so no declared extent exists to read. Worth stating carefully: <strong>that measurement is from early August and predates roughly half of the current proof methods</strong>, so it is a known untested area rather than a freshly confirmed zero. Demo on C.</li>
+        <li><strong>The external error bound is older than a third of the verdicts.</strong> The 16.1% figure was measured when the tool decided ~169 alerts; it now decides 226, and 68 of those come from a proof method that <em>did not exist</em> when the human review happened. No human has judged that class.</li>
+        <li><strong>Most labels are LLM-generated.</strong> The internal accuracy figures measure agreement with model-produced labels. The human reviews reduce this concern substantially but do not eliminate it — 37 alerts is a small sample.</li>
+        <li><strong>Known blind spot in the audit.</strong> Mutation testing cannot find verdicts that should never have existed. One such bug was found by a human. <strong>No mechanism in the project is known to find the next one</strong>, and human validation is now closed.</li>
+        <li><strong>Single model, no build system.</strong> All LLM results use one provider. The analyser reads source without compiling, so compiler-specific constants are unavailable — detected and abstained on, never guessed.</li>
+    </ol>
+</section>
+
+<section id="s11">
+    <span class="h2-num">11</span>
+    <h2>Questions your supervisor will probably ask</h2>
+    <p class="section-lede">With the answer that is both honest and defensible.</p>
+
+    <div class="qa">
+        <p class="q">"Only 15% coverage — isn't that quite weak?"</p>
+        <p class="a">It is low <strong>by design, and the alternative was built and measured</strong>. The LLM-judge arm covers about four times as many alerts, but nothing tells you which of its answers are wrong. This tool's 15% comes with proof chains and citations. The right comparison isn't coverage against coverage — it's <strong>trustworthy coverage</strong> against <strong>unverifiable coverage</strong>. Both are reported.</p>
+    </div>
+
+    <div class="qa">
+        <p class="q">"You claim precision 1.00 — is that credible?"</p>
+        <p class="a">Not on its own, and it is never presented on its own. 1.00 is against the project's internal labels. When an independent reviewer judged 37 verdicts, <strong>two were wrong</strong>, giving a 16.1% worst-case error bound. <strong>That is the number with external standing</strong>, and it appears everywhere the 1.00 does.</p>
+    </div>
+
+    <div class="qa">
+        <p class="q">"Why is the LLM not making the decisions? That's what everyone else does."</p>
+        <p class="a">Exactly — that's the contribution. The field puts the model in the judge's seat, which buys coverage at the cost of verifiability. Here the model chooses <em>which facts to look up</em> and a deterministic judge decides. It means the tool can be <strong>audited</strong>, which is what made the 45-bug mutation audit possible at all.</p>
+    </div>
+
+    <div class="qa">
+        <p class="q">"What's the single most convincing result?"</p>
+        <p class="a">The <strong>45 unsafe verdicts found by adversarial mutation testing</strong> — bugs that a fully green test suite had passed for three development cycles, fixed at zero cost to coverage. It demonstrates that the soundness claim was <em>tested</em>, not asserted.</p>
+    </div>
+
+    <div class="qa">
+        <p class="q">"Is any of this novel, or is it engineering?"</p>
+        <p class="a">Three things. <strong>(1)</strong> The reframing — alert triage fails because alerts are <em>under-determined</em>, not because models are weak, with a measured fact taxonomy behind it. <strong>(2)</strong> A sound symbolic judge with an LLM in a strictly non-decisive role, where the field does the opposite. <strong>(3)</strong> Adversarial mutation testing as a soundness method for abstention-capable analysers — <em>including</em> a measured account of what it cannot find.</p>
+    </div>
+
+    <div class="qa">
+        <p class="q">"Why did you cancel a planned feature?"</p>
+        <p class="a">Because the measurement said to. The threshold was written into the spec and committed <em>before</em> any data existed, applied by code, and it came back 0.40 against a required 0.80. Shipping it anyway would have meant the threshold was decoration.</p>
+    </div>
+
+    <div class="qa">
+        <p class="q">"Does it work on C++?"</p>
+        <p class="a">It <strong>scans</strong> C++ — all 57 rules target C and C++, and alerts are produced normally. What it can't do is <strong>prove</strong> anything about C++: 0 of 80 findings reached a verdict in the one C++ evaluation. That's structural — the proofs read declared array sizes, and idiomatic C++ heap-allocates and passes pointers, so there's nothing to read. Honest caveat: that measurement predates about half the current proof methods, so it's <strong>untested rather than freshly confirmed</strong>.</p>
+    </div>
+
+    <div class="qa">
+        <p class="q">"Is it finished?"</p>
+        <p class="a">It is a <strong>working prototype with an unusually well-tested core claim</strong>, not a product. It runs as a VS Code extension over real C repositories. What it is not: broad enough to replace manual review, or able to prove anything on C++.</p>
+    </div>
+</section>
+
+<div class="closing">
+    <h2>How to open the conversation</h2>
+    <p>If there is only time for three sentences, use these:</p>
+    <ol class="prose-list">
+        <li>"Static analysers drown developers in warnings. I found the reason isn't weak models — it's that each warning is <strong>missing a specific fact</strong>, and 90% of those facts can just be looked up in the source."</li>
+        <li>"So I built a tool that looks them up and then decides using <strong>proof rather than a model's opinion</strong> — which means when it says 'safe', that's checkable. Everyone else lets the LLM decide; I deliberately don't."</li>
+        <li>"It only decides about 15% of alerts, and I'd rather show you <strong>how hard I tried to break that guarantee</strong> — 45 soundness bugs found by adversarial testing, and two errors found by an independent human reviewer that I published rather than buried."</li>
+    </ol>
+    <p style="margin-top:20px">Then let the four-way breakdown at the top of this page carry the rest of the discussion — it is the honest picture of what the tool knows, what it needs, and where it stops.</p>
+</div>
+
+<footer>
+    Every figure on this page is drawn from a generated report in the project repository.<br>
+    Detail and caveats: <code>FINDINGS.md</code> — §4 results, §5 soundness, §6 human review, §8 threats to validity, §10 the declined advisory layer.
+</footer>
+
+</main>
+</div>
+</div>
+
+</body>
+</html>

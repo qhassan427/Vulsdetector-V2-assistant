@@ -1,0 +1,49 @@
+{
+  "project": "libwebsockets",
+  "repository": "https://github.com/warmcat/libwebsockets.git",
+  "commit": "fb9ca7dd28f15a836853964a4e4497c048d22a4c",
+  "license": "Apache-2.0",
+  "timestamp": "2026-07-23T16:59:15.856963+00:00",
+  "scan_duration_seconds": 1160.13,
+  "eligible_source_files": 1106,
+  "raw_security_findings": 51,
+  "deduped_candidate_locations": 47,
+  "after_three_per_rule_cap": 15,
+  "semgrep_candidates": 0,
+  "cppcheck_candidates": 47,
+  "cwe_families_count": 4,
+  "cwe_counts": {
+    "CWE-170": 1,
+    "CWE-401": 4,
+    "CWE-476": 41,
+    "CWE-788": 1
+  },
+  "rule_counts": {
+    "cppcheck/terminateStrncpy": 1,
+    "cppcheck/memleak": 4,
+    "cppcheck/nullPointer": 1,
+    "cppcheck/nullPointerOutOfMemory": 11,
+    "cppcheck/nullPointerOutOfResources": 10,
+    "cppcheck/nullPointerRedundantCheck": 19,
+    "cppcheck/arrayIndexOutOfBounds": 1
+  },
+  "excluded_path_counts": 0,
+  "scanner_parse_errors": [
+    "Semgrep batch JSON decode error: Expecting value: line 1 column 1 (char 0)",
+    "Semgrep batch JSON decode error: Expecting value: line 1 column 1 (char 0)",
+    "Semgrep batch JSON decode error: Expecting value: line 1 column 1 (char 0)",
+    "Semgrep batch JSON decode error: Expecting value: line 1 column 1 (char 0)",
+    "Semgrep batch JSON decode error: Expecting value: line 1 column 1 (char 0)",
+    "Semgrep batch JSON decode error: Expecting value: line 1 column 1 (char 0)",
+    "Semgrep batch JSON decode error: Expecting value: line 1 column 1 (char 0)",
+    "Semgrep batch JSON decode error: Expecting value: line 1 column 1 (char 0)",
+    "Semgrep batch JSON decode error: Expecting value: line 1 column 1 (char 0)",
+    "Semgrep batch JSON decode error: Expecting value: line 1 column 1 (char 0)",
+    "Semgrep batch JSON decode error: Expecting value: line 1 column 1 (char 0)",
+    "Semgrep batch JSON decode error: Expecting value: line 1 column 1 (char 0)",
+    "Semgrep batch JSON decode error: Expecting value: line 1 column 1 (char 0)",
+    "Semgrep batch JSON decode error: Expecting value: line 1 column 1 (char 0)",
+    "Semgrep batch JSON decode error: Expecting value: line 1 column 1 (char 0)"
+  ],
+  "gate_pass": true
+}

@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "project": "leveldb",
+  "commit": "7ee830d02b623e8ffe0b95d59a74db1e58da04c5",
+  "split": "expanded",
+  "review_status": "complete_before_ranking",
+  "reviewer": "codex-primary-2026-07-27",
+  "records": [
+    {
+      "anonymous_review_id": "LEVELDB-001-4a90842c0b9fc078",
+      "label": "false_positive",
+      "confidence": "high",
+      "rationale": "RandomHeight increments height only while height < kMaxHeight, so the subsequent prev[i] writes are bounded to indices 0 through kMaxHeight - 1.",
+      "evidence_checked": ["db/skiplist.h:240-249", "db/skiplist.h:338-363"]
+    },
+    {
+      "anonymous_review_id": "LEVELDB-002-cd38935c901569a1",
+      "label": "false_positive",
+      "confidence": "high",
+      "rationale": "EncodeVarint32 writes at most five bytes by construction. Its declaration requires sufficient destination space, and reviewed production callers allocate using VarintLength, a conservative 13-byte estimate, or a five-byte local array.",
+      "evidence_checked": ["util/coding.cc:21-53", "util/coding.h:45-53", "db/memtable.cc:78-101", "db/dbformat.cc:118-133"]
+    },
+    {
+      "anonymous_review_id": "LEVELDB-003-6b2c569028e1e879",
+      "label": "false_positive",
+      "confidence": "high",
+      "rationale": "This is another write within the same bounded EncodeVarint32 implementation; the function writes at most five bytes under its documented destination-capacity precondition.",
+      "evidence_checked": ["util/coding.cc:21-53", "util/coding.h:45-53"]
+    },
+    {
+      "anonymous_review_id": "LEVELDB-004-7002f452477a4399",
+      "label": "true_positive",
+      "confidence": "high",
+      "rationale": "CopyString passes the malloc result directly to memcpy without checking for allocation failure, so a null result is dereferenced.",
+      "evidence_checked": ["db/c.cc:160-166"]
+    },
+    {
+      "anonymous_review_id": "LEVELDB-005-bf1ab020163a947c",
+      "label": "false_positive",
+      "confidence": "high",
+      "rationale": "This is another write within the same bounded EncodeVarint32 implementation; every branch writes no more than the documented five-byte maximum.",
+      "evidence_checked": ["util/coding.cc:21-53", "util/coding.h:45-53"]
+    },
+    {
+      "anonymous_review_id": "LEVELDB-006-d7d198d0916f1b3c",
+      "label": "false_positive",
+      "confidence": "high",
+      "rationale": "new_list is allocated with new_length pointer elements and memset writes exactly sizeof(new_list[0]) multiplied by new_length bytes.",
+      "evidence_checked": ["util/cache.cc:123-148"]
+    },
+    {
+      "anonymous_review_id": "LEVELDB-007-f7da435cd352b959",
+      "label": "false_positive",
+      "confidence": "high",
+      "rationale": "The allocation expression is sizeof(char) * str.size(); sizeof(char) is exactly one by the C++ standard, so this multiplication cannot overflow independently of str.size().",
+      "evidence_checked": ["db/c.cc:160-166"]
+    },
+    {
+      "anonymous_review_id": "LEVELDB-008-b6dbdfc1bae87fcc",
+      "label": "true_positive",
+      "confidence": "high",
+      "rationale": "The malloc result buffer is used by memcpy and indexed termination without an intervening null check.",
+      "evidence_checked": ["db/c.cc:548-558"]
+    },
+    {
+      "anonymous_review_id": "LEVELDB-009-b25e4d1ef02d77c6",
+      "label": "false_positive",
+      "confidence": "high",
+      "rationale": "This duplicate location uses sizeof(char) * str.size(); multiplying by the mandatory value one cannot overflow the size expression.",
+      "evidence_checked": ["db/c.cc:160-166"]
+    },
+    {
+      "anonymous_review_id": "LEVELDB-010-284c3fb0ed0b2bd4",
+      "label": "false_positive",
+      "confidence": "high",
+      "rationale": "space is allocated as the exact worst-case count: level-0 input count plus one possible iterator from the other level, or two iterators for non-level-0 compactions. The final num <= space assertion documents the invariant.",
+      "evidence_checked": ["db/version_set.cc:1220-1249"]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "status": "complete",
+  "inputs": [
+    "D:\\FYP\\juliet_analyzer_pilot\\normalized_alerts.jsonl",
+    "D:\\FYP\\alert_dataset_dual_analyzer_pilot\\auto_labelled.jsonl",
+    "D:\\FYP\\alert_dataset_dual_analyzer_pilot\\needs_review.jsonl"
+  ],
+  "raw_records": 583,
+  "normalized_unique_records": 504,
+  "exact_duplicates_removed": 79,
+  "selected_records": 228,
+  "requested_target": 250,
+  "labels": {
+    "needs_review": 189,
+    "true_positive": 39
+  },
+  "engines": {
+    "semgrep": 162,
+    "cppcheck": 66
+  },
+  "cwes": {
+    "CWE-119": 25,
+    "CWE-401": 1,
+    "CWE-190": 25,
+    "CWE-758": 1,
+    "CWE-476": 29,
+    "CWE-457": 4,
+    "CWE-415": 11,
+    "CWE-788": 6,
+    "CWE-191": 21,
+    "CWE-562": 1,
+    "CWE-664": 3,
+    "CWE-120": 20,
+    "CWE-787": 21,
+    "CWE-398": 11,
+    "CWE-416": 2,
+    "CWE-125": 25,
+    "CWE-unknown": 20,
+    "CWE-22": 2
+  },
+  "splits": {
+    "train": 159,
+    "test": 34,
+    "dev": 35
+  },
+  "groups": 41,
+  "review_queue": 189,
+  "records_with_scanner_parse_warning": 40,
+  "leakage_policy": "Juliet comments and identifiers containing good/bad are removed from model_input; provenance is excluded from model input.",
+  "training_ready": false,
+  "next_gate": "Complete intrinsic review, double-review at least 20%, and measure agreement before training."
+}

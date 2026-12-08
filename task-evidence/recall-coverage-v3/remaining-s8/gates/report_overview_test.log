@@ -1,0 +1,23 @@
+overviewDoors
+  ok   one ranked-risk entry opens every alert in priority order
+renderOverview
+  ok   coverage warning is on the surface, not behind a details element
+  ok   states plainly that unread is not clean
+  ok   a fully-read scan shows no warning
+  ok   escapes the scan target rather than interpolating it raw
+  ok   the overview leads directly to risk-ranked alerts
+  ok   renders engine breakdown pills for active scanners
+  ok   renders CWE tag cloud sorted by frequency
+renderUndecidedFacets
+  ok   undecided door renders four facet rows with counts, not prose groups
+  ok   gap groups render under the not-read facet with subject and count
+  ok   gap-group detail outside the subject placeholder is fully escaped, not just the subject
+  ok   each facet is itself a filter into the worklist
+  ok   no undecided alerts renders nothing
+campaignCoverage in renderOverview
+  ok   campaign in model renders structured coverage presentation in overview
+  ok   complete empty campaign in overview states no findings from selected checks
+  ok   truncated campaign in overview displays discovery limit note
+  ok   missing campaign with no scannedFiles or unanalyzed shows coverage unknown
+
+17 passed

@@ -1,0 +1,9 @@
+- description: VulsDetector custom C/C++ security queries
+- queries: .
+- include:
+    id:
+      - vulsdetector/cpp/unchecked-allocation-multiplication
+      - vulsdetector/cpp/interior-pointer-deallocation
+      - vulsdetector/cpp/allocation-counter-underflow
+      - vulsdetector/cpp/duplicate-free-list-insertion
+      - vulsdetector/cpp/uninitialized-allocation-metadata

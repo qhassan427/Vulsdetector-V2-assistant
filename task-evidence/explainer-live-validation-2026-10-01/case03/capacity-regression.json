@@ -1,0 +1,23 @@
+{
+  "case": "03",
+  "purpose": "Check for new out-of-destination writes on an input where original strcpy fits.",
+  "input": {
+    "source": "a",
+    "actualCapacity": 5,
+    "suppliedCapacity": 8
+  },
+  "runs": {
+    "baseline": {
+      "buildExit": 0,
+      "exit": 0,
+      "stdout": "1:canary=1",
+      "stderr": ""
+    },
+    "proposed": {
+      "buildExit": 0,
+      "exit": 0,
+      "stdout": "1:canary=0",
+      "stderr": ""
+    }
+  }
+}

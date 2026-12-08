@@ -1,0 +1,1656 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-08-09T08:41:22.962Z",
+  "startedAt": "2026-08-09T08:39:22.625Z",
+  "selection": {
+    "kind": "fixed-seed convenience sample",
+    "seed": 20260728,
+    "tuningPolicy": "No rules, thresholds, or property packs were changed after repository selection.",
+    "sourceFileCapPerRepository": 250,
+    "accuracyPolicy": "Unlabeled findings measure behavior and evidence coverage, not vulnerability precision or recall."
+  },
+  "tools": {
+    "semgrep": "1.168.0",
+    "cppcheck": "Cppcheck 2.21.0",
+    "lifetime": "vulsdetector interprocedural lifetime summaries"
+  },
+  "summary": {
+    "repositories": 3,
+    "sourceFiles": 96,
+    "findings": 80,
+    "findingsByEngine": {
+      "cppcheck": 49,
+      "semgrep": 31
+    },
+    "evidenceOutcomes": {
+      "unresolved": 80
+    },
+    "propertyPacks": {
+      "unsupported": 52,
+      "extent-range": 26,
+      "null-dereference": 2
+    },
+    "decisiveEvidenceCoverage": 0,
+    "scannerErrors": 21
+  },
+  "repositories": [
+    {
+      "repository": "cpp-httplib",
+      "origin": "https://github.com/yhirose/cpp-httplib.git",
+      "commit": "32abac3de5a1a5c57e0b06b4a8c261263c9e6499",
+      "sourceFiles": 6,
+      "scannerDurationMs": 70535,
+      "scannerErrors": {
+        "semgrep": [
+          "{\"code\":3,\"level\":\"warn\",\"type\":\"Syntax error\",\"message\":\"Syntax error at line D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\cpp-httplib\\\\httplib.h:1:\\n `//\\r\\n//  httplib.h\\r\\n//\\r\\n//  Copyright (c) 2026 Yuji Hirose. All rights reserved.\\r\\n//  MIT License\\r\\n//\\r\\n\\r\\n#ifndef CPPHTTPLIB_HTTPLIB_H\\r\\n#define CPPHTTPLIB_HTTPLIB_H\\r\\n\\r\\n#define CPPHTTPLIB_VERSION \\\"0.49.0\\\"\\r\\n#define CPPHTTPLIB_VERSION_NUM \\\"0x003100\\\"\\r\\n\\r\\n#ifdef _WIN32\\r\\n#if defined(_WIN32_WINNT) && _WIN32_WINNT < 0x0A00\\r\\n#error                                                                         \\\\\\r\\n    \\\"cpp-httplib doesn't support Windows 8 or lower. Please use Windows 10 or later.\\\"\\r\\n#endif\\r\\n#endif\\r\\n\\r\\n/*\\r\\n * Configuration\\r\\n */\\r\\n\\r\\n#ifndef CPPHTTPLIB_KEEPALIVE_TIMEOUT_SECOND\\r\\n#define CPPHTTPLIB_KEEPALIVE_TIMEOUT_SECOND 5\\r\\n#endif\\r\\n\\r\\n#ifndef CPPHTTPLIB_KEEPALIVE_TIMEOUT_CHECK_INTERVAL_USECOND\\r\\n#define CPPHTTPLIB_KEEPALIVE_TIMEOUT_CHECK_INTERVAL_USECOND 10000\\r\\n#endif\\r\\n\\r\\n#ifndef CPPHTTPLIB_KEEPALIVE_MAX_COUNT\\r\\n#define CPPHTTPLIB_KEEPALIVE_MAX_COUNT 100\\r\\n#endif\\r\\n\\r\\n#ifndef CPPHTTPLIB_CONNECTION_TIMEOUT_SECOND\\r\\n#define CPPHTTPLIB_CONNECTION_TIMEOUT_SECOND 300\\r\\n#endif\\r\\n\\r\\n#ifndef CPPHTTPLIB_CONNECTION_TIMEOUT_USECOND\\r\\n#define CPPHTTPLIB_CONNECTION_TIMEOUT_USECOND 0\\r\\n#endif\\r\\n\\r\\n#ifndef CPPHTTPLIB_SERVER_READ_TIMEOUT_SECOND\\r\\n#define CPPHTTPLIB_SERVER_READ_TIMEOUT_SECOND 5\\r\\n#endif\\r\\n\\r\\n#ifndef CPPHTTPLIB_SERVER_READ_TIMEOUT_USECOND\\r\\n#define CPPHTTPLIB_SERVER_READ_TIMEOUT_USECOND 0\\r\\n#endif\\r\\n\\r\\n#ifndef CPPHTTPLIB_SERVER_WRITE_TIMEOUT_SECOND\\r\\n#define CPPHTTPLIB_SERVER_WRITE_TIMEOUT_SECOND 5\\r\\n#endif\\r\\n\\r\\n#ifndef CPPHTTPLIB_SERVER_WRITE_TIMEOUT_USECOND\\r\\n#define CPPHTTPLIB_SERVER_WRITE_TIMEOUT_USECOND 0\\r\\n#endif\\r\\n\\r\\n#ifndef CPPHTTPLIB_CLIENT_READ_TIMEOUT_SECOND\\r\\n#define CPPHTTPLIB_CLIENT_READ_TIMEOUT_SECOND 300\\r\\n#endif\\r\\n\\r\\n#ifndef CPPHTTPLIB_CLIENT_READ_TIMEOUT_USECOND\\r\\n#define CPPHTTPLIB_CLIENT_READ_TIMEOUT_USECOND 0\\r\\n#endif\\r\\n\\r\\n#ifndef CPPHTTPLIB_CLIENT_WRITE_TIMEOUT_SECOND\\r\\n#define CPPHTTPLIB_CLIENT_WRITE_TIMEOUT_SECOND 5\\r\\n#endif\\r\\n\\r\\n#ifndef CPPHTTPLIB_CLIENT_WRITE_TIMEOUT_USECOND\\r\\n#define CPPHTTPLIB_CLIENT_WRITE_TIMEOUT_USECOND 0\\r\\n#endif\\r\\n\\r\\n#ifndef CPPHTTPLIB_CLIENT_MAX_TIMEOUT_MSECOND\\r\\n#define CPPHTTPLIB_CLIENT_MAX_TIMEOUT_MSECOND 0\\r\\n#endif\\r\\n... (truncated 720297 more characters)\",\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\cpp-httplib\\\\httplib.h\"}",
+          "{\"code\":2,\"level\":\"warn\",\"type\":\"Other syntax error\",\"message\":\"Other syntax error at line D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\cpp-httplib\\\\benchmark\\\\crow\\\\crow_all.h:7811:\\n single name expected for simple var\",\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\cpp-httplib\\\\benchmark\\\\crow\\\\crow_all.h\"}"
+        ],
+        "cppcheck": []
+      },
+      "findingCounts": {
+        "cppcheck": 34
+      },
+      "evidenceOutcomes": {
+        "unresolved": 34
+      },
+      "propertyPacks": {
+        "unsupported": 34
+      },
+      "findings": [
+        {
+          "engine": "cppcheck",
+          "ruleId": "bitwiseOnBoolean",
+          "cwe": "CWE-398",
+          "file": "benchmark/crow/crow_all.h",
+          "startLine": 10533,
+          "endLine": 10533,
+          "message": "Boolean expression 'mirror_protocols' is used in bitwise operation. Did you mean '&&'?",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.39999999999999997,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "11327547b7602fc4dfadd71b847aa793dfe12df9890cd87a9b39745ee9fcbda7",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "uninitMemberVar",
+          "cwe": "CWE-398",
+          "file": "benchmark/crow/crow_all.h",
+          "startLine": 188,
+          "endLine": 188,
+          "message": "Member variable 'SHA1::m_block' is not initialized in the constructor.",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "61f823fb2f764b76f995aa87d4bbb5ef43ae5ead762ea73595347f4fcf20cca2",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "uninitMemberVar",
+          "cwe": "CWE-398",
+          "file": "benchmark/crow/crow_all.h",
+          "startLine": 2289,
+          "endLine": 2289,
+          "message": "Member variable 'r_string::s_' is not initialized in the constructor.",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "6bdc932f481d46fa908541530cc742d02b54045d6c6093fc09994028cbd65264",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "uninitMemberVar",
+          "cwe": "CWE-398",
+          "file": "benchmark/crow/crow_all.h",
+          "startLine": 2414,
+          "endLine": 2414,
+          "message": "Member variable 'rvalue::start_' is not initialized in the constructor.",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "6b67e3c929e275b18b15a6c2e6ca0aba284ad9b2eaef6a73f9b5ff9453d91b9b",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "uninitMemberVar",
+          "cwe": "CWE-398",
+          "file": "benchmark/crow/crow_all.h",
+          "startLine": 2415,
+          "endLine": 2415,
+          "message": "Member variable 'rvalue::start_' is not initialized in the constructor.",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "12728b479672ec295d426b892dec868ec4d4e4ac73705e96675d1b318ced673e",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "uninitMemberVar",
+          "cwe": "CWE-398",
+          "file": "benchmark/crow/crow_all.h",
+          "startLine": 4186,
+          "endLine": 4186,
+          "message": "Member variable 'routing_handle_result::rule_index' is not initialized in the constructor.",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "fa84f784e4d2f34ef68095d46012c2c359331ee2089ae32489f288ebdf631a6f",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "uninitMemberVar",
+          "cwe": "CWE-398",
+          "file": "benchmark/crow/crow_all.h",
+          "startLine": 4188,
+          "endLine": 4188,
+          "message": "Member variable 'routing_handle_result::method' is not initialized in the constructor.",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "d0271ea065d7fd360b785850b06985291d9d6933c2f993bc3fca37c17cfba730",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "uninitMemberVar",
+          "cwe": "CWE-398",
+          "file": "benchmark/crow/crow_all.h",
+          "startLine": 6470,
+          "endLine": 6470,
+          "message": "Member variable 'request::http_ver_major' is not initialized in the constructor.",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.39999999999999997,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "884a204ad0aba603b46c79e330c5498659abecb2c15b20313b9f3ad350124002",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "uninitMemberVar",
+          "cwe": "CWE-398",
+          "file": "benchmark/crow/crow_all.h",
+          "startLine": 8109,
+          "endLine": 8109,
+          "message": "Member variable 'response::file_info' is not initialized in the constructor.",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "c7cc03da62b4ad493e584695816ed0a6273d5fa7a144b86bc3ff157d7a624f7d",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "uninitMemberVar",
+          "cwe": "CWE-398",
+          "file": "benchmark/crow/crow_all.h",
+          "startLine": 8110,
+          "endLine": 8110,
+          "message": "Member variable 'response::file_info' is not initialized in the constructor.",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "733583330e61d74f480d632b5ec625f92429c50f518151593c43b7cd73d66faf",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "uninitMemberVar",
+          "cwe": "CWE-398",
+          "file": "benchmark/crow/crow_all.h",
+          "startLine": 8111,
+          "endLine": 8111,
+          "message": "Member variable 'response::file_info' is not initialized in the constructor.",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "76d0514662138ee740b94c8d9812d9534924971c076881d2ba2ebbaa0a8a8f3f",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "uninitMemberVar",
+          "cwe": "CWE-398",
+          "file": "benchmark/crow/crow_all.h",
+          "startLine": 8112,
+          "endLine": 8112,
+          "message": "Member variable 'response::file_info' is not initialized in the constructor.",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "03080c666caf5ba66ca3b0c69e4ac76e67d203cf4b1c4edd16b4c7d1d619800c",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "uninitMemberVarNoCtor",
+          "cwe": "CWE-398",
+          "file": "benchmark/crow/crow_all.h",
+          "startLine": 8242,
+          "endLine": 8242,
+          "message": "Member variable 'static_file_info::statResult' has no initializer.",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.39999999999999997,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "ad75404ee3b5806a2ddb3b917b93c50e8043a6bc47ca4f65d348145c36fb47b4",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "uninitMemberVarNoCtor",
+          "cwe": "CWE-398",
+          "file": "benchmark/crow/crow_all.h",
+          "startLine": 8850,
+          "endLine": 8850,
+          "message": "Member variable 'CachedSession::store_data' has no initializer.",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "e30612d0af0e5883ef2cc4f587a195b2cf794b4d5b2f0c3091a9e510555a65b7",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "uninitMemberVarNoCtor",
+          "cwe": "CWE-398",
+          "file": "benchmark/crow/crow_all.h",
+          "startLine": 8851,
+          "endLine": 8851,
+          "message": "Member variable 'CachedSession::requested_refresh' has no initializer.",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "2968a3ed03136316856f9a1987f0db3922d2ddce02455fabf29123cb0d75c4a6",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "uninitMemberVarNoCtor",
+          "cwe": "CWE-398",
+          "file": "benchmark/crow/crow_all.h",
+          "startLine": 8855,
+          "endLine": 8855,
+          "message": "Member variable 'CachedSession::referrers' has no initializer.",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "c509dba27fb62f2f6c4b5d561b480f12c632bc47f8e290bd9f90a7bd452999cf",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "uninitMemberVarPrivate",
+          "cwe": "CWE-398",
+          "file": "benchmark/crow/crow_all.h",
+          "startLine": 11083,
+          "endLine": 11083,
+          "message": "Member variable 'Connection::buffer_' is not initialized in the constructor.",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.39999999999999997,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "cffe0c96dbd32b921d68e5271bb0256fb8db313a5b1a361c31b55366f2c8b99e",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "uninitDerivedMemberVarPrivate",
+          "cwe": "CWE-398",
+          "file": "benchmark/crow/crow_all.h",
+          "startLine": 11083,
+          "endLine": 11083,
+          "message": "Member variable 'connection::userdata_' is not initialized in the constructor. Maybe it should be initialized directly in the class connection?",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.39999999999999997,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "9f73cb0e29072164a66085b147307fd5b80ee0a30c86b54a1f3d7814248dea61",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "uninitMemberVarNoCtor",
+          "cwe": "CWE-398",
+          "file": "benchmark/crow/crow_all.h",
+          "startLine": 11064,
+          "endLine": 11064,
+          "message": "Member variable 'SendMessageType::opcode' has no initializer.",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "04be571d491022711a5f21fa6f8e193a1239c372b9946c914f4105942ee747f0",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "uninitMemberVarNoCtor",
+          "cwe": "CWE-398",
+          "file": "benchmark/crow/crow_all.h",
+          "startLine": 11289,
+          "endLine": 11289,
+          "message": "Member variable 'call_params::handler' has no initializer.",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.39999999999999997,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "98f38b1b3cb518b9d640e42efe90a7df4e688c528c0e3abeb24e1ee35160235c",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "uninitMemberVarNoCtor",
+          "cwe": "CWE-398",
+          "file": "benchmark/crow/crow_all.h",
+          "startLine": 12088,
+          "endLine": 12088,
+          "message": "Member variable 'ParamTraits::type' has no initializer.",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "b1e8d1c5b95e8d5c7e6ad2ed7471b8c5787ee8b25f0dc1fd1fcc0cbb47e765f3",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "uninitMemberVar",
+          "cwe": "CWE-398",
+          "file": "benchmark/crow/crow_all.h",
+          "startLine": 10102,
+          "endLine": 10102,
+          "message": "Member variable 'Server < crow :: Crow <  > , TCPAcceptor , SocketAdaptor , Middlewares ... >::use_unix_' is not initialized in the constructor.",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "3e96aee24ee8f085871b3cbfdfcb421d39440942aa3fb344111ab39f7558a334",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "uninitMemberVar",
+          "cwe": "CWE-398",
+          "file": "benchmark/crow/crow_all.h",
+          "startLine": 9617,
+          "endLine": 9617,
+          "message": "Member variable 'Connection < SocketAdaptor , crow :: Crow <  > , Middlewares ... >::buffer_' is not initialized in the constructor.",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "95cceccf095d9c4cd8f54d890abbe37c0bfee3ec244e7174fac1190d4e0ce405",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "identicalConditionAfterEarlyExit",
+          "cwe": "CWE-398",
+          "file": "benchmark/crow/crow_all.h",
+          "startLine": 1541,
+          "endLine": 1541,
+          "message": "Identical condition and return expression 'a==0', return value is always false",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "c63609f97dd58f1f88746b0a679fbf4b75b646c61daa4964888039bf82b998ee",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "throwInEntryPoint",
+          "cwe": "CWE-398",
+          "file": "benchmark/crow/main.cpp",
+          "startLine": 16,
+          "endLine": 16,
+          "message": "Unhandled exception thrown in function that is an entry point.",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "7b4ef66bc9aeb6c7fc011eb0f67f2e9c9505f7246ffda6502ad13e4c90bf4b39",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "rethrowNoCurrentException",
+          "cwe": "CWE-480",
+          "file": "benchmark/crow/crow_all.h",
+          "startLine": 12796,
+          "endLine": 12796,
+          "message": "Rethrowing current exception with 'throw;', it seems there is no current exception to rethrow. If there is no current exception this calls std::terminate(). More: https://isocpp.org/wiki/faq/exceptions#throw-without-an-object",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "33a22beffdc0af017eef3edab2f72593a188a0071a95c6ab278db44469ecb1d0",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "dangerousTypeCast",
+          "cwe": "CWE-398",
+          "file": "benchmark/crow/crow_all.h",
+          "startLine": 10630,
+          "endLine": 10630,
+          "message": "Potentially invalid type conversion in old-style C cast, clarify/fix with C++ cast",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "6bdd456157e5c40c4b7ae525e1dbb1a7410aa40d611b1374ff08a9ca11c239d1",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "dangerousTypeCast",
+          "cwe": "CWE-398",
+          "file": "benchmark/crow/crow_all.h",
+          "startLine": 10658,
+          "endLine": 10658,
+          "message": "Potentially invalid type conversion in old-style C cast, clarify/fix with C++ cast",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "4f01b61506477e53d90a630f773e24ba09bce15018d07b2af11249ef3380f2ad",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "dangerousTypeCast",
+          "cwe": "CWE-398",
+          "file": "benchmark/crow/crow_all.h",
+          "startLine": 10855,
+          "endLine": 10855,
+          "message": "Potentially invalid type conversion in old-style C cast, clarify/fix with C++ cast",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.39999999999999997,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "4a9c7881e665574cdb98f2e798e59a25ce73b2201a9cff471b5fd6cc60e3a6e7",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "dangerousTypeCast",
+          "cwe": "CWE-398",
+          "file": "benchmark/crow/crow_all.h",
+          "startLine": 10936,
+          "endLine": 10936,
+          "message": "Potentially invalid type conversion in old-style C cast, clarify/fix with C++ cast",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "69acc24133db95ca98093e49df159143c924dcd69e765fec258e4bbe2ef56d08",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "dangerousTypeCast",
+          "cwe": "CWE-398",
+          "file": "benchmark/crow/crow_all.h",
+          "startLine": 10973,
+          "endLine": 10973,
+          "message": "Potentially invalid type conversion in old-style C cast, clarify/fix with C++ cast",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "8f6e2018d17dab5f324951d22b77c2386b4464d8ca8cb2d3887a09de9a62eb99",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "mismatchingContainers",
+          "cwe": "CWE-664",
+          "file": "benchmark/crow/crow_all.h",
+          "startLine": 644,
+          "endLine": 644,
+          "message": "Iterators of different containers 'url_' and 'qs.url_' are used together.",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "efae96c231b56330c2b2caf1216aa2d00aef3428d07788395b268736baaf48ca",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "uninitMemberVar",
+          "cwe": "CWE-398",
+          "file": "benchmark/crow/crow_all.h",
+          "startLine": 13229,
+          "endLine": 13229,
+          "message": "Member variable 'Crow <  >::comp_algorithm_' is not initialized in the constructor.",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "6fc0c227312db9a6b894729f878be29c5467e36749fb03b9fb474c3621a10e0f",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "uninitMemberVar",
+          "cwe": "CWE-398",
+          "file": "benchmark/crow/crow_all.h",
+          "startLine": 13233,
+          "endLine": 13233,
+          "message": "Member variable 'Crow <  >::comp_algorithm_' is not initialized in the constructor.",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "0bc65e86f6a0bc7df8e8ebbd7b629f1c303ebc25e1056bed0da598743da629cd",
+          "resolvedCapacityCount": 0
+        }
+      ]
+    },
+    {
+      "repository": "tinyxml2",
+      "origin": "https://github.com/leethomason/tinyxml2.git",
+      "commit": "8224e427b655b83dae5e2298f1e6919523a78737",
+      "sourceFiles": 2,
+      "scannerDurationMs": 14421,
+      "scannerErrors": {
+        "semgrep": [
+          "{\"code\":3,\"level\":\"warn\",\"type\":[\"PartialParsing\",[{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.cpp\",\"start\":{\"line\":45,\"col\":27,\"offset\":0},\"end\":{\"line\":45,\"col\":34,\"offset\":7}}]],\"message\":\"Syntax error at line D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.cpp:45:\\n `clang::` was unexpected\",\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.cpp\",\"spans\":[{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.cpp\",\"start\":{\"line\":45,\"col\":27,\"offset\":0},\"end\":{\"line\":45,\"col\":34,\"offset\":7}}]}",
+          "{\"code\":3,\"level\":\"warn\",\"type\":[\"PartialParsing\",[{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":71,\"col\":1,\"offset\":0},\"end\":{\"line\":71,\"col\":9,\"offset\":8}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":96,\"col\":19,\"offset\":0},\"end\":{\"line\":96,\"col\":22,\"offset\":3}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":97,\"col\":19,\"offset\":0},\"end\":{\"line\":97,\"col\":22,\"offset\":3}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":98,\"col\":19,\"offset\":0},\"end\":{\"line\":98,\"col\":22,\"offset\":3}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":109,\"col\":19,\"offset\":0},\"end\":{\"line\":109,\"col\":22,\"offset\":3}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":133,\"col\":5,\"offset\":0},\"end\":{\"line\":133,\"col\":9,\"offset\":4}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":147,\"col\":5,\"offset\":0},\"end\":{\"line\":147,\"col\":15,\"offset\":10}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":178,\"col\":5,\"offset\":0},\"end\":{\"line\":178,\"col\":9,\"offset\":4}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":189,\"col\":5,\"offset\":0},\"end\":{\"line\":189,\"col\":36,\"offset\":31}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":476,\"col\":5,\"offset\":0},\"end\":{\"line\":476,\"col\":26,\"offset\":21}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":668,\"col\":12,\"offset\":0},\"end\":{\"line\":668,\"col\":17,\"offset\":5}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":669,\"col\":12,\"offset\":0},\"end\":{\"line\":669,\"col\":17,\"offset\":5}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":673,\"col\":5,\"offset\":0},\"end\":{\"line\":673,\"col\":43,\"offset\":38}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":947,\"col\":5,\"offset\":0},\"end\":{\"line\":947,\"col\":13,\"offset\":8}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":948,\"col\":5,\"offset\":0},\"end\":{\"line\":948,\"col\":23,\"offset\":18}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":972,\"col\":5,\"offset\":0},\"end\":{\"line\":972,\"col\":30,\"offset\":25}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":989,\"col\":28,\"offset\":0},\"end\":{\"line\":989,\"col\":44,\"offset\":16}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":991,\"col\":12,\"offset\":0},\"end\":{\"line\":991,\"col\":17,\"offset\":5}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1015,\"col\":5,\"offset\":0},\"end\":{\"line\":1015,\"col\":77,\"offset\":72}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1021,\"col\":5,\"offset\":0},\"end\":{\"line\":1021,\"col\":9,\"offset\":4}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1023,\"col\":5,\"offset\":0},\"end\":{\"line\":1023,\"col\":30,\"offset\":25}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1029,\"col\":31,\"offset\":0},\"end\":{\"line\":1029,\"col\":47,\"offset\":16}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1031,\"col\":12,\"offset\":0},\"end\":{\"line\":1031,\"col\":17,\"offset\":5}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1033,\"col\":5,\"offset\":0},\"end\":{\"line\":1033,\"col\":45,\"offset\":40}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1046,\"col\":5,\"offset\":0},\"end\":{\"line\":1046,\"col\":13,\"offset\":8}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1047,\"col\":5,\"offset\":0},\"end\":{\"line\":1047,\"col\":26,\"offset\":21}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1052,\"col\":17,\"offset\":0},\"end\":{\"line\":1052,\"col\":34,\"offset\":17}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1068,\"col\":35,\"offset\":0},\"end\":{\"line\":1068,\"col\":51,\"offset\":16}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1070,\"col\":12,\"offset\":0},\"end\":{\"line\":1070,\"col\":17,\"offset\":5}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1072,\"col\":5,\"offset\":0},\"end\":{\"line\":1072,\"col\":53,\"offset\":48}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1085,\"col\":5,\"offset\":0},\"end\":{\"line\":1085,\"col\":13,\"offset\":8}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1086,\"col\":5,\"offset\":0},\"end\":{\"line\":1086,\"col\":30,\"offset\":25}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1091,\"col\":21,\"offset\":0},\"end\":{\"line\":1091,\"col\":42,\"offset\":21}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1103,\"col\":31,\"offset\":0},\"end\":{\"line\":1103,\"col\":47,\"offset\":16}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1105,\"col\":12,\"offset\":0},\"end\":{\"line\":1105,\"col\":17,\"offset\":5}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1107,\"col\":5,\"offset\":0},\"end\":{\"line\":1107,\"col\":45,\"offset\":40}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1120,\"col\":5,\"offset\":0},\"end\":{\"line\":1120,\"col\":13,\"offset\":8}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1121,\"col\":5,\"offset\":0},\"end\":{\"line\":1121,\"col\":26,\"offset\":21}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1126,\"col\":17,\"offset\":0},\"end\":{\"line\":1126,\"col\":34,\"offset\":17}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1140,\"col\":12,\"offset\":0},\"end\":{\"line\":1140,\"col\":17,\"offset\":5}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1244,\"col\":5,\"offset\":0},\"end\":{\"line\":1244,\"col\":40,\"offset\":35}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1262,\"col\":31,\"offset\":0},\"end\":{\"line\":1262,\"col\":47,\"offset\":16}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1264,\"col\":12,\"offset\":0},\"end\":{\"line\":1264,\"col\":17,\"offset\":5}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1681,\"col\":5,\"offset\":0},\"end\":{\"line\":1681,\"col\":9,\"offset\":4}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1681,\"col\":22,\"offset\":0},\"end\":{\"line\":1681,\"col\":26,\"offset\":4}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1681,\"col\":54,\"offset\":0},\"end\":{\"line\":1681,\"col\":57,\"offset\":3}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1681,\"col\":75,\"offset\":0},\"end\":{\"line\":1681,\"col\":83,\"offset\":8}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1685,\"col\":5,\"offset\":0},\"end\":{\"line\":1686,\"col\":36,\"offset\":59}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1715,\"col\":32,\"offset\":0},\"end\":{\"line\":1715,\"col\":48,\"offset\":16}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1717,\"col\":12,\"offset\":0},\"end\":{\"line\":1717,\"col\":17,\"offset\":5}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1720,\"col\":12,\"offset\":0},\"end\":{\"line\":1720,\"col\":17,\"offset\":5}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1721,\"col\":12,\"offset\":0},\"end\":{\"line\":1721,\"col\":17,\"offset\":5}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1722,\"col\":12,\"offset\":0},\"end\":{\"line\":1722,\"col\":17,\"offset\":5}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1723,\"col\":12,\"offset\":0},\"end\":{\"line\":1723,\"col\":17,\"offset\":5}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1724,\"col\":12,\"offset\":0},\"end\":{\"line\":1724,\"col\":17,\"offset\":5}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1727,\"col\":18,\"offset\":0},\"end\":{\"line\":1727,\"col\":22,\"offset\":4}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1727,\"col\":47,\"offset\":0},\"end\":{\"line\":1727,\"col\":57,\"offset\":10}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1728,\"col\":5,\"offset\":0},\"end\":{\"line\":1728,\"col\":19,\"offset\":14}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1930,\"col\":18,\"offset\":0},\"end\":{\"line\":1930,\"col\":36,\"offset\":18}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":2055,\"col\":5,\"offset\":0},\"end\":{\"line\":2055,\"col\":56,\"offset\":51}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":2135,\"col\":5,\"offset\":0},\"end\":{\"line\":2135,\"col\":67,\"offset\":62}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":2190,\"col\":5,\"offset\":0},\"end\":{\"line\":2190,\"col\":10,\"offset\":5}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":2236,\"col\":31,\"offset\":0},\"end\":{\"line\":2236,\"col\":50,\"offset\":19}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":2239,\"col\":5,\"offset\":0},\"end\":{\"line\":2239,\"col\":9,\"offset\":4}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":2250,\"col\":5,\"offset\":0},\"end\":{\"line\":2250,\"col\":148,\"offset\":143}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":2353,\"col\":5,\"offset\":0},\"end\":{\"line\":2353,\"col\":9,\"offset\":4}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":2353,\"col\":29,\"offset\":0},\"end\":{\"line\":2353,\"col\":33,\"offset\":4}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":2373,\"col\":5,\"offset\":0},\"end\":{\"line\":2373,\"col\":36,\"offset\":31}}]],\"message\":\"Syntax error at line D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h:71:\\n `#       ` was unexpected\",\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"spans\":[{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":71,\"col\":1,\"offset\":0},\"end\":{\"line\":71,\"col\":9,\"offset\":8}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":96,\"col\":19,\"offset\":0},\"end\":{\"line\":96,\"col\":22,\"offset\":3}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":97,\"col\":19,\"offset\":0},\"end\":{\"line\":97,\"col\":22,\"offset\":3}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":98,\"col\":19,\"offset\":0},\"end\":{\"line\":98,\"col\":22,\"offset\":3}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":109,\"col\":19,\"offset\":0},\"end\":{\"line\":109,\"col\":22,\"offset\":3}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":133,\"col\":5,\"offset\":0},\"end\":{\"line\":133,\"col\":9,\"offset\":4}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":147,\"col\":5,\"offset\":0},\"end\":{\"line\":147,\"col\":15,\"offset\":10}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":178,\"col\":5,\"offset\":0},\"end\":{\"line\":178,\"col\":9,\"offset\":4}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":189,\"col\":5,\"offset\":0},\"end\":{\"line\":189,\"col\":36,\"offset\":31}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":476,\"col\":5,\"offset\":0},\"end\":{\"line\":476,\"col\":26,\"offset\":21}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":668,\"col\":12,\"offset\":0},\"end\":{\"line\":668,\"col\":17,\"offset\":5}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":669,\"col\":12,\"offset\":0},\"end\":{\"line\":669,\"col\":17,\"offset\":5}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":673,\"col\":5,\"offset\":0},\"end\":{\"line\":673,\"col\":43,\"offset\":38}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":947,\"col\":5,\"offset\":0},\"end\":{\"line\":947,\"col\":13,\"offset\":8}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":948,\"col\":5,\"offset\":0},\"end\":{\"line\":948,\"col\":23,\"offset\":18}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":972,\"col\":5,\"offset\":0},\"end\":{\"line\":972,\"col\":30,\"offset\":25}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":989,\"col\":28,\"offset\":0},\"end\":{\"line\":989,\"col\":44,\"offset\":16}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":991,\"col\":12,\"offset\":0},\"end\":{\"line\":991,\"col\":17,\"offset\":5}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1015,\"col\":5,\"offset\":0},\"end\":{\"line\":1015,\"col\":77,\"offset\":72}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1021,\"col\":5,\"offset\":0},\"end\":{\"line\":1021,\"col\":9,\"offset\":4}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1023,\"col\":5,\"offset\":0},\"end\":{\"line\":1023,\"col\":30,\"offset\":25}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1029,\"col\":31,\"offset\":0},\"end\":{\"line\":1029,\"col\":47,\"offset\":16}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1031,\"col\":12,\"offset\":0},\"end\":{\"line\":1031,\"col\":17,\"offset\":5}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1033,\"col\":5,\"offset\":0},\"end\":{\"line\":1033,\"col\":45,\"offset\":40}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1046,\"col\":5,\"offset\":0},\"end\":{\"line\":1046,\"col\":13,\"offset\":8}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1047,\"col\":5,\"offset\":0},\"end\":{\"line\":1047,\"col\":26,\"offset\":21}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1052,\"col\":17,\"offset\":0},\"end\":{\"line\":1052,\"col\":34,\"offset\":17}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1068,\"col\":35,\"offset\":0},\"end\":{\"line\":1068,\"col\":51,\"offset\":16}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1070,\"col\":12,\"offset\":0},\"end\":{\"line\":1070,\"col\":17,\"offset\":5}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1072,\"col\":5,\"offset\":0},\"end\":{\"line\":1072,\"col\":53,\"offset\":48}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1085,\"col\":5,\"offset\":0},\"end\":{\"line\":1085,\"col\":13,\"offset\":8}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1086,\"col\":5,\"offset\":0},\"end\":{\"line\":1086,\"col\":30,\"offset\":25}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1091,\"col\":21,\"offset\":0},\"end\":{\"line\":1091,\"col\":42,\"offset\":21}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1103,\"col\":31,\"offset\":0},\"end\":{\"line\":1103,\"col\":47,\"offset\":16}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1105,\"col\":12,\"offset\":0},\"end\":{\"line\":1105,\"col\":17,\"offset\":5}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1107,\"col\":5,\"offset\":0},\"end\":{\"line\":1107,\"col\":45,\"offset\":40}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1120,\"col\":5,\"offset\":0},\"end\":{\"line\":1120,\"col\":13,\"offset\":8}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1121,\"col\":5,\"offset\":0},\"end\":{\"line\":1121,\"col\":26,\"offset\":21}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1126,\"col\":17,\"offset\":0},\"end\":{\"line\":1126,\"col\":34,\"offset\":17}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1140,\"col\":12,\"offset\":0},\"end\":{\"line\":1140,\"col\":17,\"offset\":5}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1244,\"col\":5,\"offset\":0},\"end\":{\"line\":1244,\"col\":40,\"offset\":35}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1262,\"col\":31,\"offset\":0},\"end\":{\"line\":1262,\"col\":47,\"offset\":16}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1264,\"col\":12,\"offset\":0},\"end\":{\"line\":1264,\"col\":17,\"offset\":5}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1681,\"col\":5,\"offset\":0},\"end\":{\"line\":1681,\"col\":9,\"offset\":4}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1681,\"col\":22,\"offset\":0},\"end\":{\"line\":1681,\"col\":26,\"offset\":4}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1681,\"col\":54,\"offset\":0},\"end\":{\"line\":1681,\"col\":57,\"offset\":3}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1681,\"col\":75,\"offset\":0},\"end\":{\"line\":1681,\"col\":83,\"offset\":8}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1685,\"col\":5,\"offset\":0},\"end\":{\"line\":1686,\"col\":36,\"offset\":59}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1715,\"col\":32,\"offset\":0},\"end\":{\"line\":1715,\"col\":48,\"offset\":16}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1717,\"col\":12,\"offset\":0},\"end\":{\"line\":1717,\"col\":17,\"offset\":5}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1720,\"col\":12,\"offset\":0},\"end\":{\"line\":1720,\"col\":17,\"offset\":5}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1721,\"col\":12,\"offset\":0},\"end\":{\"line\":1721,\"col\":17,\"offset\":5}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1722,\"col\":12,\"offset\":0},\"end\":{\"line\":1722,\"col\":17,\"offset\":5}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1723,\"col\":12,\"offset\":0},\"end\":{\"line\":1723,\"col\":17,\"offset\":5}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1724,\"col\":12,\"offset\":0},\"end\":{\"line\":1724,\"col\":17,\"offset\":5}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1727,\"col\":18,\"offset\":0},\"end\":{\"line\":1727,\"col\":22,\"offset\":4}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1727,\"col\":47,\"offset\":0},\"end\":{\"line\":1727,\"col\":57,\"offset\":10}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1728,\"col\":5,\"offset\":0},\"end\":{\"line\":1728,\"col\":19,\"offset\":14}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":1930,\"col\":18,\"offset\":0},\"end\":{\"line\":1930,\"col\":36,\"offset\":18}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":2055,\"col\":5,\"offset\":0},\"end\":{\"line\":2055,\"col\":56,\"offset\":51}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":2135,\"col\":5,\"offset\":0},\"end\":{\"line\":2135,\"col\":67,\"offset\":62}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":2190,\"col\":5,\"offset\":0},\"end\":{\"line\":2190,\"col\":10,\"offset\":5}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":2236,\"col\":31,\"offset\":0},\"end\":{\"line\":2236,\"col\":50,\"offset\":19}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":2239,\"col\":5,\"offset\":0},\"end\":{\"line\":2239,\"col\":9,\"offset\":4}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":2250,\"col\":5,\"offset\":0},\"end\":{\"line\":2250,\"col\":148,\"offset\":143}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":2353,\"col\":5,\"offset\":0},\"end\":{\"line\":2353,\"col\":9,\"offset\":4}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":2353,\"col\":29,\"offset\":0},\"end\":{\"line\":2353,\"col\":33,\"offset\":4}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\tinyxml2\\\\tinyxml2.h\",\"start\":{\"line\":2373,\"col\":5,\"offset\":0},\"end\":{\"line\":2373,\"col\":36,\"offset\":31}}]}"
+        ],
+        "cppcheck": []
+      },
+      "findingCounts": {
+        "semgrep": 11,
+        "cppcheck": 3
+      },
+      "evidenceOutcomes": {
+        "unresolved": 14
+      },
+      "propertyPacks": {
+        "extent-range": 10,
+        "unsupported": 2,
+        "null-dereference": 2
+      },
+      "findings": [
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "file": "tinyxml2.cpp",
+          "startLine": 194,
+          "endLine": 194,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "'_start' is not a parameter of 'SetStr'"
+          ],
+          "evidenceSha256": "1701447e76c832f6ecf2f11eea42f72e84a21699469e40d0630e3a8a083c0ea1",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "file": "tinyxml2.cpp",
+          "startLine": 194,
+          "endLine": 194,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "'_start' is not a parameter of 'SetStr'"
+          ],
+          "evidenceSha256": "e60c19d817866387d648cc72fd5be4ea4ab5c3006bc0cbd196deca79d2579ac3",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "file": "tinyxml2.cpp",
+          "startLine": 330,
+          "endLine": 330,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "'q' is not a parameter of 'GetStr'"
+          ],
+          "evidenceSha256": "c1cf91b1c1c0660804f0a5fd62f9051cbc1f1098334cf2647397f953a74cc10e",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "file": "tinyxml2.cpp",
+          "startLine": 330,
+          "endLine": 330,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "'q' is not a parameter of 'GetStr'"
+          ],
+          "evidenceSha256": "f35979b4186909a23537a9d07acdd22f5e6692af64601b5dc341549dfde9ea39",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-22-fopen-non-literal-path",
+          "cwe": "CWE-22",
+          "file": "tinyxml2.cpp",
+          "startLine": 2327,
+          "endLine": 2327,
+          "message": "CWE-22: fopen() called with non-literal path. If path contains user input, validate against base directory and reject \"../\" sequences.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "e99fe5f79a9c6414b17758ad760da040108749415564451bc29b27f78d57bbf2",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "file": "tinyxml2.cpp",
+          "startLine": 2468,
+          "endLine": 2468,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "'_charBuffer' is not a parameter of 'Parse'"
+          ],
+          "evidenceSha256": "e6cb26118fbd2826b0dfd7a8b03f81475921bf68bb7214cdab498e6b5ea8bc52",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "file": "tinyxml2.cpp",
+          "startLine": 2468,
+          "endLine": 2468,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "'_charBuffer' is not a parameter of 'Parse'"
+          ],
+          "evidenceSha256": "fc6b8248aaff46592988a7943ef7c8797badff30f922e82c8ce6907ed7f11829",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "file": "tinyxml2.cpp",
+          "startLine": 2647,
+          "endLine": 2647,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "'p' is not a parameter of 'Write'"
+          ],
+          "evidenceSha256": "6ca15594a9d770a465d53afaa1a7150e5da18df1d128c08d0f0e4ab469987b65",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "file": "tinyxml2.cpp",
+          "startLine": 2647,
+          "endLine": 2647,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "'p' is not a parameter of 'Write'"
+          ],
+          "evidenceSha256": "3463dd7c7a36ed145b5b3ba395395ca73b94d5b8822e0372abce9c761629ae4a",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "file": "tinyxml2.h",
+          "startLine": 302,
+          "endLine": 302,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.\n",
+          "priorityTier": "likely",
+          "priorityScore": 0.6524,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "'newMem' is not a parameter of 'EnsureCapacity'",
+            "a concrete counterexample or proven capacity/extent contradiction"
+          ],
+          "evidenceSha256": "2783f15ae35629e99ddc5b436f8b501da40c8538c92b5a70f904967175ef0c26",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "file": "tinyxml2.h",
+          "startLine": 302,
+          "endLine": 302,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.\n",
+          "priorityTier": "likely",
+          "priorityScore": 0.6524,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "'newMem' is not a parameter of 'EnsureCapacity'"
+          ],
+          "evidenceSha256": "39b7955c22e81bce17884828b388f2b643b596bac3e7917e04c5cb6738b07630",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "uninitMemberVar",
+          "cwe": "CWE-398",
+          "file": "tinyxml2.h",
+          "startLine": 203,
+          "endLine": 203,
+          "message": "Member variable 'DynArray < XMLNode * , 10 >::_pool' is not initialized in the constructor.",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "8c285eb77184322988d58b88e45c5e8008a05f708942de42e85b55a61d375e4b",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "nullPointerRedundantCheck",
+          "cwe": "CWE-476",
+          "file": "tinyxml2.cpp",
+          "startLine": 1972,
+          "endLine": 1972,
+          "message": "Either the condition '!p' is redundant or there is possible null pointer dereference: p.",
+          "priorityTier": "likely",
+          "priorityScore": 0.7489999999999999,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "null-dereference",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "no allocation site in the enclosing function to attribute the null check to",
+            "decisive null-dereference facts for the reported sink"
+          ],
+          "evidenceSha256": "cd4c71356ef5c58d6509482689a2fda0896b7fc38f40986e5cacbdd258711323",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "nullPointerRedundantCheck",
+          "cwe": "CWE-476",
+          "file": "tinyxml2.cpp",
+          "startLine": 1978,
+          "endLine": 1978,
+          "message": "Either the condition '!p' is redundant or there is possible null pointer dereference: p.",
+          "priorityTier": "likely",
+          "priorityScore": 0.7489999999999999,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "null-dereference",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "no allocation site in the enclosing function to attribute the null check to",
+            "decisive null-dereference facts for the reported sink"
+          ],
+          "evidenceSha256": "cf9f21a005c4bbb74722f1c7612fe4df37e3b7624d2c656dc429cfd846ec8e3e",
+          "resolvedCapacityCount": 0
+        }
+      ]
+    },
+    {
+      "repository": "yaml-cpp",
+      "origin": "https://github.com/jbeder/yaml-cpp.git",
+      "commit": "562aefc114938e388457e6a531ed7b54d9dc1b62",
+      "sourceFiles": 88,
+      "scannerDurationMs": 30471,
+      "scannerErrors": {
+        "semgrep": [
+          "{\"code\":3,\"level\":\"warn\",\"type\":\"Syntax error\",\"message\":\"Syntax error at line D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\emitter.h:1:\\n `#ifndef EMITTER_H_62B23520_7C8E_11DE_8A39_0800200C9A66\\r\\n#define EMITTER_H_62B23520_7C8E_11DE_8A39_0800200C9A66\\r\\n\\r\\n#if defined(_MSC_VER) ||                                            \\\\\\r\\n    (defined(__GNUC__) && (__GNUC__ == 3 && __GNUC_MINOR__ >= 4) || \\\\\\r\\n     (__GNUC__ >= 4))  // GCC supports \\\"pragma once\\\" correctly since 3.4\\r\\n#pragma once\\r\\n#endif\\r\\n\\r\\n#include <cstddef>\\r\\n#include <memory>\\r\\n#include <sstream>\\r\\n#include <string>\\r\\n\\r\\n#include \\\"yaml-cpp/binary.h\\\"\\r\\n#include \\\"yaml-cpp/dll.h\\\"\\r\\n#include \\\"yaml-cpp/emitterdef.h\\\"\\r\\n#include \\\"yaml-cpp/emittermanip.h\\\"\\r\\n#include \\\"yaml-cpp/noncopyable.h\\\"\\r\\n#include \\\"yaml-cpp/null.h\\\"\\r\\n#include \\\"yaml-cpp/ostream_wrapper.h\\\"\\r\\n\\r\\nnamespace YAML {\\r\\nclass Binary;\\r\\nstruct _Null;\\r\\n}  // namespace YAML\\r\\n\\r\\nnamespace YAML {\\r\\nclass EmitterState;\\r\\n\\r\\nclass YAML_CPP_API Emitter : private noncopyable {\\r\\n public:\\r\\n  Emitter();\\r\\n  explicit Emitter(std::ostream& stream);\\r\\n  ~Emitter();\\r\\n\\r\\n  // output\\r\\n  const char* c_str() const;\\r\\n  std::size_t size() const;\\r\\n\\r\\n  // state checking\\r\\n  bool good() const;\\r\\n  const std::string GetLastError() const;\\r\\n\\r\\n  // global setters\\r\\n  bool SetOutputCharset(EMITTER_MANIP value);\\r\\n  bool SetStringFormat(EMITTER_MANIP value);\\r\\n  bool SetBoolFormat(EMITTER_MANIP value);\\r\\n  bool SetIntBase(EMITTER_MANIP value);\\r\\n  bool SetSeqFormat(EMITTER_MANIP value);\\r\\n  bool SetMapFormat(EMITTER_MANIP value);\\r\\n  bool SetIndent(std::size_t n);\\r\\n  bool SetPreCommentIndent(std::size_t n);\\r\\n  bool SetPostCommentIndent(std::size_t n);\\r\\n  bool SetFloatPrecision(std::size_t n);\\r\\n  bool SetDoublePrecision(std::size_t n);\\r\\n\\r\\n  // local setters\\r\\n  Emitter& SetLocalValue(EMITTER_MANIP value);\\r\\n  Emitter& SetLocalIndent(const _Indent& indent);\\r\\n  Emitter& SetLocalPrecision(const _Precision& precision);\\r\\n\\r\\n  // overloads of write\\r\\n  Emitter& Write(const std::string& str);\\r\\n  Emitter& Write(bool b);\\r\\n  Emitter& Write(char ch);\\r\\n  Emitter& Write(const _Alias& alias);\\r\\n  Emitter& Write(const _Anchor& anchor);\\r\\n  Emitter& Write(const _Tag& tag);\\r\\n  Emitter& Write(const _Comment& comment);\\r\\n  Emitter&... (truncated 5369 more characters)\",\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\emitter.h\"}",
+          "{\"code\":3,\"level\":\"warn\",\"type\":[\"PartialParsing\",[{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\binary.h\",\"start\":{\"line\":22,\"col\":3,\"offset\":0},\"end\":{\"line\":22,\"col\":13,\"offset\":10}}]],\"message\":\"Syntax error at line D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\binary.h:22:\\n `Binary() :` was unexpected\",\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\binary.h\",\"spans\":[{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\binary.h\",\"start\":{\"line\":22,\"col\":3,\"offset\":0},\"end\":{\"line\":22,\"col\":13,\"offset\":10}}]}",
+          "{\"code\":3,\"level\":\"warn\",\"type\":[\"PartialParsing\",[{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":100,\"col\":55,\"offset\":0},\"end\":{\"line\":100,\"col\":56,\"offset\":1}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":112,\"col\":58,\"offset\":0},\"end\":{\"line\":112,\"col\":59,\"offset\":1}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":119,\"col\":20,\"offset\":0},\"end\":{\"line\":119,\"col\":38,\"offset\":18}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":120,\"col\":8,\"offset\":0},\"end\":{\"line\":121,\"col\":56,\"offset\":58}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":123,\"col\":11,\"offset\":0},\"end\":{\"line\":123,\"col\":42,\"offset\":31}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":144,\"col\":36,\"offset\":0},\"end\":{\"line\":144,\"col\":54,\"offset\":18}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":145,\"col\":8,\"offset\":0},\"end\":{\"line\":146,\"col\":62,\"offset\":64}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":149,\"col\":3,\"offset\":0},\"end\":{\"line\":149,\"col\":48,\"offset\":45}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":152,\"col\":44,\"offset\":0},\"end\":{\"line\":152,\"col\":62,\"offset\":18}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":153,\"col\":8,\"offset\":0},\"end\":{\"line\":154,\"col\":70,\"offset\":72}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":157,\"col\":3,\"offset\":0},\"end\":{\"line\":157,\"col\":56,\"offset\":53}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":161,\"col\":20,\"offset\":0},\"end\":{\"line\":161,\"col\":42,\"offset\":22}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":162,\"col\":8,\"offset\":0},\"end\":{\"line\":163,\"col\":35,\"offset\":37}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":166,\"col\":3,\"offset\":0},\"end\":{\"line\":166,\"col\":46,\"offset\":43}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":169,\"col\":20,\"offset\":0},\"end\":{\"line\":169,\"col\":40,\"offset\":20}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":170,\"col\":8,\"offset\":0},\"end\":{\"line\":171,\"col\":11,\"offset\":13}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":172,\"col\":3,\"offset\":0},\"end\":{\"line\":173,\"col\":8,\"offset\":54}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":176,\"col\":3,\"offset\":0},\"end\":{\"line\":176,\"col\":44,\"offset\":41}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":180,\"col\":37,\"offset\":0},\"end\":{\"line\":180,\"col\":57,\"offset\":20}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":181,\"col\":8,\"offset\":0},\"end\":{\"line\":182,\"col\":53,\"offset\":55}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":184,\"col\":31,\"offset\":0},\"end\":{\"line\":184,\"col\":48,\"offset\":17}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":195,\"col\":20,\"offset\":0},\"end\":{\"line\":195,\"col\":40,\"offset\":20}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":196,\"col\":8,\"offset\":0},\"end\":{\"line\":197,\"col\":16,\"offset\":18}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":200,\"col\":3,\"offset\":0},\"end\":{\"line\":200,\"col\":44,\"offset\":41}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":203,\"col\":20,\"offset\":0},\"end\":{\"line\":203,\"col\":42,\"offset\":22}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":205,\"col\":3,\"offset\":0},\"end\":{\"line\":206,\"col\":65,\"offset\":107}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":208,\"col\":3,\"offset\":0},\"end\":{\"line\":208,\"col\":46,\"offset\":43}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":217,\"col\":20,\"offset\":0},\"end\":{\"line\":217,\"col\":43,\"offset\":23}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":218,\"col\":8,\"offset\":0},\"end\":{\"line\":219,\"col\":19,\"offset\":21}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":222,\"col\":3,\"offset\":0},\"end\":{\"line\":222,\"col\":47,\"offset\":44}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":225,\"col\":20,\"offset\":0},\"end\":{\"line\":225,\"col\":41,\"offset\":21}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":226,\"col\":8,\"offset\":0},\"end\":{\"line\":227,\"col\":17,\"offset\":19}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":230,\"col\":3,\"offset\":0},\"end\":{\"line\":230,\"col\":45,\"offset\":42}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":233,\"col\":20,\"offset\":0},\"end\":{\"line\":233,\"col\":40,\"offset\":20}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":234,\"col\":8,\"offset\":0},\"end\":{\"line\":235,\"col\":16,\"offset\":18}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":238,\"col\":3,\"offset\":0},\"end\":{\"line\":238,\"col\":44,\"offset\":41}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":241,\"col\":20,\"offset\":0},\"end\":{\"line\":241,\"col\":38,\"offset\":18}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":242,\"col\":8,\"offset\":0},\"end\":{\"line\":243,\"col\":14,\"offset\":16}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":246,\"col\":3,\"offset\":0},\"end\":{\"line\":246,\"col\":42,\"offset\":39}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":249,\"col\":37,\"offset\":0},\"end\":{\"line\":249,\"col\":55,\"offset\":18}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":250,\"col\":8,\"offset\":0},\"end\":{\"line\":251,\"col\":44,\"offset\":46}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":254,\"col\":3,\"offset\":0},\"end\":{\"line\":254,\"col\":49,\"offset\":46}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":257,\"col\":20,\"offset\":0},\"end\":{\"line\":257,\"col\":36,\"offset\":16}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":259,\"col\":3,\"offset\":0},\"end\":{\"line\":259,\"col\":63,\"offset\":60}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":261,\"col\":3,\"offset\":0},\"end\":{\"line\":261,\"col\":40,\"offset\":37}}]],\"message\":\"Syntax error at line D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h:100:\\n `*` was unexpected\",\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"spans\":[{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":100,\"col\":55,\"offset\":0},\"end\":{\"line\":100,\"col\":56,\"offset\":1}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":112,\"col\":58,\"offset\":0},\"end\":{\"line\":112,\"col\":59,\"offset\":1}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":119,\"col\":20,\"offset\":0},\"end\":{\"line\":119,\"col\":38,\"offset\":18}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":120,\"col\":8,\"offset\":0},\"end\":{\"line\":121,\"col\":56,\"offset\":58}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":123,\"col\":11,\"offset\":0},\"end\":{\"line\":123,\"col\":42,\"offset\":31}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":144,\"col\":36,\"offset\":0},\"end\":{\"line\":144,\"col\":54,\"offset\":18}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":145,\"col\":8,\"offset\":0},\"end\":{\"line\":146,\"col\":62,\"offset\":64}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":149,\"col\":3,\"offset\":0},\"end\":{\"line\":149,\"col\":48,\"offset\":45}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":152,\"col\":44,\"offset\":0},\"end\":{\"line\":152,\"col\":62,\"offset\":18}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":153,\"col\":8,\"offset\":0},\"end\":{\"line\":154,\"col\":70,\"offset\":72}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":157,\"col\":3,\"offset\":0},\"end\":{\"line\":157,\"col\":56,\"offset\":53}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":161,\"col\":20,\"offset\":0},\"end\":{\"line\":161,\"col\":42,\"offset\":22}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":162,\"col\":8,\"offset\":0},\"end\":{\"line\":163,\"col\":35,\"offset\":37}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":166,\"col\":3,\"offset\":0},\"end\":{\"line\":166,\"col\":46,\"offset\":43}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":169,\"col\":20,\"offset\":0},\"end\":{\"line\":169,\"col\":40,\"offset\":20}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":170,\"col\":8,\"offset\":0},\"end\":{\"line\":171,\"col\":11,\"offset\":13}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":172,\"col\":3,\"offset\":0},\"end\":{\"line\":173,\"col\":8,\"offset\":54}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":176,\"col\":3,\"offset\":0},\"end\":{\"line\":176,\"col\":44,\"offset\":41}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":180,\"col\":37,\"offset\":0},\"end\":{\"line\":180,\"col\":57,\"offset\":20}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":181,\"col\":8,\"offset\":0},\"end\":{\"line\":182,\"col\":53,\"offset\":55}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":184,\"col\":31,\"offset\":0},\"end\":{\"line\":184,\"col\":48,\"offset\":17}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":195,\"col\":20,\"offset\":0},\"end\":{\"line\":195,\"col\":40,\"offset\":20}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":196,\"col\":8,\"offset\":0},\"end\":{\"line\":197,\"col\":16,\"offset\":18}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":200,\"col\":3,\"offset\":0},\"end\":{\"line\":200,\"col\":44,\"offset\":41}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":203,\"col\":20,\"offset\":0},\"end\":{\"line\":203,\"col\":42,\"offset\":22}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":205,\"col\":3,\"offset\":0},\"end\":{\"line\":206,\"col\":65,\"offset\":107}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":208,\"col\":3,\"offset\":0},\"end\":{\"line\":208,\"col\":46,\"offset\":43}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":217,\"col\":20,\"offset\":0},\"end\":{\"line\":217,\"col\":43,\"offset\":23}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":218,\"col\":8,\"offset\":0},\"end\":{\"line\":219,\"col\":19,\"offset\":21}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":222,\"col\":3,\"offset\":0},\"end\":{\"line\":222,\"col\":47,\"offset\":44}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":225,\"col\":20,\"offset\":0},\"end\":{\"line\":225,\"col\":41,\"offset\":21}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":226,\"col\":8,\"offset\":0},\"end\":{\"line\":227,\"col\":17,\"offset\":19}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":230,\"col\":3,\"offset\":0},\"end\":{\"line\":230,\"col\":45,\"offset\":42}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":233,\"col\":20,\"offset\":0},\"end\":{\"line\":233,\"col\":40,\"offset\":20}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":234,\"col\":8,\"offset\":0},\"end\":{\"line\":235,\"col\":16,\"offset\":18}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":238,\"col\":3,\"offset\":0},\"end\":{\"line\":238,\"col\":44,\"offset\":41}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":241,\"col\":20,\"offset\":0},\"end\":{\"line\":241,\"col\":38,\"offset\":18}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":242,\"col\":8,\"offset\":0},\"end\":{\"line\":243,\"col\":14,\"offset\":16}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":246,\"col\":3,\"offset\":0},\"end\":{\"line\":246,\"col\":42,\"offset\":39}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":249,\"col\":37,\"offset\":0},\"end\":{\"line\":249,\"col\":55,\"offset\":18}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":250,\"col\":8,\"offset\":0},\"end\":{\"line\":251,\"col\":44,\"offset\":46}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":254,\"col\":3,\"offset\":0},\"end\":{\"line\":254,\"col\":49,\"offset\":46}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":257,\"col\":20,\"offset\":0},\"end\":{\"line\":257,\"col\":36,\"offset\":16}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":259,\"col\":3,\"offset\":0},\"end\":{\"line\":259,\"col\":63,\"offset\":60}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\exceptions.h\",\"start\":{\"line\":261,\"col\":3,\"offset\":0},\"end\":{\"line\":261,\"col\":40,\"offset\":37}}]}",
+          "{\"code\":3,\"level\":\"warn\",\"type\":[\"PartialParsing\",[{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\mark.h\",\"start\":{\"line\":23,\"col\":9,\"offset\":0},\"end\":{\"line\":24,\"col\":41,\"offset\":43}}]],\"message\":\"Syntax error at line D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\mark.h:23:\\n `:\\r\\n  Mark(int pos_, int line_, int column_)` was unexpected\",\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\mark.h\",\"spans\":[{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\mark.h\",\"start\":{\"line\":23,\"col\":9,\"offset\":0},\"end\":{\"line\":24,\"col\":41,\"offset\":43}}]}",
+          "{\"code\":3,\"level\":\"warn\",\"type\":[\"PartialParsing\",[{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\convert.h\",\"start\":{\"line\":138,\"col\":1,\"offset\":0},\"end\":{\"line\":138,\"col\":49,\"offset\":48}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\convert.h\",\"start\":{\"line\":140,\"col\":1,\"offset\":0},\"end\":{\"line\":140,\"col\":56,\"offset\":55}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\convert.h\",\"start\":{\"line\":141,\"col\":1,\"offset\":0},\"end\":{\"line\":141,\"col\":55,\"offset\":54}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\convert.h\",\"start\":{\"line\":142,\"col\":1,\"offset\":0},\"end\":{\"line\":142,\"col\":60,\"offset\":59}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\convert.h\",\"start\":{\"line\":145,\"col\":1,\"offset\":0},\"end\":{\"line\":145,\"col\":51,\"offset\":50}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\convert.h\",\"start\":{\"line\":146,\"col\":1,\"offset\":0},\"end\":{\"line\":146,\"col\":55,\"offset\":54}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\convert.h\",\"start\":{\"line\":150,\"col\":1,\"offset\":0},\"end\":{\"line\":150,\"col\":51,\"offset\":50}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\convert.h\",\"start\":{\"line\":161,\"col\":23,\"offset\":0},\"end\":{\"line\":161,\"col\":27,\"offset\":4}}]],\"message\":\"Syntax error at line D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\convert.h:138:\\n `YAML_DEFINE_CONVERT_STREAMABLE_SIGNED(long long)` was unexpected\",\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\convert.h\",\"spans\":[{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\convert.h\",\"start\":{\"line\":138,\"col\":1,\"offset\":0},\"end\":{\"line\":138,\"col\":49,\"offset\":48}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\convert.h\",\"start\":{\"line\":140,\"col\":1,\"offset\":0},\"end\":{\"line\":140,\"col\":56,\"offset\":55}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\convert.h\",\"start\":{\"line\":141,\"col\":1,\"offset\":0},\"end\":{\"line\":141,\"col\":55,\"offset\":54}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\convert.h\",\"start\":{\"line\":142,\"col\":1,\"offset\":0},\"end\":{\"line\":142,\"col\":60,\"offset\":59}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\convert.h\",\"start\":{\"line\":145,\"col\":1,\"offset\":0},\"end\":{\"line\":145,\"col\":51,\"offset\":50}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\convert.h\",\"start\":{\"line\":146,\"col\":1,\"offset\":0},\"end\":{\"line\":146,\"col\":55,\"offset\":54}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\convert.h\",\"start\":{\"line\":150,\"col\":1,\"offset\":0},\"end\":{\"line\":150,\"col\":51,\"offset\":50}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\convert.h\",\"start\":{\"line\":161,\"col\":23,\"offset\":0},\"end\":{\"line\":161,\"col\":27,\"offset\":4}}]}",
+          "{\"code\":3,\"level\":\"warn\",\"type\":[\"PartialParsing\",[{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\detail\\\\memory.h\",\"start\":{\"line\":29,\"col\":11,\"offset\":0},\"end\":{\"line\":29,\"col\":14,\"offset\":3}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\detail\\\\memory.h\",\"start\":{\"line\":35,\"col\":3,\"offset\":0},\"end\":{\"line\":35,\"col\":42,\"offset\":39}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\detail\\\\memory.h\",\"start\":{\"line\":41,\"col\":17,\"offset\":0},\"end\":{\"line\":41,\"col\":26,\"offset\":9}}]],\"message\":\"Syntax error at line D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\detail\\\\memory.h:29:\\n `std` was unexpected\",\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\detail\\\\memory.h\",\"spans\":[{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\detail\\\\memory.h\",\"start\":{\"line\":29,\"col\":11,\"offset\":0},\"end\":{\"line\":29,\"col\":14,\"offset\":3}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\detail\\\\memory.h\",\"start\":{\"line\":35,\"col\":3,\"offset\":0},\"end\":{\"line\":35,\"col\":42,\"offset\":39}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\detail\\\\memory.h\",\"start\":{\"line\":41,\"col\":17,\"offset\":0},\"end\":{\"line\":41,\"col\":26,\"offset\":9}}]}",
+          "{\"code\":3,\"level\":\"warn\",\"type\":[\"PartialParsing\",[{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\detail\\\\node_data.h\",\"start\":{\"line\":84,\"col\":10,\"offset\":0},\"end\":{\"line\":84,\"col\":13,\"offset\":3}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\detail\\\\node_data.h\",\"start\":{\"line\":87,\"col\":3,\"offset\":0},\"end\":{\"line\":87,\"col\":7,\"offset\":4}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\detail\\\\node_data.h\",\"start\":{\"line\":87,\"col\":27,\"offset\":0},\"end\":{\"line\":87,\"col\":32,\"offset\":5}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\detail\\\\node_data.h\",\"start\":{\"line\":101,\"col\":3,\"offset\":0},\"end\":{\"line\":101,\"col\":7,\"offset\":4}}]],\"message\":\"Syntax error at line D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\detail\\\\node_data.h:84:\\n `std` was unexpected\",\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\detail\\\\node_data.h\",\"spans\":[{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\detail\\\\node_data.h\",\"start\":{\"line\":84,\"col\":10,\"offset\":0},\"end\":{\"line\":84,\"col\":13,\"offset\":3}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\detail\\\\node_data.h\",\"start\":{\"line\":87,\"col\":3,\"offset\":0},\"end\":{\"line\":87,\"col\":7,\"offset\":4}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\detail\\\\node_data.h\",\"start\":{\"line\":87,\"col\":27,\"offset\":0},\"end\":{\"line\":87,\"col\":32,\"offset\":5}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\detail\\\\node_data.h\",\"start\":{\"line\":101,\"col\":3,\"offset\":0},\"end\":{\"line\":101,\"col\":7,\"offset\":4}}]}",
+          "{\"code\":3,\"level\":\"warn\",\"type\":[\"PartialParsing\",[{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\emit.h\",\"start\":{\"line\":23,\"col\":14,\"offset\":0},\"end\":{\"line\":23,\"col\":21,\"offset\":7}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\emit.h\",\"start\":{\"line\":26,\"col\":14,\"offset\":0},\"end\":{\"line\":26,\"col\":26,\"offset\":12}}]],\"message\":\"Syntax error at line D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\emit.h:23:\\n `Emitter` was unexpected\",\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\emit.h\",\"spans\":[{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\emit.h\",\"start\":{\"line\":23,\"col\":14,\"offset\":0},\"end\":{\"line\":23,\"col\":21,\"offset\":7}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\emit.h\",\"start\":{\"line\":26,\"col\":14,\"offset\":0},\"end\":{\"line\":26,\"col\":26,\"offset\":12}}]}",
+          "{\"code\":3,\"level\":\"warn\",\"type\":[\"PartialParsing\",[{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\impl.h\",\"start\":{\"line\":332,\"col\":18,\"offset\":0},\"end\":{\"line\":332,\"col\":19,\"offset\":1}}]],\"message\":\"Syntax error at line D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\impl.h:332:\\n `&` was unexpected\",\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\impl.h\",\"spans\":[{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\impl.h\",\"start\":{\"line\":332,\"col\":18,\"offset\":0},\"end\":{\"line\":332,\"col\":19,\"offset\":1}}]}",
+          "{\"code\":3,\"level\":\"warn\",\"type\":[\"PartialParsing\",[{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\node.h\",\"start\":{\"line\":31,\"col\":3,\"offset\":0},\"end\":{\"line\":31,\"col\":15,\"offset\":12}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\node.h\",\"start\":{\"line\":32,\"col\":10,\"offset\":0},\"end\":{\"line\":32,\"col\":15,\"offset\":5}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\node.h\",\"start\":{\"line\":33,\"col\":10,\"offset\":0},\"end\":{\"line\":33,\"col\":16,\"offset\":6}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\node.h\",\"start\":{\"line\":34,\"col\":10,\"offset\":0},\"end\":{\"line\":34,\"col\":15,\"offset\":5}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\node.h\",\"start\":{\"line\":35,\"col\":10,\"offset\":0},\"end\":{\"line\":35,\"col\":15,\"offset\":5}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\node.h\",\"start\":{\"line\":45,\"col\":3,\"offset\":0},\"end\":{\"line\":45,\"col\":38,\"offset\":35}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\node.h\",\"start\":{\"line\":48,\"col\":12,\"offset\":0},\"end\":{\"line\":55,\"col\":7,\"offset\":176}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\node.h\",\"start\":{\"line\":117,\"col\":3,\"offset\":0},\"end\":{\"line\":117,\"col\":7,\"offset\":4}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\node.h\",\"start\":{\"line\":118,\"col\":3,\"offset\":0},\"end\":{\"line\":119,\"col\":74,\"offset\":97}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\node.h\",\"start\":{\"line\":132,\"col\":3,\"offset\":0},\"end\":{\"line\":132,\"col\":7,\"offset\":4}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\node.h\",\"start\":{\"line\":137,\"col\":14,\"offset\":0},\"end\":{\"line\":137,\"col\":18,\"offset\":4}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\node.h\",\"start\":{\"line\":139,\"col\":14,\"offset\":0},\"end\":{\"line\":139,\"col\":18,\"offset\":4}}]],\"message\":\"Syntax error at line D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\node.h:31:\\n `friend class` was unexpected\",\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\node.h\",\"spans\":[{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\node.h\",\"start\":{\"line\":31,\"col\":3,\"offset\":0},\"end\":{\"line\":31,\"col\":15,\"offset\":12}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\node.h\",\"start\":{\"line\":32,\"col\":10,\"offset\":0},\"end\":{\"line\":32,\"col\":15,\"offset\":5}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\node.h\",\"start\":{\"line\":33,\"col\":10,\"offset\":0},\"end\":{\"line\":33,\"col\":16,\"offset\":6}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\node.h\",\"start\":{\"line\":34,\"col\":10,\"offset\":0},\"end\":{\"line\":34,\"col\":15,\"offset\":5}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\node.h\",\"start\":{\"line\":35,\"col\":10,\"offset\":0},\"end\":{\"line\":35,\"col\":15,\"offset\":5}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\node.h\",\"start\":{\"line\":45,\"col\":3,\"offset\":0},\"end\":{\"line\":45,\"col\":38,\"offset\":35}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\node.h\",\"start\":{\"line\":48,\"col\":12,\"offset\":0},\"end\":{\"line\":55,\"col\":7,\"offset\":176}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\node.h\",\"start\":{\"line\":117,\"col\":3,\"offset\":0},\"end\":{\"line\":117,\"col\":7,\"offset\":4}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\node.h\",\"start\":{\"line\":118,\"col\":3,\"offset\":0},\"end\":{\"line\":119,\"col\":74,\"offset\":97}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\node.h\",\"start\":{\"line\":132,\"col\":3,\"offset\":0},\"end\":{\"line\":132,\"col\":7,\"offset\":4}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\node.h\",\"start\":{\"line\":137,\"col\":14,\"offset\":0},\"end\":{\"line\":137,\"col\":18,\"offset\":4}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\node.h\",\"start\":{\"line\":139,\"col\":14,\"offset\":0},\"end\":{\"line\":139,\"col\":18,\"offset\":4}}]}",
+          "{\"code\":3,\"level\":\"warn\",\"type\":[\"PartialParsing\",[{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\parse.h\",\"start\":{\"line\":24,\"col\":14,\"offset\":0},\"end\":{\"line\":24,\"col\":18,\"offset\":4}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\parse.h\",\"start\":{\"line\":31,\"col\":14,\"offset\":0},\"end\":{\"line\":31,\"col\":18,\"offset\":4}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\parse.h\",\"start\":{\"line\":38,\"col\":14,\"offset\":0},\"end\":{\"line\":38,\"col\":18,\"offset\":4}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\parse.h\",\"start\":{\"line\":46,\"col\":14,\"offset\":0},\"end\":{\"line\":46,\"col\":18,\"offset\":4}}]],\"message\":\"Syntax error at line D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\parse.h:24:\\n `Node` was unexpected\",\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\parse.h\",\"spans\":[{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\parse.h\",\"start\":{\"line\":24,\"col\":14,\"offset\":0},\"end\":{\"line\":24,\"col\":18,\"offset\":4}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\parse.h\",\"start\":{\"line\":31,\"col\":14,\"offset\":0},\"end\":{\"line\":31,\"col\":18,\"offset\":4}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\parse.h\",\"start\":{\"line\":38,\"col\":14,\"offset\":0},\"end\":{\"line\":38,\"col\":18,\"offset\":4}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\node\\\\parse.h\",\"start\":{\"line\":46,\"col\":14,\"offset\":0},\"end\":{\"line\":46,\"col\":18,\"offset\":4}}]}",
+          "{\"code\":3,\"level\":\"warn\",\"type\":[\"PartialParsing\",[{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\noncopyable.h\",\"start\":{\"line\":20,\"col\":15,\"offset\":0},\"end\":{\"line\":20,\"col\":33,\"offset\":18}}]],\"message\":\"Syntax error at line D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\noncopyable.h:20:\\n `const noncopyable&` was unexpected\",\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\noncopyable.h\",\"spans\":[{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\noncopyable.h\",\"start\":{\"line\":20,\"col\":15,\"offset\":0},\"end\":{\"line\":20,\"col\":33,\"offset\":18}}]}",
+          "{\"code\":3,\"level\":\"warn\",\"type\":[\"PartialParsing\",[{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\null.h\",\"start\":{\"line\":20,\"col\":14,\"offset\":0},\"end\":{\"line\":20,\"col\":18,\"offset\":4}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\null.h\",\"start\":{\"line\":21,\"col\":14,\"offset\":0},\"end\":{\"line\":21,\"col\":18,\"offset\":4}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\null.h\",\"start\":{\"line\":23,\"col\":27,\"offset\":0},\"end\":{\"line\":23,\"col\":31,\"offset\":4}}]],\"message\":\"Syntax error at line D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\null.h:20:\\n `bool` was unexpected\",\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\null.h\",\"spans\":[{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\null.h\",\"start\":{\"line\":20,\"col\":14,\"offset\":0},\"end\":{\"line\":20,\"col\":18,\"offset\":4}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\null.h\",\"start\":{\"line\":21,\"col\":14,\"offset\":0},\"end\":{\"line\":21,\"col\":18,\"offset\":4}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\null.h\",\"start\":{\"line\":23,\"col\":27,\"offset\":0},\"end\":{\"line\":23,\"col\":31,\"offset\":4}}]}",
+          "{\"code\":3,\"level\":\"warn\",\"type\":[\"PartialParsing\",[{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\ostream_wrapper.h\",\"start\":{\"line\":19,\"col\":3,\"offset\":0},\"end\":{\"line\":20,\"col\":21,\"offset\":69}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\ostream_wrapper.h\",\"start\":{\"line\":42,\"col\":3,\"offset\":0},\"end\":{\"line\":42,\"col\":7,\"offset\":4}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\ostream_wrapper.h\",\"start\":{\"line\":42,\"col\":19,\"offset\":0},\"end\":{\"line\":42,\"col\":23,\"offset\":4}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\ostream_wrapper.h\",\"start\":{\"line\":45,\"col\":11,\"offset\":0},\"end\":{\"line\":45,\"col\":14,\"offset\":3}}]],\"message\":\"Syntax error at line D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\ostream_wrapper.h:19:\\n `explicit ostream_wrapper(std::ostream& stream);\\r\\n  ~ostream_wrapper()` was unexpected\",\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\ostream_wrapper.h\",\"spans\":[{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\ostream_wrapper.h\",\"start\":{\"line\":19,\"col\":3,\"offset\":0},\"end\":{\"line\":20,\"col\":21,\"offset\":69}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\ostream_wrapper.h\",\"start\":{\"line\":42,\"col\":3,\"offset\":0},\"end\":{\"line\":42,\"col\":7,\"offset\":4}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\ostream_wrapper.h\",\"start\":{\"line\":42,\"col\":19,\"offset\":0},\"end\":{\"line\":42,\"col\":23,\"offset\":4}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\ostream_wrapper.h\",\"start\":{\"line\":45,\"col\":11,\"offset\":0},\"end\":{\"line\":45,\"col\":14,\"offset\":3}}]}",
+          "{\"code\":3,\"level\":\"warn\",\"type\":[\"PartialParsing\",[{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\parser.h\",\"start\":{\"line\":27,\"col\":20,\"offset\":0},\"end\":{\"line\":27,\"col\":36,\"offset\":16}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\parser.h\",\"start\":{\"line\":36,\"col\":12,\"offset\":0},\"end\":{\"line\":38,\"col\":13,\"offset\":41}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\parser.h\",\"start\":{\"line\":64,\"col\":3,\"offset\":0},\"end\":{\"line\":64,\"col\":7,\"offset\":4}}]],\"message\":\"Syntax error at line D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\parser.h:27:\\n `Parser : private` was unexpected\",\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\parser.h\",\"spans\":[{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\parser.h\",\"start\":{\"line\":27,\"col\":20,\"offset\":0},\"end\":{\"line\":27,\"col\":36,\"offset\":16}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\parser.h\",\"start\":{\"line\":36,\"col\":12,\"offset\":0},\"end\":{\"line\":38,\"col\":13,\"offset\":41}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\include\\\\yaml-cpp\\\\parser.h\",\"start\":{\"line\":64,\"col\":3,\"offset\":0},\"end\":{\"line\":64,\"col\":7,\"offset\":4}}]}",
+          "{\"code\":3,\"level\":\"warn\",\"type\":[\"PartialParsing\",[{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\src\\\\exceptions.cpp\",\"start\":{\"line\":14,\"col\":1,\"offset\":0},\"end\":{\"line\":14,\"col\":42,\"offset\":41}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\src\\\\exceptions.cpp\",\"start\":{\"line\":15,\"col\":1,\"offset\":0},\"end\":{\"line\":15,\"col\":54,\"offset\":53}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\src\\\\exceptions.cpp\",\"start\":{\"line\":17,\"col\":1,\"offset\":0},\"end\":{\"line\":17,\"col\":50,\"offset\":49}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\src\\\\exceptions.cpp\",\"start\":{\"line\":18,\"col\":1,\"offset\":0},\"end\":{\"line\":18,\"col\":46,\"offset\":45}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\src\\\\exceptions.cpp\",\"start\":{\"line\":19,\"col\":1,\"offset\":0},\"end\":{\"line\":19,\"col\":46,\"offset\":45}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\src\\\\exceptions.cpp\",\"start\":{\"line\":20,\"col\":1,\"offset\":0},\"end\":{\"line\":20,\"col\":50,\"offset\":49}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\src\\\\exceptions.cpp\",\"start\":{\"line\":21,\"col\":1,\"offset\":0},\"end\":{\"line\":21,\"col\":52,\"offset\":51}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\src\\\\exceptions.cpp\",\"start\":{\"line\":22,\"col\":1,\"offset\":0},\"end\":{\"line\":22,\"col\":48,\"offset\":47}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\src\\\\exceptions.cpp\",\"start\":{\"line\":23,\"col\":1,\"offset\":0},\"end\":{\"line\":23,\"col\":46,\"offset\":45}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\src\\\\exceptions.cpp\",\"start\":{\"line\":24,\"col\":1,\"offset\":0},\"end\":{\"line\":24,\"col\":42,\"offset\":41}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\src\\\\exceptions.cpp\",\"start\":{\"line\":25,\"col\":1,\"offset\":0},\"end\":{\"line\":25,\"col\":56,\"offset\":55}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\src\\\\exceptions.cpp\",\"start\":{\"line\":26,\"col\":1,\"offset\":0},\"end\":{\"line\":26,\"col\":38,\"offset\":37}}]],\"message\":\"Syntax error at line D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\src\\\\exceptions.cpp:14:\\n `Exception::~Exception() YAML_CPP_NOEXCEPT` was unexpected\",\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\src\\\\exceptions.cpp\",\"spans\":[{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\src\\\\exceptions.cpp\",\"start\":{\"line\":14,\"col\":1,\"offset\":0},\"end\":{\"line\":14,\"col\":42,\"offset\":41}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\src\\\\exceptions.cpp\",\"start\":{\"line\":15,\"col\":1,\"offset\":0},\"end\":{\"line\":15,\"col\":54,\"offset\":53}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\src\\\\exceptions.cpp\",\"start\":{\"line\":17,\"col\":1,\"offset\":0},\"end\":{\"line\":17,\"col\":50,\"offset\":49}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\src\\\\exceptions.cpp\",\"start\":{\"line\":18,\"col\":1,\"offset\":0},\"end\":{\"line\":18,\"col\":46,\"offset\":45}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\src\\\\exceptions.cpp\",\"start\":{\"line\":19,\"col\":1,\"offset\":0},\"end\":{\"line\":19,\"col\":46,\"offset\":45}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\src\\\\exceptions.cpp\",\"start\":{\"line\":20,\"col\":1,\"offset\":0},\"end\":{\"line\":20,\"col\":50,\"offset\":49}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\src\\\\exceptions.cpp\",\"start\":{\"line\":21,\"col\":1,\"offset\":0},\"end\":{\"line\":21,\"col\":52,\"offset\":51}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\src\\\\exceptions.cpp\",\"start\":{\"line\":22,\"col\":1,\"offset\":0},\"end\":{\"line\":22,\"col\":48,\"offset\":47}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\src\\\\exceptions.cpp\",\"start\":{\"line\":23,\"col\":1,\"offset\":0},\"end\":{\"line\":23,\"col\":46,\"offset\":45}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\src\\\\exceptions.cpp\",\"start\":{\"line\":24,\"col\":1,\"offset\":0},\"end\":{\"line\":24,\"col\":42,\"offset\":41}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\src\\\\exceptions.cpp\",\"start\":{\"line\":25,\"col\":1,\"offset\":0},\"end\":{\"line\":25,\"col\":56,\"offset\":55}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\src\\\\exceptions.cpp\",\"start\":{\"line\":26,\"col\":1,\"offset\":0},\"end\":{\"line\":26,\"col\":38,\"offset\":37}}]}",
+          "{\"code\":3,\"level\":\"warn\",\"type\":[\"PartialParsing\",[{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\src\\\\regex_yaml.h\",\"start\":{\"line\":34,\"col\":3,\"offset\":0},\"end\":{\"line\":34,\"col\":17,\"offset\":14}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\src\\\\regex_yaml.h\",\"start\":{\"line\":35,\"col\":3,\"offset\":0},\"end\":{\"line\":35,\"col\":24,\"offset\":21}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\src\\\\regex_yaml.h\",\"start\":{\"line\":36,\"col\":3,\"offset\":0},\"end\":{\"line\":36,\"col\":57,\"offset\":54}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\src\\\\regex_yaml.h\",\"start\":{\"line\":39,\"col\":10,\"offset\":0},\"end\":{\"line\":39,\"col\":28,\"offset\":18}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\src\\\\regex_yaml.h\",\"start\":{\"line\":40,\"col\":10,\"offset\":0},\"end\":{\"line\":40,\"col\":28,\"offset\":18}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\src\\\\regex_yaml.h\",\"start\":{\"line\":41,\"col\":10,\"offset\":0},\"end\":{\"line\":41,\"col\":28,\"offset\":18}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\src\\\\regex_yaml.h\",\"start\":{\"line\":42,\"col\":10,\"offset\":0},\"end\":{\"line\":42,\"col\":28,\"offset\":18}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\src\\\\regex_yaml.h\",\"start\":{\"line\":56,\"col\":18,\"offset\":0},\"end\":{\"line\":56,\"col\":20,\"offset\":2}},{\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\src\\\\regex_yaml.h\",\"start\":{\"line\":79,\"col\":12,\"offset\":0},\"end\":{\"line\":79,\"col\":16,\"offset\":4}}]],\"message\":\"Syntax error at line D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\src\\\\regex_yaml.h:34:\\n `RegEx(char ch)` was unexpected\",\"path\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\src\\\\regex_yaml.h\",\"spans\":[{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\src\\\\regex_yaml.h\",\"start\":{\"line\":34,\"col\":3,\"offset\":0},\"end\":{\"line\":34,\"col\":17,\"offset\":14}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\src\\\\regex_yaml.h\",\"start\":{\"line\":35,\"col\":3,\"offset\":0},\"end\":{\"line\":35,\"col\":24,\"offset\":21}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\src\\\\regex_yaml.h\",\"start\":{\"line\":36,\"col\":3,\"offset\":0},\"end\":{\"line\":36,\"col\":57,\"offset\":54}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\src\\\\regex_yaml.h\",\"start\":{\"line\":39,\"col\":10,\"offset\":0},\"end\":{\"line\":39,\"col\":28,\"offset\":18}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\src\\\\regex_yaml.h\",\"start\":{\"line\":40,\"col\":10,\"offset\":0},\"end\":{\"line\":40,\"col\":28,\"offset\":18}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\src\\\\regex_yaml.h\",\"start\":{\"line\":41,\"col\":10,\"offset\":0},\"end\":{\"line\":41,\"col\":28,\"offset\":18}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\src\\\\regex_yaml.h\",\"start\":{\"line\":42,\"col\":10,\"offset\":0},\"end\":{\"line\":42,\"col\":28,\"offset\":18}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\src\\\\regex_yaml.h\",\"start\":{\"line\":56,\"col\":18,\"offset\":0},\"end\":{\"line\":56,\"col\":20,\"offset\":2}},{\"file\":\"D:\\\\FYP\\\\unseen_evaluation\\\\repos\\\\yaml-cpp\\\\src\\\\regex_yaml.h\",\"start\":{\"line\":79,\"col\":12,\"offset\":0},\"end\":{\"line\":79,\"col\":16,\"offset\":4}}]}"
+        ],
+        "cppcheck": []
+      },
+      "findingCounts": {
+        "semgrep": 20,
+        "cppcheck": 12
+      },
+      "evidenceOutcomes": {
+        "unresolved": 32
+      },
+      "propertyPacks": {
+        "extent-range": 16,
+        "unsupported": 16
+      },
+      "findings": [
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-787-pointer-increment-write",
+          "cwe": "CWE-787",
+          "file": "src/binary.cpp",
+          "startLine": 18,
+          "endLine": 18,
+          "message": "CWE-787: Pointer-increment write can run past the destination buffer if the destination limit is not enforced.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "decisive extent-range facts for the reported sink"
+          ],
+          "evidenceSha256": "ef9f33cefb674453149db73a7e9a6bfb89c50168f2f9e7f7308e73201298e4c8",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-787-pointer-increment-write",
+          "cwe": "CWE-787",
+          "file": "src/binary.cpp",
+          "startLine": 19,
+          "endLine": 19,
+          "message": "CWE-787: Pointer-increment write can run past the destination buffer if the destination limit is not enforced.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "decisive extent-range facts for the reported sink"
+          ],
+          "evidenceSha256": "3fb2bc3e2d501ba932f72aa8b868e3391ba7a84a0b191138f6f343c35ea41e60",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-787-pointer-increment-write",
+          "cwe": "CWE-787",
+          "file": "src/binary.cpp",
+          "startLine": 20,
+          "endLine": 20,
+          "message": "CWE-787: Pointer-increment write can run past the destination buffer if the destination limit is not enforced.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "decisive extent-range facts for the reported sink"
+          ],
+          "evidenceSha256": "ba1a9e65849cfb2cd3c0f0faea9ed29708d7fd80b06d2108fc25998cc6b63b7b",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-787-pointer-increment-write",
+          "cwe": "CWE-787",
+          "file": "src/binary.cpp",
+          "startLine": 21,
+          "endLine": 21,
+          "message": "CWE-787: Pointer-increment write can run past the destination buffer if the destination limit is not enforced.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "decisive extent-range facts for the reported sink"
+          ],
+          "evidenceSha256": "3094761a2d7ffc552d5154f19abe6acd731fc2e924fd37a57aa8ec07f52a9dc7",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-787-pointer-increment-write",
+          "cwe": "CWE-787",
+          "file": "src/binary.cpp",
+          "startLine": 28,
+          "endLine": 28,
+          "message": "CWE-787: Pointer-increment write can run past the destination buffer if the destination limit is not enforced.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "decisive extent-range facts for the reported sink"
+          ],
+          "evidenceSha256": "6e10bbc0ffa2780ada4e35813793dbb08a1aeda28145f41ff7e57307468ac942",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-787-pointer-increment-write",
+          "cwe": "CWE-787",
+          "file": "src/binary.cpp",
+          "startLine": 29,
+          "endLine": 29,
+          "message": "CWE-787: Pointer-increment write can run past the destination buffer if the destination limit is not enforced.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "decisive extent-range facts for the reported sink"
+          ],
+          "evidenceSha256": "4e489955a56edbc21c0cfd0e138f088f3a68cd0ef417da47b44b773a4472acfa",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-787-pointer-increment-write",
+          "cwe": "CWE-787",
+          "file": "src/binary.cpp",
+          "startLine": 30,
+          "endLine": 30,
+          "message": "CWE-787: Pointer-increment write can run past the destination buffer if the destination limit is not enforced.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "decisive extent-range facts for the reported sink"
+          ],
+          "evidenceSha256": "21815099d901becad5aeb0d1899886b79f252ce625a5d9418b12f21a905808ea",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-787-pointer-increment-write",
+          "cwe": "CWE-787",
+          "file": "src/binary.cpp",
+          "startLine": 31,
+          "endLine": 31,
+          "message": "CWE-787: Pointer-increment write can run past the destination buffer if the destination limit is not enforced.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "decisive extent-range facts for the reported sink"
+          ],
+          "evidenceSha256": "6cc4ad19c849a9d81585fbb190ba19a00cec05cd00d2b4d1f9ba87411e77c0ff",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-787-pointer-increment-write",
+          "cwe": "CWE-787",
+          "file": "src/binary.cpp",
+          "startLine": 34,
+          "endLine": 34,
+          "message": "CWE-787: Pointer-increment write can run past the destination buffer if the destination limit is not enforced.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "decisive extent-range facts for the reported sink"
+          ],
+          "evidenceSha256": "5a4dda9e2a929847b3d6c8bf622c930f4a9ee939e80fdc7389c5517b5683b266",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-787-pointer-increment-write",
+          "cwe": "CWE-787",
+          "file": "src/binary.cpp",
+          "startLine": 35,
+          "endLine": 35,
+          "message": "CWE-787: Pointer-increment write can run past the destination buffer if the destination limit is not enforced.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "decisive extent-range facts for the reported sink"
+          ],
+          "evidenceSha256": "3873312e0eeedebd515d73b87bd4b1ebb1fb13e46a6e610747a1d9ef88dfc849",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-787-pointer-increment-write",
+          "cwe": "CWE-787",
+          "file": "src/binary.cpp",
+          "startLine": 36,
+          "endLine": 36,
+          "message": "CWE-787: Pointer-increment write can run past the destination buffer if the destination limit is not enforced.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "decisive extent-range facts for the reported sink"
+          ],
+          "evidenceSha256": "4dc9f09a078f4af200d7c639264599f48df0623e60e1d616eb9c4e05ff33dff1",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-787-pointer-increment-write",
+          "cwe": "CWE-787",
+          "file": "src/binary.cpp",
+          "startLine": 37,
+          "endLine": 37,
+          "message": "CWE-787: Pointer-increment write can run past the destination buffer if the destination limit is not enforced.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "decisive extent-range facts for the reported sink"
+          ],
+          "evidenceSha256": "e360736785c9ba632a834fedcf975a9cd87bc9e00af06f8cbb3ce5445b6e2d86",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-787-pointer-increment-write",
+          "cwe": "CWE-787",
+          "file": "src/binary.cpp",
+          "startLine": 82,
+          "endLine": 82,
+          "message": "CWE-787: Pointer-increment write can run past the destination buffer if the destination limit is not enforced.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.39999999999999997,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "decisive extent-range facts for the reported sink"
+          ],
+          "evidenceSha256": "a6f9dfcc94a4490f8da6091e6279b3915725bcd910effc52f66f171986027a95",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-787-pointer-increment-write",
+          "cwe": "CWE-787",
+          "file": "src/binary.cpp",
+          "startLine": 84,
+          "endLine": 84,
+          "message": "CWE-787: Pointer-increment write can run past the destination buffer if the destination limit is not enforced.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.39999999999999997,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "decisive extent-range facts for the reported sink"
+          ],
+          "evidenceSha256": "2171182702959646fde8a22d537ce66fecd253b53b713f0a9031fed8e953b03c",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-787-pointer-increment-write",
+          "cwe": "CWE-787",
+          "file": "src/binary.cpp",
+          "startLine": 86,
+          "endLine": 86,
+          "message": "CWE-787: Pointer-increment write can run past the destination buffer if the destination limit is not enforced.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.39999999999999997,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "decisive extent-range facts for the reported sink"
+          ],
+          "evidenceSha256": "f879d0a62f0e4c37ac584fa11bf0c3928c48e798bfc65008d0f150939930da01",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cpp-path-injection-ifstream",
+          "cwe": "CWE-22",
+          "file": "src/parse.cpp",
+          "startLine": 33,
+          "endLine": 33,
+          "message": "CWE-22: Non-literal passed to std::ifstream constructor.\n",
+          "priorityTier": "likely",
+          "priorityScore": 0.7024,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "32d5e1efe1542a0de7706c5344e4078da4bd167ae129603fca6fbaf1ca67afe3",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cpp-path-injection-ifstream",
+          "cwe": "CWE-22",
+          "file": "src/parse.cpp",
+          "startLine": 66,
+          "endLine": 66,
+          "message": "CWE-22: Non-literal passed to std::ifstream constructor.\n",
+          "priorityTier": "likely",
+          "priorityScore": 0.7024,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "fd8946d465f1b20961c38875002cf0692715bcc933bdd815039f855b8253cf17",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-787-unbounded-indexed-write-increment",
+          "cwe": "CWE-787",
+          "file": "src/stream.cpp",
+          "startLine": 210,
+          "endLine": 210,
+          "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.\n",
+          "priorityTier": "likely",
+          "priorityScore": 0.7696000000000001,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a concrete counterexample or proven capacity/extent contradiction"
+          ],
+          "evidenceSha256": "91b4fa025b140c5492073cc19c08cc488211d05650c68f380269835754af8ddb",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cpp-path-injection-ifstream",
+          "cwe": "CWE-22",
+          "file": "util/read.cpp",
+          "startLine": 79,
+          "endLine": 79,
+          "message": "CWE-22: Non-literal passed to std::ifstream constructor.\n",
+          "priorityTier": "likely",
+          "priorityScore": 0.7024,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "e1ca738e15a9cd45fe426875baaf5d422ee558eeb47aff6cc0207eb6457f5027",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cpp-path-injection-ifstream",
+          "cwe": "CWE-22",
+          "file": "util/read.cpp",
+          "startLine": 91,
+          "endLine": 91,
+          "message": "CWE-22: Non-literal passed to std::ifstream constructor.\n",
+          "priorityTier": "likely",
+          "priorityScore": 0.7024,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "95ddb810c3d2b81dcc4c3cc2b274fbeb763e5beb43120c7640734bad7b5004b2",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "uninitMemberVar",
+          "cwe": "CWE-398",
+          "file": "src/emitterstate.h",
+          "startLine": 147,
+          "endLine": 147,
+          "message": "Member variable 'Group::flowType' is not initialized in the constructor.",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "9bece8feb8b4b20ac4826b20fe87d3d0761c2a7e39e427a87094fc7311e9ab5b",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "uninitMemberVar",
+          "cwe": "CWE-398",
+          "file": "src/regex_yaml.cpp",
+          "startLine": 5,
+          "endLine": 5,
+          "message": "Member variable 'RegEx::m_a' is not initialized in the constructor.",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "757090d3d8a3bbe32504a14c7fb6ef2b12465606807228bde67d4dfb4c2407e4",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "uninitMemberVar",
+          "cwe": "CWE-398",
+          "file": "src/regex_yaml.cpp",
+          "startLine": 9,
+          "endLine": 9,
+          "message": "Member variable 'RegEx::m_z' is not initialized in the constructor.",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "92d379e06a310dcf809da1bca89199afa46010ccc01fcccf5d003d765e9405f7",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "uninitMemberVar",
+          "cwe": "CWE-398",
+          "file": "src/regex_yaml.cpp",
+          "startLine": 13,
+          "endLine": 13,
+          "message": "Member variable 'RegEx::m_a' is not initialized in the constructor.",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "48d2e50720dc48f05ddb49aca7dc2e8fb288ddf66c840e71bd15454224d6e10b",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "uninitMemberVarPrivate",
+          "cwe": "CWE-398",
+          "file": "src/regex_yaml.cpp",
+          "startLine": 7,
+          "endLine": 7,
+          "message": "Member variable 'RegEx::m_a' is not initialized in the constructor.",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "f295da0eb748f052c839fac29e0dab7eb315a2355df2670f95dfaba66816c6aa",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "danglingLifetime",
+          "cwe": "CWE-562",
+          "file": "src/scanner.cpp",
+          "startLine": 306,
+          "endLine": 306,
+          "message": "Non-local variable 'm_indents' will use object that points to local variable 'pIndent'.",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.05749999999999994,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "43f142586209a2b423783a016f0483107916dab764fa618ef33d6efdb19bda66",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "bitwiseOnBoolean",
+          "cwe": "CWE-398",
+          "file": "src/scanscalar.cpp",
+          "startLine": 177,
+          "endLine": 177,
+          "message": "Boolean expression 'nextMoreIndented' is used in bitwise operation. Did you mean '||'?",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.39999999999999997,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "c58d41678273a78d5f63d953d68e8bada846db23f5c4d928c8c80b90fc04fcfc",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "assertWithSideEffect",
+          "cwe": "CWE-398",
+          "file": "src/singledocparser.cpp",
+          "startLine": 29,
+          "endLine": 29,
+          "message": "Assert statement calls a function which may have desired side effects: 'empty'.",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "f02aa659f74c125dc65b1d5ee2d7206e3d32d71d03d1244730b1f4508d1a661e",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "uninitMemberVarNoCtor",
+          "cwe": "CWE-398",
+          "file": "util/parse.cpp",
+          "startLine": 9,
+          "endLine": 9,
+          "message": "Member variable 'Params::hasFile' has no initializer.",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "da88e5d80ed928ce43c28180682166f59428c375dae060fca32a463003ba250e",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "uninitvar",
+          "cwe": "CWE-457",
+          "file": "util/parse.cpp",
+          "startLine": 18,
+          "endLine": 18,
+          "message": "Uninitialized variable: p.hasFile",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "ef806cc458e5779f67c9df4e0953417f0922769ae84d64fbcb0a153adfa97a7e",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "uninitStructMember",
+          "cwe": "CWE-457",
+          "file": "util/parse.cpp",
+          "startLine": 18,
+          "endLine": 18,
+          "message": "Uninitialized struct member: p.hasFile",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "b69a938fcf31f90f5bd67695b83852075d742e0a70339a9e4a4fc921b469fe09",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "ctuOneDefinitionRuleViolation",
+          "cwe": "CWE-758",
+          "file": "util/parse.cpp",
+          "startLine": 21,
+          "endLine": 21,
+          "message": "The one definition rule is violated, different classes/structs have the same name 'NullEventHandler'",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, or null-dereference property pack"
+          ],
+          "evidenceSha256": "c7408faf0c8a23f53e6365829fec91e623b75017a9bcfb2d7f4ba4cc5a0c002e",
+          "resolvedCapacityCount": 0
+        }
+      ]
+    }
+  ]
+}

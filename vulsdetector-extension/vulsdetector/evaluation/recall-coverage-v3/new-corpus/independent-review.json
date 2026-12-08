@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "Sol parent; separate from corpus preparation agent",
+  "date": "2026-10-05",
+  "candidateManifestSha256": "b9092781fe098650d5a1e70f5341f17d76c254acb15a04c626d6b3fe2eb5e09b",
+  "status": "target-defect source labels reviewed; build and ancestry admission pending",
+  "sourceHashesAndRegionBoundsChecked": 10,
+  "sourceReviewedVulnerable": 5,
+  "sourceReviewedScopedSafe": 5,
+  "wholeTranslationUnitsCertifiedSafe": 0,
+  "scannerOutcomesSeenBeforeLabelReview": false,
+  "decisions": [
+    {"pairId":"uriparser-34402","cwe":"CWE-190","reason":"Narrowing size_t string length to int before the bound permits values that invalidate the subsequent signed multiplication bound. Fixed size_t comparison precedes the narrowing and multiplication. CWE-197 is a related narrowing classification, not an automatically expanded scanner compatibility set."},
+    {"pairId":"uriparser-34403","cwe":"CWE-190","reason":"Unbounded signed charsRequired increment and allocation multiplication; fixed INT_MAX guard precedes the increment and calloc delegates checked factor allocation. Requires allocator callbacks that satisfy the documented allocation contract."},
+    {"pairId":"minizip-path-resolve","cwe":"CWE-125","reason":"Backwards search can decrement below output after first reaching output. The added target==output check short-circuits before dereference/decrement. Requires valid distinct source/output storage and positive declared output capacity."},
+    {"pairId":"minizip-empty-path","cwe":"CWE-125","reason":"Empty string has length zero and path[length-1] reads before storage. Added positive-length short-circuit protects the reviewed empty-input accesses; arbitrary oversized string-to-int conversions are outside this safe label."},
+    {"pairId":"pugixml-large-allocation","cwe":"CWE-190","reason":"Unchecked allocation addition/multiplication can wrap on the upstream 32-bit trigger. Fixed limits precede all four originating allocation operations. The four hunks constitute one upstream pair; wchar mode/STL and actual 32-bit target are required for relevant variant coverage."}
+  ],
+  "limits": [
+    "Safe truth covers listed repaired origin operations only; sibling defects and unrelated alerts remain unlabeled.",
+    "Five pairs do not satisfy development40/40; validation20/20 and final40/40 remain unfilled.",
+    "Minizip fork ancestry exclusion remains provisional pending full spent-source identity audit.",
+    "No compiler/build or runtime witness was used as label truth; actual build/profile availability must be reported separately.",
+    "Upstream snapshots remain local ignored input caches. acquire.py and pinned source/archive/file hashes preserve reproducibility without committing 1042 copied upstream files.",
+    "The original main manifest remains unmodified; this batch is explicitly supplemental pending S1 admission."
+  ]
+}

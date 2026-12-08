@@ -1,0 +1,113 @@
+[
+  {
+    "name": "multidimensional_safe",
+    "state": "complete",
+    "issues": [],
+    "findings": [
+      {
+        "cwe": "CWE-787",
+        "line": 2,
+        "entry": "Entry multidimensional_safe",
+        "message": "Possible destination overflow on a modeled path from multidimensional_safe; review the path and build configuration.",
+        "path": [
+          {
+            "message": "Entry multidimensional_safe",
+            "line": 2,
+            "column": 33
+          },
+          {
+            "message": "destination overflow",
+            "line": 2,
+            "column": 60
+          }
+        ]
+      }
+    ],
+    "target": {
+      "pointerBytes": 8,
+      "intBytes": 4,
+      "longBytes": 4,
+      "longLongBytes": 8,
+      "shortBytes": 2,
+      "charBits": 8,
+      "sizeTBytes": 8
+    }
+  },
+  {
+    "name": "pointer_array_size_safe",
+    "state": "complete",
+    "issues": [],
+    "findings": [
+      {
+        "cwe": "CWE-787",
+        "line": 2,
+        "entry": "Entry pointer_array_size_safe",
+        "message": "Possible destination overflow on a modeled path from pointer_array_size_safe; review the path and build configuration.",
+        "path": [
+          {
+            "message": "Entry pointer_array_size_safe",
+            "line": 2,
+            "column": 35
+          },
+          {
+            "message": "destination overflow",
+            "line": 2,
+            "column": 56
+          }
+        ]
+      }
+    ],
+    "target": {
+      "pointerBytes": 8,
+      "intBytes": 4,
+      "longBytes": 4,
+      "longLongBytes": 8,
+      "shortBytes": 2,
+      "charBits": 8,
+      "sizeTBytes": 8
+    }
+  },
+  {
+    "name": "macro_guard",
+    "state": "complete",
+    "issues": [],
+    "findings": [
+      {
+        "cwe": "CWE-416",
+        "line": 5,
+        "entry": "Entry macro_guard",
+        "message": "Possible use after free on a modeled path from macro_guard; review the path and build configuration.",
+        "path": [
+          {
+            "message": "Entry macro_guard",
+            "line": 5,
+            "column": 23
+          },
+          {
+            "message": "Condition true",
+            "line": 1
+          },
+          {
+            "message": "Free allocation",
+            "line": 5,
+            "column": 58
+          },
+          {
+            "message": "use after free",
+            "line": 5,
+            "column": 66
+          }
+        ]
+      }
+    ],
+    "target": {
+      "pointerBytes": 8,
+      "intBytes": 4,
+      "longBytes": 4,
+      "longLongBytes": 8,
+      "shortBytes": 2,
+      "charBits": 8,
+      "sizeTBytes": 8
+    }
+  }
+]

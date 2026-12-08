@@ -1,0 +1,34 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),Module=require('node:module');
+const root=fs.mkdtempSync(path.join(os.tmpdir(),'vd-g3-s4-host-'));
+const file=path.join(root,'a.c'),rule=path.join(root,'rules.yaml');fs.writeFileSync(file,'void f(void *new) { free(new); free(new); }');fs.writeFileSync(rule,'rules: []');
+const settings={'parseRecovery.mode':'project',enableCppcheck:false,enableCodeQL:false};
+const vscode={Uri:{file:fsPath=>({fsPath,scheme:'file'})},workspace:{isTrusted:true,getConfiguration:()=>({get:(key,fallback)=>settings[key]??fallback}),workspaceFolders:[{uri:{fsPath:root,scheme:'file'}}],getWorkspaceFolder:()=>({uri:{fsPath:root}}),textDocuments:[]},window:{}};
+const load=Module._load;Module._load=function(request){return request==='vscode'?vscode:load.apply(this,arguments);};
+let ext;try{ext=require('../out/extension');}finally{Module._load=load;}
+const processModule=require('../out/semgrepProcess'),original=processModule.runSemgrepCli;
+const {buildScanCampaign,createScanReceipt,singleFileDiscovery}=require('../out/scanCampaign');
+const {summarizeCampaignCoverage}=require('../out/scanOutcome');
+const summary={semgrepCount:0,cppcheckStatus:'disabled',cppcheckCount:0,cppcheckAdditionalCount:0,codeqlStatus:'disabled',codeqlCount:0,codeqlAdditionalCount:0,rankingLabel:'test',explainerLabel:'test'};
+const finding=(col,config='default')=>({file,engine:'semgrep',ruleId:'same-rule',cwe:'CWE-415',startLine:1,endLine:1,startColumn:col,endColumn:col+4,code:'free(new); free(new);',message:'test',analysisProvenance:{receiptId:'r',configurationId:config,sourceMode:'raw',mapping:'exact'}});
+(async()=>{try{
+ assert.equal(typeof ext.exportReport,'function');assert.equal(typeof ext.recoverUnparsedFiles,'function');
+ const raw={file,engine:'semgrep',configurationId:'default',state:'partial',sourceMode:'raw',receipt:createScanReceipt(file,rule,'test'),issues:[{code:'scanner-partial-parse',message:'partial',file}],findings:[finding(20)],mapping:'exact'};
+ processModule.runSemgrepCli=async(_,args)=>{const copy=args.at(-1);return {stdout:JSON.stringify({version:'1.168.0',results:[{check_id:'same-rule',path:copy,start:{line:1,col:32},end:{line:1,col:36},extra:{message:'free(new_)',metadata:{cwe:['CWE-415']}}}],errors:[],paths:{scanned:[copy]}}),stderr:''};};
+ const recovery=await ext.recoverUnparsedFiles([raw],rule);
+ assert.equal(recovery.findings.length,2);assert.equal(recovery.outcomes[0].state,'partial');
+ assert.ok(recovery.findings.some(f=>f.analysisProvenance.observations.some(p=>p.sourceMode==='c-identifier-rewrite')));
+ const campaign=buildScanCampaign({discovery:singleFileDiscovery(file),semgrepOutcomes:recovery.outcomes,rulePath:rule,engineRuns:[]});
+ assert.ok(campaign.outcomes.some(o=>o.sourceMode==='raw'));assert.ok(campaign.outcomes.some(o=>o.sourceMode==='c-identifier-rewrite'));
+ assert.equal(summarizeCampaignCoverage(campaign).partialFiles,1);
+ const rows=ext.deduplicateFindings([finding(20),finding(32),finding(20,'debug')]);assert.equal(rows.length,3);assert.equal(new Set(rows.map(f=>f.fingerprint)).size,3);
+ const data={findings:rows,summary:{...summary,campaign},title:'fixture',rootPath:root};
+ const dir=ext.exportReport(data),names=fs.readdirSync(dir);
+ assert.equal(names.length,4);assert.ok(names.some(n=>n.endsWith('.coverage.csv')));
+ const json=JSON.parse(fs.readFileSync(path.join(dir,names.find(n=>n.endsWith('.json'))),'utf8'));
+ assert.equal(json.schemaVersion,1);assert.equal(json.coverage.counts.partialFiles,1);assert.equal(json.findings.length,3);assert.equal(json.findings[0].analysisProvenance.receiptId,'r');
+ const md=fs.readFileSync(path.join(dir,names.find(n=>n.endsWith('.md'))),'utf8');assert.ok(md.indexOf('## Analysis coverage')<md.indexOf('Flagged locations:'));
+ const csv=fs.readFileSync(path.join(dir,names.find(n=>n.endsWith('.csv')&&!n.endsWith('.coverage.csv'))),'utf8');assert.doesNotMatch(csv.split('\n')[0],/configurationId|receiptId|sourceMode/);
+ settings['parseRecovery.mode']='off';const disabled=await ext.recoverUnparsedFiles([raw],rule);assert.equal(disabled.outcomes.length,1);assert.equal(disabled.findings.length,1);
+ settings['parseRecovery.mode']='save';const typing=await ext.recoverUnparsedFiles([raw],rule,undefined,'typing');assert.equal(typing.outcomes.length,1);
+ console.log('G3/S4 actual host functions: assertions passed');
+}finally{processModule.runSemgrepCli=original;const resolved=path.resolve(root);if(path.dirname(resolved)===path.resolve(os.tmpdir())&&path.basename(resolved).startsWith('vd-g3-s4-host-'))fs.rmSync(resolved,{recursive:true,force:true});}})().catch(error=>{console.error(error);process.exitCode=1;});

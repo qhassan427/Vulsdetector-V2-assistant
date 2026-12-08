@@ -1,0 +1,64 @@
+{
+  "input_records": 1107,
+  "eligible_unused_records": 408,
+  "eligible_by_engine": {
+    "semgrep": 369,
+    "cppcheck": 39
+  },
+  "eligible_groups_by_engine": {
+    "semgrep": 59,
+    "cppcheck": 8
+  },
+  "excluded_record_ids_loaded": 203,
+  "excluded_content_fingerprints_loaded": 203,
+  "excluded_repository_groups_loaded": 43,
+  "exclusion_counts": {
+    "incomplete_context_or_parse_warning": 186,
+    "prior_record_id": 88,
+    "held_out_repository_group": 422,
+    "prior_content_fingerprint": 3
+  },
+  "selected": 41,
+  "selected_by_target": {
+    "semgrep_true_positive": 30,
+    "cppcheck_false_positive": 11
+  },
+  "selected_groups": 25,
+  "selected_groups_by_engine": {
+    "semgrep": 19,
+    "cppcheck": 7
+  },
+  "selected_rules": {
+    "cppcheck:nullPointerOutOfMemory": 5,
+    "semgrep:cwe-125-memcpy-src-unbounded": 5,
+    "semgrep:cwe-787-memset-overflow": 3,
+    "semgrep:cwe-787-unbounded-indexed-write-increment": 2,
+    "semgrep:cwe-119-sprintf-unsafe": 2,
+    "semgrep:cwe-119-memcpy-no-bounds": 5,
+    "semgrep:cwe-190-malloc-multiplication": 1,
+    "semgrep:cwe-476-malloc-no-null-check": 4,
+    "cppcheck:dangerousTypeCast": 4,
+    "semgrep:cwe-78-system-non-literal": 2,
+    "semgrep:cwe-120-strcpy-unsafe": 5,
+    "semgrep:cwe-120-strcat-unsafe": 1,
+    "cppcheck:memleakOnRealloc": 1,
+    "cppcheck:memleak": 1
+  },
+  "selection_score_ranges": {
+    "semgrep": {
+      "min": 33,
+      "max": 63
+    },
+    "cppcheck": {
+      "min": 31,
+      "max": 61
+    }
+  },
+  "safeguards": [
+    "held-out evaluation repository groups excluded",
+    "prior record IDs and content fingerprints excluded",
+    "selection scores present only in audit_manifest.jsonl",
+    "blind review fields contain no target or proxy label",
+    "two agreeing semantic reviews required before promotion"
+  ]
+}

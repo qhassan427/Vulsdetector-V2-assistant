@@ -1,0 +1,4135 @@
+{
+  "archiveSha256": "331b288f17ea95076d76e7bcc1d0e307f9e78241b16e744340213c8e2986919a",
+  "contentSha256": "be6b76dc01508c3a788773488def208c208c201881180dc2b2801ded9d7865d6",
+  "counts": {
+    "development": {
+      "byCwe": {
+        "CWE-126": 15,
+        "CWE-467": 15,
+        "CWE-690": 15,
+        "CWE-789": 15
+      },
+      "cases": 60,
+      "negativeRegions": null,
+      "positiveRegions": 60,
+      "templates": 14
+    },
+    "heldOut": {
+      "byCwe": {
+        "CWE-126": 30,
+        "CWE-467": 30,
+        "CWE-690": 30,
+        "CWE-789": 30
+      },
+      "cases": 120,
+      "negativeRegions": null,
+      "positiveRegions": 120,
+      "templates": 33
+    }
+  },
+  "eligiblePool": {
+    "byCwe": {
+      "CWE-126": 164,
+      "CWE-467": 54,
+      "CWE-690": 880,
+      "CWE-789": 880
+    },
+    "cases": 1978,
+    "templates": 47
+  },
+  "excluded": {
+    "ambiguousOrMissingPrimaryLabel": 172,
+    "outsideAcceptedScope": 38268,
+    "previouslyInventoriedCaseId": 22410,
+    "priorTemplate": 1276
+  },
+  "negativeLabelStatus": "pending_separate_source_region_mapping",
+  "priorExposure": {
+    "caseIds": 27209,
+    "normalizedInputDigests": {
+      "juliet-accuracy-partitions-v2.json": "d4215cb687d48c073e0629dc91d06c32f0dd1f8e3dc5de3624517725ddfda254",
+      "juliet-accuracy-partitions.json": "fd489d8c43711a7f8a7086d60861324db9f947d6435fa465cfeaeb63845a3006",
+      "juliet-static-tools-manifest.json": "119aa4197652ab491b8571fa8d45dadbfb74cdb152d9bd235002a95906c4682d",
+      "prior-archive-manifest.jsonl": "45b10effa15594b6a875a5f02bc07ed32b928ad7245925e1233d492889efb652",
+      "prior-archive-source-index.jsonl": "9bfa6c62b023e9f6a09b4fda25bcaf273550fb32666a2a3e8152201b2b3750cd"
+    },
+    "sourceHashes": 44130,
+    "templates": 5168
+  },
+  "protocol": "panel-juliet-sard116-v1",
+  "publisher": "NIST SARD",
+  "schemaVersion": 1,
+  "scopeCwes": [
+    "CWE-119",
+    "CWE-120",
+    "CWE-121",
+    "CWE-122",
+    "CWE-125",
+    "CWE-126",
+    "CWE-131",
+    "CWE-134",
+    "CWE-170",
+    "CWE-190",
+    "CWE-191",
+    "CWE-415",
+    "CWE-416",
+    "CWE-467",
+    "CWE-476",
+    "CWE-686",
+    "CWE-690",
+    "CWE-787",
+    "CWE-788",
+    "CWE-789"
+  ],
+  "scorerOutcomesUsedInSelection": false,
+  "splits": {
+    "development": [
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-126",
+        "manifest": "76935-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 51,
+            "file": "76935-v1.0.0/src/testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_declare_loop_06.c",
+            "startLine": 51
+          }
+        ],
+        "sardId": 76935,
+        "source": [
+          {
+            "path": "76935-v1.0.0/src/testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_declare_loop_06.c",
+            "sha256": "7adb4a776b0d850bf6a90730eba4a882929e42ac374d140e76118ee45967d87f"
+          }
+        ],
+        "template": "cwe126_buffer_overread__wchar_t_declare_loop",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-126",
+        "manifest": "76962-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 37,
+            "file": "76962-v1.0.0/src/testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_declare_loop_66b.c",
+            "startLine": 37
+          }
+        ],
+        "sardId": 76962,
+        "source": [
+          {
+            "path": "76962-v1.0.0/src/testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_declare_loop_66a.c",
+            "sha256": "8fe6b6cfd4332ea3246e242b55d917aa789c06a6c95568b2b9ee1f6f33cfab2c"
+          },
+          {
+            "path": "76962-v1.0.0/src/testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_declare_loop_66b.c",
+            "sha256": "17e8d7cf22e972b5ad3985c09170fe913d40f6d6f319c17b0305241daef3a801"
+          }
+        ],
+        "template": "cwe126_buffer_overread__wchar_t_declare_loop",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-126",
+        "manifest": "76964-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 41,
+            "file": "76964-v1.0.0/src/testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_declare_loop_68b.c",
+            "startLine": 41
+          }
+        ],
+        "sardId": 76964,
+        "source": [
+          {
+            "path": "76964-v1.0.0/src/testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_declare_loop_68a.c",
+            "sha256": "5d0a48ea6885d22ef6d7b2b388b23c10ae808ce16d769121eb0e4beecf55d2fc"
+          },
+          {
+            "path": "76964-v1.0.0/src/testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_declare_loop_68b.c",
+            "sha256": "991e2ebd11bf30bb8b6f4f46db33a66a522ef3b49efb2d0dc212f69a5230581c"
+          }
+        ],
+        "template": "cwe126_buffer_overread__wchar_t_declare_loop",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-126",
+        "manifest": "76956-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 37,
+            "file": "76956-v1.0.0/src/testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_declare_loop_52c.c",
+            "startLine": 37
+          }
+        ],
+        "sardId": 76956,
+        "source": [
+          {
+            "path": "76956-v1.0.0/src/testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_declare_loop_52a.c",
+            "sha256": "1f8be2d614969bf64657bff7dff6b867f41da6e7294a7583ac87f4bb1bd8c154"
+          },
+          {
+            "path": "76956-v1.0.0/src/testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_declare_loop_52b.c",
+            "sha256": "b8f55ff49a72158339751e1284005c9b0de8cce6f145d730e617d52508026c42"
+          },
+          {
+            "path": "76956-v1.0.0/src/testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_declare_loop_52c.c",
+            "sha256": "2a3d605d9084b349ab9bb56404b412f08ce167db06a9656253198b0296d85f7d"
+          }
+        ],
+        "template": "cwe126_buffer_overread__wchar_t_declare_loop",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-126",
+        "manifest": "76958-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 37,
+            "file": "76958-v1.0.0/src/testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_declare_loop_54e.c",
+            "startLine": 37
+          }
+        ],
+        "sardId": 76958,
+        "source": [
+          {
+            "path": "76958-v1.0.0/src/testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_declare_loop_54a.c",
+            "sha256": "dec5ad26d3a3188621e1a944bdfdc2f3cdb998aa0cf367168abe1af4009f27df"
+          },
+          {
+            "path": "76958-v1.0.0/src/testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_declare_loop_54b.c",
+            "sha256": "2df0c756f1b64d9ed1ef2d9e87cc34d03b9634ed1623b6702af9f494c557e27e"
+          },
+          {
+            "path": "76958-v1.0.0/src/testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_declare_loop_54c.c",
+            "sha256": "954aa12555fbdb77a53a81e50e434aaeea190b094c263544764a551aba971719"
+          },
+          {
+            "path": "76958-v1.0.0/src/testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_declare_loop_54d.c",
+            "sha256": "f5344f53a52df73e000b5931f5323c34a422ee3507ca9d87b2b043ddd669bef6"
+          },
+          {
+            "path": "76958-v1.0.0/src/testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_declare_loop_54e.c",
+            "sha256": "791c518bc8c2de236358a3f058f5cee5ac5a7f3dc3156d1b57df88ed7efe2fb4"
+          }
+        ],
+        "template": "cwe126_buffer_overread__wchar_t_declare_loop",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-126",
+        "manifest": "76944-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 53,
+            "file": "76944-v1.0.0/src/testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_declare_loop_15.c",
+            "startLine": 53
+          }
+        ],
+        "sardId": 76944,
+        "source": [
+          {
+            "path": "76944-v1.0.0/src/testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_declare_loop_15.c",
+            "sha256": "c6c765d13d4d321695e1bff9f00468513935cf9371b10e2da05e6b92665b9bd1"
+          }
+        ],
+        "template": "cwe126_buffer_overread__wchar_t_declare_loop",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-126",
+        "manifest": "76966-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 43,
+            "file": "76966-v1.0.0/src/testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_declare_loop_73b.cpp",
+            "startLine": 43
+          }
+        ],
+        "sardId": 76966,
+        "source": [
+          {
+            "path": "76966-v1.0.0/src/testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_declare_loop_73a.cpp",
+            "sha256": "1fa8a65a9af6bdbea7d88bf9eafa0cef9875ee927c9cc69ec93a49fee4070aca"
+          },
+          {
+            "path": "76966-v1.0.0/src/testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_declare_loop_73b.cpp",
+            "sha256": "5f67df06136b331b3fea20a35d23067391c3c307c1fc3efec7b554c6825c23e7"
+          }
+        ],
+        "template": "cwe126_buffer_overread__wchar_t_declare_loop",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-126",
+        "manifest": "76951-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 54,
+            "file": "76951-v1.0.0/src/testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_declare_loop_34.c",
+            "startLine": 54
+          }
+        ],
+        "sardId": 76951,
+        "source": [
+          {
+            "path": "76951-v1.0.0/src/testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_declare_loop_34.c",
+            "sha256": "ba4a374793af8558245176e7ac3bf6ca9c8a5cd35f20e5f8091da87184d9a775"
+          }
+        ],
+        "template": "cwe126_buffer_overread__wchar_t_declare_loop",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-126",
+        "manifest": "76957-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 37,
+            "file": "76957-v1.0.0/src/testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_declare_loop_53d.c",
+            "startLine": 37
+          }
+        ],
+        "sardId": 76957,
+        "source": [
+          {
+            "path": "76957-v1.0.0/src/testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_declare_loop_53a.c",
+            "sha256": "7ea7aec8facce3211b2723070c87e928057ac319770541ac8c06c3d31f34233b"
+          },
+          {
+            "path": "76957-v1.0.0/src/testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_declare_loop_53b.c",
+            "sha256": "556c16c2a15b81cc494e0c8f3ea1dbc654393d7e7c6756f4ca75f1548b264ff8"
+          },
+          {
+            "path": "76957-v1.0.0/src/testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_declare_loop_53c.c",
+            "sha256": "b5a165720d561a26af99fd662bb356376b1786d432e65821fca3e04ded70daf2"
+          },
+          {
+            "path": "76957-v1.0.0/src/testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_declare_loop_53d.c",
+            "sha256": "22226f1f2eb9d653b90a2edcd30d388c0ce2f3efab4abc9aae87d70e6c2457f3"
+          }
+        ],
+        "template": "cwe126_buffer_overread__wchar_t_declare_loop",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-126",
+        "manifest": "76941-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 52,
+            "file": "76941-v1.0.0/src/testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_declare_loop_12.c",
+            "startLine": 52
+          }
+        ],
+        "sardId": 76941,
+        "source": [
+          {
+            "path": "76941-v1.0.0/src/testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_declare_loop_12.c",
+            "sha256": "6da7c66aa794c383c39926e61ab44e170e35f479bd232ccb9ed2a50394937d9c"
+          }
+        ],
+        "template": "cwe126_buffer_overread__wchar_t_declare_loop",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-126",
+        "manifest": "76963-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 41,
+            "file": "76963-v1.0.0/src/testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_declare_loop_67b.c",
+            "startLine": 41
+          }
+        ],
+        "sardId": 76963,
+        "source": [
+          {
+            "path": "76963-v1.0.0/src/testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_declare_loop_67a.c",
+            "sha256": "89f6f7603e9be4f64c0e5f150d5499f684edf48badaf482da9b190eac63f301b"
+          },
+          {
+            "path": "76963-v1.0.0/src/testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_declare_loop_67b.c",
+            "sha256": "1a0a113e164f7d1c92c5f53b8acf799633d9b3cbd5ddb3c0dde8a453498ab762"
+          }
+        ],
+        "template": "cwe126_buffer_overread__wchar_t_declare_loop",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-126",
+        "manifest": "76942-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 47,
+            "file": "76942-v1.0.0/src/testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_declare_loop_13.c",
+            "startLine": 47
+          }
+        ],
+        "sardId": 76942,
+        "source": [
+          {
+            "path": "76942-v1.0.0/src/testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_declare_loop_13.c",
+            "sha256": "64485c324af9342a893abd3cf2d9918048dea4e38c745839d2971fcec51eac39"
+          }
+        ],
+        "template": "cwe126_buffer_overread__wchar_t_declare_loop",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-126",
+        "manifest": "76937-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 61,
+            "file": "76937-v1.0.0/src/testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_declare_loop_08.c",
+            "startLine": 61
+          }
+        ],
+        "sardId": 76937,
+        "source": [
+          {
+            "path": "76937-v1.0.0/src/testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_declare_loop_08.c",
+            "sha256": "aa1f6361a5021d68f8d03796e80e5dcbccbbd84ab3d16ffdced5c82acfa4fcb7"
+          }
+        ],
+        "template": "cwe126_buffer_overread__wchar_t_declare_loop",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-126",
+        "manifest": "76943-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 47,
+            "file": "76943-v1.0.0/src/testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_declare_loop_14.c",
+            "startLine": 47
+          }
+        ],
+        "sardId": 76943,
+        "source": [
+          {
+            "path": "76943-v1.0.0/src/testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_declare_loop_14.c",
+            "sha256": "415bcb5fa58b189683a7f1909cd75f2e27440e099bf9e17522c258b2cd8396dd"
+          }
+        ],
+        "template": "cwe126_buffer_overread__wchar_t_declare_loop",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-126",
+        "manifest": "76936-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 53,
+            "file": "76936-v1.0.0/src/testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_declare_loop_07.c",
+            "startLine": 53
+          }
+        ],
+        "sardId": 76936,
+        "source": [
+          {
+            "path": "76936-v1.0.0/src/testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_declare_loop_07.c",
+            "sha256": "35378ef57fe8dffc5ac948f72d242197752aca19a1858d6d5786f057feba4304"
+          }
+        ],
+        "template": "cwe126_buffer_overread__wchar_t_declare_loop",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-467",
+        "manifest": "240654-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 27,
+            "file": "240654-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__char_18.c",
+            "startLine": 27
+          }
+        ],
+        "sardId": 240654,
+        "source": [
+          {
+            "path": "240654-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__char_18.c",
+            "sha256": "4e40611a2834db24a7d97cb1d9510498931827d7e9c37ec2e7e538bcc467e466"
+          }
+        ],
+        "template": "cwe467_use_of_sizeof_on_pointer_type__char",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-467",
+        "manifest": "240641-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 33,
+            "file": "240641-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__char_05.c",
+            "startLine": 33
+          }
+        ],
+        "sardId": 240641,
+        "source": [
+          {
+            "path": "240641-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__char_05.c",
+            "sha256": "f57c6a151746959bf175e08ac6ee4d7e37b40df18f34907da8477e5e5f2ece59"
+          }
+        ],
+        "template": "cwe467_use_of_sizeof_on_pointer_type__char",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-467",
+        "manifest": "240647-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 27,
+            "file": "240647-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__char_11.c",
+            "startLine": 27
+          }
+        ],
+        "sardId": 240647,
+        "source": [
+          {
+            "path": "240647-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__char_11.c",
+            "sha256": "84e25eb370a72b23d8bf5b11510231163c58598e0b911884dfda8f1da1b4d73e"
+          }
+        ],
+        "template": "cwe467_use_of_sizeof_on_pointer_type__char",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-467",
+        "manifest": "240648-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 27,
+            "file": "240648-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__char_12.c",
+            "startLine": 27
+          }
+        ],
+        "sardId": 240648,
+        "source": [
+          {
+            "path": "240648-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__char_12.c",
+            "sha256": "4677cae39f6daea1a6267329f912d703304e5b3e1e6b243bcc9a859db2bd0bd4"
+          }
+        ],
+        "template": "cwe467_use_of_sizeof_on_pointer_type__char",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-467",
+        "manifest": "240638-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 27,
+            "file": "240638-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__char_02.c",
+            "startLine": 27
+          }
+        ],
+        "sardId": 240638,
+        "source": [
+          {
+            "path": "240638-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__char_02.c",
+            "sha256": "850b478abf7a2cb858560a201f9bfdf39fc4043882bbe852bd32c9033970c815"
+          }
+        ],
+        "template": "cwe467_use_of_sizeof_on_pointer_type__char",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-467",
+        "manifest": "240651-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 28,
+            "file": "240651-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__char_15.c",
+            "startLine": 28
+          }
+        ],
+        "sardId": 240651,
+        "source": [
+          {
+            "path": "240651-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__char_15.c",
+            "sha256": "149a510cfd2b44e2d035a44c49c9765fd2d93e453b90b1184eee9525a74dd600"
+          }
+        ],
+        "template": "cwe467_use_of_sizeof_on_pointer_type__char",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-467",
+        "manifest": "240642-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 32,
+            "file": "240642-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__char_06.c",
+            "startLine": 32
+          }
+        ],
+        "sardId": 240642,
+        "source": [
+          {
+            "path": "240642-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__char_06.c",
+            "sha256": "2f98c9a33621933975d201d18d0bee236bd5a136c713b5d1cc041ac8dcd041e7"
+          }
+        ],
+        "template": "cwe467_use_of_sizeof_on_pointer_type__char",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-467",
+        "manifest": "240652-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 27,
+            "file": "240652-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__char_16.c",
+            "startLine": 27
+          }
+        ],
+        "sardId": 240652,
+        "source": [
+          {
+            "path": "240652-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__char_16.c",
+            "sha256": "842a28c4ce2c3b793d173befa56ab5d9cbe7afde4d83340760b2bcf3de5b0dc0"
+          }
+        ],
+        "template": "cwe467_use_of_sizeof_on_pointer_type__char",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-467",
+        "manifest": "240644-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 40,
+            "file": "240644-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__char_08.c",
+            "startLine": 40
+          }
+        ],
+        "sardId": 240644,
+        "source": [
+          {
+            "path": "240644-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__char_08.c",
+            "sha256": "3d738be69541097c2f18cec332955a44e2f874abc7859cbcb5f63e72b1e9bb3b"
+          }
+        ],
+        "template": "cwe467_use_of_sizeof_on_pointer_type__char",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-467",
+        "manifest": "240637-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 25,
+            "file": "240637-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__char_01.c",
+            "startLine": 25
+          }
+        ],
+        "sardId": 240637,
+        "source": [
+          {
+            "path": "240637-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__char_01.c",
+            "sha256": "ecde6d0910c782a01e76132acfab5788392f1730106c99388143a1c1d2e242cc"
+          }
+        ],
+        "template": "cwe467_use_of_sizeof_on_pointer_type__char",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-467",
+        "manifest": "240640-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 33,
+            "file": "240640-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__char_04.c",
+            "startLine": 33
+          }
+        ],
+        "sardId": 240640,
+        "source": [
+          {
+            "path": "240640-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__char_04.c",
+            "sha256": "532240e9d7dfeee643613f5d769d46de20e9d2bae2eea100fe1f1d1c5a3cf9e0"
+          }
+        ],
+        "template": "cwe467_use_of_sizeof_on_pointer_type__char",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-467",
+        "manifest": "240653-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 28,
+            "file": "240653-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__char_17.c",
+            "startLine": 28
+          }
+        ],
+        "sardId": 240653,
+        "source": [
+          {
+            "path": "240653-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__char_17.c",
+            "sha256": "8caf22170081db06abbba9c10f1bca455f0bec97a3e2b706b2502d5f5133a1d0"
+          }
+        ],
+        "template": "cwe467_use_of_sizeof_on_pointer_type__char",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-467",
+        "manifest": "240639-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 27,
+            "file": "240639-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__char_03.c",
+            "startLine": 27
+          }
+        ],
+        "sardId": 240639,
+        "source": [
+          {
+            "path": "240639-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__char_03.c",
+            "sha256": "b8b9addc97dc8153ab8ffe6dbd849524c234801c812e0c9ccd72506bfadd3fa1"
+          }
+        ],
+        "template": "cwe467_use_of_sizeof_on_pointer_type__char",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-467",
+        "manifest": "240643-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 32,
+            "file": "240643-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__char_07.c",
+            "startLine": 32
+          }
+        ],
+        "sardId": 240643,
+        "source": [
+          {
+            "path": "240643-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__char_07.c",
+            "sha256": "31e92ad469210ff0bb6b02c01207a3e827f7dea2cb2337d654c0ff769eec7c6f"
+          }
+        ],
+        "template": "cwe467_use_of_sizeof_on_pointer_type__char",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-467",
+        "manifest": "240649-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 27,
+            "file": "240649-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__char_13.c",
+            "startLine": 27
+          }
+        ],
+        "sardId": 240649,
+        "source": [
+          {
+            "path": "240649-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__char_13.c",
+            "sha256": "64b35c599b2fc0a98f612f04bca5ffcb1c7772e54acc9f2f20f648946787947e"
+          }
+        ],
+        "template": "cwe467_use_of_sizeof_on_pointer_type__char",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-690",
+        "manifest": "110983-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 37,
+            "file": "110983-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__char_calloc_06.c",
+            "startLine": 37
+          }
+        ],
+        "sardId": 110983,
+        "source": [
+          {
+            "path": "110983-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__char_calloc_06.c",
+            "sha256": "e3f06f3b98bfa706a7751713c813027b088c7a00dac042bb3a5a6cec7663bfcb"
+          }
+        ],
+        "template": "cwe690_null_deref_from_return__char_calloc",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-690",
+        "manifest": "111894-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 38,
+            "file": "111894-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s02/CWE690_NULL_Deref_From_Return__wchar_t_realloc_05.c",
+            "startLine": 38
+          }
+        ],
+        "sardId": 111894,
+        "source": [
+          {
+            "path": "111894-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s02/CWE690_NULL_Deref_From_Return__wchar_t_realloc_05.c",
+            "sha256": "a330efb7aee80ab07aa606bf659bd9d586eb796b9f4552fdd0b42d31c8d123bc"
+          }
+        ],
+        "template": "cwe690_null_deref_from_return__wchar_t_realloc",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-690",
+        "manifest": "111089-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 32,
+            "file": "111089-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__char_realloc_16.c",
+            "startLine": 32
+          }
+        ],
+        "sardId": 111089,
+        "source": [
+          {
+            "path": "111089-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__char_realloc_16.c",
+            "sha256": "8c1336ac742b10e28cb632b9b4010ebab433c37229ec73d92458870941d3b2bb"
+          }
+        ],
+        "template": "cwe690_null_deref_from_return__char_realloc",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-690",
+        "manifest": "111484-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 38,
+            "file": "111484-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__long_calloc_43.cpp",
+            "startLine": 38
+          }
+        ],
+        "sardId": 111484,
+        "source": [
+          {
+            "path": "111484-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__long_calloc_43.cpp",
+            "sha256": "7c406f5b7f51b40d63cd4050620689a63ff4ff6291fcb1a436dcb9b1d53d7516"
+          }
+        ],
+        "template": "cwe690_null_deref_from_return__long_calloc",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-690",
+        "manifest": "111605-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 39,
+            "file": "111605-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s02/CWE690_NULL_Deref_From_Return__struct_calloc_04.c",
+            "startLine": 38
+          }
+        ],
+        "sardId": 111605,
+        "source": [
+          {
+            "path": "111605-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s02/CWE690_NULL_Deref_From_Return__struct_calloc_04.c",
+            "sha256": "35cc0dd322211950c54f3a01fe05ece0a029b9079b1e2e89e4712bbf30307234"
+          }
+        ],
+        "template": "cwe690_null_deref_from_return__struct_calloc",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-690",
+        "manifest": "111192-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 36,
+            "file": "111192-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__int64_t_calloc_33.cpp",
+            "startLine": 36
+          }
+        ],
+        "sardId": 111192,
+        "source": [
+          {
+            "path": "111192-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__int64_t_calloc_33.cpp",
+            "sha256": "531ff8a858473bb96ef93557b3e9e520966eab907ada23b9f4c258b519f59847"
+          }
+        ],
+        "template": "cwe690_null_deref_from_return__int64_t_calloc",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-690",
+        "manifest": "110980-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 32,
+            "file": "110980-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__char_calloc_03.c",
+            "startLine": 32
+          }
+        ],
+        "sardId": 110980,
+        "source": [
+          {
+            "path": "110980-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__char_calloc_03.c",
+            "sha256": "b76d1197be34e5b575f9f49a17fc5fa3d6266fe78e3abad8aa9eb2afffe1c30e"
+          }
+        ],
+        "template": "cwe690_null_deref_from_return__char_calloc",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-690",
+        "manifest": "111901-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 32,
+            "file": "111901-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s02/CWE690_NULL_Deref_From_Return__wchar_t_realloc_12.c",
+            "startLine": 32
+          }
+        ],
+        "sardId": 111901,
+        "source": [
+          {
+            "path": "111901-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s02/CWE690_NULL_Deref_From_Return__wchar_t_realloc_12.c",
+            "sha256": "f46ef3dce4e0c8739cd555d28c4c4ee93080bf288042ed0b2f489ad88ed5740f"
+          }
+        ],
+        "template": "cwe690_null_deref_from_return__wchar_t_realloc",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-690",
+        "manifest": "111470-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 32,
+            "file": "111470-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__long_calloc_13.c",
+            "startLine": 32
+          }
+        ],
+        "sardId": 111470,
+        "source": [
+          {
+            "path": "111470-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__long_calloc_13.c",
+            "sha256": "9bdedc70cfb13087fa6bdfb42a322595addd4b3f3b166a7fc679a525300e55be"
+          }
+        ],
+        "template": "cwe690_null_deref_from_return__long_calloc",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-690",
+        "manifest": "111097-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 40,
+            "file": "111097-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__char_realloc_34.c",
+            "startLine": 40
+          }
+        ],
+        "sardId": 111097,
+        "source": [
+          {
+            "path": "111097-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__char_realloc_34.c",
+            "sha256": "12a393fd35e9c2d1c7525a303fa1f660c8bc59afc928c02e1864ea180b0a8dc2"
+          }
+        ],
+        "template": "cwe690_null_deref_from_return__char_realloc",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-690",
+        "manifest": "111636-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 36,
+            "file": "111636-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s02/CWE690_NULL_Deref_From_Return__struct_calloc_62a.cpp",
+            "startLine": 35
+          }
+        ],
+        "sardId": 111636,
+        "source": [
+          {
+            "path": "111636-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s02/CWE690_NULL_Deref_From_Return__struct_calloc_62a.cpp",
+            "sha256": "dc63d7173195642ff6693a307ae2206991f27bbd468f3ba83dcbdaae1f14a2bf"
+          },
+          {
+            "path": "111636-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s02/CWE690_NULL_Deref_From_Return__struct_calloc_62b.cpp",
+            "sha256": "01bae415c4d052be5952227e6e591393f0d966721f007ac78eb0d0d13c80887a"
+          }
+        ],
+        "template": "cwe690_null_deref_from_return__struct_calloc",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-690",
+        "manifest": "111195-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 36,
+            "file": "111195-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__int64_t_calloc_42.c",
+            "startLine": 36
+          }
+        ],
+        "sardId": 111195,
+        "source": [
+          {
+            "path": "111195-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__int64_t_calloc_42.c",
+            "sha256": "6508341ed2f1f049aeb806f0f587c740e7a56aaabaa164ba0451ee322b06fc6e"
+          }
+        ],
+        "template": "cwe690_null_deref_from_return__int64_t_calloc",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-690",
+        "manifest": "110982-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 38,
+            "file": "110982-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__char_calloc_05.c",
+            "startLine": 38
+          }
+        ],
+        "sardId": 110982,
+        "source": [
+          {
+            "path": "110982-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__char_calloc_05.c",
+            "sha256": "e97550f652a9e4a6a25cd57fe77531b248c120accf4b264d88a128455d08a4ef"
+          }
+        ],
+        "template": "cwe690_null_deref_from_return__char_calloc",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-690",
+        "manifest": "111487-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 26,
+            "file": "111487-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__long_calloc_51b.c",
+            "startLine": 26
+          }
+        ],
+        "sardId": 111487,
+        "source": [
+          {
+            "path": "111487-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__long_calloc_51a.c",
+            "sha256": "eb2333eeb148257a0addc0edf5c963985d7072828c27bd2b2ca26ac3ec8ec4c4"
+          },
+          {
+            "path": "111487-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__long_calloc_51b.c",
+            "sha256": "5f39dd624b5c684d1c896ec32211a019be17f821555680d81b11c59fe25b5458"
+          }
+        ],
+        "template": "cwe690_null_deref_from_return__long_calloc",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-690",
+        "manifest": "111641-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 33,
+            "file": "111641-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s02/CWE690_NULL_Deref_From_Return__struct_calloc_67b.c",
+            "startLine": 32
+          }
+        ],
+        "sardId": 111641,
+        "source": [
+          {
+            "path": "111641-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s02/CWE690_NULL_Deref_From_Return__struct_calloc_67a.c",
+            "sha256": "22127ea895fe742622d1e6d49d89c4ce9eaefafc994f7fbd86476f076ce2b670"
+          },
+          {
+            "path": "111641-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s02/CWE690_NULL_Deref_From_Return__struct_calloc_67b.c",
+            "sha256": "eb1efc91303be1ad30f90da02ee4329ee61436810f0ec4af4bd2f5e05a486403"
+          }
+        ],
+        "template": "cwe690_null_deref_from_return__struct_calloc",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-789",
+        "manifest": "117548-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 42,
+            "file": "117548-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_char_fgets_65b.cpp",
+            "startLine": 42
+          }
+        ],
+        "sardId": 117548,
+        "source": [
+          {
+            "path": "117548-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_char_fgets_65a.cpp",
+            "sha256": "cf034dc83272678c1e03a854d1128e77508ff72c89ad628fb9b45bf9fa961a9e"
+          },
+          {
+            "path": "117548-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_char_fgets_65b.cpp",
+            "sha256": "55c3bc6d4e0317998cad856e4defd4293f1fbdb74e5d9b3be61002d38939ca68"
+          }
+        ],
+        "template": "cwe789_uncontrolled_mem_alloc__new_char_fgets",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-789",
+        "manifest": "243877-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 137,
+            "file": "243877-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_wchar_t_listen_socket_33.cpp",
+            "startLine": 137
+          }
+        ],
+        "sardId": 243877,
+        "source": [
+          {
+            "path": "243877-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_wchar_t_listen_socket_33.cpp",
+            "sha256": "1b58e0bdc161485a8f35be5e1d2330aaaa34059bdc3a3cee97f8631801e145c4"
+          }
+        ],
+        "template": "cwe789_uncontrolled_mem_alloc__malloc_wchar_t_listen_socket",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-789",
+        "manifest": "117646-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 68,
+            "file": "117646-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_char_listen_socket_67b.cpp",
+            "startLine": 68
+          }
+        ],
+        "sardId": 117646,
+        "source": [
+          {
+            "path": "117646-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_char_listen_socket_67a.cpp",
+            "sha256": "18927148f1c011c396a997453333a13f09fa25e5c15e60b4e57797f7e132c88b"
+          },
+          {
+            "path": "117646-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_char_listen_socket_67b.cpp",
+            "sha256": "7bc42de50103f584ad0e8f804d6e6f2103fd37a6f3159ceaefd252f1333d7b02"
+          }
+        ],
+        "template": "cwe789_uncontrolled_mem_alloc__new_char_listen_socket",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-789",
+        "manifest": "117830-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 40,
+            "file": "117830-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_wchar_t_fscanf_53d.cpp",
+            "startLine": 40
+          }
+        ],
+        "sardId": 117830,
+        "source": [
+          {
+            "path": "117830-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_wchar_t_fscanf_53a.cpp",
+            "sha256": "d89df49bbed6a381a5e5c3de56c9d2272f291a773c9a2cda97df986201582adf"
+          },
+          {
+            "path": "117830-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_wchar_t_fscanf_53b.cpp",
+            "sha256": "b1488cb94b0de8059b432a000f5267828771c0b69108401ff36e7d610796039c"
+          },
+          {
+            "path": "117830-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_wchar_t_fscanf_53c.cpp",
+            "sha256": "d9f12bf04874123c7f5596efb885269577480bdf2e4c12eb90f4396e270b53db"
+          },
+          {
+            "path": "117830-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_wchar_t_fscanf_53d.cpp",
+            "sha256": "3f6ad2a0eda112f5754cf324f47c4ce1a518002c1d09b215962abf224561e0c6"
+          }
+        ],
+        "template": "cwe789_uncontrolled_mem_alloc__new_wchar_t_fscanf",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-789",
+        "manifest": "117017-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 47,
+            "file": "117017-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_char_connect_socket_62a.cpp",
+            "startLine": 47
+          }
+        ],
+        "sardId": 117017,
+        "source": [
+          {
+            "path": "117017-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_char_connect_socket_62a.cpp",
+            "sha256": "7514251ed811838d087ac87bdbd06dfad998f28f97d13e93c7be8c606fc864a6"
+          },
+          {
+            "path": "117017-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_char_connect_socket_62b.cpp",
+            "sha256": "b38fc3cb4be273ec11ff73f2e657e1c2f67d709f3b130753e0a6d05e8f08f6ea"
+          }
+        ],
+        "template": "cwe789_uncontrolled_mem_alloc__malloc_char_connect_socket",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-789",
+        "manifest": "243829-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 45,
+            "file": "243829-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_wchar_t_fscanf_31.c",
+            "startLine": 45
+          }
+        ],
+        "sardId": 243829,
+        "source": [
+          {
+            "path": "243829-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_wchar_t_fscanf_31.c",
+            "sha256": "85569983fde7ab2352aeccfaf7683e4693cd9459327651d842cc816c914496df"
+          }
+        ],
+        "template": "cwe789_uncontrolled_mem_alloc__malloc_wchar_t_fscanf",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-789",
+        "manifest": "117517-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 68,
+            "file": "117517-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_char_fgets_07.cpp",
+            "startLine": 68
+          }
+        ],
+        "sardId": 117517,
+        "source": [
+          {
+            "path": "117517-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_char_fgets_07.cpp",
+            "sha256": "3e16e70bad39dba3515d808472a589d1c7ecfb4eb295a8d45a7af054036a931c"
+          }
+        ],
+        "template": "cwe789_uncontrolled_mem_alloc__new_char_fgets",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-789",
+        "manifest": "243979-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 50,
+            "file": "243979-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_wchar_t_fscanf_09.cpp",
+            "startLine": 50
+          }
+        ],
+        "sardId": 243979,
+        "source": [
+          {
+            "path": "243979-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_wchar_t_fscanf_09.cpp",
+            "sha256": "0677276c541d9b1b6f91535354b6e33e1e9839607ccf156920b4662677c94292"
+          }
+        ],
+        "template": "cwe789_uncontrolled_mem_alloc__new_wchar_t_fscanf",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-789",
+        "manifest": "243538-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 59,
+            "file": "243538-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_char_connect_socket_44.c",
+            "startLine": 59
+          }
+        ],
+        "sardId": 243538,
+        "source": [
+          {
+            "path": "243538-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_char_connect_socket_44.c",
+            "sha256": "fe103ba0ff052f16363fce99fe5ca48f00449544ff6479e882e04701a1e26ed1"
+          }
+        ],
+        "template": "cwe789_uncontrolled_mem_alloc__malloc_char_connect_socket",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-789",
+        "manifest": "117644-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 62,
+            "file": "117644-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_char_listen_socket_65b.cpp",
+            "startLine": 62
+          }
+        ],
+        "sardId": 117644,
+        "source": [
+          {
+            "path": "117644-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_char_listen_socket_65a.cpp",
+            "sha256": "03e7217fc1ad6eabf6620f7a5286d9a7d9b35bdc3ceee7f3d1ad14155fb3fda6"
+          },
+          {
+            "path": "117644-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_char_listen_socket_65b.cpp",
+            "sha256": "159411680e35da73e1ef12bc7c1803346ca9f8f834e897e82ad8536c234dccb1"
+          }
+        ],
+        "template": "cwe789_uncontrolled_mem_alloc__new_char_listen_socket",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-789",
+        "manifest": "243872-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 135,
+            "file": "243872-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_wchar_t_listen_socket_18.c",
+            "startLine": 135
+          }
+        ],
+        "sardId": 243872,
+        "source": [
+          {
+            "path": "243872-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_wchar_t_listen_socket_18.c",
+            "sha256": "5c74332f37bdb9c33759036ed14c0b88a36d1a63ef44866bab1abc4a6f1182b8"
+          }
+        ],
+        "template": "cwe789_uncontrolled_mem_alloc__malloc_wchar_t_listen_socket",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-789",
+        "manifest": "243827-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 42,
+            "file": "243827-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_wchar_t_fscanf_21.c",
+            "startLine": 42
+          }
+        ],
+        "sardId": 243827,
+        "source": [
+          {
+            "path": "243827-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_wchar_t_fscanf_21.c",
+            "sha256": "3823f1227a68def3712313327c3979ad087fc359d1f38bde2dccdd52eb8c9883"
+          }
+        ],
+        "template": "cwe789_uncontrolled_mem_alloc__malloc_wchar_t_fscanf",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-789",
+        "manifest": "117523-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 62,
+            "file": "117523-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_char_fgets_13.cpp",
+            "startLine": 62
+          }
+        ],
+        "sardId": 117523,
+        "source": [
+          {
+            "path": "117523-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_char_fgets_13.cpp",
+            "sha256": "703b7f52178663d4e767c8472f66252bff45869b83571830dc0f983a9a722b86"
+          }
+        ],
+        "template": "cwe789_uncontrolled_mem_alloc__new_char_fgets",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-789",
+        "manifest": "243991-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 53,
+            "file": "243991-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_wchar_t_fscanf_32.cpp",
+            "startLine": 53
+          }
+        ],
+        "sardId": 243991,
+        "source": [
+          {
+            "path": "243991-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_wchar_t_fscanf_32.cpp",
+            "sha256": "bb0f4743b5cf01c34903a76238f5a15b6158af81229496752f38a2ad0ea9f771"
+          }
+        ],
+        "template": "cwe789_uncontrolled_mem_alloc__new_wchar_t_fscanf",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-789",
+        "manifest": "243543-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 59,
+            "file": "243543-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_char_connect_socket_54e.c",
+            "startLine": 59
+          }
+        ],
+        "sardId": 243543,
+        "source": [
+          {
+            "path": "243543-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_char_connect_socket_54a.c",
+            "sha256": "50b4d38897f7008f50a287181ebcaaf81efdb787a929f20f99ea1fa639667ebf"
+          },
+          {
+            "path": "243543-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_char_connect_socket_54b.c",
+            "sha256": "77ae34ac397c747fa71e1898ea589af488064c83c85b8cc37fdd6544a9984523"
+          },
+          {
+            "path": "243543-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_char_connect_socket_54c.c",
+            "sha256": "5ee53db6f6d18f98bb1a9e888d57f99fe4387dab06c6a9d3b7964f20cb9463ec"
+          },
+          {
+            "path": "243543-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_char_connect_socket_54d.c",
+            "sha256": "fa0f4187059506417c06ee2f7816b9852c00e3b014c6efb2466b7c244e77f41e"
+          },
+          {
+            "path": "243543-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_char_connect_socket_54e.c",
+            "sha256": "a65c72e998153760dd081538c8acf1f6a8c13bacb8f90cbd7594071465d3aecf"
+          }
+        ],
+        "template": "cwe789_uncontrolled_mem_alloc__malloc_char_connect_socket",
+        "version": "2.0.0"
+      }
+    ],
+    "heldOut": [
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-126",
+        "manifest": "234697-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 35,
+            "file": "234697-v2.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_char_memmove_45.c",
+            "startLine": 35
+          }
+        ],
+        "sardId": 234697,
+        "source": [
+          {
+            "path": "234697-v2.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_char_memmove_45.c",
+            "sha256": "4bf358b66e6a6895e46c4b5fa20c3e02284998d90b2e46a7553fef2e225a7309"
+          }
+        ],
+        "template": "cwe126_buffer_overread__malloc_char_memmove",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-126",
+        "manifest": "76097-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 47,
+            "file": "76097-v1.0.0/src/testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_declare_loop_02.c",
+            "startLine": 47
+          }
+        ],
+        "sardId": 76097,
+        "source": [
+          {
+            "path": "76097-v1.0.0/src/testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_declare_loop_02.c",
+            "sha256": "0e785296f74904a711b956b019fe57e63d75897b2809ee31d01a929792832990"
+          }
+        ],
+        "template": "cwe126_buffer_overread__char_declare_loop",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-126",
+        "manifest": "76571-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 43,
+            "file": "76571-v1.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__new_char_memcpy_02.cpp",
+            "startLine": 43
+          }
+        ],
+        "sardId": 76571,
+        "source": [
+          {
+            "path": "76571-v1.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__new_char_memcpy_02.cpp",
+            "sha256": "556539e6f5193e4ecce30d6a089367968059723ead3b0da532836099b518a06c"
+          }
+        ],
+        "template": "cwe126_buffer_overread__new_char_memcpy",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-126",
+        "manifest": "234683-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 47,
+            "file": "234683-v2.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_char_memmove_15.c",
+            "startLine": 47
+          }
+        ],
+        "sardId": 234683,
+        "source": [
+          {
+            "path": "234683-v2.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_char_memmove_15.c",
+            "sha256": "398a18b8440f5d3c29b70ec6b8d8d8010c5062e372f1baa2c592f9b0ab429001"
+          }
+        ],
+        "template": "cwe126_buffer_overread__malloc_char_memmove",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-126",
+        "manifest": "76589-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 44,
+            "file": "76589-v1.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__new_char_memcpy_22a.cpp",
+            "startLine": 44
+          }
+        ],
+        "sardId": 76589,
+        "source": [
+          {
+            "path": "76589-v1.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__new_char_memcpy_22a.cpp",
+            "sha256": "e7dd5e76e3b11883b58e72211b8532287734413450bacd30c4c4f6e8423a3866"
+          },
+          {
+            "path": "76589-v1.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__new_char_memcpy_22b.cpp",
+            "sha256": "140af45af196d410e456fe96da5ab78a3b2b63ad483ec5ac6fa411b6f4224950"
+          }
+        ],
+        "template": "cwe126_buffer_overread__new_char_memcpy",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-126",
+        "manifest": "76112-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 48,
+            "file": "76112-v1.0.0/src/testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_declare_loop_17.c",
+            "startLine": 48
+          }
+        ],
+        "sardId": 76112,
+        "source": [
+          {
+            "path": "76112-v1.0.0/src/testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_declare_loop_17.c",
+            "sha256": "100c4eb88c7ba6c6bae5c48b65a26c3c21967bbde75058508770b65ec00d120a"
+          }
+        ],
+        "template": "cwe126_buffer_overread__char_declare_loop",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-126",
+        "manifest": "76576-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 48,
+            "file": "76576-v1.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__new_char_memcpy_07.cpp",
+            "startLine": 48
+          }
+        ],
+        "sardId": 76576,
+        "source": [
+          {
+            "path": "76576-v1.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__new_char_memcpy_07.cpp",
+            "sha256": "1e6a54929414c106045055ffac58d62426cd9d1b06ffd7fc59af4c8086472ff3"
+          }
+        ],
+        "template": "cwe126_buffer_overread__new_char_memcpy",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-126",
+        "manifest": "76373-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 39,
+            "file": "76373-v1.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_char_memmove_74b.cpp",
+            "startLine": 39
+          }
+        ],
+        "sardId": 76373,
+        "source": [
+          {
+            "path": "76373-v1.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_char_memmove_74a.cpp",
+            "sha256": "46bca5ed12d1ab77e61dab0ba12924d9c0c27746f94d0b97608ccb637a962bb1"
+          },
+          {
+            "path": "76373-v1.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_char_memmove_74b.cpp",
+            "sha256": "58e5634a703f2ce2edfded569ff11dd2eceb7e68fdfe0a115c3690a9995c7f9b"
+          }
+        ],
+        "template": "cwe126_buffer_overread__malloc_char_memmove",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-126",
+        "manifest": "76111-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 48,
+            "file": "76111-v1.0.0/src/testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_declare_loop_16.c",
+            "startLine": 48
+          }
+        ],
+        "sardId": 76111,
+        "source": [
+          {
+            "path": "76111-v1.0.0/src/testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_declare_loop_16.c",
+            "sha256": "7de8e99384d3a2c58e229529de1c77a3b8def910f9bda0c29568cb77186c1d25"
+          }
+        ],
+        "template": "cwe126_buffer_overread__char_declare_loop",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-126",
+        "manifest": "76600-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 36,
+            "file": "76600-v1.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__new_char_memcpy_52c.cpp",
+            "startLine": 36
+          }
+        ],
+        "sardId": 76600,
+        "source": [
+          {
+            "path": "76600-v1.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__new_char_memcpy_52a.cpp",
+            "sha256": "0fba5b5422d71a791b518100a786c24e5c690d5bc87e213751b6c1ad5245cace"
+          },
+          {
+            "path": "76600-v1.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__new_char_memcpy_52b.cpp",
+            "sha256": "2b1fbc91ff25882d867a130b8249f5c0681a5b9f96bd6584040e1814c9a76332"
+          },
+          {
+            "path": "76600-v1.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__new_char_memcpy_52c.cpp",
+            "sha256": "e3e07cfa80948fc1d4c2521a1a85198764a74d36a3a6b709886fb885f520fefe"
+          }
+        ],
+        "template": "cwe126_buffer_overread__new_char_memcpy",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-126",
+        "manifest": "76367-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 31,
+            "file": "76367-v1.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_char_memmove_65b.c",
+            "startLine": 31
+          }
+        ],
+        "sardId": 76367,
+        "source": [
+          {
+            "path": "76367-v1.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_char_memmove_65a.c",
+            "sha256": "be107fb88b4b307363e38de432eeb38d908132f7f757ff1b0f7f4e86dc7e7588"
+          },
+          {
+            "path": "76367-v1.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_char_memmove_65b.c",
+            "sha256": "6f9093bcb80b6b11fda6d5468fe4e8d8b721b5add36944d2efd6d4a99b842c6a"
+          }
+        ],
+        "template": "cwe126_buffer_overread__malloc_char_memmove",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-126",
+        "manifest": "76119-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 35,
+            "file": "76119-v1.0.0/src/testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_declare_loop_44.c",
+            "startLine": 35
+          }
+        ],
+        "sardId": 76119,
+        "source": [
+          {
+            "path": "76119-v1.0.0/src/testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_declare_loop_44.c",
+            "sha256": "26cac9084dbd21d66acd6b42988e87b25fe844e4196910cba8d6a487160b9c33"
+          }
+        ],
+        "template": "cwe126_buffer_overread__char_declare_loop",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-126",
+        "manifest": "76587-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 42,
+            "file": "76587-v1.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__new_char_memcpy_18.cpp",
+            "startLine": 42
+          }
+        ],
+        "sardId": 76587,
+        "source": [
+          {
+            "path": "76587-v1.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__new_char_memcpy_18.cpp",
+            "sha256": "faf8d9c57fd7e192db9d90cd3824b9adb0b46fd47b76b15ce321396db7d5722e"
+          }
+        ],
+        "template": "cwe126_buffer_overread__new_char_memcpy",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-126",
+        "manifest": "76372-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 39,
+            "file": "76372-v1.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_char_memmove_73b.cpp",
+            "startLine": 39
+          }
+        ],
+        "sardId": 76372,
+        "source": [
+          {
+            "path": "76372-v1.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_char_memmove_73a.cpp",
+            "sha256": "c8fb48bc776eedf40d20f2f9f4b252b553c30384301ee1dcdf066b27cf0119c8"
+          },
+          {
+            "path": "76372-v1.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_char_memmove_73b.cpp",
+            "sha256": "045d792c7e4da50434403520280746f66c62fb4814095c9143ee07a73e6fc724"
+          }
+        ],
+        "template": "cwe126_buffer_overread__malloc_char_memmove",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-126",
+        "manifest": "76098-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 47,
+            "file": "76098-v1.0.0/src/testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_declare_loop_03.c",
+            "startLine": 47
+          }
+        ],
+        "sardId": 76098,
+        "source": [
+          {
+            "path": "76098-v1.0.0/src/testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_declare_loop_03.c",
+            "sha256": "d2e2eb34609ed85d6c32eae586ad36be3b5191c56c1a041985ff0d42a8d75b1d"
+          }
+        ],
+        "template": "cwe126_buffer_overread__char_declare_loop",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-126",
+        "manifest": "76588-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 53,
+            "file": "76588-v1.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__new_char_memcpy_21.cpp",
+            "startLine": 53
+          }
+        ],
+        "sardId": 76588,
+        "source": [
+          {
+            "path": "76588-v1.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__new_char_memcpy_21.cpp",
+            "sha256": "79d6b58a9b5aa6ce919acbd18b1ada1e0afc1e637abc3028362e39bd0ce1603e"
+          }
+        ],
+        "template": "cwe126_buffer_overread__new_char_memcpy",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-126",
+        "manifest": "234681-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 41,
+            "file": "234681-v2.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_char_memmove_13.c",
+            "startLine": 41
+          }
+        ],
+        "sardId": 234681,
+        "source": [
+          {
+            "path": "234681-v2.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_char_memmove_13.c",
+            "sha256": "17e0419904010632fde132723c40619f751967ce8fbc01bc6e842a4cb62eb7f1"
+          }
+        ],
+        "template": "cwe126_buffer_overread__malloc_char_memmove",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-126",
+        "manifest": "76128-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 37,
+            "file": "76128-v1.0.0/src/testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_declare_loop_66b.c",
+            "startLine": 37
+          }
+        ],
+        "sardId": 76128,
+        "source": [
+          {
+            "path": "76128-v1.0.0/src/testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_declare_loop_66a.c",
+            "sha256": "3ac3eaf951ed91cdf08aa857b26bebe8918702cf48fa3c2a5c5c9076caaa0051"
+          },
+          {
+            "path": "76128-v1.0.0/src/testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_declare_loop_66b.c",
+            "sha256": "730e8dd4927ffc791d8ba687fb6fd9477480276c2997e9f3c1efb70aea519cf3"
+          }
+        ],
+        "template": "cwe126_buffer_overread__char_declare_loop",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-126",
+        "manifest": "76584-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 49,
+            "file": "76584-v1.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__new_char_memcpy_15.cpp",
+            "startLine": 49
+          }
+        ],
+        "sardId": 76584,
+        "source": [
+          {
+            "path": "76584-v1.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__new_char_memcpy_15.cpp",
+            "sha256": "e8f63bcc3922625b5e182042c1c55d0523e8d6e18e57e126a9c7d7ff6ac99548"
+          }
+        ],
+        "template": "cwe126_buffer_overread__new_char_memcpy",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-126",
+        "manifest": "76125-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 36,
+            "file": "76125-v1.0.0/src/testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_declare_loop_63b.c",
+            "startLine": 36
+          }
+        ],
+        "sardId": 76125,
+        "source": [
+          {
+            "path": "76125-v1.0.0/src/testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_declare_loop_63a.c",
+            "sha256": "e76110a94d440317858e83439870eb14cebd7a262d0e42fed3698038ce8d1a6e"
+          },
+          {
+            "path": "76125-v1.0.0/src/testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_declare_loop_63b.c",
+            "sha256": "684e71fd5a3407b4992c73e99baa8cedd910f77ee63d0c62f349d60c7ca761db"
+          }
+        ],
+        "template": "cwe126_buffer_overread__char_declare_loop",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-126",
+        "manifest": "76360-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 33,
+            "file": "76360-v1.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_char_memmove_52c.c",
+            "startLine": 33
+          }
+        ],
+        "sardId": 76360,
+        "source": [
+          {
+            "path": "76360-v1.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_char_memmove_52a.c",
+            "sha256": "b6af15a9ee29b22a2bd99b488e7237a3b7dbac1097c69b284dca757e66574045"
+          },
+          {
+            "path": "76360-v1.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_char_memmove_52b.c",
+            "sha256": "f9e278634b97089468a7666100c75c9cfc06675a8f768927a047aca1217ccec5"
+          },
+          {
+            "path": "76360-v1.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_char_memmove_52c.c",
+            "sha256": "974589c1160d43d2d7af84b34fa760feae144e9cf8747c8d5ecb55578a39cde5"
+          }
+        ],
+        "template": "cwe126_buffer_overread__malloc_char_memmove",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-126",
+        "manifest": "76583-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 43,
+            "file": "76583-v1.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__new_char_memcpy_14.cpp",
+            "startLine": 43
+          }
+        ],
+        "sardId": 76583,
+        "source": [
+          {
+            "path": "76583-v1.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__new_char_memcpy_14.cpp",
+            "sha256": "9eed3f4e74f7c396b615bd9e8219d73dfd428cf96c862ffb4a97964f5ae607f6"
+          }
+        ],
+        "template": "cwe126_buffer_overread__new_char_memcpy",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-126",
+        "manifest": "76113-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 46,
+            "file": "76113-v1.0.0/src/testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_declare_loop_18.c",
+            "startLine": 46
+          }
+        ],
+        "sardId": 76113,
+        "source": [
+          {
+            "path": "76113-v1.0.0/src/testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_declare_loop_18.c",
+            "sha256": "e293991f7747813ded278f2ca82df6cf0ba20f819d6e1981c2b801a2c6c89f68"
+          }
+        ],
+        "template": "cwe126_buffer_overread__char_declare_loop",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-126",
+        "manifest": "76361-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 33,
+            "file": "76361-v1.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_char_memmove_53d.c",
+            "startLine": 33
+          }
+        ],
+        "sardId": 76361,
+        "source": [
+          {
+            "path": "76361-v1.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_char_memmove_53a.c",
+            "sha256": "0df5ec40e7ec5bc76ae6f270219433e3a9e99cdf22fa81d91c611254f8981da9"
+          },
+          {
+            "path": "76361-v1.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_char_memmove_53b.c",
+            "sha256": "1188a8997de6ba22992fbdfb9fe0614281947656ad41055c91f322c8ca32c9b6"
+          },
+          {
+            "path": "76361-v1.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_char_memmove_53c.c",
+            "sha256": "d7e475dfb4b2b306ea3da12e3e6adb505e25979a20e28e15d6f23f0f8b98252c"
+          },
+          {
+            "path": "76361-v1.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_char_memmove_53d.c",
+            "sha256": "5e03ff743334269df3e95c6104cd7c905da4b0804acae30f60cc25e2771e573a"
+          }
+        ],
+        "template": "cwe126_buffer_overread__malloc_char_memmove",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-126",
+        "manifest": "76606-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 38,
+            "file": "76606-v1.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__new_char_memcpy_64b.cpp",
+            "startLine": 38
+          }
+        ],
+        "sardId": 76606,
+        "source": [
+          {
+            "path": "76606-v1.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__new_char_memcpy_64a.cpp",
+            "sha256": "ed7f4cf0da2a75765c7b7c77df430333901af397082d16ba8508b1f7990a0933"
+          },
+          {
+            "path": "76606-v1.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__new_char_memcpy_64b.cpp",
+            "sha256": "4cf25bd21832ad25714b7118d069bb8b841a29bf918733f07f954dfa826418bf"
+          }
+        ],
+        "template": "cwe126_buffer_overread__new_char_memcpy",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-126",
+        "manifest": "76106-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 47,
+            "file": "76106-v1.0.0/src/testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_declare_loop_11.c",
+            "startLine": 47
+          }
+        ],
+        "sardId": 76106,
+        "source": [
+          {
+            "path": "76106-v1.0.0/src/testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_declare_loop_11.c",
+            "sha256": "70a01cb0a2e0084b4fd366a266748d0ce9ced1fd0edd12c2d8bd92a357e2507a"
+          }
+        ],
+        "template": "cwe126_buffer_overread__char_declare_loop",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-126",
+        "manifest": "234678-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 41,
+            "file": "234678-v2.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_char_memmove_10.c",
+            "startLine": 41
+          }
+        ],
+        "sardId": 234678,
+        "source": [
+          {
+            "path": "234678-v2.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_char_memmove_10.c",
+            "sha256": "43ce66b7ac807c312feb192473365018f399f6f50821a0f2ec82baa26e979c0f"
+          }
+        ],
+        "template": "cwe126_buffer_overread__malloc_char_memmove",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-126",
+        "manifest": "76601-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 36,
+            "file": "76601-v1.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__new_char_memcpy_53d.cpp",
+            "startLine": 36
+          }
+        ],
+        "sardId": 76601,
+        "source": [
+          {
+            "path": "76601-v1.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__new_char_memcpy_53a.cpp",
+            "sha256": "ab6659605f0b779a186f45aaa59c17b477d484fba37769359c01689ea6a97090"
+          },
+          {
+            "path": "76601-v1.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__new_char_memcpy_53b.cpp",
+            "sha256": "1c97195d2a6d3fc2c18d8e496f437fd72ca2e7b9c9d00bdff03452a59a9b974d"
+          },
+          {
+            "path": "76601-v1.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__new_char_memcpy_53c.cpp",
+            "sha256": "ed489dd3b042da58b2687f47e2d30f3a58bd8c80ec79ac75b3079c78d715ba0c"
+          },
+          {
+            "path": "76601-v1.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__new_char_memcpy_53d.cpp",
+            "sha256": "eb2b9d7cef7ae42b4a2793c6049785d576ea1218288abba43743888710ffa1c7"
+          }
+        ],
+        "template": "cwe126_buffer_overread__new_char_memcpy",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-126",
+        "manifest": "76127-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 35,
+            "file": "76127-v1.0.0/src/testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_declare_loop_65b.c",
+            "startLine": 35
+          }
+        ],
+        "sardId": 76127,
+        "source": [
+          {
+            "path": "76127-v1.0.0/src/testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_declare_loop_65a.c",
+            "sha256": "ccbe4ccb563b6ff1cceb44ef4e5be133136c62e9e121a5607955b3fb00b687b5"
+          },
+          {
+            "path": "76127-v1.0.0/src/testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_declare_loop_65b.c",
+            "sha256": "178331bb830dfa0c6a44b1d38e8d763f734ff7f52dad5b32f87dddbf44676926"
+          }
+        ],
+        "template": "cwe126_buffer_overread__char_declare_loop",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-126",
+        "manifest": "234699-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 40,
+            "file": "234699-v2.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_char_memmove_62a.cpp",
+            "startLine": 40
+          }
+        ],
+        "sardId": 234699,
+        "source": [
+          {
+            "path": "234699-v2.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_char_memmove_62a.cpp",
+            "sha256": "d5b3441f7593c409057ded69ea272fd3467c6ad841af66c29919c55e972d689e"
+          },
+          {
+            "path": "234699-v2.0.0/src/testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_char_memmove_62b.cpp",
+            "sha256": "b046c0677c9ff7b11bf95d18ed29aad6489259a0039bcb124ae6726bacd927b0"
+          }
+        ],
+        "template": "cwe126_buffer_overread__malloc_char_memmove",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-467",
+        "manifest": "240689-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 28,
+            "file": "240689-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__short_17.c",
+            "startLine": 28
+          }
+        ],
+        "sardId": 240689,
+        "source": [
+          {
+            "path": "240689-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__short_17.c",
+            "sha256": "97aa49980f541bffa7772f2930e107247ea209a4fdd24a5b6b98d5c635ef86cd"
+          }
+        ],
+        "template": "cwe467_use_of_sizeof_on_pointer_type__short",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-467",
+        "manifest": "240669-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 28,
+            "file": "240669-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__int_15.c",
+            "startLine": 28
+          }
+        ],
+        "sardId": 240669,
+        "source": [
+          {
+            "path": "240669-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__int_15.c",
+            "sha256": "323979d2a297166e67aac3826e8d77adea54474d89620b0cd33d47e533cd2f48"
+          }
+        ],
+        "template": "cwe467_use_of_sizeof_on_pointer_type__int",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-467",
+        "manifest": "240673-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 25,
+            "file": "240673-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__short_01.c",
+            "startLine": 25
+          }
+        ],
+        "sardId": 240673,
+        "source": [
+          {
+            "path": "240673-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__short_01.c",
+            "sha256": "f74b2f54c27c273c3d219558a7b9dbd69d7a8945a1c0df8edd10256b7ef3104c"
+          }
+        ],
+        "template": "cwe467_use_of_sizeof_on_pointer_type__short",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-467",
+        "manifest": "240668-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 27,
+            "file": "240668-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__int_14.c",
+            "startLine": 27
+          }
+        ],
+        "sardId": 240668,
+        "source": [
+          {
+            "path": "240668-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__int_14.c",
+            "sha256": "95a53da09fbffccca7a56457b8babcbe4cf134917aabec8ea3049bc727ea9344"
+          }
+        ],
+        "template": "cwe467_use_of_sizeof_on_pointer_type__int",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-467",
+        "manifest": "240681-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 27,
+            "file": "240681-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__short_09.c",
+            "startLine": 27
+          }
+        ],
+        "sardId": 240681,
+        "source": [
+          {
+            "path": "240681-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__short_09.c",
+            "sha256": "a74bdcd697a37eb76ff58f0cc0019b7d1d47a72b655bddbc64a4fd1959692308"
+          }
+        ],
+        "template": "cwe467_use_of_sizeof_on_pointer_type__short",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-467",
+        "manifest": "240665-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 27,
+            "file": "240665-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__int_11.c",
+            "startLine": 27
+          }
+        ],
+        "sardId": 240665,
+        "source": [
+          {
+            "path": "240665-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__int_11.c",
+            "sha256": "e2d12ec9ba4a9c9464a7683e862f2ee9a5048d1591f7ec14c26e4addae497f2c"
+          }
+        ],
+        "template": "cwe467_use_of_sizeof_on_pointer_type__int",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-467",
+        "manifest": "240680-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 40,
+            "file": "240680-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__short_08.c",
+            "startLine": 40
+          }
+        ],
+        "sardId": 240680,
+        "source": [
+          {
+            "path": "240680-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__short_08.c",
+            "sha256": "ddbcfbdf4225410727caec54702a480228e8c2c54f11d3a23b9759340b17c9ab"
+          }
+        ],
+        "template": "cwe467_use_of_sizeof_on_pointer_type__short",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-467",
+        "manifest": "240672-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 27,
+            "file": "240672-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__int_18.c",
+            "startLine": 27
+          }
+        ],
+        "sardId": 240672,
+        "source": [
+          {
+            "path": "240672-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__int_18.c",
+            "sha256": "59261e852e1092933ed46009d74064ce9449581268c796290f8eb85c5fc60250"
+          }
+        ],
+        "template": "cwe467_use_of_sizeof_on_pointer_type__int",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-467",
+        "manifest": "240675-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 27,
+            "file": "240675-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__short_03.c",
+            "startLine": 27
+          }
+        ],
+        "sardId": 240675,
+        "source": [
+          {
+            "path": "240675-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__short_03.c",
+            "sha256": "dd88fcc79d08bc13fdaad2ea8939050d0589131d3fd4b852cbf48be63f26b423"
+          }
+        ],
+        "template": "cwe467_use_of_sizeof_on_pointer_type__short",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-467",
+        "manifest": "240663-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 27,
+            "file": "240663-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__int_09.c",
+            "startLine": 27
+          }
+        ],
+        "sardId": 240663,
+        "source": [
+          {
+            "path": "240663-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__int_09.c",
+            "sha256": "9c15d1265d110f6c056e3384b2fa87489abd646bcca49950750440a2ad155070"
+          }
+        ],
+        "template": "cwe467_use_of_sizeof_on_pointer_type__int",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-467",
+        "manifest": "240688-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 27,
+            "file": "240688-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__short_16.c",
+            "startLine": 27
+          }
+        ],
+        "sardId": 240688,
+        "source": [
+          {
+            "path": "240688-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__short_16.c",
+            "sha256": "597c4fb70e00304032ff8b326299df3c80d26d208edd8b2d3e673de107a87c2e"
+          }
+        ],
+        "template": "cwe467_use_of_sizeof_on_pointer_type__short",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-467",
+        "manifest": "240671-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 28,
+            "file": "240671-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__int_17.c",
+            "startLine": 28
+          }
+        ],
+        "sardId": 240671,
+        "source": [
+          {
+            "path": "240671-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__int_17.c",
+            "sha256": "42777382abaa720f96bb78277aef7fe389e6f45194864d4117f5c7a8ac2a315c"
+          }
+        ],
+        "template": "cwe467_use_of_sizeof_on_pointer_type__int",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-467",
+        "manifest": "240678-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 32,
+            "file": "240678-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__short_06.c",
+            "startLine": 32
+          }
+        ],
+        "sardId": 240678,
+        "source": [
+          {
+            "path": "240678-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__short_06.c",
+            "sha256": "f3d5e222b467e8362a6a0560f1c8e07338b8899abcbad005f7e46d9999ccb946"
+          }
+        ],
+        "template": "cwe467_use_of_sizeof_on_pointer_type__short",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-467",
+        "manifest": "240657-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 27,
+            "file": "240657-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__int_03.c",
+            "startLine": 27
+          }
+        ],
+        "sardId": 240657,
+        "source": [
+          {
+            "path": "240657-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__int_03.c",
+            "sha256": "c11beb9e2f996572c53c3c74ba94b86e5a22a96fe54e5a88ff7e070a1e4e568e"
+          }
+        ],
+        "template": "cwe467_use_of_sizeof_on_pointer_type__int",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-467",
+        "manifest": "240661-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 32,
+            "file": "240661-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__int_07.c",
+            "startLine": 32
+          }
+        ],
+        "sardId": 240661,
+        "source": [
+          {
+            "path": "240661-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__int_07.c",
+            "sha256": "3c8aa9ac7f74a6f91f2326be7fad784c39d98cd463f9fd4052ff769abed7ebb5"
+          }
+        ],
+        "template": "cwe467_use_of_sizeof_on_pointer_type__int",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-467",
+        "manifest": "240679-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 32,
+            "file": "240679-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__short_07.c",
+            "startLine": 32
+          }
+        ],
+        "sardId": 240679,
+        "source": [
+          {
+            "path": "240679-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__short_07.c",
+            "sha256": "0492c72a1ec9f2ccbb37e53154d0a68433cfa4c914f3d9964e143d062ddc41c0"
+          }
+        ],
+        "template": "cwe467_use_of_sizeof_on_pointer_type__short",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-467",
+        "manifest": "240687-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 28,
+            "file": "240687-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__short_15.c",
+            "startLine": 28
+          }
+        ],
+        "sardId": 240687,
+        "source": [
+          {
+            "path": "240687-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__short_15.c",
+            "sha256": "65e748f72d120c55c94cb3463c0829a1f09bcf5e6a02c1a0013fbb4cf4aec97b"
+          }
+        ],
+        "template": "cwe467_use_of_sizeof_on_pointer_type__short",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-467",
+        "manifest": "240659-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 33,
+            "file": "240659-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__int_05.c",
+            "startLine": 33
+          }
+        ],
+        "sardId": 240659,
+        "source": [
+          {
+            "path": "240659-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__int_05.c",
+            "sha256": "1120a5efa893d11f2f32b1e6c0123810ee866272a440867beb24e7f0f46b46b9"
+          }
+        ],
+        "template": "cwe467_use_of_sizeof_on_pointer_type__int",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-467",
+        "manifest": "240658-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 33,
+            "file": "240658-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__int_04.c",
+            "startLine": 33
+          }
+        ],
+        "sardId": 240658,
+        "source": [
+          {
+            "path": "240658-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__int_04.c",
+            "sha256": "51711896e58a0eea9a5e13a27dd69ba46923b42088992918cd36fb6f0440eb91"
+          }
+        ],
+        "template": "cwe467_use_of_sizeof_on_pointer_type__int",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-467",
+        "manifest": "240686-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 27,
+            "file": "240686-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__short_14.c",
+            "startLine": 27
+          }
+        ],
+        "sardId": 240686,
+        "source": [
+          {
+            "path": "240686-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__short_14.c",
+            "sha256": "898271b773b326473ae1eb54a5ad81919e021edeb29954a94feaf1270664402b"
+          }
+        ],
+        "template": "cwe467_use_of_sizeof_on_pointer_type__short",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-467",
+        "manifest": "240662-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 40,
+            "file": "240662-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__int_08.c",
+            "startLine": 40
+          }
+        ],
+        "sardId": 240662,
+        "source": [
+          {
+            "path": "240662-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__int_08.c",
+            "sha256": "4975a9d1b99959450e5377b26ce82e919b6f93b70001e251efa1251cbb78aeb0"
+          }
+        ],
+        "template": "cwe467_use_of_sizeof_on_pointer_type__int",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-467",
+        "manifest": "240682-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 27,
+            "file": "240682-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__short_10.c",
+            "startLine": 27
+          }
+        ],
+        "sardId": 240682,
+        "source": [
+          {
+            "path": "240682-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__short_10.c",
+            "sha256": "ca27f3e9184d7c585ca78c2ec61e4adf41cc62be9891c59c6e59f973cfa7e9de"
+          }
+        ],
+        "template": "cwe467_use_of_sizeof_on_pointer_type__short",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-467",
+        "manifest": "240690-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 27,
+            "file": "240690-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__short_18.c",
+            "startLine": 27
+          }
+        ],
+        "sardId": 240690,
+        "source": [
+          {
+            "path": "240690-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__short_18.c",
+            "sha256": "d3521bb91b3ab343db12c1b88106d53e369283e4d5f0f93efd34309dddb984ec"
+          }
+        ],
+        "template": "cwe467_use_of_sizeof_on_pointer_type__short",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-467",
+        "manifest": "240656-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 27,
+            "file": "240656-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__int_02.c",
+            "startLine": 27
+          }
+        ],
+        "sardId": 240656,
+        "source": [
+          {
+            "path": "240656-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__int_02.c",
+            "sha256": "c844f31d067050fdafc44bf322374bf11320e308c785fb7f291a51e5bb6ec0e4"
+          }
+        ],
+        "template": "cwe467_use_of_sizeof_on_pointer_type__int",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-467",
+        "manifest": "240655-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 25,
+            "file": "240655-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__int_01.c",
+            "startLine": 25
+          }
+        ],
+        "sardId": 240655,
+        "source": [
+          {
+            "path": "240655-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__int_01.c",
+            "sha256": "4b42f07a6fd87ff6ee11dfabe1b1467c30aeb58a46dcb075797f9e73f7c1e367"
+          }
+        ],
+        "template": "cwe467_use_of_sizeof_on_pointer_type__int",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-467",
+        "manifest": "240685-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 27,
+            "file": "240685-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__short_13.c",
+            "startLine": 27
+          }
+        ],
+        "sardId": 240685,
+        "source": [
+          {
+            "path": "240685-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__short_13.c",
+            "sha256": "d30e06cba0a81989a8215bd379632508d1845d4ad73d17db207a74cedefea307"
+          }
+        ],
+        "template": "cwe467_use_of_sizeof_on_pointer_type__short",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-467",
+        "manifest": "240677-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 33,
+            "file": "240677-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__short_05.c",
+            "startLine": 33
+          }
+        ],
+        "sardId": 240677,
+        "source": [
+          {
+            "path": "240677-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__short_05.c",
+            "sha256": "523a4280ef18004eefe324619e3f8c04d4a39225894c1c158e27aeb52a20f54f"
+          }
+        ],
+        "template": "cwe467_use_of_sizeof_on_pointer_type__short",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-467",
+        "manifest": "240667-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 27,
+            "file": "240667-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__int_13.c",
+            "startLine": 27
+          }
+        ],
+        "sardId": 240667,
+        "source": [
+          {
+            "path": "240667-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__int_13.c",
+            "sha256": "a05fb98b0cec44f170a5cadc3503a3394e7044e66303e0db0011a5266f1f2462"
+          }
+        ],
+        "template": "cwe467_use_of_sizeof_on_pointer_type__int",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-467",
+        "manifest": "240683-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 27,
+            "file": "240683-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__short_11.c",
+            "startLine": 27
+          }
+        ],
+        "sardId": 240683,
+        "source": [
+          {
+            "path": "240683-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__short_11.c",
+            "sha256": "1754542bbd0e49a60ab74cced70e8d9dd1e4f7f3726677895262359853c80493"
+          }
+        ],
+        "template": "cwe467_use_of_sizeof_on_pointer_type__short",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-467",
+        "manifest": "240664-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 27,
+            "file": "240664-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__int_10.c",
+            "startLine": 27
+          }
+        ],
+        "sardId": 240664,
+        "source": [
+          {
+            "path": "240664-v2.0.0/src/testcases/CWE467_Use_of_sizeof_on_Pointer_Type/CWE467_Use_of_sizeof_on_Pointer_Type__int_10.c",
+            "sha256": "0d05f2c06ca5b68ee400bcc359e353409023496be1375ec3ad8510790c08ffd0"
+          }
+        ],
+        "template": "cwe467_use_of_sizeof_on_pointer_type__int",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-690",
+        "manifest": "111424-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 33,
+            "file": "111424-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__int_realloc_15.c",
+            "startLine": 33
+          }
+        ],
+        "sardId": 111424,
+        "source": [
+          {
+            "path": "111424-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__int_realloc_15.c",
+            "sha256": "647d0676fa36d63ca837e6205f224ef595e372951297231b30347cc1dffb681c"
+          }
+        ],
+        "template": "cwe690_null_deref_from_return__int_realloc",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-690",
+        "manifest": "111054-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 30,
+            "file": "111054-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__char_malloc_45.c",
+            "startLine": 30
+          }
+        ],
+        "sardId": 111054,
+        "source": [
+          {
+            "path": "111054-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__char_malloc_45.c",
+            "sha256": "c961b85d940e8cf7eb99b8bfbbfa041bce4ead80c18d51d78aceb470d776b4bf"
+          }
+        ],
+        "template": "cwe690_null_deref_from_return__char_malloc",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-690",
+        "manifest": "111670-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 34,
+            "file": "111670-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s02/CWE690_NULL_Deref_From_Return__struct_malloc_31.c",
+            "startLine": 33
+          }
+        ],
+        "sardId": 111670,
+        "source": [
+          {
+            "path": "111670-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s02/CWE690_NULL_Deref_From_Return__struct_malloc_31.c",
+            "sha256": "58b08304d19dc2aecfd725c1dfa2be3e1536d6ba1aebe83b5d3bbf197cff6ee7"
+          }
+        ],
+        "template": "cwe690_null_deref_from_return__struct_malloc",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-690",
+        "manifest": "111236-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 31,
+            "file": "111236-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__int64_t_malloc_21.c",
+            "startLine": 31
+          }
+        ],
+        "sardId": 111236,
+        "source": [
+          {
+            "path": "111236-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__int64_t_malloc_21.c",
+            "sha256": "763f017c09bebaddb7881187850bfca717d478f44f6d0b1944c3d403e0ba0bcb"
+          }
+        ],
+        "template": "cwe690_null_deref_from_return__int64_t_malloc",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-690",
+        "manifest": "111703-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 38,
+            "file": "111703-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s02/CWE690_NULL_Deref_From_Return__struct_realloc_06.c",
+            "startLine": 37
+          }
+        ],
+        "sardId": 111703,
+        "source": [
+          {
+            "path": "111703-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s02/CWE690_NULL_Deref_From_Return__struct_realloc_06.c",
+            "sha256": "b8cb8dd0a03b780f06f63605b6c0899860426b30d74d017cb35cb318614a20bf"
+          }
+        ],
+        "template": "cwe690_null_deref_from_return__struct_realloc",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-690",
+        "manifest": "111388-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 38,
+            "file": "111388-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__int_malloc_43.cpp",
+            "startLine": 38
+          }
+        ],
+        "sardId": 111388,
+        "source": [
+          {
+            "path": "111388-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__int_malloc_43.cpp",
+            "sha256": "985c79fecfc9becbc4b37a85d08013d95af3e586b41ef9c37373113d944aab5c"
+          }
+        ],
+        "template": "cwe690_null_deref_from_return__int_malloc",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-690",
+        "manifest": "111319-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 37,
+            "file": "111319-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__int_calloc_06.c",
+            "startLine": 37
+          }
+        ],
+        "sardId": 111319,
+        "source": [
+          {
+            "path": "111319-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__int_calloc_06.c",
+            "sha256": "cecbec2407ac787999f2f8048032906ef0693f3948f6a7af639fae9adfe3d56e"
+          }
+        ],
+        "template": "cwe690_null_deref_from_return__int_calloc",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-690",
+        "manifest": "111510-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 38,
+            "file": "111510-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__long_malloc_05.c",
+            "startLine": 38
+          }
+        ],
+        "sardId": 111510,
+        "source": [
+          {
+            "path": "111510-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__long_malloc_05.c",
+            "sha256": "96fbbd21b1af8695ec8e66b4b1f435b83e06ffa0a097d15398089164a66f77d9"
+          }
+        ],
+        "template": "cwe690_null_deref_from_return__long_malloc",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-690",
+        "manifest": "111279-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 32,
+            "file": "111279-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__int64_t_realloc_14.c",
+            "startLine": 32
+          }
+        ],
+        "sardId": 111279,
+        "source": [
+          {
+            "path": "111279-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__int64_t_realloc_14.c",
+            "sha256": "f552beccf1598df48cf3d12b2b3e693863e6bc1aa9ee17914cf3526daf5aad8f"
+          }
+        ],
+        "template": "cwe690_null_deref_from_return__int64_t_realloc",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-690",
+        "manifest": "111818-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 26,
+            "file": "111818-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s02/CWE690_NULL_Deref_From_Return__wchar_t_calloc_41.c",
+            "startLine": 26
+          }
+        ],
+        "sardId": 111818,
+        "source": [
+          {
+            "path": "111818-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s02/CWE690_NULL_Deref_From_Return__wchar_t_calloc_41.c",
+            "sha256": "f604b28dcbd3f105b305fcf9431e7ebea3a344bfd90d3fcd69520ce9d47a9389"
+          }
+        ],
+        "template": "cwe690_null_deref_from_return__wchar_t_calloc",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-690",
+        "manifest": "111555-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 32,
+            "file": "111555-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s02/CWE690_NULL_Deref_From_Return__long_realloc_02.c",
+            "startLine": 32
+          }
+        ],
+        "sardId": 111555,
+        "source": [
+          {
+            "path": "111555-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s02/CWE690_NULL_Deref_From_Return__long_realloc_02.c",
+            "sha256": "e038214e830a41c9ebcd168119ea09b5969366aade96da899fc201c91b82734d"
+          }
+        ],
+        "template": "cwe690_null_deref_from_return__long_realloc",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-690",
+        "manifest": "111771-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 35,
+            "file": "111771-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s02/CWE690_NULL_Deref_From_Return__w32_wfopen_42.c",
+            "startLine": 35
+          }
+        ],
+        "sardId": 111771,
+        "source": [
+          {
+            "path": "111771-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s02/CWE690_NULL_Deref_From_Return__w32_wfopen_42.c",
+            "sha256": "a780d63353662e00018926962523de467b86e06b3eb4bdaa325ca58ee7712874"
+          }
+        ],
+        "template": "cwe690_null_deref_from_return__w32_wfopen",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-690",
+        "manifest": "111138-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 32,
+            "file": "111138-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__fopen_17.c",
+            "startLine": 32
+          }
+        ],
+        "sardId": 111138,
+        "source": [
+          {
+            "path": "111138-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__fopen_17.c",
+            "sha256": "d6bcf6de406002e9ee69f20f09f392ec6c1816528a4162d84679a713ac20818f"
+          }
+        ],
+        "template": "cwe690_null_deref_from_return__fopen",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-690",
+        "manifest": "111853-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 32,
+            "file": "111853-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s02/CWE690_NULL_Deref_From_Return__wchar_t_malloc_12.c",
+            "startLine": 32
+          }
+        ],
+        "sardId": 111853,
+        "source": [
+          {
+            "path": "111853-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s02/CWE690_NULL_Deref_From_Return__wchar_t_malloc_12.c",
+            "sha256": "e095f2a7b743c8a2664d6e54058ba811dc835934caf2098e4251e4a411bb4b35"
+          }
+        ],
+        "template": "cwe690_null_deref_from_return__wchar_t_malloc",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-690",
+        "manifest": "111060-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 35,
+            "file": "111060-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__char_malloc_62a.cpp",
+            "startLine": 35
+          }
+        ],
+        "sardId": 111060,
+        "source": [
+          {
+            "path": "111060-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__char_malloc_62a.cpp",
+            "sha256": "44c0a5fb2300b70e5134755566818a350ec561b3683cfb3888ac6630cfc8ca03"
+          },
+          {
+            "path": "111060-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__char_malloc_62b.cpp",
+            "sha256": "b616f2e31e1ec8db87c6b62487874759f1b78ac4464dc52a68b7bfcecc4069f8"
+          }
+        ],
+        "template": "cwe690_null_deref_from_return__char_malloc",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-690",
+        "manifest": "111652-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 33,
+            "file": "111652-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s02/CWE690_NULL_Deref_From_Return__struct_malloc_03.c",
+            "startLine": 32
+          }
+        ],
+        "sardId": 111652,
+        "source": [
+          {
+            "path": "111652-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s02/CWE690_NULL_Deref_From_Return__struct_malloc_03.c",
+            "sha256": "87435c91f441a6139cf6a6d7125ac0f21559dffeb6d27b31f348dc4f4f18dd86"
+          }
+        ],
+        "template": "cwe690_null_deref_from_return__struct_malloc",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-690",
+        "manifest": "111444-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 35,
+            "file": "111444-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__int_realloc_62a.cpp",
+            "startLine": 35
+          }
+        ],
+        "sardId": 111444,
+        "source": [
+          {
+            "path": "111444-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__int_realloc_62a.cpp",
+            "sha256": "045bf759ada7b03cac25d13bfea878a266bcdb31386260c3a4aefe92240f4dd3"
+          },
+          {
+            "path": "111444-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__int_realloc_62b.cpp",
+            "sha256": "266fc9910bbeb1a5fcded69bc0520fe06e8d16f1018ba8eca9b3adf25d23732c"
+          }
+        ],
+        "template": "cwe690_null_deref_from_return__int_realloc",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-690",
+        "manifest": "111243-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 36,
+            "file": "111243-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__int64_t_malloc_42.c",
+            "startLine": 36
+          }
+        ],
+        "sardId": 111243,
+        "source": [
+          {
+            "path": "111243-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__int64_t_malloc_42.c",
+            "sha256": "ddbdcbda959483b01a825e2e035231a217535739666fa0b0421d6d48ae1508ec"
+          }
+        ],
+        "template": "cwe690_null_deref_from_return__int64_t_malloc",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-690",
+        "manifest": "111529-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 40,
+            "file": "111529-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__long_malloc_34.c",
+            "startLine": 40
+          }
+        ],
+        "sardId": 111529,
+        "source": [
+          {
+            "path": "111529-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__long_malloc_34.c",
+            "sha256": "219657aebc26305bd969129d4be8219e0c6bdcf24008f67621739b1b93c072f7"
+          }
+        ],
+        "template": "cwe690_null_deref_from_return__long_malloc",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-690",
+        "manifest": "111281-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 32,
+            "file": "111281-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__int64_t_realloc_16.c",
+            "startLine": 32
+          }
+        ],
+        "sardId": 111281,
+        "source": [
+          {
+            "path": "111281-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__int64_t_realloc_16.c",
+            "sha256": "e9fdd0d8b64de41c6ff63eda2e287366b5b53b81a290bda3bf1827ecec945c75"
+          }
+        ],
+        "template": "cwe690_null_deref_from_return__int64_t_realloc",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-690",
+        "manifest": "111342-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 30,
+            "file": "111342-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__int_calloc_45.c",
+            "startLine": 30
+          }
+        ],
+        "sardId": 111342,
+        "source": [
+          {
+            "path": "111342-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__int_calloc_45.c",
+            "sha256": "ca311080d4405d7a46d5bd24aa46686c45b23915aa67a2d73c9272a36e642462"
+          }
+        ],
+        "template": "cwe690_null_deref_from_return__int_calloc",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-690",
+        "manifest": "111776-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 24,
+            "file": "111776-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s02/CWE690_NULL_Deref_From_Return__w32_wfopen_52c.c",
+            "startLine": 24
+          }
+        ],
+        "sardId": 111776,
+        "source": [
+          {
+            "path": "111776-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s02/CWE690_NULL_Deref_From_Return__w32_wfopen_52a.c",
+            "sha256": "36053da34978d56e5caf0db7a6a8ed140e8787f71d94dd23618b611379f95dcf"
+          },
+          {
+            "path": "111776-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s02/CWE690_NULL_Deref_From_Return__w32_wfopen_52b.c",
+            "sha256": "8aef9c6ce02b16e62878c643329216c629dc5d9e4dcfffb10150d358379145ac"
+          },
+          {
+            "path": "111776-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s02/CWE690_NULL_Deref_From_Return__w32_wfopen_52c.c",
+            "sha256": "ab333fd578357df9ec756f4899cd3dea408ad33d03720a9960dc239c551fdeed"
+          }
+        ],
+        "template": "cwe690_null_deref_from_return__w32_wfopen",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-690",
+        "manifest": "111810-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 33,
+            "file": "111810-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s02/CWE690_NULL_Deref_From_Return__wchar_t_calloc_17.c",
+            "startLine": 33
+          }
+        ],
+        "sardId": 111810,
+        "source": [
+          {
+            "path": "111810-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s02/CWE690_NULL_Deref_From_Return__wchar_t_calloc_17.c",
+            "sha256": "69867d6e657a64183e983a01fb631db6daa7f998aeb1bf43f30b425207f9fee3"
+          }
+        ],
+        "template": "cwe690_null_deref_from_return__wchar_t_calloc",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-690",
+        "manifest": "111584-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 26,
+            "file": "111584-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s02/CWE690_NULL_Deref_From_Return__long_realloc_52c.c",
+            "startLine": 26
+          }
+        ],
+        "sardId": 111584,
+        "source": [
+          {
+            "path": "111584-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s02/CWE690_NULL_Deref_From_Return__long_realloc_52a.c",
+            "sha256": "1923ff4b973af431ff72500583ead28b8c0ebf81682da12d0982f36de851cb6f"
+          },
+          {
+            "path": "111584-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s02/CWE690_NULL_Deref_From_Return__long_realloc_52b.c",
+            "sha256": "95fb0fd4de664895fb02a88fbc2f6f921faa3dde59c590af1cc4e9a632e2d317"
+          },
+          {
+            "path": "111584-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s02/CWE690_NULL_Deref_From_Return__long_realloc_52c.c",
+            "sha256": "337e4c5b89de924443adc6dacf748ddbdb97a8785c4a240b1e4ca8563f03d1c6"
+          }
+        ],
+        "template": "cwe690_null_deref_from_return__long_realloc",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-690",
+        "manifest": "111124-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 31,
+            "file": "111124-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__fopen_03.c",
+            "startLine": 31
+          }
+        ],
+        "sardId": 111124,
+        "source": [
+          {
+            "path": "111124-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__fopen_03.c",
+            "sha256": "67ca818dbb1d4d4dadb5130f56ec03f2b4a3c442e5921c91652017341dce077d"
+          }
+        ],
+        "template": "cwe690_null_deref_from_return__fopen",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-690",
+        "manifest": "111710-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 33,
+            "file": "111710-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s02/CWE690_NULL_Deref_From_Return__struct_realloc_13.c",
+            "startLine": 32
+          }
+        ],
+        "sardId": 111710,
+        "source": [
+          {
+            "path": "111710-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s02/CWE690_NULL_Deref_From_Return__struct_realloc_13.c",
+            "sha256": "6d48ea7c1857e9ec3412af163c25a6db8ec66583a7a695754fc1718ac00de323"
+          }
+        ],
+        "template": "cwe690_null_deref_from_return__struct_realloc",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-690",
+        "manifest": "111842-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 30,
+            "file": "111842-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s02/CWE690_NULL_Deref_From_Return__wchar_t_malloc_01.c",
+            "startLine": 30
+          }
+        ],
+        "sardId": 111842,
+        "source": [
+          {
+            "path": "111842-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s02/CWE690_NULL_Deref_From_Return__wchar_t_malloc_01.c",
+            "sha256": "8e8130e370bfb4ee1f9e7c8a01da62a1fb13f5c37d8c5ffc5b916e8012a8fde5"
+          }
+        ],
+        "template": "cwe690_null_deref_from_return__wchar_t_malloc",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-690",
+        "manifest": "111367-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 37,
+            "file": "111367-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__int_malloc_06.c",
+            "startLine": 37
+          }
+        ],
+        "sardId": 111367,
+        "source": [
+          {
+            "path": "111367-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__int_malloc_06.c",
+            "sha256": "8d40dd9ce99af1c301af0708729c0129832b6253fb04810b17a61e0bf106c9d5"
+          }
+        ],
+        "template": "cwe690_null_deref_from_return__int_malloc",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-690",
+        "manifest": "111050-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 26,
+            "file": "111050-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__char_malloc_41.c",
+            "startLine": 26
+          }
+        ],
+        "sardId": 111050,
+        "source": [
+          {
+            "path": "111050-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s01/CWE690_NULL_Deref_From_Return__char_malloc_41.c",
+            "sha256": "a80640d68696b68dd981c6336dc998388fec55ed345fbcd990094bcf20534cf6"
+          }
+        ],
+        "template": "cwe690_null_deref_from_return__char_malloc",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-690",
+        "manifest": "111675-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 37,
+            "file": "111675-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s02/CWE690_NULL_Deref_From_Return__struct_malloc_42.c",
+            "startLine": 36
+          }
+        ],
+        "sardId": 111675,
+        "source": [
+          {
+            "path": "111675-v1.0.0/src/testcases/CWE690_NULL_Deref_From_Return/s02/CWE690_NULL_Deref_From_Return__struct_malloc_42.c",
+            "sha256": "a90cbbab49ebb01498dc25a5512c2a3f17f6a9bb83c79d3169178138eefcffa3"
+          }
+        ],
+        "template": "cwe690_null_deref_from_return__struct_malloc",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-789",
+        "manifest": "117709-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 131,
+            "file": "117709-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_wchar_t_connect_socket_07.cpp",
+            "startLine": 131
+          }
+        ],
+        "sardId": 117709,
+        "source": [
+          {
+            "path": "117709-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_wchar_t_connect_socket_07.cpp",
+            "sha256": "e15d36fdcaf7cec50b6d9724a24d1e752b4e96b3321d4f87e892c6acdef35559"
+          }
+        ],
+        "template": "cwe789_uncontrolled_mem_alloc__new_wchar_t_connect_socket",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-789",
+        "manifest": "117769-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 47,
+            "file": "117769-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_wchar_t_fgets_21.cpp",
+            "startLine": 47
+          }
+        ],
+        "sardId": 117769,
+        "source": [
+          {
+            "path": "117769-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_wchar_t_fgets_21.cpp",
+            "sha256": "6ef327af053a49152543f04dc05bfe12e24a0bc08770e151ddc694be11095af3"
+          }
+        ],
+        "template": "cwe789_uncontrolled_mem_alloc__new_wchar_t_fgets",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-789",
+        "manifest": "243772-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 65,
+            "file": "243772-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_wchar_t_fgets_06.c",
+            "startLine": 65
+          }
+        ],
+        "sardId": 243772,
+        "source": [
+          {
+            "path": "243772-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_wchar_t_fgets_06.c",
+            "sha256": "99b3801b15378ba4437c99a98e8d4c54e0f997dd4a12b09a1519490b03f2696f"
+          }
+        ],
+        "template": "cwe789_uncontrolled_mem_alloc__malloc_wchar_t_fgets",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-789",
+        "manifest": "117659-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 56,
+            "file": "117659-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_char_rand_05.cpp",
+            "startLine": 56
+          }
+        ],
+        "sardId": 117659,
+        "source": [
+          {
+            "path": "117659-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_char_rand_05.cpp",
+            "sha256": "565bb90a7e7b0a90e1f5ad7f70bc7c1b3eb196df6339c9b9278669792ae4ce0e"
+          }
+        ],
+        "template": "cwe789_uncontrolled_mem_alloc__new_char_rand",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-789",
+        "manifest": "117925-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 40,
+            "file": "117925-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_wchar_t_rand_52c.cpp",
+            "startLine": 40
+          }
+        ],
+        "sardId": 117925,
+        "source": [
+          {
+            "path": "117925-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_wchar_t_rand_52a.cpp",
+            "sha256": "d1849b2a78d10da849d26501893710434736e637e7ceae4dbbb24ff22dc213d8"
+          },
+          {
+            "path": "117925-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_wchar_t_rand_52b.cpp",
+            "sha256": "99171c1bf75f25357dd9d3d50f3d88a4249f122c107c5c6b11df4b8facc9fb1d"
+          },
+          {
+            "path": "117925-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_wchar_t_rand_52c.cpp",
+            "sha256": "b212831f5f73dd34c25344ecd140fe57b79277fa249cbe7f584745789ea5c633"
+          }
+        ],
+        "template": "cwe789_uncontrolled_mem_alloc__new_wchar_t_rand",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-789",
+        "manifest": "117501-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 64,
+            "file": "117501-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__new_char_connect_socket_66b.cpp",
+            "startLine": 64
+          }
+        ],
+        "sardId": 117501,
+        "source": [
+          {
+            "path": "117501-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__new_char_connect_socket_66a.cpp",
+            "sha256": "0212b3543b47c13741a257d606bdeab29da759197b6a4d5b6db911ed95def118"
+          },
+          {
+            "path": "117501-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__new_char_connect_socket_66b.cpp",
+            "sha256": "56e4ae720d42ad027ed4138f3a44f1fa4dee5fb42cadd3af588ab711d2e16786"
+          }
+        ],
+        "template": "cwe789_uncontrolled_mem_alloc__new_char_connect_socket",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-789",
+        "manifest": "243622-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 37,
+            "file": "243622-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_44.c",
+            "startLine": 37
+          }
+        ],
+        "sardId": 243622,
+        "source": [
+          {
+            "path": "243622-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_44.c",
+            "sha256": "6364f8dd3e6b4959aa9ae9906ab9ca7889868ce004cb7604175cd1cff4f6aa1c"
+          }
+        ],
+        "template": "cwe789_uncontrolled_mem_alloc__malloc_char_fscanf",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-789",
+        "manifest": "243746-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 126,
+            "file": "243746-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_wchar_t_connect_socket_32.c",
+            "startLine": 126
+          }
+        ],
+        "sardId": 243746,
+        "source": [
+          {
+            "path": "243746-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_wchar_t_connect_socket_32.c",
+            "sha256": "e17928cb13633996ffadb459e55a80d79ac9b398dec3d72b203a8c8611e069b7"
+          }
+        ],
+        "template": "cwe789_uncontrolled_mem_alloc__malloc_wchar_t_connect_socket",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-789",
+        "manifest": "243644-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 142,
+            "file": "243644-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_char_listen_socket_04.c",
+            "startLine": 142
+          }
+        ],
+        "sardId": 243644,
+        "source": [
+          {
+            "path": "243644-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_char_listen_socket_04.c",
+            "sha256": "0a7b7924dd39aa7a9ce7d09cd4ff723e85476a7a9c47e22769941b2f0cf1f91c"
+          }
+        ],
+        "template": "cwe789_uncontrolled_mem_alloc__malloc_char_listen_socket",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-789",
+        "manifest": "117874-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 62,
+            "file": "117874-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_wchar_t_listen_socket_44.cpp",
+            "startLine": 62
+          }
+        ],
+        "sardId": 117874,
+        "source": [
+          {
+            "path": "117874-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_wchar_t_listen_socket_44.cpp",
+            "sha256": "d0f0260a5d845b2588b26421b8b4711fe26d2313d08ad5dffeb54c7001e74599"
+          }
+        ],
+        "template": "cwe789_uncontrolled_mem_alloc__new_wchar_t_listen_socket",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-789",
+        "manifest": "243957-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 45,
+            "file": "243957-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_char_fscanf_21.cpp",
+            "startLine": 45
+          }
+        ],
+        "sardId": 243957,
+        "source": [
+          {
+            "path": "243957-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_char_fscanf_21.cpp",
+            "sha256": "98b2c82140bfd47cdb1b37a54b7032618476ff01c096c1dac1bc088f5debdef9"
+          }
+        ],
+        "template": "cwe789_uncontrolled_mem_alloc__new_char_fscanf",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-789",
+        "manifest": "243703-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 45,
+            "file": "243703-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_char_rand_31.c",
+            "startLine": 45
+          }
+        ],
+        "sardId": 243703,
+        "source": [
+          {
+            "path": "243703-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_char_rand_31.c",
+            "sha256": "9a24acdc88a4b060ec8f9219a72d39e6584071c63409ed5afb02cabd43c00e91"
+          }
+        ],
+        "template": "cwe789_uncontrolled_mem_alloc__malloc_char_rand",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-789",
+        "manifest": "243591-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 44,
+            "file": "243591-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_char_fgets_68b.c",
+            "startLine": 44
+          }
+        ],
+        "sardId": 243591,
+        "source": [
+          {
+            "path": "243591-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_char_fgets_68a.c",
+            "sha256": "7a7204fac6258eca849d520810515dec45ab38f1940753cc1c19eaee20dab26c"
+          },
+          {
+            "path": "243591-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_char_fgets_68b.c",
+            "sha256": "2593d62c53774f83a62ed4e6cb68d2181eebc2c191571b39cb25c589b6c74a57"
+          }
+        ],
+        "template": "cwe789_uncontrolled_mem_alloc__malloc_char_fgets",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-789",
+        "manifest": "243938-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 45,
+            "file": "243938-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_wchar_t_rand_74b.cpp",
+            "startLine": 45
+          }
+        ],
+        "sardId": 243938,
+        "source": [
+          {
+            "path": "243938-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_wchar_t_rand_74a.cpp",
+            "sha256": "af3353d67711bf79c48cd16b10717f58b52d0d245c544835c087e644c7a954f1"
+          },
+          {
+            "path": "243938-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_wchar_t_rand_74b.cpp",
+            "sha256": "11d471ce98de54495f37471e1ffb66bc5756aa30daae5e8d1e2b034296747555"
+          }
+        ],
+        "template": "cwe789_uncontrolled_mem_alloc__malloc_wchar_t_rand",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-789",
+        "manifest": "117716-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 125,
+            "file": "117716-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_wchar_t_connect_socket_14.cpp",
+            "startLine": 125
+          }
+        ],
+        "sardId": 117716,
+        "source": [
+          {
+            "path": "117716-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_wchar_t_connect_socket_14.cpp",
+            "sha256": "90031f9bb5aaa80b14d42532c9875757cea1508957674bd436302f54f0d9ad2d"
+          }
+        ],
+        "template": "cwe789_uncontrolled_mem_alloc__new_wchar_t_connect_socket",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-789",
+        "manifest": "117751-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 58,
+            "file": "117751-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_wchar_t_fgets_01.cpp",
+            "startLine": 58
+          }
+        ],
+        "sardId": 117751,
+        "source": [
+          {
+            "path": "117751-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_wchar_t_fgets_01.cpp",
+            "sha256": "b173f0013ad6e3c525d863931217f2cf2b4e1b88b3a035d7c5bb5094d8175110"
+          }
+        ],
+        "template": "cwe789_uncontrolled_mem_alloc__new_wchar_t_fgets",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-789",
+        "manifest": "243785-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 44,
+            "file": "243785-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_wchar_t_fgets_21.c",
+            "startLine": 44
+          }
+        ],
+        "sardId": 243785,
+        "source": [
+          {
+            "path": "243785-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_wchar_t_fgets_21.c",
+            "sha256": "5e67aeeba955fb47864f4ec71f322c888bd6ec8bda865ee293523bc5880ba8af"
+          }
+        ],
+        "template": "cwe789_uncontrolled_mem_alloc__malloc_wchar_t_fgets",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-789",
+        "manifest": "243751-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 126,
+            "file": "243751-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_wchar_t_connect_socket_43.cpp",
+            "startLine": 126
+          }
+        ],
+        "sardId": 243751,
+        "source": [
+          {
+            "path": "243751-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_wchar_t_connect_socket_43.cpp",
+            "sha256": "f31614b9b9b8342676059cdc040e2fb15aacafaff1a974309b4a8eec04a60a96"
+          }
+        ],
+        "template": "cwe789_uncontrolled_mem_alloc__malloc_wchar_t_connect_socket",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-789",
+        "manifest": "243619-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 37,
+            "file": "243619-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_41.c",
+            "startLine": 37
+          }
+        ],
+        "sardId": 243619,
+        "source": [
+          {
+            "path": "243619-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_41.c",
+            "sha256": "13048238b546009bb07e18479adfcd31c5c1094ad375361117d9ee6684a4d3a2"
+          }
+        ],
+        "template": "cwe789_uncontrolled_mem_alloc__malloc_char_fscanf",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-789",
+        "manifest": "117924-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 40,
+            "file": "117924-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_wchar_t_rand_51b.cpp",
+            "startLine": 40
+          }
+        ],
+        "sardId": 117924,
+        "source": [
+          {
+            "path": "117924-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_wchar_t_rand_51a.cpp",
+            "sha256": "fd92a689fdff96fb2c4563b510743d76bdbcff7688ee3010ff36b478bbee1bef"
+          },
+          {
+            "path": "117924-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_wchar_t_rand_51b.cpp",
+            "sha256": "f190b7484ad8ca93c27d6b07e4ba0b87778e1679498f7f721183b11674340adc"
+          }
+        ],
+        "template": "cwe789_uncontrolled_mem_alloc__new_wchar_t_rand",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-789",
+        "manifest": "117867-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 137,
+            "file": "117867-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_wchar_t_listen_socket_31.cpp",
+            "startLine": 137
+          }
+        ],
+        "sardId": 117867,
+        "source": [
+          {
+            "path": "117867-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_wchar_t_listen_socket_31.cpp",
+            "sha256": "3b8d0e9d8d113e647ad1bd3aa032d7d27b90b2875ddc4362544e783454d7c9f4"
+          }
+        ],
+        "template": "cwe789_uncontrolled_mem_alloc__new_wchar_t_listen_socket",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-789",
+        "manifest": "243679-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 64,
+            "file": "243679-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_char_listen_socket_68b.c",
+            "startLine": 64
+          }
+        ],
+        "sardId": 243679,
+        "source": [
+          {
+            "path": "243679-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_char_listen_socket_68a.c",
+            "sha256": "5b5695b2de10e22793114675986785e6fd69bede5d6383f3957f98bb4d76f029"
+          },
+          {
+            "path": "243679-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_char_listen_socket_68b.c",
+            "sha256": "52b273742d1c59f7980171b9c3527606a1e74a045397ce24a67d369ad551c0e1"
+          }
+        ],
+        "template": "cwe789_uncontrolled_mem_alloc__malloc_char_listen_socket",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-789",
+        "manifest": "117473-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 125,
+            "file": "117473-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__new_char_connect_socket_11.cpp",
+            "startLine": 125
+          }
+        ],
+        "sardId": 117473,
+        "source": [
+          {
+            "path": "117473-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__new_char_connect_socket_11.cpp",
+            "sha256": "e526c98eabdc5daf3d13e250297651b6102d7298a791582fbae0641c8dac1bba"
+          }
+        ],
+        "template": "cwe789_uncontrolled_mem_alloc__new_char_connect_socket",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-789",
+        "manifest": "243571-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 44,
+            "file": "243571-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_char_fgets_21.c",
+            "startLine": 44
+          }
+        ],
+        "sardId": 243571,
+        "source": [
+          {
+            "path": "243571-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_char_fgets_21.c",
+            "sha256": "45bbbe5b31d38895707f5489dc90b9cbb3eb05ef2f00c6fa3b5625745d9264fd"
+          }
+        ],
+        "template": "cwe789_uncontrolled_mem_alloc__malloc_char_fgets",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-789",
+        "manifest": "117695-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 45,
+            "file": "117695-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_char_rand_68b.cpp",
+            "startLine": 45
+          }
+        ],
+        "sardId": 117695,
+        "source": [
+          {
+            "path": "117695-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_char_rand_68a.cpp",
+            "sha256": "7cfe414bcd8218add02fc03329a45ee8b3025f27d4dbb2bcc73e7d61a8795e7d"
+          },
+          {
+            "path": "117695-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_char_rand_68b.cpp",
+            "sha256": "4cecc7674a709e00170f9f3f256f6c5d0bcebefe70ba7dbccdae45a697db82b8"
+          }
+        ],
+        "template": "cwe789_uncontrolled_mem_alloc__new_char_rand",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-789",
+        "manifest": "243714-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 37,
+            "file": "243714-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_char_rand_53d.c",
+            "startLine": 37
+          }
+        ],
+        "sardId": 243714,
+        "source": [
+          {
+            "path": "243714-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_char_rand_53a.c",
+            "sha256": "43b775831ae58e8127fb14baa70bd97cf864f950d5ea6533d68598a49e87e03a"
+          },
+          {
+            "path": "243714-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_char_rand_53b.c",
+            "sha256": "23ff09b2bab5fb5239dec2c6c577c1174a36c01afd9f55781f8472b0c44a2457"
+          },
+          {
+            "path": "243714-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_char_rand_53c.c",
+            "sha256": "89309297470dea8c941a81460771a099926bd890d714f8393c663acf5afdc640"
+          },
+          {
+            "path": "243714-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_char_rand_53d.c",
+            "sha256": "2e1642aacdaa064c4b4aa89f5c3c2adb70461d86218b3e971b18fa3807a0456c"
+          }
+        ],
+        "template": "cwe789_uncontrolled_mem_alloc__malloc_char_rand",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-789",
+        "manifest": "243952-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 49,
+            "file": "243952-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_char_fscanf_14.cpp",
+            "startLine": 49
+          }
+        ],
+        "sardId": 243952,
+        "source": [
+          {
+            "path": "243952-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_char_fscanf_14.cpp",
+            "sha256": "d9a061de8553e3abbafa1d43f0e9391e9c7c18e6e8160533f6bf44370a66af96"
+          }
+        ],
+        "template": "cwe789_uncontrolled_mem_alloc__new_char_fscanf",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-789",
+        "manifest": "243921-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 37,
+            "file": "243921-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_wchar_t_rand_41.c",
+            "startLine": 37
+          }
+        ],
+        "sardId": 243921,
+        "source": [
+          {
+            "path": "243921-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_wchar_t_rand_41.c",
+            "sha256": "0a277a6501a46e8b4f1cb199aa2598d75515acaf7cf96248571bb36453f4de0e"
+          }
+        ],
+        "template": "cwe789_uncontrolled_mem_alloc__malloc_wchar_t_rand",
+        "version": "2.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-789",
+        "manifest": "117722-v1.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 46,
+            "file": "117722-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_wchar_t_connect_socket_22b.cpp",
+            "startLine": 46
+          }
+        ],
+        "sardId": 117722,
+        "source": [
+          {
+            "path": "117722-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_wchar_t_connect_socket_22a.cpp",
+            "sha256": "fd27f112fa64da0578faba7f662d22985293063d61ef6bfe029a2b0f53998594"
+          },
+          {
+            "path": "117722-v1.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s02/CWE789_Uncontrolled_Mem_Alloc__new_wchar_t_connect_socket_22b.cpp",
+            "sha256": "f8d3b5474991ed1970cd25364211b9deece27d7a93f462ab0c71aae8431383d3"
+          }
+        ],
+        "template": "cwe789_uncontrolled_mem_alloc__new_wchar_t_connect_socket",
+        "version": "1.0.0"
+      },
+      {
+        "caseState": "mixed",
+        "cwe": "CWE-789",
+        "manifest": "243800-v2.0.0/manifest.sarif",
+        "publishedPositiveRegions": [
+          {
+            "endLine": 40,
+            "file": "243800-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_wchar_t_fgets_63b.c",
+            "startLine": 40
+          }
+        ],
+        "sardId": 243800,
+        "source": [
+          {
+            "path": "243800-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_wchar_t_fgets_63a.c",
+            "sha256": "7e1cf44a77c2654f7b276e14a3226e289a23e92cffa6cbc93c8fc0d43c7c449c"
+          },
+          {
+            "path": "243800-v2.0.0/src/testcases/CWE789_Uncontrolled_Mem_Alloc/s01/CWE789_Uncontrolled_Mem_Alloc__malloc_wchar_t_fgets_63b.c",
+            "sha256": "675c1ce855d298618acc1c9dc9c930c3c74a53638a6b59a913c1b1cd4570e279"
+          }
+        ],
+        "template": "cwe789_uncontrolled_mem_alloc__malloc_wchar_t_fgets",
+        "version": "2.0.0"
+      }
+    ]
+  },
+  "status": "membership_and_published_positive_regions_frozen",
+  "suite": 116,
+  "unit": "published positive source region within a mixed Juliet case",
+  "version": "1.3.1"
+}

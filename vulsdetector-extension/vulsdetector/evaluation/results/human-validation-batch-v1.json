@@ -1,0 +1,134 @@
+{
+  "batch": "D:\\FYP\\validation\\batch_v1",
+  "records": 37,
+  "scored": 37,
+  "unanswered": [],
+  "oracle": {
+    "agreement": 1.0,
+    "cohensKappa": 1.0,
+    "humanDistribution": {
+      "true_positive": 20,
+      "false_positive": 17
+    },
+    "llmDistribution": {
+      "true_positive": 20,
+      "false_positive": 17
+    },
+    "byEngine": {
+      "cppcheck": {
+        "records": 17,
+        "agreed": 17
+      },
+      "semgrep": {
+        "records": 20,
+        "agreed": 20
+      }
+    },
+    "disagreements": []
+  },
+  "decisiveAgainstHuman": {
+    "records": 8,
+    "matchedInBatch": 8,
+    "supported": {
+      "records": 5,
+      "confirmed": 5,
+      "contradicted": 0
+    },
+    "refuted": {
+      "records": 3,
+      "confirmed": 3,
+      "contradicted": 0
+    },
+    "humanConfirmedUnsafeRefutations": [],
+    "rows": [
+      {
+        "id": "R01",
+        "record": "alert-289895402616",
+        "outcome": "violation-supported",
+        "pack": "null-dereference",
+        "human": "true_positive",
+        "llm": "true_positive",
+        "confirmed": true,
+        "contradicted": false,
+        "note": "malloc(num_descriptions) result passed to memset with no NULL check; on OOM this is a null deref, exactly as the rule asks"
+      },
+      {
+        "id": "R02",
+        "record": "alert-efb6d29fa40f",
+        "outcome": "violation-supported",
+        "pack": "null-dereference",
+        "human": "true_positive",
+        "llm": "true_positive",
+        "confirmed": true,
+        "contradicted": false,
+        "note": "chr = malloc(...) never checked before chr[len] writes; deref on allocation failure"
+      },
+      {
+        "id": "R06",
+        "record": "alert-7fdc181d1a48",
+        "outcome": "bounded-safety-evidenced",
+        "pack": "extent-range",
+        "human": "false_positive",
+        "llm": "false_positive",
+        "confirmed": true,
+        "contradicted": false,
+        "note": "data = new char[100]; memset of 99 bytes is in bounds"
+      },
+      {
+        "id": "R21",
+        "record": "fixed-alert-10be310e5542",
+        "outcome": "violation-supported",
+        "pack": "null-dereference",
+        "human": "true_positive",
+        "llm": "true_positive",
+        "confirmed": true,
+        "contradicted": false,
+        "note": "plist_entire = malloc(...) never NULL-checked before fread writes into it; deref on allocation failure"
+      },
+      {
+        "id": "R22",
+        "record": "alert-1d98357c234a",
+        "outcome": "violation-supported",
+        "pack": "null-dereference",
+        "human": "true_positive",
+        "llm": "true_positive",
+        "confirmed": true,
+        "contradicted": false,
+        "note": "chr = malloc(...) unchecked before chr[len] writes; same unixODBC pattern as R02"
+      },
+      {
+        "id": "R24",
+        "record": "alert-0ae76911482d",
+        "outcome": "violation-supported",
+        "pack": "format-argument-type",
+        "human": "true_positive",
+        "llm": "true_positive",
+        "confirmed": true,
+        "contradicted": false,
+        "note": "technically correct: (long)rep->length<<2 is signed long passed for %lu; real but essentially harmless format-type mismatch"
+      },
+      {
+        "id": "R29",
+        "record": "alert-6e9e031f8ca7",
+        "outcome": "bounded-safety-evidenced",
+        "pack": "null-dereference",
+        "human": "false_positive",
+        "llm": "false_positive",
+        "confirmed": true,
+        "contradicted": false,
+        "note": "the flagged callocs each have an explicit NULL check immediately after; the actual patched bug (strdup of NULL locale) is unrelated to the rule's claim"
+      },
+      {
+        "id": "R35",
+        "record": "alert-3ce7520d6e90",
+        "outcome": "bounded-safety-evidenced",
+        "pack": "extent-range",
+        "human": "false_positive",
+        "llm": "false_positive",
+        "confirmed": true,
+        "contradicted": false,
+        "note": "sprintf into temp[500] with /proc/%d/environ is bounded (max ~30 chars); the real das_watchdog bug is the unbounded environ read loop, not this line"
+      }
+    ]
+  }
+}

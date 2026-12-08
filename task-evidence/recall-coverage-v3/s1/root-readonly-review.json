@@ -1,0 +1,20 @@
+{
+  "surface": "single read-only root change review; corpus excluded",
+  "sourceFindings": [],
+  "verifiedByExecutionInThisReview": false,
+  "limits": [
+    "No GitNexus graph/index rebuild or taint pass",
+    "No scanner/build/test rerun; parent owns execution evidence",
+    "No real-project corpus accuracy conclusion",
+    "New char-array rule leaves source offsets, decay, non-char elements, nondecimal bounds and wider C++ call forms outside its bounded pattern"
+  ],
+  "fileSha256": {
+    "src/recallEvaluation.ts": "1d8ba59b59d58a5b392403a49cff844ca7c20b8d67d6bbeb3ebc0ef04d28c9f9",
+    "src/setupAnalysisGuidance.ts": "3c4e9a5bcbde507267a183c1144923f3faa65bd433a8054da99da10e8efe5f5e",
+    "rules/vulsdetector-semgrep-rules-v2.yaml": "03dfdd2acb7fdf35b5766143c7b80d918d623ed4173d466866cfcfc220999226",
+    "scripts/recall_region_scope_test.cjs": "71b60b6b13590f9d13b40cfd748da7eb3fa194005a4906b2d4e6caf481cb79b4",
+    "scripts/rule_recall_regression_test.cjs": "69f0cb31373a9f6310d2e589d5929ae741baacce2bedc46fbccb7d9ae5ec4cb5",
+    "scripts/fixtures/rule-recall/memcpy_source_extent.c": "3602f7bc49f28da049e4ae1e5925613a71debd76cd2d80db67a13d5d12b2a21d",
+    "scripts/fixtures/rule-recall/memcpy_source_extent.cpp": "56fe1d6b34d62aa312961e2fd9a19dd607d3b496ae2a76c2793afcee6eb888f6"
+  }
+}

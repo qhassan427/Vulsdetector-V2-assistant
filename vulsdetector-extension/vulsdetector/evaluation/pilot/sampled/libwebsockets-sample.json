@@ -1,0 +1,199 @@
+{
+  "project": "libwebsockets",
+  "commit": "fb9ca7dd28f15a836853964a4e4497c048d22a4c",
+  "split": "validation",
+  "eligible_candidates": 76,
+  "alerts_sampled": 10,
+  "alerts": [
+    {
+      "anonymous_review_id": "LIBWEBSOCKETS-001-2ceab3308c07eb37",
+      "project": "libwebsockets",
+      "commit": "fb9ca7dd28f15a836853964a4e4497c048d22a4c",
+      "engine": "cppcheck",
+      "engines": [
+        "cppcheck"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cppcheck/arrayIndexOutOfBounds",
+      "cwe": "CWE-788",
+      "file": "lib/misc/mnemonic.c",
+      "start_line": 72,
+      "end_line": 72,
+      "message": "Array 'data[17]' accessed at index 17, which is out of bounds.",
+      "code_slice": "\t\tint byte_idx = (n * 11) / 8;\n\t\tint bit_off = (n * 11) % 8;\n\n\t\tval = (uint32_t)(data[byte_idx] << 16) |\n\t\t      (uint32_t)(data[byte_idx + 1] << 8) |\n\t\t      (uint32_t)(data[byte_idx + 2]);\n\n\t\tuint32_t index = (val >> (24 - bit_off - 11)) & 0x7ff;\n\n\t\tsize_t wl = strlen(BIP39_ENGLISH[index]);\n\t\tif (written + wl + (n ? 1 : 0) + 1 > dest_len)",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "LIBWEBSOCKETS-002-c268faa426f07b03",
+      "project": "libwebsockets",
+      "commit": "fb9ca7dd28f15a836853964a4e4497c048d22a4c",
+      "engine": "semgrep",
+      "engines": [
+        "semgrep"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cwe-22-open-non-literal-path",
+      "cwe": "CWE-22",
+      "file": "lib/secure-streams/cpp/lssFile.cxx",
+      "start_line": 94,
+      "end_line": 94,
+      "message": "CWE-22: open() called with non-literal path. Validate path stays within an allowed base directory.\n",
+      "code_slice": "\nlws_ss_state_return_t lssFile::write(const uint8_t *buf, size_t len, int flags)\n{\n\tif (fd == LWS_INVALID_FILE) {\n\n\t\tfd = open(path.c_str(), O_WRONLY | O_CREAT | O_TRUNC, 0640);\n\t\tif (fd == LWS_INVALID_FILE)\n\t\t\treturn LWSSSSRET_DESTROY_ME;\n\t}\n\n\tif (::write(fd, buf, len) != len) {",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "LIBWEBSOCKETS-003-f5d55d4e29c3ac98",
+      "project": "libwebsockets",
+      "commit": "fb9ca7dd28f15a836853964a4e4497c048d22a4c",
+      "engine": "semgrep",
+      "engines": [
+        "semgrep"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cwe-787-direct-indexed-write",
+      "cwe": "CWE-787",
+      "file": "contrib/mcufont/encoder/export_rlefont.cc",
+      "start_line": 102,
+      "end_line": 102,
+      "message": "CWE-787: Direct array indexing with an unconstrained variable index. Verify destination buffer bounds.\n",
+      "code_slice": "\n    /* placeholder for header */\n    if (write(fd, hdr, RELFONT_HDR_LEN) < 0)\n\t    goto fail;\n\n    hdr[MCUFO_MAGIC] = 'M';\n    hdr[MCUFO_MAGIC + 1] = 'C';\n    hdr[MCUFO_MAGIC + 2] = 'U';\n    hdr[MCUFO_MAGIC + 3] = 'F';\n    out32(&hdr[MCUFO_FLAGS_VER], (datafile.GetFontInfo().flags << 8) | RLEFONT_FORMAT_VERSION);\n    out32(&hdr[MCUFO_FOFS_FULLNAME], (uint32_t)lseek(fd, 0, SEEK_END));",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "LIBWEBSOCKETS-004-d780356327dc017e",
+      "project": "libwebsockets",
+      "commit": "fb9ca7dd28f15a836853964a4e4497c048d22a4c",
+      "engine": "semgrep",
+      "engines": [
+        "semgrep"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cwe-22-open-non-literal-path",
+      "cwe": "CWE-22",
+      "file": "contrib/mcufont/encoder/export_rlefont.cc",
+      "start_line": 92,
+      "end_line": 92,
+      "message": "CWE-22: open() called with non-literal path. Validate path stays within an allowed base directory.\n",
+      "code_slice": "    {\n        return encoded->glyphs[i].size() + 1; // +1 byte for glyph width\n    };\n\n    std::cout << \"Writing \" + n1 + '\\n';\n    fd = open(n1.c_str(), O_RDWR | O_CREAT | O_TRUNC, 0600);\n    if (fd < 0) {\n\t    fprintf(stderr, \"Failed to open %s\\n\", n1.c_str());\n\t    return;\n    }\n",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "LIBWEBSOCKETS-005-608639fbca90bbd9",
+      "project": "libwebsockets",
+      "commit": "fb9ca7dd28f15a836853964a4e4497c048d22a4c",
+      "engine": "semgrep",
+      "engines": [
+        "semgrep"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cwe-119-memcpy-no-bounds",
+      "cwe": "CWE-119",
+      "file": "lib/misc/lwsac/lwsac.cxx",
+      "start_line": 79,
+      "end_line": 79,
+      "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.\n",
+      "code_slice": "{\n\tuint8_t *p = (uint8_t *)lwsac_use(&ac, lb->len, lb->len);\n\n\tif (!p)\n\t\tthrow lssException(\"oom\");\n\tmemcpy(p, lb->buf, lb->len);\n}",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "LIBWEBSOCKETS-006-64cc2d4ee6e9e417",
+      "project": "libwebsockets",
+      "commit": "fb9ca7dd28f15a836853964a4e4497c048d22a4c",
+      "engine": "cppcheck",
+      "engines": [
+        "cppcheck"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cppcheck/nullPointerRedundantCheck",
+      "cwe": "CWE-476",
+      "file": "lib/roles/http/server/server.c",
+      "start_line": 1720,
+      "end_line": 1720,
+      "message": "Either the condition '!hit' is redundant or there is possible null pointer dereference: hit.",
+      "code_slice": "{\n\tchar *s;\n\tint n;\n\n\t*h = 0;\n\ts = uri_ptr + hit->mountpoint_len;\n\n\tlwsl_debug(\"%s: hit %p, mountpoint '%s', origin '%s', protocol %d, s '%s'\\n\",\n\t\t    __func__, hit, hit->mountpoint, hit->origin ? hit->origin : \"NULL\",\n\t\t    hit->origin_protocol, s);\n",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "LIBWEBSOCKETS-007-4dbb7bd5c3c2fa18",
+      "project": "libwebsockets",
+      "commit": "fb9ca7dd28f15a836853964a4e4497c048d22a4c",
+      "engine": "cppcheck",
+      "engines": [
+        "cppcheck"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cppcheck/memleak",
+      "cwe": "CWE-401",
+      "file": "plugins/protocol_lws_dht_object_store/protocol_lws_dht_object_store.c",
+      "start_line": 353,
+      "end_line": 353,
+      "message": "Memory leak: frag",
+      "code_slice": "\t\tlws_strncpy(frag->safe_hash, msg->hash, sizeof(frag->safe_hash));\n\t\tfrag->total_len = msg->len;\n\t\tlws_dll2_add_tail(&frag->list, &vhd->fragments);\n\n\t\tfrag->fd = open(frag->safe_hash, O_RDWR | O_CREAT | O_TRUNC, 0660);\n\t\tif (frag->fd < 0) return -1;\n\t\tif (lws_genhash_init(&frag->ctx, LWS_DHT_STORE_GENHASH)) return -1;\n\t\tfrag->hash_init_done = 1;\n\t}\n\n\tif (lseek(frag->fd, (off_t)msg->offset, SEEK_SET) < 0) return -1;",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "LIBWEBSOCKETS-008-681109f08a38fe06",
+      "project": "libwebsockets",
+      "commit": "fb9ca7dd28f15a836853964a4e4497c048d22a4c",
+      "engine": "semgrep",
+      "engines": [
+        "semgrep"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cwe-125-memcpy-src-unbounded",
+      "cwe": "CWE-125",
+      "file": "lib/misc/lwsac/lwsac.cxx",
+      "start_line": 79,
+      "end_line": 79,
+      "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.\n",
+      "code_slice": "{\n\tuint8_t *p = (uint8_t *)lwsac_use(&ac, lb->len, lb->len);\n\n\tif (!p)\n\t\tthrow lssException(\"oom\");\n\tmemcpy(p, lb->buf, lb->len);\n}",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "LIBWEBSOCKETS-009-0aba1ea71a7a0bb8",
+      "project": "libwebsockets",
+      "commit": "fb9ca7dd28f15a836853964a4e4497c048d22a4c",
+      "engine": "semgrep",
+      "engines": [
+        "semgrep"
+      ],
+      "engine_agreement": false,
+      "rule_id": "D.FYP.vulsdetector-extension.vulsdetector.rules.cpp-path-injection-ifstream",
+      "cwe": "CWE-22",
+      "file": "contrib/mcufont/encoder/main.cc",
+      "start_line": 39,
+      "end_line": 39,
+      "message": "CWE-22: Non-literal passed to std::ifstream constructor.\n",
+      "code_slice": "    }\n}\n\nstatic std::unique_ptr<DataFile> load_dat(std::string src)\n{\n    std::ifstream infile(src);\n    \n    if (!infile.good())\n    {\n        std::cerr << \"Could not open \" << src << std::endl;\n        return nullptr;",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "LIBWEBSOCKETS-010-c70462eb31687e5d",
+      "project": "libwebsockets",
+      "commit": "fb9ca7dd28f15a836853964a4e4497c048d22a4c",
+      "engine": "semgrep",
+      "engines": [
+        "semgrep"
+      ],
+      "engine_agreement": false,
+      "rule_id": "D.FYP.vulsdetector-extension.vulsdetector.rules.vulsdetector-separated-allocation-multiplication",
+      "cwe": "CWE-190",
+      "file": "win32port/dirent/dirent-win32.h",
+      "start_line": 920,
+      "end_line": 920,
+      "message": "CWE-190: Separated multiplication used for allocation size without apparent bounds checking.\n",
+      "code_slice": "                    /* Double the size */\n                    num_entries = size * 2;\n                }\n\n                /* Allocate first pointer table or enlarge existing table */\n                p = realloc (files, sizeof (void*) * num_entries);\n                if (p != NULL) {\n                    /* Got the memory */\n                    files = (dirent**) p;\n                    allocated = num_entries;\n                } else {",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    }
+  ]
+}

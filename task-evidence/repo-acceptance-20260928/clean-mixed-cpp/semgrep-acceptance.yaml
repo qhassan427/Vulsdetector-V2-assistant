@@ -1,0 +1,6 @@
+rules:
+  - id: ui-acceptance-delete
+    languages: [cpp]
+    severity: ERROR
+    message: deletion in test fixture
+    pattern: delete $VALUE;

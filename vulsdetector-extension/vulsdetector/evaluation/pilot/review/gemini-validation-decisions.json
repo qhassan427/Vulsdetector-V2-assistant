@@ -1,0 +1,104 @@
+[
+  {
+    "anonymous_review_id": "LIBWEBSOCKETS-001-2ceab3308c07eb37",
+    "reviewer_decision": "true_positive",
+    "reviewer_confidence": "high",
+    "reviewer_rationale": "data is declared as uint8_t data[17]. When loop index n = 11, byte_idx = (11 * 11) / 8 = 15, causing data[byte_idx + 2] to access index 17, which is past the valid array index bounds 0..16.",
+    "evidence_checked": [
+      "lib/misc/mnemonic.c:58-86"
+    ],
+    "reviewer_id": "gemini-independent-validation-2026-07-26"
+  },
+  {
+    "anonymous_review_id": "LIBWEBSOCKETS-002-c268faa426f07b03",
+    "reviewer_decision": "false_positive",
+    "reviewer_confidence": "high",
+    "reviewer_rationale": "lssFile::write opens path.c_str(), where path is configured in the constructor from user-supplied parameters to specify the target file path for a file transaction; passing non-literal path parameters to a file stream object is intended file I/O behavior.",
+    "evidence_checked": [
+      "lib/secure-streams/cpp/lssFile.cxx:90-123"
+    ],
+    "reviewer_id": "gemini-independent-validation-2026-07-26"
+  },
+  {
+    "anonymous_review_id": "LIBWEBSOCKETS-003-f5d55d4e29c3ac98",
+    "reviewer_decision": "false_positive",
+    "reviewer_confidence": "high",
+    "reviewer_rationale": "hdr is a global uint8_t array defined with size RELFONT_HDR_LEN (64 bytes). MCUFO_MAGIC is enum constant 0, so hdr[MCUFO_MAGIC] through hdr[MCUFO_MAGIC + 3] access indices 0..3, which are strictly within the 64-byte array bounds.",
+    "evidence_checked": [
+      "contrib/mcufont/encoder/export_rlefont.cc:52-106"
+    ],
+    "reviewer_id": "gemini-independent-validation-2026-07-26"
+  },
+  {
+    "anonymous_review_id": "LIBWEBSOCKETS-004-d780356327dc017e",
+    "reviewer_decision": "false_positive",
+    "reviewer_confidence": "high",
+    "reviewer_rationale": "n1 is a string variable parameter containing the output font filename in an offline build-tool CLI encoder; opening non-literal output filenames specified via function parameters is intended utility program functionality.",
+    "evidence_checked": [
+      "contrib/mcufont/encoder/export_rlefont.cc:77-96"
+    ],
+    "reviewer_id": "gemini-independent-validation-2026-07-26"
+  },
+  {
+    "anonymous_review_id": "LIBWEBSOCKETS-005-608639fbca90bbd9",
+    "reviewer_decision": "false_positive",
+    "reviewer_confidence": "high",
+    "reviewer_rationale": "lwsac_use(&ac, lb->len, lb->len) dynamically allocates a buffer block p of size at least lb->len bytes. The subsequent memcpy(p, lb->buf, lb->len) copies exactly lb->len bytes into the newly allocated space, guaranteeing destination buffer capacity.",
+    "evidence_checked": [
+      "lib/misc/lwsac/lwsac.cxx:73-80",
+      "lib/misc/lwsac/lwsac.c:96-100"
+    ],
+    "reviewer_id": "gemini-independent-validation-2026-07-26"
+  },
+  {
+    "anonymous_review_id": "LIBWEBSOCKETS-006-64cc2d4ee6e9e417",
+    "reviewer_decision": "false_positive",
+    "reviewer_confidence": "high",
+    "reviewer_rationale": "In server.c:2171, lws_http_redirect_hit is called only after checking if (!hit) in line 2131, which returns early. hit is guaranteed non-null for all calls to lws_http_redirect_hit, so dereferencing hit on line 1720 cannot cause a NULL pointer dereference.",
+    "evidence_checked": [
+      "lib/roles/http/server/server.c:1712-1725",
+      "lib/roles/http/server/server.c:2128-2171"
+    ],
+    "reviewer_id": "gemini-independent-validation-2026-07-26"
+  },
+  {
+    "anonymous_review_id": "LIBWEBSOCKETS-007-4dbb7bd5c3c2fa18",
+    "reviewer_decision": "true_positive",
+    "reviewer_confidence": "high",
+    "reviewer_rationale": "When frag is allocated with calloc and added to vhd->fragments, if open fails on line 353 or lws_genhash_init fails on line 354, verb_rsp_handler immediately returns -1 without freeing frag or removing it from vhd->fragments, causing a memory leak of frag.",
+    "evidence_checked": [
+      "plugins/protocol_lws_dht_object_store/protocol_lws_dht_object_store.c:340-356"
+    ],
+    "reviewer_id": "gemini-independent-validation-2026-07-26"
+  },
+  {
+    "anonymous_review_id": "LIBWEBSOCKETS-008-681109f08a38fe06",
+    "reviewer_decision": "false_positive",
+    "reviewer_confidence": "high",
+    "reviewer_rationale": "lb is a pointer to an lssbuf_t structure where lb->buf is a pointer to a buffer of length lb->len (as established by lssAc::get). memcpy(p, lb->buf, lb->len) reads lb->len bytes from lb->buf, matching its valid source buffer size.",
+    "evidence_checked": [
+      "lib/misc/lwsac/lwsac.cxx:60-80"
+    ],
+    "reviewer_id": "gemini-independent-validation-2026-07-26"
+  },
+  {
+    "anonymous_review_id": "LIBWEBSOCKETS-009-0aba1ea71a7a0bb8",
+    "reviewer_decision": "false_positive",
+    "reviewer_confidence": "high",
+    "reviewer_rationale": "load_dat accepts a file path string src passed as a command-line argument or configuration parameter to open a font .dat file via std::ifstream. Opening non-literal path parameters for file loading is standard utility behavior, not a path traversal vulnerability.",
+    "evidence_checked": [
+      "contrib/mcufont/encoder/main.cc:37-55"
+    ],
+    "reviewer_id": "gemini-independent-validation-2026-07-26"
+  },
+  {
+    "anonymous_review_id": "LIBWEBSOCKETS-010-c70462eb31687e5d",
+    "reviewer_decision": "false_positive",
+    "reviewer_confidence": "high",
+    "reviewer_rationale": "num_entries is of type size_t. Multiplying sizeof(void*) * num_entries where num_entries grows incrementally from 1 via size * 2 for directory entries cannot overflow size_t capacity in practice before encountering OS directory limits or system memory allocation failure.",
+    "evidence_checked": [
+      "win32port/dirent/dirent-win32.h:890-930"
+    ],
+    "reviewer_id": "gemini-independent-validation-2026-07-26"
+  }
+]

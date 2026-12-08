@@ -1,0 +1,10 @@
+const path = require('path');
+const d = require('../evaluation/results/external-repository-scan-tinyproxy-1-11-1.json');
+const findings = d.repositories[0].findings;
+const rel = f => path.relative(path.join(__dirname, '..', '.vulsdetector-tmp', 'unseen-repos', 'tinyproxy'), f.file);
+const supported = findings.filter(f => f.evidenceOutcome === 'violation-supported');
+const safe = findings.filter(f => f.evidenceOutcome === 'bounded-safety-evidenced');
+console.log('=== violation-supported ===');
+supported.forEach(f => console.log(rel(f), f.startLine, f.ruleId, f.cwe, '|', f.functionName, '|', f.evidenceSummary));
+console.log('=== bounded-safety-evidenced (safe) ===');
+safe.forEach(f => console.log(rel(f), f.startLine, f.ruleId, f.cwe, '|', f.functionName, '|', f.evidenceSummary));

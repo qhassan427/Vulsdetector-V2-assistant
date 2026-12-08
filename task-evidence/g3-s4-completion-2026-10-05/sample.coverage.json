@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 1,
+  "status": "incomplete",
+  "scopeKnown": true,
+  "headline": "Analysis coverage incomplete: 1 of 1 file analyzed (1 partial).",
+  "canReportNoFindings": false,
+  "counts": {
+    "discoveryComplete": true,
+    "includedFiles": 1,
+    "excludedFiles": 0,
+    "analyzedFiles": 1,
+    "completeFiles": 0,
+    "partialFiles": 1,
+    "failedFiles": 0,
+    "skippedFiles": 0,
+    "cancelledFiles": 0,
+    "unknownFiles": 0,
+    "scopedComplete": false
+  },
+  "discovery": {
+    "roots": [],
+    "includedFiles": [
+      "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-recovery-real-9rof9z\\gcc-conditional.c"
+    ],
+    "excludedFiles": [],
+    "includePatterns": [],
+    "excludePatterns": [],
+    "discoveryComplete": true,
+    "issues": []
+  },
+  "enabledEngines": [
+    "semgrep"
+  ],
+  "disabledEngines": [
+    "cppcheck",
+    "codeql"
+  ],
+  "requestedConfigurationIds": [
+    "default"
+  ],
+  "observedConfigurationIds": [
+    "default",
+    "gcc-feature"
+  ],
+  "scopeNotes": [],
+  "issues": [
+    {
+      "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-recovery-real-9rof9z\\gcc-conditional.c",
+      "code": "scanner-partial-parse",
+      "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-recovery-real-9rof9z\\gcc-conditional.c:13:\n `@@@ deliberately invalid inactive development branch` was unexpected",
+      "engine": "semgrep",
+      "configurationId": "default",
+      "location": "line 13"
+    },
+    {
+      "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-recovery-real-9rof9z\\gcc-conditional.c",
+      "code": "dependency-closure-unknown",
+      "message": "Response and declared header hashes are recorded; transitive compiler include dependencies are not yet captured.",
+      "engine": "semgrep",
+      "configurationId": "gcc-feature"
+    }
+  ],
+  "engineOutcomes": [
+    {
+      "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-recovery-real-9rof9z\\gcc-conditional.c",
+      "engine": "semgrep",
+      "configurationId": "default",
+      "state": "partial",
+      "sourceMode": "raw",
+      "receipt": {
+        "id": "c96dfc79-bc72-458e-98a9-0100211e0a32",
+        "sourceUri": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-recovery-real-9rof9z\\gcc-conditional.c",
+        "sourceSha256": "df7bb488b7f57aab0fa747851715d3b7ebbc65842354410e7c87457f1e932c9a",
+        "configurationId": "default",
+        "rulesSha256": "3da09063c1381c6a3b1a7421c4e7bfb4ecfa51ed954836bb98515d4f0c6b8cd7",
+        "toolIdentity": "semgrep@1.168.0",
+        "dependencyState": "unknown"
+      },
+      "issues": [
+        {
+          "code": "scanner-partial-parse",
+          "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-recovery-real-9rof9z\\gcc-conditional.c:13:\n `@@@ deliberately invalid inactive development branch` was unexpected",
+          "startLine": 13,
+          "endLine": 13,
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-recovery-real-9rof9z\\gcc-conditional.c"
+        }
+      ],
+      "findings": [
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-recovery-real-9rof9z\\gcc-conditional.c",
+          "startLine": 5,
+          "endLine": 6,
+          "startColumn": 5,
+          "endColumn": 12,
+          "matchId": "requires login",
+          "engine": "semgrep",
+          "ruleId": "development-uaf",
+          "cwe": "CWE-416",
+          "message": "use after free of p",
+          "analysisProvenance": {
+            "receiptId": "c96dfc79-bc72-458e-98a9-0100211e0a32",
+            "configurationId": "default",
+            "sourceMode": "raw",
+            "mapping": "exact",
+            "observations": [
+              {
+                "receiptId": "c96dfc79-bc72-458e-98a9-0100211e0a32",
+                "configurationId": "default",
+                "sourceMode": "raw",
+                "mapping": "exact"
+              }
+            ]
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-recovery-real-9rof9z\\gcc-conditional.c",
+          "startLine": 9,
+          "endLine": 10,
+          "startColumn": 5,
+          "endColumn": 13,
+          "matchId": "requires login",
+          "engine": "semgrep",
+          "ruleId": "development-double-free",
+          "cwe": "CWE-415",
+          "message": "double free of p",
+          "analysisProvenance": {
+            "receiptId": "c96dfc79-bc72-458e-98a9-0100211e0a32",
+            "configurationId": "default",
+            "sourceMode": "raw",
+            "mapping": "exact",
+            "observations": [
+              {
+                "receiptId": "c96dfc79-bc72-458e-98a9-0100211e0a32",
+                "configurationId": "default",
+                "sourceMode": "raw",
+                "mapping": "exact"
+              }
+            ]
+          }
+        }
+      ],
+      "mapping": "exact"
+    },
+    {
+      "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-recovery-real-9rof9z\\gcc-conditional.c",
+      "engine": "semgrep",
+      "configurationId": "gcc-feature",
+      "state": "complete",
+      "sourceMode": "preprocessed",
+      "receipt": {
+        "id": "d4df37ae-cd86-42e1-ac20-5e9c6d290a9b",
+        "sourceUri": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-recovery-real-9rof9z\\gcc-conditional.c",
+        "sourceSha256": "df7bb488b7f57aab0fa747851715d3b7ebbc65842354410e7c87457f1e932c9a",
+        "configurationId": "gcc-feature",
+        "rulesSha256": "3da09063c1381c6a3b1a7421c4e7bfb4ecfa51ed954836bb98515d4f0c6b8cd7",
+        "toolIdentity": "semgrep@1.168.0",
+        "dependencyState": "partial",
+        "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "issues": [
+        {
+          "code": "dependency-closure-unknown",
+          "message": "Response and declared header hashes are recorded; transitive compiler include dependencies are not yet captured.",
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-recovery-real-9rof9z\\gcc-conditional.c"
+        }
+      ],
+      "findings": [
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-recovery-real-9rof9z\\gcc-conditional.c",
+          "startLine": 5,
+          "endLine": 6,
+          "startColumn": 5,
+          "endColumn": 12,
+          "matchId": "requires login",
+          "engine": "semgrep",
+          "ruleId": "development-uaf",
+          "cwe": "CWE-416",
+          "message": "use after free of p",
+          "analysisProvenance": {
+            "receiptId": "d4df37ae-cd86-42e1-ac20-5e9c6d290a9b",
+            "configurationId": "gcc-feature",
+            "sourceMode": "preprocessed",
+            "mapping": "exact",
+            "originalSpan": {
+              "startLine": 5,
+              "endLine": 6,
+              "startColumn": 5,
+              "endColumn": 12
+            },
+            "matchIdentity": "requires login",
+            "reverseIdentifiers": {},
+            "transformedSourceSha256": "5dd5a22d47710f29aa3f74f8ca332892e4f8d04bf15aa67417d83921340a5595",
+            "observations": [
+              {
+                "receiptId": "d4df37ae-cd86-42e1-ac20-5e9c6d290a9b",
+                "configurationId": "gcc-feature",
+                "sourceMode": "preprocessed",
+                "mapping": "exact",
+                "originalSpan": {
+                  "startLine": 5,
+                  "endLine": 6,
+                  "startColumn": 5,
+                  "endColumn": 12
+                },
+                "matchIdentity": "requires login",
+                "reverseIdentifiers": {},
+                "transformedSourceSha256": "5dd5a22d47710f29aa3f74f8ca332892e4f8d04bf15aa67417d83921340a5595"
+              }
+            ]
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-recovery-real-9rof9z\\gcc-conditional.c",
+          "startLine": 9,
+          "endLine": 10,
+          "startColumn": 5,
+          "endColumn": 13,
+          "matchId": "requires login",
+          "engine": "semgrep",
+          "ruleId": "development-double-free",
+          "cwe": "CWE-415",
+          "message": "double free of p",
+          "analysisProvenance": {
+            "receiptId": "d4df37ae-cd86-42e1-ac20-5e9c6d290a9b",
+            "configurationId": "gcc-feature",
+            "sourceMode": "preprocessed",
+            "mapping": "exact",
+            "originalSpan": {
+              "startLine": 9,
+              "endLine": 10,
+              "startColumn": 5,
+              "endColumn": 13
+            },
+            "matchIdentity": "requires login",
+            "reverseIdentifiers": {},
+            "transformedSourceSha256": "5dd5a22d47710f29aa3f74f8ca332892e4f8d04bf15aa67417d83921340a5595",
+            "observations": [
+              {
+                "receiptId": "d4df37ae-cd86-42e1-ac20-5e9c6d290a9b",
+                "configurationId": "gcc-feature",
+                "sourceMode": "preprocessed",
+                "mapping": "exact",
+                "originalSpan": {
+                  "startLine": 9,
+                  "endLine": 10,
+                  "startColumn": 5,
+                  "endColumn": 13
+                },
+                "matchIdentity": "requires login",
+                "reverseIdentifiers": {},
+                "transformedSourceSha256": "5dd5a22d47710f29aa3f74f8ca332892e4f8d04bf15aa67417d83921340a5595"
+              }
+            ]
+          }
+        }
+      ],
+      "mapping": "exact"
+    }
+  ]
+}

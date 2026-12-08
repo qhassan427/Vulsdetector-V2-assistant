@@ -1,0 +1,155 @@
+PS D:\FYP\finetune_v2> pip install datasets
+Collecting datasets
+  Downloading datasets-4.8.5-py3-none-any.whl.metadata (19 kB)
+Requirement already satisfied: filelock in D:\MiniConda\Lib\site-packages (from datasets) (3.29.0)
+Requirement already satisfied: numpy>=1.17 in D:\MiniConda\Lib\site-packages (from datasets) (2.4.4)
+Collecting pyarrow>=21.0.0 (from datasets)
+  Downloading pyarrow-24.0.0-cp313-cp313-win_amd64.whl.metadata (3.0 kB)
+Collecting dill<0.4.2,>=0.3.0 (from datasets)
+  Downloading dill-0.4.1-py3-none-any.whl.metadata (10 kB)
+Collecting pandas (from datasets)
+  Downloading pandas-3.0.2-cp313-cp313-win_amd64.whl.metadata (19 kB)
+Requirement already satisfied: requests>=2.32.2 in D:\MiniConda\Lib\site-packages (from datasets) (2.33.1)
+Requirement already satisfied: httpx<1.0.0 in D:\MiniConda\Lib\site-packages (from datasets) (0.28.1)
+Requirement already satisfied: tqdm>=4.66.3 in D:\MiniConda\Lib\site-packages (from datasets) (4.67.3)
+Collecting xxhash (from datasets)
+  Downloading xxhash-3.7.0-cp313-cp313-win_amd64.whl.metadata (13 kB)
+Collecting multiprocess<0.70.20 (from datasets)
+  Downloading multiprocess-0.70.19-py313-none-any.whl.metadata (7.5 kB)
+Collecting fsspec<=2026.2.0,>=2023.1.0 (from fsspec[http]<=2026.2.0,>=2023.1.0->datasets)
+  Downloading fsspec-2026.2.0-py3-none-any.whl.metadata (10 kB)
+Requirement already satisfied: huggingface-hub<2.0,>=0.25.0 in D:\MiniConda\Lib\site-packages (from datasets) (1.12.0)
+Requirement already satisfied: packaging in D:\MiniConda\Lib\site-packages (from datasets) (25.0)
+Requirement already satisfied: pyyaml>=5.1 in D:\MiniConda\Lib\site-packages (from datasets) (6.0.3)
+Collecting aiohttp!=4.0.0a0,!=4.0.0a1 (from fsspec[http]<=2026.2.0,>=2023.1.0->datasets)
+  Downloading aiohttp-3.13.5-cp313-cp313-win_amd64.whl.metadata (8.4 kB)
+Requirement already satisfied: anyio in D:\MiniConda\Lib\site-packages (from httpx<1.0.0->datasets) (4.10.0)
+Requirement already satisfied: certifi in D:\MiniConda\Lib\site-packages (from httpx<1.0.0->datasets) (2026.4.22)
+Requirement already satisfied: httpcore==1.* in D:\MiniConda\Lib\site-packages (from httpx<1.0.0->datasets) (1.0.9)
+Requirement already satisfied: idna in D:\MiniConda\Lib\site-packages (from httpx<1.0.0->datasets) (3.13)
+Requirement already satisfied: h11>=0.16 in D:\MiniConda\Lib\site-packages (from httpcore==1.*->httpx<1.0.0->datasets) (0.16.0)
+Requirement already satisfied: hf-xet<2.0.0,>=1.4.3 in D:\MiniConda\Lib\site-packages (from huggingface-hub<2.0,>=0.25.0->datasets) (1.4.3)
+Requirement already satisfied: typer in D:\MiniConda\Lib\site-packages (from huggingface-hub<2.0,>=0.25.0->datasets) (0.20.0)
+Requirement already satisfied: typing-extensions>=4.1.0 in D:\MiniConda\Lib\site-packages (from huggingface-hub<2.0,>=0.25.0->datasets) (4.15.0)
+Collecting aiohappyeyeballs>=2.5.0 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2026.2.0,>=2023.1.0->datasets)
+  Downloading aiohappyeyeballs-2.6.1-py3-none-any.whl.metadata (5.9 kB)
+Collecting aiosignal>=1.4.0 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2026.2.0,>=2023.1.0->datasets)
+  Downloading aiosignal-1.4.0-py3-none-any.whl.metadata (3.7 kB)
+Requirement already satisfied: attrs>=17.3.0 in D:\MiniConda\Lib\site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2026.2.0,>=2023.1.0->datasets) (26.1.0)
+Collecting frozenlist>=1.1.1 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2026.2.0,>=2023.1.0->datasets)
+  Downloading frozenlist-1.8.0-cp313-cp313-win_amd64.whl.metadata (21 kB)
+Collecting multidict<7.0,>=4.5 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2026.2.0,>=2023.1.0->datasets)
+  Downloading multidict-6.7.1-cp313-cp313-win_amd64.whl.metadata (5.5 kB)
+Collecting propcache>=0.2.0 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2026.2.0,>=2023.1.0->datasets)
+  Downloading propcache-0.4.1-cp313-cp313-win_amd64.whl.metadata (14 kB)
+Collecting yarl<2.0,>=1.17.0 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2026.2.0,>=2023.1.0->datasets)
+  Downloading yarl-1.23.0-cp313-cp313-win_amd64.whl.metadata (82 kB)
+Requirement already satisfied: charset_normalizer<4,>=2 in D:\MiniConda\Lib\site-packages (from requests>=2.32.2->datasets) (3.4.7)
+Requirement already satisfied: urllib3<3,>=1.26 in D:\MiniConda\Lib\site-packages (from requests>=2.32.2->datasets) (2.6.3)
+Requirement already satisfied: colorama in D:\MiniConda\Lib\site-packages (from tqdm>=4.66.3->datasets) (0.4.6)
+Requirement already satisfied: sniffio>=1.1 in D:\MiniConda\Lib\site-packages (from anyio->httpx<1.0.0->datasets) (1.3.1)
+Requirement already satisfied: python-dateutil>=2.8.2 in D:\MiniConda\Lib\site-packages (from pandas->datasets) (2.9.0.post0)
+Collecting tzdata (from pandas->datasets)
+  Downloading tzdata-2026.2-py2.py3-none-any.whl.metadata (1.4 kB)
+Requirement already satisfied: six>=1.5 in D:\MiniConda\Lib\site-packages (from python-dateutil>=2.8.2->pandas->datasets) (1.17.0)
+Requirement already satisfied: click>=8.0.0 in D:\MiniConda\Lib\site-packages (from typer->huggingface-hub<2.0,>=0.25.0->datasets) (8.2.1)
+Requirement already satisfied: shellingham>=1.3.0 in D:\MiniConda\Lib\site-packages (from typer->huggingface-hub<2.0,>=0.25.0->datasets) (1.5.4)
+Requirement already satisfied: rich>=10.11.0 in D:\MiniConda\Lib\site-packages (from typer->huggingface-hub<2.0,>=0.25.0->datasets) (14.2.0)
+Requirement already satisfied: markdown-it-py>=2.2.0 in D:\MiniConda\Lib\site-packages (from rich>=10.11.0->typer->huggingface-hub<2.0,>=0.25.0->datasets) (4.0.0)
+Requirement already satisfied: pygments<3.0.0,>=2.13.0 in D:\MiniConda\Lib\site-packages (from rich>=10.11.0->typer->huggingface-hub<2.0,>=0.25.0->datasets) (2.19.2)
+Requirement already satisfied: mdurl~=0.1 in D:\MiniConda\Lib\site-packages (from markdown-it-py>=2.2.0->rich>=10.11.0->typer->huggingface-hub<2.0,>=0.25.0->datasets) (0.1.2)
+Downloading datasets-4.8.5-py3-none-any.whl (528 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 529.0/529.0 kB 1.4 MB/s  0:00:00
+Downloading dill-0.4.1-py3-none-any.whl (120 kB)
+Downloading fsspec-2026.2.0-py3-none-any.whl (202 kB)
+Downloading multiprocess-0.70.19-py313-none-any.whl (156 kB)
+Downloading aiohttp-3.13.5-cp313-cp313-win_amd64.whl (458 kB)
+Downloading multidict-6.7.1-cp313-cp313-win_amd64.whl (45 kB)
+Downloading yarl-1.23.0-cp313-cp313-win_amd64.whl (87 kB)
+Downloading aiohappyeyeballs-2.6.1-py3-none-any.whl (15 kB)
+Downloading aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+Downloading frozenlist-1.8.0-cp313-cp313-win_amd64.whl (43 kB)
+Downloading propcache-0.4.1-cp313-cp313-win_amd64.whl (40 kB)
+Downloading pyarrow-24.0.0-cp313-cp313-win_amd64.whl (27.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 27.3/27.3 MB 4.3 MB/s  0:00:06
+Downloading pandas-3.0.2-cp313-cp313-win_amd64.whl (9.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.7/9.7 MB 3.9 MB/s  0:00:02
+Downloading tzdata-2026.2-py2.py3-none-any.whl (349 kB)
+Downloading xxhash-3.7.0-cp313-cp313-win_amd64.whl (31 kB)
+Installing collected packages: xxhash, tzdata, pyarrow, propcache, multidict, fsspec, frozenlist, dill, aiohappyeyeballs, yarl, pandas, multiprocess, aiosignal, aiohttp, datasets
+  Attempting uninstall: fsspec
+    Found existing installation: fsspec 2026.3.0
+    Uninstalling fsspec-2026.3.0:
+      Successfully uninstalled fsspec-2026.3.0
+Successfully installed aiohappyeyeballs-2.6.1 aiohttp-3.13.5 aiosignal-1.4.0 datasets-4.8.5 dill-0.4.1 frozenlist-1.8.0 fsspec-2026.2.0 multidict-6.7.1 multiprocess-0.70.19 pandas-3.0.2 propcache-0.4.1 pyarrow-24.0.0 tzdata-2026.2 xxhash-3.7.0 yarl-1.23.0
+PS D:\FYP\finetune_v2> python .\preprocess_v5.py
+=================================================================
+  VulsDetector -- Preprocessing Pipeline  (v5)
+  MegaVul (targeted) + DiverseVul 80% + Hard Negatives
+=================================================================
+
+[1/6] Loading MegaVul from D:\fyp\megavul.json...
+      Raw entries: 353,873
+Filtering MegaVul: 100%|███████████████████████████████████████████████████████████████████████████████████████| 353873/353873 [00:01<00:00, 353263.80it/s]
+      After filter: 345,791 (vuln=9,906, clean=335,885)
+
+[2/6] CWE-targeted resampling...
+      CWE distribution (top 10):
+        CWE-119: 1,618 (cap 3000)
+        CWE-125: 1,324 (cap 3000)
+        CWE-476: 1,265 (cap 3000)
+        CWE-416: 975 ← WEAK (keep all)
+        CWE-190: 709 (cap 3000)
+        CWE-200: 547 (cap 3000)
+        CWE-362: 543 (cap 3000)
+        CWE-399: 470 (cap 3000)
+        CWE-264: 446 (cap 3000)
+        CWE-120: 422 (cap 3000)
+      After resampling: 9,906 vuln, 335,885 clean
+
+[3/6] Loading DiverseVul from HuggingFace...
+`trust_remote_code` is not supported anymore.
+Please check that the Hugging Face dataset 'benjaminwp/diversevul' isn't based on a loading script and remove `trust_remote_code`.
+If the dataset is based on a loading script, please ask the dataset author to remove it and convert it to a standard format like Parquet.
+      WARNING: Could not load DiverseVul: Dataset 'benjaminwp/diversevul' doesn't exist on the Hub or cannot be accessed.
+      Skipping DiverseVul — install with: pip install datasets
+
+[4/6] Extracting hard negatives from D:\FYP\test-corpus...
+      Extracted 52 hard negative examples (vuln=36, clean=16)
+      After 3x oversample: 156
+
+[5/6] Combining all sources...
+      Sources:
+        MegaVul vuln (resampled) : 9,906
+        MegaVul clean            : 335,885
+        DiverseVul vuln          : 0
+        DiverseVul clean         : 0
+        Hard neg vuln            : 108
+        Hard neg clean           : 48
+      Total: vuln=10,014, clean=335,933
+
+[5/6] Deduplicating by function hash...
+      Removed 12,563 duplicates -> 333,384 unique entries
+
+      Balancing 1:1...
+      Before: vuln=9,807, clean=323,577
+      After:  vuln=9,807, clean=9,807, total=19,614
+      Stratified split (0.8, 0.1, 0.1)...
+      train=15,690  val=1,960  test=1,964
+
+[6/6] Formatting and writing JSONL files...
+        Wrote 15,690 -> D:\fyp\processed_v5\classifier\train.jsonl
+        Wrote 7,845 -> D:\fyp\processed_v5\explainer\train.jsonl
+        Wrote 1,960 -> D:\fyp\processed_v5\classifier\val.jsonl
+        Wrote 980 -> D:\fyp\processed_v5\explainer\val.jsonl
+        Wrote 1,964 -> D:\fyp\processed_v5\classifier\test.jsonl
+        Wrote 982 -> D:\fyp\processed_v5\explainer\test.jsonl
+
+=================================================================
+  DONE
+  Classifier : train=15,690  val=1,960  test=1,964
+  Explainer  : train=7,845  val=980  test=982
+  DiverseVul held-out test: 0 (saved to diversevul_test.jsonl)
+  Output dir : D:\fyp\processed_v5
+=================================================================
+PS D:\FYP\finetune_v2>

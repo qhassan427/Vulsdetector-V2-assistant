@@ -1,0 +1,1308 @@
+{
+  "schemaVersion": 1,
+  "comparison": "Reconstructed Task 10 with 55/63 pinned context checkouts versus exact Task 23 campaign report",
+  "limitations": [
+    "Historical 28% raw report unavailable in this workspace and fetched heads. Metadata changes are exact only for the reconstruction.",
+    "Eight missing checkouts leave historical metadata unverified on their affected records."
+  ],
+  "sourceCorpusSha256": {
+    "archive/experiments/alert_calibration_round2/promoted_v2/gold_double_reviewed.jsonl": "3e64af151c79cd4338bbf52ce592289c02fe26a76346063d4462a64f94dcb704",
+    "archive/experiments/alert_calibration_round3/promoted/gold_double_reviewed.jsonl": "c64daa18335fe7477d04e25dd79f18533e7b1f9e27b53c77b0dad75b61d422ae",
+    "archive/experiments/counterexample_calibration_round1/promoted/gold_double_reviewed.jsonl": "6ac02744ae62d8bc6be1314596dfd14f7907fc27105c195ed96546a3ddd5806b",
+    "archive/experiments/counterexample_calibration_round2/promoted/gold_double_reviewed.jsonl": "d52e4f5f5d369621aa6fe0567145d1f3324f1ac2ace2bbc9347d37caa7eaeb4b",
+    "archive/experiments/counterexample_calibration_round3/promoted/gold_double_reviewed.jsonl": "5377fdd405eb5bd65b15c2a79bdc327b4627fba6d07a32a07f098cbd8df789c6"
+  },
+  "checkoutManifestSha256": "7aa032e168ddb99569574ff9eea2cd521fd14af00449d3b2c4882c4903613dc2",
+  "cohortSha256": "b14eb9684486063707f360098bc6076e4e2fa16e22f3ffcc4966a93fa8658c2d",
+  "historical": {
+    "frozenBaseline": {
+      "implementation": "c74d167728aea0d9f375efd2e6e0e54018874688 (snapshot reports 7 dirty paths)",
+      "sha256": "fd14e822cfbfac775be010e9f4e4a3ecfcbb1d035c99baa7b482a1913fe585eb",
+      "rowsSha256": "c5034285ea0a94d481bb42768119f14c212b6451c05bd64ba8a155ded5df40d3",
+      "dataModel": "unknown",
+      "reviewed": 100,
+      "decisive": 36,
+      "context": {
+        "enabled": true,
+        "recordsWithCheckout": 90,
+        "recordsWithoutCheckout": 10,
+        "recordsWithResolvedCapacity": 7,
+        "resolvedCapacityFacts": 7,
+        "indexedCheckouts": 62
+      }
+    },
+    "documented28": {
+      "rawReportSha256": "05806104b95b91416ff9e34d170513992175e71a8d9d872ece662d0bb2f8d00e",
+      "available": false
+    },
+    "task23": {
+      "implementation": "40e3ccbbdd5ec8b823518a0f7e329cf4d800b94f",
+      "sha256": "62f9d0bb428a7aa4b6627636948979796551842f41e5840271235afb19689753",
+      "rowsSha256": "3130d3fe4e050900bc0ca928cd70e7a61874fed9158ad62bf1253fa646b9cca6",
+      "dataModel": "unknown",
+      "reviewed": 100,
+      "decisive": 24,
+      "context": {
+        "enabled": true,
+        "recordsWithCheckout": 0,
+        "recordsWithoutCheckout": 100,
+        "recordsWithResolvedCapacity": 0,
+        "resolvedCapacityFacts": 0,
+        "indexedCheckouts": 0
+      }
+    }
+  },
+  "reconstructed": {
+    "implementations": {
+      "task10": "a194669866b15e19b3248a9aa4d9111aad9c7a64",
+      "task23": "40e3ccbbdd5ec8b823518a0f7e329cf4d800b94f"
+    },
+    "arms": {
+      "task10-empty": {
+        "sha256": "e52e6b28834d21cba2fd84a8f8128a35cbd21addc0e9167c22adb8f79361b6fb",
+        "rowsSha256": "3130d3fe4e050900bc0ca928cd70e7a61874fed9158ad62bf1253fa646b9cca6",
+        "dataModel": "unknown",
+        "reviewed": 100,
+        "decisive": 24,
+        "context": {
+          "enabled": true,
+          "recordsWithCheckout": 0,
+          "recordsWithoutCheckout": 100,
+          "recordsWithResolvedCapacity": 0,
+          "resolvedCapacityFacts": 0,
+          "indexedCheckouts": 0
+        }
+      },
+      "task23-empty": {
+        "sha256": "ceb3c4fab1ded57cf51ec9c030b6918d39e80086eeaeb29648e50b04af948557",
+        "rowsSha256": "3130d3fe4e050900bc0ca928cd70e7a61874fed9158ad62bf1253fa646b9cca6",
+        "dataModel": "unknown",
+        "reviewed": 100,
+        "decisive": 24,
+        "context": {
+          "enabled": true,
+          "recordsWithCheckout": 0,
+          "recordsWithoutCheckout": 100,
+          "recordsWithResolvedCapacity": 0,
+          "resolvedCapacityFacts": 0,
+          "indexedCheckouts": 0
+        }
+      },
+      "task10-disabled": {
+        "sha256": "e886b394e1f85facf312f697001eb43013672dbbe3e0d0b8adb7c59784a280e7",
+        "rowsSha256": "3130d3fe4e050900bc0ca928cd70e7a61874fed9158ad62bf1253fa646b9cca6",
+        "dataModel": "unknown",
+        "reviewed": 100,
+        "decisive": 24,
+        "context": {
+          "enabled": false,
+          "recordsWithCheckout": 0,
+          "recordsWithoutCheckout": 100,
+          "recordsWithResolvedCapacity": 0,
+          "resolvedCapacityFacts": 0,
+          "indexedCheckouts": 0
+        }
+      },
+      "task23-disabled": {
+        "sha256": "bb9dfa79258ff596c9518af3a4c0137276488082a80099f08c24c5031b1b5385",
+        "rowsSha256": "3130d3fe4e050900bc0ca928cd70e7a61874fed9158ad62bf1253fa646b9cca6",
+        "dataModel": "unknown",
+        "reviewed": 100,
+        "decisive": 24,
+        "context": {
+          "enabled": false,
+          "recordsWithCheckout": 0,
+          "recordsWithoutCheckout": 100,
+          "recordsWithResolvedCapacity": 0,
+          "resolvedCapacityFacts": 0,
+          "indexedCheckouts": 0
+        }
+      },
+      "task10-targeted": {
+        "sha256": "a970871703bb997a46d4a690b0f9cb3e1b5d8ab9886031a13628aa52a1363dc3",
+        "rowsSha256": "0184a9cd93479afab578a8d2b18a13fc2a2ae32cbd34db414cde4e5fed74ab74",
+        "dataModel": "unknown",
+        "reviewed": 100,
+        "decisive": 28,
+        "context": {
+          "enabled": true,
+          "recordsWithCheckout": 4,
+          "recordsWithoutCheckout": 96,
+          "recordsWithResolvedCapacity": 4,
+          "resolvedCapacityFacts": 4,
+          "indexedCheckouts": 3
+        }
+      },
+      "task23-targeted": {
+        "sha256": "c5bf9d282ab7de748d86e3dacfac2924ecb3958b6c68ea40da271398f2ef8c85",
+        "rowsSha256": "0184a9cd93479afab578a8d2b18a13fc2a2ae32cbd34db414cde4e5fed74ab74",
+        "dataModel": "unknown",
+        "reviewed": 100,
+        "decisive": 28,
+        "context": {
+          "enabled": true,
+          "recordsWithCheckout": 4,
+          "recordsWithoutCheckout": 96,
+          "recordsWithResolvedCapacity": 4,
+          "resolvedCapacityFacts": 4,
+          "indexedCheckouts": 3
+        }
+      },
+      "MapServer": {
+        "sha256": "3b6f75bb8e48ba461b01d4a55decad06b84d8a4722e41df2e4718b88516cb2ef",
+        "rowsSha256": "440e009ca12666133c17ecc0744fd6184943411bcae63ec1ab0ce1300b011384",
+        "dataModel": "unknown",
+        "reviewed": 100,
+        "decisive": 26,
+        "context": {
+          "enabled": true,
+          "recordsWithCheckout": 2,
+          "recordsWithoutCheckout": 98,
+          "recordsWithResolvedCapacity": 2,
+          "resolvedCapacityFacts": 2,
+          "indexedCheckouts": 1
+        }
+      },
+      "kmatheussen_das_watchdog": {
+        "sha256": "c78dc4e6fb5e0917530ceb7a7587e1700d4c43386a5a6da5f17d6b2a1eff6975",
+        "rowsSha256": "442830e34208ee357b9c864f12ca75d06bd6a54dfd223792d78709080d8e2483",
+        "dataModel": "unknown",
+        "reviewed": 100,
+        "decisive": 25,
+        "context": {
+          "enabled": true,
+          "recordsWithCheckout": 1,
+          "recordsWithoutCheckout": 99,
+          "recordsWithResolvedCapacity": 1,
+          "resolvedCapacityFacts": 1,
+          "indexedCheckouts": 1
+        }
+      },
+      "sgminer-dev_sgminer": {
+        "sha256": "c5dfcae274aa032fffb1f1479037539537ae600d4b46ad270f920aef971135b0",
+        "rowsSha256": "623599176cdb9eda3e35da1167f3cc8957bc2d81d9c7927be5dfa99d8e8e1458",
+        "dataModel": "unknown",
+        "reviewed": 100,
+        "decisive": 25,
+        "context": {
+          "enabled": true,
+          "recordsWithCheckout": 1,
+          "recordsWithoutCheckout": 99,
+          "recordsWithResolvedCapacity": 1,
+          "resolvedCapacityFacts": 1,
+          "indexedCheckouts": 1
+        }
+      },
+      "targeted-null-only": {
+        "sha256": "787867db960705666a9c643c47f65c50b66d49f15f3c7cd90359d07f841e830b",
+        "rowsSha256": "0184a9cd93479afab578a8d2b18a13fc2a2ae32cbd34db414cde4e5fed74ab74",
+        "dataModel": "unknown",
+        "reviewed": 100,
+        "decisive": 28,
+        "context": {
+          "enabled": true,
+          "recordsWithCheckout": 4,
+          "recordsWithoutCheckout": 96,
+          "recordsWithResolvedCapacity": 4,
+          "resolvedCapacityFacts": 4,
+          "indexedCheckouts": 3
+        }
+      },
+      "task10-restored": {
+        "sha256": "b74202b596976330c59530ca8bd2faaeb02c92a75808448c02257fc289b74d50",
+        "rowsSha256": "662f202ad7dbf4cb8f815d7bb2ea000aaea3cb3762d88c648ef3f2f339490488",
+        "dataModel": "unknown",
+        "reviewed": 100,
+        "decisive": 28,
+        "context": {
+          "enabled": true,
+          "recordsWithCheckout": 80,
+          "recordsWithoutCheckout": 20,
+          "recordsWithResolvedCapacity": 7,
+          "resolvedCapacityFacts": 7,
+          "indexedCheckouts": 55
+        }
+      },
+      "task23-restored": {
+        "sha256": "8170e4c485d819e67a14f430ae90df2ac43011fbbbb58463fcb114f6fb7af68e",
+        "rowsSha256": "662f202ad7dbf4cb8f815d7bb2ea000aaea3cb3762d88c648ef3f2f339490488",
+        "dataModel": "unknown",
+        "reviewed": 100,
+        "decisive": 28,
+        "context": {
+          "enabled": true,
+          "recordsWithCheckout": 80,
+          "recordsWithoutCheckout": 20,
+          "recordsWithResolvedCapacity": 7,
+          "resolvedCapacityFacts": 7,
+          "indexedCheckouts": 55
+        }
+      }
+    },
+    "checkoutAvailability": [
+      {
+        "checkoutId": "AenBleidd_FiND@3cc9b685ff2b",
+        "commit": "3cc9b685ff2bae41c9baebff71842b887503aac0",
+        "restored": true
+      },
+      {
+        "checkoutId": "AenBleidd_FiND@ee2eef34a836",
+        "commit": "ee2eef34a83644f286c9adcaf30437f92e9c48f1",
+        "restored": true
+      },
+      {
+        "checkoutId": "android@642b42e35c5b",
+        "commit": "642b42e35c5bf5b4996b44d2d0ed79833e7bc08c",
+        "restored": false
+      },
+      {
+        "checkoutId": "ArtifexSoftware_mujs@129dff49d55a",
+        "commit": "129dff49d55a301171aa6e08bc6683c417735836",
+        "restored": true
+      },
+      {
+        "checkoutId": "ArtifexSoftware_mupdf@b164dd628dac",
+        "commit": "b164dd628dac34d837f2ceefab1ddd64eef43405",
+        "restored": true
+      },
+      {
+        "checkoutId": "bfabiszewski_libmobi@afa8ce1cd734",
+        "commit": "afa8ce1cd73429b5c37c9f6c55252f3329d38de8",
+        "restored": true
+      },
+      {
+        "checkoutId": "bfabiszewski_libmobi@eafc415bc606",
+        "commit": "eafc415bc6067e72577f70d6dd5acbf057ce6e6f",
+        "restored": true
+      },
+      {
+        "checkoutId": "binutils-gdb@c0e331c794d6",
+        "commit": "c0e331c794d6bd75d9be9bea6145513074c33f39",
+        "restored": false
+      },
+      {
+        "checkoutId": "brackeen_ok-file-formats@f7c748343f7d",
+        "commit": "f7c748343f7dcd0df46bf54973be8fc83ad81b9a",
+        "restored": true
+      },
+      {
+        "checkoutId": "davea42_libdwarf-code@8151575a6ace",
+        "commit": "8151575a6ace77d005ca5bb5d71c1bfdba3f7069",
+        "restored": true
+      },
+      {
+        "checkoutId": "davea42_libdwarf-code@8e202226e604",
+        "commit": "8e202226e604864b792ade45de8595c8944c0269",
+        "restored": true
+      },
+      {
+        "checkoutId": "davea42_libdwarf-code@bc068ac40492",
+        "commit": "bc068ac4049261bcd5cc6293aa2c90dc58fbcf8d",
+        "restored": true
+      },
+      {
+        "checkoutId": "DaveGamble_cJSON@3a7bd6924a67",
+        "commit": "3a7bd6924a67c301b8811f521de6ed07c7cf0c3c",
+        "restored": true
+      },
+      {
+        "checkoutId": "dbry_WavPack@36a24c788142",
+        "commit": "36a24c7881427d2e1e4dc1cef58f19eee0d13aec",
+        "restored": true
+      },
+      {
+        "checkoutId": "dbry_WavPack@8e3fe45a7bac",
+        "commit": "8e3fe45a7bac31d9a3b558ae0079e2d92a04799e",
+        "restored": true
+      },
+      {
+        "checkoutId": "dbry_WavPack@d5bf76b5a88d",
+        "commit": "d5bf76b5a88d044a1be1d5656698e3ba737167e5",
+        "restored": true
+      },
+      {
+        "checkoutId": "erlang_otp@949850d71073",
+        "commit": "949850d71073f52aa3af8e52878ca5d790d8c0ae",
+        "restored": true
+      },
+      {
+        "checkoutId": "ffmpeg@35e0496a7bb7",
+        "commit": "35e0496a7bb7243ce3574ab971bd489c7f7a0876",
+        "restored": true
+      },
+      {
+        "checkoutId": "freetype_freetype2-demos@4f36897cb8a9",
+        "commit": "4f36897cb8a9aa80d2f0449a9b0bdf6ec4ad08fe",
+        "restored": false
+      },
+      {
+        "checkoutId": "gpg_boa@7b13e12faf3c",
+        "commit": "7b13e12faf3ca5543b371987a89fe80cf31ff43c",
+        "restored": true
+      },
+      {
+        "checkoutId": "heimdal@f82cd2e4df74",
+        "commit": "f82cd2e4df74e95e61c5b9df5d2cb4b72b6586b3",
+        "restored": true
+      },
+      {
+        "checkoutId": "igraph@4797ec0b8936",
+        "commit": "4797ec0b89366fdc3a7595b3722c6ca8cf3a2086",
+        "restored": true
+      },
+      {
+        "checkoutId": "jerryscript-project_jerryscript@d4231e7251e9",
+        "commit": "d4231e7251e931bc2175825cb59ca1ee601d51fa",
+        "restored": true
+      },
+      {
+        "checkoutId": "kmatheussen_das_watchdog@2e76a01e6d75",
+        "commit": "2e76a01e6d7599637aa43334de87add4275b3131",
+        "restored": true
+      },
+      {
+        "checkoutId": "krb5@d6a6cd0e8415",
+        "commit": "d6a6cd0e84154c782975955784678ebeebfee488",
+        "restored": true
+      },
+      {
+        "checkoutId": "libgit2@9844d38bed10",
+        "commit": "9844d38bed10e9ff17174434b3421b227ae710f3",
+        "restored": true
+      },
+      {
+        "checkoutId": "libimobiledevice_libplist@7391a506352c",
+        "commit": "7391a506352c009fe044dead7baad9e22dd279ee",
+        "restored": true
+      },
+      {
+        "checkoutId": "libimobiledevice_libplist@7a28a14cf6ed",
+        "commit": "7a28a14cf6ed547dfd2e52a4db17f47242bfdef9",
+        "restored": true
+      },
+      {
+        "checkoutId": "LibRaw@1f60a9ec6133",
+        "commit": "1f60a9ec6133094cfc5f9ca284873f4723ca0127",
+        "restored": true
+      },
+      {
+        "checkoutId": "LibRaw@f3065388c45f",
+        "commit": "f3065388c45fc08681623f067eca129b61cca4bd",
+        "restored": true
+      },
+      {
+        "checkoutId": "LibreDWG_libredwg@7a6d8ce22d2c",
+        "commit": "7a6d8ce22d2cce223ac98d4eeeee5243740d6c92",
+        "restored": true
+      },
+      {
+        "checkoutId": "lurcher_unixODBC@45ef78e037f5",
+        "commit": "45ef78e037f578b15fc58938a3a3251655e71d6f",
+        "restored": true
+      },
+      {
+        "checkoutId": "lurcher_unixODBC@fce0b999118e",
+        "commit": "fce0b999118eb471822723c82515966046b25676",
+        "restored": true
+      },
+      {
+        "checkoutId": "MapServer@1c059c35f750",
+        "commit": "1c059c35f750b3c6644719d27fa0bd95ae6e5762",
+        "restored": true
+      },
+      {
+        "checkoutId": "Matroska-Org_libebml@b099f42b4cc4",
+        "commit": "b099f42b4cc499297de31087a265fcad51d5694a",
+        "restored": true
+      },
+      {
+        "checkoutId": "Matroska-Org_libebml@d559b0dd120b",
+        "commit": "d559b0dd120bf40595c62fab2616fd951919c1f2",
+        "restored": true
+      },
+      {
+        "checkoutId": "memcached@938154dfe060",
+        "commit": "938154dfe060f7ab519f5fe88622b6ac1859faab",
+        "restored": true
+      },
+      {
+        "checkoutId": "mhammond_pywin32@07643ec47274",
+        "commit": "07643ec47274ee98334c9495a25c892e48a18263",
+        "restored": true
+      },
+      {
+        "checkoutId": "miniupnp@906689619592",
+        "commit": "9066896195927f9ffad4e3708d060c5c666b7bfd",
+        "restored": true
+      },
+      {
+        "checkoutId": "MisterTea_EternalTerminal@900348bb8bc9",
+        "commit": "900348bb8bc96e1c7ba4888ac8480f643c43d3c3",
+        "restored": true
+      },
+      {
+        "checkoutId": "MisterTea_EternalTerminal@d22f36158b82",
+        "commit": "d22f36158b825ae455adbefda0bc6c9267e6563a",
+        "restored": true
+      },
+      {
+        "checkoutId": "NixOS_patchelf@75f25a3b593f",
+        "commit": "75f25a3b593fd0f74c92adaa8e5011771fe83496",
+        "restored": true
+      },
+      {
+        "checkoutId": "nothings_stb@244d83bc3d85",
+        "commit": "244d83bc3d859293f55812d48b3db168e581f6ab",
+        "restored": true
+      },
+      {
+        "checkoutId": "nothings_stb@98fdfc6df88b",
+        "commit": "98fdfc6df88b1e34a736d5e126e6c8139c8de1a6",
+        "restored": true
+      },
+      {
+        "checkoutId": "OP-TEE_optee_os@c6edc12acd49",
+        "commit": "c6edc12acd490e272aade091b5f2389eba37bb33",
+        "restored": true
+      },
+      {
+        "checkoutId": "open5gs@6a6f21478556",
+        "commit": "6a6f21478556ab431d799fcf239011f9c0efa8c8",
+        "restored": true
+      },
+      {
+        "checkoutId": "openssl@0d7717fc9c83",
+        "commit": "0d7717fc9c83dafab8153cbd5e2180e6e04cc802",
+        "restored": true
+      },
+      {
+        "checkoutId": "php_php-src@903b1828dcd6",
+        "commit": "903b1828dcd68f7cf8b9177a3fe6f481bf627ba9",
+        "restored": true
+      },
+      {
+        "checkoutId": "poppler@619bfc1f280e",
+        "commit": "619bfc1f280eed11523e6f8756460ed2598769b9",
+        "restored": false
+      },
+      {
+        "checkoutId": "ROBOTIS-GIT_DynamixelSDK@12a709bdbd26",
+        "commit": "12a709bdbd268d66d0b2a07e817610b7da0a71f9",
+        "restored": true
+      },
+      {
+        "checkoutId": "ROBOTIS-GIT_DynamixelSDK@bd083846f371",
+        "commit": "bd083846f3711b5b8a9ab763e6c3a1cf120c160a",
+        "restored": true
+      },
+      {
+        "checkoutId": "rpm-software-management_libcomps@d29de4519cbe",
+        "commit": "d29de4519cbe5719d8dfe8121d749c048522c40f",
+        "restored": true
+      },
+      {
+        "checkoutId": "schismtracker@49d794ed73ae",
+        "commit": "49d794ed73ae2b667f79c9f9f9a046f1ea1d5974",
+        "restored": true
+      },
+      {
+        "checkoutId": "schismtracker@c8986a876959",
+        "commit": "c8986a876959a9d282e882d782af351a86e4034c",
+        "restored": true
+      },
+      {
+        "checkoutId": "sgminer-dev_sgminer@b65574bef233",
+        "commit": "b65574bef233474e915fdf18614aa211e31cc6c2",
+        "restored": true
+      },
+      {
+        "checkoutId": "szukw000_openjpeg@fac916f72a16",
+        "commit": "fac916f72a162483a4d6d804fd070fdf32f402ed",
+        "restored": true
+      },
+      {
+        "checkoutId": "the-tcpdump-group_tcpdump@aa3e54f59438",
+        "commit": "aa3e54f594385ce7e1e319b0c84999e51192578b",
+        "restored": true
+      },
+      {
+        "checkoutId": "torvalds_linux@f3e026951771",
+        "commit": "f3e026951771bceb17319a4d0d6121ca58746c88",
+        "restored": true
+      },
+      {
+        "checkoutId": "virglrenderer@93761787b29f",
+        "commit": "93761787b29f37fa627dea9082cdfc1a1ec608d6",
+        "restored": false
+      },
+      {
+        "checkoutId": "virglrenderer@a2f12a1b0f95",
+        "commit": "a2f12a1b0f95b13b6f8dc3d05d7b74b4386394e4",
+        "restored": false
+      },
+      {
+        "checkoutId": "VirusTotal_yara@b34b7e74c862",
+        "commit": "b34b7e74c862c129b801832b6b85401fbada2b01",
+        "restored": true
+      },
+      {
+        "checkoutId": "xorg_lib_libXcursor@75b10c972d15",
+        "commit": "75b10c972d15c036a692ef4590a81a6c54d384f6",
+        "restored": false
+      },
+      {
+        "checkoutId": "xorg_lib_libXtst@48d2656fa1dd",
+        "commit": "48d2656fa1dd98e9d88b31211fa4f09f813e7b30",
+        "restored": false
+      }
+    ],
+    "recordsWithUnverifiedHistoricalContext": [
+      {
+        "id": "alert-0ae76911482d",
+        "checkoutId": "xorg_lib_libXtst@48d2656fa1dd"
+      },
+      {
+        "id": "alert-7041d057ae80",
+        "checkoutId": "virglrenderer@a2f12a1b0f95"
+      },
+      {
+        "id": "alert-95c0af062529",
+        "checkoutId": "android@642b42e35c5b"
+      },
+      {
+        "id": "alert-97127da3ef18",
+        "checkoutId": "freetype_freetype2-demos@4f36897cb8a9"
+      },
+      {
+        "id": "alert-a0ce720b257f",
+        "checkoutId": "poppler@619bfc1f280e"
+      },
+      {
+        "id": "alert-a7d57755039f",
+        "checkoutId": "binutils-gdb@c0e331c794d6"
+      },
+      {
+        "id": "alert-e6fb0a5bf645",
+        "checkoutId": "virglrenderer@a2f12a1b0f95"
+      },
+      {
+        "id": "alert-ec18bc5976a9",
+        "checkoutId": "poppler@619bfc1f280e"
+      },
+      {
+        "id": "alert-f90a1a90573f",
+        "checkoutId": "xorg_lib_libXcursor@75b10c972d15"
+      },
+      {
+        "id": "fixed-alert-0d9d37fcb830",
+        "checkoutId": "virglrenderer@93761787b29f"
+      },
+      {
+        "id": "fixed-alert-9d7c458496ce",
+        "checkoutId": "virglrenderer@93761787b29f"
+      }
+    ]
+  },
+  "changes": {
+    "outcomeTransitions": [
+      {
+        "id": "alert-8056e0e0ac6f",
+        "ruleId": "cwe-787-memset-overflow",
+        "from": "bounded-safety-evidenced",
+        "to": "unresolved",
+        "repository": "sgminer-dev/sgminer",
+        "commit": "b65574bef233474e915fdf18614aa211e31cc6c2",
+        "priorCapacityCitations": [
+          "util.c:1722"
+        ],
+        "remainingMissingEvidence": [
+          "decisive extent-range facts for the reported sink"
+        ],
+        "changedFields": [
+          "contextIndexed",
+          "resolvedCapacityCount",
+          "resolvedCapacityCitations",
+          "tier",
+          "score",
+          "evidenceOutcome",
+          "evidenceSha256",
+          "missingEvidence"
+        ]
+      },
+      {
+        "id": "alert-3ce7520d6e90",
+        "ruleId": "cwe-119-sprintf-unsafe",
+        "from": "bounded-safety-evidenced",
+        "to": "unresolved",
+        "repository": "kmatheussen/das_watchdog",
+        "commit": "2e76a01e6d7599637aa43334de87add4275b3131",
+        "priorCapacityCitations": [
+          "das_watchdog.c:309"
+        ],
+        "remainingMissingEvidence": [
+          "a concrete counterexample or proven capacity/extent contradiction"
+        ],
+        "changedFields": [
+          "contextIndexed",
+          "resolvedCapacityCount",
+          "resolvedCapacityCitations",
+          "evidenceOutcome",
+          "evidenceSha256",
+          "missingEvidence"
+        ]
+      },
+      {
+        "id": "alert-8d73a2466b82",
+        "ruleId": "cwe-119-sprintf-unsafe",
+        "from": "bounded-safety-evidenced",
+        "to": "unresolved",
+        "repository": "MapServer",
+        "commit": "1c059c35f750b3c6644719d27fa0bd95ae6e5762",
+        "priorCapacityCitations": [
+          "mapogcfiltercommon.c:44"
+        ],
+        "remainingMissingEvidence": [
+          "decisive extent-range facts for the reported sink"
+        ],
+        "changedFields": [
+          "contextIndexed",
+          "resolvedCapacityCount",
+          "resolvedCapacityCitations",
+          "tier",
+          "score",
+          "evidenceOutcome",
+          "evidenceSha256",
+          "missingEvidence"
+        ]
+      },
+      {
+        "id": "alert-de3af0078a86",
+        "ruleId": "cwe-119-sprintf-unsafe",
+        "from": "bounded-safety-evidenced",
+        "to": "unresolved",
+        "repository": "MapServer",
+        "commit": "1c059c35f750b3c6644719d27fa0bd95ae6e5762",
+        "priorCapacityCitations": [
+          "mapogcfilter.c:2954"
+        ],
+        "remainingMissingEvidence": [
+          "decisive extent-range facts for the reported sink"
+        ],
+        "changedFields": [
+          "contextIndexed",
+          "resolvedCapacityCount",
+          "resolvedCapacityCitations",
+          "tier",
+          "score",
+          "evidenceOutcome",
+          "evidenceSha256",
+          "missingEvidence"
+        ]
+      }
+    ],
+    "metadataOnly": [
+      {
+        "id": "alert-01c014e3ec4e",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "alert-83d5cc272fcb",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed",
+          "evidenceSha256",
+          "missingEvidence",
+          "condition"
+        ]
+      },
+      {
+        "id": "alert-adc4737c0317",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "alert-8870376c37bc",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed",
+          "resolvedCapacityCount",
+          "resolvedCapacityCitations",
+          "evidenceSha256",
+          "condition"
+        ]
+      },
+      {
+        "id": "alert-de6cbb46f71a",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "alert-9005362293a8",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "alert-957b600c968e",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "alert-2b66e58c4dd8",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "alert-938b05a2fc23",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed",
+          "evidenceSha256",
+          "missingEvidence"
+        ]
+      },
+      {
+        "id": "alert-6e9e031f8ca7",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "alert-20e334aea6b4",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed",
+          "evidenceSha256",
+          "missingEvidence"
+        ]
+      },
+      {
+        "id": "alert-4a11843e2d74",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed",
+          "evidenceSha256",
+          "missingEvidence",
+          "condition"
+        ]
+      },
+      {
+        "id": "alert-24e9f92a2fe3",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed",
+          "evidenceSha256",
+          "missingEvidence"
+        ]
+      },
+      {
+        "id": "alert-02fd0885e49c",
+        "outcome": "violation-supported",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "alert-5765b5e0c059",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "alert-a199df32aa53",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed",
+          "evidenceSha256",
+          "missingEvidence"
+        ]
+      },
+      {
+        "id": "alert-cbea76b3e960",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed",
+          "evidenceSha256",
+          "missingEvidence"
+        ]
+      },
+      {
+        "id": "alert-78e312350b05",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "alert-29720b6bc5d9",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "alert-2e6c084887ad",
+        "outcome": "violation-supported",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "alert-dbe810d6268b",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "alert-32c55c2aeca1",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed",
+          "resolvedCapacityCount",
+          "resolvedCapacityCitations",
+          "tier",
+          "score",
+          "evidenceSha256",
+          "missingEvidence",
+          "condition"
+        ]
+      },
+      {
+        "id": "alert-7a2aa1b0b69d",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "alert-56eb13e30899",
+        "outcome": "violation-supported",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "alert-39f5f0825a99",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "alert-6caf5427ef5e",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "alert-70f04d6c6ca4",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed",
+          "evidenceSha256",
+          "missingEvidence"
+        ]
+      },
+      {
+        "id": "alert-854f9a07822e",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed",
+          "resolvedCapacityCount",
+          "resolvedCapacityCitations",
+          "evidenceSha256",
+          "missingEvidence",
+          "condition"
+        ]
+      },
+      {
+        "id": "alert-add38e2a6b4c",
+        "outcome": "violation-supported",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "alert-d1a14cb81d12",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "alert-2826fb426f37",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "alert-ebe4e6af07dc",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed",
+          "evidenceSha256",
+          "missingEvidence",
+          "condition"
+        ]
+      },
+      {
+        "id": "alert-48b87ee41349",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed",
+          "evidenceSha256",
+          "missingEvidence"
+        ]
+      },
+      {
+        "id": "alert-26ccc0ccbca9",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed",
+          "evidenceSha256",
+          "missingEvidence",
+          "condition"
+        ]
+      },
+      {
+        "id": "alert-405c0143d476",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed",
+          "evidenceSha256",
+          "missingEvidence"
+        ]
+      },
+      {
+        "id": "alert-aae45307725e",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "alert-5997ada211ad",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "alert-6a21830ae3c4",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "alert-efb6d29fa40f",
+        "outcome": "violation-supported",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "alert-930a1114ad9c",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed",
+          "evidenceSha256",
+          "missingEvidence"
+        ]
+      },
+      {
+        "id": "alert-c558c2a97196",
+        "outcome": "bounded-safety-evidenced",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "alert-67d68c431058",
+        "outcome": "bounded-safety-evidenced",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "alert-8ff35a1bd09c",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "alert-1c9ff06bbdff",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "alert-53248a9c9c90",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "alert-744263334e1a",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "alert-1a533b17d7a4",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "alert-e30cfa882fb4",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "alert-023c7b0a9671",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "alert-170dd2641704",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "alert-a58ffa5a39a4",
+        "outcome": "violation-supported",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "alert-5ee0b51972a7",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "alert-9a9175c0e063",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "alert-289895402616",
+        "outcome": "violation-supported",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "alert-b474de0eb007",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "alert-332929d64b29",
+        "outcome": "bounded-safety-evidenced",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "alert-7d311a77a29d",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "alert-781d8be39e40",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "alert-f242993cddd7",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "alert-6fd9e8580b2f",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "alert-1d98357c234a",
+        "outcome": "violation-supported",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "fixed-alert-03e182fd017f",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "fixed-alert-3f322e16899a",
+        "outcome": "violation-supported",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "fixed-alert-142344a9aec7",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "fixed-alert-abec63943f09",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "fixed-alert-ad8c41a9fbb4",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "fixed-alert-cdd4b6c42e82",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "fixed-alert-10be310e5542",
+        "outcome": "violation-supported",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "fixed-alert-5ffb0c54f929",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "fixed-alert-7d9dd47ca902",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "fixed-alert-1e7c779fb9c7",
+        "outcome": "violation-supported",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "fixed-alert-b8f6ac851275",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "fixed-alert-8ee945b8d42a",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "fixed-alert-e32ebddb80cc",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "fixed-alert-db51853e62a9",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      },
+      {
+        "id": "fixed-alert-73602654f8f8",
+        "outcome": "unresolved",
+        "changedFields": [
+          "contextIndexed"
+        ]
+      }
+    ],
+    "unchanged": [
+      "alert-7fdc181d1a48",
+      "alert-7e4b884aa177",
+      "alert-2b42d19f582b",
+      "alert-4c82e9bce278",
+      "alert-75b93e56758c",
+      "alert-722b36e1182a",
+      "alert-6b70584244a1",
+      "alert-4b3377dc46c2",
+      "alert-24a14b3816c4",
+      "alert-95c0af062529",
+      "alert-a0ce720b257f",
+      "alert-a7d57755039f",
+      "alert-ec18bc5976a9",
+      "alert-97127da3ef18",
+      "alert-0ae76911482d",
+      "alert-7041d057ae80",
+      "alert-e6fb0a5bf645",
+      "alert-f90a1a90573f",
+      "fixed-alert-9d7c458496ce",
+      "fixed-alert-0d9d37fcb830"
+    ],
+    "removed": [],
+    "added": []
+  }
+}

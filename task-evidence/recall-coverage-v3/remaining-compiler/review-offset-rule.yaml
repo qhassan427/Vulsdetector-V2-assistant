@@ -1,0 +1,32 @@
+rules:
+  - id: cwe-125-memcpy-source-offset-capacity
+    languages: [c, cpp]
+    message: |
+      CWE-125: memcpy() copies sizeof(destination) from a displaced char source pointer with insufficient remaining declared capacity. Review the source extent and call context.
+    severity: WARNING
+    patterns:
+      - pattern-either:
+          - pattern: memcpy($DST, $SRC + $OFFSET, sizeof($DST))
+          - pattern: ::memcpy($DST, $SRC + $OFFSET, sizeof($DST))
+      - pattern-inside: |
+          char $SRC[$SCAP] = $SINIT;
+          ...
+      - pattern-inside: |
+          char $DST[$DCAP] = $DINIT;
+          ...
+      - metavariable-regex:
+          metavariable: $SCAP
+          regex: '^[1-9][0-9]*$'
+      - metavariable-regex:
+          metavariable: $DCAP
+          regex: '^[1-9][0-9]*$'
+      - metavariable-regex:
+          metavariable: $OFFSET
+          regex: '^[0-9]+$'
+      - metavariable-comparison:
+          metavariable: $DCAP
+          comparison: $DCAP > $SCAP - $OFFSET
+    metadata:
+      cwe: CWE-125
+      confidence: MEDIUM
+      category: oob-read

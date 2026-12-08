@@ -1,0 +1,8 @@
+PASS raw scanner and evidence use captured text after the original disk changes
+PASS source/header/rule/profile changes retain candidates but mark their evidence stale
+PASS complete current cache rebinds receipts; unknown dependencies force fresh analysis
+PASS a throwing final freshness check retains scanner observations as incomplete evidence
+PASS admission freezes source inventory, rules, profiles and enabled engines before asynchronous work
+PASS bounded parallel work and cancellation record every admitted target
+PASS empty persistent diagnostics cannot claim complete file or version coverage
+PASS scanner spans beyond the captured source are diagnostic-only and incomplete

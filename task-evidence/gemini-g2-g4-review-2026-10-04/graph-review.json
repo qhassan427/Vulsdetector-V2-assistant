@@ -1,0 +1,68 @@
+{
+  "impact-guidance": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"target\": {\n    \"id\": \"Function:src/setupAnalysisGuidance.ts:buildAnalysisSetupGuidance\",\n    \"name\": \"buildAnalysisSetupGuidance\",\n    \"type\": \"Function\",\n    \"filePath\": \"src/setupAnalysisGuidance.ts\"\n  },\n  \"direction\": \"upstream\",\n  \"impactedCount\": 0,\n  \"risk\": \"UNKNOWN\",\n  \"riskSharedAxes\": \"UNKNOWN\",\n  \"riskScale\": {\n    \"comparableAcrossKinds\": true,\n    \"unusedAxes\": []\n  },\n  \"riskNote\": \"No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe.\",\n  \"epistemic\": \"exact\",\n  \"summary\": {\n    \"direct\": 0,\n    \"processes_affected\": 0,\n    \"modules_affected\": 0\n  },\n  \"byDepthCounts\": {},\n  \"affected_processes\": [],\n  \"affected_modules\": [],\n  \"byDepth\": {}\n}\n\n---\n**Next:** Review d=1 items first (WILL BREAK). To check affected execution flows, READ gitnexus://repo/vuls-g2g4-review-20261004/processes."
+        }
+      ]
+    }
+  },
+  "impact-settings": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"target\": {\n    \"id\": \"Function:src/analysisSettings.ts:readAnalysisSettings\",\n    \"name\": \"readAnalysisSettings\",\n    \"type\": \"Function\",\n    \"filePath\": \"src/analysisSettings.ts\"\n  },\n  \"direction\": \"upstream\",\n  \"impactedCount\": 0,\n  \"risk\": \"UNKNOWN\",\n  \"riskSharedAxes\": \"UNKNOWN\",\n  \"riskScale\": {\n    \"comparableAcrossKinds\": true,\n    \"unusedAxes\": []\n  },\n  \"riskNote\": \"No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe.\",\n  \"epistemic\": \"exact\",\n  \"summary\": {\n    \"direct\": 0,\n    \"processes_affected\": 0,\n    \"modules_affected\": 0\n  },\n  \"byDepthCounts\": {},\n  \"affected_processes\": [],\n  \"affected_modules\": [],\n  \"byDepth\": {}\n}\n\n---\n**Next:** Review d=1 items first (WILL BREAK). To check affected execution flows, READ gitnexus://repo/vuls-g2g4-review-20261004/processes."
+        }
+      ]
+    }
+  },
+  "taint-guidance": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"anchor\": {\n    \"file\": \"src/setupAnalysisGuidance.ts\"\n  },\n  \"findings\": [],\n  \"totalFindings\": 0,\n  \"note\": \"Intra-procedural (TAINTED, statement hops) AND cross-function (TAINT_PATH, function hops, `interprocedural: true`) flows are modeled. Closure/callback, property/field, and implicit flows are NOT modeled; absence of a finding is not proof of safety. Cross-function findings are context-insensitive and may over-attribute among same-named callees. SANITIZES (kill) edges are queryable via cypher.\"\n}"
+        }
+      ]
+    }
+  },
+  "taint-settings": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"anchor\": {\n    \"file\": \"src/analysisSettings.ts\"\n  },\n  \"findings\": [],\n  \"totalFindings\": 0,\n  \"note\": \"Intra-procedural (TAINTED, statement hops) AND cross-function (TAINT_PATH, function hops, `interprocedural: true`) flows are modeled. Closure/callback, property/field, and implicit flows are NOT modeled; absence of a finding is not proof of safety. Cross-function findings are context-insensitive and may over-attribute among same-named callees. SANITIZES (kill) edges are queryable via cypher.\"\n}"
+        }
+      ]
+    }
+  },
+  "guidance-guards": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"mode\": \"controls\",\n  \"anchor\": {\n    \"file\": \"src/setupAnalysisGuidance.ts\",\n    \"symbol\": \"buildAnalysisSetupGuidance\",\n    \"startLine\": 209,\n    \"endLine\": 275\n  },\n  \"results\": [\n    {\n      \"functionLine\": 209,\n      \"controller\": {\n        \"line\": 226\n      },\n      \"dependent\": {\n        \"line\": 227,\n        \"text\": \"for(iss … profile.issues)\"\n      },\n      \"label\": \"T\"\n    },\n    {\n      \"functionLine\": 209,\n      \"controller\": {\n        \"line\": 226\n      },\n      \"dependent\": {\n        \"line\": 231,\n        \"text\": \"\"\n      },\n      \"label\": \"T\"\n    },\n    {\n      \"functionLine\": 209,\n      \"controller\": {\n        \"line\": 227\n      },\n      \"dependent\": {\n        \"line\": 227,\n        \"text\": \"for(iss … profile.issues)\"\n      },\n      \"label\": \"T\"\n    },\n    {\n      \"functionLine\": 209,\n      \"controller\": {\n        \"line\": 227\n      },\n      \"dependent\": {\n        \"line\": 228,\n        \"text\": \"(iss && typeof iss.code === 'string')\"\n      },\n      \"label\": \"T\"\n    },\n    {\n      \"functionLine\": 209,\n      \"controller\": {\n        \"line\": 228\n      },\n      \"dependent\": {\n        \"line\": 229,\n        \"text\": \"allIssues.push(iss);\"\n      },\n      \"label\": \"T\"\n    },\n    {\n      \"functionLine\": 209,\n      \"controller\": {\n        \"line\": 239\n      },\n      \"dependent\": {\n        \"line\": 239,\n        \"text\": \"for(iss … allIssues)\"\n      },\n      \"label\": \"T\"\n    },\n    {\n      \"functionLine\": 209,\n      \"controller\": {\n        \"line\": 239\n      },\n      \"dependent\": {\n        \"line\": 240,\n        \"text\": \"const key = `${iss.code}|${iss.file ?? ''}|${iss.message ?? ''}`;\"\n      },\n      \"label\": \"T\"\n    },\n    {\n      \"functionLine\": 209,\n      \"controller\": {\n        \"line\": 239\n      },\n      \"dependent\": {\n        \"line\": 241,\n        \"text\": \"(!seen.has(key))\"\n      },\n      \"label\": \"T\"\n    },\n    {\n      \"functionLine\": 209,\n      \"controller\": {\n        \"line\": 241\n      },\n      \"dependent\": {\n        \"line\": 242,\n        \"text\": \"seen.add(key);\\nuniqueIssues.push(iss);\"\n      },\n      \"label\": \"T\"\n    },\n    {\n      \"functionLine\": 209,\n      \"controller\": {\n        \"line\": 248\n      },\n      \"dependent\": {\n        \"line\": 248,\n        \"text\": \"for(iss … uniqueIssues)\"\n      },\n      \"label\": \"T\"\n    },\n    {\n      \"functionLine\": 209,\n      \"controller\": {\n        \"line\": 248\n      },\n      \"dependent\": {\n        \"line\": 249,\n        \"text\": \"const template = GUIDANCE_TEMPLATES[iss.code];\"\n      },\n      \"label\": \"T\"\n    },\n    {\n      \"functionLine\": 209,\n      \"controller\": {\n        \"line\": 248\n      },\n      \"dependent\": {\n        \"line\": 250,\n        \"text\": \"(template)\"\n      },\n      \"label\": \"T\"\n    }\n  ],\n  \"total\": 23,\n  \"truncated\": true\n}"
+        }
+      ]
+    }
+  },
+  "settings-guards": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"mode\": \"controls\",\n  \"anchor\": {\n    \"file\": \"src/analysisSettings.ts\",\n    \"symbol\": \"parseRangedInteger\",\n    \"startLine\": 94,\n    \"endLine\": 127\n  },\n  \"results\": [\n    {\n      \"functionLine\": 94,\n      \"controller\": {\n        \"line\": 119\n      },\n      \"dependent\": {\n        \"line\": 120,\n        \"text\": \"issues.push({\\n            code: 'analysis-setting-clamped',\\n            message: `Setting 'vulsdetector.${settingKey}' was clamped to maximum value ${max}.`\\n        });\"\n      },\n      \"label\": \"T\"\n    },\n    {\n      \"functionLine\": 94,\n      \"controller\": {\n        \"line\": 119\n      },\n      \"dependent\": {\n        \"line\": 124,\n        \"text\": \"return max;\"\n      },\n      \"label\": \"T\",\n      \"guard\": true\n    },\n    {\n      \"functionLine\": 94,\n      \"controller\": {\n        \"line\": 119\n      },\n      \"dependent\": {\n        \"line\": 126,\n        \"text\": \"return raw;\"\n      },\n      \"label\": \"F\",\n      \"guard\": true\n    },\n    {\n      \"functionLine\": 94,\n      \"controller\": {\n        \"line\": 102\n      },\n      \"dependent\": {\n        \"line\": 103,\n        \"text\": \"return defaultValue;\"\n      },\n      \"label\": \"T\",\n      \"guard\": true\n    },\n    {\n      \"functionLine\": 94,\n      \"controller\": {\n        \"line\": 102\n      },\n      \"dependent\": {\n        \"line\": 105,\n        \"text\": \"(typeof raw !== 'number' || !Number.isSafeInteger(raw))\"\n      },\n      \"label\": \"F\"\n    },\n    {\n      \"functionLine\": 94,\n      \"controller\": {\n        \"line\": 105\n      },\n      \"dependent\": {\n        \"line\": 106,\n        \"text\": \"issues.push({\\n            code: 'analysis-setting-invalid',\\n            message: `Setting 'vulsdetector.${settingKey}' must be an integer between ${min} and ${max}.`\\n        });\"\n      },\n      \"label\": \"T\"\n    },\n    {\n      \"functionLine\": 94,\n      \"controller\": {\n        \"line\": 105\n      },\n      \"dependent\": {\n        \"line\": 110,\n        \"text\": \"return defaultValue;\"\n      },\n      \"label\": \"T\",\n      \"guard\": true\n    },\n    {\n      \"functionLine\": 94,\n      \"controller\": {\n        \"line\": 105\n      },\n      \"dependent\": {\n        \"line\": 112,\n        \"text\": \"(raw < min)\"\n      },\n      \"label\": \"F\"\n    },\n    {\n      \"functionLine\": 94,\n      \"controller\": {\n        \"line\": 112\n      },\n      \"dependent\": {\n        \"line\": 113,\n        \"text\": \"issues.push({\\n            code: 'analysis-setting-clamped',\\n            message: `Setting 'vulsdetector.${settingKey}' was clamped to minimum value ${min}.`\\n        });\"\n      },\n      \"label\": \"T\"\n    },\n    {\n      \"functionLine\": 94,\n      \"controller\": {\n        \"line\": 112\n      },\n      \"dependent\": {\n        \"line\": 117,\n        \"text\": \"return min;\"\n      },\n      \"label\": \"T\",\n      \"guard\": true\n    },\n    {\n      \"functionLine\": 94,\n      \"controller\": {\n        \"line\": 112\n      },\n      \"dependent\": {\n        \"line\": 119,\n        \"text\": \"(raw > max)\"\n      },\n      \"label\": \"F\"\n    }\n  ],\n  \"total\": 11\n}"
+        }
+      ]
+    }
+  }
+}

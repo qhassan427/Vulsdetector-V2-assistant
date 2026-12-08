@@ -1,0 +1,337 @@
+{
+  "createdAt": "2026-10-04T13:37:18.847Z",
+  "receipts": [
+    {
+      "compiler": "clang",
+      "executable": "C:\\msys64\\ucrt64\\bin\\clang.exe",
+      "version": "clang version 22.1.8 (https://github.com/msys2/MINGW-packages 6e4e79c2f86eeb534e324e583f2057dc9fd5ecab)",
+      "status": "passed",
+      "driver": "clang",
+      "profileId": "clang",
+      "dependencyState": "partial",
+      "dependencies": [
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\context.rsp",
+          "kind": "response-file",
+          "sha256": "339a3f3ca778cfb49a7f118d3dc32e7899d829bda45fb655ad8acf6d153ff35b"
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\include files\\forced.h",
+          "kind": "forced-header",
+          "sha256": "0eafd04d37a870365da4938fce2f97f3b1c00c9ddd95e078343faea3475bb4f6"
+        }
+      ],
+      "observations": [
+        {
+          "mode": "preprocess",
+          "exit": 0,
+          "args": [
+            "-DPROFILE_COUNT=4",
+            "-include",
+            "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\include files\\forced.h",
+            "-IC:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\include files",
+            "-x",
+            "c",
+            "-E",
+            "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\profile source.c"
+          ],
+          "cwd": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5"
+        },
+        {
+          "mode": "syntax",
+          "exit": 0,
+          "args": [
+            "-DPROFILE_COUNT=4",
+            "-include",
+            "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\include files\\forced.h",
+            "-IC:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\include files",
+            "-x",
+            "c",
+            "-fsyntax-only",
+            "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\profile source.c"
+          ],
+          "cwd": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5"
+        },
+        {
+          "mode": "ast",
+          "exit": 0,
+          "args": [
+            "-DPROFILE_COUNT=4",
+            "-include",
+            "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\include files\\forced.h",
+            "-IC:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\include files",
+            "-x",
+            "c",
+            "-fsyntax-only",
+            "-Xclang",
+            "-ast-dump=json",
+            "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\profile source.c"
+          ],
+          "cwd": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5"
+        },
+        {
+          "mode": "compiler-facts",
+          "exit": 0
+        }
+      ],
+      "noOutputArtifacts": true
+    },
+    {
+      "compiler": "clang++",
+      "executable": "C:\\msys64\\ucrt64\\bin\\clang++.exe",
+      "version": "clang version 22.1.8 (https://github.com/msys2/MINGW-packages 6e4e79c2f86eeb534e324e583f2057dc9fd5ecab)",
+      "status": "passed",
+      "driver": "clang",
+      "profileId": "clang++",
+      "dependencyState": "partial",
+      "dependencies": [
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\context.rsp",
+          "kind": "response-file",
+          "sha256": "339a3f3ca778cfb49a7f118d3dc32e7899d829bda45fb655ad8acf6d153ff35b"
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\include files\\forced.h",
+          "kind": "forced-header",
+          "sha256": "0eafd04d37a870365da4938fce2f97f3b1c00c9ddd95e078343faea3475bb4f6"
+        }
+      ],
+      "observations": [
+        {
+          "mode": "preprocess",
+          "exit": 0,
+          "args": [
+            "-DPROFILE_COUNT=4",
+            "-include",
+            "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\include files\\forced.h",
+            "-IC:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\include files",
+            "-x",
+            "c++",
+            "-E",
+            "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\profile source.c"
+          ],
+          "cwd": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5"
+        },
+        {
+          "mode": "syntax",
+          "exit": 0,
+          "args": [
+            "-DPROFILE_COUNT=4",
+            "-include",
+            "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\include files\\forced.h",
+            "-IC:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\include files",
+            "-x",
+            "c++",
+            "-fsyntax-only",
+            "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\profile source.c"
+          ],
+          "cwd": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5"
+        },
+        {
+          "mode": "ast",
+          "exit": 0,
+          "args": [
+            "-DPROFILE_COUNT=4",
+            "-include",
+            "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\include files\\forced.h",
+            "-IC:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\include files",
+            "-x",
+            "c++",
+            "-fsyntax-only",
+            "-Xclang",
+            "-ast-dump=json",
+            "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\profile source.c"
+          ],
+          "cwd": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5"
+        },
+        {
+          "mode": "compiler-facts",
+          "exit": 0
+        }
+      ],
+      "noOutputArtifacts": true
+    },
+    {
+      "compiler": "gcc",
+      "executable": "C:\\msys64\\ucrt64\\bin\\gcc.exe",
+      "version": "gcc.exe (Rev5, Built by MSYS2 project) 16.1.0",
+      "status": "passed",
+      "driver": "gcc",
+      "profileId": "gcc",
+      "dependencyState": "partial",
+      "dependencies": [
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\context.rsp",
+          "kind": "response-file",
+          "sha256": "339a3f3ca778cfb49a7f118d3dc32e7899d829bda45fb655ad8acf6d153ff35b"
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\include files\\forced.h",
+          "kind": "forced-header",
+          "sha256": "0eafd04d37a870365da4938fce2f97f3b1c00c9ddd95e078343faea3475bb4f6"
+        }
+      ],
+      "observations": [
+        {
+          "mode": "preprocess",
+          "exit": 0,
+          "args": [
+            "-DPROFILE_COUNT=4",
+            "-include",
+            "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\include files\\forced.h",
+            "-IC:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\include files",
+            "-x",
+            "c",
+            "-E",
+            "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\profile source.c"
+          ],
+          "cwd": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5"
+        },
+        {
+          "mode": "syntax",
+          "exit": 0,
+          "args": [
+            "-DPROFILE_COUNT=4",
+            "-include",
+            "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\include files\\forced.h",
+            "-IC:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\include files",
+            "-x",
+            "c",
+            "-fsyntax-only",
+            "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\profile source.c"
+          ],
+          "cwd": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5"
+        }
+      ],
+      "noOutputArtifacts": true
+    },
+    {
+      "compiler": "g++",
+      "executable": "C:\\msys64\\ucrt64\\bin\\g++.exe",
+      "version": "g++.exe (Rev5, Built by MSYS2 project) 16.1.0",
+      "status": "passed",
+      "driver": "gcc",
+      "profileId": "g++",
+      "dependencyState": "partial",
+      "dependencies": [
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\context.rsp",
+          "kind": "response-file",
+          "sha256": "339a3f3ca778cfb49a7f118d3dc32e7899d829bda45fb655ad8acf6d153ff35b"
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\include files\\forced.h",
+          "kind": "forced-header",
+          "sha256": "0eafd04d37a870365da4938fce2f97f3b1c00c9ddd95e078343faea3475bb4f6"
+        }
+      ],
+      "observations": [
+        {
+          "mode": "preprocess",
+          "exit": 0,
+          "args": [
+            "-DPROFILE_COUNT=4",
+            "-include",
+            "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\include files\\forced.h",
+            "-IC:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\include files",
+            "-x",
+            "c++",
+            "-E",
+            "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\profile source.c"
+          ],
+          "cwd": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5"
+        },
+        {
+          "mode": "syntax",
+          "exit": 0,
+          "args": [
+            "-DPROFILE_COUNT=4",
+            "-include",
+            "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\include files\\forced.h",
+            "-IC:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\include files",
+            "-x",
+            "c++",
+            "-fsyntax-only",
+            "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\profile source.c"
+          ],
+          "cwd": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5"
+        }
+      ],
+      "noOutputArtifacts": true
+    },
+    {
+      "compiler": "clang-cl",
+      "executable": "C:\\msys64\\ucrt64\\bin\\clang-cl.exe",
+      "version": "clang version 22.1.8 (https://github.com/msys2/MINGW-packages 6e4e79c2f86eeb534e324e583f2057dc9fd5ecab)",
+      "status": "passed",
+      "driver": "clang-cl",
+      "profileId": "clang-cl",
+      "dependencyState": "partial",
+      "dependencies": [
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\context.rsp",
+          "kind": "response-file",
+          "sha256": "d63f16bc4791959a3a435c10cf21dc839546c227c749ae20aa65d5be7c28cb38"
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\include files\\forced.h",
+          "kind": "forced-header",
+          "sha256": "0eafd04d37a870365da4938fce2f97f3b1c00c9ddd95e078343faea3475bb4f6"
+        }
+      ],
+      "observations": [
+        {
+          "mode": "preprocess",
+          "exit": 0,
+          "args": [
+            "/DPROFILE_COUNT=4",
+            "/FIC:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\include files\\forced.h",
+            "/IC:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\include files",
+            "/TC",
+            "/E",
+            "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\profile source.c"
+          ],
+          "cwd": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5"
+        },
+        {
+          "mode": "syntax",
+          "exit": 0,
+          "args": [
+            "/DPROFILE_COUNT=4",
+            "/FIC:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\include files\\forced.h",
+            "/IC:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\include files",
+            "/TC",
+            "/Zs",
+            "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\profile source.c"
+          ],
+          "cwd": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5"
+        },
+        {
+          "mode": "ast",
+          "exit": 0,
+          "args": [
+            "/DPROFILE_COUNT=4",
+            "/FIC:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\include files\\forced.h",
+            "/IC:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\include files",
+            "/TC",
+            "/Zs",
+            "/clang:-Xclang",
+            "/clang:-ast-dump=json",
+            "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5\\profile source.c"
+          ],
+          "cwd": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-build-smoke-vky5B5"
+        },
+        {
+          "mode": "compiler-facts",
+          "exit": 0
+        }
+      ],
+      "noOutputArtifacts": true
+    },
+    {
+      "compiler": "cl",
+      "status": "skipped",
+      "reason": "compiler-unavailable"
+    }
+  ]
+}

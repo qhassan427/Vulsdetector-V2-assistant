@@ -1,0 +1,15 @@
+Running Cppcheck repair host-level tests...
+Cppcheck repair host test failed: AssertionError [ERR_ASSERTION]: {"status":"warning","warnings":["Project build flags must be replayed before this fix can be approved.","Selected build configuration was not verified.","The original vulnerability property was not discharged by evidence replay."],"syntaxStatus":"skipped","syntaxMessage":"Repair replay does not cover the selected project build profile. The suggestion remains unverified.","scannerStatus":"skipped","scannerMessage":"Project build flags must be replayed before this fix can be approved.","regressionStatus":"skipped","regressionMessage":"Selected build configuration was not verified."}
++ actual - expected
+
++ 'warning'
+- 'passed'
+
+    at C:\Users\sfaiq\.codex\worktrees\recall-coverage-sol\FYP\vulsdetector-extension\vulsdetector\scripts\cppcheck_repair_host_test.cjs:115:12 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'warning',
+  expected: 'passed',
+  operator: 'strictEqual',
+  diff: 'simple'
+}

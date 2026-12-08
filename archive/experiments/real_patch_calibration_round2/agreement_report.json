@@ -1,0 +1,78 @@
+{
+  "overlap": 40,
+  "agreements": 32,
+  "raw_agreement": 0.8,
+  "expected_agreement": 0.4475,
+  "cohens_kappa": 0.6380090497737557,
+  "primary_counts": {
+    "uncertain": 26,
+    "true_positive": 10,
+    "false_positive": 4
+  },
+  "audit_counts": {
+    "uncertain": 22,
+    "true_positive": 12,
+    "false_positive": 6
+  },
+  "passes_raw_80_percent": true,
+  "passes_kappa_0_60": true,
+  "calibration_gate_passed": true,
+  "disagreements": [
+    {
+      "review_id": "cal-real-r2-005",
+      "primary": "uncertain",
+      "audit": "true_positive",
+      "primary_reason": "The destination is the fixed 1024-byte `pathName`, but the output length is governed by the caller-supplied `destFileName` format and its expansion with `pageNo`. No maximum format length or caller contract is supplied, so the packet does not establish the material output range required for a decisive bounds label.",
+      "audit_reason": "pathName is an exact 1024-byte destination, while destFileName is a caller-provided format string with no length bound before sprintf. The only validation checks for %d in one control-flow case and does not cap the resulting output. Thus the unbounded write can exceed the established destination capacity."
+    },
+    {
+      "review_id": "cal-real-r2-007",
+      "primary": "uncertain",
+      "audit": "true_positive",
+      "primary_reason": "The destination is exactly 256 bytes, and `url` and `port` are copied into it without a local length check. However, their possible lengths depend on the unavailable `json_string_value` and pool-field contracts, so the packet does not establish that the formatted output can exceed the destination.",
+      "audit_reason": "address is an exact 256-byte local array, and sprintf writes the full url, colon, port, and terminator without a bound. url and port can originate from JSON strings, and the shown checks constrain domain shape rather than total length. The packet therefore establishes an unbounded write into a fixed-capacity destination."
+    },
+    {
+      "review_id": "cal-real-r2-008",
+      "primary": "uncertain",
+      "audit": "true_positive",
+      "primary_reason": "The destination is 256 bytes and the precision passed to `sprintf` is `url_len`, but `url_len` is derived from the caller-provided URL with no maximum visible in this function. The caller contract is absent, so the packet does not establish whether `url_len` can exceed 255 and a decisive overflow label is not supported.",
+      "audit_reason": "url_address has an exact capacity of 256 bytes, while url_len is derived from the unbounded input string length or pointer difference. The precision limits reading to url_len characters but does not cap url_len to the destination capacity. Therefore sprintf can overflow url_address."
+    },
+    {
+      "review_id": "cal-real-r2-011",
+      "primary": "uncertain",
+      "audit": "true_positive",
+      "primary_reason": "The destination capacity is explicitly 256 bytes, but the formatted lengths come from `json_string_value` results or fallback pool strings. Their maximum lengths and the caller/helper contracts are not present, so the packet does not establish the output range needed to prove the claimed overflow.",
+      "audit_reason": "address is an exact 256-byte local array, while url and port can be supplied as JSON strings with no shown length limit. sprintf writes both complete strings plus punctuation and a terminator without a destination bound. This establishes the reported fixed-buffer overflow condition."
+    },
+    {
+      "review_id": "cal-real-r2-027",
+      "primary": "true_positive",
+      "audit": "uncertain",
+      "primary_reason": "num_strings is read directly from the untrusted file header and is checked only for zero before the expression 8 * num_strings is used as an allocation and read size. Large values can wrap that pre-allocation multiplication, while subsequent loops retain the original num_strings count and index the undersized buffers. The fixed code widens the multiplication and checks representability, corroborating the established CWE-190 path.",
+      "audit_reason": "The value assigned to `mo->num_strings` comes from a 32-bit file field, but the member's declared type and the target `size_t` width are not supplied. Those missing type facts determine whether `8 * mo->num_strings` is evaluated in a wrapping 32-bit type or a safe wider type, so the arithmetic claim cannot be decided under the rubric."
+    },
+    {
+      "review_id": "cal-real-r2-029",
+      "primary": "uncertain",
+      "audit": "false_positive",
+      "primary_reason": "`length` is `uint16_t`, giving a maximum mathematical expression value of 87,391, but its promoted arithmetic type depends on whether `int` can represent every `uint16_t` value. On a target with an `int` wider than 16 bits the expression cannot overflow, whereas on a 16-bit `int` target the unsigned promoted arithmetic can wrap. The target integer widths are absent, so the claimed arithmetic overflow cannot be decided.",
+      "audit_reason": "The input `length` is a `uint16_t`, so its maximum value is 65,535 and the mathematical allocation expression is at most 65,535 + 11 + 21,845 = 87,391. That bounded sum does not approach the normal allocation-size integer limit; replacing it with `RXPACKET_MAX_LEN` addresses a different receive-buffer sizing policy rather than establishing addition overflow."
+    },
+    {
+      "review_id": "cal-real-r2-031",
+      "primary": "uncertain",
+      "audit": "false_positive",
+      "primary_reason": "`length` is `uint16_t`, giving a maximum mathematical expression value of 87,391, but its promoted arithmetic type depends on whether `int` can represent every `uint16_t` value. On a target with an `int` wider than 16 bits the expression cannot overflow, whereas on a 16-bit `int` target the unsigned promoted arithmetic can wrap. The target integer widths are absent, so the claimed arithmetic overflow cannot be decided.",
+      "audit_reason": "Here too, `length` is a `uint16_t`, making the largest mathematical value of `length + 11 + length / 3` equal to 87,391. The supplied range therefore contradicts the reported addition-overflow condition on the ordinary target integer model, while the fixed constant reflects a different maximum-packet allocation decision."
+    },
+    {
+      "review_id": "cal-real-r2-038",
+      "primary": "true_positive",
+      "audit": "uncertain",
+      "primary_reason": "`url_address` has a fixed capacity of 256 bytes, while `url_len` may be the full `strlen(url_begin)` and is checked only for being positive. The `%.*s` conversion writes up to `url_len` characters plus a terminator, so an address segment of 256 or more characters exceeds this array. This establishes the exact unbounded `sprintf` destination write.",
+      "audit_reason": "The destination has an explicit 256-byte capacity and the output precision is `url_len`, but that length is derived from caller-provided `url`. Because the caller contract and maximum URL length are absent, the packet does not establish whether `url_len` can reach the overflowing range of 256 or more."
+    }
+  ]
+}

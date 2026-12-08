@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "lastSaved": "2026-09-08T14:32:13.725Z",
+  "entries": [
+    {
+      "cacheKey": "dcc91602c3001495f247cddc69bea26bd2e03259ab2fde3cc4e77304a3635028",
+      "createdAt": "2026-09-08T14:32:13.562Z",
+      "inputs": {
+        "providerEndpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "apiVersion": "v1beta",
+        "exactModelId": "gemini-3.1-flash-lite",
+        "generationSettings": {
+          "temperature": 0,
+          "maxTokens": 512
+        },
+        "ruleConfigHash": "dae3d0914f6eba15ce8654a98fce33dee89924c1cfd3cb2da1d8c340b5ee4f8c",
+        "dataModel": "LP64",
+        "validatorVersion": "1.0",
+        "sourceHash": "b886229ef7240a8d4e6e737a10c4da7994a4425bbd3228e63d832d7d6c0977f2",
+        "dependencyHash": "de7fcd072080aebe532a676f2e653415a6a20b4a7cab6758317b0f7cbb8f2aa6",
+        "promptVersion": "1.0",
+        "schemaVersion": 1,
+        "pendingPremise": "capacity of local_payload >= len",
+        "candidateCatalogHash": "12927e56af8181207801698a752883b574d27eb730bc996fa72e2a96967025db"
+      },
+      "proposal": {
+        "schemaVersion": 1,
+        "decision": "lookup",
+        "requests": [
+          {
+            "kind": "declaration",
+            "candidateId": "C1",
+            "symbol": "len",
+            "reason": "Candidate declaration for len"
+          }
+        ]
+      },
+      "disposition": "retrieved_unverified",
+      "reasons": [
+        "no call site of 'handle_network_packet' in the indexed workspace supplies 'len'"
+      ],
+      "verifiedFacts": []
+    },
+    {
+      "cacheKey": "86a9c33c2753c77ad17412e0113a4032daa7ec2bfdcfeb127792e166154301e8",
+      "createdAt": "2026-09-08T14:32:13.647Z",
+      "inputs": {
+        "providerEndpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "apiVersion": "v1beta",
+        "exactModelId": "gemini-3.1-flash-lite",
+        "generationSettings": {
+          "temperature": 0,
+          "maxTokens": 512
+        },
+        "ruleConfigHash": "dae3d0914f6eba15ce8654a98fce33dee89924c1cfd3cb2da1d8c340b5ee4f8c",
+        "dataModel": "LP64",
+        "validatorVersion": "1.0",
+        "sourceHash": "b886229ef7240a8d4e6e737a10c4da7994a4425bbd3228e63d832d7d6c0977f2",
+        "dependencyHash": "de7fcd072080aebe532a676f2e653415a6a20b4a7cab6758317b0f7cbb8f2aa6",
+        "promptVersion": "1.0",
+        "schemaVersion": 1,
+        "pendingPremise": "capacity of network_rx_buffer >= 512",
+        "candidateCatalogHash": "64a38790dd739a00d8087feb20eec5ed8fc5a355c6ddfd9eb68b3dd0ad60cf88"
+      },
+      "proposal": {
+        "schemaVersion": 1,
+        "decision": "lookup",
+        "requests": [
+          {
+            "kind": "declaration",
+            "candidateId": "C1",
+            "symbol": "network_rx_buffer",
+            "reason": "Candidate declaration for network_rx_buffer"
+          }
+        ]
+      },
+      "disposition": "fact_verified",
+      "reasons": [
+        "Exact pending premise 'capacity of network_rx_buffer >= 512' was discharged by verified repository facts (network_rx_buffer)."
+      ],
+      "verifiedFacts": [
+        {
+          "expression": "network_rx_buffer",
+          "symbol": "network_rx_buffer",
+          "byteCapacity": 1024,
+          "sizeExpression": "PACKET_MAX",
+          "evidence": "D:\\FYP\\task-evidence\\middle-pipeline\\pilot-stage1-20260908143213\\sample_pilot_buffer.c:4"
+        }
+      ]
+    },
+    {
+      "cacheKey": "28fb7599a7ead2b1a60083b9aff810e4b5b88f51d880a69f1a03bb9d195bf5a5",
+      "createdAt": "2026-09-08T14:32:13.725Z",
+      "inputs": {
+        "providerEndpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "apiVersion": "v1beta",
+        "exactModelId": "gemini-3.1-flash-lite",
+        "generationSettings": {
+          "temperature": 0,
+          "maxTokens": 512
+        },
+        "ruleConfigHash": "dae3d0914f6eba15ce8654a98fce33dee89924c1cfd3cb2da1d8c340b5ee4f8c",
+        "dataModel": "LP64",
+        "validatorVersion": "1.0",
+        "sourceHash": "b886229ef7240a8d4e6e737a10c4da7994a4425bbd3228e63d832d7d6c0977f2",
+        "dependencyHash": "de7fcd072080aebe532a676f2e653415a6a20b4a7cab6758317b0f7cbb8f2aa6",
+        "promptVersion": "1.0",
+        "schemaVersion": 1,
+        "pendingPremise": "capacity of session_token_buf >= strlen(raw_data)",
+        "candidateCatalogHash": "19720e7cab47b3ad5cb65790ca59f24847e50cc65cfda7fadeb41ef06b60f643"
+      },
+      "proposal": {
+        "schemaVersion": 1,
+        "decision": "lookup",
+        "requests": [
+          {
+            "kind": "declaration",
+            "candidateId": "C1",
+            "symbol": "session_token_buf",
+            "reason": "Candidate declaration for session_token_buf"
+          }
+        ]
+      },
+      "disposition": "fact_verified",
+      "reasons": [
+        "Exact pending premise 'capacity of session_token_buf >= strlen(raw_data)' was discharged by verified repository facts (session_token_buf)."
+      ],
+      "verifiedFacts": [
+        {
+          "expression": "session_token_buf",
+          "symbol": "session_token_buf",
+          "byteCapacity": 64,
+          "sizeExpression": "64",
+          "evidence": "D:\\FYP\\task-evidence\\middle-pipeline\\pilot-stage1-20260908143213\\sample_pilot_buffer.c:5"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+Executing prepublish script 'npm run vscode:prepublish'...
+
+> vulsdetector@0.1.0 vscode:prepublish
+> npm run package
+
+
+> vulsdetector@0.1.0 package
+> npm run check-types && npm run lint && node esbuild.js --production && node scripts/write_build_info.cjs
+
+
+> vulsdetector@0.1.0 check-types
+> tsc --noEmit
+
+src/test/persistentLiveSave.test.ts(30,1): error TS2593: Cannot find name 'suite'. Do you need to install type definitions for a test runner? Try `npm i --save-dev @types/jest` or `npm i --save-dev @types/mocha` and then add 'jest' or 'mocha' to the types field in your tsconfig.
+src/test/persistentLiveSave.test.ts(31,5): error TS2593: Cannot find name 'test'. Do you need to install type definitions for a test runner? Try `npm i --save-dev @types/jest` or `npm i --save-dev @types/mocha` and then add 'jest' or 'mocha' to the types field in your tsconfig.
+src/test/persistentLiveSave.test.ts(32,9): error TS2683: 'this' implicitly has type 'any' because it does not have a type annotation.
+src/test/reportScan.test.ts(8,1): error TS2593: Cannot find name 'suite'. Do you need to install type definitions for a test runner? Try `npm i --save-dev @types/jest` or `npm i --save-dev @types/mocha` and then add 'jest' or 'mocha' to the types field in your tsconfig.
+src/test/reportScan.test.ts(9,5): error TS2593: Cannot find name 'test'. Do you need to install type definitions for a test runner? Try `npm i --save-dev @types/jest` or `npm i --save-dev @types/mocha` and then add 'jest' or 'mocha' to the types field in your tsconfig.
+src/test/reportScan.test.ts(10,9): error TS2683: 'this' implicitly has type 'any' because it does not have a type annotation.
+[rtk] /!\ No hook installed — run `rtk init -g` for automatic token savings
+(node:28216) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ERROR  npm failed with exit code 2

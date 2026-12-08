@@ -1,0 +1,365 @@
+{
+  "ablation_notools": {
+    "control": {
+      "abstained": 18,
+      "accuracy": 0.8957,
+      "alerts": 133,
+      "alerts_using_no_tools": 133,
+      "correct": 103,
+      "coverage": 0.8647,
+      "decided": 115,
+      "error_examples": [
+        {
+          "confidence": 0.95,
+          "gold": "true_positive",
+          "reasoning": "Although strncpy() may not NUL-terminate if the source string is 7 or more bytes without a NUL, the subsequent lines explicitly write a NUL character at `*(fstr + 6) = '\\0';`, guaranteeing NUL-termination before use.",
+          "record_id": "alert-034221014749",
+          "rule": "terminatestrncpy",
+          "said": "false_positive"
+        },
+        {
+          "confidence": 0.95,
+          "gold": "true_positive",
+          "reasoning": "The code explicitly checks bounds before performing the memmove operation. It verifies that `d + l` does not exceed `decoded + INDX_INFLBUF_SIZEMAX`, preventing any out-of-bounds read or write.",
+          "record_id": "alert-1a533b17d7a4",
+          "rule": "cwe-125-memmove-unbounded",
+          "said": "false_positive"
+        },
+        {
+          "confidence": 0.9,
+          "gold": "true_positive",
+          "reasoning": "The destination buffer `session_data` is passed into _gnutls_session_pack via `psession.data`, and `psession.size` is assigned to `*session_data_size`. Although the buffer capacity itself is not explicitly checked agains",
+          "record_id": "alert-4cfdad9f2835",
+          "rule": "cwe-119-memcpy-no-bounds",
+          "said": "false_positive"
+        },
+        {
+          "confidence": 0.95,
+          "gold": "true_positive",
+          "reasoning": "The variable szExt is initialized via strcpy(szExt, &ext[1]) inside the earlier block if (ext && strlen(ext) > 1), which guards the entire flow where szExt could be reached uninitialized in this branch.",
+          "record_id": "alert-657c4024c4d4",
+          "rule": "legacyuninitvar",
+          "said": "false_positive"
+        },
+        {
+          "confidence": 0.95,
+          "gold": "true_positive",
+          "reasoning": "The flagged line 'Dwarf_Small *section_end_ptr = section_data_ptr + section_length;' occurs before the check 'if (section_data_ptr == NULL) { return DW_DLV_NO_ENTRY; }'. However, pointer arithmetic with a NULL pointer is",
+          "record_id": "alert-781d8be39e40",
+          "rule": "nullpointerarithmeticredundantcheck",
+          "said": "false_positive"
+        },
+        {
+          "confidence": 0.9,
+          "gold": "true_positive",
+          "reasoning": "The flagged line uses a C-style cast to cast the result of std::string::c_str() to an Elf_Dyn pointer in a subscript expression. While this is bad style and potentially unsafe in C++ (which the rule complains about via c",
+          "record_id": "alert-7d311a77a29d",
+          "rule": "dangeroustypecast",
+          "said": "false_positive"
+        },
+        {
+          "confidence": 0.95,
+          "gold": "true_positive",
+          "reasoning": "The output buffer is allocated with exact size `outLen = (n / 4) * 3 - padding`, and writes are controlled by the loop counter `i` advancing by 4 iterations per block, with `j` incremented at most 3 times per block match",
+          "record_id": "alert-9d3a5d0a4d43",
+          "rule": "cwe-787-unbounded-indexed-write-increment",
+          "said": "false_positive"
+        },
+        {
+          "confidence": 0.95,
+          "gold": "true_positive",
+          "reasoning": "The flagged snprintf uses `-1 + ndx` where ndx is declared as `unsigned ndx = 1 + 0;`. However, `-1 + ndx` evaluates to a signed integer (`int`), making `%d` the correct format specifier for the expression passed.",
+          "record_id": "alert-efb391fdd08a",
+          "rule": "invalidprintfargtype_sint",
+          "said": "false_positive"
+        },
+        {
+          "confidence": 0.95,
+          "gold": "true_positive",
+          "reasoning": "The variable n is assigned the return value of sscanf inside the while loop before it is ever checked. If the while loop terminates without ever executing (i.e., fgets immediately returns NULL), n would be uninitialized;",
+          "record_id": "fixed-alert-03e182fd017f",
+          "rule": "uninitvar",
+          "said": "false_positive"
+        },
+        {
+          "confidence": 0.95,
+          "gold": "true_positive",
+          "reasoning": "The pointer arithmetic 'section_data_ptr + section_length' occurs at the beginning of the function, before the check 'if (section_data_ptr == NULL)'. However, the check ensures that if 'section_data_ptr' is NULL, the fun",
+          "record_id": "fixed-alert-b8f6ac851275",
+          "rule": "nullpointerarithmeticredundantcheck",
+          "said": "false_positive"
+        }
+      ],
+      "errors": 0,
+      "mean_rounds": 1.01,
+      "mean_seconds": 7.5,
+      "missed_true_positives": 10,
+      "per_engine": {
+        "cppcheck": {
+          "accuracy": 0.8704,
+          "alerts": 63,
+          "correct": 47,
+          "coverage": 0.8571,
+          "decided": 54
+        },
+        "semgrep": {
+          "accuracy": 0.918,
+          "alerts": 70,
+          "correct": 56,
+          "coverage": 0.8714,
+          "decided": 61
+        }
+      },
+      "round_budget_exhausted": 1,
+      "scored": 115,
+      "spurious_true_positives": 2,
+      "tool_usage": {},
+      "verdicts": {
+        "abstain": 18,
+        "false_positive": 61,
+        "true_positive": 54
+      },
+      "vs_phase1": {
+        "coverage_gain_x": 38.3,
+        "phase1_accuracy": 1.0,
+        "phase1_coverage": 0.0226,
+        "phase1_decided": 3,
+        "phase2_accuracy": 0.8957,
+        "phase2_coverage": 0.8647,
+        "phase2_decided": 115
+      }
+    },
+    "models": {
+      "gemini-3.5-flash-lite | fallback openai/gpt-oss-120b": 243
+    },
+    "rows": 243,
+    "target": {
+      "abstain_reasons": {
+        "The allocation and declaration details of `i_shdrp` showing its buffer capacity.": 1,
+        "The allocation size of the destination buffer pdx and the value/definition of l_data_size.": 1,
+        "The definition and capacity of `p->data` within `struct device`.": 1,
+        "The full definition of opexe_5 including the switch case containing the sprintf call and t": 1,
+        "The size and capacity of the buffer `descriptor->msg`.": 1,
+        "The size of sc->strbuff and the length/bounds of strings stored in charnames.": 1,
+        "The total allocated length or capacity of the source buffer (nd6_opt_llao) and whether it ": 1,
+        "the allocated capacity of the destination buffer `vm->top_frame->local` and the source buf": 1,
+        "the allocated size and capacity of the buffer p_resolutions[compno]": 1,
+        "the size and type definition of sc->strbuff": 2
+      },
+      "abstained": 44,
+      "alerts": 110,
+      "alerts_using_no_tools": 110,
+      "confidence_mean": 0.943,
+      "coverage": 0.6,
+      "decided": 66,
+      "errors": 0,
+      "mean_rounds": 1.0,
+      "mean_seconds": 6.7,
+      "round_budget_exhausted": 0,
+      "tool_usage": {},
+      "verdicts": {
+        "abstain": 44,
+        "false_positive": 53,
+        "true_positive": 13
+      },
+      "vs_phase1": {
+        "phase1_coverage": 0.0727,
+        "phase1_decided": 8,
+        "phase2_coverage": 0.6,
+        "phase2_decided": 66
+      }
+    }
+  },
+  "gemini_primary": {
+    "control": {
+      "abstained": 9,
+      "accuracy": 0.879,
+      "alerts": 133,
+      "alerts_using_no_tools": 41,
+      "correct": 109,
+      "coverage": 0.9323,
+      "decided": 124,
+      "error_examples": [
+        {
+          "confidence": 1.0,
+          "gold": "true_positive",
+          "reasoning": "Although strncpy() does not guarantee null-termination if the source has 7 or more characters, the subsequent line immediately does `strcpy(fstr + strlen(fstr), \"000000\");` and then `*(fstr + 6) = '\\0';`, ensuring that f",
+          "record_id": "alert-034221014749",
+          "rule": "terminatestrncpy",
+          "said": "false_positive"
+        },
+        {
+          "confidence": 1.0,
+          "gold": "true_positive",
+          "reasoning": "The code explicitly bounds-checks the destination pointer and length against 'decoded + INDX_INFLBUF_SIZEMAX' (where INDX_INFLBUF_SIZEMAX is 500) before calling memmove, preventing any out-of-bounds read or write.",
+          "record_id": "alert-1a533b17d7a4",
+          "rule": "cwe-125-memmove-unbounded",
+          "said": "false_positive"
+        },
+        {
+          "confidence": 0.8,
+          "gold": "true_positive",
+          "reasoning": "The memmove length is determined by len = strlen(s+n), copying exactly the remaining bytes plus the null terminator (len + 1) into s, which safely fits within the allocated null-terminated string buffer tracked by str->u",
+          "record_id": "alert-405c0143d476",
+          "rule": "cwe-125-memmove-unbounded",
+          "said": "false_positive"
+        },
+        {
+          "confidence": 1.0,
+          "gold": "true_positive",
+          "reasoning": "The variable szExt is always initialized via strcpy(szExt, &ext[1]) whenever ext is non-NULL before it is used in any comparison like strcmp(szExt, ...). If ext is NULL, the check `if (ext && !strcmp(szExt, \"cmp\"))` shor",
+          "record_id": "alert-657c4024c4d4",
+          "rule": "legacyuninitvar",
+          "said": "false_positive"
+        },
+        {
+          "confidence": 0.95,
+          "gold": "true_positive",
+          "reasoning": "The function checks if section_data_ptr == NULL and returns DW_DLV_NO_ENTRY if it is, protecting the subsequent pointer arithmetic on line 20 where section_end_ptr is calculated. Therefore, the condition section_data_ptr",
+          "record_id": "alert-781d8be39e40",
+          "rule": "nullpointerarithmeticredundantcheck",
+          "said": "false_positive"
+        },
+        {
+          "confidence": 1.0,
+          "gold": "true_positive",
+          "reasoning": "The pointer `copy` is allocated once at the beginning of the function via `dupstr(arg)` and freed only once upon normal completion (or once in an error branch). There is no double free of `copy` because control flow can ",
+          "record_id": "alert-8a98998a4b2f",
+          "rule": "cwe-415-double-free",
+          "said": "false_positive"
+        },
+        {
+          "confidence": 1.0,
+          "gold": "true_positive",
+          "reasoning": "The output buffer size `outLen` is precisely calculated as `(n / 4) * 3 - padding`. The loop writes at most `outLen` bytes into `out`, and subsequent writes are protected by explicit `j < outLen` checks, ensuring no out-",
+          "record_id": "alert-9d3a5d0a4d43",
+          "rule": "cwe-787-unbounded-indexed-write-increment",
+          "said": "false_positive"
+        },
+        {
+          "confidence": 0.95,
+          "gold": "true_positive",
+          "reasoning": "The loop condition is 'do { ... } while (comma != NULL);', which guarantees that when the loop finishes normally via the while condition, 'comma' is not NULL. At the flagged line 'entry = comma + 1;', 'comma' has already",
+          "record_id": "alert-ba5283dab0bc",
+          "rule": "nullpointerarithmeticredundantcheck",
+          "said": "false_positive"
+        },
+        {
+          "confidence": 1.0,
+          "gold": "true_positive",
+          "reasoning": "The code explicitly checks if `_obj->HANDSEED` is NULL right before allocating it with `calloc` (lines 3110-3112 in the function context), ensuring that `calloc()` is only called and dereferenced when it is known to be n",
+          "record_id": "alert-ed981483239f",
+          "rule": "cwe-476-calloc-no-null-check",
+          "said": "false_positive"
+        },
+        {
+          "confidence": 1.0,
+          "gold": "true_positive",
+          "reasoning": "The flagged snprintf format string uses '%d' with '-1 + ndx', where ndx is declared as 'unsigned ndx = 1+ 0;'. However, '-1 + ndx' yields a signed integer expression because of the constant '-1', so the argument type mat",
+          "record_id": "alert-efb391fdd08a",
+          "rule": "invalidprintfargtype_sint",
+          "said": "false_positive"
+        }
+      ],
+      "errors": 0,
+      "mean_rounds": 3.16,
+      "mean_seconds": 40.5,
+      "missed_true_positives": 13,
+      "per_engine": {
+        "cppcheck": {
+          "accuracy": 0.8571,
+          "alerts": 63,
+          "correct": 48,
+          "coverage": 0.8889,
+          "decided": 56
+        },
+        "semgrep": {
+          "accuracy": 0.8971,
+          "alerts": 70,
+          "correct": 61,
+          "coverage": 0.9714,
+          "decided": 68
+        }
+      },
+      "round_budget_exhausted": 6,
+      "scored": 124,
+      "spurious_true_positives": 2,
+      "tool_usage": {
+        "find_callers": 4,
+        "open_file": 1,
+        "read_source": 106,
+        "resolve_capacity": 4,
+        "resolve_declaration": 21,
+        "resolve_function_definition": 1,
+        "resolve_macro": 9,
+        "resolve_type_definition": 11,
+        "trace_pointer": 1
+      },
+      "verdicts": {
+        "abstain": 9,
+        "false_positive": 68,
+        "true_positive": 56
+      },
+      "vs_phase1": {
+        "coverage_gain_x": 41.3,
+        "phase1_accuracy": 1.0,
+        "phase1_coverage": 0.0226,
+        "phase1_decided": 3,
+        "phase2_accuracy": 0.879,
+        "phase2_coverage": 0.9323,
+        "phase2_decided": 124
+      }
+    },
+    "models": {
+      "gemini-3.5-flash-lite | fallback openai/gpt-oss-120b": 229,
+      "openai/gpt-oss-120b | fallback gemini-3.5-flash-lite": 14
+    },
+    "rows": 243,
+    "target": {
+      "abstain_reasons": {
+        "Allocation size and capacity of the buffer mp passed to process_command_opts.": 1,
+        "Source lines containing the flagged realloc call.": 1,
+        "The numeric value of PATH_MAX / _MAX_PATH": 1,
+        "declaration and capacity of 'prefix'": 1,
+        "definition of struct name_path with fields elem and elem_len": 1,
+        "definition of struct rad_attr_t and its fields": 1,
+        "size of struct iovec": 1,
+        "the size (capacity) of the buffer pointed to by nd6_opt_llao": 1,
+        "unresolved within round budget": 7,
+        "unstated": 2
+      },
+      "abstained": 18,
+      "alerts": 110,
+      "alerts_using_no_tools": 9,
+      "confidence_mean": 0.934,
+      "coverage": 0.8364,
+      "decided": 92,
+      "errors": 0,
+      "mean_rounds": 4.35,
+      "mean_seconds": 50.1,
+      "round_budget_exhausted": 7,
+      "tool_usage": {
+        "find_callers": 9,
+        "open_file": 2,
+        "read_source": 73,
+        "resolve_capacity": 9,
+        "resolve_declaration": 35,
+        "resolve_function_definition": 15,
+        "resolve_macro": 52,
+        "resolve_type_definition": 19,
+        "trace_pointer": 1
+      },
+      "verdicts": {
+        "abstain": 18,
+        "false_positive": 70,
+        "true_positive": 22
+      },
+      "vs_phase1": {
+        "phase1_coverage": 0.0727,
+        "phase1_decided": 8,
+        "phase2_coverage": 0.8364,
+        "phase2_decided": 92
+      }
+    }
+  }
+}

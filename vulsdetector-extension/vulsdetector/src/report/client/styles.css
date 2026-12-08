@@ -1,0 +1,1120 @@
+@import "../coverage.css";
+/**
+ * Report panel stylesheet.
+ *
+ * Bundled by esbuild to `dist/reportClient.css`; it is NOT served from `src/`,
+ * which `.vscodeignore` strips from the packaged VSIX.
+ *
+ * Two things here are load-bearing rather than cosmetic:
+ *   1. `#root` is the scroll container. `main.ts` reads `root.clientHeight` and
+ *      `root.scrollTop` to size the virtual window, and both are meaningless
+ *      unless this element has a bounded height and scrolls.
+ *   2. A collapsed card is held to roughly `ROW_HEIGHT` (40px) -- one line, with
+ *      every field ellipsised rather than wrapping -- so the windowing maths
+ *      stays honest. Only an expanded card is allowed to grow.
+ */
+
+:root {
+    --vd-border: var(--vscode-panel-border, rgba(128, 128, 128, 0.35));
+    --vd-muted: var(--vscode-descriptionForeground, #999);
+    --vd-unsafe: var(--vscode-errorForeground, #f14c4c);
+    --vd-safe: var(--vscode-charts-green, #89d185);
+    --vd-undecided: var(--vscode-charts-yellow, #cca700);
+}
+
+html,
+body {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--vscode-font-family, system-ui, sans-serif);
+    font-size: var(--vscode-font-size, 13px);
+    color: var(--vscode-foreground, #ccc);
+    background: var(--vscode-editor-background, #1e1e1e);
+}
+
+/* The scroll container the virtual list measures. */
+#root {
+    width: 100%;
+    max-width: 100%;
+    flex: 1;
+    min-height: 0;
+    box-sizing: border-box;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+#provider-controls {
+    flex: 0 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--vd-border);
+}
+
+#provider-controls[hidden] { display: none; }
+#explainer-provider {
+    font: inherit;
+    color: var(--vscode-dropdown-foreground, inherit);
+    background: var(--vscode-dropdown-background, #333);
+    border: 1px solid var(--vscode-dropdown-border, var(--vd-border));
+    border-radius: 3px;
+    padding: 4px 8px;
+    max-width: 100%;
+}
+#explainer-provider:focus-visible { outline: 1px solid var(--vscode-focusBorder, #007fd4); }
+#provider-status { color: var(--vd-muted); overflow-wrap: anywhere; }
+#provider-status.provider-error { color: var(--vd-unsafe); }
+
+code, pre {
+    font-family: var(--vscode-editor-font-family, monospace);
+}
+
+button {
+    font-family: inherit;
+    font-size: inherit;
+    color: var(--vscode-button-secondaryForeground, inherit);
+    background: var(--vscode-button-secondaryBackground, transparent);
+    border: 1px solid var(--vd-border);
+    border-radius: 3px;
+    padding: 2px 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: var(--vscode-button-secondaryHoverBackground, rgba(128, 128, 128, 0.2));
+}
+
+button:focus-visible {
+    outline: 1px solid var(--vscode-focusBorder, #007fd4);
+    outline-offset: 1px;
+}
+
+/* ---------------------------------------------------------------- overview */
+
+.overview {
+    width: 100%;
+    padding: 16px 20px 32px;
+    max-width: 900px;
+    box-sizing: border-box;
+}
+
+.overview-toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
+.overview h1 {
+    font-size: 1.4em;
+    font-weight: 600;
+    margin: 0 0 4px;
+}
+
+.overview-line,
+.scanner-line {
+    margin: 0 0 16px;
+    color: var(--vd-muted);
+}
+
+.doors {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.door {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    min-width: 150px;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 12px 16px;
+    text-align: left;
+}
+
+.door-count {
+    font-size: 1.8em;
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+.door-label {
+    font-weight: 600;
+}
+
+.door-hint {
+    color: var(--vd-muted);
+    font-size: 0.9em;
+}
+
+.coverage-banner {
+    border: 1px solid var(--vd-undecided);
+    border-radius: 4px;
+    padding: 10px 14px;
+    margin-bottom: 20px;
+}
+
+.coverage-banner p {
+    margin: 4px 0 8px;
+    color: var(--vd-muted);
+}
+
+.coverage-files {
+    list-style: none;
+    margin: 10px 0 0;
+    padding: 0;
+    max-height: 40vh;
+    overflow-y: auto;
+    border-top: 1px solid var(--vd-border);
+}
+
+.coverage-files li {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 3px 0;
+    border-bottom: 1px solid var(--vd-border);
+}
+
+.cov-severity {
+    flex: 0 0 auto;
+    font-size: 0.85em;
+    text-transform: uppercase;
+    color: var(--vd-undecided);
+}
+
+.cov-total {
+    color: var(--vd-unsafe);
+}
+
+.cov-reason {
+    color: var(--vd-muted);
+}
+
+.undecided-reasons h2 {
+    font-size: 1.05em;
+    font-weight: 600;
+    margin: 0 0 8px;
+}
+
+.undecided-reasons ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.undecided-reasons li {
+    margin-bottom: 4px;
+}
+
+.facet {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+    padding: 5px 10px;
+}
+
+.facet-count {
+    flex: 0 0 4em;
+    font-weight: 600;
+    text-align: right;
+}
+
+.facet-text {
+    flex: 1 1 auto;
+}
+
+.gap-groups {
+    list-style: none;
+    margin: 2px 0 6px;
+    padding: 0 0 0 4.5em;
+}
+
+.gap-group {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 2px 0;
+    color: var(--vd-muted);
+}
+
+.gap-count {
+    flex: 0 0 auto;
+    font-weight: 600;
+}
+
+/* --- multi-scanner breakdown & cwe cloud --- */
+
+.engine-section,
+.cwe-section {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--vd-border);
+}
+
+.engine-section h2,
+.cwe-section h2 {
+    font-size: 1.05em;
+    font-weight: 600;
+    margin: 0 0 12px;
+}
+
+.engine-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.engine-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--vd-border);
+    background: var(--vscode-editorWidget-background, rgba(255, 255, 255, 0.04));
+    color: var(--vscode-foreground, #cccccc);
+    cursor: pointer;
+    font-size: 0.9em;
+    font-family: inherit;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.engine-pill:hover {
+    background: var(--vscode-list-hoverBackground, rgba(255, 255, 255, 0.08));
+    border-color: var(--vscode-focusBorder, #007acc);
+}
+
+.engine-icon {
+    font-size: 1.1em;
+    line-height: 1;
+}
+
+.engine-name {
+    font-weight: 600;
+}
+
+.engine-status {
+    font-size: 0.85em;
+    padding: 2px 8px;
+    border-radius: 12px;
+}
+
+.engine-status.status-active {
+    background: var(--vscode-badge-background, #007acc);
+    color: var(--vscode-badge-foreground, #ffffff);
+}
+
+.engine-status.status-disabled {
+    background: transparent;
+    color: var(--vd-muted);
+    font-style: italic;
+    opacity: 0.7;
+}
+
+.cwe-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.cwe-tag {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    border: 1px solid var(--vd-border);
+    background: var(--vscode-editorWidget-background, rgba(255, 255, 255, 0.04));
+    color: var(--vscode-foreground, #cccccc);
+    cursor: pointer;
+    font-size: 0.85em;
+    font-family: inherit;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.cwe-tag:hover {
+    background: var(--vscode-list-hoverBackground, rgba(255, 255, 255, 0.08));
+    border-color: var(--vscode-focusBorder, #007acc);
+}
+
+.cwe-name {
+    font-family: var(--vscode-editor-font-family, monospace);
+    font-weight: 500;
+}
+
+.cwe-badge {
+    background: var(--vscode-badge-background, #3a3d41);
+    color: var(--vscode-badge-foreground, #ffffff);
+    font-size: 0.8em;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 8px;
+}
+
+.cwe-tooltip {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 280px;
+    background: var(--vscode-editorHoverWidget-background, #252526);
+    color: var(--vscode-editorHoverWidget-foreground, #cccccc);
+    border: 1px solid var(--vscode-editorHoverWidget-border, #454545);
+    border-radius: 5px;
+    padding: 8px 10px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+    z-index: 1000;
+    pointer-events: none;
+    text-align: left;
+    font-size: 0.88em;
+    line-height: 1.35;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.cwe-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 5px;
+    border-style: solid;
+    border-color: var(--vscode-editorHoverWidget-border, #454545) transparent transparent transparent;
+}
+
+.cwe-tag:hover .cwe-tooltip,
+.cwe-tag:focus-visible .cwe-tooltip {
+    display: flex;
+}
+
+.cwe-tooltip-title {
+    font-weight: 600;
+    color: var(--vscode-foreground, #ffffff);
+    font-size: 1em;
+}
+
+.cwe-tooltip-desc {
+    color: var(--vscode-descriptionForeground, #aaaaaa);
+    font-weight: 400;
+}
+
+.cwe-tooltip-action {
+    font-size: 0.8em;
+    color: var(--vscode-textLink-foreground, #3794ff);
+    margin-top: 3px;
+    font-weight: 500;
+}
+
+/* ---------------------------------------------------------------- worklist */
+
+.worklist {
+    display: block;
+}
+
+.worklist-nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    background: var(--vscode-editor-background, #1e1e1e);
+    border-bottom: 1px solid var(--vd-border);
+}
+
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--vscode-button-background, #0e639c);
+    color: var(--vscode-button-foreground, #ffffff);
+    border: 1px solid var(--vscode-button-border, transparent);
+    border-radius: 3px;
+    padding: 4px 10px;
+    font-size: var(--vscode-font-size, 13px);
+    font-family: inherit;
+    cursor: pointer;
+    line-height: 1.2;
+}
+
+.btn-back:hover {
+    background: var(--vscode-button-hoverBackground, #1177bb);
+}
+
+.btn-back:active {
+    opacity: 0.85;
+}
+
+.btn-back:focus-visible {
+    outline: 1px solid var(--vscode-focusBorder, #007fd4);
+    outline-offset: 1px;
+}
+
+/* Height is written by main.ts through the CSSOM; the CSP bars a style attr. */
+.spacer {
+    width: 100%;
+    flex: none;
+}
+.no-results {
+    padding: 24px 20px;
+    color: var(--vd-muted);
+}
+
+/*
+ * One row, one line. Everything ellipsises rather than wrapping so the rendered
+ * height matches the 40px the virtual window assumes.
+ */
+.card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 4px;
+    min-height: 40px;
+    box-sizing: border-box;
+    padding: 4px 12px;
+    border-bottom: 1px solid var(--vd-border);
+}
+
+.card:hover {
+    background: var(--vscode-list-hoverBackground, rgba(128, 128, 128, 0.1));
+}
+
+.card > header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 0 0 auto;
+    max-width: 55%;
+    min-width: 0;
+}
+
+.card-where,
+.card-cwe {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.card-cwe {
+    color: var(--vd-muted);
+}
+
+.card-risk {
+    flex: 0 0 auto;
+    font-weight: 600;
+    color: var(--vscode-charts-orange, var(--vd-undecided));
+    white-space: nowrap;
+    font-size: 0.9em;
+}
+
+.card-headline,
+.card-why {
+    flex: 1 1 10rem;
+    min-width: 0;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.card-why {
+    color: var(--vd-muted);
+}
+
+.card-expand {
+    flex: 0 0 auto;
+}
+
+.pill {
+    flex: 0 0 auto;
+    padding: 1px 8px;
+    border-radius: 9px;
+    font-size: 0.85em;
+    white-space: nowrap;
+    border: 1px solid currentColor;
+}
+
+.pill-proved-unsafe {
+    color: var(--vd-unsafe);
+}
+
+.pill-proved-safe {
+    color: var(--vd-safe);
+}
+
+.pill-undecided {
+    color: var(--vd-undecided);
+}
+
+.pill-not-analysed {
+    color: var(--vd-muted);
+}
+
+/* Layers 2 and 3, injected below layer 1 by main.ts once a detail arrives. */
+.card-detail {
+    flex: 0 0 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 6px 0 8px;
+    padding: 8px 12px;
+    border-left: 2px solid var(--vd-border);
+    background: var(--vscode-textBlockQuote-background, rgba(128, 128, 128, 0.08));
+}
+
+.card-detail h4 {
+    margin: 0 0 6px;
+    font-size: 1em;
+}
+
+.card-detail .evidence-intro {
+    margin: 0 0 10px;
+    line-height: 1.4;
+}
+
+.card-detail .evidence-group {
+    margin: 10px 0;
+    padding: 8px 10px;
+    border: 1px solid var(--vd-border);
+    border-left: 3px solid var(--vd-border);
+    border-radius: 3px;
+    background: var(--vscode-editorWidget-background, rgba(255, 255, 255, 0.025));
+}
+
+.card-detail .evidence-group h5,
+.card-detail .source-heading {
+    margin: 0 0 4px;
+    font-size: 0.95em;
+}
+
+.card-detail .evidence-group-supporting {
+    border-left-color: var(--vscode-textLink-foreground, #3794ff);
+}
+
+.card-detail .evidence-group-refuting {
+    border-left-color: var(--vd-safe);
+}
+
+.card-detail .evidence-group-inconclusive {
+    border-left-color: var(--vd-undecided);
+}
+
+.card-detail .evidence-group-unavailable,
+.card-detail .evidence-group-other {
+    border-left-color: var(--vd-muted);
+}
+
+.card-detail .evidence-group-note {
+    margin: 0 0 6px;
+    color: var(--vd-muted);
+    font-size: 0.9em;
+    line-height: 1.35;
+}
+
+.card-detail .evidence-group ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.card-detail .evidence-item {
+    margin: 5px 0 0;
+    padding: 5px 7px;
+    border-top: 1px solid var(--vd-border);
+}
+
+.card-detail .evidence-item-primary {
+    border-left: 2px solid var(--vscode-textLink-foreground, #3794ff);
+    padding-left: 8px;
+}
+
+.card-detail .evidence-item-source {
+    color: var(--vd-muted);
+    font-size: 0.82em;
+    font-weight: 600;
+}
+
+.card-detail .evidence-item-text {
+    margin: 2px 0;
+    line-height: 1.4;
+}
+
+.card-detail .evidence-item-primary .evidence-item-text {
+    font-weight: 600;
+}
+
+.card-detail .evidence-item-location {
+    margin-top: 3px;
+    color: var(--vd-muted);
+    font-size: 0.85em;
+}
+
+.card-detail .evidence-empty {
+    margin: 0 0 10px;
+    color: var(--vd-muted);
+}
+
+.card-detail .source-heading {
+    margin-top: 12px;
+}
+
+.card-detail .source {
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 8px;
+    max-height: 40vh;
+    overflow: auto;
+    white-space: pre;
+    background: var(--vscode-textCodeBlock-background, rgba(128, 128, 128, 0.12));
+}
+
+.card-detail .technical div {
+    padding: 1px 0;
+}
+
+.card-detail .evidence-ledger {
+    margin-top: 10px;
+    border-top: 1px solid var(--vd-border);
+    padding-top: 8px;
+}
+
+.card-detail .evidence-ledger > summary {
+    cursor: pointer;
+    color: var(--vscode-textLink-foreground, var(--vscode-foreground, #ccc));
+}
+
+.card-detail .evidence-ledger > summary:focus-visible {
+    outline: 1px solid var(--vscode-focusBorder, #007fd4);
+    outline-offset: 2px;
+}
+
+.card-detail .evidence-ledger ol {
+    margin: 6px 0 0;
+    padding-left: 20px;
+}
+
+.card-detail .evidence-ledger li {
+    margin: 7px 0;
+}
+
+.card-detail .ledger-metadata {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 10px;
+    color: var(--vd-muted);
+    font-size: 0.9em;
+}
+
+.card-detail .tk {
+    color: var(--vd-muted);
+}
+
+.card-detail .analyzer-path {
+    margin: 0 0 8px;
+}
+.card-detail .path-explanation {
+    margin: 4px 0;
+    color: var(--vd-muted);
+    font-size: 0.9em;
+}
+.card-detail .analyzer-path ol {
+    margin: 4px 0 0;
+    padding-left: 18px;
+}
+.card-detail .analyzer-path li {
+    padding: 1px 0;
+}
+.path-role {
+    display: inline-block;
+    padding: 0 6px;
+    border-radius: 9px;
+    font-size: 0.75em;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border: 1px solid var(--vd-border);
+    color: var(--vd-muted);
+}
+.path-role-source { color: var(--vd-safe); }
+.path-role-sink { color: var(--vd-unsafe); }
+
+.card-detail .card-explanation,
+.card-detail .card-actions-initial {
+    margin: 8px 0;
+}
+
+.card-action-bar,
+.card-actions-initial {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+}
+
+.card-action-bar .btn-action,
+.card-actions-initial .btn-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 0.9em;
+    cursor: pointer;
+}
+
+.card-action-bar .btn-explain,
+.card-actions-initial .btn-explain {
+    background: var(--vscode-button-background, #0e639c);
+    color: var(--vscode-button-foreground, #ffffff);
+    border: 1px solid var(--vscode-button-border, transparent);
+}
+
+.card-action-bar .btn-explain:hover:not(:disabled),
+.card-actions-initial .btn-explain:hover:not(:disabled) {
+    background: var(--vscode-button-hoverBackground, #1177bb);
+}
+
+.card-action-bar .btn-deep,
+.card-actions-initial .btn-deep {
+    border: 1px solid var(--vd-border);
+    background: var(--vscode-button-secondaryBackground, rgba(128, 128, 128, 0.15));
+    color: var(--vscode-button-secondaryForeground, #cccccc);
+}
+
+.card-action-bar .btn-deep:hover:not(:disabled),
+.card-actions-initial .btn-deep:hover:not(:disabled) {
+    background: var(--vscode-button-secondaryHoverBackground, rgba(128, 128, 128, 0.25));
+}
+
+.card-action-bar .btn-action:disabled,
+.card-actions-initial .btn-action:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.clickable {
+    cursor: pointer;
+    text-decoration: underline dotted;
+    text-underline-offset: 2px;
+}
+
+.clickable:hover {
+    text-decoration: underline solid;
+    color: var(--vscode-textLink-activeForeground, #3794ff);
+}
+
+.card-condition {
+    margin: 6px 0 10px;
+    padding: 8px 12px;
+    background: var(--vscode-editorWidget-background, rgba(255, 255, 255, 0.04));
+    border: 1px solid var(--vscode-charts-yellow, #cca700);
+    border-left: 3px solid var(--vscode-charts-yellow, #cca700);
+    border-radius: 4px;
+}
+
+.condition-badge-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.condition-pill {
+    padding: 1px 8px;
+    border-radius: 9px;
+    font-size: 0.75em;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    background: var(--vscode-charts-yellow, #cca700);
+    color: #000000;
+}
+
+.condition-if-true {
+    font-size: 0.85em;
+    color: var(--vd-muted);
+}
+
+.condition-question {
+    font-size: 0.95em;
+    line-height: 1.4;
+    margin: 4px 0;
+}
+
+.condition-observed {
+    font-size: 0.85em;
+    color: var(--vd-muted);
+    margin-top: 4px;
+}
+
+.card-detail .explanation-summary {
+    margin: 6px 0;
+    line-height: 1.4;
+}
+
+.card-detail .remediation-block {
+    margin: 8px 0;
+}
+
+.card-detail .remediation-block h5 {
+    margin: 0 0 4px;
+    font-size: 0.9em;
+    color: var(--vd-muted);
+}
+
+.card-detail .remediation-code {
+    max-width: 100%;
+    margin: 0;
+    padding: 8px;
+    max-height: 35vh;
+    overflow: auto;
+    white-space: pre;
+    background: var(--vscode-textCodeBlock-background, rgba(128, 128, 128, 0.12));
+    border: 1px solid var(--vd-border);
+    border-radius: 3px;
+}
+
+.card-detail .explanation-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 6px 0;
+    font-size: 0.85em;
+    color: var(--vd-muted);
+}
+
+.card-detail .explanation-verification {
+    margin: 6px 0;
+    font-size: 0.9em;
+}
+
+.card-detail .explanation-verification-passed {
+    color: var(--vscode-testing-iconPassed, var(--vscode-charts-green));
+}
+
+.card-detail .explanation-verification-warning {
+    color: var(--vscode-editorWarning-foreground, var(--vscode-errorForeground));
+}
+
+.cluster-group {
+    border-bottom: 1px solid var(--vd-border);
+}
+
+.cluster-group > summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+    box-sizing: border-box;
+    padding: 4px 12px;
+    cursor: pointer;
+}
+
+.cluster-group > summary:hover {
+    background: var(--vscode-list-hoverBackground, rgba(128, 128, 128, 0.1));
+}
+
+.cg-count {
+    flex: 0 0 auto;
+    font-weight: 600;
+    color: var(--vd-muted);
+}
+
+.cg-title {
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cg-title small {
+    color: var(--vd-muted);
+    margin-left: 6px;
+}
+
+.cg-body {
+    min-width: 0;
+    box-sizing: border-box;
+    border-top: 1px solid var(--vd-border);
+    padding-left: 12px;
+}
+
+/* Keep expanded evidence readable when the report editor is placed in a narrow
+   group. The source block wraps only at that size; wider panels retain the
+   horizontal, character-aligned code view. */
+@media (max-width: 520px) {
+    .overview {
+        padding: 12px;
+    }
+
+    .door {
+        min-width: min(150px, 100%);
+        box-sizing: border-box;
+    }
+
+    .card {
+        padding-inline: 8px;
+    }
+
+    .card > header {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+
+    .card-headline,
+    .card-why {
+        flex-basis: calc(100% - 2rem);
+    }
+
+    .card-detail {
+        padding: 8px;
+    }
+
+    .card-detail .source {
+        overflow-x: hidden;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+    .gap-groups {
+        padding-left: 1rem;
+    }
+}
+
+/* Facet section headers mark the point where the worklist crosses from one
+   facet into the next -- question first, collapsed last. */
+.facet-section {
+    margin: 14px 0 4px;
+    padding: 0 12px;
+    font-size: 0.85em;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--vd-muted);
+}
+
+.facet-collapsed {
+    border-bottom: 1px solid var(--vd-border);
+}
+
+.facet-collapsed > summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+    box-sizing: border-box;
+    padding: 4px 12px;
+    cursor: pointer;
+    color: var(--vd-muted);
+}
+
+.facet-collapsed > summary:hover {
+    background: var(--vscode-list-hoverBackground, rgba(128, 128, 128, 0.1));
+}
+
+/* Extra abstention bands present in a mixed cluster, beyond its own primary one. */
+.band-chip {
+    flex: 0 0 auto;
+    padding: 1px 8px;
+    border-radius: 9px;
+    font-size: 0.8em;
+    color: var(--vd-muted);
+    border: 1px solid var(--vd-border);
+    white-space: nowrap;
+}
+
+/* Keep the identifying tail readable in a narrow report group. */
+.card > header { max-width: 100%; flex-wrap: wrap; }
+.card-where { display: inline-flex; min-width: 0; max-width: 100%; flex-shrink: 0; }
+.location-directory { overflow: hidden; text-overflow: ellipsis; max-width: 8rem; }
+.location-tail { flex-shrink: 0; white-space: nowrap; }
+.worklist-nav { flex-wrap: wrap; gap: 10px; }
+.filter-context { margin: 0; font-size: 1em; }
+.status-failed { color: var(--vscode-errorForeground, #f48771); font-weight: bold; }
+
+.card-evidence { width: 100%; min-width: 0; }
+
+.worklist-filter-bar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--vd-border);
+    background: var(--vscode-editor-background, #1e1e1e);
+}
+.worklist-search-label, .worklist-select-label { color: var(--vd-muted); font-size: .85em; }
+#worklist-search, #worklist-group {
+    min-height: 28px;
+    box-sizing: border-box;
+    color: var(--vscode-input-foreground, var(--vscode-foreground, #ccc));
+    background: var(--vscode-input-background, #333);
+    border: 1px solid var(--vscode-input-border, var(--vd-border));
+    border-radius: 3px;
+    padding: 3px 7px;
+    font: inherit;
+}
+#worklist-search { flex: 1 1 18rem; min-width: 12rem; }
+.proof-filter-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.filter-chip { border-radius: 14px; padding: 3px 8px; font-size: .86em; }
+.filter-chip.selected { outline: 2px solid var(--vscode-focusBorder); outline-offset: 1px; font-weight: 700; }
+.diff-only-control { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+.untouched-violation-banner, .untouched-violation-label {
+    border: 1px solid var(--vscode-errorForeground, #f48771);
+    border-radius: 4px;
+    color: var(--vscode-errorForeground, #f48771);
+    font-weight: 700;
+}
+.untouched-violation-banner { margin: 8px 12px; padding: 6px 10px; }
+.untouched-violation-label { display: inline-block; padding: 2px 6px; font-size: .82em; }
+.worklist-group-title { margin: 14px 12px 5px; padding-bottom: 4px; border-bottom: 1px solid var(--vd-border); font-size: .95em; }
+
+@media (max-width: 720px) {
+    .worklist-filter-bar { align-items: stretch; }
+    #worklist-search { flex-basis: 100%; }
+    .proof-filter-chips { flex-basis: 100%; }
+}
+
+/* Keep status text readable against light report backgrounds. */
+body.vscode-light { --vd-safe: #136b39; --vd-undecided: #805b00; }
+body.vscode-light .coverage-stat .stat-val { color: var(--vscode-foreground); }
+body.vscode-light .coverage-stat .stat-failed { color: var(--vscode-errorForeground); }
+
+.ask-vulsdetector-fab {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 1000;
+    background: var(--vscode-button-background, #0e639c);
+    color: var(--vscode-button-foreground, #ffffff);
+    border: 1px solid var(--vscode-widget-border, rgba(128, 128, 128, 0.3));
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+}
+.ask-vulsdetector-fab:hover {
+    background: var(--vscode-button-hoverBackground, #1177bb);
+}

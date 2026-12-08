@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "frozen_before_benchmark": true,
+  "limits": {
+    "push_to_running_seconds_max": 120,
+    "cold_start_to_warmed_seconds_max": 600,
+    "warm_tokens_per_second_min": 10,
+    "model_call_seconds_max": 120,
+    "explain_action_seconds_max": 300,
+    "cold_start_plus_first_explain_seconds_max": 900,
+    "shutdown_processes_seconds_max": 30,
+    "shutdown_cli_confirmed_seconds_max": 120,
+    "domain_reuse_seconds_max": 60,
+    "scratch_gib_min": 25,
+    "saved_output_mib_max": 10,
+    "model_context_tokens": 4096,
+    "output_tokens_max": 1000,
+    "request_body_bytes_max": 262144,
+    "idle_watchdog_seconds": 60,
+    "maximum_runtime_seconds": 180,
+    "cleanup_after_watchdog_seconds_max": 30
+  },
+  "repetitions": { "cases": 3, "warm_runs_per_case": 3, "t4_probes": 2, "t4_probe_spacing_hours_min": 3 },
+  "model": { "tag": "qwen3.8:27b-q4_K_M", "reported_payload_bytes": 17741872132 },
+  "frozen_cases": [
+    { "id": "cpp-bounds-repair", "label": "repairable vulnerability", "path": "cases/cpp-bounds-repair.cpp", "expected_assessment": "supported" },
+    { "id": "cpp-safe-loop-fp", "label": "false-positive assessment", "path": "cases/cpp-safe-loop-fp.cpp", "expected_assessment": "false_positive" },
+    { "id": "cpp-long-context", "label": "longer context", "path": "cases/cpp-long-context.cpp", "expected_assessment": "supported" }
+  ],
+  "warm_sample_metrics": {
+    "warm_tokens_per_second": { "min": 10 },
+    "model_call_seconds": { "max": 120 },
+    "explain_action_seconds": { "max": 300 }
+  },
+  "lifecycle_metrics": {
+    "push_to_running_seconds": { "max": 120 },
+    "cold_start_to_warmed_seconds": { "max": 600 },
+    "cold_plus_first_explain_seconds": { "max": 900 },
+    "shutdown_processes_seconds": { "max": 30 },
+    "shutdown_cli_confirmed_seconds": { "max": 120 },
+    "domain_reuse_seconds": { "max": 60 },
+    "scratch_gib": { "min": 25 },
+    "saved_output_mib": { "max": 10 },
+    "saved_model_blob_count": { "max": 0 },
+    "unexpected_model_accept_count": { "max": 0 },
+    "oversized_request_accept_count": { "max": 0 },
+    "context_overflow_accept_count": { "max": 0 },
+    "silent_truncation_count": { "max": 0 },
+    "concurrent_generation_conflict_count": { "min": 1 },
+    "wrong_token_unauthorized_count": { "min": 1 },
+    "correct_token_json_success_count": { "min": 1 },
+    "authenticated_health_success_count": { "min": 1 },
+    "service_shutdown_process_exit_count": { "min": 1 },
+    "watchdog_cleanup_seconds": { "max": 30 },
+    "ollama_context_tokens": { "min": 4096, "max": 4096 },
+    "output_token_cap": { "min": 1000, "max": 1000 },
+    "request_body_limit_bytes": { "min": 262144, "max": 262144 },
+    "saved_prompt_marker_match_count": { "max": 0 },
+    "saved_secret_match_count": { "max": 0 }
+  },
+  "retry_metrics": {
+    "model_calls_count": { "min": 3, "max": 3 },
+    "largest_model_call_seconds": { "max": 120 },
+    "explain_action_seconds": { "max": 300 },
+    "action_deadline_overrun_count": { "max": 0 },
+    "apply_without_completed_certification_count": { "max": 0 }
+  },
+  "gpu_probe": {
+    "count": 2,
+    "minimum_spacing_hours": 3,
+    "required_model": "Tesla T4",
+    "required_gpu_count": 2,
+    "queue_seconds_max": 120
+  }
+}

@@ -1,0 +1,2014 @@
+{
+  "project": "libsdl-org/SDL_image",
+  "revision": "60d78aa08c50177f52778b0d0323cd13024574c6",
+  "archiveUrl": "https://codeload.github.com/libsdl-org/SDL_image/zip/60d78aa08c50177f52778b0d0323cd13024574c6",
+  "archiveSha256": "e4aa49e935c822238f9af551df694ab9162b60db5b8893cb2bb7b93969a2613f",
+  "archiveBytes": 11495447,
+  "snapshot": "snapshots/SDL_image/60d78aa08c50177f52778b0d0323cd13024574c6",
+  "extractedBytes": 37213089,
+  "files": [
+    {
+      "file": ".clang-format",
+      "sha256": "0227b8be5c394587757ebc97397cf7137ecc778d7d9868eb91bb7051917a1bde",
+      "bytes": 2037
+    },
+    {
+      "file": ".editorconfig",
+      "sha256": "89e25f5156d148f749a3ac128d988858273037a02012f11ddffb791ce33b8fe9",
+      "bytes": 912
+    },
+    {
+      "file": ".github/actions/setup-ninja/action.yml",
+      "sha256": "b7ef0a2399c1289990938d96fde1a4cc1eadb59c751ea7acfb02807f920a42d9",
+      "bytes": 2487
+    },
+    {
+      "file": ".github/workflows/main.yml",
+      "sha256": "cfd085d92ff338b951aeb8591a61e6b8e5ada6f142f2b9d0ce4d33aa7157af46",
+      "bytes": 7996
+    },
+    {
+      "file": ".github/workflows/release.yml",
+      "sha256": "4aa7cedec02115e293f397e64e2f8b7baf99cd4e065ead31bb95e1c30c76f27c",
+      "bytes": 34978
+    },
+    {
+      "file": ".gitignore",
+      "sha256": "9902596bd5542f6c9d72b7f0a09bbce00f1453b673d90d94df84dc5d50012392",
+      "bytes": 509
+    },
+    {
+      "file": ".gitmodules",
+      "sha256": "78f84190f40e1d6d6c65e25120a2c4c2263fca39aaff8f5af4ead3035dd8d3e2",
+      "bytes": 1088
+    },
+    {
+      "file": ".wikiheaders-options",
+      "sha256": "eb56c11f23dd65e61c9926eac6648ba859c72ff9fe2e9ef1067d9f4bc501bdb0",
+      "bytes": 1141
+    },
+    {
+      "file": "Android.mk",
+      "sha256": "01164bcf96ac610da3ac86b72f79ea8e21a8551fc4c9ed32cacbaff34c3bd118",
+      "bytes": 5279
+    },
+    {
+      "file": "CHANGES.txt",
+      "sha256": "4a275faa7e5fbd52a84e9ee4afa19a16bfa4218c011e6cf610dffaa3fc15fd1e",
+      "bytes": 1952
+    },
+    {
+      "file": "CMakeLists.txt",
+      "sha256": "4cca2c2c4b8adbb3fbb29da455a4b9aca44332fef6deebc17da67d2ed6fd0ae4",
+      "bytes": 58760
+    },
+    {
+      "file": "INSTALL.md",
+      "sha256": "fe82749afb7608f966c8c36ad8b436b61386fddbf69791de81bbe4f3820e0fda",
+      "bytes": 1492
+    },
+    {
+      "file": "LICENSE.txt",
+      "sha256": "e36997fe492c48e7ed873065cc3a694f38e8189a328d3709099ffdc9a8843f4c",
+      "bytes": 878
+    },
+    {
+      "file": "README.md",
+      "sha256": "11b509952726e289a644ed7b7b35d569b3df09e683c51725af0e8c30a19892bd",
+      "bytes": 664
+    },
+    {
+      "file": "VisualC/SDL_image.sln",
+      "sha256": "6d508140c3f47381fe9984531171c748f3bb6ac53cbf0560409b3b4a3d8fca27",
+      "bytes": 2992
+    },
+    {
+      "file": "VisualC/SDL_image.vcxproj",
+      "sha256": "112b61aa504f3b1a48adaebf1f2e7956a0f160324b282b13d9e044404d824740",
+      "bytes": 36243
+    },
+    {
+      "file": "VisualC/SDL_image.vcxproj.filters",
+      "sha256": "c3bf3e2a4ca623b4554e6bab52c7ebf997fdc94caca7b3a2b895b44f6112aa3a",
+      "bytes": 6818
+    },
+    {
+      "file": "VisualC/clean.sh",
+      "sha256": "484c71036effec465c4c02900a17a0344ae5c56a5719fbd32bb08ee0a43f003f",
+      "bytes": 144
+    },
+    {
+      "file": "VisualC/external/include/avif/avif.h",
+      "sha256": "5b42d5ac954f52a7df574860586ac50fd23c1c1a2f158b94f3fe8604fe5ff403",
+      "bytes": 62279
+    },
+    {
+      "file": "VisualC/external/include/png.h",
+      "sha256": "81501c268ec5c3dc79efc6ac9fddb63b22a25e4931360ddd7b29b1744d6cb6b8",
+      "bytes": 148525
+    },
+    {
+      "file": "VisualC/external/include/pngconf.h",
+      "sha256": "ba8620bbc7612b656cf547eab806ea90bf16b6c0b97fc99e9d39568dc926b802",
+      "bytes": 22673
+    },
+    {
+      "file": "VisualC/external/include/pnglibconf.h",
+      "sha256": "44211a88b9d449d5029a6576c9bf54e10638fe3ede678a2de4d8fb8ab5389956",
+      "bytes": 8081
+    },
+    {
+      "file": "VisualC/external/include/tiff.h",
+      "sha256": "ff8668357867cefdb31d7807a441fea04422bcff929303be09e16d99c7528fa6",
+      "bytes": 59948
+    },
+    {
+      "file": "VisualC/external/include/tiffconf.h",
+      "sha256": "4773d77d06bba2463f536738f685a25eeaa7804360b380de134dfb95480446ed",
+      "bytes": 4057
+    },
+    {
+      "file": "VisualC/external/include/tiffio.h",
+      "sha256": "a277ca92dd3962012db24d1c38df68565e045290be43f0a84ad0edbfc8051ee1",
+      "bytes": 29438
+    },
+    {
+      "file": "VisualC/external/include/tiffvers.h",
+      "sha256": "504b746b8ddbad7b3f16ede22700372e7e42a7ea31d0fdf1be60001e75aa62bb",
+      "bytes": 1415
+    },
+    {
+      "file": "VisualC/external/include/webp/decode.h",
+      "sha256": "00ee3d5716a5c334fc82b794356b8065276224d7ad484cf0fde71e62e642dd45",
+      "bytes": 23781
+    },
+    {
+      "file": "VisualC/external/include/webp/demux.h",
+      "sha256": "c37bd27299d984b7d9ee564bf25873f6620a0a6a0975e44adf0abeed628999af",
+      "bytes": 15603
+    },
+    {
+      "file": "VisualC/external/include/webp/encode.h",
+      "sha256": "f5c2b687b7be49635afb07ddc3fb69402eb9ab990449c6a5400537537bacf9c4",
+      "bytes": 28010
+    },
+    {
+      "file": "VisualC/external/include/webp/mux.h",
+      "sha256": "3c1db467a27b7bc26f1848f493af1a36366cbc488535b7d84779cc78e60c9f95",
+      "bytes": 22833
+    },
+    {
+      "file": "VisualC/external/include/webp/mux_types.h",
+      "sha256": "624d40af94f4b842ccdd8dcc14a198b40703e167e4323719d2d16320c941f81b",
+      "bytes": 3193
+    },
+    {
+      "file": "VisualC/external/include/webp/types.h",
+      "sha256": "028830cd09c5f5d997c514dd0e2a11e6a6e5336321994d0f1fa3be8a536f2ec7",
+      "bytes": 2174
+    },
+    {
+      "file": "VisualC/external/optional/x64/LICENSE.aom.txt",
+      "sha256": "4764a286d8b2faeaf42f4418e7d7a28d58fc8fd4d00a3d0a7f44b0a4099de7f2",
+      "bytes": 1316
+    },
+    {
+      "file": "VisualC/external/optional/x64/LICENSE.avif.txt",
+      "sha256": "5a6e603c08d02a173954aced9957fa7e5fcd72c43ff78775b758fc7109da18a6",
+      "bytes": 19152
+    },
+    {
+      "file": "VisualC/external/optional/x64/LICENSE.dav1d.txt",
+      "sha256": "b327887de263238deaa80c34cdd2ff3e0ba1d35db585ce14a37ce3e74ee389e9",
+      "bytes": 1317
+    },
+    {
+      "file": "VisualC/external/optional/x64/LICENSE.libpng.txt",
+      "sha256": "16d9daaafbf63a31a5bdc91d4600972548fef5aaa1244202393288dbd079c49a",
+      "bytes": 5345
+    },
+    {
+      "file": "VisualC/external/optional/x64/LICENSE.tiff.txt",
+      "sha256": "8f859efd8916b7df374bd39dc9eeea9d53dbcf35e62fcf670d2b3b4c4d8f251a",
+      "bytes": 1167
+    },
+    {
+      "file": "VisualC/external/optional/x64/LICENSE.webp.txt",
+      "sha256": "17c029a902ad45a199dfe8e3a1c39305ab28d302b0703360c4a27351a4673dcb",
+      "bytes": 1526
+    },
+    {
+      "file": "VisualC/external/optional/x64/libavif-16.dll",
+      "sha256": "a8f2572c8a1ca37fc6754f5286b37a627a835cd033b7df461fb79431b4b1a400",
+      "bytes": 13905920
+    },
+    {
+      "file": "VisualC/external/optional/x64/libpng16-16.dll",
+      "sha256": "fb243cedb9b55b9095596be133636f7681f31a4b0d2ab54607551addb1f60902",
+      "bytes": 248832
+    },
+    {
+      "file": "VisualC/external/optional/x64/libtiff-6.dll",
+      "sha256": "954d5cfc933fc404a2fd0f575adb7e0d4c3e093d6cbdb05f1d533c0d994e66d7",
+      "bytes": 412672
+    },
+    {
+      "file": "VisualC/external/optional/x64/libwebp-7.dll",
+      "sha256": "bc5ae0287c030902cc3132e9fc7c4611e358e0462513800f76aee0f907039455",
+      "bytes": 456704
+    },
+    {
+      "file": "VisualC/external/optional/x64/libwebpdemux-2.dll",
+      "sha256": "4daf903fd124351c2cdf5aea3cb803162a5c813736532e0285b924e1d3964a8c",
+      "bytes": 24064
+    },
+    {
+      "file": "VisualC/external/optional/x64/libwebpmux-3.dll",
+      "sha256": "f9784ef462d1b62bd388c42340f675f21ac78fc311fb6a64a322fd0f1f684a9f",
+      "bytes": 44544
+    },
+    {
+      "file": "VisualC/external/optional/x86/LICENSE.aom.txt",
+      "sha256": "4764a286d8b2faeaf42f4418e7d7a28d58fc8fd4d00a3d0a7f44b0a4099de7f2",
+      "bytes": 1316
+    },
+    {
+      "file": "VisualC/external/optional/x86/LICENSE.avif.txt",
+      "sha256": "5a6e603c08d02a173954aced9957fa7e5fcd72c43ff78775b758fc7109da18a6",
+      "bytes": 19152
+    },
+    {
+      "file": "VisualC/external/optional/x86/LICENSE.dav1d.txt",
+      "sha256": "b327887de263238deaa80c34cdd2ff3e0ba1d35db585ce14a37ce3e74ee389e9",
+      "bytes": 1317
+    },
+    {
+      "file": "VisualC/external/optional/x86/LICENSE.libpng.txt",
+      "sha256": "16d9daaafbf63a31a5bdc91d4600972548fef5aaa1244202393288dbd079c49a",
+      "bytes": 5345
+    },
+    {
+      "file": "VisualC/external/optional/x86/LICENSE.tiff.txt",
+      "sha256": "8f859efd8916b7df374bd39dc9eeea9d53dbcf35e62fcf670d2b3b4c4d8f251a",
+      "bytes": 1167
+    },
+    {
+      "file": "VisualC/external/optional/x86/LICENSE.webp.txt",
+      "sha256": "17c029a902ad45a199dfe8e3a1c39305ab28d302b0703360c4a27351a4673dcb",
+      "bytes": 1526
+    },
+    {
+      "file": "VisualC/external/optional/x86/libavif-16.dll",
+      "sha256": "2714953e3533ff5e9f9fb9bfe3aa29b89b76b4876dc541eda3cbef3902ad3b09",
+      "bytes": 9307648
+    },
+    {
+      "file": "VisualC/external/optional/x86/libpng16-16.dll",
+      "sha256": "6a4801ce39a52abe6d00db6e4d043a90c2c9bfcd6f58ce91c6a65e6741b7cb13",
+      "bytes": 230912
+    },
+    {
+      "file": "VisualC/external/optional/x86/libtiff-6.dll",
+      "sha256": "cec065fb02ad434feb03eb57130b929992b729d5a944bc07e5e588c293019d17",
+      "bytes": 411648
+    },
+    {
+      "file": "VisualC/external/optional/x86/libwebp-7.dll",
+      "sha256": "a68873c90d30174b3970a3c2300c591d02eb5652f5d67a155b9b26357201079b",
+      "bytes": 417792
+    },
+    {
+      "file": "VisualC/external/optional/x86/libwebpdemux-2.dll",
+      "sha256": "df3f0bb5d09b3c834d193cdf108f3d1e107644cb735cf1b2f7da7b976b78dcb8",
+      "bytes": 19456
+    },
+    {
+      "file": "VisualC/external/optional/x86/libwebpmux-3.dll",
+      "sha256": "2232d5fd3c2d973860867f20ccbc2c701e099ea091603150ea6d8612419d64cc",
+      "bytes": 38912
+    },
+    {
+      "file": "VisualC/showanim/showanim.vcxproj",
+      "sha256": "dbb28e44350ba7830e3c83363beea41f84b30538bcf1730b3f4f512843b5b1f0",
+      "bytes": 12451
+    },
+    {
+      "file": "VisualC/showanim/showanim.vcxproj.filters",
+      "sha256": "593bf6d77ddd99f25090113cf7256eb944a273ff7789c71b7fbab5538fd16ebb",
+      "bytes": 231
+    },
+    {
+      "file": "VisualC/showimage/showimage.vcxproj",
+      "sha256": "df963d6795b21594a7cfb5b5e872f0d5b2d0f57194363a2fb11d247843a8ba02",
+      "bytes": 12456
+    },
+    {
+      "file": "VisualC/showimage/showimage.vcxproj.filters",
+      "sha256": "80f6263a4aef431d4da0b4b98a6d8c430521d0c31d00c3a574a6c5a1bf000f51",
+      "bytes": 230
+    },
+    {
+      "file": "Xcode/Info-Framework.plist",
+      "sha256": "7a925f6a1ad7d34c8531e5d3f7a2e0c2a50793ddad607b1e8264f4d3678aa940",
+      "bytes": 671
+    },
+    {
+      "file": "Xcode/SDL_image.xcodeproj/project.pbxproj",
+      "sha256": "e69fd806b1cf0217b26667d92d723a0b20d3373695f2a56cbf6037a609fc2093",
+      "bytes": 51809
+    },
+    {
+      "file": "Xcode/avif/aom/arm64/config/aom_config.h",
+      "sha256": "c4ea6f64d741bf9cb763a868750b1cecd6e2209246edea42d62fcc75a8e8aa86",
+      "bytes": 2764
+    },
+    {
+      "file": "Xcode/avif/aom/arm64/config/aom_dsp_rtcd.h",
+      "sha256": "44c63a3f0e943dac3e1f442966c8893f3d928b6b7ea7c2c630119803423e80d1",
+      "bytes": 434734
+    },
+    {
+      "file": "Xcode/avif/aom/arm64/config/aom_scale_rtcd.h",
+      "sha256": "c62785a83ea0e1f553a9e07f158c5dcb79f7ecf87f47f85aa9015453fae6de70",
+      "bytes": 4973
+    },
+    {
+      "file": "Xcode/avif/aom/arm64/config/aom_version.h",
+      "sha256": "bdbbe2e431416b4b6c20dd4c2a7013389d0e10760e14149e6c15d393481693d1",
+      "bytes": 789
+    },
+    {
+      "file": "Xcode/avif/aom/arm64/config/av1_rtcd.h",
+      "sha256": "2a23b867483c198df569a17a3b5496977ff2272e644a6f05a1e343cd0f1ad550",
+      "bytes": 58178
+    },
+    {
+      "file": "Xcode/avif/aom/config.xcconfig",
+      "sha256": "9538040fb3c08e5c6a8e8964d1a54176114dd97133d7dad46ff5cabb911970fe",
+      "bytes": 1381
+    },
+    {
+      "file": "Xcode/avif/aom/x86_64/config/aom_config.asm",
+      "sha256": "f91f3b71bd620e2294cb55c704e51cfb9e0e7ab2801554f467800ff8e406165b",
+      "bytes": 2358
+    },
+    {
+      "file": "Xcode/avif/aom/x86_64/config/aom_config.h",
+      "sha256": "994604bcf566d32f06328b5520502de33d186f47480411db42cb8e41dac682e8",
+      "bytes": 2764
+    },
+    {
+      "file": "Xcode/avif/aom/x86_64/config/aom_dsp_rtcd.h",
+      "sha256": "64fda86abcc27c500aa8ccbc05c0bee7dd621bd11c03ea103e51cf3aa87b97e3",
+      "bytes": 639856
+    },
+    {
+      "file": "Xcode/avif/aom/x86_64/config/aom_scale_rtcd.h",
+      "sha256": "369a7191fbb26493d5ebf7247f4af992fa9465fc4d2d892b98796af3ff0a1aa5",
+      "bytes": 4938
+    },
+    {
+      "file": "Xcode/avif/aom/x86_64/config/aom_version.h",
+      "sha256": "bdbbe2e431416b4b6c20dd4c2a7013389d0e10760e14149e6c15d393481693d1",
+      "bytes": 789
+    },
+    {
+      "file": "Xcode/avif/aom/x86_64/config/av1_rtcd.h",
+      "sha256": "68caf0e39cc8a5418f1f8a7439a41b797a6431da1be34d65fbbb67e9ea32b4fc",
+      "bytes": 64922
+    },
+    {
+      "file": "Xcode/avif/avif.xcodeproj/project.pbxproj",
+      "sha256": "20f76abaafbaffcced3a9e9459c61e3dccd21d7cf4172d51de55a8cfac32b186",
+      "bytes": 246507
+    },
+    {
+      "file": "Xcode/avif/dav1d/arm64/config.h",
+      "sha256": "f9825ca2fc93cc4a9e81851c0b5da73e89985605b9e715d45ff37513be7fd485",
+      "bytes": 501
+    },
+    {
+      "file": "Xcode/avif/dav1d/armv7/config.h",
+      "sha256": "ff38d2a68fa98353921591c2674f7daefccd78f462aed939c006b16bf66e3601",
+      "bytes": 501
+    },
+    {
+      "file": "Xcode/avif/dav1d/vcs_version.h",
+      "sha256": "4a797f1c4c4253fe33a8be2b6a09d4f426ad91b8427378c6e0318a7d93c15756",
+      "bytes": 75
+    },
+    {
+      "file": "Xcode/avif/dav1d/version.h",
+      "sha256": "8e21c9df91cfa07cf519a1680e6a566981cedf4b64c493be678551b56eaef130",
+      "bytes": 1566
+    },
+    {
+      "file": "Xcode/avif/dav1d/x86_64/config.h",
+      "sha256": "5b808dce78d2ccd6d1243a0114d9e456f89336d3e2d21bb6392047eab3708493",
+      "bytes": 490
+    },
+    {
+      "file": "Xcode/config.xcconfig",
+      "sha256": "ee4eb4bc551ac34f12e97fa193e5fa545f352209ac2f1be44a7a439c3306b45b",
+      "bytes": 1817
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL.h",
+      "sha256": "a25d75bf2ad60385a136b6904cfbe4789397bb816152468460c086cec437d4db",
+      "bytes": 2985
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_assert.h",
+      "sha256": "dcabe4b9a040ebcc50c1119dc3797a232c9f4658496421c52425ae8db22f2fdc",
+      "bytes": 27946
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_asyncio.h",
+      "sha256": "e9e4074f1b35bda21f3e1d97259f03c65e2dc6da9c5f218d29890475c9306da6",
+      "bytes": 23310
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_atomic.h",
+      "sha256": "fddee850980f33af72a2ee13a362e6bfdad2f41180e252ab4eb6228634b3147d",
+      "bytes": 25367
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_audio.h",
+      "sha256": "c11fdcfdff8ca1d2f91efc01a5e3fbf10c8b2dcfc8d736feafbba1bd95fa9f3e",
+      "bytes": 97363
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_begin_code.h",
+      "sha256": "02f82223b933ad07ea6806a7a6d09a93a0bb6873550712ce28227961fdbf51a9",
+      "bytes": 18110
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_bits.h",
+      "sha256": "1fcf06b747c667e53bb6cf9d017d5abc5a29ad883c05eedfcfb021c571b61592",
+      "bytes": 4395
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_blendmode.h",
+      "sha256": "8406acc439c395ac49ea779c2d382a12da97832531398f68e83b6d680cc03fc5",
+      "bytes": 9342
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_camera.h",
+      "sha256": "bde695476ded6790c1028f65f226bb47703464990f326cb4daa816cd1e572f7c",
+      "bytes": 21110
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_clipboard.h",
+      "sha256": "fc8e71040ff4c85a813f9f47af56cf8f466ee19b9ec9f58db3f0eb2898adfd13",
+      "bytes": 12435
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_close_code.h",
+      "sha256": "ce3ca73e7fd5293310fd155692c58b5e82e516f1a8267f84d0af572c8398e3e9",
+      "bytes": 1567
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_copying.h",
+      "sha256": "64436d5078d6742f11c8b0acf8bc87237d15da36716eb2552986a8b45c419967",
+      "bytes": 984
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_cpuinfo.h",
+      "sha256": "bdb603c36c59f720d2f1c02330e4a4f9b63e0461ac9d1796fb4afe9922666b2a",
+      "bytes": 11359
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_dialog.h",
+      "sha256": "896370203ae43ad52839b5f01053c854b078f0a2be7374190cb76367fce94358",
+      "bytes": 14538
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_dlopennote.h",
+      "sha256": "d4ad6bf34022634642af80ca76cea9dc0714570ecf85d75f930b4d777c8821f1",
+      "bytes": 8786
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_egl.h",
+      "sha256": "648d431c8c51bafeac9036db17c3ee5fdea6b6b7b8fe1b86d8b7541630d7cddb",
+      "bytes": 108941
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_endian.h",
+      "sha256": "629e7417797d00058a62513344f274e41583ca7c53aa1d51f7b99b0cb6a9ca0c",
+      "bytes": 20153
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_error.h",
+      "sha256": "7d294ba3e994b89a42bc6346e7e59bff82fbce2d050f7cdb189d8f45f31795f2",
+      "bytes": 7095
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_events.h",
+      "sha256": "d889e223be66491c8022fdf72e9461ef005dc65914ce015da7d9d52411624804",
+      "bytes": 71702
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_filesystem.h",
+      "sha256": "e7ad2d6e6c9d20fca1e4704686b44fdfc62c58e05511e49424c38c7016543d67",
+      "bytes": 22752
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_gamepad.h",
+      "sha256": "09515b1ddfbc432a20f1d57f6116b978f51360fee7a00dc374ac94a9a5322578",
+      "bytes": 59474
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_gpu.h",
+      "sha256": "ef86dc1ecf74995909979bd4628002dabdb9232e53af96116e7b4488491b30d6",
+      "bytes": 179826
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_guid.h",
+      "sha256": "0629f5b5f3fdd6bfc252d7beab1af214e1214574cc51e72871e2c0f9c308e69a",
+      "bytes": 3430
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_haptic.h",
+      "sha256": "32bdb8c48839a55545bdbd992cbfd43c8a67ca8fafabfc961b9e82fa3a236c18",
+      "bytes": 45076
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_hidapi.h",
+      "sha256": "86b36703c4dba72fd5e082c679afd591770a1ddb6934a5191615db649dc3e38f",
+      "bytes": 22043
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_hints.h",
+      "sha256": "11e120fb06ca65a5b4fae2bb5539311580c43823870a59cb51f8ae6530fddff0",
+      "bytes": 163214
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_init.h",
+      "sha256": "a56aede03f31563da0ef0f8987b8302dd153a6fafcde920c73d2645d6bf66782",
+      "bytes": 20514
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_intrin.h",
+      "sha256": "9873f0762f039472993ec433a3331776f548af0ac0430e277f200415ed2222d1",
+      "bytes": 13821
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_iostream.h",
+      "sha256": "4253a8990d36b1d29ecaa2e661021eadfc7c4e6ffb7630f94d040177dd048c59",
+      "bytes": 53548
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_joystick.h",
+      "sha256": "9a36ebc37bdaa30034dbb025c2f1a35414b57a1635ee2038d1d23f5e665e9b5f",
+      "bytes": 51596
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_keyboard.h",
+      "sha256": "8bd40300ebe2a592ce3e0bf3506301ae1b6ca9214e6c2f182f8725697ded2364",
+      "bytes": 21492
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_keycode.h",
+      "sha256": "cf8f3bd900b69925204757e27dfdeacdc3ec7e7901ec0862e6bf58d3b43f30bf",
+      "bytes": 26697
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_loadso.h",
+      "sha256": "2ee703a4dbe54fea84980134c26d21cb87c30df4b7afdfa1a3cc6ca6ef64e09e",
+      "bytes": 5182
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_locale.h",
+      "sha256": "b34500fc0c94685211fd4c6e15b0272f3ba5dfb50060407c3901c6c9e983985b",
+      "bytes": 4470
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_log.h",
+      "sha256": "96b57971c67a0ea631f88db51bd29a63fae7a7e6d0dacd9d7885d9f222a47e5d",
+      "bytes": 16913
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_main.h",
+      "sha256": "d42eda6f256523cfd09c2f40b50ecfe93da5e0bc6f29f48a8cc83f61f57a74e6",
+      "bytes": 26600
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_main_impl.h",
+      "sha256": "9cb2612a63b331fff7a0d9fc307be9dbc3e1f21c7b0ae64e8181afcb16b4160f",
+      "bytes": 5846
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_messagebox.h",
+      "sha256": "7fd26a4a17ab80cec0a58c47409a74accc27440d935b79b508e11098982bc0c8",
+      "bytes": 8026
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_metal.h",
+      "sha256": "ec5b39fa253ba8b1cd87c5e40ef6de36dc32a588f20d5078b011280124b08240",
+      "bytes": 3126
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_misc.h",
+      "sha256": "ce53806638666ecde452ae3f8bce9a653c8539fe78b8c6fd9585bd4888ec93e0",
+      "bytes": 2843
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_mouse.h",
+      "sha256": "642d3aa3ecd3739e88915ad29a7176bf05b42efa26db3a2aaa07a5ccccb7b649",
+      "bytes": 31719
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_mutex.h",
+      "sha256": "2700b2f6798a973125793b4fef4b353cf6bbc012c65758d4191ea82df5d38993",
+      "bytes": 35208
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_oldnames.h",
+      "sha256": "a461ac4c49c64b5a8ddfc9dfad0a282b55ff08ce29e84858c07b92ad40ae6421",
+      "bytes": 79502
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_opengl.h",
+      "sha256": "2ea5b106f91bf54a283f761d3efda185a515ed9d61702ac7357274920e69202e",
+      "bytes": 126683
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_opengl_glext.h",
+      "sha256": "d885e4af07f53083cac1ae90a61ccb39317947ee73e5216506fb25f6ae503324",
+      "bytes": 864070
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_opengles.h",
+      "sha256": "abc718af7453d169d1e7c7dfdfb5d939a250519bee02df7d42e0d6a65b7e0c85",
+      "bytes": 1244
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_opengles2.h",
+      "sha256": "d043611c5c1e06e466a623b88d1ee498746295db8cc1f15f1872c19742045217",
+      "bytes": 1615
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_opengles2_gl2.h",
+      "sha256": "d6ec44b1d73f3afce3a20ac6976db7fb3dac656c5190f0b563e4ce90d79a15aa",
+      "bytes": 42938
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_opengles2_gl2ext.h",
+      "sha256": "4fc5b0034dcde9c125922e3e70d01489a6b335076856ee660294e1a6305a3719",
+      "bytes": 241221
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_opengles2_gl2platform.h",
+      "sha256": "4779be999acd1904458238f09c86983b7960ac40e612e05db2db97db615f1e0f",
+      "bytes": 646
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_opengles2_khrplatform.h",
+      "sha256": "7b1e01aaa7ad8f6fc34b5c7bdf79ebf5189bb09e2c4d2e79fc5d350623d11e83",
+      "bytes": 11131
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_pen.h",
+      "sha256": "9637f6486eeb48f7ae8bf409f81dba19cf1d4a85b7ad148cc6f05ff358917062",
+      "bytes": 8297
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_pixels.h",
+      "sha256": "ab62e8bdab279ccfb7fdf306862d17caac0af1335909f4ad3d7b0beae21584bb",
+      "bytes": 59712
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_platform.h",
+      "sha256": "ac9cf309bddc0e7555fbe1d425837bad13ab6887a00a2941be8d4fcdf4b3111a",
+      "bytes": 1893
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_platform_defines.h",
+      "sha256": "bb6b9f3f77ea05d32b8b0bca12b6c7c19f90b4230cf5e74178d72477fad4ef19",
+      "bytes": 12169
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_power.h",
+      "sha256": "c752eded83575ee2ca1555f769fcd215602474bb2164e5ff0d68ea5a78c0f01f",
+      "bytes": 4175
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_process.h",
+      "sha256": "6886e0a07302d459b657073d9c154d4190256beab3e02761add0f99642c733c8",
+      "bytes": 18490
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_properties.h",
+      "sha256": "ec35fe255638c9474d99e7f7afec8efdfdc3ef35c010fc0129e9ed1274385c16",
+      "bytes": 20301
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_rect.h",
+      "sha256": "f2a3aac7f28034b59e49dc556ae552dee75810ed8c7c1544be8ef234c3adb1f5",
+      "bytes": 18446
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_render.h",
+      "sha256": "689a79ded3d7dc7b8b813831c4136b67bc6c76021778b64927a126eb7aa5c015",
+      "bytes": 127830
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_revision.h",
+      "sha256": "dc5f645c4f092ada9af9e6f2703c4bd2dabc4cfbd2a59166baf0c6fd63ac7ec2",
+      "bytes": 2092
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_scancode.h",
+      "sha256": "055b04c228b86451e97c972614a76cb0785a8d869df70ba8cef98b0a96235418",
+      "bytes": 17246
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_sensor.h",
+      "sha256": "0629da20ce5c42c4cf9b12e3c35ba4caaeb0fb73841bc2a246fcefe260330c43",
+      "bytes": 10498
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_stdinc.h",
+      "sha256": "d6bbf2478d31953ad077e233d34c2b32c1b305e4dfcbc367dfe5b4f74e6f9ee8",
+      "bytes": 205117
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_storage.h",
+      "sha256": "39903691a41bea8fe7cb3b949ca3f305fa0cb84d0c69d944b77c67fc28a114a0",
+      "bytes": 25967
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_surface.h",
+      "sha256": "0c68c18edc05b767334a9657c6a981a6d4f0736b73c530a564b13bf6d007aaec",
+      "bytes": 70993
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_system.h",
+      "sha256": "e0e5565da3e05c1e9964a5e81c30c077166c30f0e024d4c90296e3ff30bdef9b",
+      "bytes": 29327
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_thread.h",
+      "sha256": "696cf5fbf6f48bd1500692e23032fc15d9a5e1fbc0951feed271bc3349949db9",
+      "bytes": 22873
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_time.h",
+      "sha256": "dae323ae82b6a4942a4e9418477ed4f284eeac4b815966af2b8ca934842b8e22",
+      "bytes": 8125
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_timer.h",
+      "sha256": "064b6108b1b9877b40b816937554e784dda6c00ba9f63f0c9ee06db0a67a9e15",
+      "bytes": 14683
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_touch.h",
+      "sha256": "2248db7eb31d850dc6f7784097acb250c1bafe6508b3e91550478ffffd465261",
+      "bytes": 6353
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_tray.h",
+      "sha256": "65d74cb1727af7cb9029cbdad9cd6d0a7b9fe782efef05fec89fff267ca45036",
+      "bytes": 17471
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_version.h",
+      "sha256": "e51b8114aecab6a7a7134e3682e45ec8123558bcb76d9e9737864176b069c6c1",
+      "bytes": 5334
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_video.h",
+      "sha256": "46fc75b403c5d9ec5a9e3cd258cce38d59ec2d3c5c2fc4fde1d9637fc811fe77",
+      "bytes": 142159
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Headers/SDL_vulkan.h",
+      "sha256": "a0d1b8c6a2a7982e419dbdb8ea60fce09e99390238634ca117d82442953a4e1c",
+      "bytes": 11897
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/Info.plist",
+      "sha256": "1cfa01fe8f2e4de0de54bd09a741e5fad306c0dc35a62bb25d2478eecf3c3b3b",
+      "bytes": 792
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/LICENSE.txt",
+      "sha256": "97f35b302b361680ec1e891e95d2d52097bb95abff361434916d99dc1305f127",
+      "bytes": 884
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/README.md",
+      "sha256": "41ba193be928159069b52949ab1a13c2c916fb3f7d05134a0d1e9cc70d4c7eb8",
+      "bytes": 486
+    },
+    {
+      "file": "Xcode/iOS/SDL3.framework/SDL3.tbd",
+      "sha256": "0523ceec493b5591587c6d7252ef7d707f7c409f98cad1a0da3ce356228b0843",
+      "bytes": 48071
+    },
+    {
+      "file": "Xcode/jxl/jxl.xcodeproj/project.pbxproj",
+      "sha256": "5e5387d3a59990b6ab2b9f5fcb06a9032bee68543022415d8695c3f63474e1a4",
+      "bytes": 104535
+    },
+    {
+      "file": "Xcode/jxl/jxl/jxl_export.h",
+      "sha256": "0941544fef397242a85a7a80a4eb565a14a4855d476558739d87da648e028009",
+      "bytes": 950
+    },
+    {
+      "file": "Xcode/jxl/jxl/version.h",
+      "sha256": "298ebc84be5ed2010742dbc3ffefda2991f7cdc464684f4fd43c18af025a3666",
+      "bytes": 1110
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL.h",
+      "sha256": "a25d75bf2ad60385a136b6904cfbe4789397bb816152468460c086cec437d4db",
+      "bytes": 2985
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_assert.h",
+      "sha256": "dcabe4b9a040ebcc50c1119dc3797a232c9f4658496421c52425ae8db22f2fdc",
+      "bytes": 27946
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_asyncio.h",
+      "sha256": "e9e4074f1b35bda21f3e1d97259f03c65e2dc6da9c5f218d29890475c9306da6",
+      "bytes": 23310
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_atomic.h",
+      "sha256": "fddee850980f33af72a2ee13a362e6bfdad2f41180e252ab4eb6228634b3147d",
+      "bytes": 25367
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_audio.h",
+      "sha256": "c11fdcfdff8ca1d2f91efc01a5e3fbf10c8b2dcfc8d736feafbba1bd95fa9f3e",
+      "bytes": 97363
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_begin_code.h",
+      "sha256": "02f82223b933ad07ea6806a7a6d09a93a0bb6873550712ce28227961fdbf51a9",
+      "bytes": 18110
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_bits.h",
+      "sha256": "1fcf06b747c667e53bb6cf9d017d5abc5a29ad883c05eedfcfb021c571b61592",
+      "bytes": 4395
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_blendmode.h",
+      "sha256": "8406acc439c395ac49ea779c2d382a12da97832531398f68e83b6d680cc03fc5",
+      "bytes": 9342
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_camera.h",
+      "sha256": "bde695476ded6790c1028f65f226bb47703464990f326cb4daa816cd1e572f7c",
+      "bytes": 21110
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_clipboard.h",
+      "sha256": "fc8e71040ff4c85a813f9f47af56cf8f466ee19b9ec9f58db3f0eb2898adfd13",
+      "bytes": 12435
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_close_code.h",
+      "sha256": "ce3ca73e7fd5293310fd155692c58b5e82e516f1a8267f84d0af572c8398e3e9",
+      "bytes": 1567
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_copying.h",
+      "sha256": "64436d5078d6742f11c8b0acf8bc87237d15da36716eb2552986a8b45c419967",
+      "bytes": 984
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_cpuinfo.h",
+      "sha256": "bdb603c36c59f720d2f1c02330e4a4f9b63e0461ac9d1796fb4afe9922666b2a",
+      "bytes": 11359
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_dialog.h",
+      "sha256": "896370203ae43ad52839b5f01053c854b078f0a2be7374190cb76367fce94358",
+      "bytes": 14538
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_dlopennote.h",
+      "sha256": "d4ad6bf34022634642af80ca76cea9dc0714570ecf85d75f930b4d777c8821f1",
+      "bytes": 8786
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_egl.h",
+      "sha256": "648d431c8c51bafeac9036db17c3ee5fdea6b6b7b8fe1b86d8b7541630d7cddb",
+      "bytes": 108941
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_endian.h",
+      "sha256": "629e7417797d00058a62513344f274e41583ca7c53aa1d51f7b99b0cb6a9ca0c",
+      "bytes": 20153
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_error.h",
+      "sha256": "7d294ba3e994b89a42bc6346e7e59bff82fbce2d050f7cdb189d8f45f31795f2",
+      "bytes": 7095
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_events.h",
+      "sha256": "d889e223be66491c8022fdf72e9461ef005dc65914ce015da7d9d52411624804",
+      "bytes": 71702
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_filesystem.h",
+      "sha256": "e7ad2d6e6c9d20fca1e4704686b44fdfc62c58e05511e49424c38c7016543d67",
+      "bytes": 22752
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_gamepad.h",
+      "sha256": "09515b1ddfbc432a20f1d57f6116b978f51360fee7a00dc374ac94a9a5322578",
+      "bytes": 59474
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_gpu.h",
+      "sha256": "ef86dc1ecf74995909979bd4628002dabdb9232e53af96116e7b4488491b30d6",
+      "bytes": 179826
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_guid.h",
+      "sha256": "0629f5b5f3fdd6bfc252d7beab1af214e1214574cc51e72871e2c0f9c308e69a",
+      "bytes": 3430
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_haptic.h",
+      "sha256": "32bdb8c48839a55545bdbd992cbfd43c8a67ca8fafabfc961b9e82fa3a236c18",
+      "bytes": 45076
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_hidapi.h",
+      "sha256": "86b36703c4dba72fd5e082c679afd591770a1ddb6934a5191615db649dc3e38f",
+      "bytes": 22043
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_hints.h",
+      "sha256": "11e120fb06ca65a5b4fae2bb5539311580c43823870a59cb51f8ae6530fddff0",
+      "bytes": 163214
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_init.h",
+      "sha256": "a56aede03f31563da0ef0f8987b8302dd153a6fafcde920c73d2645d6bf66782",
+      "bytes": 20514
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_intrin.h",
+      "sha256": "9873f0762f039472993ec433a3331776f548af0ac0430e277f200415ed2222d1",
+      "bytes": 13821
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_iostream.h",
+      "sha256": "4253a8990d36b1d29ecaa2e661021eadfc7c4e6ffb7630f94d040177dd048c59",
+      "bytes": 53548
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_joystick.h",
+      "sha256": "9a36ebc37bdaa30034dbb025c2f1a35414b57a1635ee2038d1d23f5e665e9b5f",
+      "bytes": 51596
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_keyboard.h",
+      "sha256": "8bd40300ebe2a592ce3e0bf3506301ae1b6ca9214e6c2f182f8725697ded2364",
+      "bytes": 21492
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_keycode.h",
+      "sha256": "cf8f3bd900b69925204757e27dfdeacdc3ec7e7901ec0862e6bf58d3b43f30bf",
+      "bytes": 26697
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_loadso.h",
+      "sha256": "2ee703a4dbe54fea84980134c26d21cb87c30df4b7afdfa1a3cc6ca6ef64e09e",
+      "bytes": 5182
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_locale.h",
+      "sha256": "b34500fc0c94685211fd4c6e15b0272f3ba5dfb50060407c3901c6c9e983985b",
+      "bytes": 4470
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_log.h",
+      "sha256": "96b57971c67a0ea631f88db51bd29a63fae7a7e6d0dacd9d7885d9f222a47e5d",
+      "bytes": 16913
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_main.h",
+      "sha256": "d42eda6f256523cfd09c2f40b50ecfe93da5e0bc6f29f48a8cc83f61f57a74e6",
+      "bytes": 26600
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_main_impl.h",
+      "sha256": "9cb2612a63b331fff7a0d9fc307be9dbc3e1f21c7b0ae64e8181afcb16b4160f",
+      "bytes": 5846
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_messagebox.h",
+      "sha256": "7fd26a4a17ab80cec0a58c47409a74accc27440d935b79b508e11098982bc0c8",
+      "bytes": 8026
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_metal.h",
+      "sha256": "ec5b39fa253ba8b1cd87c5e40ef6de36dc32a588f20d5078b011280124b08240",
+      "bytes": 3126
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_misc.h",
+      "sha256": "ce53806638666ecde452ae3f8bce9a653c8539fe78b8c6fd9585bd4888ec93e0",
+      "bytes": 2843
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_mouse.h",
+      "sha256": "642d3aa3ecd3739e88915ad29a7176bf05b42efa26db3a2aaa07a5ccccb7b649",
+      "bytes": 31719
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_mutex.h",
+      "sha256": "2700b2f6798a973125793b4fef4b353cf6bbc012c65758d4191ea82df5d38993",
+      "bytes": 35208
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_oldnames.h",
+      "sha256": "a461ac4c49c64b5a8ddfc9dfad0a282b55ff08ce29e84858c07b92ad40ae6421",
+      "bytes": 79502
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_opengl.h",
+      "sha256": "2ea5b106f91bf54a283f761d3efda185a515ed9d61702ac7357274920e69202e",
+      "bytes": 126683
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_opengl_glext.h",
+      "sha256": "d885e4af07f53083cac1ae90a61ccb39317947ee73e5216506fb25f6ae503324",
+      "bytes": 864070
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_opengles.h",
+      "sha256": "abc718af7453d169d1e7c7dfdfb5d939a250519bee02df7d42e0d6a65b7e0c85",
+      "bytes": 1244
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_opengles2.h",
+      "sha256": "d043611c5c1e06e466a623b88d1ee498746295db8cc1f15f1872c19742045217",
+      "bytes": 1615
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_opengles2_gl2.h",
+      "sha256": "d6ec44b1d73f3afce3a20ac6976db7fb3dac656c5190f0b563e4ce90d79a15aa",
+      "bytes": 42938
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_opengles2_gl2ext.h",
+      "sha256": "4fc5b0034dcde9c125922e3e70d01489a6b335076856ee660294e1a6305a3719",
+      "bytes": 241221
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_opengles2_gl2platform.h",
+      "sha256": "4779be999acd1904458238f09c86983b7960ac40e612e05db2db97db615f1e0f",
+      "bytes": 646
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_opengles2_khrplatform.h",
+      "sha256": "7b1e01aaa7ad8f6fc34b5c7bdf79ebf5189bb09e2c4d2e79fc5d350623d11e83",
+      "bytes": 11131
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_pen.h",
+      "sha256": "9637f6486eeb48f7ae8bf409f81dba19cf1d4a85b7ad148cc6f05ff358917062",
+      "bytes": 8297
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_pixels.h",
+      "sha256": "ab62e8bdab279ccfb7fdf306862d17caac0af1335909f4ad3d7b0beae21584bb",
+      "bytes": 59712
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_platform.h",
+      "sha256": "ac9cf309bddc0e7555fbe1d425837bad13ab6887a00a2941be8d4fcdf4b3111a",
+      "bytes": 1893
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_platform_defines.h",
+      "sha256": "bb6b9f3f77ea05d32b8b0bca12b6c7c19f90b4230cf5e74178d72477fad4ef19",
+      "bytes": 12169
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_power.h",
+      "sha256": "c752eded83575ee2ca1555f769fcd215602474bb2164e5ff0d68ea5a78c0f01f",
+      "bytes": 4175
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_process.h",
+      "sha256": "6886e0a07302d459b657073d9c154d4190256beab3e02761add0f99642c733c8",
+      "bytes": 18490
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_properties.h",
+      "sha256": "ec35fe255638c9474d99e7f7afec8efdfdc3ef35c010fc0129e9ed1274385c16",
+      "bytes": 20301
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_rect.h",
+      "sha256": "f2a3aac7f28034b59e49dc556ae552dee75810ed8c7c1544be8ef234c3adb1f5",
+      "bytes": 18446
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_render.h",
+      "sha256": "689a79ded3d7dc7b8b813831c4136b67bc6c76021778b64927a126eb7aa5c015",
+      "bytes": 127830
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_revision.h",
+      "sha256": "dc5f645c4f092ada9af9e6f2703c4bd2dabc4cfbd2a59166baf0c6fd63ac7ec2",
+      "bytes": 2092
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_scancode.h",
+      "sha256": "055b04c228b86451e97c972614a76cb0785a8d869df70ba8cef98b0a96235418",
+      "bytes": 17246
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_sensor.h",
+      "sha256": "0629da20ce5c42c4cf9b12e3c35ba4caaeb0fb73841bc2a246fcefe260330c43",
+      "bytes": 10498
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_stdinc.h",
+      "sha256": "d6bbf2478d31953ad077e233d34c2b32c1b305e4dfcbc367dfe5b4f74e6f9ee8",
+      "bytes": 205117
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_storage.h",
+      "sha256": "39903691a41bea8fe7cb3b949ca3f305fa0cb84d0c69d944b77c67fc28a114a0",
+      "bytes": 25967
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_surface.h",
+      "sha256": "0c68c18edc05b767334a9657c6a981a6d4f0736b73c530a564b13bf6d007aaec",
+      "bytes": 70993
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_system.h",
+      "sha256": "e0e5565da3e05c1e9964a5e81c30c077166c30f0e024d4c90296e3ff30bdef9b",
+      "bytes": 29327
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_thread.h",
+      "sha256": "696cf5fbf6f48bd1500692e23032fc15d9a5e1fbc0951feed271bc3349949db9",
+      "bytes": 22873
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_time.h",
+      "sha256": "dae323ae82b6a4942a4e9418477ed4f284eeac4b815966af2b8ca934842b8e22",
+      "bytes": 8125
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_timer.h",
+      "sha256": "064b6108b1b9877b40b816937554e784dda6c00ba9f63f0c9ee06db0a67a9e15",
+      "bytes": 14683
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_touch.h",
+      "sha256": "2248db7eb31d850dc6f7784097acb250c1bafe6508b3e91550478ffffd465261",
+      "bytes": 6353
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_tray.h",
+      "sha256": "65d74cb1727af7cb9029cbdad9cd6d0a7b9fe782efef05fec89fff267ca45036",
+      "bytes": 17471
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_version.h",
+      "sha256": "e51b8114aecab6a7a7134e3682e45ec8123558bcb76d9e9737864176b069c6c1",
+      "bytes": 5334
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_video.h",
+      "sha256": "46fc75b403c5d9ec5a9e3cd258cce38d59ec2d3c5c2fc4fde1d9637fc811fe77",
+      "bytes": 142159
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Headers/SDL_vulkan.h",
+      "sha256": "a0d1b8c6a2a7982e419dbdb8ea60fce09e99390238634ca117d82442953a4e1c",
+      "bytes": 11897
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Resources/Info.plist",
+      "sha256": "1cfa01fe8f2e4de0de54bd09a741e5fad306c0dc35a62bb25d2478eecf3c3b3b",
+      "bytes": 792
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Resources/LICENSE.txt",
+      "sha256": "97f35b302b361680ec1e891e95d2d52097bb95abff361434916d99dc1305f127",
+      "bytes": 884
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/Resources/README.md",
+      "sha256": "41ba193be928159069b52949ab1a13c2c916fb3f7d05134a0d1e9cc70d4c7eb8",
+      "bytes": 486
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/A/SDL3.tbd",
+      "sha256": "3941076591002a2d5c90bcb032526916556db84d09c5b4d02770287681316580",
+      "bytes": 47548
+    },
+    {
+      "file": "Xcode/pkg-support/build.xcconfig",
+      "sha256": "c28aaa1836c4bcf11200fd892c0c6757ed3da6f544e11700ec669723e7ad7a25",
+      "bytes": 1275
+    },
+    {
+      "file": "Xcode/pkg-support/resources/CMake/SDL3_imageConfig.cmake",
+      "sha256": "a7633b1f48385333e1a924570bddc366ee56380a54ad620d36ebcb7957b59675",
+      "bytes": 3672
+    },
+    {
+      "file": "Xcode/pkg-support/resources/CMake/SDL3_imageConfigVersion.cmake",
+      "sha256": "65f49c18fc93f428f7117d10eecc429afa4171f3c693d3709208c48f161132c0",
+      "bytes": 2881
+    },
+    {
+      "file": "Xcode/pkg-support/resources/INSTALL.md",
+      "sha256": "5a0d24a70bf926765000e567ee2f815f50b8fcf158c6a30ef5e8fdaa42e07041",
+      "bytes": 1057
+    },
+    {
+      "file": "Xcode/pkg-support/resources/SDL_DS_Store",
+      "sha256": "176124513dc9cbe349872ed8b2d7963f2fcce33d11bcae6f5040702733302145",
+      "bytes": 10244
+    },
+    {
+      "file": "Xcode/pkg-support/resources/framework/INSTALL.md",
+      "sha256": "2b4b78ccde73f3226afe417eed78c7148ef5c2f2959f95071f724c4124499f52",
+      "bytes": 710
+    },
+    {
+      "file": "Xcode/pkg-support/resources/share/cmake/SDL3_image/SDL3_imageConfig.cmake",
+      "sha256": "5f974c959ff17109204d62621cc2ec10d150a445657d8104105b3d268314ce7f",
+      "bytes": 6496
+    },
+    {
+      "file": "Xcode/pkg-support/resources/share/cmake/SDL3_image/SDL3_imageConfigVersion.cmake",
+      "sha256": "73c7202259a7609633d75e7c2d576eefd3338da950c363cc2514649a5619396d",
+      "bytes": 3875
+    },
+    {
+      "file": "Xcode/pkg-support/sdl_logo.pdf",
+      "sha256": "f31623fc1dca6bb31000a2038482a3876f17ca5dc9397ff44a66e84ee4ee1a98",
+      "bytes": 163800
+    },
+    {
+      "file": "Xcode/png/libpng/pnglibconf.h",
+      "sha256": "8512fdb052511d821d3c3bfcbe857dcc3e149fab08dae94cf41ca06f26ab8646",
+      "bytes": 8090
+    },
+    {
+      "file": "Xcode/png/png.xcodeproj/project.pbxproj",
+      "sha256": "f25caa1a860f5409cc5934b48393d8334ffa28bb47dde6c4cc49845658b3388f",
+      "bytes": 26100
+    },
+    {
+      "file": "Xcode/showanim/config.xcconfig",
+      "sha256": "41d69ecd829e9f87ec1a2896aa7032fde62fbaa53bdf061923b5016f4c1b4b22",
+      "bytes": 217
+    },
+    {
+      "file": "Xcode/showanim/macOS/macOS.entitlements",
+      "sha256": "4fac1e8d6c1678dc0ca36b0711bb8ee505279b72e1a38cbd0f6b5f4f36fb1cd3",
+      "bytes": 322
+    },
+    {
+      "file": "Xcode/showanim/showanim.xcodeproj/project.pbxproj",
+      "sha256": "bcb1fd78b7e32eebde194bae435ebf341e79b5c1bb22f73973c4f12327fdaa57",
+      "bytes": 34101
+    },
+    {
+      "file": "Xcode/showimage/config.xcconfig",
+      "sha256": "41d69ecd829e9f87ec1a2896aa7032fde62fbaa53bdf061923b5016f4c1b4b22",
+      "bytes": 217
+    },
+    {
+      "file": "Xcode/showimage/macOS/macOS.entitlements",
+      "sha256": "4fac1e8d6c1678dc0ca36b0711bb8ee505279b72e1a38cbd0f6b5f4f36fb1cd3",
+      "bytes": 322
+    },
+    {
+      "file": "Xcode/showimage/showimage.xcodeproj/project.pbxproj",
+      "sha256": "640bfbeeebea9157e5e9452e08b327fb25f83854c96635c22364d9691eacc33f",
+      "bytes": 31015
+    },
+    {
+      "file": "Xcode/webp/webp.xcodeproj/project.pbxproj",
+      "sha256": "4ff961a4e061f81f7d2861a581f3535b817860b7191ca8f08ea12f313ae6f148",
+      "bytes": 79642
+    },
+    {
+      "file": "build-scripts/build-release.py",
+      "sha256": "a98f23cfa65e2fb0f1d15bed66f1848ce071814d2250eb04ddfde478323b4139",
+      "bytes": 81282
+    },
+    {
+      "file": "build-scripts/check_elf_alignment.sh",
+      "sha256": "dbab63ecc5db3877c515683533cd4577f67d3c5bedae5c27fa5d911637a6f2dd",
+      "bytes": 3411
+    },
+    {
+      "file": "build-scripts/cmake-toolchain-mingw64-i686.cmake",
+      "sha256": "99616473a7c8a589c6b0489b274ca03740af9c6b18b4917eb6619999517df7eb",
+      "bytes": 539
+    },
+    {
+      "file": "build-scripts/cmake-toolchain-mingw64-x86_64.cmake",
+      "sha256": "9b01dbe66e9f2072884c7166f0d33613a6b541f5cf309130dfe254b52010afbf",
+      "bytes": 548
+    },
+    {
+      "file": "build-scripts/create-release.py",
+      "sha256": "856eb1b5e9bd4c6dbb63457da402028344ffd8c23e826b13dcd6c10b0e763a64",
+      "bytes": 1489
+    },
+    {
+      "file": "build-scripts/pkg-support/android/INSTALL.md.in",
+      "sha256": "e839c619b927af8304d788f31a505eb514a4eca4899d54b9e1983c986e63f207",
+      "bytes": 2085
+    },
+    {
+      "file": "build-scripts/pkg-support/android/aar/__main__.py.in",
+      "sha256": "e8f451a87ba24fadfda040e231a0ef9da87340e72635d8cfbbcb0c2aa9e4be5c",
+      "bytes": 4434
+    },
+    {
+      "file": "build-scripts/pkg-support/android/aar/cmake/SDL3_imageConfig.cmake",
+      "sha256": "de8db7310d6d34dc428a964111813c131d70fa974ccb81294ef93342991f16f6",
+      "bytes": 4207
+    },
+    {
+      "file": "build-scripts/pkg-support/android/aar/cmake/SDL3_imageConfigVersion.cmake.in",
+      "sha256": "f3192750e2a8dc820620e4aa947c7f57b50ec6bf9f6457acff801eacf7afd437",
+      "bytes": 1494
+    },
+    {
+      "file": "build-scripts/pkg-support/android/aar/description.json.in",
+      "sha256": "bb9fbd4d251d85e34a91cb0e8a65dc1e6f675accd21fc8bb0e9bc5342e58d201",
+      "bytes": 117
+    },
+    {
+      "file": "build-scripts/pkg-support/mingw/INSTALL.md.in",
+      "sha256": "26bf4f01747a80f06001021d139b5bf82a56e7397aeccf130a637d0e6f78b1da",
+      "bytes": 1323
+    },
+    {
+      "file": "build-scripts/pkg-support/mingw/Makefile",
+      "sha256": "9d9a09f818f5bff360cd8b2c7ae2cc35be13b99d6465a2688a8fd5d7dece29a0",
+      "bytes": 1062
+    },
+    {
+      "file": "build-scripts/pkg-support/mingw/cmake/SDL3_imageConfig.cmake",
+      "sha256": "e105add4f8f2a7a088f6c9df6d1913893b467994539797c332dbf6ea8722f43c",
+      "bytes": 780
+    },
+    {
+      "file": "build-scripts/pkg-support/mingw/cmake/SDL3_imageConfigVersion.cmake",
+      "sha256": "7a936ed6b2a8fed77a822d9a92febab29ba4471e7577e58f6af30c6fd86bf7ec",
+      "bytes": 820
+    },
+    {
+      "file": "build-scripts/pkg-support/msvc/INSTALL.md.in",
+      "sha256": "47c2dba16b4c95e685a8660dfa5b37054ecd0ddf6d0002b70e6ad558c710ce10",
+      "bytes": 1216
+    },
+    {
+      "file": "build-scripts/pkg-support/msvc/arm64/INSTALL.md.in",
+      "sha256": "ab65794e81a2538a25edfe3561f8b7409b98a6a6e6ffdc800da01dc002e24ff4",
+      "bytes": 701
+    },
+    {
+      "file": "build-scripts/pkg-support/msvc/cmake/SDL3_imageConfig.cmake.in",
+      "sha256": "ec9316f0898234854b7e1959e5094edddd858d687eb4885e82060a511b2bf7c3",
+      "bytes": 3818
+    },
+    {
+      "file": "build-scripts/pkg-support/msvc/cmake/SDL3_imageConfigVersion.cmake.in",
+      "sha256": "fabdaa24b49e6ac75884900793854f32e51a5d46993eddfe588cb77698186c19",
+      "bytes": 1491
+    },
+    {
+      "file": "build-scripts/pkg-support/msvc/x64/INSTALL.md.in",
+      "sha256": "fea211c519ca275e927c7914ced21ed447ae3a59aaca39b51927ccff09ea481a",
+      "bytes": 695
+    },
+    {
+      "file": "build-scripts/pkg-support/msvc/x86/INSTALL.md.in",
+      "sha256": "34e80bfc8dafbb8e90ec5c5739add7098379759deedf96fcd25c45a593c05dd2",
+      "bytes": 695
+    },
+    {
+      "file": "build-scripts/release-info.json",
+      "sha256": "b59b06e8ba6c5693b078ffea9379e1870e2b3d2c2a5a90e57c37956065112ef7",
+      "bytes": 10940
+    },
+    {
+      "file": "build-scripts/test-versioning.sh",
+      "sha256": "d5f0a8e83fb60f39ae5f48eadaefe237009561a21c65da085bcd8fccf82edd43",
+      "bytes": 4204
+    },
+    {
+      "file": "build-scripts/wikiheaders.pl",
+      "sha256": "a4998e36cc2dba8cf13791c971adb13bb29ffe5dbe9cd559e087c18734d75f04",
+      "bytes": 154175
+    },
+    {
+      "file": "cmake/CPackProjectConfig.cmake.in",
+      "sha256": "83e85adecb03935ae05bc50e1a398b5014004ff5706f72462e10944a9098b174",
+      "bytes": 1370
+    },
+    {
+      "file": "cmake/Findlibjxl.cmake",
+      "sha256": "4de9f25e25717bead575f94410f4c1a7301e20bafb1f890414bc7616fcbaaa99",
+      "bytes": 958
+    },
+    {
+      "file": "cmake/Findwebp.cmake",
+      "sha256": "eb040e1190e0a3b46728df78e457914e179a55727054007dc98c74cee3afe6f8",
+      "bytes": 2645
+    },
+    {
+      "file": "cmake/GetGitRevisionDescription.cmake",
+      "sha256": "3e55560822f76cb7f66b9585cc481f8ca4c07a1aa8e8568be50f50592bedf50b",
+      "bytes": 10081
+    },
+    {
+      "file": "cmake/GetGitRevisionDescription.cmake.in",
+      "sha256": "6f7ea564ce4dbace67cde407b4447675793717fd70d7413b393caa10b8a47fb9",
+      "bytes": 1562
+    },
+    {
+      "file": "cmake/PrivateSdlFunctions.cmake",
+      "sha256": "65d6b18c8a978aad699f18d17768281e5679ecaeb6d2915d72ccb5b5cb3e6284",
+      "bytes": 17054
+    },
+    {
+      "file": "cmake/SDL3_imageConfig.cmake.in",
+      "sha256": "e4edb9f8f67a82cc50c6cba5a8e08c27d13f3d48fec4fac017e0b22c4590703a",
+      "bytes": 5990
+    },
+    {
+      "file": "cmake/cmake_uninstall.cmake.in",
+      "sha256": "2bd31ee565084d3ffc723817d7b39b6fdfccf4d66010867ce16a0086fb20c01a",
+      "bytes": 676
+    },
+    {
+      "file": "cmake/sdl3-image.pc.in",
+      "sha256": "17c386b6aa0a68ad2fb07f38a641366950c90d8af15a53bc34bc1c7f2ca72566",
+      "bytes": 387
+    },
+    {
+      "file": "cmake/sdlcpu.cmake",
+      "sha256": "44971c4ceeed5d813d532b309b23051f543940fbce4f34aa48cf0ef16076ac9e",
+      "bytes": 5419
+    },
+    {
+      "file": "cmake/sdlmanpages.cmake",
+      "sha256": "887a72fe6d16d1e7442c3695d2ac86a43ee486e7ef4137880f429c72c9c9d69b",
+      "bytes": 2455
+    },
+    {
+      "file": "cmake/sdlplatform.cmake",
+      "sha256": "d2f9eaebf39752d5a4c0d6561fecdc50d7562973caeadf3d51eb090dd03b2114",
+      "bytes": 3663
+    },
+    {
+      "file": "cmake/test/CMakeLists.txt",
+      "sha256": "8698bd5d2fa2d9d803bced7758ed7c37e3bc9b8e0d0b0a578380cff7aa1fabd7",
+      "bytes": 1491
+    },
+    {
+      "file": "cmake/test/main.c",
+      "sha256": "36978f5a02a295d91d8acb8513ef0fc42063902a069c77e6822274ebc19c1ae3",
+      "bytes": 281
+    },
+    {
+      "file": "docs/INTRO-androidstudio.md",
+      "sha256": "c692d492d78b71aa888e47a50157cb53e7e3b73b7880b12302002b3daf062dcd",
+      "bytes": 363
+    },
+    {
+      "file": "docs/INTRO-cmake.md",
+      "sha256": "4b1600d03fa16e8426ef786d834bc8eb8d47f57f8330efe1634fa8d6b08c36e0",
+      "bytes": 1687
+    },
+    {
+      "file": "docs/INTRO-emscripten.md",
+      "sha256": "a1c7c58361252c10260e6dc24af8f3fde71b571a09274bdaca63ac7b8265323c",
+      "bytes": 1566
+    },
+    {
+      "file": "docs/INTRO-visualstudio.md",
+      "sha256": "0b8d6cc564cbba075e485f2e32ac224dbfe011ef67f78793addd9cafa68bf2ff",
+      "bytes": 1751
+    },
+    {
+      "file": "docs/INTRO-xcode.md",
+      "sha256": "43901d5163b73075f81a57d4dee89646133c2c8dd11312905e7bd0e755695dac",
+      "bytes": 1548
+    },
+    {
+      "file": "docs/README-migration.md",
+      "sha256": "4dd7b4b1ea4e1ec301766b75da339e48b940773a52b707ccca42418bc568abca",
+      "bytes": 536
+    },
+    {
+      "file": "docs/README-versions.md",
+      "sha256": "7d5fbc733ce5fe78a469ac3fade84b5db2d5ef5f9bf9b5a24c6202dd264b54f6",
+      "bytes": 2491
+    },
+    {
+      "file": "docs/hello.c",
+      "sha256": "744715958cde99d43a52ce8a1470b645f2fa76b9265df30c3537303a249c384d",
+      "bytes": 6179
+    },
+    {
+      "file": "docs/release_checklist.md",
+      "sha256": "5596f55deeef9e59b86ad5caa2575ef96387088f2736894e788c7ba0567c9770",
+      "bytes": 3138
+    },
+    {
+      "file": "examples/showanim.c",
+      "sha256": "92e6d7e637ff4fd25cfb254202d1bffb8cd13ed8dfafc56ab63751456fb62407",
+      "bytes": 7363
+    },
+    {
+      "file": "examples/showclipboard.c",
+      "sha256": "2ce2caddc55d52a9d5e2b82982f3b089c34b979cf458e2285eeb067b7d039182",
+      "bytes": 4700
+    },
+    {
+      "file": "examples/showgpuimage.c",
+      "sha256": "7680003568b7f64a58f6a066e024466ff7132765ab71873188765b4346be19ca",
+      "bytes": 5458
+    },
+    {
+      "file": "examples/showimage.c",
+      "sha256": "687f78de3072978f713593310fabb4fa8c46086fb85fc45960a7c90ea9ecc4d9",
+      "bytes": 12636
+    },
+    {
+      "file": "external/Get-GitModules.ps1",
+      "sha256": "db7e9d9935301282efc6d54918ac5956d17c9a141fa2a6622a9ba21de36cf051",
+      "bytes": 1496
+    },
+    {
+      "file": "external/download.sh",
+      "sha256": "17751017f016877fc6cc33c9c568998e7d7dd905e6be8bb69e544181a31248d0",
+      "bytes": 393
+    },
+    {
+      "file": "include/SDL3_image/SDL_image.h",
+      "sha256": "eb605de9bb71d1eb997b49ff1a262dfbb2c1b69fffba9f4dd6364ba39fbd2b1f",
+      "bytes": 116258
+    },
+    {
+      "file": "src/IMG.c",
+      "sha256": "96cd5e645020ac767a31e357bb230b9a3aff91b614cc2a3f32668d196ce28d91",
+      "bytes": 18807
+    },
+    {
+      "file": "src/IMG.h",
+      "sha256": "b9cdb0ee292f26c2aff26a2bcd3e357f5565fff2eee4ce026a918a13b967e59e",
+      "bytes": 1072
+    },
+    {
+      "file": "src/IMG_ImageIO.h",
+      "sha256": "759acfb825a4ef8acb0481a292fb27399efd0fa78e745b0f5bbd9026b60824f4",
+      "bytes": 1038
+    },
+    {
+      "file": "src/IMG_ImageIO.m",
+      "sha256": "e34b23463be695e44589e710e7a43b79c0dd12418f7f5461b05e06ad1bf95c55",
+      "bytes": 19440
+    },
+    {
+      "file": "src/IMG_WIC.c",
+      "sha256": "a794faae9e969f276349c3d78810266f565edec46468a5d7d208b4d39818bf28",
+      "bytes": 7035
+    },
+    {
+      "file": "src/IMG_WIC.h",
+      "sha256": "5bf1302f8414546df5052c0e1ca8c22fc277e87310632ad13726e1f565330308",
+      "bytes": 1060
+    },
+    {
+      "file": "src/IMG_ani.c",
+      "sha256": "bb0e46c063e3ecdc100865747fd08a71506124b0c6b161891f6e10dfa01929ad",
+      "bytes": 20966
+    },
+    {
+      "file": "src/IMG_ani.h",
+      "sha256": "f9dc38158911f48dba2f542d027a49ffc244a87026bb7e4032d552324a33b7c3",
+      "bytes": 1174
+    },
+    {
+      "file": "src/IMG_anim_decoder.c",
+      "sha256": "7d203f46c55c929a9ab58899dc2332fb9cb63915f801daef04ce13cc64866296",
+      "bytes": 13721
+    },
+    {
+      "file": "src/IMG_anim_decoder.h",
+      "sha256": "cac73dba15975621a28f1f044f712ec189b54c8c3228094aa61e4b23a83efd19",
+      "bytes": 1904
+    },
+    {
+      "file": "src/IMG_anim_encoder.c",
+      "sha256": "956c81a42d7cf231280f4a343912834211f60b32192f5d33e8ce6a1d2e325a42",
+      "bytes": 9137
+    },
+    {
+      "file": "src/IMG_anim_encoder.h",
+      "sha256": "1b4f622b48e3f9c64e38a14c61b50698ffdb54d52da96489ee3ea1d600bac4a9",
+      "bytes": 1753
+    },
+    {
+      "file": "src/IMG_avif.c",
+      "sha256": "f778408693f787797ce5b1673feed892385da6cfca7ecf7dcc010fac7674fc4e",
+      "bytes": 56464
+    },
+    {
+      "file": "src/IMG_avif.h",
+      "sha256": "4768095ce076e90d5ca3932ac38ca43495f943c7be6428bd114a348de61d5e14",
+      "bytes": 1175
+    },
+    {
+      "file": "src/IMG_bmp.c",
+      "sha256": "9a336ed7d9c8f90f82aec378e55c88d424c08cc9b0c8c9265e4694cae97586a4",
+      "bytes": 26616
+    },
+    {
+      "file": "src/IMG_gif.c",
+      "sha256": "acd8afe65cb48f2420a44710609a1d24be9372396f011199a7521cf4198147cc",
+      "bytes": 90801
+    },
+    {
+      "file": "src/IMG_gif.h",
+      "sha256": "67224db16016b92b76421b10f0122092a962619413da863061e7c6157387cc69",
+      "bytes": 1173
+    },
+    {
+      "file": "src/IMG_gpu.c",
+      "sha256": "a3a163fed0b14189f38f17dd5cad114dd02cdcddb30f487bfbc19c416047cf28",
+      "bytes": 5025
+    },
+    {
+      "file": "src/IMG_jpg.c",
+      "sha256": "68d4dc1d030afa49d50620dbe793dbcb9b1b9b6df2c49dced2293e7d0bbe4fc1",
+      "bytes": 26512
+    },
+    {
+      "file": "src/IMG_jxl.c",
+      "sha256": "e83af5e45605a660fc75d0889cd720559bf3646fb640b71f3979d4372f215bf4",
+      "bytes": 9064
+    },
+    {
+      "file": "src/IMG_lbm.c",
+      "sha256": "b0caa4fc1c6d10c1a242c485733889aa539241cc77f212614f74a14092e99370",
+      "bytes": 16936
+    },
+    {
+      "file": "src/IMG_libpng.c",
+      "sha256": "59c790fc35d523c5b04207c776bb1a1a31f5c8a4d90927821bf0ff97eab99511",
+      "bytes": 89958
+    },
+    {
+      "file": "src/IMG_libpng.h",
+      "sha256": "04952248bff46130b1aa7d77a2fbcf8c2e694fe11b4066de5d60acaf317a1563",
+      "bytes": 1353
+    },
+    {
+      "file": "src/IMG_pcx.c",
+      "sha256": "bdd01d89fcb60c16f2ee1c9773c5f48bfaecb0267e06167c5fceee28f04eaf48",
+      "bytes": 9666
+    },
+    {
+      "file": "src/IMG_png.c",
+      "sha256": "73d20bd1bc9592f122bcb4ce11d016ff18729b0bdbee6eb51070f0a0b76ebfa0",
+      "bytes": 3537
+    },
+    {
+      "file": "src/IMG_pnm.c",
+      "sha256": "14267b1e74992b542404b4a805b7794201782267164c8ab155263434e5c38adb",
+      "bytes": 7584
+    },
+    {
+      "file": "src/IMG_qoi.c",
+      "sha256": "7ad2fc715b06f726af8f556d6e1774dd3e037da8a874b027e4ae07f594f85f6a",
+      "bytes": 3416
+    },
+    {
+      "file": "src/IMG_stb.c",
+      "sha256": "61f4af1bf6ba7082a54c44952e778c744cfd962db6758e90d417d05c8ae35289",
+      "bytes": 8125
+    },
+    {
+      "file": "src/IMG_svg.c",
+      "sha256": "dba315539e96184664ae85a9cfec795cc14c67ad0cf486bda4347566f92c641e",
+      "bytes": 5099
+    },
+    {
+      "file": "src/IMG_tga.c",
+      "sha256": "c2baeb282c22072970826125e5d5aa4b9559e9c4d55943b4e6a269e468bfc4df",
+      "bytes": 15950
+    },
+    {
+      "file": "src/IMG_tif.c",
+      "sha256": "856adc428e45b10ce24b31cf830ee05c86ba59587535d47a3e98d382e2d4836a",
+      "bytes": 7529
+    },
+    {
+      "file": "src/IMG_utils.h",
+      "sha256": "61715e9b7e96a6d3b87cad10e52c5e724e2e60851edbf9a571a4e415e5e28850",
+      "bytes": 1059
+    },
+    {
+      "file": "src/IMG_webp.c",
+      "sha256": "353e2b14f1a62abb37e8d9897107d697fbedebaf43efc72247c5c8914234767a",
+      "bytes": 40487
+    },
+    {
+      "file": "src/IMG_webp.h",
+      "sha256": "b49d08bac04906bbb7344bb8b9b71c0c1b1b3d9eb8fedff2fbd48a6713d7adf3",
+      "bytes": 1176
+    },
+    {
+      "file": "src/IMG_xcf.c",
+      "sha256": "4ca01d7186dd071e5f1c1cfb73e96d357a786d0d220daf2d7272d9c7800ea3d2",
+      "bytes": 29752
+    },
+    {
+      "file": "src/IMG_xpm.c",
+      "sha256": "9fd5f92ecee911879988c11a955ed16bb29bc53faf3dd4c7b8aa46582f939cf5",
+      "bytes": 48084
+    },
+    {
+      "file": "src/IMG_xv.c",
+      "sha256": "4f72a0060b9a3db818fe179402d0aa25b4062e5e238aa0d982d45e3ed1bb83a5",
+      "bytes": 4207
+    },
+    {
+      "file": "src/IMG_xxx.c",
+      "sha256": "9942feffdc40081d15e363f6ebe6c0c011171e5d9b0c895a12b147262d917127",
+      "bytes": 2119
+    },
+    {
+      "file": "src/SDL_image.exports",
+      "sha256": "df1dc03f55379e296a597430049a5df83a1ad426c9480eeb1a699159fab65525",
+      "bytes": 1991
+    },
+    {
+      "file": "src/SDL_image.sym",
+      "sha256": "ce49264aaddaa13b0f961ee9328501c909f55f125c71dd6f08c3fb12ccacddd4",
+      "bytes": 2420
+    },
+    {
+      "file": "src/genexports.py",
+      "sha256": "e14a84d75de0add7065ef7f475c8c4beaa3b0fd8b87090eb02175fb4eef95783",
+      "bytes": 21454
+    },
+    {
+      "file": "src/nanosvg.h",
+      "sha256": "f3db439b95e115d38599bdcba7a1a6bd298d99dadc6534db304dc520f4cdd3bf",
+      "bytes": 85614
+    },
+    {
+      "file": "src/nanosvgrast.h",
+      "sha256": "7716d04c0ec500c1071ed297e34bda867a78df925db7fd684a0c04031565ab8c",
+      "bytes": 38802
+    },
+    {
+      "file": "src/qoi.h",
+      "sha256": "5120099afacb8c5ce3c7e65d9daae20d9855f6529b5d03d292cd398d49ce6450",
+      "bytes": 19281
+    },
+    {
+      "file": "src/stb_image.h",
+      "sha256": "22044d38b54aea1739e311ff70cd3d43d919f4c3271d3f49e797f5ecc26c7c2e",
+      "bytes": 289553
+    },
+    {
+      "file": "src/tiny_jpeg.h",
+      "sha256": "5657f9de585791b4e5cb28cb0d6a910a0856b7015358f48623d1f0468508c301",
+      "bytes": 41783
+    },
+    {
+      "file": "src/version.rc",
+      "sha256": "505a92828732dcb2471c3ac8a3f3d5715163719e1ceef27c1c558e2e6fe95004",
+      "bytes": 939
+    },
+    {
+      "file": "src/xmlman.c",
+      "sha256": "14eabfa6833571260be2636b48677275021ed9339c07bffb53880c3670c73a3b",
+      "bytes": 19124
+    },
+    {
+      "file": "src/xmlman.h",
+      "sha256": "a6c7fb19cc33f6e45c0a98ef8766ffcccdc005e8b030453d985ab5b9139c66ae",
+      "bytes": 1893
+    },
+    {
+      "file": "test/.gitignore",
+      "sha256": "aea1ab94ac422803f1295d2134ae13d6c79d2362c1378dddff9b042189059101",
+      "bytes": 74
+    },
+    {
+      "file": "test/CMakeLists.txt",
+      "sha256": "6dc8a28b075ba15b2bfdc4df65222fdf4b50cd079acbe4cdc04df17d2f15b1ee",
+      "bytes": 4128
+    },
+    {
+      "file": "test/README.md",
+      "sha256": "e41763c3290499a2a8e225a0e586b83f7a7299117aa844bedfb04ca140026b1b",
+      "bytes": 3151
+    },
+    {
+      "file": "test/palette.bmp",
+      "sha256": "5e137a47f106460fcf057dddb5e7ce173e4148554d59bf0bd8cdf8c2c8564e3c",
+      "bytes": 1242
+    },
+    {
+      "file": "test/palette.gif",
+      "sha256": "cf7d52d06638aaf357a3e836a152efadfa1ac58dc1ec6d82158d50a0ba7f0eb8",
+      "bytes": 568
+    },
+    {
+      "file": "test/rgbrgb.ani",
+      "sha256": "53692b80494d80b7fa8ff42c225c9f598cb2f086b51d5fe88db9502e69df30c8",
+      "bytes": 5404
+    },
+    {
+      "file": "test/rgbrgb.avifs",
+      "sha256": "7afb932f90566a36725200e3059a3c89d8d7c65e5e6a404f38b9f085837484e9",
+      "bytes": 2486
+    },
+    {
+      "file": "test/rgbrgb.gif",
+      "sha256": "d4ee7512bbb49cfc33d04c583a9528ccdf42b8f6e08f836d45b1fb1be3b7d24f",
+      "bytes": 2495
+    },
+    {
+      "file": "test/rgbrgb.png",
+      "sha256": "56a12ed5ac05600545e167f15bf208715eb67259378168b85247f741e3d403ec",
+      "bytes": 2389
+    },
+    {
+      "file": "test/rgbrgb.webp",
+      "sha256": "58242ea9894f9a5a3ba385ba84b4c44b7554915857220bf9807e711be27008aa",
+      "bytes": 380
+    },
+    {
+      "file": "test/rgbrgb_thirdpartymetadata.webp",
+      "sha256": "22fe99c6a48ecd34db0dcd37526e3bb45b67a36012240277044469cb0f2314d7",
+      "bytes": 3398
+    },
+    {
+      "file": "test/sample.avif",
+      "sha256": "af97fd127a0a2948d8d739a32b1e6a02432500775965c839120e64ae8942bf60",
+      "bytes": 322
+    },
+    {
+      "file": "test/sample.bmp",
+      "sha256": "e126519109deaa3a57db62eaed0c0c976c10b938c6fd7af6a095e37a9bfaa638",
+      "bytes": 3162
+    },
+    {
+      "file": "test/sample.cur",
+      "sha256": "000a248bf1afd9f460a66a9ba1cde927b42439aa260db43f3a1731282d49375b",
+      "bytes": 3254
+    },
+    {
+      "file": "test/sample.ico",
+      "sha256": "f746c352f171ace750930a230e7133195a8e1b1d47ad0d591f1f0529fbb75702",
+      "bytes": 3254
+    },
+    {
+      "file": "test/sample.jpg",
+      "sha256": "13fe6661f86a5692e46819342f32c24ab680f551269e781933292c4c45734035",
+      "bytes": 578
+    },
+    {
+      "file": "test/sample.jxl",
+      "sha256": "3e02941598dbc27dbfbc191b67f98ea6da748723dd53391f7fd1d95166a08b67",
+      "bytes": 163
+    },
+    {
+      "file": "test/sample.pcx",
+      "sha256": "0243ec12b23a0a3650439fcf12a23c9087147e36ace3e7890441d74cfbaee846",
+      "bytes": 3278
+    },
+    {
+      "file": "test/sample.png",
+      "sha256": "a2c33639fa61056dee81b2107be91af2a6385780eb37d1580c64f56886fcb42b",
+      "bytes": 850
+    },
+    {
+      "file": "test/sample.pnm",
+      "sha256": "ce750c7e985f42f17bc0e68796c51a65e8d4a136e1d8fd8dc6f4afe770251235",
+      "bytes": 2957
+    },
+    {
+      "file": "test/sample.qoi",
+      "sha256": "2fcc6a7db5fbd2460d3a120d64893fbdbe598e6746141d772d1abfc76d3fbf0a",
+      "bytes": 1480
+    },
+    {
+      "file": "test/sample.tga",
+      "sha256": "c0562bb08335a8036865e7be52688b2fb3628ef14d4c95b68284299536e79060",
+      "bytes": 2983
+    },
+    {
+      "file": "test/sample.tif",
+      "sha256": "f3b90042ad48ba1816952dc5d73c5d1b75f276da9e0740bf186774423c984e82",
+      "bytes": 3143
+    },
+    {
+      "file": "test/sample.webp",
+      "sha256": "27830ca00ebce79ec5770b2fab757e6290fc7f6822ddc7228a763bc84ddaa54b",
+      "bytes": 668
+    },
+    {
+      "file": "test/sample.xcf",
+      "sha256": "654bda9297fe4fed314caee81a54fe6b143c9749bd3268d1fa90e5f25323a4e5",
+      "bytes": 3511
+    },
+    {
+      "file": "test/sample.xpm",
+      "sha256": "76cd944ca31bbe24fdb357e9f9c588617f026ae890310fd5f64cddd81a00dd0e",
+      "bytes": 10173
+    },
+    {
+      "file": "test/svg-class.bmp",
+      "sha256": "0b5b0ce39339da7b02e3ee103554e0baa53881ae8398794db23ec42aeb760ce2",
+      "bytes": 27018
+    },
+    {
+      "file": "test/svg-class.svg",
+      "sha256": "ebb494e9cff02c0aa46fc11aa075af613e3d8c34b2f17dcfffd851dcd4bac42a",
+      "bytes": 1524
+    },
+    {
+      "file": "test/svg.bmp",
+      "sha256": "efa2a92e7c2d5e5d8a5df6d3483b2ddb42b3d32639bcae09ad8863cfe1f97955",
+      "bytes": 4218
+    },
+    {
+      "file": "test/svg.svg",
+      "sha256": "22d5dff6d270f1a74fa91a1770e2e58e4225e26a6a1c72711207a30e9c9c1c11",
+      "bytes": 540
+    },
+    {
+      "file": "test/svg64.bmp",
+      "sha256": "06076f6e902b9442aaffa62b1c398f26ed226160478740d32d7f8352330c46d1",
+      "bytes": 16506
+    },
+    {
+      "file": "test/template.test.in",
+      "sha256": "b91ef9362339a8af54c6063bc3d94b2274941017c4d92782c2e8458e1c763825",
+      "bytes": 54
+    },
+    {
+      "file": "test/testanimation.c",
+      "sha256": "e66f01020796d5b79769e68e77118be7ab395e2a33020b7e4127160fd675558b",
+      "bytes": 47064
+    },
+    {
+      "file": "test/testimage.c",
+      "sha256": "9e3c4618c4c12062b158a2de96317d6c8b8f35c9b4b8414d65442abdeefe94a2",
+      "bytes": 26466
+    }
+  ],
+  "unmaterializedSymlinks": [
+    {
+      "file": "Xcode/macOS/SDL3.framework/Headers",
+      "target": "Versions/Current/Headers",
+      "extracted": false
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Resources",
+      "target": "Versions/Current/Resources",
+      "extracted": false
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/SDL3.tbd",
+      "target": "Versions/Current/SDL3.tbd",
+      "extracted": false
+    },
+    {
+      "file": "Xcode/macOS/SDL3.framework/Versions/Current",
+      "target": "A",
+      "extracted": false
+    }
+  ],
+  "buildExecuted": false
+}

@@ -1,0 +1,187 @@
+{
+  "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/cos02/schemas/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "columnKind": "unicodeCodePoints",
+      "tool": {
+        "driver": {
+          "name": "clang",
+          "fullName": "clang static analyzer",
+          "version": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+          "rules": [
+            {
+              "id": "unix.Malloc",
+              "name": "unix.Malloc",
+              "defaultConfiguration": {
+                "enabled": true,
+                "level": "warning",
+                "rank": -1
+              },
+              "fullDescription": {
+                "text": "Check for memory leaks, double free, and use-after-free problems."
+              }
+            },
+            {
+              "id": "core.NullDereference",
+              "name": "core.NullDereference",
+              "defaultConfiguration": {
+                "enabled": true,
+                "level": "warning",
+                "rank": -1
+              },
+              "fullDescription": {
+                "text": "Check for dereferences of null pointers."
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "unix.Malloc",
+          "ruleIndex": 0,
+          "level": "warning",
+          "rank": -1,
+          "message": {
+            "text": "Use of memory after it is freed"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file://__WORKSPACE__/src/clang_target.c"
+                },
+                "region": {
+                  "startLine": 9,
+                  "startColumn": 12,
+                  "endColumn": 12
+                }
+              }
+            }
+          ],
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "importance": "important",
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "file://__WORKSPACE__/src/clang_target.c"
+                          },
+                          "region": {
+                            "startLine": 8,
+                            "endLine": 8,
+                            "startColumn": 5,
+                            "endColumn": 12
+                          }
+                        },
+                        "message": {
+                          "text": "Memory is released"
+                        }
+                      }
+                    },
+                    {
+                      "importance": "essential",
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "file://__WORKSPACE__/src/clang_target.c"
+                          },
+                          "region": {
+                            "startLine": 9,
+                            "endLine": 9,
+                            "startColumn": 12,
+                            "endColumn": 14
+                          }
+                        },
+                        "message": {
+                          "text": "Use of memory after it is freed"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "core.NullDereference",
+          "ruleIndex": 1,
+          "level": "warning",
+          "rank": -1,
+          "message": {
+            "text": "Dereference of null pointer (loaded from variable 'q')"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file://__WORKSPACE__/src/clang_target.c"
+                },
+                "region": {
+                  "startLine": 15,
+                  "endLine": 15,
+                  "startColumn": 16,
+                  "endColumn": 18
+                }
+              }
+            }
+          ],
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "importance": "important",
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "file://__WORKSPACE__/src/clang_target.c"
+                          },
+                          "region": {
+                            "startLine": 13,
+                            "endLine": 13,
+                            "startColumn": 5,
+                            "endColumn": 19
+                          }
+                        },
+                        "message": {
+                          "text": "'q' initialized to a null pointer value"
+                        }
+                      }
+                    },
+                    {
+                      "importance": "essential",
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "file://__WORKSPACE__/src/clang_target.c"
+                          },
+                          "region": {
+                            "startLine": 15,
+                            "endLine": 15,
+                            "startColumn": 16,
+                            "endColumn": 18
+                          }
+                        },
+                        "message": {
+                          "text": "Dereference of null pointer (loaded from variable 'q')"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

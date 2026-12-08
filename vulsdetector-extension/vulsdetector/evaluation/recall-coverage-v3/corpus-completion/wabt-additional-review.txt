@@ -1,0 +1,5724 @@
+commit 09cf917f1673a6e586c46fdada4ce4284aabea22
+Author:     aizu-m <aizumusheer2@gmail.com>
+AuthorDate: Wed Aug 12 22:53:13 2026 +0530
+Commit:     GitHub <noreply@github.com>
+CommitDate: Wed Aug 12 10:23:13 2026 -0700
+
+    [interp] Fix out-of-bounds read tracing call_ref and return_call_ref (#2819)
+    
+    `Istream::Read` never initialises `Instr::kind` for
+    `call_ref/return_call_ref` though both are emitted into the istream, so
+    under `--trace` the tracer decodes them with the previous instruction's
+    kind and `Pick()` reads past the end of the value stack; give them
+    `Imm_0_Op_1` (no immediate, one operand: the callee reference) like the
+    other reachable opcodes.
+
+diff --git a/src/interp/istream.cc b/src/interp/istream.cc
+index d064888..0e6419d 100644
+--- a/src/interp/istream.cc
++++ b/src/interp/istream.cc
+@@ -807,8 +807,13 @@ Instr Istream::Read(Offset* offset) const {
+       instr.imm_v128 = ReadAt<v128>(offset);
+       break;
+ 
+-    case Opcode::Block:
+     case Opcode::CallRef:
++    case Opcode::ReturnCallRef:
++      // 0 immediates, 1 operand (the callee reference).
++      instr.kind = InstrKind::Imm_0_Op_1;
++      break;
++
++    case Opcode::Block:
+     case Opcode::Catch:
+     case Opcode::CatchAll:
+     case Opcode::Delegate:
+@@ -821,7 +826,6 @@ Instr Istream::Read(Offset* offset) const {
+     case Opcode::Try:
+     case Opcode::TryTable:
+     case Opcode::ReturnCall:
+-    case Opcode::ReturnCallRef:
+       // Not used.
+       break;
+   }
+diff --git a/test/interp/tracing-call-ref.txt b/test/interp/tracing-call-ref.txt
+new file mode 100644
+index 0000000..b30cd64
+--- /dev/null
++++ b/test/interp/tracing-call-ref.txt
+@@ -0,0 +1,40 @@
++;;; TOOL: run-interp-spec
++;;; ARGS*: --enable-function-references --enable-tail-call
++;;; ARGS1: --trace
++(module
++  ;; call_ref/return_call_ref carry no istream immediate, so Istream::Read has to
++  ;; give them an InstrKind explicitly; otherwise the tracer decodes them with the
++  ;; previous instruction's kind and picks operands that are not on the stack. The
++  ;; store in front leaves a two-operand kind behind to exercise that path.
++  (type $v (func))
++  (memory 1)
++  (elem declare func $t)
++  (func $t)
++  (func (export "call")
++    ref.func $t
++    (i32.store (i32.const 0) (i32.const 0))
++    call_ref $v)
++  (func (export "retcall")
++    ref.func $t
++    (i32.store (i32.const 0) (i32.const 0))
++    return_call_ref $v))
++(invoke "call")
++(invoke "retcall")
++(;; STDOUT ;;;
++#0.   16: V:0  | ref.func $0
++#0.   24: V:1  | i32.const 0
++#0.   32: V:2  | i32.const 0
++#0.   40: V:3  | i32.store $0:0+$0, 0
++#0.   56: V:1  | call_ref ?
++#1.   12: V:0  | return
++#0.   60: V:0  | return
++call() =>
++#0.   64: V:0  | ref.func $0
++#0.   72: V:1  | i32.const 0
++#0.   80: V:2  | i32.const 0
++#0.   88: V:3  | i32.store $0:0+$0, 0
++#0.  104: V:1  | return_call_ref ?
++#0.   12: V:0  | return
++retcall() =>
++3/3 tests passed.
++;;; STDOUT ;;)
+
+commit fcc8847f8dcadea7857f8a2b0e1972c3e5a33187
+Author:     aizu-m <aizumusheer2@gmail.com>
+AuthorDate: Mon Aug 10 05:31:57 2026 +0530
+Commit:     GitHub <noreply@github.com>
+CommitDate: Sun Aug 9 17:01:57 2026 -0700
+
+    [binary-reader] Fix out-of-bounds read on invalid name sub-section (#2801)
+
+diff --git a/src/binary-reader.cc b/src/binary-reader.cc
+index 8c28d20..a290099 100644
+--- a/src/binary-reader.cc
++++ b/src/binary-reader.cc
+@@ -2059,11 +2059,17 @@ Result BinaryReader::ReadNameSection(Offset section_size) {
+     ReadEndRestoreGuard guard(this);
+     read_end_ = subsection_end;
+ 
+-    NameSectionSubsection type = static_cast<NameSectionSubsection>(name_type);
+-    if (type <= NameSectionSubsection::Last) {
+-      CALLBACK(OnNameSubsection, i, type, subsection_size);
++    if (name_type > static_cast<uint32_t>(NameSectionSubsection::Last)) {
++      // Unknown subsection, skip it.  Checked before the cast so that an
++      // out-of-range id never becomes a NameSectionSubsection.
++      state_.offset = subsection_end;
++      ++i;
++      continue;
+     }
+ 
++    NameSectionSubsection type = static_cast<NameSectionSubsection>(name_type);
++    CALLBACK(OnNameSubsection, i, type, subsection_size);
++
+     switch (type) {
+       case NameSectionSubsection::Module:
+         CALLBACK(OnModuleNameSubsection, i, name_type, subsection_size);
+diff --git a/src/binary.cc b/src/binary.cc
+index c8b9646..aafcca8 100644
+--- a/src/binary.cc
++++ b/src/binary.cc
+@@ -63,6 +63,7 @@ const char* GetNameSectionSubsectionName(NameSectionSubsection subsec) {
+   static_assert(WABT_ENUM_COUNT(NameSectionSubsection) ==
+                     WABT_ARRAY_SIZE(NameSubsectionName),
+                 "Malformed ExprTypeName array");
++  assert(size_t(subsec) < WABT_ARRAY_SIZE(NameSubsectionName));
+   return NameSubsectionName[size_t(subsec)];
+ }
+ 
+diff --git a/test/binary/name-section-unknown-subsection.txt b/test/binary/name-section-unknown-subsection.txt
+new file mode 100644
+index 0000000..338b100
+--- /dev/null
++++ b/test/binary/name-section-unknown-subsection.txt
+@@ -0,0 +1,31 @@
++;;; TOOL: run-objdump-gen-wasm
++;;; ARGS1: --debug
++magic
++version
++;; A valid module whose "name" section carries a single unknown name
++;; subsection.  The subsection type LEB is 0xffffffff, past
++;; NameSectionSubsection::Last.  ReadNameSection must skip it as an unknown
++;; subsection; with --debug the subsection is logged, which used to index
++;; NameSubsectionName off the end (ASan global-buffer-overflow read).
++section("name") {
++  leb_u32(0xffffffff)  ;; subsection type
++  leb_u32(0)           ;; subsection size
++}
++(;; STDERR ;;;
++BeginModule(version: 1)
++  BeginCustomSection('name', size: 11)
++    BeginGenericCustomSection(11)
++      OnGenericCustomSection(name: "name", size: 6)
++    EndGenericCustomSection
++    BeginNamesSection(11)
++    EndNamesSection
++  EndCustomSection
++EndModule
++;;; STDERR ;;)
++(;; STDOUT ;;;
++
++name-section-unknown-subsection.wasm:	file format wasm 0x1
++
++Code Disassembly:
++
++;;; STDOUT ;;)
+
+commit f8e541312b30acf0d36fbf23b36d71a017a371b9
+Author:     aizu-m <aizumusheer2@gmail.com>
+AuthorDate: Thu Jul 30 00:37:49 2026 +0530
+Commit:     GitHub <noreply@github.com>
+CommitDate: Wed Jul 29 12:07:49 2026 -0700
+
+    Fix out-of-bounds read when tracing global.set and table ops (#2802)
+    
+    ASan, `spectest-interp --trace` on a module that imports a global and
+    also defines one:
+    
+    ==73766==ERROR: AddressSanitizer: heap-buffer-overflow on address
+    0x60e0000002a4
+        READ of size 8 at 0x60e0000002a4 thread T0
+    #1 Thread::TraceSource::GetGlobalType(unsigned int) interp.cc:3022
+            #2 Thread::TraceSource::Pick(unsigned int, Instr) interp.cc:2954
+            #3 Istream::Trace(...) istream.cc:887
+    0x60e0000002a4 is located 12 bytes after 152-byte region
+    [0x60e000000200,0x60e000000298)
+    
+    Noticed it while reading the trace helpers. `ModuleDesc::globals` and
+    `ModuleDesc::tables` hold only the defined entries, imports live in
+    `ModuleDesc::imports`. But the `global.set`/`table.*` immediate is the
+    module-level index, which counts imports first. One imported global plus
+    one defined global is already enough to run off the end.
+    `GetTableElementType` has the same shape at interp.cc:3026, reached from
+    `table.grow` and `table.fill`.
+    
+    The garbage `ValueType` that comes back then decides how the operand
+    `Value` is read, so a debug build aborts on the `CheckType` assert in
+    interp.h and a release build prints an arbitrary reference index.
+    
+    Both immediates now resolve against the instance, which is what the
+    `GlobalSet`, `DoTableGrow` and `DoTableFill` handlers already do.
+    Regression test added under test/interp.
+
+diff --git a/src/interp/interp.cc b/src/interp/interp.cc
+index 70afbe4..6283df4 100644
+--- a/src/interp/interp.cc
++++ b/src/interp/interp.cc
+@@ -3019,11 +3019,15 @@ ValueType Thread::TraceSource::GetLocalType(Index stack_slot) {
+ }
+ 
+ ValueType Thread::TraceSource::GetGlobalType(Index index) {
+-  return thread_->mod_->desc().globals[index].type.type;
++  // The immediate counts imported globals, so resolve it against the
++  // instance's globals rather than the module's defined-only descriptions.
++  Global::Ptr global{thread_->store_, thread_->inst_->globals()[index]};
++  return global->type().type;
+ }
+ 
+ ValueType Thread::TraceSource::GetTableElementType(Index index) {
+-  return thread_->mod_->desc().tables[index].type.element;
++  Table::Ptr table{thread_->store_, thread_->inst_->tables()[index]};
++  return table->type().element;
+ }
+ 
+ }  // namespace interp
+diff --git a/test/interp/tracing-imported-index.txt b/test/interp/tracing-imported-index.txt
+new file mode 100644
+index 0000000..f63a012
+--- /dev/null
++++ b/test/interp/tracing-imported-index.txt
+@@ -0,0 +1,36 @@
++;;; TOOL: run-interp-spec
++;;; ARGS: --trace
++(module
++  ;; The global.set/table.* immediates count imported globals and tables, so
++  ;; tracing them has to resolve the index against the instance rather than the
++  ;; module's defined-only descriptions.
++  (import "spectest" "global_i32" (global i32))
++  (import "spectest" "table" (table 10 20 funcref))
++  (global $g (mut i64) (i64.const 0))
++  (table $t 1 2 funcref)
++
++  (func (export "set_global") (global.set $g (i64.const 7)))
++  (func (export "grow_table") (drop (table.grow $t (ref.null func) (i32.const 1))))
++  (func (export "fill_table") (table.fill $t (i32.const 0) (ref.null func) (i32.const 1))))
++(invoke "set_global")
++(invoke "grow_table")
++(invoke "fill_table")
++(;; STDOUT ;;;
++#0.   16: V:0  | i64.const 7
++#0.   28: V:1  | global.set $1, 7
++#0.   36: V:0  | return
++set_global() =>
++#0.   40: V:0  | ref.null
++#0.   44: V:1  | i32.const 1
++#0.   52: V:2  | table.grow $1, funcref:0, 1
++#0.   60: V:1  | drop
++#0.   64: V:0  | return
++grow_table() =>
++#0.   68: V:0  | i32.const 0
++#0.   76: V:1  | ref.null
++#0.   80: V:2  | i32.const 1
++#0.   88: V:3  | table.fill $1, 0, funcref:0, 1
++#0.   96: V:0  | return
++fill_table() =>
++4/4 tests passed.
++;;; STDOUT ;;)
+
+commit 11602da5423eb9c7517311ed01917ea231594170
+Author:     aizu-m <aizumusheer2@gmail.com>
+AuthorDate: Fri Jul 17 23:33:59 2026 +0530
+Commit:     GitHub <noreply@github.com>
+CommitDate: Fri Jul 17 11:03:59 2026 -0700
+
+    Fix out-of-bounds type stack read after rethrow in c-writer (#2798)
+    
+    wasm2c on a valid exceptions module, ASan/debug build:
+    
+    Assertion failed: (index < type_stack_.size()), function Write, file
+    c-writer.cc, line 1246.
+    
+    Worked backwards from the StackVar read. The rethrow case in
+    `Write(const ExprList&)` ends in `break`, so the loop carries on and
+    emits the instructions after it. The validator has already marked those
+    unreachable (`OnRethrow` makes the stack polymorphic), so a valid module
+    can put operations there that pop operands which are not really on the
+    stack. StackVar then underflows `type_stack_` and reads off the end.
+    Release builds drop the assert and take the out-of-bounds read;
+    `DropTypes` does an out-of-bounds erase on the same tail.
+    
+    br, br_table, return, unreachable, throw, throw_ref and the return_call
+    family all return here to stop walking the list. rethrow was the one
+    that fell through, so it now does the same.
+    
+    Repro: `(func try nop catch_all rethrow 0 i32.store end)` assembled with
+    `--enable-exceptions`, then run through wasm2c.
+
+diff --git a/src/c-writer.cc b/src/c-writer.cc
+index 923397b..74252fb 100644
+--- a/src/c-writer.cc
++++ b/src/c-writer.cc
+@@ -4187,7 +4187,9 @@ void CWriter::Write(const ExprList& exprs) {
+         Write("wasm_rt_load_exception(", ex, "_tag, ", ex, "_size, ", ex, ");",
+               Newline());
+         WriteThrow();
+-      } break;
++        // Stop processing this ExprList, since the following are unreachable.
++        return;
++      }
+ 
+       case ExprType::Try: {
+         const TryExpr& tryexpr = *cast<TryExpr>(&expr);
+diff --git a/test/wasm2c/unreachable-after-rethrow.txt b/test/wasm2c/unreachable-after-rethrow.txt
+new file mode 100644
+index 0000000..e4bffbf
+--- /dev/null
++++ b/test/wasm2c/unreachable-after-rethrow.txt
+@@ -0,0 +1,15 @@
++;;; TOOL: run-spec-wasm2c
++;;; ARGS*: --enable-exceptions
++(module
++  (memory 1)
++  (func (export "test")
++    try
++      nop
++    catch_all
++      rethrow 0
++      i32.store
++    end))
++(assert_return (invoke "test"))
++(;; STDOUT ;;;
++1/1 tests passed.
++;;; STDOUT ;;)
+
+commit f794a59d915d608bbeab5a85823a7482bf12aac8
+Author:     aizu-m <aizumusheer2@gmail.com>
+AuthorDate: Tue Jul 14 21:56:02 2026 +0530
+Commit:     GitHub <noreply@github.com>
+CommitDate: Tue Jul 14 09:26:02 2026 -0700
+
+    Avoid out-of-bounds imports read in wasm_instance_new (#2797)
+    
+    ASan, instantiating a 2-import module through the wasm C API with a
+    1-element imports vector:
+    
+        ==ERROR: AddressSanitizer: heap-buffer-overflow
+        READ of size 8 ... in wasm_instance_new interp-wasm-c-api.cc:746
+        0 bytes after 8-byte region [...] (the caller's imports array)
+    
+    Spotted while running modules through libwasm with a fixed imports list.
+    `wasm_instance_new` copies the imports into a `RefVec` by looping `i`
+    over the module's declared import count and reading `imports->data[i]`.
+    Nothing checks the caller actually supplied that many, so a module whose
+    import section declares more imports than the embedder passes reads past
+    the end of the imports array and then derefs the wild pointer through
+    `->I->self()`.
+    
+    `Instance::Instantiate` already rejects a short list with a "not enough
+    imports!" trap, but it runs after this loop, so the over-read happens
+    first. Bounding the loop by `imports->size` lets the short case fall
+    through to that existing trap instead. Valid and over-supplied lists
+    build the same `RefVec` as before.
+
+diff --git a/src/interp/interp-wasm-c-api.cc b/src/interp/interp-wasm-c-api.cc
+index 56eacb4..6d857e7 100644
+--- a/src/interp/interp-wasm-c-api.cc
++++ b/src/interp/interp-wasm-c-api.cc
+@@ -741,8 +741,17 @@ own wasm_instance_t* wasm_instance_new(wasm_store_t* store,
+   assert(module);
+   assert(store);
+ 
++  // The caller must supply exactly as many imports as the module declares;
++  // reading imports->data[i] beyond imports->size would be out of bounds.
++  size_t import_count = module->As<Module>()->import_types().size();
++  if (imports->size != import_count) {
++    *trap_out = new wasm_trap_t{
++        Trap::New(store->I, "wrong number of imports provided")};
++    return nullptr;
++  }
++
+   RefVec import_refs;
+-  for (size_t i = 0; i < module->As<Module>()->import_types().size(); i++) {
++  for (size_t i = 0; i < import_count; i++) {
+     import_refs.push_back(imports->data[i]->I->self());
+   }
+ 
+
+commit fb047130174be8ffad5718182ac83c2f5dcb45be
+Author:     aizu-m <aizumusheer2@gmail.com>
+AuthorDate: Thu Jul 9 05:26:49 2026 +0530
+Commit:     GitHub <noreply@github.com>
+CommitDate: Wed Jul 8 16:56:49 2026 -0700
+
+    Check memory64 addr+offset overflow in wasm2c store/atomic/simd ops (#2790)
+    
+    Comparing wasm2c output either side of 4bedf7c ("check address + offset
+    addition for memory64"):
+    
+        // load  (fixed in 4bedf7c)
+        i64_load(&M0, (u64)checked_add_u64(var_j0, 16u));
+        // store (still unchecked)
+        i64_store(&M0, (u64)(var_j0) + 16, var_j1);
+    
+    That commit only converted `CWriter::Write(const LoadExpr&)`. For an i64
+    memory the store still adds the static offset with a wrapping `+`, and
+    so do the SIMD lane/splat/zero and atomic emitters.
+    
+    How I hit it: memory64 module, `i64.store offset=16` at address
+    `0xFFFFFFFFFFFFFFF0`. The sum overflows u64 to 0, the generated
+    `RANGE_CHECK` sees an in-range address, and the write lands at guest
+    address 0. Per the spec that access should trap; the load form already
+    does after 4bedf7c.
+    
+    Applied the same `checked_add_u64` guard to `StoreExpr`,
+    `SimdLoadLaneExpr`, `SimdStoreLaneExpr`, `LoadSplatExpr`,
+    `LoadZeroExpr`, `AtomicLoadExpr`, `AtomicStoreExpr`, `AtomicRmwExpr` and
+    `AtomicRmwCmpxchgExpr` for `is_64` memories. The 32-bit output is byte
+    for byte unchanged. The wasm2c spec tests (memory64, threads, simd)
+    still pass.
+
+diff --git a/src/c-writer.cc b/src/c-writer.cc
+index 2924451..923397b 100644
+--- a/src/c-writer.cc
++++ b/src/c-writer.cc
+@@ -469,6 +469,9 @@ class CWriter {
+   void Write(const BinaryExpr&);
+   void Write(const CompareExpr&);
+   void Write(const ConvertExpr&);
++  void WriteMemoryAddress(Index stack_index,
++                          const Memory* memory,
++                          Address offset);
+   void Write(const LoadExpr&);
+   void Write(const StoreExpr&);
+   void Write(const UnaryExpr&);
+@@ -5299,6 +5302,24 @@ void CWriter::Write(const ConvertExpr& expr) {
+   }
+ }
+ 
++// Write the address operand of a memory access: the addend from the stack
++// plus the constant offset. For a 64-bit memory both values are u64, so the
++// addition can wrap; use checked addition, which traps on overflow. For a
++// 32-bit memory both values are u32 promoted to u64, so the addition cannot
++// overflow.
++void CWriter::WriteMemoryAddress(Index stack_index,
++                                 const Memory* memory,
++                                 Address offset) {
++  Write("(u64)");
++  if (offset == 0) {
++    Write("(", StackVar(stack_index), ")");
++  } else if (memory->page_limits.is_64) {
++    Write("checked_add_u64(", StackVar(stack_index), ", ", offset, "u)");
++  } else {
++    Write("(", StackVar(stack_index), ") + ", offset, "u");
++  }
++}
++
+ void CWriter::Write(const LoadExpr& expr) {
+   std::string func;
+   // clang-format off
+@@ -5335,18 +5356,8 @@ void CWriter::Write(const LoadExpr& expr) {
+ 
+   Type result_type = expr.opcode.GetResultType();
+   Write(StackVar(0, result_type), " = ", func, "(",
+-        ExternalInstancePtr(ModuleFieldType::Memory, memory->name), ", (u64)");
+-  if (expr.offset == 0) {
+-    Write("(", StackVar(0), ")");
+-  } else {
+-    if (memory->page_limits.is_64) {
+-      // two u64's being added. Use checked addition
+-      Write("checked_add_u64(", StackVar(0), ", ", expr.offset, "u)");
+-    } else {
+-      // two u32's being added and promoted to u64
+-      Write("(", StackVar(0), ") + ", expr.offset, "u");
+-    }
+-  }
++        ExternalInstancePtr(ModuleFieldType::Memory, memory->name), ", ");
++  WriteMemoryAddress(0, memory, expr.offset);
+   Write(");", Newline());
+   DropTypes(1);
+   PushType(result_type);
+@@ -5376,9 +5387,8 @@ void CWriter::Write(const StoreExpr& expr) {
+   func = GetMemoryAPIString(*memory, func);
+ 
+   Write(func, "(", ExternalInstancePtr(ModuleFieldType::Memory, memory->name),
+-        ", (u64)(", StackVar(1), ")");
+-  if (expr.offset != 0)
+-    Write(" + ", expr.offset);
++        ", ");
++  WriteMemoryAddress(1, memory, expr.offset);
+   Write(", ", StackVar(0), ");", Newline());
+   DropTypes(2);
+ }
+@@ -5836,11 +5846,8 @@ void CWriter::Write(const SimdLoadLaneExpr& expr) {
+   Memory* memory = module_->memories[module_->GetMemoryIndex(expr.memidx)];
+   Type result_type = expr.opcode.GetResultType();
+   Write(StackVar(1, result_type), " = ", func, expr.val, "(",
+-        ExternalInstancePtr(ModuleFieldType::Memory, memory->name), ", (u64)(",
+-        StackVar(1), ")");
+-
+-  if (expr.offset != 0)
+-    Write(" + ", expr.offset, "u");
++        ExternalInstancePtr(ModuleFieldType::Memory, memory->name), ", ");
++  WriteMemoryAddress(1, memory, expr.offset);
+   Write(", ", StackVar(0));
+   Write(");", Newline());
+ 
+@@ -5863,11 +5870,8 @@ void CWriter::Write(const SimdStoreLaneExpr& expr) {
+   Memory* memory = module_->memories[module_->GetMemoryIndex(expr.memidx)];
+ 
+   Write(func, expr.val, "(",
+-        ExternalInstancePtr(ModuleFieldType::Memory, memory->name), ", (u64)(",
+-        StackVar(1), ")");
+-
+-  if (expr.offset != 0)
+-    Write(" + ", expr.offset, "u");
++        ExternalInstancePtr(ModuleFieldType::Memory, memory->name), ", ");
++  WriteMemoryAddress(1, memory, expr.offset);
+   Write(", ", StackVar(0));
+   Write(");", Newline());
+ 
+@@ -5909,10 +5913,8 @@ void CWriter::Write(const LoadSplatExpr& expr) {
+   // clang-format on
+   Type result_type = expr.opcode.GetResultType();
+   Write(StackVar(0, result_type), " = ", func, "(",
+-        ExternalInstancePtr(ModuleFieldType::Memory, memory->name), ", (u64)(",
+-        StackVar(0), ")");
+-  if (expr.offset != 0)
+-    Write(" + ", expr.offset);
++        ExternalInstancePtr(ModuleFieldType::Memory, memory->name), ", ");
++  WriteMemoryAddress(0, memory, expr.offset);
+   Write(");", Newline());
+ 
+   DropTypes(1);
+@@ -5934,10 +5936,8 @@ void CWriter::Write(const LoadZeroExpr& expr) {
+ 
+   Type result_type = expr.opcode.GetResultType();
+   Write(StackVar(0, result_type), " = ", func, "(",
+-        ExternalInstancePtr(ModuleFieldType::Memory, memory->name), ", (u64)(",
+-        StackVar(0), ")");
+-  if (expr.offset != 0)
+-    Write(" + ", expr.offset);
++        ExternalInstancePtr(ModuleFieldType::Memory, memory->name), ", ");
++  WriteMemoryAddress(0, memory, expr.offset);
+   Write(");", Newline());
+ 
+   DropTypes(1);
+@@ -5966,10 +5966,8 @@ void CWriter::Write(const AtomicLoadExpr& expr) {
+ 
+   Type result_type = expr.opcode.GetResultType();
+   Write(StackVar(0, result_type), " = ", func, "(",
+-        ExternalInstancePtr(ModuleFieldType::Memory, memory->name), ", (u64)(",
+-        StackVar(0), ")");
+-  if (expr.offset != 0)
+-    Write(" + ", expr.offset, "u");
++        ExternalInstancePtr(ModuleFieldType::Memory, memory->name), ", ");
++  WriteMemoryAddress(0, memory, expr.offset);
+   Write(");", Newline());
+   DropTypes(1);
+   PushType(result_type);
+@@ -5996,9 +5994,8 @@ void CWriter::Write(const AtomicStoreExpr& expr) {
+   func = GetMemoryAPIString(*memory, func);
+ 
+   Write(func, "(", ExternalInstancePtr(ModuleFieldType::Memory, memory->name),
+-        ", (u64)(", StackVar(1), ")");
+-  if (expr.offset != 0)
+-    Write(" + ", expr.offset);
++        ", ");
++  WriteMemoryAddress(1, memory, expr.offset);
+   Write(", ", StackVar(0), ");", Newline());
+   DropTypes(2);
+ }
+@@ -6060,10 +6057,8 @@ void CWriter::Write(const AtomicRmwExpr& expr) {
+   Type result_type = expr.opcode.GetResultType();
+ 
+   Write(StackVar(1, result_type), " = ", func, "(",
+-        ExternalInstancePtr(ModuleFieldType::Memory, memory->name), ", (u64)(",
+-        StackVar(1), ")");
+-  if (expr.offset != 0)
+-    Write(" + ", expr.offset);
++        ExternalInstancePtr(ModuleFieldType::Memory, memory->name), ", ");
++  WriteMemoryAddress(1, memory, expr.offset);
+   Write(", ", StackVar(0), ");", Newline());
+   DropTypes(2);
+   PushType(result_type);
+@@ -6091,10 +6086,8 @@ void CWriter::Write(const AtomicRmwCmpxchgExpr& expr) {
+   Type result_type = expr.opcode.GetResultType();
+ 
+   Write(StackVar(2, result_type), " = ", func, "(",
+-        ExternalInstancePtr(ModuleFieldType::Memory, memory->name), ", (u64)(",
+-        StackVar(2), ")");
+-  if (expr.offset != 0)
+-    Write(" + ", expr.offset);
++        ExternalInstancePtr(ModuleFieldType::Memory, memory->name), ", ");
++  WriteMemoryAddress(2, memory, expr.offset);
+   Write(", ", StackVar(1), ", ", StackVar(0), ");", Newline());
+   DropTypes(3);
+   PushType(result_type);
+
+commit bf48b8c5ae364b195281398a33a11cdd7fad23d0
+Author:     Aizal Khan <aizumusheer2@gmail.com>
+AuthorDate: Fri Jul 3 22:14:05 2026 +0530
+Commit:     Shravan Narayan <shravanrn@gmail.com>
+CommitDate: Fri Jul 3 10:27:25 2026 -0700
+
+    wasm2c: guard wasm_rt_allocate_memory size overflow and alloc failure
+
+diff --git a/wasm2c/wasm-rt-mem-impl-helper.inc b/wasm2c/wasm-rt-mem-impl-helper.inc
+index dfad844..4e209ee 100644
+--- a/wasm2c/wasm-rt-mem-impl-helper.inc
++++ b/wasm2c/wasm-rt-mem-impl-helper.inc
+@@ -68,7 +68,10 @@ void MEMORY_API_NAME(wasm_rt_allocate_memory)(MEMORY_TYPE* memory,
+                                               uint64_t max_pages,
+                                               bool is64,
+                                               uint32_t page_size) {
+-  uint64_t byte_length = initial_pages * page_size;
++  uint64_t byte_length;
++  if (u64_mult_overflow(initial_pages, page_size, &byte_length)) {
++    abort();
++  }
+   memory->size = byte_length;
+   memory->pages = initial_pages;
+   memory->max_pages = max_pages;
+@@ -102,6 +105,9 @@ void MEMORY_API_NAME(wasm_rt_allocate_memory)(MEMORY_TYPE* memory,
+ #endif
+ 
+   memory->data = (MEMORY_CELL_TYPE)calloc(byte_length, 1);
++  if (byte_length != 0 && !memory->data) {
++    abort();
++  }
+   memory->data_end = memory->data + byte_length;
+ }
+ 
+
+commit 1c7bca930694427af1f3076010a1cbc9297b1030
+Author:     Shravan Narayan <shravanrn@gmail.com>
+AuthorDate: Thu Jul 2 21:12:14 2026 -0500
+Commit:     Shravan Narayan <shravanrn@gmail.com>
+CommitDate: Fri Jul 3 00:10:11 2026 -0700
+
+    wasm2c: (Security) fix runtime overflows when running Wasm modules with memory64
+
+diff --git a/wasm2c/wasm-rt-mem-impl-helper.inc b/wasm2c/wasm-rt-mem-impl-helper.inc
+index 63d10bc..dfad844 100644
+--- a/wasm2c/wasm-rt-mem-impl-helper.inc
++++ b/wasm2c/wasm-rt-mem-impl-helper.inc
+@@ -141,15 +141,19 @@ static uint64_t MEMORY_API_NAME(grow_memory_impl)(MEMORY_TYPE* memory,
+                                                   uint64_t delta) {
+   uint64_t old_pages = memory->pages;
+   uint64_t new_pages = memory->pages + delta;
+-  if (new_pages == 0) {
+-    return 0;
++  if (delta == 0) {
++    return old_pages;
+   }
+   if (new_pages < old_pages || new_pages > memory->max_pages) {
+     return (uint64_t)-1;
+   }
+-  uint64_t old_size = old_pages * memory->page_size;
+-  uint64_t new_size = new_pages * memory->page_size;
+-  uint64_t delta_size = delta * memory->page_size;
++
++  uint64_t old_size, new_size, delta_size;
++  if (u64_mult_overflow(old_pages, memory->page_size, &old_size) ||
++      u64_mult_overflow(new_pages, memory->page_size, &new_size) ||
++      u64_mult_overflow(delta, memory->page_size, &delta_size)) {
++    return (uint64_t)-1;
++  }
+ 
+   int err = MEMORY_API_NAME(expand_data_allocation)(memory, old_size, new_size,
+                                                     delta_size);
+diff --git a/wasm2c/wasm-rt-mem-impl.c b/wasm2c/wasm-rt-mem-impl.c
+index 953c92d..2a335dd 100644
+--- a/wasm2c/wasm-rt-mem-impl.c
++++ b/wasm2c/wasm-rt-mem-impl.c
+@@ -140,6 +140,16 @@ static uint64_t get_alloc_size_for_mmap_default32(uint64_t max_pages) {
+ 
+ #endif /* WASM_RT_USE_MMAP */
+ 
++static bool u64_mult_overflow(uint64_t a, uint64_t b, uint64_t* result) {
++  uint64_t x = a * b;
++  *result = x;
++  if (a != 0 && x / a != b) {
++    // overflow
++    return true;
++  }
++  return false;
++}
++
+ // Include operations for memory
+ #define WASM_RT_MEM_OPS
+ #include "wasm-rt-mem-impl-helper.inc"
+
+commit 435b7da6260124d7ab65724f21fcc47512a7f915
+Author:     aizu-m <aizumusheer2@gmail.com>
+AuthorDate: Tue Jun 9 23:23:23 2026 +0530
+Commit:     GitHub <noreply@github.com>
+CommitDate: Tue Jun 9 10:53:23 2026 -0700
+
+    [wasm2c] Avoid size_t overflow in wasm_rt_grow table reallocation (#2756)
+    
+    On a 32-bit (ILP32) build, growing a funcref table in `wasm_rt_grow`:
+    
+        new_elems            = 230000000          (<= table->max_size)
+        new_elems * sizeof   = 4600000000 bytes   (computed as uint64_t)
+        realloc() size_t arg = 305032704 bytes    (truncated to 32-bit)
+    
+    `new_elems` is a `uint64_t` but only bounded by `table->max_size`, which
+    can be `UINT32_MAX`. The element is a multi-pointer struct, so the byte
+    count crosses 2^32 long before `new_elems` does. The product is then
+    narrowed to `realloc`'s `size_t` parameter, so the reallocation is far
+    too small. The loop right after writes `new_elems` elements into it. A
+    guest `table.grow` with a large delta on a table with a large max
+    reaches this.
+    
+    Found while reading the table path looking for the realloc-side
+    equivalent of the recent wasi size fix. `calloc` in `wasm_rt_allocate`
+    is safe because it overflows-checks its two operands; the grow path does
+    the multiply itself and hands the result straight to `realloc`, which
+    does not.
+    
+    Reject the grow when the byte size would not fit in `size_t`, before the
+    realloc. No effect on 64-bit. The shared include covers the funcref,
+    externref and exnref variants.
+
+diff --git a/wasm2c/wasm-rt-impl-tableops.inc b/wasm2c/wasm-rt-impl-tableops.inc
+index 7619302..323a32f 100644
+--- a/wasm2c/wasm-rt-impl-tableops.inc
++++ b/wasm2c/wasm-rt-impl-tableops.inc
+@@ -69,6 +69,9 @@ uint32_t WASM_RT_TABLE_APINAME(wasm_rt_grow)(WASM_RT_TABLE_TYPE* table,
+   if ((new_elems < old_elems) || (new_elems > table->max_size)) {
+     return (uint32_t)-1;
+   }
++  if (new_elems > SIZE_MAX / sizeof(WASM_RT_TABLE_ELEMENT_TYPE)) {
++    return (uint32_t)-1;
++  }
+   void* new_data =
+       realloc(table->data, new_elems * sizeof(WASM_RT_TABLE_ELEMENT_TYPE));
+   if (!new_data) {
+
+commit 2d84a9980efe4bc107f2504c912d5c6ced7192c9
+Author:     aizu-m <aizumusheer2@gmail.com>
+AuthorDate: Fri Jun 5 21:57:09 2026 +0530
+Commit:     GitHub <noreply@github.com>
+CommitDate: Fri Jun 5 09:27:09 2026 -0700
+
+    Use unsigned shift in GetAlignment to avoid signed overflow (#2755)
+    
+    Reading the two binary readers side by side, the load/store alignment
+    immediate gets widened differently:
+    
+        binary-reader-ir.cc:      1ull << alignment_log2
+        binary-reader-interp.cc:  1 << alignment_log2
+    
+    The interp form shifts a signed int. CheckAlignment only rejects
+    alignment_log2 >= 32, so a load or store in an untrusted module can
+    carry alignment_log2 == 31, and 1 << 31 on int is signed overflow.
+    Switching the literal to 1u makes the shift unsigned; the returned value
+    is unchanged.
+
+diff --git a/src/interp/binary-reader-interp.cc b/src/interp/binary-reader-interp.cc
+index 9f36afd..bb87a67 100644
+--- a/src/interp/binary-reader-interp.cc
++++ b/src/interp/binary-reader-interp.cc
+@@ -985,7 +985,7 @@ Result BinaryReaderInterp::OnSimdLaneOpExpr(Opcode opcode, uint64_t value) {
+ }
+ 
+ uint32_t GetAlignment(Address alignment_log2) {
+-  return alignment_log2 < 32 ? 1 << alignment_log2 : ~0u;
++  return alignment_log2 < 32 ? 1u << alignment_log2 : ~0u;
+ }
+ 
+ Result BinaryReaderInterp::OnSimdLoadLaneExpr(Opcode opcode,
+
+commit 9bbc21ef33932532fbee97025eecb5b5a6fa4d7f
+Author:     aizu-m <aizumusheer2@gmail.com>
+AuthorDate: Tue Jun 2 22:53:37 2026 +0530
+Commit:     GitHub <noreply@github.com>
+CommitDate: Tue Jun 2 10:23:37 2026 -0700
+
+    [wasi-interp] Fix integer overflow in wasi getMemPtr size calculation (#2752)
+    
+    `getMemPtr` computes the access size as `num_elems * sizeof(T)` in
+    `size_t` (interp-wasi.cc:608), which truncates on 32-bit targets so an
+    oversized guest iovec count passes `IsValidAccess` and the caller then
+    reads out of bounds. Widen the multiplication to 64 bits to match the
+    `IsValidAccess` signature.
+
+diff --git a/src/interp/interp-wasi.cc b/src/interp/interp-wasi.cc
+index 5fa0c88..509982c 100644
+--- a/src/interp/interp-wasi.cc
++++ b/src/interp/interp-wasi.cc
+@@ -605,12 +605,12 @@ class WasiInstance {
+                    uint32_t num_elems,
+                    T** result,
+                    Trap::Ptr* trap) {
+-    if (!memory->IsValidAccess(address, 0, num_elems * sizeof(T))) {
++    if (!memory->IsValidAccess(address, 0, u64{num_elems} * sizeof(T))) {
+       *trap =
+           Trap::New(*instance.store(),
+                     StringPrintf("out of bounds memory access: "
+                                  "[%u, %" PRIu64 ") >= max value %" PRIu64,
+-                                 address, u64{address} + num_elems * sizeof(T),
++                                 address, u64{address} + u64{num_elems} * sizeof(T),
+                                  memory->ByteSize()));
+       return Result::Error;
+     }
+
+commit 6367a02e9fddefb62dcb1a1a61af3d067c93ae9a
+Author:     Hyxogen <8938732+Hyxogen@users.noreply.github.com>
+AuthorDate: Mon Nov 20 20:30:46 2023 +0100
+Commit:     GitHub <noreply@github.com>
+CommitDate: Mon Nov 20 11:30:46 2023 -0800
+
+    decompiler.cc: fix vector oob when if has empty then (#2334)
+
+diff --git a/src/decompiler.cc b/src/decompiler.cc
+index 3eab2dd..257de83 100644
+--- a/src/decompiler.cc
++++ b/src/decompiler.cc
+@@ -527,7 +527,10 @@ struct Decompiler {
+           ifs.precedence = Precedence::If;
+           return std::move(ifs);
+         } else {
+-          auto s = cat("if (", ifs.v[0], ") { ", thenp.v[0], " }");
++          auto s = cat("if (", ifs.v[0], ") {");
++          if (!thenp.v.empty())
++            s += cat(" ", thenp.v[0], " ");
++          s += "}";
+           if (elsep)
+             s += cat(" else { ", elsep->v[0], " }");
+           return Value{{std::move(s)}, Precedence::If};
+diff --git a/test/decompile/basic.txt b/test/decompile/basic.txt
+index 2b63e4a..b8cdaea 100644
+--- a/test/decompile/basic.txt
++++ b/test/decompile/basic.txt
+@@ -105,6 +105,10 @@
+     i32.const 0  ;; fi
+     call_indirect
+     i32.const 0
++    if
++    else
++    end
++    i32.const 0
+   )
+   (func $g (param) (result) (local i32)
+     ;; This is rare, but requires special handling: uses of local outside scope
+@@ -183,6 +187,7 @@ export function f(a:int, b:int):int {
+   nop;
+   is_null(null);
+   call_indirect(0);
++  if (0) {}
+   return 0;
+ }
+ 
+
+commit 713becedfe45e7b7a993d7efb6fd2994f064b234
+Author:     Sam Clegg <sbc@chromium.org>
+AuthorDate: Wed Aug 19 11:28:42 2020 -0700
+Commit:     GitHub <noreply@github.com>
+CommitDate: Wed Aug 19 11:28:42 2020 -0700
+
+    Fix integer overflow in objdump name tracking (#1524)
+    
+    Fixes: #1520
+
+diff --git a/src/binary-reader-logging.cc b/src/binary-reader-logging.cc
+index b95aa2f..b74dcf4 100644
+--- a/src/binary-reader-logging.cc
++++ b/src/binary-reader-logging.cc
+@@ -130,12 +130,13 @@ Result BinaryReaderLogging::BeginSection(Index section_index,
+   return reader_->BeginSection(section_index, section_type, size);
+ }
+ 
+-Result BinaryReaderLogging::BeginCustomSection(Offset size,
++Result BinaryReaderLogging::BeginCustomSection(Index section_index,
++                                               Offset size,
+                                                string_view section_name) {
+   LOGF("BeginCustomSection('" PRIstringview "', size: %" PRIzd ")\n",
+        WABT_PRINTF_STRING_VIEW_ARG(section_name), size);
+   Indent();
+-  return reader_->BeginCustomSection(size, section_name);
++  return reader_->BeginCustomSection(section_index, size, section_name);
+ }
+ 
+ Result BinaryReaderLogging::OnFuncType(Index index,
+diff --git a/src/binary-reader-logging.h b/src/binary-reader-logging.h
+index af7a92b..a461572 100644
+--- a/src/binary-reader-logging.h
++++ b/src/binary-reader-logging.h
+@@ -37,7 +37,9 @@ class BinaryReaderLogging : public BinaryReaderDelegate {
+                       BinarySection section_type,
+                       Offset size) override;
+ 
+-  Result BeginCustomSection(Offset size, string_view section_name) override;
++  Result BeginCustomSection(Index section_index,
++                            Offset size,
++                            string_view section_name) override;
+   Result EndCustomSection() override;
+ 
+   Result BeginTypeSection(Offset size) override;
+diff --git a/src/binary-reader-nop.h b/src/binary-reader-nop.h
+index e186ed1..492687b 100644
+--- a/src/binary-reader-nop.h
++++ b/src/binary-reader-nop.h
+@@ -36,7 +36,9 @@ class BinaryReaderNop : public BinaryReaderDelegate {
+   }
+ 
+   /* Custom section */
+-  Result BeginCustomSection(Offset size, string_view section_name) override {
++  Result BeginCustomSection(Index section_index,
++                            Offset size,
++                            string_view section_name) override {
+     return Result::Ok;
+   }
+   Result EndCustomSection() override { return Result::Ok; }
+diff --git a/src/binary-reader-objdump.cc b/src/binary-reader-objdump.cc
+index 931db76..649358d 100644
+--- a/src/binary-reader-objdump.cc
++++ b/src/binary-reader-objdump.cc
+@@ -205,14 +205,16 @@ class BinaryReaderObjdumpPrepass : public BinaryReaderObjdumpBase {
+                       Offset size) override {
+     BinaryReaderObjdumpBase::BeginSection(section_index, section_code, size);
+     if (section_code != BinarySection::Custom) {
+-      objdump_state_->section_names.push_back(
+-          wabt::GetSectionName(section_code));
++      objdump_state_->section_names.Set(section_index,
++                                        wabt::GetSectionName(section_code));
+     }
+     return Result::Ok;
+   }
+ 
+-  Result BeginCustomSection(Offset size, string_view section_name) override {
+-    objdump_state_->section_names.push_back(section_name);
++  Result BeginCustomSection(Index section_index,
++                            Offset size,
++                            string_view section_name) override {
++    objdump_state_->section_names.Set(section_index, section_name);
+     return Result::Ok;
+   }
+ 
+@@ -734,7 +736,9 @@ class BinaryReaderObjdump : public BinaryReaderObjdumpBase {
+   Result BeginSection(Index section_index,
+                       BinarySection section_type,
+                       Offset size) override;
+-  Result BeginCustomSection(Offset size, string_view section_name) override;
++  Result BeginCustomSection(Index section_index,
++                            Offset size,
++                            string_view section_name) override;
+ 
+   Result OnTypeCount(Index count) override;
+   Result OnFuncType(Index index,
+@@ -932,7 +936,8 @@ BinaryReaderObjdump::BinaryReaderObjdump(const uint8_t* data,
+     : BinaryReaderObjdumpBase(data, size, options, objdump_state),
+       out_stream_(FileStream::CreateStdout()) {}
+ 
+-Result BinaryReaderObjdump::BeginCustomSection(Offset size,
++Result BinaryReaderObjdump::BeginCustomSection(Index section_index,
++                                               Offset size,
+                                                string_view section_name) {
+   PrintDetails(" - name: \"" PRIstringview "\"\n",
+                WABT_PRINTF_STRING_VIEW_ARG(section_name));
+@@ -1854,20 +1859,16 @@ Result BinaryReaderObjdump::OnEventType(Index index, Index sig_index) {
+ }  // end anonymous namespace
+ 
+ string_view ObjdumpNames::Get(Index index) const {
+-  return index < names.size() ? names[index] : string_view();
++  auto iter = names.find(index);
++  if (iter == names.end())
++    return string_view();
++  return iter->second;
+ }
+ 
+ void ObjdumpNames::Set(Index index, string_view name) {
+-  if (names.size() <= index) {
+-    names.resize(index + 1);
+-  }
+   names[index] = name.to_string();
+ }
+ 
+-void ObjdumpNames::push_back(string_view name) {
+-  names.push_back(name.to_string());
+-}
+-
+ Result ReadBinaryObjdump(const uint8_t* data,
+                          size_t size,
+                          ObjdumpOptions* options,
+diff --git a/src/binary-reader-objdump.h b/src/binary-reader-objdump.h
+index 8c60947..b1e24f8 100644
+--- a/src/binary-reader-objdump.h
++++ b/src/binary-reader-objdump.h
+@@ -17,8 +17,8 @@
+ #ifndef WABT_BINARY_READER_OBJDUMP_H_
+ #define WABT_BINARY_READER_OBJDUMP_H_
+ 
++#include <map>
+ #include <string>
+-#include <vector>
+ 
+ #include "src/common.h"
+ #include "src/feature.h"
+@@ -59,9 +59,8 @@ struct ObjdumpSymbol {
+ struct ObjdumpNames {
+   string_view Get(Index index) const;
+   void Set(Index index, string_view name);
+-  void push_back(string_view name);
+ 
+-  std::vector<std::string> names;
++  std::map<Index, std::string> names;
+ };
+ 
+ // read_binary_objdump uses this state to store information from previous runs
+diff --git a/src/binary-reader.cc b/src/binary-reader.cc
+index 27d6b85..d782eab 100644
+--- a/src/binary-reader.cc
++++ b/src/binary-reader.cc
+@@ -133,7 +133,8 @@ class BinaryReader {
+   Result ReadRelocSection(Offset section_size) WABT_WARN_UNUSED;
+   Result ReadDylinkSection(Offset section_size) WABT_WARN_UNUSED;
+   Result ReadLinkingSection(Offset section_size) WABT_WARN_UNUSED;
+-  Result ReadCustomSection(Offset section_size) WABT_WARN_UNUSED;
++  Result ReadCustomSection(Index section_index,
++                           Offset section_size) WABT_WARN_UNUSED;
+   Result ReadTypeSection(Offset section_size) WABT_WARN_UNUSED;
+   Result ReadImportSection(Offset section_size) WABT_WARN_UNUSED;
+   Result ReadFunctionSection(Offset section_size) WABT_WARN_UNUSED;
+@@ -1973,10 +1974,11 @@ Result BinaryReader::ReadEventSection(Offset section_size) {
+   return Result::Ok;
+ }
+ 
+-Result BinaryReader::ReadCustomSection(Offset section_size) {
++Result BinaryReader::ReadCustomSection(Index section_index,
++                                       Offset section_size) {
+   string_view section_name;
+   CHECK_RESULT(ReadStr(&section_name, "section name"));
+-  CALLBACK(BeginCustomSection, section_size, section_name);
++  CALLBACK(BeginCustomSection, section_index, section_size, section_name);
+   ValueRestoreGuard<bool, &BinaryReader::reading_custom_section_> guard(this);
+   reading_custom_section_ = true;
+ 
+@@ -2458,7 +2460,7 @@ Result BinaryReader::ReadSections() {
+     Result section_result = Result::Error;
+     switch (section) {
+       case BinarySection::Custom:
+-        section_result = ReadCustomSection(section_size);
++        section_result = ReadCustomSection(section_index, section_size);
+         if (options_.fail_on_custom_section_error) {
+           result |= section_result;
+         } else {
+diff --git a/src/binary-reader.h b/src/binary-reader.h
+index 9525867..1c3fcf1 100644
+--- a/src/binary-reader.h
++++ b/src/binary-reader.h
+@@ -83,7 +83,9 @@ class BinaryReaderDelegate {
+                               Offset size) = 0;
+ 
+   /* Custom section */
+-  virtual Result BeginCustomSection(Offset size, string_view section_name) = 0;
++  virtual Result BeginCustomSection(Index section_index,
++                                    Offset size,
++                                    string_view section_name) = 0;
+   virtual Result EndCustomSection() = 0;
+ 
+   /* Type section */
+diff --git a/test/binary/bad-export-out-of-range.txt b/test/binary/bad-export-out-of-range.txt
+new file mode 100644
+index 0000000..eee0722
+--- /dev/null
++++ b/test/binary/bad-export-out-of-range.txt
+@@ -0,0 +1,11 @@
++;;; TOOL: run-gen-wasm-bad
++magic
++version
++section(TYPE) { count[1] function params[0] results[0] }
++section(FUNCTION) { count[1] sig[0] }
++section(EXPORT) { count[1] str("foo") func_kind func[leb_u32(4294967295)] }
++section(CODE) { count[1] func { locals[0] } }
++(;; STDERR ;;;
++out/test/binary/bad-export-out-of-range/bad-export-out-of-range.wasm:000001f: error: function variable out of range: 4294967295 (max 1)
++out/test/binary/bad-export-out-of-range/bad-export-out-of-range.wasm:000001f: error: function variable out of range: 4294967295 (max 1)
++;;; STDERR ;;)
+
+commit 5c48f3bdd5ab8b7c27d4959840407ce09a31f0cf
+Author:     Ben Smith <binji@chromium.org>
+AuthorDate: Wed Apr 29 00:31:05 2020 -0700
+Commit:     GitHub <noreply@github.com>
+CommitDate: Wed Apr 29 00:31:05 2020 -0700
+
+    Fix address overflow bug in wasm2c (#1401)
+    
+    This only occurs when the immediate offset is small (`int` sized). The
+    stack offset is `u32` and the immediate is an `int`, so the usual
+    arithmetic conversions converts the result to a `u32`, which wraps the
+    address before checking for overflow.
+    
+    There are already spec tests for overflow, but these use an offset of
+    `4294967295`, which is `long` (at least on LP64 systems). This means
+    that the sum's type is `u32 + long` which is `long`. This is why the
+    tests pass. I've added additional tests for these cases here:
+    https://github.com/WebAssembly/spec/pull/1188
+    
+    This fixes issue #1400.
+
+diff --git a/src/c-writer.cc b/src/c-writer.cc
+index 98a683c..ba7e5c4 100644
+--- a/src/c-writer.cc
++++ b/src/c-writer.cc
+@@ -2080,10 +2080,10 @@ void CWriter::Write(const LoadExpr& expr) {
+ 
+   Type result_type = expr.opcode.GetResultType();
+   Write(StackVar(0, result_type), " = ", func, "(", ExternalPtr(memory->name),
+-        ", (u64)(", StackVar(0));
++        ", (u64)(", StackVar(0), ")");
+   if (expr.offset != 0)
+-    Write(" + ", expr.offset);
+-  Write("));", Newline());
++    Write(" + ", expr.offset, "u");
++  Write(");", Newline());
+   DropTypes(1);
+   PushType(result_type);
+ }
+@@ -2108,10 +2108,10 @@ void CWriter::Write(const StoreExpr& expr) {
+   assert(module_->memories.size() == 1);
+   Memory* memory = module_->memories[0];
+ 
+-  Write(func, "(", ExternalPtr(memory->name), ", (u64)(", StackVar(1));
++  Write(func, "(", ExternalPtr(memory->name), ", (u64)(", StackVar(1), ")");
+   if (expr.offset != 0)
+     Write(" + ", expr.offset);
+-  Write("), ", StackVar(0), ");", Newline());
++  Write(", ", StackVar(0), ");", Newline());
+   DropTypes(2);
+ }
+ 
+diff --git a/test/wasm2c/address-overflow.txt b/test/wasm2c/address-overflow.txt
+new file mode 100644
+index 0000000..c32a52a
+--- /dev/null
++++ b/test/wasm2c/address-overflow.txt
+@@ -0,0 +1,12 @@
++;;; TOOL: run-spec-wasm2c
++(module
++  (memory 1)
++  (func (export "test") (param i32)
++    local.get 0
++    i32.load8_u offset=1
++    drop)
++)
++(assert_trap (invoke "test" (i32.const -1)) "out of bounds memory access")
++(;; STDOUT ;;;
++1/1 tests passed.
++;;; STDOUT ;;)
+
+commit 637e1fdb143aa180d57d87c09e604cb345d11020
+Author:     Ben Smith <binjimin@gmail.com>
+AuthorDate: Fri Jun 15 13:11:24 2018 -0700
+Commit:     GitHub <noreply@github.com>
+CommitDate: Fri Jun 15 13:11:24 2018 -0700
+
+    Fix integer overflow w/ too many locals (#862)
+    
+    The maximum number of locals in a function is 2**32-1.
+
+diff --git a/src/binary-reader.cc b/src/binary-reader.cc
+index 586b333..736e209 100644
+--- a/src/binary-reader.cc
++++ b/src/binary-reader.cc
+@@ -1925,6 +1925,7 @@ Result BinaryReader::ReadCodeSection(Offset section_size) {
+     Offset body_start_offset = state_.offset;
+     Offset end_offset = body_start_offset + body_size;
+ 
++    uint64_t total_locals = 0;
+     Index num_local_decls;
+     CHECK_RESULT(ReadCount(&num_local_decls, "local declaration count"));
+     CALLBACK(OnLocalDeclCount, num_local_decls);
+@@ -1932,6 +1933,9 @@ Result BinaryReader::ReadCodeSection(Offset section_size) {
+       Index num_local_types;
+       CHECK_RESULT(ReadIndex(&num_local_types, "local type count"));
+       ERROR_UNLESS(num_local_types > 0, "local count must be > 0");
++      total_locals += num_local_types;
++      ERROR_UNLESS(total_locals < UINT32_MAX,
++                   "local count must be < 0x10000000");
+       Type local_type;
+       CHECK_RESULT(ReadType(&local_type, "local type"));
+       ERROR_UNLESS(IsConcreteType(local_type), "expected valid local type");
+diff --git a/test/binary/bad-too-many-locals.txt b/test/binary/bad-too-many-locals.txt
+new file mode 100644
+index 0000000..2590b6f
+--- /dev/null
++++ b/test/binary/bad-too-many-locals.txt
+@@ -0,0 +1,35 @@
++;;; TOOL: run-objdump-gen-wasm
++;;; ARGS: -x
++;;; ERROR: 1
++magic
++version
++section(TYPE) { count[1] function params[0] results[0] }
++section(FUNCTION) { count[1] type[0] }
++section(CODE) {
++  count[1]
++  func {
++    locals [
++      decl_count[2]
++      leb_u32(0xffffffff) i32
++      leb_u32(1) i64
++    ]
++  }
++}
++(;; STDERR ;;;
++000001c: error: local count must be < 0x10000000
++;;; STDERR ;;)
++(;; STDOUT ;;;
++
++bad-too-many-locals.wasm:	file format wasm 0x1
++
++Section Details:
++
++Type:
++ - type[0] () -> nil
++Function:
++ - func[0] sig=0
++
++Code Disassembly:
++
++000015 func[0]:
++;;; STDOUT ;;)
+
+commit 15c4a0021cfcd8561779dfde07ff9e380bc12b7b
+Author:     Ben Smith <binjimin@gmail.com>
+AuthorDate: Thu Sep 14 19:06:19 2017 -0700
+Commit:     GitHub <noreply@github.com>
+CommitDate: Thu Sep 14 19:06:19 2017 -0700
+
+    Fix potential use-after-free in WastLexer (#626)
+    
+    Fixes issue #623.
+    
+    * Move Token into its own file.
+    * Add WastParser tests. These ones are used because the source text is
+      very large, and it may be useful to generate parser tests
+      programmatically in the future too.
+    * Reorganize TokenType by the union data member it uses. This makes it
+      easier to determine which member needs to be
+      constructed/copied/destroyed.
+      - Bare (no data)
+      - Literal
+      - Opcode
+      - String
+      - Type
+    * Make Token store its string/literal data directly, rather than share
+      with lexer. This actually fixes the bug.
+    * Fix a couple of line-printing bugs:
+      - Very long tokens (e.g. "a" 20000 times) are now clamped to 80 chars.
+      - Very long lines are displayed properly in errors (e.g. a line with
+        65000 columns).
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 4c185d5..eb510d5 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -205,6 +205,7 @@ endif ()
+ add_custom_target(everything)
+ 
+ add_library(libwabt STATIC
++  src/token.cc
+   src/opcode.cc
+   src/error-handler.cc
+   src/hash-util.cc
+@@ -331,9 +332,11 @@ if (NOT EMSCRIPTEN)
+ 
+     # wabt-unittests
+     set(UNITTESTS_SRCS
++      src/test-circular-array.cc
+       src/test-intrusive-list.cc
+       src/test-string-view.cc
+       src/test-utf8.cc
++      src/test-wast-parser.cc
+       third_party/gtest/googletest/src/gtest_main.cc
+     )
+     wabt_executable(wabt-unittests ${UNITTESTS_SRCS})
+diff --git a/src/lexer-source-line-finder.cc b/src/lexer-source-line-finder.cc
+index e2669d4..f71733e 100644
+--- a/src/lexer-source-line-finder.cc
++++ b/src/lexer-source-line-finder.cc
+@@ -84,8 +84,8 @@ Result LexerSourceLineFinder::GetLineOffsets(int find_line,
+ 
+   assert(!line_ranges_.empty());
+   Offset buffer_file_offset = 0;
+-  CHECK_RESULT(source_->Tell(&buffer_file_offset));
+   while (!IsLineCached(find_line) && !eof_) {
++    CHECK_RESULT(source_->Tell(&buffer_file_offset));
+     size_t read_size = source_->Fill(buffer.data(), buffer.size());
+     if (read_size < buffer.size())
+       eof_ = true;
+diff --git a/src/prebuilt/wast-lexer-gen.cc b/src/prebuilt/wast-lexer-gen.cc
+index 5b73453..0e9f293 100644
+--- a/src/prebuilt/wast-lexer-gen.cc
++++ b/src/prebuilt/wast-lexer-gen.cc
+@@ -23,7 +23,6 @@
+ 
+ #include "config.h"
+ 
+-#include "src/circular-array.h"
+ #include "src/error-handler.h"
+ #include "src/lexer-source.h"
+ #include "src/wast-parser.h"
+@@ -85,144 +84,6 @@
+ 
+ namespace wabt {
+ 
+-const char* GetTokenTypeName(TokenType token_type) {
+-  static const char* s_names[] = {
+-      "Invalid",
+-      "Reserved",
+-      "EOF",
+-      "(",
+-      ")",
+-      "NAT",
+-      "INT",
+-      "FLOAT",
+-      "TEXT",
+-      "VAR",
+-      "VALUETYPE",
+-      "anyfunc",
+-      "mut",
+-      "nop",
+-      "drop",
+-      "block",
+-      "end",
+-      "if",
+-      "then",
+-      "else",
+-      "loop",
+-      "br",
+-      "br_if",
+-      "br_table",
+-      "try",
+-      "catch",
+-      "catch_all",
+-      "throw",
+-      "rethrow",
+-      "call",
+-      "call_indirect",
+-      "return",
+-      "get_local",
+-      "set_local",
+-      "tee_local",
+-      "get_global",
+-      "set_global",
+-      "LOAD",
+-      "STORE",
+-      "offset=",
+-      "align=",
+-      "CONST",
+-      "UNARY",
+-      "BINARY",
+-      "COMPARE",
+-      "CONVERT",
+-      "select",
+-      "unreachable",
+-      "current_memory",
+-      "grow_memory",
+-      "func",
+-      "start",
+-      "type",
+-      "param",
+-      "result",
+-      "local",
+-      "global",
+-      "table",
+-      "elem",
+-      "memory",
+-      "data",
+-      "offset",
+-      "import",
+-      "export",
+-      "except",
+-      "module",
+-      "bin",
+-      "quote",
+-      "register",
+-      "invoke",
+-      "get",
+-      "assert_malformed",
+-      "assert_invalid",
+-      "assert_unlinkable",
+-      "assert_return",
+-      "assert_return_canonical_nan",
+-      "assert_return_arithmetic_nan",
+-      "assert_trap",
+-      "assert_exhaustion",
+-  };
+-
+-  static_assert(
+-      WABT_ARRAY_SIZE(s_names) == WABT_ENUM_COUNT(TokenType),
+-      "Expected TokenType names list length to match number of TokenTypes.");
+-
+-  int x = static_cast<int>(token_type);
+-  if (x < WABT_ENUM_COUNT(TokenType))
+-    return s_names[x];
+-
+-  return "Invalid";
+-}
+-
+-Token::Token(Location loc, TokenType token_type)
+-    : loc(loc), token_type(token_type) {}
+-
+-Token::Token(Location loc, TokenType token_type, Type type)
+-    : loc(loc), token_type(token_type), type(type) {}
+-
+-Token::Token(Location loc, TokenType token_type, StringTerminal text)
+-    : loc(loc), token_type(token_type), text(text) {}
+-
+-Token::Token(Location loc, TokenType token_type, Opcode opcode)
+-    : loc(loc), token_type(token_type), opcode(opcode) {}
+-
+-Token::Token(Location loc, TokenType token_type, LiteralTerminal literal)
+-    : loc(loc), token_type(token_type), literal(literal) {}
+-
+-std::string Token::to_string() const {
+-  switch (token_type) {
+-    case TokenType::Nat:
+-    case TokenType::Int:
+-    case TokenType::Float:
+-      return literal.text.to_string();
+-
+-    case TokenType::Reserved:
+-    case TokenType::Text:
+-    case TokenType::Var:
+-      return text.to_string();
+-
+-    case TokenType::ValueType:
+-      return GetTypeName(type);
+-
+-    case TokenType::Load:
+-    case TokenType::Store:
+-    case TokenType::Const:
+-    case TokenType::Unary:
+-    case TokenType::Binary:
+-    case TokenType::Compare:
+-    case TokenType::Convert:
+-      return opcode.GetName();
+-
+-    default:
+-      return GetTokenTypeName(token_type);
+-  }
+-}
+-
+ WastLexer::WastLexer(std::unique_ptr<LexerSource> source, const char* filename)
+     : source_(std::move(source)),
+       line_finder_(source_->Clone()),
+@@ -261,12 +122,12 @@ Location WastLexer::GetLocation() {
+   return Location(filename_, line_, COLUMN(next_pos_), COLUMN(cursor_));
+ }
+ 
+-LiteralTerminal WastLexer::MakeLiteral(LiteralType type) {
+-  return LiteralTerminal(type, GetText());
++Literal WastLexer::MakeLiteral(LiteralType type) {
++  return Literal(type, GetText());
+ }
+ 
+-StringTerminal WastLexer::GetText(size_t offset) {
+-  return StringTerminal(yytext + offset, yyleng - offset);
++std::string WastLexer::GetText(size_t offset) {
++  return std::string(yytext + offset, yyleng - offset);
+ }
+ 
+ Result WastLexer::Fill(size_t need) {
+@@ -324,7 +185,7 @@ Result WastLexer::Fill(size_t need) {
+ }
+ 
+ Token WastLexer::GetToken(WastParser* parser) {
+-#line 328 "src/prebuilt/wast-lexer-gen.cc"
++#line 189 "src/prebuilt/wast-lexer-gen.cc"
+ 
+ enum YYCONDTYPE {
+ 	YYCOND_i,
+@@ -333,13 +194,13 @@ enum YYCONDTYPE {
+ 	YYCOND_BLOCK_COMMENT,
+ };
+ 
+-#line 325 "src/wast-lexer.cc"
++#line 186 "src/wast-lexer.cc"
+   YYCONDTYPE cond = YYCOND_i;  // i is the initial state.
+ 
+   for (;;) {
+     next_pos_ = cursor_;
+     
+-#line 343 "src/prebuilt/wast-lexer-gen.cc"
++#line 204 "src/prebuilt/wast-lexer-gen.cc"
+ {
+ 	unsigned char yych;
+ 	unsigned int yyaccept = 0;
+@@ -384,29 +245,29 @@ YYCOND_BAD_TEXT:
+ 	}
+ 	++cursor_;
+ yy4:
+-#line 387 "src/wast-lexer.cc"
++#line 248 "src/wast-lexer.cc"
+ 	{ ERROR("illegal character in string");
+                                   continue; }
+-#line 391 "src/prebuilt/wast-lexer-gen.cc"
++#line 252 "src/prebuilt/wast-lexer-gen.cc"
+ yy5:
+ 	++cursor_;
+ 	BEGIN(YYCOND_i);
+-#line 380 "src/wast-lexer.cc"
++#line 241 "src/wast-lexer.cc"
+ 	{ ERROR("newline in string");
+                                   NEWLINE;
+                                   continue; }
+-#line 399 "src/prebuilt/wast-lexer-gen.cc"
++#line 260 "src/prebuilt/wast-lexer-gen.cc"
+ yy7:
+ 	++cursor_;
+-#line 379 "src/wast-lexer.cc"
++#line 240 "src/wast-lexer.cc"
+ 	{ continue; }
+-#line 404 "src/prebuilt/wast-lexer-gen.cc"
++#line 265 "src/prebuilt/wast-lexer-gen.cc"
+ yy9:
+ 	++cursor_;
+ 	BEGIN(YYCOND_i);
+-#line 386 "src/wast-lexer.cc"
++#line 247 "src/wast-lexer.cc"
+ 	{ RETURN_TEXT(Text); }
+-#line 410 "src/prebuilt/wast-lexer-gen.cc"
++#line 271 "src/prebuilt/wast-lexer-gen.cc"
+ yy11:
+ 	yyaccept = 0;
+ 	yych = *(marker_ = ++cursor_);
+@@ -458,9 +319,9 @@ yy11:
+ yy12:
+ 	++cursor_;
+ yy13:
+-#line 389 "src/wast-lexer.cc"
++#line 250 "src/wast-lexer.cc"
+ 	{ MAYBE_MALFORMED_UTF8(" in string"); }
+-#line 464 "src/prebuilt/wast-lexer-gen.cc"
++#line 325 "src/prebuilt/wast-lexer-gen.cc"
+ yy14:
+ 	yych = *++cursor_;
+ 	if (yych <= 0x7F) goto yy13;
+@@ -499,11 +360,11 @@ yy19:
+ yy20:
+ 	++cursor_;
+ yy21:
+-#line 383 "src/wast-lexer.cc"
++#line 244 "src/wast-lexer.cc"
+ 	{ ERROR("bad escape \"%.*s\"",
+                                         static_cast<int>(yyleng), yytext);
+                                   continue; }
+-#line 507 "src/prebuilt/wast-lexer-gen.cc"
++#line 368 "src/prebuilt/wast-lexer-gen.cc"
+ yy22:
+ 	yych = *++cursor_;
+ 	if (yych <= '@') {
+@@ -589,14 +450,14 @@ YYCOND_BLOCK_COMMENT:
+ yy34:
+ 	++cursor_;
+ yy35:
+-#line 629 "src/wast-lexer.cc"
++#line 490 "src/wast-lexer.cc"
+ 	{ continue; }
+-#line 595 "src/prebuilt/wast-lexer-gen.cc"
++#line 456 "src/prebuilt/wast-lexer-gen.cc"
+ yy36:
+ 	++cursor_;
+-#line 628 "src/wast-lexer.cc"
++#line 489 "src/wast-lexer.cc"
+ 	{ NEWLINE; continue; }
+-#line 600 "src/prebuilt/wast-lexer-gen.cc"
++#line 461 "src/prebuilt/wast-lexer-gen.cc"
+ yy38:
+ 	yych = *++cursor_;
+ 	if (yych == ';') goto yy48;
+@@ -608,9 +469,9 @@ yy39:
+ yy40:
+ 	++cursor_;
+ yy41:
+-#line 630 "src/wast-lexer.cc"
++#line 491 "src/wast-lexer.cc"
+ 	{ MAYBE_MALFORMED_UTF8(" in block comment"); }
+-#line 614 "src/prebuilt/wast-lexer-gen.cc"
++#line 475 "src/prebuilt/wast-lexer-gen.cc"
+ yy42:
+ 	yych = *++cursor_;
+ 	if (yych <= 0x7F) goto yy41;
+@@ -643,16 +504,16 @@ yy47:
+ 	goto yy41;
+ yy48:
+ 	++cursor_;
+-#line 624 "src/wast-lexer.cc"
++#line 485 "src/wast-lexer.cc"
+ 	{ COMMENT_NESTING++; continue; }
+-#line 649 "src/prebuilt/wast-lexer-gen.cc"
++#line 510 "src/prebuilt/wast-lexer-gen.cc"
+ yy50:
+ 	++cursor_;
+-#line 625 "src/wast-lexer.cc"
++#line 486 "src/wast-lexer.cc"
+ 	{ if (--COMMENT_NESTING == 0)
+                                     BEGIN(YYCOND_i);
+                                   continue; }
+-#line 656 "src/prebuilt/wast-lexer-gen.cc"
++#line 517 "src/prebuilt/wast-lexer-gen.cc"
+ yy52:
+ 	yych = *++cursor_;
+ 	if (yych <= 0x7F) goto yy53;
+@@ -741,21 +602,21 @@ yy57:
+ 			if (yych <= 0xF4) goto yy76;
+ 		}
+ yy59:
+-#line 622 "src/wast-lexer.cc"
++#line 483 "src/wast-lexer.cc"
+ 		{ continue; }
+-#line 747 "src/prebuilt/wast-lexer-gen.cc"
++#line 608 "src/prebuilt/wast-lexer-gen.cc"
+ yy60:
+ 		++cursor_;
+ 		BEGIN(YYCOND_i);
+-#line 621 "src/wast-lexer.cc"
++#line 482 "src/wast-lexer.cc"
+ 		{ NEWLINE; continue; }
+-#line 753 "src/prebuilt/wast-lexer-gen.cc"
++#line 614 "src/prebuilt/wast-lexer-gen.cc"
+ yy62:
+ 		++cursor_;
+ yy63:
+-#line 635 "src/wast-lexer.cc"
++#line 496 "src/wast-lexer.cc"
+ 		{ MAYBE_MALFORMED_UTF8(""); }
+-#line 759 "src/prebuilt/wast-lexer-gen.cc"
++#line 620 "src/prebuilt/wast-lexer-gen.cc"
+ yy64:
+ 		yych = *++cursor_;
+ 		if (yych <= 0x7F) goto yy63;
+@@ -976,9 +837,9 @@ YYCOND_i:
+ yy79:
+ 		++cursor_;
+ yy80:
+-#line 634 "src/wast-lexer.cc"
++#line 495 "src/wast-lexer.cc"
+ 		{ ERROR("unexpected char"); continue; }
+-#line 982 "src/prebuilt/wast-lexer-gen.cc"
++#line 843 "src/prebuilt/wast-lexer-gen.cc"
+ yy81:
+ 		++cursor_;
+ 		if (limit_ <= cursor_) FILL(1);
+@@ -986,14 +847,14 @@ yy81:
+ 		if (yybm[0+yych] & 4) {
+ 			goto yy81;
+ 		}
+-#line 632 "src/wast-lexer.cc"
++#line 493 "src/wast-lexer.cc"
+ 		{ continue; }
+-#line 992 "src/prebuilt/wast-lexer-gen.cc"
++#line 853 "src/prebuilt/wast-lexer-gen.cc"
+ yy84:
+ 		++cursor_;
+-#line 631 "src/wast-lexer.cc"
++#line 492 "src/wast-lexer.cc"
+ 		{ NEWLINE; continue; }
+-#line 997 "src/prebuilt/wast-lexer-gen.cc"
++#line 858 "src/prebuilt/wast-lexer-gen.cc"
+ yy86:
+ 		++cursor_;
+ 		if (limit_ <= cursor_) FILL(1);
+@@ -1003,9 +864,9 @@ yy87:
+ 			goto yy86;
+ 		}
+ yy88:
+-#line 633 "src/wast-lexer.cc"
++#line 494 "src/wast-lexer.cc"
+ 		{ RETURN_TEXT(Reserved); }
+-#line 1009 "src/prebuilt/wast-lexer-gen.cc"
++#line 870 "src/prebuilt/wast-lexer-gen.cc"
+ yy89:
+ 		yyaccept = 0;
+ 		yych = *(marker_ = ++cursor_);
+@@ -1015,9 +876,9 @@ yy89:
+ 		if (yych <= 0xF4) goto yy129;
+ yy90:
+ 		BEGIN(YYCOND_BAD_TEXT);
+-#line 378 "src/wast-lexer.cc"
++#line 239 "src/wast-lexer.cc"
+ 		{ continue; }
+-#line 1021 "src/prebuilt/wast-lexer-gen.cc"
++#line 882 "src/prebuilt/wast-lexer-gen.cc"
+ yy91:
+ 		yych = *++cursor_;
+ 		if (yych <= '\'') {
+@@ -1037,14 +898,14 @@ yy91:
+ yy92:
+ 		++cursor_;
+ 		if ((yych = *cursor_) == ';') goto yy143;
+-#line 369 "src/wast-lexer.cc"
++#line 230 "src/wast-lexer.cc"
+ 		{ RETURN(Lpar); }
+-#line 1043 "src/prebuilt/wast-lexer-gen.cc"
++#line 904 "src/prebuilt/wast-lexer-gen.cc"
+ yy94:
+ 		++cursor_;
+-#line 370 "src/wast-lexer.cc"
++#line 231 "src/wast-lexer.cc"
+ 		{ RETURN(Rpar); }
+-#line 1048 "src/prebuilt/wast-lexer-gen.cc"
++#line 909 "src/prebuilt/wast-lexer-gen.cc"
+ yy96:
+ 		yych = *++cursor_;
+ 		if (yych <= 'h') {
+@@ -1094,9 +955,9 @@ yy97:
+ 			}
+ 		}
+ yy98:
+-#line 371 "src/wast-lexer.cc"
++#line 232 "src/wast-lexer.cc"
+ 		{ RETURN_LITERAL(Nat, Int); }
+-#line 1100 "src/prebuilt/wast-lexer-gen.cc"
++#line 961 "src/prebuilt/wast-lexer-gen.cc"
+ yy99:
+ 		++cursor_;
+ 		if ((limit_ - cursor_) < 3) FILL(3);
+@@ -1271,9 +1132,9 @@ yy119:
+ yy120:
+ 		++cursor_;
+ yy121:
+-#line 635 "src/wast-lexer.cc"
++#line 496 "src/wast-lexer.cc"
+ 		{ MAYBE_MALFORMED_UTF8(""); }
+-#line 1277 "src/prebuilt/wast-lexer-gen.cc"
++#line 1138 "src/prebuilt/wast-lexer-gen.cc"
+ yy122:
+ 		yych = *++cursor_;
+ 		if (yych <= 0x7F) goto yy121;
+@@ -1343,9 +1204,9 @@ yy130:
+ 		}
+ yy131:
+ 		++cursor_;
+-#line 377 "src/wast-lexer.cc"
++#line 238 "src/wast-lexer.cc"
+ 		{ RETURN_TEXT(Text); }
+-#line 1349 "src/prebuilt/wast-lexer-gen.cc"
++#line 1210 "src/prebuilt/wast-lexer-gen.cc"
+ yy133:
+ 		++cursor_;
+ 		if (limit_ <= cursor_) FILL(1);
+@@ -1440,15 +1301,15 @@ yy141:
+ 		if (yych <= ';') goto yy142;
+ 		if (yych <= '}') goto yy86;
+ yy142:
+-#line 618 "src/wast-lexer.cc"
++#line 479 "src/wast-lexer.cc"
+ 		{ RETURN_TEXT(Var); }
+-#line 1446 "src/prebuilt/wast-lexer-gen.cc"
++#line 1307 "src/prebuilt/wast-lexer-gen.cc"
+ yy143:
+ 		++cursor_;
+ 		BEGIN(YYCOND_BLOCK_COMMENT);
+-#line 623 "src/wast-lexer.cc"
++#line 484 "src/wast-lexer.cc"
+ 		{ COMMENT_NESTING = 1; continue; }
+-#line 1452 "src/prebuilt/wast-lexer-gen.cc"
++#line 1313 "src/prebuilt/wast-lexer-gen.cc"
+ yy145:
+ 		++cursor_;
+ 		if ((yych = *cursor_) <= ':') {
+@@ -1489,9 +1350,9 @@ yy145:
+ 			}
+ 		}
+ yy146:
+-#line 372 "src/wast-lexer.cc"
++#line 233 "src/wast-lexer.cc"
+ 		{ RETURN_LITERAL(Int, Int); }
+-#line 1495 "src/prebuilt/wast-lexer-gen.cc"
++#line 1356 "src/prebuilt/wast-lexer-gen.cc"
+ yy147:
+ 		++cursor_;
+ 		if ((limit_ - cursor_) < 3) FILL(3);
+@@ -1561,9 +1422,9 @@ yy151:
+ 			}
+ 		}
+ yy152:
+-#line 373 "src/wast-lexer.cc"
++#line 234 "src/wast-lexer.cc"
+ 		{ RETURN_LITERAL(Float, Float); }
+-#line 1567 "src/prebuilt/wast-lexer-gen.cc"
++#line 1428 "src/prebuilt/wast-lexer-gen.cc"
+ yy153:
+ 		yych = *++cursor_;
+ 		if (yych <= ',') {
+@@ -1620,9 +1481,9 @@ yy155:
+ yy156:
+ 		++cursor_;
+ 		BEGIN(YYCOND_LINE_COMMENT);
+-#line 620 "src/wast-lexer.cc"
++#line 481 "src/wast-lexer.cc"
+ 		{ continue; }
+-#line 1626 "src/prebuilt/wast-lexer-gen.cc"
++#line 1487 "src/prebuilt/wast-lexer-gen.cc"
+ yy158:
+ 		yych = *++cursor_;
+ 		if (yych == 'i') goto yy215;
+@@ -1661,9 +1522,9 @@ yy163:
+ 			}
+ 		}
+ yy164:
+-#line 402 "src/wast-lexer.cc"
++#line 263 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE0(Br); }
+-#line 1667 "src/prebuilt/wast-lexer-gen.cc"
++#line 1528 "src/prebuilt/wast-lexer-gen.cc"
+ yy165:
+ 		yych = *++cursor_;
+ 		if (yych == 'l') goto yy221;
+@@ -1732,9 +1593,9 @@ yy180:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 398 "src/wast-lexer.cc"
++#line 259 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE0(If); }
+-#line 1738 "src/prebuilt/wast-lexer-gen.cc"
++#line 1599 "src/prebuilt/wast-lexer-gen.cc"
+ yy182:
+ 		yych = *++cursor_;
+ 		if (yych == 'p') goto yy245;
+@@ -2072,9 +1933,9 @@ yy228:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 408 "src/wast-lexer.cc"
++#line 269 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE0(End); }
+-#line 2078 "src/prebuilt/wast-lexer-gen.cc"
++#line 1939 "src/prebuilt/wast-lexer-gen.cc"
+ yy230:
+ 		yych = *++cursor_;
+ 		if (yych == 'e') goto yy301;
+@@ -2102,9 +1963,9 @@ yy232:
+ 			}
+ 		}
+ yy233:
+-#line 392 "src/wast-lexer.cc"
++#line 253 "src/wast-lexer.cc"
+ 		{ RETURN_TYPE(ValueType, F32); }
+-#line 2108 "src/prebuilt/wast-lexer-gen.cc"
++#line 1969 "src/prebuilt/wast-lexer-gen.cc"
+ yy234:
+ 		++cursor_;
+ 		if ((yych = *cursor_) <= ')') {
+@@ -2124,9 +1985,9 @@ yy234:
+ 			}
+ 		}
+ yy235:
+-#line 393 "src/wast-lexer.cc"
++#line 254 "src/wast-lexer.cc"
+ 		{ RETURN_TYPE(ValueType, F64); }
+-#line 2130 "src/prebuilt/wast-lexer-gen.cc"
++#line 1991 "src/prebuilt/wast-lexer-gen.cc"
+ yy236:
+ 		yych = *++cursor_;
+ 		if (yych == 'c') goto yy305;
+@@ -2149,9 +2010,9 @@ yy237:
+ 			}
+ 		}
+ yy238:
+-#line 604 "src/wast-lexer.cc"
++#line 465 "src/wast-lexer.cc"
+ 		{ RETURN(Get); }
+-#line 2155 "src/prebuilt/wast-lexer-gen.cc"
++#line 2016 "src/prebuilt/wast-lexer-gen.cc"
+ yy239:
+ 		yych = *++cursor_;
+ 		if (yych == 'b') goto yy308;
+@@ -2179,9 +2040,9 @@ yy241:
+ 			}
+ 		}
+ yy242:
+-#line 390 "src/wast-lexer.cc"
++#line 251 "src/wast-lexer.cc"
+ 		{ RETURN_TYPE(ValueType, I32); }
+-#line 2185 "src/prebuilt/wast-lexer-gen.cc"
++#line 2046 "src/prebuilt/wast-lexer-gen.cc"
+ yy243:
+ 		++cursor_;
+ 		if ((yych = *cursor_) <= ')') {
+@@ -2201,9 +2062,9 @@ yy243:
+ 			}
+ 		}
+ yy244:
+-#line 391 "src/wast-lexer.cc"
++#line 252 "src/wast-lexer.cc"
+ 		{ RETURN_TYPE(ValueType, I64); }
+-#line 2207 "src/prebuilt/wast-lexer-gen.cc"
++#line 2068 "src/prebuilt/wast-lexer-gen.cc"
+ yy245:
+ 		yych = *++cursor_;
+ 		if (yych == 'o') goto yy312;
+@@ -2213,9 +2074,9 @@ yy246:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 375 "src/wast-lexer.cc"
++#line 236 "src/wast-lexer.cc"
+ 		{ RETURN_LITERAL(Float, Infinity); }
+-#line 2219 "src/prebuilt/wast-lexer-gen.cc"
++#line 2080 "src/prebuilt/wast-lexer-gen.cc"
+ yy248:
+ 		yych = *++cursor_;
+ 		if (yych == 'o') goto yy313;
+@@ -2241,9 +2102,9 @@ yy253:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 395 "src/wast-lexer.cc"
++#line 256 "src/wast-lexer.cc"
+ 		{ RETURN(Mut); }
+-#line 2247 "src/prebuilt/wast-lexer-gen.cc"
++#line 2108 "src/prebuilt/wast-lexer-gen.cc"
+ yy255:
+ 		++cursor_;
+ 		if ((yych = *cursor_) <= ')') {
+@@ -2263,17 +2124,17 @@ yy255:
+ 			}
+ 		}
+ yy256:
+-#line 376 "src/wast-lexer.cc"
++#line 237 "src/wast-lexer.cc"
+ 		{ RETURN_LITERAL(Float, Nan); }
+-#line 2269 "src/prebuilt/wast-lexer-gen.cc"
++#line 2130 "src/prebuilt/wast-lexer-gen.cc"
+ yy257:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 396 "src/wast-lexer.cc"
+-		{ RETURN(Nop); }
+-#line 2277 "src/prebuilt/wast-lexer-gen.cc"
++#line 257 "src/wast-lexer.cc"
++		{ RETURN_OPCODE0(Nop); }
++#line 2138 "src/prebuilt/wast-lexer-gen.cc"
+ yy259:
+ 		yych = *++cursor_;
+ 		if (yych == 's') goto yy320;
+@@ -2332,9 +2193,9 @@ yy272:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 613 "src/wast-lexer.cc"
++#line 474 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE0(Try); }
+-#line 2338 "src/prebuilt/wast-lexer-gen.cc"
++#line 2199 "src/prebuilt/wast-lexer-gen.cc"
+ yy274:
+ 		yych = *++cursor_;
+ 		if (yych == 'e') goto yy335;
+@@ -2448,9 +2309,9 @@ yy279:
+ 			}
+ 		}
+ yy280:
+-#line 374 "src/wast-lexer.cc"
++#line 235 "src/wast-lexer.cc"
+ 		{ RETURN_LITERAL(Float, Hexfloat); }
+-#line 2454 "src/prebuilt/wast-lexer-gen.cc"
++#line 2315 "src/prebuilt/wast-lexer-gen.cc"
+ yy281:
+ 		yych = *++cursor_;
+ 		if (yych <= ',') {
+@@ -2508,9 +2369,9 @@ yy289:
+ 			}
+ 		}
+ yy290:
+-#line 405 "src/wast-lexer.cc"
++#line 266 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE0(Call); }
+-#line 2514 "src/prebuilt/wast-lexer-gen.cc"
++#line 2375 "src/prebuilt/wast-lexer-gen.cc"
+ yy291:
+ 		yych = *++cursor_;
+ 		if (yych == 'h') goto yy353;
+@@ -2524,33 +2385,33 @@ yy293:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 597 "src/wast-lexer.cc"
++#line 458 "src/wast-lexer.cc"
+ 		{ RETURN(Data); }
+-#line 2530 "src/prebuilt/wast-lexer-gen.cc"
++#line 2391 "src/prebuilt/wast-lexer-gen.cc"
+ yy295:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 407 "src/wast-lexer.cc"
++#line 268 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE0(Drop); }
+-#line 2538 "src/prebuilt/wast-lexer-gen.cc"
++#line 2399 "src/prebuilt/wast-lexer-gen.cc"
+ yy297:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 596 "src/wast-lexer.cc"
++#line 457 "src/wast-lexer.cc"
+ 		{ RETURN(Elem); }
+-#line 2546 "src/prebuilt/wast-lexer-gen.cc"
++#line 2407 "src/prebuilt/wast-lexer-gen.cc"
+ yy299:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 400 "src/wast-lexer.cc"
+-		{ RETURN(Else); }
+-#line 2554 "src/prebuilt/wast-lexer-gen.cc"
++#line 261 "src/wast-lexer.cc"
++		{ RETURN_OPCODE0(Else); }
++#line 2415 "src/prebuilt/wast-lexer-gen.cc"
+ yy301:
+ 		yych = *++cursor_;
+ 		if (yych == 'p') goto yy356;
+@@ -2599,9 +2460,9 @@ yy305:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 585 "src/wast-lexer.cc"
++#line 446 "src/wast-lexer.cc"
+ 		{ RETURN(Func); }
+-#line 2605 "src/prebuilt/wast-lexer-gen.cc"
++#line 2466 "src/prebuilt/wast-lexer-gen.cc"
+ yy307:
+ 		yych = *++cursor_;
+ 		if (yych == 'g') goto yy383;
+@@ -2671,9 +2532,9 @@ yy315:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 401 "src/wast-lexer.cc"
++#line 262 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE0(Loop); }
+-#line 2677 "src/prebuilt/wast-lexer-gen.cc"
++#line 2538 "src/prebuilt/wast-lexer-gen.cc"
+ yy317:
+ 		yych = *++cursor_;
+ 		if (yych == 'r') goto yy420;
+@@ -2740,9 +2601,9 @@ yy332:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 399 "src/wast-lexer.cc"
++#line 260 "src/wast-lexer.cc"
+ 		{ RETURN(Then); }
+-#line 2746 "src/prebuilt/wast-lexer-gen.cc"
++#line 2607 "src/prebuilt/wast-lexer-gen.cc"
+ yy334:
+ 		yych = *++cursor_;
+ 		if (yych == 'w') goto yy440;
+@@ -2752,9 +2613,9 @@ yy335:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 584 "src/wast-lexer.cc"
++#line 445 "src/wast-lexer.cc"
+ 		{ RETURN(Type); }
+-#line 2758 "src/prebuilt/wast-lexer-gen.cc"
++#line 2619 "src/prebuilt/wast-lexer-gen.cc"
+ yy337:
+ 		yych = *++cursor_;
+ 		if (yych == 'a') goto yy442;
+@@ -2872,17 +2733,17 @@ yy347:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 397 "src/wast-lexer.cc"
+-		{ RETURN(Block); }
+-#line 2878 "src/prebuilt/wast-lexer-gen.cc"
++#line 258 "src/wast-lexer.cc"
++		{ RETURN_OPCODE0(Block); }
++#line 2739 "src/prebuilt/wast-lexer-gen.cc"
+ yy349:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 403 "src/wast-lexer.cc"
++#line 264 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE0(BrIf); }
+-#line 2886 "src/prebuilt/wast-lexer-gen.cc"
++#line 2747 "src/prebuilt/wast-lexer-gen.cc"
+ yy351:
+ 		yych = *++cursor_;
+ 		if (yych == 'b') goto yy449;
+@@ -2909,9 +2770,9 @@ yy353:
+ 			}
+ 		}
+ yy354:
+-#line 614 "src/wast-lexer.cc"
++#line 475 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE0(Catch); }
+-#line 2915 "src/prebuilt/wast-lexer-gen.cc"
++#line 2776 "src/prebuilt/wast-lexer-gen.cc"
+ yy355:
+ 		yych = *++cursor_;
+ 		if (yych == 'n') goto yy452;
+@@ -3256,9 +3117,9 @@ yy418:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 588 "src/wast-lexer.cc"
++#line 449 "src/wast-lexer.cc"
+ 		{ RETURN(Local); }
+-#line 3262 "src/prebuilt/wast-lexer-gen.cc"
++#line 3123 "src/prebuilt/wast-lexer-gen.cc"
+ yy420:
+ 		yych = *++cursor_;
+ 		if (yych == 'y') goto yy577;
+@@ -3280,17 +3141,17 @@ yy424:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 586 "src/wast-lexer.cc"
++#line 447 "src/wast-lexer.cc"
+ 		{ RETURN(Param); }
+-#line 3286 "src/prebuilt/wast-lexer-gen.cc"
++#line 3147 "src/prebuilt/wast-lexer-gen.cc"
+ yy426:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 592 "src/wast-lexer.cc"
++#line 453 "src/wast-lexer.cc"
+ 		{ RETURN(Quote); }
+-#line 3294 "src/prebuilt/wast-lexer-gen.cc"
++#line 3155 "src/prebuilt/wast-lexer-gen.cc"
+ yy428:
+ 		yych = *++cursor_;
+ 		if (yych == 't') goto yy584;
+@@ -3324,17 +3185,17 @@ yy435:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 595 "src/wast-lexer.cc"
++#line 456 "src/wast-lexer.cc"
+ 		{ RETURN(Start); }
+-#line 3330 "src/prebuilt/wast-lexer-gen.cc"
++#line 3191 "src/prebuilt/wast-lexer-gen.cc"
+ yy437:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 593 "src/wast-lexer.cc"
++#line 454 "src/wast-lexer.cc"
+ 		{ RETURN(Table); }
+-#line 3338 "src/prebuilt/wast-lexer-gen.cc"
++#line 3199 "src/prebuilt/wast-lexer-gen.cc"
+ yy439:
+ 		yych = *++cursor_;
+ 		if (yych == 'o') goto yy594;
+@@ -3344,9 +3205,9 @@ yy440:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 616 "src/wast-lexer.cc"
++#line 477 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE0(Throw); }
+-#line 3350 "src/prebuilt/wast-lexer-gen.cc"
++#line 3211 "src/prebuilt/wast-lexer-gen.cc"
+ yy442:
+ 		yych = *++cursor_;
+ 		if (yych == 'c') goto yy595;
+@@ -3396,9 +3257,9 @@ yy447:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 591 "src/wast-lexer.cc"
++#line 452 "src/wast-lexer.cc"
+ 		{ RETURN(Bin); }
+-#line 3402 "src/prebuilt/wast-lexer-gen.cc"
++#line 3263 "src/prebuilt/wast-lexer-gen.cc"
+ yy449:
+ 		yych = *++cursor_;
+ 		if (yych == 'l') goto yy603;
+@@ -3420,17 +3281,17 @@ yy453:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 601 "src/wast-lexer.cc"
++#line 462 "src/wast-lexer.cc"
+ 		{ RETURN(Except); }
+-#line 3426 "src/prebuilt/wast-lexer-gen.cc"
++#line 3287 "src/prebuilt/wast-lexer-gen.cc"
+ yy455:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 600 "src/wast-lexer.cc"
++#line 461 "src/wast-lexer.cc"
+ 		{ RETURN(Export); }
+-#line 3434 "src/prebuilt/wast-lexer-gen.cc"
++#line 3295 "src/prebuilt/wast-lexer-gen.cc"
+ yy457:
+ 		yych = *++cursor_;
+ 		if (yych == 's') goto yy607;
+@@ -3461,9 +3322,9 @@ yy463:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 535 "src/wast-lexer.cc"
++#line 396 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Compare, F32Eq); }
+-#line 3467 "src/prebuilt/wast-lexer-gen.cc"
++#line 3328 "src/prebuilt/wast-lexer-gen.cc"
+ yy465:
+ 		yych = *++cursor_;
+ 		if (yych == 'o') goto yy617;
+@@ -3473,25 +3334,25 @@ yy466:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 545 "src/wast-lexer.cc"
++#line 406 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Compare, F32Ge); }
+-#line 3479 "src/prebuilt/wast-lexer-gen.cc"
++#line 3340 "src/prebuilt/wast-lexer-gen.cc"
+ yy468:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 543 "src/wast-lexer.cc"
++#line 404 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Compare, F32Gt); }
+-#line 3487 "src/prebuilt/wast-lexer-gen.cc"
++#line 3348 "src/prebuilt/wast-lexer-gen.cc"
+ yy470:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 541 "src/wast-lexer.cc"
++#line 402 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Compare, F32Le); }
+-#line 3495 "src/prebuilt/wast-lexer-gen.cc"
++#line 3356 "src/prebuilt/wast-lexer-gen.cc"
+ yy472:
+ 		yych = *++cursor_;
+ 		if (yych == 'a') goto yy618;
+@@ -3501,9 +3362,9 @@ yy473:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 539 "src/wast-lexer.cc"
++#line 400 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Compare, F32Lt); }
+-#line 3507 "src/prebuilt/wast-lexer-gen.cc"
++#line 3368 "src/prebuilt/wast-lexer-gen.cc"
+ yy475:
+ 		yych = *++cursor_;
+ 		if (yych == 'x') goto yy619;
+@@ -3536,9 +3397,9 @@ yy478:
+ 			}
+ 		}
+ yy479:
+-#line 537 "src/wast-lexer.cc"
++#line 398 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Compare, F32Ne); }
+-#line 3542 "src/prebuilt/wast-lexer-gen.cc"
++#line 3403 "src/prebuilt/wast-lexer-gen.cc"
+ yy480:
+ 		yych = *++cursor_;
+ 		if (yych == 'i') goto yy628;
+@@ -3585,9 +3446,9 @@ yy490:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 536 "src/wast-lexer.cc"
++#line 397 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Compare, F64Eq); }
+-#line 3591 "src/prebuilt/wast-lexer-gen.cc"
++#line 3452 "src/prebuilt/wast-lexer-gen.cc"
+ yy492:
+ 		yych = *++cursor_;
+ 		if (yych == 'o') goto yy643;
+@@ -3597,25 +3458,25 @@ yy493:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 546 "src/wast-lexer.cc"
++#line 407 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Compare, F64Ge); }
+-#line 3603 "src/prebuilt/wast-lexer-gen.cc"
++#line 3464 "src/prebuilt/wast-lexer-gen.cc"
+ yy495:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 544 "src/wast-lexer.cc"
++#line 405 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Compare, F64Gt); }
+-#line 3611 "src/prebuilt/wast-lexer-gen.cc"
++#line 3472 "src/prebuilt/wast-lexer-gen.cc"
+ yy497:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 542 "src/wast-lexer.cc"
++#line 403 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Compare, F64Le); }
+-#line 3619 "src/prebuilt/wast-lexer-gen.cc"
++#line 3480 "src/prebuilt/wast-lexer-gen.cc"
+ yy499:
+ 		yych = *++cursor_;
+ 		if (yych == 'a') goto yy644;
+@@ -3625,9 +3486,9 @@ yy500:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 540 "src/wast-lexer.cc"
++#line 401 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Compare, F64Lt); }
+-#line 3631 "src/prebuilt/wast-lexer-gen.cc"
++#line 3492 "src/prebuilt/wast-lexer-gen.cc"
+ yy502:
+ 		yych = *++cursor_;
+ 		if (yych == 'x') goto yy645;
+@@ -3660,9 +3521,9 @@ yy505:
+ 			}
+ 		}
+ yy506:
+-#line 538 "src/wast-lexer.cc"
++#line 399 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Compare, F64Ne); }
+-#line 3666 "src/prebuilt/wast-lexer-gen.cc"
++#line 3527 "src/prebuilt/wast-lexer-gen.cc"
+ yy507:
+ 		yych = *++cursor_;
+ 		if (yych == 'o') goto yy654;
+@@ -3700,9 +3561,9 @@ yy515:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 589 "src/wast-lexer.cc"
++#line 450 "src/wast-lexer.cc"
+ 		{ RETURN(Global); }
+-#line 3706 "src/prebuilt/wast-lexer-gen.cc"
++#line 3567 "src/prebuilt/wast-lexer-gen.cc"
+ yy517:
+ 		yych = *++cursor_;
+ 		if (yych == 'e') goto yy663;
+@@ -3749,9 +3610,9 @@ yy524:
+ 			}
+ 		}
+ yy525:
+-#line 515 "src/wast-lexer.cc"
++#line 376 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Compare, I32Eq); }
+-#line 3755 "src/prebuilt/wast-lexer-gen.cc"
++#line 3616 "src/prebuilt/wast-lexer-gen.cc"
+ yy526:
+ 		yych = *++cursor_;
+ 		if (yych == 't') goto yy676;
+@@ -3785,17 +3646,17 @@ yy533:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 517 "src/wast-lexer.cc"
++#line 378 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Compare, I32Ne); }
+-#line 3791 "src/prebuilt/wast-lexer-gen.cc"
++#line 3652 "src/prebuilt/wast-lexer-gen.cc"
+ yy535:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 487 "src/wast-lexer.cc"
++#line 348 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Binary, I32Or); }
+-#line 3799 "src/prebuilt/wast-lexer-gen.cc"
++#line 3660 "src/prebuilt/wast-lexer-gen.cc"
+ yy537:
+ 		yych = *++cursor_;
+ 		if (yych == 'p') goto yy684;
+@@ -3876,9 +3737,9 @@ yy552:
+ 			}
+ 		}
+ yy553:
+-#line 516 "src/wast-lexer.cc"
++#line 377 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Compare, I64Eq); }
+-#line 3882 "src/prebuilt/wast-lexer-gen.cc"
++#line 3743 "src/prebuilt/wast-lexer-gen.cc"
+ yy554:
+ 		yych = *++cursor_;
+ 		if (yych == 't') goto yy710;
+@@ -3912,17 +3773,17 @@ yy561:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 518 "src/wast-lexer.cc"
++#line 379 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Compare, I64Ne); }
+-#line 3918 "src/prebuilt/wast-lexer-gen.cc"
++#line 3779 "src/prebuilt/wast-lexer-gen.cc"
+ yy563:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 488 "src/wast-lexer.cc"
++#line 349 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Binary, I64Or); }
+-#line 3926 "src/prebuilt/wast-lexer-gen.cc"
++#line 3787 "src/prebuilt/wast-lexer-gen.cc"
+ yy565:
+ 		yych = *++cursor_;
+ 		if (yych == 'p') goto yy718;
+@@ -3962,33 +3823,33 @@ yy573:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 599 "src/wast-lexer.cc"
++#line 460 "src/wast-lexer.cc"
+ 		{ RETURN(Import); }
+-#line 3968 "src/prebuilt/wast-lexer-gen.cc"
++#line 3829 "src/prebuilt/wast-lexer-gen.cc"
+ yy575:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 603 "src/wast-lexer.cc"
++#line 464 "src/wast-lexer.cc"
+ 		{ RETURN(Invoke); }
+-#line 3976 "src/prebuilt/wast-lexer-gen.cc"
++#line 3837 "src/prebuilt/wast-lexer-gen.cc"
+ yy577:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 594 "src/wast-lexer.cc"
++#line 455 "src/wast-lexer.cc"
+ 		{ RETURN(Memory); }
+-#line 3984 "src/prebuilt/wast-lexer-gen.cc"
++#line 3845 "src/prebuilt/wast-lexer-gen.cc"
+ yy579:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 590 "src/wast-lexer.cc"
++#line 451 "src/wast-lexer.cc"
+ 		{ RETURN(Module); }
+-#line 3992 "src/prebuilt/wast-lexer-gen.cc"
++#line 3853 "src/prebuilt/wast-lexer-gen.cc"
+ yy581:
+ 		++cursor_;
+ 		if (limit_ <= cursor_) FILL(1);
+@@ -4033,9 +3894,9 @@ yy582:
+ 			}
+ 		}
+ yy583:
+-#line 598 "src/wast-lexer.cc"
++#line 459 "src/wast-lexer.cc"
+ 		{ RETURN(Offset); }
+-#line 4039 "src/prebuilt/wast-lexer-gen.cc"
++#line 3900 "src/prebuilt/wast-lexer-gen.cc"
+ yy584:
+ 		yych = *++cursor_;
+ 		if (yych == 'e') goto yy734;
+@@ -4045,9 +3906,9 @@ yy585:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 587 "src/wast-lexer.cc"
++#line 448 "src/wast-lexer.cc"
+ 		{ RETURN(Result); }
+-#line 4051 "src/prebuilt/wast-lexer-gen.cc"
++#line 3912 "src/prebuilt/wast-lexer-gen.cc"
+ yy587:
+ 		yych = *++cursor_;
+ 		if (yych == 'w') goto yy735;
+@@ -4057,17 +3918,17 @@ yy588:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 409 "src/wast-lexer.cc"
++#line 270 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE0(Return); }
+-#line 4063 "src/prebuilt/wast-lexer-gen.cc"
++#line 3924 "src/prebuilt/wast-lexer-gen.cc"
+ yy590:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 580 "src/wast-lexer.cc"
++#line 441 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE0(Select); }
+-#line 4071 "src/prebuilt/wast-lexer-gen.cc"
++#line 3932 "src/prebuilt/wast-lexer-gen.cc"
+ yy592:
+ 		yych = *++cursor_;
+ 		if (yych == 'o') goto yy737;
+@@ -4106,9 +3967,9 @@ yy596:
+ 			}
+ 		}
+ yy597:
+-#line 439 "src/wast-lexer.cc"
++#line 300 "src/wast-lexer.cc"
+ 		{ RETURN_TEXT_AT(AlignEqNat, 6); }
+-#line 4112 "src/prebuilt/wast-lexer-gen.cc"
++#line 3973 "src/prebuilt/wast-lexer-gen.cc"
+ yy598:
+ 		++cursor_;
+ 		if (limit_ <= cursor_) FILL(1);
+@@ -4138,9 +3999,9 @@ yy600:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 394 "src/wast-lexer.cc"
++#line 255 "src/wast-lexer.cc"
+ 		{ RETURN(Anyfunc); }
+-#line 4144 "src/prebuilt/wast-lexer-gen.cc"
++#line 4005 "src/prebuilt/wast-lexer-gen.cc"
+ yy602:
+ 		yych = *++cursor_;
+ 		switch (yych) {
+@@ -4173,17 +4034,17 @@ yy607:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 454 "src/wast-lexer.cc"
++#line 315 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Unary, F32Abs); }
+-#line 4179 "src/prebuilt/wast-lexer-gen.cc"
++#line 4040 "src/prebuilt/wast-lexer-gen.cc"
+ yy609:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 501 "src/wast-lexer.cc"
++#line 362 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Binary, F32Add); }
+-#line 4187 "src/prebuilt/wast-lexer-gen.cc"
++#line 4048 "src/prebuilt/wast-lexer-gen.cc"
+ yy611:
+ 		yych = *++cursor_;
+ 		if (yych == 'l') goto yy754;
+@@ -4206,9 +4067,9 @@ yy615:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 507 "src/wast-lexer.cc"
++#line 368 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Binary, F32Div); }
+-#line 4212 "src/prebuilt/wast-lexer-gen.cc"
++#line 4073 "src/prebuilt/wast-lexer-gen.cc"
+ yy617:
+ 		yych = *++cursor_;
+ 		if (yych == 'o') goto yy760;
+@@ -4222,25 +4083,25 @@ yy619:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 511 "src/wast-lexer.cc"
++#line 372 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Binary, F32Max); }
+-#line 4228 "src/prebuilt/wast-lexer-gen.cc"
++#line 4089 "src/prebuilt/wast-lexer-gen.cc"
+ yy621:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 509 "src/wast-lexer.cc"
++#line 370 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Binary, F32Min); }
+-#line 4236 "src/prebuilt/wast-lexer-gen.cc"
++#line 4097 "src/prebuilt/wast-lexer-gen.cc"
+ yy623:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 505 "src/wast-lexer.cc"
++#line 366 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Binary, F32Mul); }
+-#line 4244 "src/prebuilt/wast-lexer-gen.cc"
++#line 4105 "src/prebuilt/wast-lexer-gen.cc"
+ yy625:
+ 		yych = *++cursor_;
+ 		if (yych == 'r') goto yy763;
+@@ -4250,9 +4111,9 @@ yy626:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 452 "src/wast-lexer.cc"
++#line 313 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Unary, F32Neg); }
+-#line 4256 "src/prebuilt/wast-lexer-gen.cc"
++#line 4117 "src/prebuilt/wast-lexer-gen.cc"
+ yy628:
+ 		yych = *++cursor_;
+ 		if (yych == 'n') goto yy764;
+@@ -4270,9 +4131,9 @@ yy631:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 503 "src/wast-lexer.cc"
++#line 364 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Binary, F32Sub); }
+-#line 4276 "src/prebuilt/wast-lexer-gen.cc"
++#line 4137 "src/prebuilt/wast-lexer-gen.cc"
+ yy633:
+ 		yych = *++cursor_;
+ 		if (yych == 'n') goto yy768;
+@@ -4282,17 +4143,17 @@ yy634:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 455 "src/wast-lexer.cc"
++#line 316 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Unary, F64Abs); }
+-#line 4288 "src/prebuilt/wast-lexer-gen.cc"
++#line 4149 "src/prebuilt/wast-lexer-gen.cc"
+ yy636:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 502 "src/wast-lexer.cc"
++#line 363 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Binary, F64Add); }
+-#line 4296 "src/prebuilt/wast-lexer-gen.cc"
++#line 4157 "src/prebuilt/wast-lexer-gen.cc"
+ yy638:
+ 		yych = *++cursor_;
+ 		if (yych == 'l') goto yy769;
+@@ -4311,9 +4172,9 @@ yy641:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 508 "src/wast-lexer.cc"
++#line 369 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Binary, F64Div); }
+-#line 4317 "src/prebuilt/wast-lexer-gen.cc"
++#line 4178 "src/prebuilt/wast-lexer-gen.cc"
+ yy643:
+ 		yych = *++cursor_;
+ 		if (yych == 'o') goto yy774;
+@@ -4327,25 +4188,25 @@ yy645:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 512 "src/wast-lexer.cc"
++#line 373 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Binary, F64Max); }
+-#line 4333 "src/prebuilt/wast-lexer-gen.cc"
++#line 4194 "src/prebuilt/wast-lexer-gen.cc"
+ yy647:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 510 "src/wast-lexer.cc"
++#line 371 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Binary, F64Min); }
+-#line 4341 "src/prebuilt/wast-lexer-gen.cc"
++#line 4202 "src/prebuilt/wast-lexer-gen.cc"
+ yy649:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 506 "src/wast-lexer.cc"
++#line 367 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Binary, F64Mul); }
+-#line 4349 "src/prebuilt/wast-lexer-gen.cc"
++#line 4210 "src/prebuilt/wast-lexer-gen.cc"
+ yy651:
+ 		yych = *++cursor_;
+ 		if (yych == 'r') goto yy777;
+@@ -4355,9 +4216,9 @@ yy652:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 453 "src/wast-lexer.cc"
++#line 314 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Unary, F64Neg); }
+-#line 4361 "src/prebuilt/wast-lexer-gen.cc"
++#line 4222 "src/prebuilt/wast-lexer-gen.cc"
+ yy654:
+ 		yych = *++cursor_;
+ 		if (yych == 'm') goto yy778;
+@@ -4379,9 +4240,9 @@ yy658:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 504 "src/wast-lexer.cc"
++#line 365 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Binary, F64Sub); }
+-#line 4385 "src/prebuilt/wast-lexer-gen.cc"
++#line 4246 "src/prebuilt/wast-lexer-gen.cc"
+ yy660:
+ 		yych = *++cursor_;
+ 		if (yych == 'n') goto yy783;
+@@ -4403,25 +4264,25 @@ yy664:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 471 "src/wast-lexer.cc"
++#line 332 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Binary, I32Add); }
+-#line 4409 "src/prebuilt/wast-lexer-gen.cc"
++#line 4270 "src/prebuilt/wast-lexer-gen.cc"
+ yy666:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 485 "src/wast-lexer.cc"
++#line 346 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Binary, I32And); }
+-#line 4417 "src/prebuilt/wast-lexer-gen.cc"
++#line 4278 "src/prebuilt/wast-lexer-gen.cc"
+ yy668:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 446 "src/wast-lexer.cc"
++#line 307 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Unary, I32Clz); }
+-#line 4425 "src/prebuilt/wast-lexer-gen.cc"
++#line 4286 "src/prebuilt/wast-lexer-gen.cc"
+ yy670:
+ 		yych = *++cursor_;
+ 		if (yych == 's') goto yy787;
+@@ -4431,9 +4292,9 @@ yy671:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 448 "src/wast-lexer.cc"
++#line 309 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Unary, I32Ctz); }
+-#line 4437 "src/prebuilt/wast-lexer-gen.cc"
++#line 4298 "src/prebuilt/wast-lexer-gen.cc"
+ yy673:
+ 		yych = *++cursor_;
+ 		if (yych == '_') goto yy788;
+@@ -4443,9 +4304,9 @@ yy674:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 444 "src/wast-lexer.cc"
++#line 305 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Convert, I32Eqz); }
+-#line 4449 "src/prebuilt/wast-lexer-gen.cc"
++#line 4310 "src/prebuilt/wast-lexer-gen.cc"
+ yy676:
+ 		yych = *++cursor_;
+ 		if (yych == 'e') goto yy789;
+@@ -4479,9 +4340,9 @@ yy682:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 475 "src/wast-lexer.cc"
++#line 336 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Binary, I32Mul); }
+-#line 4485 "src/prebuilt/wast-lexer-gen.cc"
++#line 4346 "src/prebuilt/wast-lexer-gen.cc"
+ yy684:
+ 		yych = *++cursor_;
+ 		if (yych == 'c') goto yy808;
+@@ -4504,9 +4365,9 @@ yy688:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 491 "src/wast-lexer.cc"
++#line 352 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Binary, I32Shl); }
+-#line 4510 "src/prebuilt/wast-lexer-gen.cc"
++#line 4371 "src/prebuilt/wast-lexer-gen.cc"
+ yy690:
+ 		yych = *++cursor_;
+ 		if (yych == '_') goto yy815;
+@@ -4520,9 +4381,9 @@ yy692:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 473 "src/wast-lexer.cc"
++#line 334 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Binary, I32Sub); }
+-#line 4526 "src/prebuilt/wast-lexer-gen.cc"
++#line 4387 "src/prebuilt/wast-lexer-gen.cc"
+ yy694:
+ 		yych = *++cursor_;
+ 		if (yych == 'n') goto yy817;
+@@ -4536,33 +4397,33 @@ yy696:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 489 "src/wast-lexer.cc"
++#line 350 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Binary, I32Xor); }
+-#line 4542 "src/prebuilt/wast-lexer-gen.cc"
++#line 4403 "src/prebuilt/wast-lexer-gen.cc"
+ yy698:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 472 "src/wast-lexer.cc"
++#line 333 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Binary, I64Add); }
+-#line 4550 "src/prebuilt/wast-lexer-gen.cc"
++#line 4411 "src/prebuilt/wast-lexer-gen.cc"
+ yy700:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 486 "src/wast-lexer.cc"
++#line 347 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Binary, I64And); }
+-#line 4558 "src/prebuilt/wast-lexer-gen.cc"
++#line 4419 "src/prebuilt/wast-lexer-gen.cc"
+ yy702:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 447 "src/wast-lexer.cc"
++#line 308 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Unary, I64Clz); }
+-#line 4566 "src/prebuilt/wast-lexer-gen.cc"
++#line 4427 "src/prebuilt/wast-lexer-gen.cc"
+ yy704:
+ 		yych = *++cursor_;
+ 		if (yych == 's') goto yy819;
+@@ -4572,9 +4433,9 @@ yy705:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 449 "src/wast-lexer.cc"
++#line 310 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Unary, I64Ctz); }
+-#line 4578 "src/prebuilt/wast-lexer-gen.cc"
++#line 4439 "src/prebuilt/wast-lexer-gen.cc"
+ yy707:
+ 		yych = *++cursor_;
+ 		if (yych == '_') goto yy820;
+@@ -4584,9 +4445,9 @@ yy708:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 445 "src/wast-lexer.cc"
++#line 306 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Convert, I64Eqz); }
+-#line 4590 "src/prebuilt/wast-lexer-gen.cc"
++#line 4451 "src/prebuilt/wast-lexer-gen.cc"
+ yy710:
+ 		yych = *++cursor_;
+ 		if (yych == 'e') goto yy821;
+@@ -4620,9 +4481,9 @@ yy716:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 476 "src/wast-lexer.cc"
++#line 337 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Binary, I64Mul); }
+-#line 4626 "src/prebuilt/wast-lexer-gen.cc"
++#line 4487 "src/prebuilt/wast-lexer-gen.cc"
+ yy718:
+ 		yych = *++cursor_;
+ 		if (yych == 'c') goto yy840;
+@@ -4645,9 +4506,9 @@ yy722:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 492 "src/wast-lexer.cc"
++#line 353 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Binary, I64Shl); }
+-#line 4651 "src/prebuilt/wast-lexer-gen.cc"
++#line 4512 "src/prebuilt/wast-lexer-gen.cc"
+ yy724:
+ 		yych = *++cursor_;
+ 		if (yych == '_') goto yy847;
+@@ -4661,9 +4522,9 @@ yy726:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 474 "src/wast-lexer.cc"
++#line 335 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Binary, I64Sub); }
+-#line 4667 "src/prebuilt/wast-lexer-gen.cc"
++#line 4528 "src/prebuilt/wast-lexer-gen.cc"
+ yy728:
+ 		yych = *++cursor_;
+ 		if (yych == 'n') goto yy849;
+@@ -4673,9 +4534,9 @@ yy729:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 490 "src/wast-lexer.cc"
++#line 351 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Binary, I64Xor); }
+-#line 4679 "src/prebuilt/wast-lexer-gen.cc"
++#line 4540 "src/prebuilt/wast-lexer-gen.cc"
+ yy731:
+ 		++cursor_;
+ 		if (limit_ <= cursor_) FILL(1);
+@@ -4723,9 +4584,9 @@ yy735:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 617 "src/wast-lexer.cc"
++#line 478 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE0(Rethrow); }
+-#line 4729 "src/prebuilt/wast-lexer-gen.cc"
++#line 4590 "src/prebuilt/wast-lexer-gen.cc"
+ yy737:
+ 		yych = *++cursor_;
+ 		if (yych == 'b') goto yy856;
+@@ -4821,9 +4682,9 @@ yy749:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 404 "src/wast-lexer.cc"
++#line 265 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE0(BrTable); }
+-#line 4827 "src/prebuilt/wast-lexer-gen.cc"
++#line 4688 "src/prebuilt/wast-lexer-gen.cc"
+ yy751:
+ 		yych = *++cursor_;
+ 		if (yych == 'i') goto yy868;
+@@ -4841,9 +4702,9 @@ yy754:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 458 "src/wast-lexer.cc"
++#line 319 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Unary, F32Ceil); }
+-#line 4847 "src/prebuilt/wast-lexer-gen.cc"
++#line 4708 "src/prebuilt/wast-lexer-gen.cc"
+ yy756:
+ 		yych = *++cursor_;
+ 		if (yych == 't') goto yy872;
+@@ -4869,9 +4730,9 @@ yy761:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 417 "src/wast-lexer.cc"
++#line 278 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Load, F32Load); }
+-#line 4875 "src/prebuilt/wast-lexer-gen.cc"
++#line 4736 "src/prebuilt/wast-lexer-gen.cc"
+ yy763:
+ 		yych = *++cursor_;
+ 		if (yych == 'e') goto yy879;
+@@ -4885,9 +4746,9 @@ yy765:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 456 "src/wast-lexer.cc"
++#line 317 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Unary, F32Sqrt); }
+-#line 4891 "src/prebuilt/wast-lexer-gen.cc"
++#line 4752 "src/prebuilt/wast-lexer-gen.cc"
+ yy767:
+ 		yych = *++cursor_;
+ 		if (yych == 'e') goto yy881;
+@@ -4901,9 +4762,9 @@ yy769:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 459 "src/wast-lexer.cc"
++#line 320 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Unary, F64Ceil); }
+-#line 4907 "src/prebuilt/wast-lexer-gen.cc"
++#line 4768 "src/prebuilt/wast-lexer-gen.cc"
+ yy771:
+ 		yych = *++cursor_;
+ 		if (yych == 't') goto yy885;
+@@ -4925,9 +4786,9 @@ yy775:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 418 "src/wast-lexer.cc"
++#line 279 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Load, F64Load); }
+-#line 4931 "src/prebuilt/wast-lexer-gen.cc"
++#line 4792 "src/prebuilt/wast-lexer-gen.cc"
+ yy777:
+ 		yych = *++cursor_;
+ 		if (yych == 'e') goto yy891;
+@@ -4945,9 +4806,9 @@ yy780:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 457 "src/wast-lexer.cc"
++#line 318 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Unary, F64Sqrt); }
+-#line 4951 "src/prebuilt/wast-lexer-gen.cc"
++#line 4812 "src/prebuilt/wast-lexer-gen.cc"
+ yy782:
+ 		yych = *++cursor_;
+ 		if (yych == 'e') goto yy894;
+@@ -4986,49 +4847,49 @@ yy790:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 531 "src/wast-lexer.cc"
++#line 392 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Compare, I32GeS); }
+-#line 4992 "src/prebuilt/wast-lexer-gen.cc"
++#line 4853 "src/prebuilt/wast-lexer-gen.cc"
+ yy792:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 533 "src/wast-lexer.cc"
++#line 394 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Compare, I32GeU); }
+-#line 5000 "src/prebuilt/wast-lexer-gen.cc"
++#line 4861 "src/prebuilt/wast-lexer-gen.cc"
+ yy794:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 527 "src/wast-lexer.cc"
++#line 388 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Compare, I32GtS); }
+-#line 5008 "src/prebuilt/wast-lexer-gen.cc"
++#line 4869 "src/prebuilt/wast-lexer-gen.cc"
+ yy796:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 529 "src/wast-lexer.cc"
++#line 390 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Compare, I32GtU); }
+-#line 5016 "src/prebuilt/wast-lexer-gen.cc"
++#line 4877 "src/prebuilt/wast-lexer-gen.cc"
+ yy798:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 523 "src/wast-lexer.cc"
++#line 384 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Compare, I32LeS); }
+-#line 5024 "src/prebuilt/wast-lexer-gen.cc"
++#line 4885 "src/prebuilt/wast-lexer-gen.cc"
+ yy800:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 525 "src/wast-lexer.cc"
++#line 386 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Compare, I32LeU); }
+-#line 5032 "src/prebuilt/wast-lexer-gen.cc"
++#line 4893 "src/prebuilt/wast-lexer-gen.cc"
+ yy802:
+ 		++cursor_;
+ 		if ((yych = *cursor_) <= '0') {
+@@ -5049,25 +4910,25 @@ yy802:
+ 			}
+ 		}
+ yy803:
+-#line 415 "src/wast-lexer.cc"
++#line 276 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Load, I32Load); }
+-#line 5055 "src/prebuilt/wast-lexer-gen.cc"
++#line 4916 "src/prebuilt/wast-lexer-gen.cc"
+ yy804:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 519 "src/wast-lexer.cc"
++#line 380 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Compare, I32LtS); }
+-#line 5063 "src/prebuilt/wast-lexer-gen.cc"
++#line 4924 "src/prebuilt/wast-lexer-gen.cc"
+ yy806:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 521 "src/wast-lexer.cc"
++#line 382 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Compare, I32LtU); }
+-#line 5071 "src/prebuilt/wast-lexer-gen.cc"
++#line 4932 "src/prebuilt/wast-lexer-gen.cc"
+ yy808:
+ 		yych = *++cursor_;
+ 		if (yych == 'n') goto yy911;
+@@ -5086,17 +4947,17 @@ yy811:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 497 "src/wast-lexer.cc"
++#line 358 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Binary, I32Rotl); }
+-#line 5092 "src/prebuilt/wast-lexer-gen.cc"
++#line 4953 "src/prebuilt/wast-lexer-gen.cc"
+ yy813:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 499 "src/wast-lexer.cc"
++#line 360 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Binary, I32Rotr); }
+-#line 5100 "src/prebuilt/wast-lexer-gen.cc"
++#line 4961 "src/prebuilt/wast-lexer-gen.cc"
+ yy815:
+ 		yych = *++cursor_;
+ 		if (yych == 's') goto yy917;
+@@ -5132,49 +4993,49 @@ yy822:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 532 "src/wast-lexer.cc"
++#line 393 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Compare, I64GeS); }
+-#line 5138 "src/prebuilt/wast-lexer-gen.cc"
++#line 4999 "src/prebuilt/wast-lexer-gen.cc"
+ yy824:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 534 "src/wast-lexer.cc"
++#line 395 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Compare, I64GeU); }
+-#line 5146 "src/prebuilt/wast-lexer-gen.cc"
++#line 5007 "src/prebuilt/wast-lexer-gen.cc"
+ yy826:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 528 "src/wast-lexer.cc"
++#line 389 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Compare, I64GtS); }
+-#line 5154 "src/prebuilt/wast-lexer-gen.cc"
++#line 5015 "src/prebuilt/wast-lexer-gen.cc"
+ yy828:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 530 "src/wast-lexer.cc"
++#line 391 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Compare, I64GtU); }
+-#line 5162 "src/prebuilt/wast-lexer-gen.cc"
++#line 5023 "src/prebuilt/wast-lexer-gen.cc"
+ yy830:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 524 "src/wast-lexer.cc"
++#line 385 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Compare, I64LeS); }
+-#line 5170 "src/prebuilt/wast-lexer-gen.cc"
++#line 5031 "src/prebuilt/wast-lexer-gen.cc"
+ yy832:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 526 "src/wast-lexer.cc"
++#line 387 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Compare, I64LeU); }
+-#line 5178 "src/prebuilt/wast-lexer-gen.cc"
++#line 5039 "src/prebuilt/wast-lexer-gen.cc"
+ yy834:
+ 		++cursor_;
+ 		if ((yych = *cursor_) <= '1') {
+@@ -5197,25 +5058,25 @@ yy834:
+ 			}
+ 		}
+ yy835:
+-#line 416 "src/wast-lexer.cc"
++#line 277 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Load, I64Load); }
+-#line 5203 "src/prebuilt/wast-lexer-gen.cc"
++#line 5064 "src/prebuilt/wast-lexer-gen.cc"
+ yy836:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 520 "src/wast-lexer.cc"
++#line 381 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Compare, I64LtS); }
+-#line 5211 "src/prebuilt/wast-lexer-gen.cc"
++#line 5072 "src/prebuilt/wast-lexer-gen.cc"
+ yy838:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 522 "src/wast-lexer.cc"
++#line 383 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Compare, I64LtU); }
+-#line 5219 "src/prebuilt/wast-lexer-gen.cc"
++#line 5080 "src/prebuilt/wast-lexer-gen.cc"
+ yy840:
+ 		yych = *++cursor_;
+ 		if (yych == 'n') goto yy935;
+@@ -5234,17 +5095,17 @@ yy843:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 498 "src/wast-lexer.cc"
++#line 359 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Binary, I64Rotl); }
+-#line 5240 "src/prebuilt/wast-lexer-gen.cc"
++#line 5101 "src/prebuilt/wast-lexer-gen.cc"
+ yy845:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 500 "src/wast-lexer.cc"
++#line 361 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Binary, I64Rotr); }
+-#line 5248 "src/prebuilt/wast-lexer-gen.cc"
++#line 5109 "src/prebuilt/wast-lexer-gen.cc"
+ yy847:
+ 		yych = *++cursor_;
+ 		if (yych == 's') goto yy941;
+@@ -5280,9 +5141,9 @@ yy850:
+ 			}
+ 		}
+ yy851:
+-#line 438 "src/wast-lexer.cc"
++#line 299 "src/wast-lexer.cc"
+ 		{ RETURN_TEXT_AT(OffsetEqNat, 7); }
+-#line 5286 "src/prebuilt/wast-lexer-gen.cc"
++#line 5147 "src/prebuilt/wast-lexer-gen.cc"
+ yy852:
+ 		++cursor_;
+ 		if (limit_ <= cursor_) FILL(1);
+@@ -5312,9 +5173,9 @@ yy854:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 602 "src/wast-lexer.cc"
++#line 463 "src/wast-lexer.cc"
+ 		{ RETURN(Register); }
+-#line 5318 "src/prebuilt/wast-lexer-gen.cc"
++#line 5179 "src/prebuilt/wast-lexer-gen.cc"
+ yy856:
+ 		yych = *++cursor_;
+ 		if (yych == 'a') goto yy950;
+@@ -5396,9 +5257,9 @@ yy869:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 615 "src/wast-lexer.cc"
++#line 476 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE0(CatchAll); }
+-#line 5402 "src/prebuilt/wast-lexer-gen.cc"
++#line 5263 "src/prebuilt/wast-lexer-gen.cc"
+ yy871:
+ 		yych = *++cursor_;
+ 		if (yych == 'e') goto yy963;
+@@ -5408,9 +5269,9 @@ yy872:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 442 "src/wast-lexer.cc"
++#line 303 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Const, F32Const); }
+-#line 5414 "src/prebuilt/wast-lexer-gen.cc"
++#line 5275 "src/prebuilt/wast-lexer-gen.cc"
+ yy874:
+ 		yych = *++cursor_;
+ 		if (yych == 'r') goto yy964;
+@@ -5428,9 +5289,9 @@ yy877:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 460 "src/wast-lexer.cc"
++#line 321 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Unary, F32Floor); }
+-#line 5434 "src/prebuilt/wast-lexer-gen.cc"
++#line 5295 "src/prebuilt/wast-lexer-gen.cc"
+ yy879:
+ 		yych = *++cursor_;
+ 		if (yych == 's') goto yy967;
+@@ -5444,25 +5305,25 @@ yy881:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 421 "src/wast-lexer.cc"
++#line 282 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Store, F32Store); }
+-#line 5450 "src/prebuilt/wast-lexer-gen.cc"
++#line 5311 "src/prebuilt/wast-lexer-gen.cc"
+ yy883:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 462 "src/wast-lexer.cc"
++#line 323 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Unary, F32Trunc); }
+-#line 5458 "src/prebuilt/wast-lexer-gen.cc"
++#line 5319 "src/prebuilt/wast-lexer-gen.cc"
+ yy885:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 443 "src/wast-lexer.cc"
++#line 304 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Const, F64Const); }
+-#line 5466 "src/prebuilt/wast-lexer-gen.cc"
++#line 5327 "src/prebuilt/wast-lexer-gen.cc"
+ yy887:
+ 		yych = *++cursor_;
+ 		if (yych == 'r') goto yy969;
+@@ -5476,9 +5337,9 @@ yy889:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 461 "src/wast-lexer.cc"
++#line 322 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Unary, F64Floor); }
+-#line 5482 "src/prebuilt/wast-lexer-gen.cc"
++#line 5343 "src/prebuilt/wast-lexer-gen.cc"
+ yy891:
+ 		yych = *++cursor_;
+ 		if (yych == 's') goto yy971;
+@@ -5496,17 +5357,17 @@ yy894:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 422 "src/wast-lexer.cc"
++#line 283 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Store, F64Store); }
+-#line 5502 "src/prebuilt/wast-lexer-gen.cc"
++#line 5363 "src/prebuilt/wast-lexer-gen.cc"
+ yy896:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 463 "src/wast-lexer.cc"
++#line 324 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Unary, F64Trunc); }
+-#line 5510 "src/prebuilt/wast-lexer-gen.cc"
++#line 5371 "src/prebuilt/wast-lexer-gen.cc"
+ yy898:
+ 		yych = *++cursor_;
+ 		if (yych == 'l') goto yy974;
+@@ -5516,9 +5377,9 @@ yy899:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 410 "src/wast-lexer.cc"
++#line 271 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE0(GetLocal); }
+-#line 5522 "src/prebuilt/wast-lexer-gen.cc"
++#line 5383 "src/prebuilt/wast-lexer-gen.cc"
+ yy901:
+ 		yych = *++cursor_;
+ 		if (yych == 'r') goto yy976;
+@@ -5528,25 +5389,25 @@ yy902:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 440 "src/wast-lexer.cc"
++#line 301 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Const, I32Const); }
+-#line 5534 "src/prebuilt/wast-lexer-gen.cc"
++#line 5395 "src/prebuilt/wast-lexer-gen.cc"
+ yy904:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 477 "src/wast-lexer.cc"
++#line 338 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Binary, I32DivS); }
+-#line 5542 "src/prebuilt/wast-lexer-gen.cc"
++#line 5403 "src/prebuilt/wast-lexer-gen.cc"
+ yy906:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 479 "src/wast-lexer.cc"
++#line 340 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Binary, I32DivU); }
+-#line 5550 "src/prebuilt/wast-lexer-gen.cc"
++#line 5411 "src/prebuilt/wast-lexer-gen.cc"
+ yy908:
+ 		yych = *++cursor_;
+ 		if (yych == 'd') goto yy977;
+@@ -5572,33 +5433,33 @@ yy913:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 481 "src/wast-lexer.cc"
++#line 342 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Binary, I32RemS); }
+-#line 5578 "src/prebuilt/wast-lexer-gen.cc"
++#line 5439 "src/prebuilt/wast-lexer-gen.cc"
+ yy915:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 483 "src/wast-lexer.cc"
++#line 344 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Binary, I32RemU); }
+-#line 5586 "src/prebuilt/wast-lexer-gen.cc"
++#line 5447 "src/prebuilt/wast-lexer-gen.cc"
+ yy917:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 493 "src/wast-lexer.cc"
++#line 354 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Binary, I32ShrS); }
+-#line 5594 "src/prebuilt/wast-lexer-gen.cc"
++#line 5455 "src/prebuilt/wast-lexer-gen.cc"
+ yy919:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 495 "src/wast-lexer.cc"
++#line 356 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Binary, I32ShrU); }
+-#line 5602 "src/prebuilt/wast-lexer-gen.cc"
++#line 5463 "src/prebuilt/wast-lexer-gen.cc"
+ yy921:
+ 		++cursor_;
+ 		if ((yych = *cursor_) <= '0') {
+@@ -5619,9 +5480,9 @@ yy921:
+ 			}
+ 		}
+ yy922:
+-#line 419 "src/wast-lexer.cc"
++#line 280 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Store, I32Store); }
+-#line 5625 "src/prebuilt/wast-lexer-gen.cc"
++#line 5486 "src/prebuilt/wast-lexer-gen.cc"
+ yy923:
+ 		yych = *++cursor_;
+ 		if (yych == '_') goto yy986;
+@@ -5635,25 +5496,25 @@ yy925:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 441 "src/wast-lexer.cc"
++#line 302 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Const, I64Const); }
+-#line 5641 "src/prebuilt/wast-lexer-gen.cc"
++#line 5502 "src/prebuilt/wast-lexer-gen.cc"
+ yy927:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 478 "src/wast-lexer.cc"
++#line 339 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Binary, I64DivS); }
+-#line 5649 "src/prebuilt/wast-lexer-gen.cc"
++#line 5510 "src/prebuilt/wast-lexer-gen.cc"
+ yy929:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 480 "src/wast-lexer.cc"
++#line 341 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Binary, I64DivU); }
+-#line 5657 "src/prebuilt/wast-lexer-gen.cc"
++#line 5518 "src/prebuilt/wast-lexer-gen.cc"
+ yy931:
+ 		yych = *++cursor_;
+ 		if (yych == 'd') goto yy988;
+@@ -5683,33 +5544,33 @@ yy937:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 482 "src/wast-lexer.cc"
++#line 343 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Binary, I64RemS); }
+-#line 5689 "src/prebuilt/wast-lexer-gen.cc"
++#line 5550 "src/prebuilt/wast-lexer-gen.cc"
+ yy939:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 484 "src/wast-lexer.cc"
++#line 345 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Binary, I64RemU); }
+-#line 5697 "src/prebuilt/wast-lexer-gen.cc"
++#line 5558 "src/prebuilt/wast-lexer-gen.cc"
+ yy941:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 494 "src/wast-lexer.cc"
++#line 355 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Binary, I64ShrS); }
+-#line 5705 "src/prebuilt/wast-lexer-gen.cc"
++#line 5566 "src/prebuilt/wast-lexer-gen.cc"
+ yy943:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 496 "src/wast-lexer.cc"
++#line 357 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Binary, I64ShrU); }
+-#line 5713 "src/prebuilt/wast-lexer-gen.cc"
++#line 5574 "src/prebuilt/wast-lexer-gen.cc"
+ yy945:
+ 		++cursor_;
+ 		if ((yych = *cursor_) <= '1') {
+@@ -5732,9 +5593,9 @@ yy945:
+ 			}
+ 		}
+ yy946:
+-#line 420 "src/wast-lexer.cc"
++#line 281 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Store, I64Store); }
+-#line 5738 "src/prebuilt/wast-lexer-gen.cc"
++#line 5599 "src/prebuilt/wast-lexer-gen.cc"
+ yy947:
+ 		yych = *++cursor_;
+ 		if (yych == '_') goto yy999;
+@@ -5798,17 +5659,17 @@ yy951:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 411 "src/wast-lexer.cc"
++#line 272 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE0(SetLocal); }
+-#line 5804 "src/prebuilt/wast-lexer-gen.cc"
++#line 5665 "src/prebuilt/wast-lexer-gen.cc"
+ yy953:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 412 "src/wast-lexer.cc"
++#line 273 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE0(TeeLocal); }
+-#line 5812 "src/prebuilt/wast-lexer-gen.cc"
++#line 5673 "src/prebuilt/wast-lexer-gen.cc"
+ yy955:
+ 		yych = *++cursor_;
+ 		if (yych == 'l') goto yy1004;
+@@ -5890,9 +5751,9 @@ yy974:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 413 "src/wast-lexer.cc"
++#line 274 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE0(GetGlobal); }
+-#line 5896 "src/prebuilt/wast-lexer-gen.cc"
++#line 5757 "src/prebuilt/wast-lexer-gen.cc"
+ yy976:
+ 		yych = *++cursor_;
+ 		if (yych == 'y') goto yy1026;
+@@ -5916,9 +5777,9 @@ yy980:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 450 "src/wast-lexer.cc"
++#line 311 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Unary, I32Popcnt); }
+-#line 5922 "src/prebuilt/wast-lexer-gen.cc"
++#line 5783 "src/prebuilt/wast-lexer-gen.cc"
+ yy982:
+ 		yych = *++cursor_;
+ 		if (yych == 'r') goto yy1035;
+@@ -5932,9 +5793,9 @@ yy984:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 433 "src/wast-lexer.cc"
++#line 294 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Store, I32Store8); }
+-#line 5938 "src/prebuilt/wast-lexer-gen.cc"
++#line 5799 "src/prebuilt/wast-lexer-gen.cc"
+ yy986:
+ 		yych = *++cursor_;
+ 		if (yych == 's') goto yy1038;
+@@ -5977,9 +5838,9 @@ yy992:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 451 "src/wast-lexer.cc"
++#line 312 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Unary, I64Popcnt); }
+-#line 5983 "src/prebuilt/wast-lexer-gen.cc"
++#line 5844 "src/prebuilt/wast-lexer-gen.cc"
+ yy994:
+ 		yych = *++cursor_;
+ 		if (yych == 'r') goto yy1051;
+@@ -5997,9 +5858,9 @@ yy997:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 434 "src/wast-lexer.cc"
++#line 295 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Store, I64Store8); }
+-#line 6003 "src/prebuilt/wast-lexer-gen.cc"
++#line 5864 "src/prebuilt/wast-lexer-gen.cc"
+ yy999:
+ 		yych = *++cursor_;
+ 		if (yych == 's') goto yy1056;
+@@ -6042,9 +5903,9 @@ yy1002:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 414 "src/wast-lexer.cc"
++#line 275 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE0(SetGlobal); }
+-#line 6048 "src/prebuilt/wast-lexer-gen.cc"
++#line 5909 "src/prebuilt/wast-lexer-gen.cc"
+ yy1004:
+ 		yych = *++cursor_;
+ 		if (yych == 'e') goto yy1058;
+@@ -6070,9 +5931,9 @@ yy1009:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 611 "src/wast-lexer.cc"
++#line 472 "src/wast-lexer.cc"
+ 		{ RETURN(AssertTrap); }
+-#line 6076 "src/prebuilt/wast-lexer-gen.cc"
++#line 5937 "src/prebuilt/wast-lexer-gen.cc"
+ yy1011:
+ 		yych = *++cursor_;
+ 		if (yych == 'n') goto yy1064;
+@@ -6102,9 +5963,9 @@ yy1017:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 464 "src/wast-lexer.cc"
++#line 325 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Unary, F32Nearest); }
+-#line 6108 "src/prebuilt/wast-lexer-gen.cc"
++#line 5969 "src/prebuilt/wast-lexer-gen.cc"
+ yy1019:
+ 		yych = *++cursor_;
+ 		if (yych == 'p') goto yy1071;
+@@ -6122,9 +5983,9 @@ yy1022:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 465 "src/wast-lexer.cc"
++#line 326 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Unary, F64Nearest); }
+-#line 6128 "src/prebuilt/wast-lexer-gen.cc"
++#line 5989 "src/prebuilt/wast-lexer-gen.cc"
+ yy1024:
+ 		yych = *++cursor_;
+ 		if (yych == '/') goto yy1075;
+@@ -6138,9 +5999,9 @@ yy1026:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 583 "src/wast-lexer.cc"
++#line 444 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE0(GrowMemory); }
+-#line 6144 "src/prebuilt/wast-lexer-gen.cc"
++#line 6005 "src/prebuilt/wast-lexer-gen.cc"
+ yy1028:
+ 		yych = *++cursor_;
+ 		if (yych == '6') goto yy1077;
+@@ -6159,17 +6020,17 @@ yy1031:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 423 "src/wast-lexer.cc"
++#line 284 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Load, I32Load8S); }
+-#line 6165 "src/prebuilt/wast-lexer-gen.cc"
++#line 6026 "src/prebuilt/wast-lexer-gen.cc"
+ yy1033:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 425 "src/wast-lexer.cc"
++#line 286 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Load, I32Load8U); }
+-#line 6173 "src/prebuilt/wast-lexer-gen.cc"
++#line 6034 "src/prebuilt/wast-lexer-gen.cc"
+ yy1035:
+ 		yych = *++cursor_;
+ 		if (yych == 'p') goto yy1083;
+@@ -6179,9 +6040,9 @@ yy1036:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 435 "src/wast-lexer.cc"
++#line 296 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Store, I32Store16); }
+-#line 6185 "src/prebuilt/wast-lexer-gen.cc"
++#line 6046 "src/prebuilt/wast-lexer-gen.cc"
+ yy1038:
+ 		yych = *++cursor_;
+ 		if (yych == '/') goto yy1084;
+@@ -6228,17 +6089,17 @@ yy1047:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 424 "src/wast-lexer.cc"
++#line 285 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Load, I64Load8S); }
+-#line 6234 "src/prebuilt/wast-lexer-gen.cc"
++#line 6095 "src/prebuilt/wast-lexer-gen.cc"
+ yy1049:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 426 "src/wast-lexer.cc"
++#line 287 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Load, I64Load8U); }
+-#line 6242 "src/prebuilt/wast-lexer-gen.cc"
++#line 6103 "src/prebuilt/wast-lexer-gen.cc"
+ yy1051:
+ 		yych = *++cursor_;
+ 		if (yych == 'p') goto yy1103;
+@@ -6248,17 +6109,17 @@ yy1052:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 436 "src/wast-lexer.cc"
++#line 297 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Store, I64Store16); }
+-#line 6254 "src/prebuilt/wast-lexer-gen.cc"
++#line 6115 "src/prebuilt/wast-lexer-gen.cc"
+ yy1054:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 437 "src/wast-lexer.cc"
++#line 298 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Store, I64Store32); }
+-#line 6262 "src/prebuilt/wast-lexer-gen.cc"
++#line 6123 "src/prebuilt/wast-lexer-gen.cc"
+ yy1056:
+ 		yych = *++cursor_;
+ 		if (yych == '/') goto yy1104;
+@@ -6274,9 +6135,9 @@ yy1058:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 581 "src/wast-lexer.cc"
++#line 442 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE0(Unreachable); }
+-#line 6280 "src/prebuilt/wast-lexer-gen.cc"
++#line 6141 "src/prebuilt/wast-lexer-gen.cc"
+ yy1060:
+ 		yych = *++cursor_;
+ 		if (yych == 's') goto yy1108;
+@@ -6315,9 +6176,9 @@ yy1068:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 513 "src/wast-lexer.cc"
++#line 374 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Binary, F32Copysign); }
+-#line 6321 "src/prebuilt/wast-lexer-gen.cc"
++#line 6182 "src/prebuilt/wast-lexer-gen.cc"
+ yy1070:
+ 		yych = *++cursor_;
+ 		if (yych == '6') goto yy1119;
+@@ -6336,9 +6197,9 @@ yy1073:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 514 "src/wast-lexer.cc"
++#line 375 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Binary, F64Copysign); }
+-#line 6342 "src/prebuilt/wast-lexer-gen.cc"
++#line 6203 "src/prebuilt/wast-lexer-gen.cc"
+ yy1075:
+ 		yych = *++cursor_;
+ 		if (yych == 'f') goto yy1123;
+@@ -6360,17 +6221,17 @@ yy1079:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 427 "src/wast-lexer.cc"
++#line 288 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Load, I32Load16S); }
+-#line 6366 "src/prebuilt/wast-lexer-gen.cc"
++#line 6227 "src/prebuilt/wast-lexer-gen.cc"
+ yy1081:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 429 "src/wast-lexer.cc"
++#line 290 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Load, I32Load16U); }
+-#line 6374 "src/prebuilt/wast-lexer-gen.cc"
++#line 6235 "src/prebuilt/wast-lexer-gen.cc"
+ yy1083:
+ 		yych = *++cursor_;
+ 		if (yych == 'r') goto yy1128;
+@@ -6396,9 +6257,9 @@ yy1088:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 549 "src/wast-lexer.cc"
++#line 410 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Convert, I32WrapI64); }
+-#line 6402 "src/prebuilt/wast-lexer-gen.cc"
++#line 6263 "src/prebuilt/wast-lexer-gen.cc"
+ yy1090:
+ 		yych = *++cursor_;
+ 		if (yych == '_') goto yy1133;
+@@ -6424,33 +6285,33 @@ yy1095:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 428 "src/wast-lexer.cc"
++#line 289 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Load, I64Load16S); }
+-#line 6430 "src/prebuilt/wast-lexer-gen.cc"
++#line 6291 "src/prebuilt/wast-lexer-gen.cc"
+ yy1097:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 430 "src/wast-lexer.cc"
++#line 291 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Load, I64Load16U); }
+-#line 6438 "src/prebuilt/wast-lexer-gen.cc"
++#line 6299 "src/prebuilt/wast-lexer-gen.cc"
+ yy1099:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 431 "src/wast-lexer.cc"
++#line 292 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Load, I64Load32S); }
+-#line 6446 "src/prebuilt/wast-lexer-gen.cc"
++#line 6307 "src/prebuilt/wast-lexer-gen.cc"
+ yy1101:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 432 "src/wast-lexer.cc"
++#line 293 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Load, I64Load32U); }
+-#line 6454 "src/prebuilt/wast-lexer-gen.cc"
++#line 6315 "src/prebuilt/wast-lexer-gen.cc"
+ yy1103:
+ 		yych = *++cursor_;
+ 		if (yych == 'r') goto yy1139;
+@@ -6501,9 +6362,9 @@ yy1111:
+ 			}
+ 		}
+ yy1112:
+-#line 608 "src/wast-lexer.cc"
++#line 469 "src/wast-lexer.cc"
+ 		{ RETURN(AssertReturn); }
+-#line 6507 "src/prebuilt/wast-lexer-gen.cc"
++#line 6368 "src/prebuilt/wast-lexer-gen.cc"
+ yy1113:
+ 		yych = *++cursor_;
+ 		if (yych == 'a') goto yy1149;
+@@ -6513,9 +6374,9 @@ yy1114:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 406 "src/wast-lexer.cc"
++#line 267 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE0(CallIndirect); }
+-#line 6519 "src/prebuilt/wast-lexer-gen.cc"
++#line 6380 "src/prebuilt/wast-lexer-gen.cc"
+ yy1116:
+ 		yych = *++cursor_;
+ 		if (yych == 'y') goto yy1150;
+@@ -6561,9 +6422,9 @@ yy1126:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 466 "src/wast-lexer.cc"
++#line 327 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Unary, I32Extend8S); }
+-#line 6567 "src/prebuilt/wast-lexer-gen.cc"
++#line 6428 "src/prebuilt/wast-lexer-gen.cc"
+ yy1128:
+ 		yych = *++cursor_;
+ 		if (yych == 'e') goto yy1163;
+@@ -6599,9 +6460,9 @@ yy1135:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 468 "src/wast-lexer.cc"
++#line 329 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Unary, I64Extend8S); }
+-#line 6605 "src/prebuilt/wast-lexer-gen.cc"
++#line 6466 "src/prebuilt/wast-lexer-gen.cc"
+ yy1137:
+ 		yych = *++cursor_;
+ 		if (yych == 'i') goto yy1174;
+@@ -6641,9 +6502,9 @@ yy1145:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 606 "src/wast-lexer.cc"
++#line 467 "src/wast-lexer.cc"
+ 		{ RETURN(AssertInvalid); }
+-#line 6647 "src/prebuilt/wast-lexer-gen.cc"
++#line 6508 "src/prebuilt/wast-lexer-gen.cc"
+ yy1147:
+ 		yych = *++cursor_;
+ 		if (yych == 'e') goto yy1184;
+@@ -6662,9 +6523,9 @@ yy1150:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 582 "src/wast-lexer.cc"
++#line 443 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE0(CurrentMemory); }
+-#line 6668 "src/prebuilt/wast-lexer-gen.cc"
++#line 6529 "src/prebuilt/wast-lexer-gen.cc"
+ yy1152:
+ 		yych = *++cursor_;
+ 		if (yych == 'i') goto yy1188;
+@@ -6678,9 +6539,9 @@ yy1154:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 575 "src/wast-lexer.cc"
++#line 436 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Convert, F32DemoteF64); }
+-#line 6684 "src/prebuilt/wast-lexer-gen.cc"
++#line 6545 "src/prebuilt/wast-lexer-gen.cc"
+ yy1156:
+ 		yych = *++cursor_;
+ 		if (yych == 't') goto yy1190;
+@@ -6706,9 +6567,9 @@ yy1161:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 467 "src/wast-lexer.cc"
++#line 328 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Unary, I32Extend16S); }
+-#line 6712 "src/prebuilt/wast-lexer-gen.cc"
++#line 6573 "src/prebuilt/wast-lexer-gen.cc"
+ yy1163:
+ 		yych = *++cursor_;
+ 		if (yych == 't') goto yy1196;
+@@ -6742,17 +6603,17 @@ yy1170:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 469 "src/wast-lexer.cc"
++#line 330 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Unary, I64Extend16S); }
+-#line 6748 "src/prebuilt/wast-lexer-gen.cc"
++#line 6609 "src/prebuilt/wast-lexer-gen.cc"
+ yy1172:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 470 "src/wast-lexer.cc"
++#line 331 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Unary, I64Extend32S); }
+-#line 6756 "src/prebuilt/wast-lexer-gen.cc"
++#line 6617 "src/prebuilt/wast-lexer-gen.cc"
+ yy1174:
+ 		yych = *++cursor_;
+ 		if (yych == '3') goto yy1207;
+@@ -6838,9 +6699,9 @@ yy1193:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 574 "src/wast-lexer.cc"
++#line 435 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Convert, F64PromoteF32); }
+-#line 6844 "src/prebuilt/wast-lexer-gen.cc"
++#line 6705 "src/prebuilt/wast-lexer-gen.cc"
+ yy1195:
+ 		yych = *++cursor_;
+ 		if (yych == '/') goto yy1235;
+@@ -6854,17 +6715,17 @@ yy1197:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 550 "src/wast-lexer.cc"
++#line 411 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Convert, I32TruncSF32); }
+-#line 6860 "src/prebuilt/wast-lexer-gen.cc"
++#line 6721 "src/prebuilt/wast-lexer-gen.cc"
+ yy1199:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 552 "src/wast-lexer.cc"
++#line 413 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Convert, I32TruncSF64); }
+-#line 6868 "src/prebuilt/wast-lexer-gen.cc"
++#line 6729 "src/prebuilt/wast-lexer-gen.cc"
+ yy1201:
+ 		yych = *++cursor_;
+ 		if (yych == '/') goto yy1237;
+@@ -6874,17 +6735,17 @@ yy1202:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 554 "src/wast-lexer.cc"
++#line 415 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Convert, I32TruncUF32); }
+-#line 6880 "src/prebuilt/wast-lexer-gen.cc"
++#line 6741 "src/prebuilt/wast-lexer-gen.cc"
+ yy1204:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 556 "src/wast-lexer.cc"
++#line 417 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Convert, I32TruncUF64); }
+-#line 6888 "src/prebuilt/wast-lexer-gen.cc"
++#line 6749 "src/prebuilt/wast-lexer-gen.cc"
+ yy1206:
+ 		yych = *++cursor_;
+ 		if (yych == '/') goto yy1238;
+@@ -6906,17 +6767,17 @@ yy1210:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 551 "src/wast-lexer.cc"
++#line 412 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Convert, I64TruncSF32); }
+-#line 6912 "src/prebuilt/wast-lexer-gen.cc"
++#line 6773 "src/prebuilt/wast-lexer-gen.cc"
+ yy1212:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 553 "src/wast-lexer.cc"
++#line 414 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Convert, I64TruncSF64); }
+-#line 6920 "src/prebuilt/wast-lexer-gen.cc"
++#line 6781 "src/prebuilt/wast-lexer-gen.cc"
+ yy1214:
+ 		yych = *++cursor_;
+ 		if (yych == '/') goto yy1244;
+@@ -6926,17 +6787,17 @@ yy1215:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 555 "src/wast-lexer.cc"
++#line 416 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Convert, I64TruncUF32); }
+-#line 6932 "src/prebuilt/wast-lexer-gen.cc"
++#line 6793 "src/prebuilt/wast-lexer-gen.cc"
+ yy1217:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 557 "src/wast-lexer.cc"
++#line 418 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Convert, I64TruncUF64); }
+-#line 6940 "src/prebuilt/wast-lexer-gen.cc"
++#line 6801 "src/prebuilt/wast-lexer-gen.cc"
+ yy1219:
+ 		yych = *++cursor_;
+ 		if (yych == '/') goto yy1245;
+@@ -6950,9 +6811,9 @@ yy1221:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 605 "src/wast-lexer.cc"
++#line 466 "src/wast-lexer.cc"
+ 		{ RETURN(AssertMalformed); }
+-#line 6956 "src/prebuilt/wast-lexer-gen.cc"
++#line 6817 "src/prebuilt/wast-lexer-gen.cc"
+ yy1223:
+ 		yych = *++cursor_;
+ 		if (yych == 'i') goto yy1248;
+@@ -7022,17 +6883,17 @@ yy1239:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 547 "src/wast-lexer.cc"
++#line 408 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Convert, I64ExtendSI32); }
+-#line 7028 "src/prebuilt/wast-lexer-gen.cc"
++#line 6889 "src/prebuilt/wast-lexer-gen.cc"
+ yy1241:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 548 "src/wast-lexer.cc"
++#line 409 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Convert, I64ExtendUI32); }
+-#line 7036 "src/prebuilt/wast-lexer-gen.cc"
++#line 6897 "src/prebuilt/wast-lexer-gen.cc"
+ yy1243:
+ 		yych = *++cursor_;
+ 		if (yych == 'f') goto yy1273;
+@@ -7050,9 +6911,9 @@ yy1246:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 612 "src/wast-lexer.cc"
++#line 473 "src/wast-lexer.cc"
+ 		{ RETURN(AssertExhaustion); }
+-#line 7056 "src/prebuilt/wast-lexer-gen.cc"
++#line 6917 "src/prebuilt/wast-lexer-gen.cc"
+ yy1248:
+ 		yych = *++cursor_;
+ 		if (yych == 't') goto yy1276;
+@@ -7066,41 +6927,41 @@ yy1250:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 607 "src/wast-lexer.cc"
++#line 468 "src/wast-lexer.cc"
+ 		{ RETURN(AssertUnlinkable); }
+-#line 7072 "src/prebuilt/wast-lexer-gen.cc"
++#line 6933 "src/prebuilt/wast-lexer-gen.cc"
+ yy1252:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 566 "src/wast-lexer.cc"
++#line 427 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Convert, F32ConvertSI32); }
+-#line 7080 "src/prebuilt/wast-lexer-gen.cc"
++#line 6941 "src/prebuilt/wast-lexer-gen.cc"
+ yy1254:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 568 "src/wast-lexer.cc"
++#line 429 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Convert, F32ConvertSI64); }
+-#line 7088 "src/prebuilt/wast-lexer-gen.cc"
++#line 6949 "src/prebuilt/wast-lexer-gen.cc"
+ yy1256:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 570 "src/wast-lexer.cc"
++#line 431 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Convert, F32ConvertUI32); }
+-#line 7096 "src/prebuilt/wast-lexer-gen.cc"
++#line 6957 "src/prebuilt/wast-lexer-gen.cc"
+ yy1258:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 572 "src/wast-lexer.cc"
++#line 433 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Convert, F32ConvertUI64); }
+-#line 7104 "src/prebuilt/wast-lexer-gen.cc"
++#line 6965 "src/prebuilt/wast-lexer-gen.cc"
+ yy1260:
+ 		yych = *++cursor_;
+ 		if (yych == '3') goto yy1278;
+@@ -7110,33 +6971,33 @@ yy1261:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 567 "src/wast-lexer.cc"
++#line 428 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Convert, F64ConvertSI32); }
+-#line 7116 "src/prebuilt/wast-lexer-gen.cc"
++#line 6977 "src/prebuilt/wast-lexer-gen.cc"
+ yy1263:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 569 "src/wast-lexer.cc"
++#line 430 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Convert, F64ConvertSI64); }
+-#line 7124 "src/prebuilt/wast-lexer-gen.cc"
++#line 6985 "src/prebuilt/wast-lexer-gen.cc"
+ yy1265:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 571 "src/wast-lexer.cc"
++#line 432 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Convert, F64ConvertUI32); }
+-#line 7132 "src/prebuilt/wast-lexer-gen.cc"
++#line 6993 "src/prebuilt/wast-lexer-gen.cc"
+ yy1267:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 573 "src/wast-lexer.cc"
++#line 434 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Convert, F64ConvertUI64); }
+-#line 7140 "src/prebuilt/wast-lexer-gen.cc"
++#line 7001 "src/prebuilt/wast-lexer-gen.cc"
+ yy1269:
+ 		yych = *++cursor_;
+ 		if (yych == '6') goto yy1279;
+@@ -7238,97 +7099,97 @@ yy1292:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 576 "src/wast-lexer.cc"
++#line 437 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Convert, F32ReinterpretI32); }
+-#line 7244 "src/prebuilt/wast-lexer-gen.cc"
++#line 7105 "src/prebuilt/wast-lexer-gen.cc"
+ yy1294:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 578 "src/wast-lexer.cc"
++#line 439 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Convert, F64ReinterpretI64); }
+-#line 7252 "src/prebuilt/wast-lexer-gen.cc"
++#line 7113 "src/prebuilt/wast-lexer-gen.cc"
+ yy1296:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 577 "src/wast-lexer.cc"
++#line 438 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Convert, I32ReinterpretF32); }
+-#line 7260 "src/prebuilt/wast-lexer-gen.cc"
++#line 7121 "src/prebuilt/wast-lexer-gen.cc"
+ yy1298:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 558 "src/wast-lexer.cc"
++#line 419 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Convert, I32TruncSSatF32); }
+-#line 7268 "src/prebuilt/wast-lexer-gen.cc"
++#line 7129 "src/prebuilt/wast-lexer-gen.cc"
+ yy1300:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 560 "src/wast-lexer.cc"
++#line 421 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Convert, I32TruncSSatF64); }
+-#line 7276 "src/prebuilt/wast-lexer-gen.cc"
++#line 7137 "src/prebuilt/wast-lexer-gen.cc"
+ yy1302:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 562 "src/wast-lexer.cc"
++#line 423 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Convert, I32TruncUSatF32); }
+-#line 7284 "src/prebuilt/wast-lexer-gen.cc"
++#line 7145 "src/prebuilt/wast-lexer-gen.cc"
+ yy1304:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 564 "src/wast-lexer.cc"
++#line 425 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Convert, I32TruncUSatF64); }
+-#line 7292 "src/prebuilt/wast-lexer-gen.cc"
++#line 7153 "src/prebuilt/wast-lexer-gen.cc"
+ yy1306:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 579 "src/wast-lexer.cc"
++#line 440 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Convert, I64ReinterpretF64); }
+-#line 7300 "src/prebuilt/wast-lexer-gen.cc"
++#line 7161 "src/prebuilt/wast-lexer-gen.cc"
+ yy1308:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 559 "src/wast-lexer.cc"
++#line 420 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Convert, I64TruncSSatF32); }
+-#line 7308 "src/prebuilt/wast-lexer-gen.cc"
++#line 7169 "src/prebuilt/wast-lexer-gen.cc"
+ yy1310:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 561 "src/wast-lexer.cc"
++#line 422 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Convert, I64TruncSSatF64); }
+-#line 7316 "src/prebuilt/wast-lexer-gen.cc"
++#line 7177 "src/prebuilt/wast-lexer-gen.cc"
+ yy1312:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 563 "src/wast-lexer.cc"
++#line 424 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Convert, I64TruncUSatF32); }
+-#line 7324 "src/prebuilt/wast-lexer-gen.cc"
++#line 7185 "src/prebuilt/wast-lexer-gen.cc"
+ yy1314:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 565 "src/wast-lexer.cc"
++#line 426 "src/wast-lexer.cc"
+ 		{ RETURN_OPCODE(Convert, I64TruncUSatF64); }
+-#line 7332 "src/prebuilt/wast-lexer-gen.cc"
++#line 7193 "src/prebuilt/wast-lexer-gen.cc"
+ yy1316:
+ 		yych = *++cursor_;
+ 		if (yych == 'e') goto yy1318;
+@@ -7394,20 +7255,20 @@ yy1331:
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 609 "src/wast-lexer.cc"
++#line 470 "src/wast-lexer.cc"
+ 		{ RETURN(AssertReturnCanonicalNan); }
+-#line 7400 "src/prebuilt/wast-lexer-gen.cc"
++#line 7261 "src/prebuilt/wast-lexer-gen.cc"
+ yy1333:
+ 		++cursor_;
+ 		if (yybm[0+(yych = *cursor_)] & 8) {
+ 			goto yy86;
+ 		}
+-#line 610 "src/wast-lexer.cc"
++#line 471 "src/wast-lexer.cc"
+ 		{ RETURN(AssertReturnArithmeticNan); }
+-#line 7408 "src/prebuilt/wast-lexer-gen.cc"
++#line 7269 "src/prebuilt/wast-lexer-gen.cc"
+ 	}
+ }
+-#line 636 "src/wast-lexer.cc"
++#line 497 "src/wast-lexer.cc"
+ 
+   }
+ }
+diff --git a/src/test-wast-parser.cc b/src/test-wast-parser.cc
+new file mode 100644
+index 0000000..a4a19e2
+--- /dev/null
++++ b/src/test-wast-parser.cc
+@@ -0,0 +1,88 @@
++/*
++ * Copyright 2017 WebAssembly Community Group participants
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++#include "gtest/gtest.h"
++
++#include <memory>
++
++#include "src/error-handler.h"
++#include "src/wast-lexer.h"
++#include "src/wast-parser.h"
++
++using namespace wabt;
++
++namespace {
++
++std::string repeat(std::string s, size_t count) {
++  std::string result;
++  for (size_t i = 0; i < count; ++i) {
++    result += s;
++  }
++  return result;
++}
++
++std::string ParseInvalidModule(std::string text) {
++  auto lexer = WastLexer::CreateBufferLexer("test", text.c_str(), text.size());
++  const size_t source_line_max_length = 80;
++  ErrorHandlerBuffer error_handler(Location::Type::Text,
++                                   source_line_max_length);
++  std::unique_ptr<Module> module;
++  Result result = ParseWatModule(lexer.get(), &module, &error_handler);
++  EXPECT_EQ(Result::Error, result);
++
++  return error_handler.buffer();
++}
++
++}  // end of anonymous namespace
++
++TEST(WastParser, LongToken) {
++  std::string text;
++  text = "(module (data \"";
++  text += repeat("a", 0x5000);
++  text += "\" \"";
++  text += repeat("a", 0x10000);
++  text += "\"))";
++
++  std::string output = ParseInvalidModule(text);
++
++  const char expected[] =
++      R"(test:1:15: error: unexpected token ""aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...", expected an offset expr (e.g. (i32.const 123)).
++(module (data "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...
++              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++)";
++
++  ASSERT_STREQ(expected, output.c_str());
++}
++
++TEST(WastParser, LongTokenSpace) {
++  std::string text;
++  text = "notparen";
++  text += repeat(" ", 0x10000);
++  text += "notmodule";
++
++  std::string output = ParseInvalidModule(text);
++
++  const char expected[] =
++      R"(test:1:1: error: unexpected token "notparen", expected a module field or a module.
++notparen                                                                     ...
++^^^^^^^^
++test:1:65545: error: unexpected token notmodule, expected EOF.
++...                                                                    notmodule
++                                                                       ^^^^^^^^^
++)";
++
++  ASSERT_STREQ(expected, output.c_str());
++}
+diff --git a/src/token.cc b/src/token.cc
+new file mode 100644
+index 0000000..71fb047
+--- /dev/null
++++ b/src/token.cc
+@@ -0,0 +1,240 @@
++/*
++ * Copyright 2017 WebAssembly Community Group participants
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++#include "src/token.h"
++
++namespace wabt {
++
++const char* GetTokenTypeName(TokenType token_type) {
++  static const char* s_names[] = {
++      // Bare.
++      "Invalid",
++      "anyfunc",
++      "assert_exhaustion",
++      "assert_invalid",
++      "assert_malformed",
++      "assert_return",
++      "assert_return_arithmetic_nan",
++      "assert_return_canonical_nan",
++      "assert_trap",
++      "assert_unlinkable",
++      "bin",
++      "data",
++      "elem",
++      "EOF",
++      "except",
++      "export",
++      "func",
++      "get",
++      "global",
++      "import",
++      "invoke",
++      "local",
++      "(",
++      "memory",
++      "module",
++      "mut",
++      "offset",
++      "param",
++      "quote",
++      "register",
++      "result",
++      ")",
++      "start",
++      "table",
++      "then",
++      "type",
++
++      // Literal.
++      "FLOAT",
++      "NAT",
++      "INT",
++
++      // Opcode.
++      "BINARY",
++      "block",
++      "br",
++      "br_if",
++      "br_table",
++      "call",
++      "call_indirect",
++      "catch",
++      "catch_all",
++      "COMPARE",
++      "CONST",
++      "CONVERT",
++      "current_memory",
++      "drop",
++      "else",
++      "end",
++      "get_global",
++      "get_local",
++      "grow_memory",
++      "if",
++      "LOAD",
++      "loop",
++      "nop",
++      "rethrow",
++      "return",
++      "select",
++      "set_global",
++      "set_local",
++      "STORE",
++      "tee_local",
++      "throw",
++      "try",
++      "UNARY",
++      "unreachable",
++
++      // String.
++      "align=",
++      "offset=",
++      "Reserved",
++      "TEXT",
++      "VAR",
++
++      // Type.
++      "VALUETYPE",
++  };
++
++  static_assert(
++      WABT_ARRAY_SIZE(s_names) == WABT_ENUM_COUNT(TokenType),
++      "Expected TokenType names list length to match number of TokenTypes.");
++
++  int x = static_cast<int>(token_type);
++  if (x < WABT_ENUM_COUNT(TokenType))
++    return s_names[x];
++
++  return "Invalid";
++}
++
++Token::Token(Location loc, TokenType token_type)
++    : loc(loc), token_type_(token_type) {
++  assert(IsTokenTypeBare(token_type_));
++}
++
++Token::Token(Location loc, TokenType token_type, Type type)
++    : loc(loc), token_type_(token_type) {
++  assert(HasType());
++  Construct(type_, type);
++}
++
++Token::Token(Location loc, TokenType token_type, const std::string& text)
++    : loc(loc), token_type_(token_type) {
++  assert(HasText());
++  Construct(text_, text);
++}
++
++Token::Token(Location loc, TokenType token_type, Opcode opcode)
++    : loc(loc), token_type_(token_type) {
++  assert(HasOpcode());
++  Construct(opcode_, opcode);
++}
++
++Token::Token(Location loc, TokenType token_type, const Literal& literal)
++    : loc(loc), token_type_(token_type) {
++  assert(HasLiteral());
++  Construct(literal_, literal);
++}
++
++Token::Token(const Token& other) : Token() {
++  *this = other;
++}
++
++Token::Token(Token&& other) : Token() {
++  *this = std::move(other);
++}
++
++Token& Token::operator=(const Token& other) {
++  Destroy();
++  loc = other.loc;
++  token_type_ = other.token_type_;
++
++  if (HasLiteral()) {
++    Construct(literal_, other.literal_);
++  } else if (HasOpcode()) {
++    Construct(opcode_, other.opcode_);
++  } else if (HasText()) {
++    Construct(text_, other.text_);
++  } else if (HasType()) {
++    Construct(type_, other.type_);
++  }
++
++  return *this;
++}
++
++Token& Token::operator=(Token&& other) {
++  Destroy();
++  loc = other.loc;
++  token_type_ = other.token_type_;
++
++  if (HasLiteral()) {
++    Construct(literal_, std::move(other.literal_));
++  } else if (HasOpcode()) {
++    Construct(opcode_, std::move(other.opcode_));
++  } else if (HasText()) {
++    Construct(text_, std::move(other.text_));
++  } else if (HasType()) {
++    Construct(type_, std::move(other.type_));
++  }
++
++  other.token_type_ = TokenType::Invalid;
++
++  return *this;
++}
++
++Token::~Token() {
++  Destroy();
++}
++
++void Token::Destroy() {
++  if (HasLiteral()) {
++    Destruct(literal_);
++  } else if (HasOpcode()) {
++    Destruct(opcode_);
++  } else if (HasText()) {
++    Destruct(text_);
++  } else if (HasType()) {
++    Destruct(type_);
++  }
++  token_type_ = TokenType::Invalid;
++}
++
++std::string Token::to_string() const {
++  if (IsTokenTypeBare(token_type_)) {
++    return GetTokenTypeName(token_type_);
++  } else if (HasLiteral()) {
++    return literal_.text;
++  } else if (HasOpcode()) {
++    return opcode_.GetName();
++  } else if (HasText()) {
++    return text_;
++  } else {
++    assert(HasType());
++    return GetTypeName(type_);
++  }
++}
++
++std::string Token::to_string_clamp(size_t max_length) const {
++  std::string s = to_string();
++  if (s.length() > max_length) {
++    return s.substr(0, max_length - 3) + "...";
++  } else {
++    return s;
++  }
++}
++
++}  // namespace wabt
+diff --git a/src/token.h b/src/token.h
+new file mode 100644
+index 0000000..9475284
+--- /dev/null
++++ b/src/token.h
+@@ -0,0 +1,219 @@
++/*
++ * Copyright 2017 WebAssembly Community Group participants
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++#ifndef WABT_TOKEN_H_
++#define WABT_TOKEN_H_
++
++#include <string>
++
++#include "src/literal.h"
++#include "src/opcode.h"
++
++namespace wabt {
++
++struct Literal {
++  Literal() = default;
++  Literal(LiteralType type, const std::string& text) : type(type), text(text) {}
++
++  LiteralType type;
++  std::string text;
++};
++
++enum class TokenType {
++  // Tokens with no additional data (i.e. bare).
++  Invalid,
++  Anyfunc,
++  AssertExhaustion,
++  AssertInvalid,
++  AssertMalformed,
++  AssertReturn,
++  AssertReturnArithmeticNan,
++  AssertReturnCanonicalNan,
++  AssertTrap,
++  AssertUnlinkable,
++  Bin,
++  Data,
++  Elem,
++  Eof,
++  Except,
++  Export,
++  Func,
++  Get,
++  Global,
++  Import,
++  Invoke,
++  Local,
++  Lpar,
++  Memory,
++  Module,
++  Mut,
++  Offset,
++  Param,
++  Quote,
++  Register,
++  Result,
++  Rpar,
++  Start,
++  Table,
++  Then,
++  Type,
++  First_Bare = Invalid,
++  Last_Bare = Type,
++
++  // Tokens with Literal data.
++  Float,
++  Int,
++  Nat,
++  First_Literal = Float,
++  Last_Literal = Nat,
++
++  // Tokens with Opcode data.
++  Binary,
++  Block,
++  Br,
++  BrIf,
++  BrTable,
++  Call,
++  CallIndirect,
++  Catch,
++  CatchAll,
++  Compare,
++  Const,
++  Convert,
++  CurrentMemory,
++  Drop,
++  Else,
++  End,
++  GetGlobal,
++  GetLocal,
++  GrowMemory,
++  If,
++  Load,
++  Loop,
++  Nop,
++  Rethrow,
++  Return,
++  Select,
++  SetGlobal,
++  SetLocal,
++  Store,
++  TeeLocal,
++  Throw,
++  Try,
++  Unary,
++  Unreachable,
++  First_Opcode = Binary,
++  Last_Opcode = Unreachable,
++
++  // Tokens with string data.
++  AlignEqNat,
++  OffsetEqNat,
++  Reserved,
++  Text,
++  Var,
++  First_String = AlignEqNat,
++  Last_String = Var,
++
++  // Tokens with Type data.
++  ValueType,
++  First_Type = ValueType,
++  Last_Type = ValueType,
++
++  First = First_Bare,
++  Last = Last_Type,
++};
++
++const char* GetTokenTypeName(TokenType);
++
++inline bool IsTokenTypeBare(TokenType token_type) {
++  return token_type >= TokenType::First_Bare &&
++         token_type <= TokenType::Last_Bare;
++}
++
++inline bool IsTokenTypeString(TokenType token_type) {
++  return token_type >= TokenType::First_String &&
++         token_type <= TokenType::Last_String;
++}
++
++inline bool IsTokenTypeType(TokenType token_type) {
++  return token_type == TokenType::ValueType;
++}
++
++inline bool IsTokenTypeOpcode(TokenType token_type) {
++  return token_type >= TokenType::First_Opcode &&
++         token_type <= TokenType::Last_Opcode;
++}
++
++inline bool IsTokenTypeLiteral(TokenType token_type) {
++  return token_type >= TokenType::First_Literal &&
++         token_type <= TokenType::Last_Literal;
++}
++
++struct Token {
++  Token() : token_type_(TokenType::Invalid) {}
++  Token(Location, TokenType);
++  Token(Location, TokenType, Type);
++  Token(Location, TokenType, const std::string&);
++  Token(Location, TokenType, Opcode);
++  Token(Location, TokenType, const Literal&);
++  Token(const Token&);
++  Token(Token&&);
++  Token& operator=(const Token&);
++  Token& operator=(Token&&);
++  ~Token();
++
++  Location loc;
++
++  TokenType token_type() const { return token_type_; }
++
++  bool HasText() const { return IsTokenTypeString(token_type_); }
++  bool HasType() const { return IsTokenTypeType(token_type_); }
++  bool HasOpcode() const { return IsTokenTypeOpcode(token_type_); }
++  bool HasLiteral() const { return IsTokenTypeLiteral(token_type_); }
++
++  const std::string& text() const {
++    assert(HasText());
++    return text_;
++  }
++
++  Type type() const { assert(HasType()); return type_; }
++
++  Opcode opcode() const { assert(HasOpcode()); return opcode_; }
++
++  const Literal& literal() const {
++    assert(HasLiteral());
++    return literal_;
++  }
++
++  std::string to_string() const;
++  std::string to_string_clamp(size_t max_length) const;
++
++ private:
++  void Destroy();
++
++  TokenType token_type_;
++
++  union {
++    std::string text_;
++    Type type_;
++    Opcode opcode_;
++    Literal literal_;
++  };
++};
++
++}  // namespace wabt
++
++#endif // WABT_TOKEN_H_
+diff --git a/src/wast-lexer.cc b/src/wast-lexer.cc
+index 1ffb9f8..9aa4f11 100644
+--- a/src/wast-lexer.cc
++++ b/src/wast-lexer.cc
+@@ -21,7 +21,6 @@
+ 
+ #include "config.h"
+ 
+-#include "src/circular-array.h"
+ #include "src/error-handler.h"
+ #include "src/lexer-source.h"
+ #include "src/wast-parser.h"
+@@ -83,144 +82,6 @@
+ 
+ namespace wabt {
+ 
+-const char* GetTokenTypeName(TokenType token_type) {
+-  static const char* s_names[] = {
+-      "Invalid",
+-      "Reserved",
+-      "EOF",
+-      "(",
+-      ")",
+-      "NAT",
+-      "INT",
+-      "FLOAT",
+-      "TEXT",
+-      "VAR",
+-      "VALUETYPE",
+-      "anyfunc",
+-      "mut",
+-      "nop",
+-      "drop",
+-      "block",
+-      "end",
+-      "if",
+-      "then",
+-      "else",
+-      "loop",
+-      "br",
+-      "br_if",
+-      "br_table",
+-      "try",
+-      "catch",
+-      "catch_all",
+-      "throw",
+-      "rethrow",
+-      "call",
+-      "call_indirect",
+-      "return",
+-      "get_local",
+-      "set_local",
+-      "tee_local",
+-      "get_global",
+-      "set_global",
+-      "LOAD",
+-      "STORE",
+-      "offset=",
+-      "align=",
+-      "CONST",
+-      "UNARY",
+-      "BINARY",
+-      "COMPARE",
+-      "CONVERT",
+-      "select",
+-      "unreachable",
+-      "current_memory",
+-      "grow_memory",
+-      "func",
+-      "start",
+-      "type",
+-      "param",
+-      "result",
+-      "local",
+-      "global",
+-      "table",
+-      "elem",
+-      "memory",
+-      "data",
+-      "offset",
+-      "import",
+-      "export",
+-      "except",
+-      "module",
+-      "bin",
+-      "quote",
+-      "register",
+-      "invoke",
+-      "get",
+-      "assert_malformed",
+-      "assert_invalid",
+-      "assert_unlinkable",
+-      "assert_return",
+-      "assert_return_canonical_nan",
+-      "assert_return_arithmetic_nan",
+-      "assert_trap",
+-      "assert_exhaustion",
+-  };
+-
+-  static_assert(
+-      WABT_ARRAY_SIZE(s_names) == WABT_ENUM_COUNT(TokenType),
+-      "Expected TokenType names list length to match number of TokenTypes.");
+-
+-  int x = static_cast<int>(token_type);
+-  if (x < WABT_ENUM_COUNT(TokenType))
+-    return s_names[x];
+-
+-  return "Invalid";
+-}
+-
+-Token::Token(Location loc, TokenType token_type)
+-    : loc(loc), token_type(token_type) {}
+-
+-Token::Token(Location loc, TokenType token_type, Type type)
+-    : loc(loc), token_type(token_type), type(type) {}
+-
+-Token::Token(Location loc, TokenType token_type, StringTerminal text)
+-    : loc(loc), token_type(token_type), text(text) {}
+-
+-Token::Token(Location loc, TokenType token_type, Opcode opcode)
+-    : loc(loc), token_type(token_type), opcode(opcode) {}
+-
+-Token::Token(Location loc, TokenType token_type, LiteralTerminal literal)
+-    : loc(loc), token_type(token_type), literal(literal) {}
+-
+-std::string Token::to_string() const {
+-  switch (token_type) {
+-    case TokenType::Nat:
+-    case TokenType::Int:
+-    case TokenType::Float:
+-      return literal.text.to_string();
+-
+-    case TokenType::Reserved:
+-    case TokenType::Text:
+-    case TokenType::Var:
+-      return text.to_string();
+-
+-    case TokenType::ValueType:
+-      return GetTypeName(type);
+-
+-    case TokenType::Load:
+-    case TokenType::Store:
+-    case TokenType::Const:
+-    case TokenType::Unary:
+-    case TokenType::Binary:
+-    case TokenType::Compare:
+-    case TokenType::Convert:
+-      return opcode.GetName();
+-
+-    default:
+-      return GetTokenTypeName(token_type);
+-  }
+-}
+-
+ WastLexer::WastLexer(std::unique_ptr<LexerSource> source, const char* filename)
+     : source_(std::move(source)),
+       line_finder_(source_->Clone()),
+@@ -259,12 +120,12 @@ Location WastLexer::GetLocation() {
+   return Location(filename_, line_, COLUMN(next_pos_), COLUMN(cursor_));
+ }
+ 
+-LiteralTerminal WastLexer::MakeLiteral(LiteralType type) {
+-  return LiteralTerminal(type, GetText());
++Literal WastLexer::MakeLiteral(LiteralType type) {
++  return Literal(type, GetText());
+ }
+ 
+-StringTerminal WastLexer::GetText(size_t offset) {
+-  return StringTerminal(yytext + offset, yyleng - offset);
++std::string WastLexer::GetText(size_t offset) {
++  return std::string(yytext + offset, yyleng - offset);
+ }
+ 
+ Result WastLexer::Fill(size_t need) {
+@@ -393,11 +254,11 @@ Token WastLexer::GetToken(WastParser* parser) {
+       <i> "f64"                 { RETURN_TYPE(ValueType, F64); }
+       <i> "anyfunc"             { RETURN(Anyfunc); }
+       <i> "mut"                 { RETURN(Mut); }
+-      <i> "nop"                 { RETURN(Nop); }
+-      <i> "block"               { RETURN(Block); }
++      <i> "nop"                 { RETURN_OPCODE0(Nop); }
++      <i> "block"               { RETURN_OPCODE0(Block); }
+       <i> "if"                  { RETURN_OPCODE0(If); }
+       <i> "then"                { RETURN(Then); }
+-      <i> "else"                { RETURN(Else); }
++      <i> "else"                { RETURN_OPCODE0(Else); }
+       <i> "loop"                { RETURN_OPCODE0(Loop); }
+       <i> "br"                  { RETURN_OPCODE0(Br); }
+       <i> "br_if"               { RETURN_OPCODE0(BrIf); }
+diff --git a/src/wast-lexer.h b/src/wast-lexer.h
+index cc37032..284a73e 100644
+--- a/src/wast-lexer.h
++++ b/src/wast-lexer.h
+@@ -25,6 +25,7 @@
+ #include "src/lexer-source-line-finder.h"
+ #include "src/literal.h"
+ #include "src/opcode.h"
++#include "src/token.h"
+ 
+ namespace wabt {
+ 
+@@ -32,135 +33,6 @@ class ErrorHandler;
+ class LexerSource;
+ class WastParser;
+ 
+-struct StringTerminal {
+-  StringTerminal() = default;
+-  StringTerminal(const char* data, size_t size) : data(data), size(size) {}
+-
+-  const char* data;
+-  size_t size;
+-
+-  // Helper functions.
+-  std::string to_string() const { return std::string(data, size); }
+-  string_view to_string_view() const { return string_view(data, size); }
+-};
+-
+-struct LiteralTerminal {
+-  LiteralTerminal() = default;
+-  LiteralTerminal(LiteralType type, StringTerminal text)
+-      : type(type), text(text) {}
+-
+-  LiteralType type;
+-  StringTerminal text;
+-};
+-
+-enum class TokenType {
+-  Invalid,
+-  Reserved,
+-  Eof,
+-  Lpar,
+-  Rpar,
+-  Nat,
+-  Int,
+-  Float,
+-  Text,
+-  Var,
+-  ValueType,
+-  Anyfunc,
+-  Mut,
+-  Nop,
+-  Drop,
+-  Block,
+-  End,
+-  If,
+-  Then,
+-  Else,
+-  Loop,
+-  Br,
+-  BrIf,
+-  BrTable,
+-  Try,
+-  Catch,
+-  CatchAll,
+-  Throw,
+-  Rethrow,
+-  Call,
+-  CallIndirect,
+-  Return,
+-  GetLocal,
+-  SetLocal,
+-  TeeLocal,
+-  GetGlobal,
+-  SetGlobal,
+-  Load,
+-  Store,
+-  OffsetEqNat,
+-  AlignEqNat,
+-  Const,
+-  Unary,
+-  Binary,
+-  Compare,
+-  Convert,
+-  Select,
+-  Unreachable,
+-  CurrentMemory,
+-  GrowMemory,
+-  Func,
+-  Start,
+-  Type,
+-  Param,
+-  Result,
+-  Local,
+-  Global,
+-  Table,
+-  Elem,
+-  Memory,
+-  Data,
+-  Offset,
+-  Import,
+-  Export,
+-  Except,
+-  Module,
+-  Bin,
+-  Quote,
+-  Register,
+-  Invoke,
+-  Get,
+-  AssertMalformed,
+-  AssertInvalid,
+-  AssertUnlinkable,
+-  AssertReturn,
+-  AssertReturnCanonicalNan,
+-  AssertReturnArithmeticNan,
+-  AssertTrap,
+-  AssertExhaustion,
+-
+-  First = Invalid,
+-  Last = AssertExhaustion,
+-};
+-
+-const char* GetTokenTypeName(TokenType);
+-
+-struct Token {
+-  Token() : token_type(TokenType::Invalid) {}
+-  Token(Location, TokenType);
+-  Token(Location, TokenType, Type);
+-  Token(Location, TokenType, StringTerminal);
+-  Token(Location, TokenType, Opcode);
+-  Token(Location, TokenType, LiteralTerminal);
+-
+-  Location loc;
+-  TokenType token_type;
+-
+-  union {
+-    StringTerminal text;
+-    Type type;
+-    Opcode opcode;
+-    LiteralTerminal literal;
+-  };
+-
+-  std::string to_string() const;
+-};
+-
+ class WastLexer {
+  public:
+   WABT_DISALLOW_COPY_AND_ASSIGN(WastLexer);
+@@ -182,8 +54,8 @@ class WastLexer {
+ 
+  private:
+   Location GetLocation();
+-  LiteralTerminal MakeLiteral(LiteralType);
+-  StringTerminal GetText(size_t at = 0);
++  Literal MakeLiteral(LiteralType);
++  std::string GetText(size_t at = 0);
+ 
+   std::unique_ptr<LexerSource> source_;
+   LexerSourceLineFinder line_finder_;
+diff --git a/src/wast-parser.cc b/src/wast-parser.cc
+index a9a5397..82074da 100644
+--- a/src/wast-parser.cc
++++ b/src/wast-parser.cc
+@@ -32,6 +32,8 @@ namespace wabt {
+ 
+ namespace {
+ 
++static const size_t kMaxErrorTokenLength = 80;
++
+ bool IsPowerOfTwo(uint32_t x) {
+   return x && ((x & (x - 1)) == 0);
+ }
+@@ -322,7 +324,7 @@ Location WastParser::GetLocation() {
+ TokenType WastParser::Peek(size_t n) {
+   while (tokens_.size() <= n)
+     tokens_.push_back(lexer_->GetToken(this));
+-  return tokens_.at(n).token_type;
++  return tokens_.at(n).token_type();
+ }
+ 
+ TokenTypePair WastParser::PeekPair() {
+@@ -362,7 +364,8 @@ Result WastParser::Expect(TokenType type) {
+   if (!Match(type)) {
+     Token token = Consume();
+     Error(token.loc, "unexpected token %s, expected %s.",
+-          token.to_string().c_str(), GetTokenTypeName(type));
++          token.to_string_clamp(kMaxErrorTokenLength).c_str(),
++          GetTokenTypeName(type));
+     return Result::Error;
+   }
+ 
+@@ -383,8 +386,9 @@ Result WastParser::Synchronize(SynchronizeFunc func) {
+       return Result::Ok;
+ 
+     Token token = Consume();
+-    if (token.token_type == TokenType::Reserved) {
+-      Error(token.loc, "unexpected token %s.", token.to_string().c_str());
++    if (token.token_type() == TokenType::Reserved) {
++      Error(token.loc, "unexpected token %s.",
++            token.to_string_clamp(kMaxErrorTokenLength).c_str());
+     }
+   }
+ 
+@@ -392,7 +396,7 @@ Result WastParser::Synchronize(SynchronizeFunc func) {
+ }
+ 
+ void WastParser::ErrorUnlessOpcodeEnabled(const Token& token) {
+-  Opcode opcode = token.opcode;
++  Opcode opcode = token.opcode();
+   if (!opcode.IsEnabled(options_->features))
+     Error(token.loc, "opcode not allowed: %s", opcode.GetName());
+ }
+@@ -421,7 +425,8 @@ Result WastParser::ErrorExpected(const std::vector<std::string>& expected,
+     }
+   }
+ 
+-  Error(token.loc, "unexpected token \"%s\"%s.", token.to_string().c_str(),
++  Error(token.loc, "unexpected token \"%s\"%s.",
++        token.to_string_clamp(kMaxErrorTokenLength).c_str(),
+         expected_str.c_str());
+   return Result::Error;
+ }
+@@ -437,7 +442,7 @@ void WastParser::ParseBindVarOpt(std::string* name) {
+   WABT_TRACE(ParseBindVarOpt);
+   if (PeekMatch(TokenType::Var)) {
+     Token token = Consume();
+-    *name = token.text.to_string();
++    *name = token.text();
+   }
+ }
+ 
+@@ -445,7 +450,7 @@ Result WastParser::ParseVar(Var* out_var) {
+   WABT_TRACE(ParseVar);
+   if (PeekMatch(TokenType::Nat)) {
+     Token token = Consume();
+-    string_view sv = token.literal.text.to_string_view();
++    string_view sv = token.literal().text;
+     uint64_t index = kInvalidIndex;
+     if (Failed(ParseUint64(sv.begin(), sv.end(), &index))) {
+       // Print an error, but don't fail parsing.
+@@ -457,7 +462,7 @@ Result WastParser::ParseVar(Var* out_var) {
+     return Result::Ok;
+   } else if (PeekMatch(TokenType::Var)) {
+     Token token = Consume();
+-    *out_var = Var(token.text.to_string_view(), token.loc);
++    *out_var = Var(token.text(), token.loc);
+     return Result::Ok;
+   } else {
+     return ErrorExpected({"a numeric index", "a name"}, "12 or $foo");
+@@ -505,7 +510,7 @@ bool WastParser::ParseTextListOpt(std::vector<uint8_t>* out_data) {
+   WABT_TRACE(ParseTextListOpt);
+   TextVector texts;
+   while (PeekMatch(TokenType::Text))
+-    texts.push_back(Consume().text.to_string());
++    texts.push_back(Consume().text());
+ 
+   RemoveEscapes(texts, std::back_inserter(*out_data));
+   return !texts.empty();
+@@ -534,14 +539,14 @@ Result WastParser::ParseValueType(Type* out_type) {
+   if (!PeekMatch(TokenType::ValueType))
+     return ErrorExpected({"i32", "i64", "f32", "f64"});
+ 
+-  *out_type = Consume().type;
++  *out_type = Consume().type();
+   return Result::Ok;
+ }
+ 
+ Result WastParser::ParseValueTypeList(TypeVector* out_type_list) {
+   WABT_TRACE(ParseValueTypeList);
+   while (PeekMatch(TokenType::ValueType))
+-    out_type_list->push_back(Consume().type);
++    out_type_list->push_back(Consume().type());
+ 
+   CHECK_RESULT(ErrorIfLpar({"i32", "i64", "f32", "f64"}));
+   return Result::Ok;
+@@ -552,7 +557,7 @@ Result WastParser::ParseQuotedText(std::string* text) {
+   if (!PeekMatch(TokenType::Text))
+     return ErrorExpected({"a quoted string"}, "\"foo\"");
+ 
+-  RemoveEscapes(Consume().text.to_string_view(), std::back_inserter(*text));
++  RemoveEscapes(Consume().text(), std::back_inserter(*text));
+   return Result::Ok;
+ }
+ 
+@@ -561,7 +566,7 @@ bool WastParser::ParseOffsetOpt(uint32_t* out_offset) {
+   if (PeekMatch(TokenType::OffsetEqNat)) {
+     Token token = Consume();
+     uint64_t offset64;
+-    string_view sv = token.text.to_string_view();
++    string_view sv = token.text();
+     if (Failed(ParseInt64(sv.begin(), sv.end(), &offset64,
+                           ParseIntType::SignedAndUnsigned))) {
+       Error(token.loc, "invalid offset \"" PRIstringview "\"",
+@@ -583,7 +588,7 @@ bool WastParser::ParseAlignOpt(uint32_t* out_align) {
+   WABT_TRACE(ParseAlignOpt);
+   if (PeekMatch(TokenType::AlignEqNat)) {
+     Token token = Consume();
+-    string_view sv = token.text.to_string_view();
++    string_view sv = token.text();
+     if (Failed(ParseInt32(sv.begin(), sv.end(), out_align,
+                           ParseIntType::UnsignedOnly))) {
+       Error(token.loc, "invalid alignment \"" PRIstringview "\"",
+@@ -621,7 +626,7 @@ Result WastParser::ParseNat(uint64_t* out_nat) {
+     return ErrorExpected({"a natural number"}, "123");
+ 
+   Token token = Consume();
+-  string_view sv = token.literal.text.to_string_view();
++  string_view sv = token.literal().text;
+   if (Failed(ParseUint64(sv.begin(), sv.end(), out_nat))) {
+     Error(token.loc, "invalid int \"" PRIstringview "\"",
+           WABT_PRINTF_STRING_VIEW_ARG(sv));
+@@ -1289,7 +1294,7 @@ Result WastParser::ParsePlainInstr(std::unique_ptr<Expr>* out_expr) {
+       break;
+ 
+     case TokenType::Load: {
+-      Opcode opcode = Consume().opcode;
++      Opcode opcode = Consume().opcode();
+       uint32_t offset;
+       uint32_t align;
+       ParseOffsetOpt(&offset);
+@@ -1299,7 +1304,7 @@ Result WastParser::ParsePlainInstr(std::unique_ptr<Expr>* out_expr) {
+     }
+ 
+     case TokenType::Store: {
+-      Opcode opcode = Consume().opcode;
++      Opcode opcode = Consume().opcode();
+       uint32_t offset;
+       uint32_t align;
+       ParseOffsetOpt(&offset);
+@@ -1318,22 +1323,22 @@ Result WastParser::ParsePlainInstr(std::unique_ptr<Expr>* out_expr) {
+     case TokenType::Unary: {
+       Token token = Consume();
+       ErrorUnlessOpcodeEnabled(token);
+-      out_expr->reset(new UnaryExpr(token.opcode, loc));
++      out_expr->reset(new UnaryExpr(token.opcode(), loc));
+       break;
+     }
+ 
+     case TokenType::Binary:
+-      out_expr->reset(new BinaryExpr(Consume().opcode, loc));
++      out_expr->reset(new BinaryExpr(Consume().opcode(), loc));
+       break;
+ 
+     case TokenType::Compare:
+-      out_expr->reset(new CompareExpr(Consume().opcode, loc));
++      out_expr->reset(new CompareExpr(Consume().opcode(), loc));
+       break;
+ 
+     case TokenType::Convert: {
+       Token token = Consume();
+       ErrorUnlessOpcodeEnabled(token);
+-      out_expr->reset(new ConvertExpr(token.opcode, loc));
++      out_expr->reset(new ConvertExpr(token.opcode(), loc));
+       break;
+     }
+ 
+@@ -1368,8 +1373,8 @@ Result WastParser::ParsePlainInstr(std::unique_ptr<Expr>* out_expr) {
+ 
+ Result WastParser::ParseConst(Const* const_) {
+   WABT_TRACE(ParseConst);
+-  Opcode opcode = Consume().opcode;
+-  LiteralTerminal literal;
++  Opcode opcode = Consume().opcode();
++  Literal literal;
+ 
+   Location loc = GetLocation();
+ 
+@@ -1377,14 +1382,14 @@ Result WastParser::ParseConst(Const* const_) {
+     case TokenType::Nat:
+     case TokenType::Int:
+     case TokenType::Float:
+-      literal = Consume().literal;
++      literal = Consume().literal();
+       break;
+ 
+     default:
+       return ErrorExpected({"a numeric literal"}, "123, -45, 6.7e8");
+   }
+ 
+-  string_view sv = literal.text.to_string_view();
++  string_view sv = literal.text;
+   const char* s = sv.begin();
+   const char* end = sv.end();
+ 
+@@ -1418,7 +1423,7 @@ Result WastParser::ParseConst(Const* const_) {
+   }
+ 
+   if (Failed(result)) {
+-    Error(loc, "invalid literal \"%s\"", literal.text.to_string().c_str());
++    Error(loc, "invalid literal \"%s\"", literal.text.c_str());
+   }
+ 
+   return Result::Ok;
+@@ -1505,7 +1510,7 @@ Result WastParser::ParseBlockInstr(std::unique_ptr<Expr>* out_expr) {
+ Result WastParser::ParseLabelOpt(std::string* out_label) {
+   WABT_TRACE(ParseLabelOpt);
+   if (PeekMatch(TokenType::Var)) {
+-    *out_label = Consume().text.to_string();
++    *out_label = Consume().text();
+   } else {
+     out_label->clear();
+   }
+@@ -1652,7 +1657,7 @@ Result WastParser::ParseCatchInstrList(CatchVector* catches) {
+   while (IsCatch(Peek())) {
+     Catch catch_(GetLocation());
+ 
+-    if (Consume().token_type == TokenType::Catch)
++    if (Consume().token_type() == TokenType::Catch)
+       CHECK_RESULT(ParseVar(&catch_.var));
+ 
+     CHECK_RESULT(ParseInstrList(&catch_.exprs));
+@@ -1668,7 +1673,7 @@ Result WastParser::ParseCatchExprList(CatchVector* catches) {
+     Consume();
+     Catch catch_(GetLocation());
+ 
+-    if (Consume().token_type == TokenType::Catch)
++    if (Consume().token_type() == TokenType::Catch)
+       CHECK_RESULT(ParseVar(&catch_.var));
+ 
+     CHECK_RESULT(ParseTerminatingInstrList(&catch_.exprs));
+diff --git a/test/parse/bad-error-long-token.txt b/test/parse/bad-error-long-token.txt
+index ca5fbf0..cbbd67a 100644
+--- a/test/parse/bad-error-long-token.txt
++++ b/test/parse/bad-error-long-token.txt
+@@ -1,7 +1,7 @@
+ ;;; ERROR: 1
+               abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz                                                   
+ (;; STDERR ;;;
+-out/test/parse/bad-error-long-token.txt:2:15: error: unexpected token "abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz", expected a module field or a module.
++out/test/parse/bad-error-long-token.txt:2:15: error: unexpected token "abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxy...", expected a module field or a module.
+               abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijk...
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ ;;; STDERR ;;)
+
+commit f9e1967acfaf7a92178411e3699e9b5d8b0ee745
+Author:     Ben Smith <binji@chromium.org>
+AuthorDate: Mon Apr 25 16:25:56 2016 -0700
+Commit:     Ben Smith <binji@chromium.org>
+CommitDate: Thu Apr 28 23:47:05 2016 -0700
+
+    fix asan-found out-of-bound read in interpreter
+
+diff --git a/src/wasm-binary-reader-interpreter.c b/src/wasm-binary-reader-interpreter.c
+index 156281e..8e3d383 100644
+--- a/src/wasm-binary-reader-interpreter.c
++++ b/src/wasm-binary-reader-interpreter.c
+@@ -684,7 +684,7 @@ static WasmResult on_end_expr(void* user_data) {
+     WasmExprNode* last_expr = &ctx->expr_stack.data[ctx->expr_stack.size - 1];
+     WasmType old_type = label->type;
+     CHECK_RESULT(unify_and_check_type(ctx, &label->type, last_expr->type,
+-                                      s_label_type_name[label->type]));
++                                      s_label_type_name[label->label_type]));
+     if (label->label_type == WASM_LABEL_TYPE_ELSE &&
+         get_value_count(old_type) > get_value_count(label->type)) {
+       /* we unified the types between the true and false branches; the true
+
+commit 3e071bf7cdd59b38643b150ed00aa61d545b6c3c
+Author:     Ben Smith <binji@chromium.org>
+AuthorDate: Sat Apr 2 13:50:57 2016 -0700
+Commit:     Ben Smith <binji@chromium.org>
+CommitDate: Sat Apr 2 22:32:14 2016 -0700
+
+    fix memory access oob bug
+    
+    need to check size of load/store. Also, fix the spec JSON parser to
+    allow an empty module list.
+
+diff --git a/src/wasm-interp.c b/src/wasm-interp.c
+index b67e5a0..96a3ab6 100644
+--- a/src/wasm-interp.c
++++ b/src/wasm-interp.c
+@@ -541,8 +541,15 @@ static WasmResult read_and_run_spec_json(WasmAllocator* allocator,
+         break;
+ 
+       case MODULES_ARRAY:
+-        EXPECT('{');
+-        state = MODULE_OBJECT;
++        if (MATCHES(']')) {
++          /* should only match with an empty module list */
++          SKIP_WS();
++          EXPECT('}');
++          state = DONE;
++        } else {
++          EXPECT('{');
++          state = MODULE_OBJECT;
++        }
+         break;
+ 
+       case END_MODULES_ARRAY:
+diff --git a/src/wasm-interpreter.c b/src/wasm-interpreter.c
+index c52d62a..ef83031 100644
+--- a/src/wasm-interpreter.c
++++ b/src/wasm-interpreter.c
+@@ -227,10 +227,10 @@ DEFINE_BITCAST(bitcast_u64_to_f64, uint64_t, double)
+ #define LOAD(type, mem_type)                                               \
+   do {                                                                     \
+     uint64_t offset = (uint64_t)POP_I32() + read_u32(&pc);                 \
+-    if (offset >= module->memory.byte_size)                                \
++    MEM_TYPE_##mem_type value;                                             \
++    if (offset + sizeof(value) > module->memory.byte_size)                 \
+       TRAP(MEMORY_ACCESS_OUT_OF_BOUNDS);                                   \
+     void* src = (void*)((intptr_t)module->memory.data + (uint32_t)offset); \
+-    MEM_TYPE_##mem_type value;                                             \
+     memcpy(&value, src, sizeof(MEM_TYPE_##mem_type));                      \
+     PUSH_##type((MEM_TYPE_EXTEND_##type##_##mem_type)value);               \
+   } while (0)
+@@ -239,10 +239,10 @@ DEFINE_BITCAST(bitcast_u64_to_f64, uint64_t, double)
+   do {                                                                     \
+     VALUE_TYPE_##type value = POP_##type();                                \
+     uint64_t offset = (uint64_t)POP_I32() + read_u32(&pc);                 \
+-    if (offset >= module->memory.byte_size)                                \
++    MEM_TYPE_##mem_type src = (MEM_TYPE_##mem_type)value;                  \
++    if (offset + sizeof(src) > module->memory.byte_size)                   \
+       TRAP(MEMORY_ACCESS_OUT_OF_BOUNDS);                                   \
+     void* dst = (void*)((intptr_t)module->memory.data + (uint32_t)offset); \
+-    MEM_TYPE_##mem_type src = (MEM_TYPE_##mem_type)value;                  \
+     memcpy(dst, &src, sizeof(MEM_TYPE_##mem_type));                        \
+     PUSH_##type(value);                                                    \
+   } while (0)
+
+commit c662ac456521f235e940753cdbbe82ee669a3034
+Author:     Ben Smith <binji@chromium.org>
+AuthorDate: Thu Sep 24 22:10:34 2015 -0700
+Commit:     Ben Smith <binji@chromium.org>
+CommitDate: Thu Sep 24 22:10:34 2015 -0700
+
+    fix dumb use-after-free bug
+
+diff --git a/src/wasm-parse.c b/src/wasm-parse.c
+index 977b7e3..08af1f9 100644
+--- a/src/wasm-parse.c
++++ b/src/wasm-parse.c
+@@ -1411,8 +1411,8 @@ static void preparse_binding_list(WasmParser* parser,
+         strndup(t.range.start.pos, t.range.end.pos - t.range.start.pos);
+     if (get_binding_by_name(bindings, name) != -1) {
+       free(name);
+-      FATAL_AT(parser, t.range.start, "redefinition of %s \"%s\"\n", desc,
+-               name);
++      FATAL_AT(parser, t.range.start, "redefinition of %s \"%.*s\"\n", desc,
++               (int)(t.range.end.pos - t.range.start.pos), t.range.start.pos);
+     }
+ 
+     WasmVariable* variable = wasm_append_variable(variables);
+@@ -1464,8 +1464,8 @@ static void preparse_func(WasmParser* parser, WasmModule* module) {
+         strndup(t.range.start.pos, t.range.end.pos - t.range.start.pos);
+     if (get_binding_by_name(&module->function_bindings, name) != -1) {
+       free(name);
+-      FATAL_AT(parser, t.range.start, "redefinition of function \"%s\"\n",
+-               name);
++      FATAL_AT(parser, t.range.start, "redefinition of function \"%.*s\"\n",
++               (int)(t.range.end.pos - t.range.start.pos), t.range.start.pos);
+     }
+ 
+     WasmBinding* binding = wasm_append_binding(&module->function_bindings);
+@@ -1630,8 +1630,9 @@ static void preparse_module(WasmParser* parser, WasmModule* module) {
+               strndup(t.range.start.pos, t.range.end.pos - t.range.start.pos);
+           if (get_binding_by_name(&module->import_bindings, name) != -1) {
+             free(name);
+-            FATAL_AT(parser, t.range.start, "redefinition of import \"%s\"\n",
+-                     name);
++            FATAL_AT(parser, t.range.start, "redefinition of import \"%.*s\"\n",
++                     (int)(t.range.end.pos - t.range.start.pos),
++                     t.range.start.pos);
+           }
+ 
+           WasmBinding* binding = wasm_append_binding(&module->import_bindings);

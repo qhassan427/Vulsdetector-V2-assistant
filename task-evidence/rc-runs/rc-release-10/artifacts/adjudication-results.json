@@ -1,0 +1,437 @@
+{
+  "generatedAt": "2026-09-07T12:24:52.971Z",
+  "policy": "Splits are project-disjoint. frozen_test labels and results must not be used to tune validators or thresholds.",
+  "evidenceSource": "deterministic invariant evidence, analyzer paths, and engine agreement",
+  "splitProjects": {
+    "validation": [
+      "validation-alpha",
+      "validation-beta",
+      "validation-gamma",
+      "validation-delta"
+    ],
+    "frozen_test": [
+      "frozen-omega",
+      "frozen-sigma",
+      "frozen-theta",
+      "frozen-kappa"
+    ]
+  },
+  "selectedOnValidation": {
+    "threshold": 0.71,
+    "tp": 4,
+    "fp": 0,
+    "tn": 4,
+    "fn": 0,
+    "precision": 1,
+    "recall": 1,
+    "f1": 1,
+    "falseNegativeRate": 0
+  },
+  "frozenTest": {
+    "threshold": 0.71,
+    "tp": 4,
+    "fp": 0,
+    "tn": 4,
+    "fn": 0,
+    "precision": 1,
+    "recall": 1,
+    "f1": 1,
+    "falseNegativeRate": 0
+  },
+  "ablations": {
+    "full": {
+      "threshold": 0.71,
+      "tp": 4,
+      "fp": 0,
+      "tn": 4,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "falseNegativeRate": 0
+    },
+    "withoutSemanticValidators": {
+      "threshold": 0.71,
+      "tp": 0,
+      "fp": 0,
+      "tn": 4,
+      "fn": 4,
+      "precision": 0,
+      "recall": 0,
+      "f1": 0,
+      "falseNegativeRate": 1
+    },
+    "withoutAnalyzerPaths": {
+      "threshold": 0.71,
+      "tp": 3,
+      "fp": 0,
+      "tn": 4,
+      "fn": 1,
+      "precision": 1,
+      "recall": 0.75,
+      "f1": 0.8571428571428571,
+      "falseNegativeRate": 0.25
+    },
+    "withoutEngineAgreement": {
+      "threshold": 0.71,
+      "tp": 4,
+      "fp": 0,
+      "tn": 4,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "falseNegativeRate": 0
+    }
+  },
+  "evidenceContract": {
+    "validation": {
+      "records": 8,
+      "decisiveRecords": 2,
+      "coverage": 0.25,
+      "selectiveAccuracy": 1,
+      "violationPrecision": 1,
+      "safetyPrecision": 1,
+      "unresolvedRecords": 6,
+      "unavailableRecords": 0
+    },
+    "frozenTest": {
+      "records": 8,
+      "decisiveRecords": 1,
+      "coverage": 0.125,
+      "selectiveAccuracy": 1,
+      "violationPrecision": null,
+      "safetyPrecision": 1,
+      "unresolvedRecords": 7,
+      "unavailableRecords": 0
+    }
+  },
+  "predictions": [
+    {
+      "id": "val-buffer-vuln",
+      "project": "validation-alpha",
+      "split": "validation",
+      "label": 1,
+      "family": "buffer",
+      "cwe": "CWE-120",
+      "ruleId": "cpp/overrunning-write",
+      "engine": "codeql",
+      "path": true,
+      "score": 0.8858,
+      "tier": "high",
+      "rationale": [
+        "copy length exceeds the proven destination capacity",
+        "Analyzer provides a 2-node path."
+      ],
+      "evidenceOutcome": "violation-supported",
+      "propertyPack": "extent-range",
+      "evidenceContractId": "vec-66e78d9ef3bc0fc0d670",
+      "evidenceSha256": "113ff0c0db9dd11274e32d8681d049bcd167015912b80d2b4049e07f47a4408a"
+    },
+    {
+      "id": "val-buffer-safe",
+      "project": "validation-alpha",
+      "split": "validation",
+      "label": 0,
+      "family": "buffer",
+      "cwe": "CWE-120",
+      "ruleId": "cpp/overrunning-write",
+      "engine": "codeql",
+      "score": 0,
+      "tier": "likely_false_positive",
+      "rationale": [
+        "constant copy length fits within the proven destination capacity"
+      ],
+      "evidenceOutcome": "bounded-safety-evidenced",
+      "propertyPack": "extent-range",
+      "evidenceContractId": "vec-daecca00345481d11f0b",
+      "evidenceSha256": "2303b856160ebeb376e6b762e0140ad91992485be0b92e553ea8e71d5c1d326b"
+    },
+    {
+      "id": "val-lifetime-vuln",
+      "project": "validation-beta",
+      "split": "validation",
+      "label": 1,
+      "family": "lifetime",
+      "cwe": "CWE-416",
+      "ruleId": "cpp/use-after-free",
+      "engine": "codeql",
+      "path": true,
+      "score": 0.8815999999999999,
+      "tier": "high",
+      "rationale": [
+        "p is dereferenced after release",
+        "Analyzer provides a 2-node path."
+      ],
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "pointer-lifetime",
+      "evidenceContractId": "vec-4bfc5b2d5a04732b1b6e",
+      "evidenceSha256": "f7d9f18ffe220a7a6e2a2de7268fb4ee51d05752bf09d87883852b4cd97227ab"
+    },
+    {
+      "id": "val-lifetime-safe",
+      "project": "validation-beta",
+      "split": "validation",
+      "label": 0,
+      "family": "lifetime",
+      "cwe": "CWE-416",
+      "ruleId": "cpp/use-after-free",
+      "engine": "codeql",
+      "score": 0.35,
+      "tier": "uncertain",
+      "rationale": [
+        "Available evidence is insufficient for a confident decision."
+      ],
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "pointer-lifetime",
+      "evidenceContractId": "vec-b9aa055f67623728234f",
+      "evidenceSha256": "5f8d7919ee4714d9b86366b201c43de5ad67185bfefa0d9d2bfd3dbd8e1a5334"
+    },
+    {
+      "id": "val-command-vuln",
+      "project": "validation-gamma",
+      "split": "validation",
+      "label": 1,
+      "family": "command",
+      "cwe": "CWE-78",
+      "ruleId": "cpp/command-line-injection",
+      "engine": "codeql",
+      "path": true,
+      "corroborated": true,
+      "score": 1,
+      "tier": "high",
+      "rationale": [
+        "a non-literal value reaches a shell-interpreting process API without an evident strict allowlist",
+        "Analyzer provides a 2-node path.",
+        "2 independent engines corroborate the alert.",
+        "External-input evidence: command-line input."
+      ],
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "unsupported",
+      "evidenceContractId": "vec-3b42a18b1885154a3511",
+      "evidenceSha256": "c230d01646b611db5448fd116645bd03fa6a819b8a0daeced0aa1109e903fc76"
+    },
+    {
+      "id": "val-command-safe",
+      "project": "validation-gamma",
+      "split": "validation",
+      "label": 0,
+      "family": "command",
+      "cwe": "CWE-78",
+      "ruleId": "cpp/command-line-injection",
+      "engine": "semgrep",
+      "score": 0,
+      "tier": "likely_false_positive",
+      "rationale": [
+        "shell sink receives a fixed string literal"
+      ],
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "unsupported",
+      "evidenceContractId": "vec-c6702aad4b5de3e5505e",
+      "evidenceSha256": "15fe49ee26be004a6014085587e7d2aae54d0bd284c6dc83c960321c7272a4c1"
+    },
+    {
+      "id": "val-path-vuln",
+      "project": "validation-delta",
+      "split": "validation",
+      "label": 1,
+      "family": "path",
+      "cwe": "CWE-22",
+      "ruleId": "cpp/path-injection",
+      "engine": "codeql",
+      "path": true,
+      "score": 0.8224,
+      "tier": "likely",
+      "rationale": [
+        "externally influenced path reaches file access without evident canonical containment",
+        "Analyzer provides a 2-node path.",
+        "External-input evidence: command-line input."
+      ],
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "unsupported",
+      "evidenceContractId": "vec-625f04c77945cfcc2f61",
+      "evidenceSha256": "fce6d1a17b50f79ce045971761ef792570287888313b5161369010f1a00da531"
+    },
+    {
+      "id": "val-path-safe",
+      "project": "validation-delta",
+      "split": "validation",
+      "label": 0,
+      "family": "path",
+      "cwe": "CWE-22",
+      "ruleId": "cpp/path-injection",
+      "engine": "codeql",
+      "score": 0.7024,
+      "tier": "likely",
+      "rationale": [
+        "externally influenced path reaches file access without evident canonical containment",
+        "External-input evidence: input-like identifier."
+      ],
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "unsupported",
+      "evidenceContractId": "vec-0a553afaf29ecc32a021",
+      "evidenceSha256": "fe5343f92f2b71a3e4623f8f2af2258c117ce7d658a163bbee8036f6431f10b8"
+    },
+    {
+      "id": "test-buffer-vuln",
+      "project": "frozen-omega",
+      "split": "frozen_test",
+      "label": 1,
+      "family": "buffer",
+      "cwe": "CWE-120",
+      "ruleId": "cpp/unsafe-strcat",
+      "engine": "codeql",
+      "score": 0.7864,
+      "tier": "likely",
+      "rationale": [
+        "strcat performs an unbounded write into a fixed or externally influenced destination",
+        "External-input evidence: input-like identifier."
+      ],
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "extent-range",
+      "evidenceContractId": "vec-64fc6841c21b429668ee",
+      "evidenceSha256": "a99d624365ecdbf5e5b1aac670887dd5e1292344dc40eb14915ef689c150b640"
+    },
+    {
+      "id": "test-buffer-safe",
+      "project": "frozen-omega",
+      "split": "frozen_test",
+      "label": 0,
+      "family": "buffer",
+      "cwe": "CWE-120",
+      "ruleId": "cpp/overrunning-write",
+      "engine": "semgrep",
+      "score": 0,
+      "tier": "likely_false_positive",
+      "rationale": [
+        "constant copy length fits within the proven destination capacity",
+        "External-input evidence: input-like identifier."
+      ],
+      "evidenceOutcome": "bounded-safety-evidenced",
+      "propertyPack": "extent-range",
+      "evidenceContractId": "vec-a09c4d9cbd0e22ff0683",
+      "evidenceSha256": "429eed8f7a6723fc6b97d999068bf845d83e8f2ea13eceaabc63899aed3fb6f0"
+    },
+    {
+      "id": "test-lifetime-vuln",
+      "project": "frozen-sigma",
+      "split": "frozen_test",
+      "label": 1,
+      "family": "lifetime",
+      "cwe": "CWE-415",
+      "ruleId": "cpp/double-free",
+      "engine": "codeql",
+      "corroborated": true,
+      "score": 0.8658,
+      "tier": "high",
+      "rationale": [
+        "block is released more than once",
+        "2 independent engines corroborate the alert."
+      ],
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "pointer-lifetime",
+      "evidenceContractId": "vec-04c15e318f1226bf5b38",
+      "evidenceSha256": "73f3afe612025b0e3f8767ccd65b046aa362f63c89c8dd9aa0e2a13e2983de0b"
+    },
+    {
+      "id": "test-lifetime-safe",
+      "project": "frozen-sigma",
+      "split": "frozen_test",
+      "label": 0,
+      "family": "lifetime",
+      "cwe": "CWE-416",
+      "ruleId": "cpp/use-after-free",
+      "engine": "codeql",
+      "score": 0.35,
+      "tier": "uncertain",
+      "rationale": [
+        "Available evidence is insufficient for a confident decision."
+      ],
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "pointer-lifetime",
+      "evidenceContractId": "vec-5868042870aebe893a9d",
+      "evidenceSha256": "a6680cbe506d0e6586da35ef3860aea148bd51a5652a7ca8836d2cce075aa1a2"
+    },
+    {
+      "id": "test-command-vuln",
+      "project": "frozen-theta",
+      "split": "frozen_test",
+      "label": 1,
+      "family": "command",
+      "cwe": "CWE-78",
+      "ruleId": "cwe-78-system-non-literal",
+      "engine": "semgrep",
+      "score": 0.8031999999999999,
+      "tier": "likely",
+      "rationale": [
+        "a non-literal value reaches a shell-interpreting process API without an evident strict allowlist",
+        "External-input evidence: input-like identifier."
+      ],
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "unsupported",
+      "evidenceContractId": "vec-a3c87fb0371952749a38",
+      "evidenceSha256": "81b938eabee71140adc4515a4622c80d0c587e32fa439323307621b33588f0b1"
+    },
+    {
+      "id": "test-command-safe",
+      "project": "frozen-theta",
+      "split": "frozen_test",
+      "label": 0,
+      "family": "command",
+      "cwe": "CWE-78",
+      "ruleId": "cwe-78-system-non-literal",
+      "engine": "semgrep",
+      "score": 0,
+      "tier": "likely_false_positive",
+      "rationale": [
+        "shell sink receives a fixed string literal"
+      ],
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "unsupported",
+      "evidenceContractId": "vec-01e5e5499d52c23254fe",
+      "evidenceSha256": "63c6742e0a019ee6f679b402d21dd4229ec41865e78768eb11d0fc246d2d50e8"
+    },
+    {
+      "id": "test-path-vuln",
+      "project": "frozen-kappa",
+      "split": "frozen_test",
+      "label": 1,
+      "family": "path",
+      "cwe": "CWE-22",
+      "ruleId": "cpp/path-injection",
+      "engine": "codeql",
+      "path": true,
+      "score": 0.8224,
+      "tier": "likely",
+      "rationale": [
+        "externally influenced path reaches file access without evident canonical containment",
+        "Analyzer provides a 2-node path.",
+        "External-input evidence: input-like identifier."
+      ],
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "unsupported",
+      "evidenceContractId": "vec-e9d8cf2ce15b9bc6125c",
+      "evidenceSha256": "201ecf0e7f85b268908e56f5625a9fb99733d5793f55857ef4d8eee306abddce"
+    },
+    {
+      "id": "test-path-safe",
+      "project": "frozen-kappa",
+      "split": "frozen_test",
+      "label": 0,
+      "family": "path",
+      "cwe": "CWE-22",
+      "ruleId": "cpp/path-injection",
+      "engine": "codeql",
+      "score": 0.7024,
+      "tier": "likely",
+      "rationale": [
+        "externally influenced path reaches file access without evident canonical containment",
+        "External-input evidence: input-like identifier."
+      ],
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "unsupported",
+      "evidenceContractId": "vec-53c49f333044e48e06dc",
+      "evidenceSha256": "f3a01229162e4b11e5fce6b4a152106ab11ac5560f3bb0890e6ca74ca9c5dbf5"
+    }
+  ]
+}

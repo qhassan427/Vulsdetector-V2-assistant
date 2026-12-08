@@ -1,0 +1,609 @@
+{
+  "both": 51,
+  "candidateOnly": 6,
+  "completedAt": "2026-12-01T20:31:31.692528+00:00",
+  "lockSha256": "a3e46c821e03b247746dbb1dbb6b32a8b7d17822992593c368b47f4020fed49d",
+  "neither": 63,
+  "originalOnly": 0,
+  "positiveRegionCases": 120,
+  "reportSha256": {
+    "candidate": "e2238e1c1a69ec1c287c45acfb4902d107e22911df4aeecb5ec4a35ebc5b9ad9",
+    "original": "5e4edeeb203e07ed7b83dffd865e4e4fbed390fd6e68917428ae75672825ac95"
+  },
+  "schemaVersion": 1,
+  "split": "heldOut",
+  "variants": {
+    "candidate": {
+      "contextOffAssessment": {
+        "decisiveCoverage": {
+          "denominator": 79,
+          "numerator": 6,
+          "rate": 0.0759493670886076
+        },
+        "eligible": 79,
+        "falseViolations": 0,
+        "judgedDecisivePrecision": {
+          "denominator": 6,
+          "numerator": 6,
+          "rate": 1
+        },
+        "unavailable": 0,
+        "unresolved": 73,
+        "unsafePerSafetyClaim": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        },
+        "unsafePerTrueAlert": {
+          "denominator": 62,
+          "numerator": 0,
+          "rate": 0
+        },
+        "unsafeRefutations": 0
+      },
+      "coverage": {
+        "cppcheckNotifications": 0,
+        "cppcheckParseAlerts": 0,
+        "provisional": false,
+        "semgrepDiagnostics": 0,
+        "semgrepMissing": []
+      },
+      "currentAssessment": {
+        "decisiveCoverage": {
+          "denominator": 79,
+          "numerator": 6,
+          "rate": 0.0759493670886076
+        },
+        "eligible": 79,
+        "falseViolations": 0,
+        "judgedDecisivePrecision": {
+          "denominator": 6,
+          "numerator": 6,
+          "rate": 1
+        },
+        "unavailable": 0,
+        "unresolved": 73,
+        "unsafePerSafetyClaim": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        },
+        "unsafePerTrueAlert": {
+          "denominator": 62,
+          "numerator": 0,
+          "rate": 0
+        },
+        "unsafeRefutations": 0
+      },
+      "detection": {
+        "cppcheck": {
+          "alerts": 98,
+          "byCwe": {
+            "CWE-126": {
+              "detected": 0,
+              "total": 30
+            },
+            "CWE-467": {
+              "detected": 30,
+              "total": 30
+            },
+            "CWE-690": {
+              "detected": 10,
+              "total": 30
+            },
+            "CWE-789": {
+              "detected": 0,
+              "total": 30
+            }
+          },
+          "judgedAlertPrecision": {
+            "denominator": 44,
+            "numerator": 44,
+            "rate": 1
+          },
+          "positiveRegionRecall": {
+            "denominator": 120,
+            "numerator": 40
+          },
+          "statuses": {
+            "incompatibleCwe": 52,
+            "true": 44,
+            "unlabeledRegion": 2
+          }
+        },
+        "semgrep": {
+          "alerts": 903,
+          "byCwe": {
+            "CWE-126": {
+              "detected": 13,
+              "total": 30
+            },
+            "CWE-467": {
+              "detected": 0,
+              "total": 30
+            },
+            "CWE-690": {
+              "detected": 2,
+              "total": 30
+            },
+            "CWE-789": {
+              "detected": 3,
+              "total": 30
+            }
+          },
+          "judgedAlertPrecision": {
+            "denominator": 35,
+            "numerator": 18,
+            "rate": 0.5142857142857142
+          },
+          "positiveRegionRecall": {
+            "denominator": 120,
+            "numerator": 18
+          },
+          "statuses": {
+            "false": 17,
+            "incompatibleCwe": 868,
+            "true": 18
+          }
+        },
+        "union": {
+          "alerts": 1001,
+          "byCwe": {
+            "CWE-126": {
+              "detected": 13,
+              "total": 30
+            },
+            "CWE-467": {
+              "detected": 30,
+              "total": 30
+            },
+            "CWE-690": {
+              "detected": 11,
+              "total": 30
+            },
+            "CWE-789": {
+              "detected": 3,
+              "total": 30
+            }
+          },
+          "judgedAlertPrecision": {
+            "denominator": 79,
+            "numerator": 62,
+            "rate": 0.7848101265822784
+          },
+          "positiveRegionRecall": {
+            "denominator": 120,
+            "numerator": 57
+          },
+          "statuses": {
+            "false": 17,
+            "incompatibleCwe": 920,
+            "true": 62,
+            "unlabeledRegion": 2
+          }
+        }
+      },
+      "topK": {
+        "contextOff": {
+          "k_10": {
+            "dependent": 0,
+            "determinate": 8,
+            "judgedPrecision": {
+              "denominator": 8,
+              "numerator": 8,
+              "rate": 1
+            },
+            "observedK": 10,
+            "requestedK": 10,
+            "trueAlertsSurfaced": 8,
+            "unjudged": 2
+          },
+          "k_25": {
+            "dependent": 0,
+            "determinate": 23,
+            "judgedPrecision": {
+              "denominator": 23,
+              "numerator": 14,
+              "rate": 0.6086956521739131
+            },
+            "observedK": 25,
+            "requestedK": 25,
+            "trueAlertsSurfaced": 14,
+            "unjudged": 2
+          },
+          "k_5": {
+            "dependent": 0,
+            "determinate": 3,
+            "judgedPrecision": {
+              "denominator": 3,
+              "numerator": 3,
+              "rate": 1
+            },
+            "observedK": 5,
+            "requestedK": 5,
+            "trueAlertsSurfaced": 3,
+            "unjudged": 2
+          }
+        },
+        "current": {
+          "k_10": {
+            "dependent": 0,
+            "determinate": 8,
+            "judgedPrecision": {
+              "denominator": 8,
+              "numerator": 7,
+              "rate": 0.875
+            },
+            "observedK": 10,
+            "requestedK": 10,
+            "trueAlertsSurfaced": 7,
+            "unjudged": 2
+          },
+          "k_25": {
+            "dependent": 0,
+            "determinate": 23,
+            "judgedPrecision": {
+              "denominator": 23,
+              "numerator": 13,
+              "rate": 0.5652173913043478
+            },
+            "observedK": 25,
+            "requestedK": 25,
+            "trueAlertsSurfaced": 13,
+            "unjudged": 2
+          },
+          "k_5": {
+            "dependent": 0,
+            "determinate": 3,
+            "judgedPrecision": {
+              "denominator": 3,
+              "numerator": 3,
+              "rate": 1
+            },
+            "observedK": 5,
+            "requestedK": 5,
+            "trueAlertsSurfaced": 3,
+            "unjudged": 2
+          }
+        },
+        "rawPriority": {
+          "k_10": {
+            "dependent": 0,
+            "determinate": 10,
+            "judgedPrecision": {
+              "denominator": 10,
+              "numerator": 6,
+              "rate": 0.6
+            },
+            "observedK": 10,
+            "requestedK": 10,
+            "trueAlertsSurfaced": 6,
+            "unjudged": 0
+          },
+          "k_25": {
+            "dependent": 0,
+            "determinate": 23,
+            "judgedPrecision": {
+              "denominator": 23,
+              "numerator": 19,
+              "rate": 0.8260869565217391
+            },
+            "observedK": 25,
+            "requestedK": 25,
+            "trueAlertsSurfaced": 19,
+            "unjudged": 2
+          },
+          "k_5": {
+            "dependent": 0,
+            "determinate": 5,
+            "judgedPrecision": {
+              "denominator": 5,
+              "numerator": 3,
+              "rate": 0.6
+            },
+            "observedK": 5,
+            "requestedK": 5,
+            "trueAlertsSurfaced": 3,
+            "unjudged": 0
+          }
+        }
+      }
+    },
+    "original": {
+      "contextOffAssessment": {
+        "decisiveCoverage": {
+          "denominator": 73,
+          "numerator": 6,
+          "rate": 0.0821917808219178
+        },
+        "eligible": 73,
+        "falseViolations": 0,
+        "judgedDecisivePrecision": {
+          "denominator": 6,
+          "numerator": 6,
+          "rate": 1
+        },
+        "unavailable": 0,
+        "unresolved": 67,
+        "unsafePerSafetyClaim": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        },
+        "unsafePerTrueAlert": {
+          "denominator": 56,
+          "numerator": 0,
+          "rate": 0
+        },
+        "unsafeRefutations": 0
+      },
+      "coverage": {
+        "cppcheckNotifications": 0,
+        "cppcheckParseAlerts": 0,
+        "provisional": false,
+        "semgrepDiagnostics": 0,
+        "semgrepMissing": []
+      },
+      "currentAssessment": {
+        "decisiveCoverage": {
+          "denominator": 73,
+          "numerator": 6,
+          "rate": 0.0821917808219178
+        },
+        "eligible": 73,
+        "falseViolations": 0,
+        "judgedDecisivePrecision": {
+          "denominator": 6,
+          "numerator": 6,
+          "rate": 1
+        },
+        "unavailable": 0,
+        "unresolved": 67,
+        "unsafePerSafetyClaim": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        },
+        "unsafePerTrueAlert": {
+          "denominator": 56,
+          "numerator": 0,
+          "rate": 0
+        },
+        "unsafeRefutations": 0
+      },
+      "detection": {
+        "cppcheck": {
+          "alerts": 98,
+          "byCwe": {
+            "CWE-126": {
+              "detected": 0,
+              "total": 30
+            },
+            "CWE-467": {
+              "detected": 30,
+              "total": 30
+            },
+            "CWE-690": {
+              "detected": 10,
+              "total": 30
+            },
+            "CWE-789": {
+              "detected": 0,
+              "total": 30
+            }
+          },
+          "judgedAlertPrecision": {
+            "denominator": 44,
+            "numerator": 44,
+            "rate": 1
+          },
+          "positiveRegionRecall": {
+            "denominator": 120,
+            "numerator": 40
+          },
+          "statuses": {
+            "incompatibleCwe": 52,
+            "true": 44,
+            "unlabeledRegion": 2
+          }
+        },
+        "semgrep": {
+          "alerts": 897,
+          "byCwe": {
+            "CWE-126": {
+              "detected": 10,
+              "total": 30
+            },
+            "CWE-467": {
+              "detected": 0,
+              "total": 30
+            },
+            "CWE-690": {
+              "detected": 2,
+              "total": 30
+            },
+            "CWE-789": {
+              "detected": 0,
+              "total": 30
+            }
+          },
+          "judgedAlertPrecision": {
+            "denominator": 29,
+            "numerator": 12,
+            "rate": 0.41379310344827586
+          },
+          "positiveRegionRecall": {
+            "denominator": 120,
+            "numerator": 12
+          },
+          "statuses": {
+            "false": 17,
+            "incompatibleCwe": 868,
+            "true": 12
+          }
+        },
+        "union": {
+          "alerts": 995,
+          "byCwe": {
+            "CWE-126": {
+              "detected": 10,
+              "total": 30
+            },
+            "CWE-467": {
+              "detected": 30,
+              "total": 30
+            },
+            "CWE-690": {
+              "detected": 11,
+              "total": 30
+            },
+            "CWE-789": {
+              "detected": 0,
+              "total": 30
+            }
+          },
+          "judgedAlertPrecision": {
+            "denominator": 73,
+            "numerator": 56,
+            "rate": 0.7671232876712328
+          },
+          "positiveRegionRecall": {
+            "denominator": 120,
+            "numerator": 51
+          },
+          "statuses": {
+            "false": 17,
+            "incompatibleCwe": 920,
+            "true": 56,
+            "unlabeledRegion": 2
+          }
+        }
+      },
+      "topK": {
+        "contextOff": {
+          "k_10": {
+            "dependent": 0,
+            "determinate": 8,
+            "judgedPrecision": {
+              "denominator": 8,
+              "numerator": 8,
+              "rate": 1
+            },
+            "observedK": 10,
+            "requestedK": 10,
+            "trueAlertsSurfaced": 8,
+            "unjudged": 2
+          },
+          "k_25": {
+            "dependent": 0,
+            "determinate": 23,
+            "judgedPrecision": {
+              "denominator": 23,
+              "numerator": 14,
+              "rate": 0.6086956521739131
+            },
+            "observedK": 25,
+            "requestedK": 25,
+            "trueAlertsSurfaced": 14,
+            "unjudged": 2
+          },
+          "k_5": {
+            "dependent": 0,
+            "determinate": 3,
+            "judgedPrecision": {
+              "denominator": 3,
+              "numerator": 3,
+              "rate": 1
+            },
+            "observedK": 5,
+            "requestedK": 5,
+            "trueAlertsSurfaced": 3,
+            "unjudged": 2
+          }
+        },
+        "current": {
+          "k_10": {
+            "dependent": 0,
+            "determinate": 8,
+            "judgedPrecision": {
+              "denominator": 8,
+              "numerator": 7,
+              "rate": 0.875
+            },
+            "observedK": 10,
+            "requestedK": 10,
+            "trueAlertsSurfaced": 7,
+            "unjudged": 2
+          },
+          "k_25": {
+            "dependent": 0,
+            "determinate": 23,
+            "judgedPrecision": {
+              "denominator": 23,
+              "numerator": 13,
+              "rate": 0.5652173913043478
+            },
+            "observedK": 25,
+            "requestedK": 25,
+            "trueAlertsSurfaced": 13,
+            "unjudged": 2
+          },
+          "k_5": {
+            "dependent": 0,
+            "determinate": 3,
+            "judgedPrecision": {
+              "denominator": 3,
+              "numerator": 3,
+              "rate": 1
+            },
+            "observedK": 5,
+            "requestedK": 5,
+            "trueAlertsSurfaced": 3,
+            "unjudged": 2
+          }
+        },
+        "rawPriority": {
+          "k_10": {
+            "dependent": 0,
+            "determinate": 10,
+            "judgedPrecision": {
+              "denominator": 10,
+              "numerator": 6,
+              "rate": 0.6
+            },
+            "observedK": 10,
+            "requestedK": 10,
+            "trueAlertsSurfaced": 6,
+            "unjudged": 0
+          },
+          "k_25": {
+            "dependent": 0,
+            "determinate": 23,
+            "judgedPrecision": {
+              "denominator": 23,
+              "numerator": 19,
+              "rate": 0.8260869565217391
+            },
+            "observedK": 25,
+            "requestedK": 25,
+            "trueAlertsSurfaced": 19,
+            "unjudged": 2
+          },
+          "k_5": {
+            "dependent": 0,
+            "determinate": 5,
+            "judgedPrecision": {
+              "denominator": 5,
+              "numerator": 2,
+              "rate": 0.4
+            },
+            "observedK": 5,
+            "requestedK": 5,
+            "trueAlertsSurfaced": 2,
+            "unjudged": 0
+          }
+        }
+      }
+    }
+  }
+}

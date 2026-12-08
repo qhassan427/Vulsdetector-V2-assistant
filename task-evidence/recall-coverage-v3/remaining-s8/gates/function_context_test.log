@@ -1,0 +1,31 @@
+extractFunctionSource / extractFunctionContext -- real fixture, single function
+  ok   a line inside the fixture's one function returns the whole function body, signature through closing brace
+  ok   extractFunctionContext reports the function's own real start/end line numbers, not the input line numbers echoed back
+
+extractFunctionSource / extractFunctionContext -- multi-function fixture, real temp file
+  ok   a target line inside the SECOND function returns only that function, not the first or the whole file
+  ok   a target line inside the FIRST function is unaffected by the second function existing later in the file
+  ok   extractFunctionContext's reported line numbers shift correctly for the second (non-first) function
+
+extractFunctionName
+  ok   a plain C function signature followed by an open brace yields its name
+  ok   a pointer-returning signature with no space before the name is still matched (the \** in the regex)
+  ok   a code fragment with no function signature (no brace-terminated declarator) returns null
+  ok   an empty string returns null rather than throwing
+
+getReplacementFunctionWarning
+  ok   a fix that is a plain statement fragment (no function signature at all) is flagged as not a complete replacement
+  ok   a fix defining a DIFFERENT function than the original is flagged by name, naming both functions
+  ok   a fix redefining the SAME function name passes with no warning (null)
+  ok   when the ORIGINAL code has no identifiable function name, that specific message is returned (checked before the fix is even inspected)
+  ok   a name containing regex-special characters (operator overload) is escaped before building the final verification regex, not interpolated raw
+
+extractLineRangeSource
+  ok   a normal in-bounds range returns exactly those (1-indexed, inclusive) lines
+  ok   a single-line range returns just that one line
+  ok   an endLine beyond the file length is clamped to the last real line, not padded with empty strings
+  ok   an endLine before startLine is clamped up to startLine (Math.max(startLine, endLine)), returning one line, not an empty/reversed slice
+  ok   startLine of 0 or negative is clamped to the first real line (Math.max(0, startLine - 1))
+  ok   CRLF line endings split the same as LF (normalized via /\r?\n/)
+
+all function-context tests passed

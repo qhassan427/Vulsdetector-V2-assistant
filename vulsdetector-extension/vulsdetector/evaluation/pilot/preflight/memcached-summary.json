@@ -1,0 +1,37 @@
+{
+  "project": "memcached",
+  "repository": "https://github.com/memcached/memcached.git",
+  "commit": "2d51e364799bc9698bd4b11728ea978cea12da6e",
+  "license": "MIT",
+  "timestamp": "2026-07-23T16:06:12.598767+00:00",
+  "scan_duration_seconds": 559.24,
+  "eligible_source_files": 93,
+  "raw_security_findings": 48,
+  "deduped_candidate_locations": 47,
+  "after_three_per_rule_cap": 12,
+  "semgrep_candidates": 0,
+  "cppcheck_candidates": 47,
+  "cwe_families_count": 5,
+  "cwe_counts": {
+    "CWE-119": 2,
+    "CWE-190": 1,
+    "CWE-401": 1,
+    "CWE-476": 42,
+    "CWE-788": 1
+  },
+  "rule_counts": {
+    "cppcheck/invalidscanf": 2,
+    "cppcheck/integerOverflowCond": 1,
+    "cppcheck/memleak": 1,
+    "cppcheck/ctunullpointerOutOfMemory": 1,
+    "cppcheck/nullPointerOutOfMemory": 37,
+    "cppcheck/nullPointerRedundantCheck": 4,
+    "cppcheck/arrayIndexOutOfBoundsCond": 1
+  },
+  "excluded_path_counts": 0,
+  "scanner_parse_errors": [
+    "Semgrep batch JSON decode error: Expecting value: line 1 column 1 (char 0)",
+    "Semgrep batch JSON decode error: Expecting value: line 1 column 1 (char 0)"
+  ],
+  "gate_pass": true
+}

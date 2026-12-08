@@ -1,0 +1,2097 @@
+commit 7ffc340a1fa789eaed82fce740e97888b9afbae1
+Author:     Oliver Chang <ochang@google.com>
+AuthorDate: Mon Aug 18 02:00:29 2025 +0000
+Commit:     Allen Winter <winter@kde.org>
+CommitDate: Mon Aug 18 11:14:30 2025 -0400
+
+    Fix use-after-free on icalreqstattype.debug
+    
+    This was found by OSS-Fuzz in
+    https://issues.oss-fuzz.com/issues/392948871
+    https://oss-fuzz.com/testcase-detail/5183821498089472
+    
+    The root cause of the use-after-free was that the `debug` string in `icalreqstattype` was allocated from a temporary ring buffer but stored in a persistent `icalvalue`. When the ring buffer wrapped, the memory was freed while still in use.
+    
+    The fix required making the `debug` string persistent when stored in an `icalvalue`. This involved modifying generated files by editing their inputs:
+    1. Changed the generation flag for `REQUEST-STATUS` in `design-data/ical-value-types.csv` to `(m)` (manual).
+    2. Manually implemented `icalvalue_new/set/get_requeststatus` in `src/libical/icalderivedvalue.c.in`. The `set` function now creates a persistent copy of the `debug` string using `icalmemory_strdup`.
+    3. Manually added declarations for these functions in `src/libical/icalderivedvalue.h.in`.
+    4. Updated `icalvalue_free` in `src/libical/icalvalue.c` to free the persistent `debug` string.
+    5. Updated `icalvalue_clone` in `src/libical/icalvalue.c` to duplicate the persistent `debug` string, preventing double-frees.
+    6. Updated documentation in `src/libical/icaltypes.h`.
+---
+ design-data/ical-value-types.csv  |  2 +-
+ src/libical/icalderivedvalue.c.in | 43 +++++++++++++++++++++++++++++++++++++++
+ src/libical/icalderivedvalue.h.in |  4 ++++
+ src/libical/icaltypes.h           |  9 ++++----
+ src/libical/icalvalue.c           | 21 +++++++++++++++++++
+ 5 files changed, 73 insertions(+), 6 deletions(-)
+
+diff --git a/design-data/ical-value-types.csv b/design-data/ical-value-types.csv
+index 80e453d3..ecb93ec1 100644
+--- a/design-data/ical-value-types.csv
++++ b/design-data/ical-value-types.csv
+@@ -30,7 +30,7 @@
+ "CLASS","5019","(m)enum icalproperty_class","string","unitary","X=10300;PUBLIC;PRIVATE;CONFIDENTIAL;NONE=10399"
+ 
+ "#Other non-standard",,,,
+-"REQUEST-STATUS","5009","(a)struct icalreqstattype","string","unitary"
++"REQUEST-STATUS","5009","(m)struct icalreqstattype","string","unitary"
+ "GEO","5004","(m)struct icalgeotype","tuple","unitary",
+ "STRING","5007","(a)const char*","string","unitary",
+ "X","5022","(m)const char*","string","unitary",
+diff --git a/src/libical/icalderivedvalue.c.in b/src/libical/icalderivedvalue.c.in
+index fabc0a46..ed392c2c 100644
+--- a/src/libical/icalderivedvalue.c.in
++++ b/src/libical/icalderivedvalue.c.in
+@@ -538,6 +538,49 @@ const char *icalvalue_get_binary(const icalvalue *value)
+     return (const char *) icalattach_get_data(value->data.v_attach);
+ }
+ 
++void icalvalue_set_requeststatus(icalvalue *value, struct icalreqstattype v)
++{
++    struct icalvalue_impl *impl;
++
++    icalerror_check_arg_rv((value != 0), "value");
++
++    icalerror_check_value_type(value, ICAL_REQUESTSTATUS_VALUE);
++    impl = (struct icalvalue_impl *)value;
++
++    if (impl->data.v_requeststatus.debug != 0) {
++        icalmemory_free_buffer((void *)impl->data.v_requeststatus.debug);
++    }
++
++    impl->data.v_requeststatus = v;
++
++    if (v.debug != 0) {
++        impl->data.v_requeststatus.debug = icalmemory_strdup(v.debug);
++    }
++
++    icalvalue_reset_kind(impl);
++}
++
++icalvalue *icalvalue_new_requeststatus(struct icalreqstattype v)
++{
++    struct icalvalue_impl *impl = icalvalue_new_impl(ICAL_REQUESTSTATUS_VALUE);
++
++    icalvalue_set_requeststatus((icalvalue *) impl, v);
++    return (icalvalue *) impl;
++}
++
++struct icalreqstattype icalvalue_get_requeststatus(const icalvalue *value)
++{
++    struct icalreqstattype rs;
++
++    rs.code = ICAL_UNKNOWN_STATUS;
++    rs.desc = NULL;
++    rs.debug = NULL;
++
++    icalerror_check_arg_rx((value != 0), "value", rs);
++    icalerror_check_value_type(value, ICAL_REQUESTSTATUS_VALUE);
++    return ((struct icalvalue_impl *)value)->data.v_requeststatus;
++}
++
+ /* The remaining interfaces are 'new', 'set' and 'get' for each of the value
+ types */
+ 
+diff --git a/src/libical/icalderivedvalue.h.in b/src/libical/icalderivedvalue.h.in
+index de985d04..535356f5 100644
+--- a/src/libical/icalderivedvalue.h.in
++++ b/src/libical/icalderivedvalue.h.in
+@@ -89,6 +89,10 @@ LIBICAL_ICAL_EXPORT void icalvalue_reset_kind(icalvalue *value);
+ #define icalvalue_set_relatedto icalvalue_set_text
+ #define icalvalue_get_relatedto icalvalue_get_text
+ 
++LIBICAL_ICAL_EXPORT icalvalue *icalvalue_new_requeststatus(struct icalreqstattype v);
++LIBICAL_ICAL_EXPORT struct icalreqstattype icalvalue_get_requeststatus(const icalvalue *value);
++LIBICAL_ICAL_EXPORT void icalvalue_set_requeststatus(icalvalue *value, struct icalreqstattype v);
++
+ <insert_code_here>
+ 
+ LIBICAL_ICAL_EXPORT icalvalue *icalvalue_new_class(enum icalproperty_class v);
+diff --git a/src/libical/icaltypes.h b/src/libical/icaltypes.h
+index c5f10566..f6260225 100644
+--- a/src/libical/icaltypes.h
++++ b/src/libical/icaltypes.h
+@@ -42,11 +42,10 @@ LIBICAL_ICAL_EXPORT bool icaltriggertype_is_null_trigger(struct icaltriggertype
+ 
+ LIBICAL_ICAL_EXPORT bool icaltriggertype_is_bad_trigger(struct icaltriggertype tr);
+ 
+-/* struct icalreqstattype. This struct contains two string pointers,
+-but don't try to free either of them. The "desc" string is a pointer
+-to a static table inside the library.  Don't try to free it. The
+-"debug" string is allocated in the ring buffer. Don't try to free it
+-either.
++/* struct icalreqstattype. This struct contains two string pointers.
++The "desc" string is a pointer to a static table inside the library.
++Don't try to free it. The "debug" string is owned by the icalvalue
++and should not be freed manually.
+ 
+ BTW, you would get that original string from
+ *icalproperty_get_requeststatus() or icalvalue_get_text(), when
+diff --git a/src/libical/icalvalue.c b/src/libical/icalvalue.c
+index 5bbf8c8d..b59bc939 100644
+--- a/src/libical/icalvalue.c
++++ b/src/libical/icalvalue.c
+@@ -141,6 +141,19 @@ icalvalue *icalvalue_clone(const icalvalue *old)
+         break;
+     }
+ 
++    case ICAL_REQUESTSTATUS_VALUE: {
++        clone->data = old->data;
++        if (old->data.v_requeststatus.debug != 0) {
++            clone->data.v_requeststatus.debug = icalmemory_strdup(old->data.v_requeststatus.debug);
++            if (clone->data.v_requeststatus.debug == 0) {
++                clone->parent = 0;
++                icalvalue_free(clone);
++                return 0;
++            }
++        }
++        break;
++    }
++
+     default: {
+         /* all of the other types are stored as values, not
+                pointers, so we can just copy the whole structure. */
+@@ -818,6 +831,14 @@ void icalvalue_free(icalvalue *v)
+         break;
+     }
+ 
++    case ICAL_REQUESTSTATUS_VALUE: {
++        if (v->data.v_requeststatus.debug != 0) {
++            icalmemory_free_buffer((void *)v->data.v_requeststatus.debug);
++            v->data.v_requeststatus.debug = 0;
++        }
++        break;
++    }
++
+     default: {
+         /* Nothing to do */
+     }
+
+
+commit 0728c00ba2cd55c067b390b77ac7a98f87f15c18
+Author:     Allen Winter <winter@kde.org>
+AuthorDate: Fri Aug 1 08:17:40 2025 -0400
+Commit:     Allen Winter <winter@kde.org>
+CommitDate: Fri Aug 1 15:34:22 2025 -0400
+
+    Fix double-free. Don't free XLICERRORTYPE_VALUEPARSEERROR params
+    
+    fixes: #936
+---
+ src/libical/icalmime.c        | 1 -
+ src/libical/icalvalue.c       | 4 ----
+ src/libicalvcard/vcardvalue.c | 4 ----
+ 3 files changed, 9 deletions(-)
+
+diff --git a/src/libical/icalmime.c b/src/libical/icalmime.c
+index b58b58b8..26184323 100644
+--- a/src/libical/icalmime.c
++++ b/src/libical/icalmime.c
+@@ -224,7 +224,6 @@ icalcomponent *icalmime_parse(char *(*get_string)(char *s, size_t size, void *d)
+             icalcomponent_add_property(
+                 comp,
+                 icalproperty_vanew_xlicerror(temp, errParam, (void *)0));
+-            icalparameter_free(errParam);
+         }
+ 
+         if (parts[i].header.major != SSPM_NO_MAJOR_TYPE &&
+diff --git a/src/libical/icalvalue.c b/src/libical/icalvalue.c
+index a8107a83..5bbf8c8d 100644
+--- a/src/libical/icalvalue.c
++++ b/src/libical/icalvalue.c
+@@ -473,7 +473,6 @@ static icalvalue *icalvalue_new_from_string_with_error(icalvalue_kind kind,
+                      str, icalvalue_kind_to_string(kind));
+             errParam = icalparameter_new_xlicerrortype(ICAL_XLICERRORTYPE_VALUEPARSEERROR);
+             *error = icalproperty_vanew_xlicerror(temp, errParam, (void *)0);
+-            icalparameter_free(errParam);
+         }
+         break;
+     }
+@@ -618,7 +617,6 @@ static icalvalue *icalvalue_new_from_string_with_error(icalvalue_kind kind,
+                      str, icalvalue_kind_to_string(kind));
+             errParam = icalparameter_new_xlicerrortype(ICAL_XLICERRORTYPE_VALUEPARSEERROR);
+             *error = icalproperty_vanew_xlicerror(temp, errParam, (void *)0);
+-            icalparameter_free(errParam);
+         }
+     } break;
+ 
+@@ -733,7 +731,6 @@ static icalvalue *icalvalue_new_from_string_with_error(icalvalue_kind kind,
+ 
+             errParam = icalparameter_new_xlicerrortype(ICAL_XLICERRORTYPE_VALUEPARSEERROR);
+             *error = icalproperty_vanew_xlicerror(temp, errParam, (void *)0);
+-            icalparameter_free(errParam);
+         }
+ 
+         snprintf(temp, TMP_BUF_SIZE,
+@@ -756,7 +753,6 @@ static icalvalue *icalvalue_new_from_string_with_error(icalvalue_kind kind,
+ 
+         errParam = icalparameter_new_xlicerrortype(ICAL_XLICERRORTYPE_VALUEPARSEERROR);
+         *error = icalproperty_vanew_xlicerror(temp, errParam, (void *)0);
+-        icalparameter_free(errParam);
+     }
+ #if defined(__GNUC__) && !defined(__clang__)
+ #pragma GCC diagnostic pop
+diff --git a/src/libicalvcard/vcardvalue.c b/src/libicalvcard/vcardvalue.c
+index 15160b4f..8ddfa666 100644
+--- a/src/libicalvcard/vcardvalue.c
++++ b/src/libicalvcard/vcardvalue.c
+@@ -299,7 +299,6 @@ static vcardvalue *vcardvalue_new_from_string_with_error(vcardvalue_kind kind,
+                      str, vcardvalue_kind_to_string(kind));
+             errParam = vcardparameter_new_xlicerrortype(VCARD_XLICERRORTYPE_VALUEPARSEERROR);
+             *error = vcardproperty_vanew_xlicerror(temp, errParam, (void *)0);
+-            vcardparameter_free(errParam);
+         }
+         break;
+     }
+@@ -364,7 +363,6 @@ static vcardvalue *vcardvalue_new_from_string_with_error(vcardvalue_kind kind,
+                      str, vcardvalue_kind_to_string(kind));
+             errParam = vcardparameter_new_xlicerrortype(VCARD_XLICERRORTYPE_VALUEPARSEERROR);
+             *error = vcardproperty_vanew_xlicerror(temp, errParam, (void *)0);
+-            vcardparameter_free(errParam);
+         }
+         break;
+     }
+@@ -457,7 +455,6 @@ static vcardvalue *vcardvalue_new_from_string_with_error(vcardvalue_kind kind,
+ 
+             errParam = vcardparameter_new_xlicerrortype(VCARD_XLICERRORTYPE_VALUEPARSEERROR);
+             *error = vcardproperty_vanew_xlicerror(temp, errParam, (void *)0);
+-            vcardparameter_free(errParam);
+         }
+ 
+         snprintf(temp, TMP_BUF_SIZE,
+@@ -476,7 +473,6 @@ static vcardvalue *vcardvalue_new_from_string_with_error(vcardvalue_kind kind,
+ 
+         errParam = vcardparameter_new_xlicerrortype(VCARD_XLICERRORTYPE_VALUEPARSEERROR);
+         *error = vcardproperty_vanew_xlicerror(temp, errParam, (void *)0);
+-        vcardparameter_free(errParam);
+     }
+ 
+     return value;
+
+
+commit d86a86dbcddba0414f0dea13c3357f1c38826cb2
+Author:     Allen Winter <allen.winter@kdab.com>
+AuthorDate: Sun Jun 12 15:17:08 2022 -0400
+Commit:     Allen Winter <allen.winter@kdab.com>
+CommitDate: Sun Jun 12 15:17:08 2022 -0400
+
+    Fix Stack-buffer-overflow in simple_str_to_doublestr
+---
+ src/libical/icalvalue.c | 12 ++++++------
+ src/test/regression.c   | 12 ++++++++++++
+ 2 files changed, 18 insertions(+), 6 deletions(-)
+
+diff --git a/src/libical/icalvalue.c b/src/libical/icalvalue.c
+index c41a69a3..84be221d 100644
+--- a/src/libical/icalvalue.c
++++ b/src/libical/icalvalue.c
+@@ -362,7 +362,7 @@ static icalvalue *icalvalue_new_enum(icalvalue_kind kind, int x_type, const char
+  * The code is locale *independent* and does *not* change the locale.
+  * It should be thread safe.
+  */
+-static int simple_str_to_doublestr(const char *from, char *result, char **to)
++static int simple_str_to_doublestr(const char *from, char *result, int result_len, char **to)
+ {
+     char *start = NULL, *end = NULL, *cur = (char *)from;
+ 
+@@ -390,7 +390,7 @@ static int simple_str_to_doublestr(const char *from, char *result, char **to)
+         ++cur;
+     }
+     end = cur;
+-    if (end - start + 1 > 100) {
++    if (end - start + 1 > result_len) {
+         /*huh hoh, number is too big. getting out */
+         return 1;
+     }
+@@ -400,7 +400,7 @@ static int simple_str_to_doublestr(const char *from, char *result, char **to)
+      * of the current locale.
+      */
+ #if !defined(HAVE_GETNUMBERFORMAT)
+-    for (i = 0; i < end - from; ++i) {
++    for (i = 0; i < end - start; ++i) {
+         if (start[i] == '.' && loc_data && loc_data->decimal_point && loc_data->decimal_point[0]
+             && loc_data->decimal_point[0] != '.') {
+             /*replace '.' by the digit separator of the current locale */
+@@ -410,7 +410,7 @@ static int simple_str_to_doublestr(const char *from, char *result, char **to)
+         }
+     }
+ #else
+-    GetNumberFormat(LOCALE_SYSTEM_DEFAULT, 0, start, NULL, result, TMP_NUM_SIZE);
++    GetNumberFormat(LOCALE_SYSTEM_DEFAULT, 0, start, NULL, result, result_len);
+ #endif
+     if (to) {
+         *to = end;
+@@ -583,7 +583,7 @@ static icalvalue *icalvalue_new_from_string_with_error(icalvalue_kind kind,
+             memset(geo.lat, 0, ICAL_GEO_LEN);
+             memset(geo.lon, 0, ICAL_GEO_LEN);
+ 
+-            if (simple_str_to_doublestr(str, geo.lat, &cur)) {
++            if (simple_str_to_doublestr(str, geo.lat, ICAL_GEO_LEN, &cur)) {
+                 goto geo_parsing_error;
+             }
+             /* skip white spaces */
+@@ -603,7 +603,7 @@ static icalvalue *icalvalue_new_from_string_with_error(icalvalue_kind kind,
+                 ++cur;
+             }
+ 
+-            if (simple_str_to_doublestr(cur, geo.lon, &cur)) {
++            if (simple_str_to_doublestr(cur, geo.lon, ICAL_GEO_LEN, &cur)) {
+                 goto geo_parsing_error;
+             }
+             value = icalvalue_new_geo(geo);
+diff --git a/src/test/regression.c b/src/test/regression.c
+index da3ba9af..8f036110 100644
+--- a/src/test/regression.c
++++ b/src/test/regression.c
+@@ -4407,6 +4407,7 @@ void test_geo_props(void)
+            icalproperty_get_value_as_string(p), "-0;+0");
+     icalcomponent_free(c);
+ 
++    /* failure situations */
+     estate = icalerror_get_errors_are_fatal();
+     icalerror_set_errors_are_fatal(0);
+     c = icalparser_parse_string("BEGIN:VEVENT\n" "GEO:-0a;+0\n" "END:VEVENT\n");
+@@ -4418,6 +4419,17 @@ void test_geo_props(void)
+     p = icalcomponent_get_first_property(c, ICAL_GEO_PROPERTY);
+     ok("expected fail icalcomponent_get_first_property()", (p == NULL));
+     icalcomponent_free(c);
++
++    c = icalparser_parse_string("BEGIN:VEVENT\n" "GEO:16.815151515151515151;+0\n" "END:VEVENT\n");
++    if (!c) {
++        exit(EXIT_FAILURE);
++    }
++    if (VERBOSE)
++        printf("%s", icalcomponent_as_ical_string(c));
++    p = icalcomponent_get_first_property(c, ICAL_GEO_PROPERTY);
++    ok("expected fail icalcomponent_get_first_property()", (p == NULL));
++    icalcomponent_free(c);
++
+     icalerror_set_errors_are_fatal(estate);
+ }
+ 
+
+
+commit e947506ed1e5f3366cde413fe746a3a63f7a1efa
+Author:     Allen Winter <allen.winter@kdab.com>
+AuthorDate: Sun Mar 6 10:14:19 2022 -0500
+Commit:     Allen Winter <allen.winter@kdab.com>
+CommitDate: Sun Mar 6 10:14:19 2022 -0500
+
+    icalenums.c - ensure we can't overflow request_status_map
+    
+    based on a patch by yukuan <yukuan@uniontech.com>
+---
+ src/libical/icalenums.c | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
+
+diff --git a/src/libical/icalenums.c b/src/libical/icalenums.c
+index 4e184795..6f2ee32a 100644
+--- a/src/libical/icalenums.c
++++ b/src/libical/icalenums.c
+@@ -81,7 +81,8 @@ const char *icalenum_reqstat_desc(icalrequeststatus stat)
+ {
+     int i;
+ 
+-    for (i = 0; request_status_map[i].kind != ICAL_UNKNOWN_STATUS; i++) {
++    int len = (int)(sizeof(request_status_map) / sizeof(request_status_map[0]));
++    for (i = 0; i < len && request_status_map[i].kind != ICAL_UNKNOWN_STATUS; i++) {
+         if (request_status_map[i].kind == stat) {
+             return request_status_map[i].str;
+         }
+@@ -104,7 +105,8 @@ char *icalenum_reqstat_code_r(icalrequeststatus stat)
+     int i, major, minor;
+     char tmpbuf[36];
+ 
+-    for (i = 0; request_status_map[i].kind != ICAL_UNKNOWN_STATUS; i++) {
++    int len = (int)(sizeof(request_status_map) / sizeof(request_status_map[0]));
++    for (i = 0; i < len && request_status_map[i].kind != ICAL_UNKNOWN_STATUS; i++) {
+         if (request_status_map[i].kind == stat) {
+             major = request_status_map[i].major;
+             minor = request_status_map[i].minor;
+@@ -119,7 +121,8 @@ short icalenum_reqstat_major(icalrequeststatus stat)
+ {
+     int i;
+ 
+-    for (i = 0; request_status_map[i].kind != ICAL_UNKNOWN_STATUS; i++) {
++    int len = (int)(sizeof(request_status_map) / sizeof(request_status_map[0]));
++    for (i = 0; i < len && request_status_map[i].kind != ICAL_UNKNOWN_STATUS; i++) {
+         if (request_status_map[i].kind == stat) {
+             return request_status_map[i].major;
+         }
+@@ -131,7 +134,8 @@ short icalenum_reqstat_minor(icalrequeststatus stat)
+ {
+     int i;
+ 
+-    for (i = 0; request_status_map[i].kind != ICAL_UNKNOWN_STATUS; i++) {
++    int len = (int)(sizeof(request_status_map) / sizeof(request_status_map[0]));
++    for (i = 0; i < len && request_status_map[i].kind != ICAL_UNKNOWN_STATUS; i++) {
+         if (request_status_map[i].kind == stat) {
+             return request_status_map[i].minor;
+         }
+@@ -143,7 +147,8 @@ icalrequeststatus icalenum_num_to_reqstat(short major, short minor)
+ {
+     int i;
+ 
+-    for (i = 0; request_status_map[i].kind != ICAL_UNKNOWN_STATUS; i++) {
++    int len = (int)(sizeof(request_status_map) / sizeof(request_status_map[0]));
++    for (i = 0; i < len && request_status_map[i].kind != ICAL_UNKNOWN_STATUS; i++) {
+         if (request_status_map[i].major == major && request_status_map[i].minor == minor) {
+             return request_status_map[i].kind;
+         }
+
+
+commit 6bcc779a17a2d286e4c3cb958ddf369cc01cb42c
+Author:     Allen Winter <allen.winter@kdab.com>
+AuthorDate: Thu Dec 15 18:17:10 2016 -0500
+Commit:     Allen Winter <allen.winter@kdab.com>
+CommitDate: Thu Dec 15 18:17:10 2016 -0500
+
+    icaltimezone.c - fix heap-use-after-free caused by fetch_lat_long_from_string()
+    issue#262
+---
+ src/libical/icaltimezone.c | 18 ++++++++----------
+ 1 file changed, 8 insertions(+), 10 deletions(-)
+
+diff --git a/src/libical/icaltimezone.c b/src/libical/icaltimezone.c
+index 588158bf..7cec71bc 100644
+--- a/src/libical/icaltimezone.c
++++ b/src/libical/icaltimezone.c
+@@ -1526,11 +1526,11 @@ static int fetch_lat_long_from_string(const char *str,
+ 
+     /* We need to parse the latitude/longitude co-ordinates and location fields  */
+     sptr = (char *)str;
+-    while (*sptr != '\t') {
++    while ((*sptr != '\t') && (*sptr != '\0')) {
+         sptr++;
+     }
+     temp = ++sptr;
+-    while (*sptr != '\t') {
++    while (*sptr != '\t' && *sptr != '\0') {
+         sptr++;
+     }
+     len = (ptrdiff_t) (sptr - temp);
+@@ -1538,30 +1538,28 @@ static int fetch_lat_long_from_string(const char *str,
+     memset(lat, '\0', len);
+     strncpy(lat, temp, len);
+     lat[len] = '\0';
+-    while (*sptr != '\t') {
++    while ((*sptr != '\t') && (*sptr != '\0')) {
+         sptr++;
+     }
+     loc = ++sptr;
+-    while (!isspace((int)(*sptr))) {
++    while (!isspace((int)(*sptr)) && (*sptr != '\0')) {
+         sptr++;
+     }
+-    len = (ptrdiff_t) (sptr - loc);
++    len = (ptrdiff_t)(sptr - loc);
+     location = strncpy(location, loc, len);
+-    location[len] = '\0';
+ 
+ #if defined(sun) && defined(__SVR4)
+     /* Handle EET, MET and WET in zone_sun.tab. */
+     if (!strcmp(location, "Europe/")) {
+-        while (*sptr != '\t') {
++        while ((*sptr != '\t') && (*sptr != '\0')) {
+             sptr++;
+         }
+         loc = ++sptr;
+-        while (!isspace(*sptr)) {
++        while (!isspace(*sptr) && (*sptr != '\0')) {
+             sptr++;
+         }
+-        len = sptr - loc;
++        len = (ptrdiff_t)(sptr - loc);
+         location = strncpy(location, loc, len);
+-        location[len] = '\0';
+     }
+ #endif
+ 
+
+
+commit c1a1c580e200e527ce5a7ae29319116e2d94f0d7
+Author:     Andrea Campi <a.campi@unknown>
+AuthorDate: Wed Aug 7 17:29:14 2002 +0000
+Commit:     Andrea Campi <a.campi@unknown>
+CommitDate: Wed Aug 7 17:29:14 2002 +0000
+
+    Fix a possible out of bounds access when using tm_mon as an index.
+    I chose to have the call fail if you pass invalid values; this matches the
+    rest of the library.
+    
+    Reported by: John Gray <gray@agora-net.com>
+---
+ libical/src/libical/icaltime.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/libical/src/libical/icaltime.c b/libical/src/libical/icaltime.c
+index c0d47a9c..cc3ee86b 100644
+--- a/libical/src/libical/icaltime.c
++++ b/libical/src/libical/icaltime.c
+@@ -3,7 +3,7 @@
+   FILE: icaltime.c
+   CREATOR: eric 02 June 2000
+   
+-  $Id: icaltime.c,v 1.36 2002-08-07 17:06:58 acampi Exp $
++  $Id: icaltime.c,v 1.37 2002-08-07 17:29:14 acampi Exp $
+   $Locker:  $
+     
+  (C) COPYRIGHT 2000, Eric Busboom, http://www.softwarestudio.org
+@@ -81,6 +81,11 @@ static time_t make_time(struct tm *tm, int tzm)
+   if (tm->tm_year < 70 || tm->tm_year > 138)
+     return((time_t) -1);
+ 
++  /* check that month specification within range */
++
++  if (tm->tm_mon < 0 || tm->tm_mon > 12)
++    return((time_t) -1);
++
+   /* check for upper bound of Jan 17, 2038 (to avoid possibility of
+      32-bit arithmetic overflow) */
+   
+
+
+commit 20b28712ffce8320237b75a587d35a2e89140577
+Author:     Daniel Lemire <daniel@lemire.me>
+AuthorDate: Fri Aug 7 19:51:09 2026 -0400
+Commit:     GitHub <noreply@github.com>
+CommitDate: Fri Aug 7 19:51:09 2026 -0400
+
+    fix: prevent parse_unpadded 1-byte OOB on truncated nested JSON (#2817)
+    
+    * fix: prevent parse_unpadded 1-byte OOB on truncated nested JSON
+    
+    Stage 1 plants a sentinel structural index equal to `len` after the last
+    real structural. On the padded path, reading buf[len] is safe. With
+    parse_unpadded, that read is a heap-buffer-overflow when stage2's
+    array_continue/object_continue advances past the end of an incomplete
+    nested document (e.g. "[[]", "{\"a\":{}").
+    
+    Guard peek()/advance() so unpadded input returns a static dummy byte
+    instead of buf[len]; walk_document then reports TAPE_ERROR as usual.
+    
+    Add truncated_nested_containers regression tests for the three cases
+    from #2815 (exact-size buffers; ASAN-sensitive).
+    
+    Fixes #2815
+    
+    * refactor: make unpadded peek/advance a compile-time specialization
+    
+    The runtime _unpadded flag is still set once per parse_unpadded call, but
+    tape_builder::parse_document already branches on it to choose
+    tape_builder_impl<true/false>. Thread the same compile-time UNPADDED
+    parameter through walk_document, peek, and advance so the padded stage2
+    path no longer loads _unpadded or bounds-checks on every token.
+    
+    Uses SIMDJSON_IF_CONSTEXPR so C++17+ eliminates the unpadded branch from
+    the padded instantiation entirely.
+    
+    * chore: trim verbose comments on parse_unpadded OOB fix
+    
+    * chore: drop stale singleheader patch from unpadded OOB fix
+    
+    The checked-in amalgamation predates parse_unpadded/_unpadded, so a
+    runtime check there was misleading and not the real fix. The library
+    build uses src/, where UNPADDED is a compile-time template parameter.
+---
+ src/generic/stage2/json_iterator.h | 56 ++++++++++++++++++++++++++------------
+ src/generic/stage2/tape_builder.h  |  4 +--
+ tests/dom/unpadded_tests.cpp       | 15 ++++++++++
+ 3 files changed, 55 insertions(+), 20 deletions(-)
+
+diff --git a/src/generic/stage2/json_iterator.h b/src/generic/stage2/json_iterator.h
+index 32f087cb..ec816349 100644
+--- a/src/generic/stage2/json_iterator.h
++++ b/src/generic/stage2/json_iterator.h
+@@ -42,7 +42,7 @@ public:
+    *
+    * - increment_count(iter) - each time a value is found in an array or object.
+    */
+-  template<bool STREAMING, typename V>
++  template<bool STREAMING, bool UNPADDED, typename V>
+   simdjson_warn_unused simdjson_inline error_code walk_document(V &visitor) noexcept;
+ 
+   /**
+@@ -59,6 +59,7 @@ public:
+    *
+    * They may include invalid JSON as well (such as `1.2.3` or `ture`).
+    */
++  template<bool UNPADDED>
+   simdjson_inline const uint8_t *peek() const noexcept;
+   /**
+    * Advance to the next token.
+@@ -67,6 +68,7 @@ public:
+    *
+    * They may include invalid JSON as well (such as `1.2.3` or `ture`).
+    */
++  template<bool UNPADDED>
+   simdjson_inline const uint8_t *advance() noexcept;
+   /**
+    * Get the remaining length of the document, from the start of the current token.
+@@ -115,7 +117,7 @@ public:
+   simdjson_warn_unused simdjson_inline error_code visit_primitive(V &visitor, const uint8_t *value) noexcept;
+ };
+ 
+-template<bool STREAMING, typename V>
++template<bool STREAMING, bool UNPADDED, typename V>
+ simdjson_warn_unused simdjson_inline error_code json_iterator::walk_document(V &visitor) noexcept {
+   logger::log_start();
+ 
+@@ -130,7 +132,7 @@ simdjson_warn_unused simdjson_inline error_code json_iterator::walk_document(V &
+   // Read first value
+   //
+   {
+-    auto value = advance();
++    auto value = advance<UNPADDED>();
+ 
+     // Make sure the outer object or array is closed before continuing; otherwise, there are ways we
+     // could get into memory corruption. See https://github.com/simdjson/simdjson/issues/906
+@@ -142,8 +144,8 @@ simdjson_warn_unused simdjson_inline error_code json_iterator::walk_document(V &
+     }
+ 
+     switch (*value) {
+-      case '{': if (*peek() == '}') { advance(); log_value("empty object"); SIMDJSON_TRY( visitor.visit_empty_object(*this) ); break; } goto object_begin;
+-      case '[': if (*peek() == ']') { advance(); log_value("empty array"); SIMDJSON_TRY( visitor.visit_empty_array(*this) ); break; } goto array_begin;
++      case '{': if (*peek<UNPADDED>() == '}') { advance<UNPADDED>(); log_value("empty object"); SIMDJSON_TRY( visitor.visit_empty_object(*this) ); break; } goto object_begin;
++      case '[': if (*peek<UNPADDED>() == ']') { advance<UNPADDED>(); log_value("empty array"); SIMDJSON_TRY( visitor.visit_empty_array(*this) ); break; } goto array_begin;
+       default: SIMDJSON_TRY( visitor.visit_root_primitive(*this, value) ); break;
+     }
+   }
+@@ -160,29 +162,29 @@ object_begin:
+   SIMDJSON_TRY( visitor.visit_object_start(*this) );
+ 
+   {
+-    auto key = advance();
++    auto key = advance<UNPADDED>();
+     if (*key != '"') { log_error("Object does not start with a key"); return TAPE_ERROR; }
+     SIMDJSON_TRY( visitor.increment_count(*this) );
+     SIMDJSON_TRY( visitor.visit_key(*this, key) );
+   }
+ 
+ object_field:
+-  if (simdjson_unlikely( *advance() != ':' )) { log_error("Missing colon after key in object"); return TAPE_ERROR; }
++  if (simdjson_unlikely( *advance<UNPADDED>() != ':' )) { log_error("Missing colon after key in object"); return TAPE_ERROR; }
+   {
+-    auto value = advance();
++    auto value = advance<UNPADDED>();
+     switch (*value) {
+-      case '{': if (*peek() == '}') { advance(); log_value("empty object"); SIMDJSON_TRY( visitor.visit_empty_object(*this) ); break; } goto object_begin;
+-      case '[': if (*peek() == ']') { advance(); log_value("empty array"); SIMDJSON_TRY( visitor.visit_empty_array(*this) ); break; } goto array_begin;
++      case '{': if (*peek<UNPADDED>() == '}') { advance<UNPADDED>(); log_value("empty object"); SIMDJSON_TRY( visitor.visit_empty_object(*this) ); break; } goto object_begin;
++      case '[': if (*peek<UNPADDED>() == ']') { advance<UNPADDED>(); log_value("empty array"); SIMDJSON_TRY( visitor.visit_empty_array(*this) ); break; } goto array_begin;
+       default: SIMDJSON_TRY( visitor.visit_primitive(*this, value) ); break;
+     }
+   }
+ 
+ object_continue:
+-  switch (*advance()) {
++  switch (*advance<UNPADDED>()) {
+     case ',':
+       SIMDJSON_TRY( visitor.increment_count(*this) );
+       {
+-        auto key = advance();
++        auto key = advance<UNPADDED>();
+         if (simdjson_unlikely( *key != '"' )) { log_error("Key string missing at beginning of field in object"); return TAPE_ERROR; }
+         SIMDJSON_TRY( visitor.visit_key(*this, key) );
+       }
+@@ -210,16 +212,16 @@ array_begin:
+ 
+ array_value:
+   {
+-    auto value = advance();
++    auto value = advance<UNPADDED>();
+     switch (*value) {
+-      case '{': if (*peek() == '}') { advance(); log_value("empty object"); SIMDJSON_TRY( visitor.visit_empty_object(*this) ); break; } goto object_begin;
+-      case '[': if (*peek() == ']') { advance(); log_value("empty array"); SIMDJSON_TRY( visitor.visit_empty_array(*this) ); break; } goto array_begin;
++      case '{': if (*peek<UNPADDED>() == '}') { advance<UNPADDED>(); log_value("empty object"); SIMDJSON_TRY( visitor.visit_empty_object(*this) ); break; } goto object_begin;
++      case '[': if (*peek<UNPADDED>() == ']') { advance<UNPADDED>(); log_value("empty array"); SIMDJSON_TRY( visitor.visit_empty_array(*this) ); break; } goto array_begin;
+       default: SIMDJSON_TRY( visitor.visit_primitive(*this, value) ); break;
+     }
+   }
+ 
+ array_continue:
+-  switch (*advance()) {
++  switch (*advance<UNPADDED>()) {
+     case ',': SIMDJSON_TRY( visitor.increment_count(*this) ); goto array_value;
+     case ']': log_end_value("array"); SIMDJSON_TRY( visitor.visit_array_end(*this) ); goto scope_end;
+     default: log_error("Missing comma between array values"); return TAPE_ERROR;
+@@ -247,11 +249,29 @@ simdjson_inline json_iterator::json_iterator(dom_parser_implementation &_dom_par
+     dom_parser{_dom_parser} {
+ }
+ 
++// Stage 1 leaves a sentinel index of value `len`; reading buf[len] requires
++// padding. For UNPADDED, return a dummy so walk_document can fail cleanly (#2815).
++template<bool UNPADDED>
+ simdjson_inline const uint8_t *json_iterator::peek() const noexcept {
+-  return &buf[*(next_structural)];
++  const uint32_t idx = *(next_structural);
++  SIMDJSON_IF_CONSTEXPR (UNPADDED) {
++    if (simdjson_unlikely(idx >= dom_parser.len)) {
++      static constexpr uint8_t unpadded_eof_sentinel = 0;
++      return &unpadded_eof_sentinel;
++    }
++  }
++  return &buf[idx];
+ }
++template<bool UNPADDED>
+ simdjson_inline const uint8_t *json_iterator::advance() noexcept {
+-  return &buf[*(next_structural++)];
++  const uint32_t idx = *(next_structural++);
++  SIMDJSON_IF_CONSTEXPR (UNPADDED) {
++    if (simdjson_unlikely(idx >= dom_parser.len)) {
++      static constexpr uint8_t unpadded_eof_sentinel = 0;
++      return &unpadded_eof_sentinel;
++    }
++  }
++  return &buf[idx];
+ }
+ simdjson_inline size_t json_iterator::remaining_len() const noexcept {
+   return dom_parser.len - *(next_structural-1);
+diff --git a/src/generic/stage2/tape_builder.h b/src/generic/stage2/tape_builder.h
+index 845afa09..300e3763 100644
+--- a/src/generic/stage2/tape_builder.h
++++ b/src/generic/stage2/tape_builder.h
+@@ -113,10 +113,10 @@ struct tape_builder {
+     json_iterator iter(dom_parser, STREAMING ? dom_parser.next_structural_index : 0);
+     if (dom_parser._unpadded) {
+       tape_builder_impl<true> builder(doc);
+-      return iter.walk_document<STREAMING>(builder);
++      return iter.walk_document<STREAMING, true>(builder);
+     } else {
+       tape_builder_impl<false> builder(doc);
+-      return iter.walk_document<STREAMING>(builder);
++      return iter.walk_document<STREAMING, false>(builder);
+     }
+   }
+ };
+diff --git a/tests/dom/unpadded_tests.cpp b/tests/dom/unpadded_tests.cpp
+index d27e77a2..0ff8c87d 100644
+--- a/tests/dom/unpadded_tests.cpp
++++ b/tests/dom/unpadded_tests.cpp
+@@ -379,6 +379,20 @@ bool degenerate_inputs() {
+   TEST_SUCCEED();
+ }
+ 
++// Truncated nested containers (issue #2815): must not over-read unpadded input.
++bool truncated_nested_containers() {
++  TEST_START();
++  const std::vector<std::string> docs = {
++    "[[]",
++    "{\"a\":{}",
++    "{\"a\":{ }",
++  };
++  for (const auto &d : docs) {
++    if (!check_matches(d)) { return false; }
++  }
++  TEST_SUCCEED();
++}
++
+ #if SIMDJSON_ENABLE_NAN_INF
+ // Only built with -DSIMDJSON_ENABLE_NAN_INF=ON. The non-root inf validator does
+ // an 8-byte 'infinity' compare; a malformed inf-spelling at the very end of an
+@@ -413,6 +427,7 @@ bool run() {
+          surrogate_pair_deep_lookahead_at_chunk_boundary() &&
+          assorted_documents() &&
+          degenerate_inputs() &&
++         truncated_nested_containers() &&
+          random_documents() &&
+          real_files() &&
+          api_overloads();
+
+
+commit c0a952687d74881427db4a657aeaac356b066d1a
+Author:     uwezkhan <114483941+uwezkhan@users.noreply.github.com>
+AuthorDate: Mon Mar 30 19:46:05 2026 +0530
+Commit:     GitHub <noreply@github.com>
+CommitDate: Mon Mar 30 10:16:05 2026 -0400
+
+    Add overflow checks in padded_string_builder::reserve (#2653)
+    
+    * Add overflow checks in padded_string_builder::reserve
+    
+    * updated
+    
+    ---------
+    
+    Co-authored-by: uwezkhan06 <uwezkhan055@gmail.com>
+
+
+commit 60d78aa08c50177f52778b0d0323cd13024574c6
+Author:     Sam Lantinga <slouken@libsdl.org>
+AuthorDate: Thu Apr 30 20:55:12 2026 -0700
+Commit:     Sam Lantinga <slouken@libsdl.org>
+CommitDate: Thu Apr 30 21:10:24 2026 -0700
+
+    Prevent memory overflow with corrupt PNG file (thanks @GHYoungKyun!)
+    
+    Closes https://github.com/libsdl-org/SDL_image/pull/736
+    
+    (cherry picked from commit 0b665d0bff1550b62e1de08725fad28c870b85d1)
+---
+ src/IMG_libpng.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/src/IMG_libpng.c b/src/IMG_libpng.c
+index 08ac6a1..7a5e710 100644
+--- a/src/IMG_libpng.c
++++ b/src/IMG_libpng.c
+@@ -1009,6 +1009,9 @@ static bool read_png_chunk(SDL_IOStream *stream, png_bytep *chunk, Uint32 *chunk
+     SDL_memcpy(chunk_type, header+4, 4);
+ 
+     // Allocate memory for chunk
++    if (*data_length > (SDL_MAX_UINT32 - (sizeof(header) + 4))) {
++        return SDL_SetError("Corrupt PNG");
++    }
+     *chunk_size = sizeof(header) + *data_length + 4;
+     *chunk = (png_bytep)SDL_malloc(*chunk_size);
+     if (!*chunk) {
+
+
+commit df0ff2f11e27582ad2d88a2ec95a9f5964c2b4c6
+Author:     Sam Lantinga <slouken@libsdl.org>
+AuthorDate: Fri Aug 21 07:57:35 2026 -0700
+Commit:     Sam Lantinga <slouken@libsdl.org>
+CommitDate: Fri Aug 21 07:58:20 2026 -0700
+
+    Fixed double free in webp decode failure path
+    
+    Fixes https://github.com/libsdl-org/SDL_image/issues/755
+    
+    (cherry picked from commit 83ccd1432f3e707be54372e22c2afb69dfc3944f)
+---
+ src/IMG_webp.c | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/src/IMG_webp.c b/src/IMG_webp.c
+index 5e33324..689ce9a 100644
+--- a/src/IMG_webp.c
++++ b/src/IMG_webp.c
+@@ -668,7 +668,6 @@ bool IMG_CreateWEBPAnimationDecoder(IMG_AnimationDecoder *decoder, SDL_Propertie
+ 
+     decoder->ctx->canvas = SDL_CreateSurface(width, height, has_alpha ? SDL_PIXELFORMAT_RGBA32 : SDL_PIXELFORMAT_RGBX32);
+     if (!decoder->ctx->canvas) {
+-        lib.WebPDemuxDelete(decoder->ctx->demuxer);
+         IMG_AnimationDecoderClose_Internal(decoder);
+         return false;
+     }
+
+
+commit cbd2e4c140fdcc1daa5deb468e307d00909da535
+Author:     Ozkan Sezer <sezeroz@gmail.com>
+AuthorDate: Mon Apr 6 19:29:38 2026 +0200
+Commit:     Ozkan Sezer <sezeroz@gmail.com>
+CommitDate: Tue Apr 28 18:47:00 2026 +0300
+
+    Fix heap-buffer-overflow WRITE in LBM palette (CWE-122)
+    
+    When nbplanes > 8 without HAM flag, nbrcolorsfinal exceeds 256,
+    causing writes past the palette buffer. Reject nbplanes > 8 for
+    paletted images.
+    
+    (manual backport of commit 4f3700485ef7ecef0b93dd15b0ae9268edc5d0fb)
+---
+ IMG_lbm.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/IMG_lbm.c b/IMG_lbm.c
+index 154adc3..c64e948 100644
+--- a/IMG_lbm.c
++++ b/IMG_lbm.c
+@@ -236,6 +236,13 @@ SDL_Surface *IMG_LoadLBM_RW( SDL_RWops *src )
+ 
+ 	nbplanes = bmhd.planes;
+ 
++	/* Sanity check: nbplanes must not exceed 8 for paletted images.
++	   Higher values cause 1<<nbplanes to exceed the 256-entry palette. */
++	if ( !pbm && nbplanes > 8 && nbplanes != 24 && flagHAM == 0 ) {
++		IMG_SetError("LBM: invalid number of bitplanes (%u)", nbplanes);
++		goto done;
++	}
++
+ 	if ( pbm )                         /* File format : 'Packed Bitmap' */
+ 	{
+ 		bytesperline *= 8;
+
+
+commit d85c6118e2cad9b4c24531a67bd900d64e19091f
+Author:     Ozkan Sezer <sezeroz@gmail.com>
+AuthorDate: Mon Apr 6 15:09:55 2026 -0400
+Commit:     Ozkan Sezer <sezeroz@gmail.com>
+CommitDate: Tue Apr 28 18:47:00 2026 +0300
+
+    xcf: Fix heap-buffer-overflow READ in XCF RLE decoder (CWE-122)
+    
+    Add destination pointer bounds check in load_xcf_tile_rle.
+    
+    (manual backport of commit 3ce6cb6f968427cd1041f9dc7b0bb6024fd4c782)
+---
+ IMG_xcf.c | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/IMG_xcf.c b/IMG_xcf.c
+index d4a740f..0216ab9 100644
+--- a/IMG_xcf.c
++++ b/IMG_xcf.c
+@@ -544,7 +544,7 @@ static unsigned char * load_xcf_tile_none (SDL_RWops * src, Uint32 len, int bpp,
+ }
+ 
+ static unsigned char * load_xcf_tile_rle (SDL_RWops * src, Uint32 len, int bpp, int x, int y) {
+-  unsigned char * load, * t, * data, * d;
++  unsigned char * load, * t, * data, * data_end, * d;
+   int i, size, count, j, length;
+   unsigned char val;
+ 
+@@ -559,6 +559,11 @@ static unsigned char * load_xcf_tile_rle (SDL_RWops * src, Uint32 len, int bpp,
+   SDL_RWread (src, t, 1, len); /* reallen */
+ 
+   data = (unsigned char *) calloc (1, x*y*bpp);
++  if (!data) {
++    free(load);
++    return NULL;
++  }
++  data_end = data + x*y*bpp;
+   for (i = 0; i < bpp; i++) {
+     d    = data + i;
+     size = x*y;
+@@ -585,6 +590,9 @@ static unsigned char * load_xcf_tile_rle (SDL_RWops * src, Uint32 len, int bpp,
+ 	size -= length;
+ 
+ 	while (length-- > 0) {
++	  if (d >= data_end) {
++	    break;
++	  }
+ 	  *d = *t++;
+ 	  d += bpp;
+ 	}
+@@ -607,6 +615,9 @@ static unsigned char * load_xcf_tile_rle (SDL_RWops * src, Uint32 len, int bpp,
+ 	val = *t++;
+ 
+ 	for (j = 0; j < length; j++) {
++	  if (d >= data_end) {
++	    break;
++	  }
+ 	  *d = val;
+ 	  d += bpp;
+ 	}
+
+
+commit e615cc8e3b70da5f10289935cde3d2c26adf3b55
+Author:     Ozkan Sezer <sezeroz@gmail.com>
+AuthorDate: Mon Apr 6 19:30:53 2026 +0200
+Commit:     Ozkan Sezer <sezeroz@gmail.com>
+CommitDate: Tue Apr 28 18:47:00 2026 +0300
+
+    Fix heap-buffer-overflow READ in XCF do_layer_surface (CWE-122)
+    
+    Add bounds check for tile buffer access in do_layer_surface.
+    
+    (manual backport of commits 5b0d414cae and 1aedddcbd2.)
+---
+ IMG_xcf.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/IMG_xcf.c b/IMG_xcf.c
+index 5ed9974..d4a740f 100644
+--- a/IMG_xcf.c
++++ b/IMG_xcf.c
+@@ -706,6 +706,16 @@ do_layer_surface(SDL_Surface * surface, SDL_RWops * src, xcf_header * head, xcf_
+ 
+       p8  = tile;
+       p   = (Uint32 *) p8;
++
++      /* Bounds check: reject layer if tile data exceeds buffer */
++      if ((Uint64)ox * oy * hierarchy->bpp > (Uint64)(hierarchy->width * hierarchy->height * hierarchy->bpp)) {
++	fprintf (stderr, "Gimp image invalid tile");
++	free_xcf_tile(tile);
++	free_xcf_level(level);
++	free_xcf_hierarchy(hierarchy);
++	return 1;
++      }
++
+       for (y=ty; y < ty+oy; y++) {
+ 	if ((y >= (Uint32)surface->h) || ((tx+ox) > (Uint32)surface->w)) {
+ 	  break;
+
+
+commit bfaefe1bcdf8731c8e343b3bbcb15e2a445ea318
+Author:     Jorge Barredo Ferreira <jorgebarredo14@gmail.com>
+AuthorDate: Mon Apr 6 19:30:06 2026 +0200
+Commit:     Ryan C. Gordon <icculus@icculus.org>
+CommitDate: Mon Apr 6 14:49:48 2026 -0400
+
+    Fix heap underflow WRITE in XCF read_string (CWE-787)
+    
+    When string length is 0, data[-1] writes before heap allocation.
+    Guard tmp == 0 before the null-terminator write.
+    
+    (cherry picked from commit becd2b6fb242ba9ac60c66a4f3f77d1849aa2a02)
+---
+ src/IMG_xcf.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/src/IMG_xcf.c b/src/IMG_xcf.c
+index a2db70d..ae6a115 100644
+--- a/src/IMG_xcf.c
++++ b/src/IMG_xcf.c
+@@ -237,6 +237,13 @@ static char *read_string(SDL_IOStream *src)
+     char *data = NULL;
+ 
+     if (SDL_ReadU32BE(src, &tmp)) {
++        if (tmp == 0) {
++            data = (char *) SDL_malloc(1);
++            if (data) {
++                data[0] = 0;
++            }
++            return data;
++        }
+         remaining = SDL_GetIOSize(src) - SDL_TellIO(src);
+         if (tmp <= remaining) {
+             data = (char *)SDL_malloc(tmp);
+
+
+commit 1bcd894bfe5a540c6eeeda964964c4d74e765384
+Author:     Ozkan Sezer <sezeroz@gmail.com>
+AuthorDate: Sat Jul 17 01:32:00 2021 +0300
+Commit:     Ozkan Sezer <sezeroz@gmail.com>
+CommitDate: Sat Jul 17 01:32:00 2021 +0300
+
+    Fix out-of-bounds read in PCX loader.
+    
+    Closes: https://github.com/libsdl-org/SDL_image/issues/164
+---
+ IMG_pcx.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/IMG_pcx.c b/IMG_pcx.c
+index fd2e039..c406eff 100644
+--- a/IMG_pcx.c
++++ b/IMG_pcx.c
+@@ -222,12 +222,14 @@ SDL_Surface *IMG_LoadPCX_RW(SDL_RWops *src)
+  		} else if(src_bits == 24) {
+ 			/* de-interlace planes */
+ 			Uint8 *innerSrc = buf;
++			Uint8 *end1 = buf+bpl;
+ 			int plane;
+ 			for(plane = 0; plane < pcxh.NPlanes; plane++) {
+ 				int x;
+ 				Uint8 *dst = row + plane;
++				Uint8 *end2= row + surface->pitch;
+ 				for(x = 0; x < width; x++) {
+-					if (dst >= row+surface->pitch) {
++					if (innerSrc >= end1 || dst >= end2) {
+ 						error = "decoding out of bounds (corrupt?)";
+ 						goto done;
+ 					}
+
+
+commit f6769997411b2152ed48d0ec11a062e363bf94fd
+Author:     Ryan C. Gordon <icculus@icculus.org>
+AuthorDate: Wed Feb 7 15:43:51 2018 -0500
+Commit:     Ryan C. Gordon <icculus@icculus.org>
+CommitDate: Wed Feb 7 15:43:51 2018 -0500
+
+    pcx: don't overflow buffer if bytes-per-line is less than image width.
+---
+ IMG_pcx.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/IMG_pcx.c b/IMG_pcx.c
+index 64430c0..df73cb1 100755
+--- a/IMG_pcx.c
++++ b/IMG_pcx.c
+@@ -147,7 +147,7 @@ SDL_Surface *IMG_LoadPCX_RW(SDL_RWops *src)
+     if (bpl > surface->pitch) {
+         error = "bytes per line is too large (corrupt?)";
+     }
+-    buf = (Uint8 *)SDL_malloc(bpl);
++    buf = (Uint8 *)SDL_calloc(SDL_max(bpl, surface->pitch), 1);
+     row = (Uint8 *)surface->pixels;
+     for ( y=0; y<surface->h; ++y ) {
+         /* decode a scan line to a temporary buffer first */
+
+
+commit 4c830d4862461b5d0b086289b251b850884cbd57
+Author:     Ryan C. Gordon <icculus@icculus.org>
+AuthorDate: Sat Jan 27 23:28:09 2018 -0500
+Commit:     Ryan C. Gordon <icculus@icculus.org>
+CommitDate: Sat Jan 27 23:28:09 2018 -0500
+
+    gif: report error on bogus LWZ data, instead of overflowing a buffer.
+---
+ IMG_gif.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/IMG_gif.c b/IMG_gif.c
+index ac3d7ab..c731cf2 100755
+--- a/IMG_gif.c
++++ b/IMG_gif.c
+@@ -497,8 +497,10 @@ LWZReadByte(SDL_RWops *src, int flag, int input_code_size)
+             return -3;
+         }
+         *sp++ = table[1][code];
+-        if (code == table[0][code])
+-        RWSetMsg("circular table entry BIG ERROR");
++        if (code == table[0][code]) {
++            RWSetMsg("circular table entry BIG ERROR");
++            return -3;
++        }
+         code = table[0][code];
+     }
+ 
+
+
+commit 5c6aabafd6a61bda554602eaa26e973274702ce3
+Author:     Ryan C. Gordon <icculus@icculus.org>
+AuthorDate: Sat Jan 27 22:50:18 2018 -0500
+Commit:     Ryan C. Gordon <icculus@icculus.org>
+CommitDate: Sat Jan 27 22:50:18 2018 -0500
+
+    xcf: don't double-free a pointer on bogus data.
+    
+    free_xcf_hierarchy() frees the same pointer that this code manually frees.
+---
+ IMG_xcf.c | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/IMG_xcf.c b/IMG_xcf.c
+index f197a89..45b0032 100755
+--- a/IMG_xcf.c
++++ b/IMG_xcf.c
+@@ -651,9 +651,6 @@ do_layer_surface(SDL_Surface * surface, SDL_RWops * src, xcf_header * head, xcf_
+                     default:
+                         SDL_Log("Unknown Gimp image type (%d)\n", head->image_type);
+                         if (hierarchy) {
+-                            if (hierarchy->level_file_offsets)
+-                                SDL_free(hierarchy->level_file_offsets);
+-
+                             free_xcf_hierarchy(hierarchy);
+                         }
+                         if (level)
+
+
+commit 7de2b7fb32099d53fc8ce687826debb82c29b6ae
+Author:     Simon McVittie <smcv@collabora.com>
+AuthorDate: Mon May 9 19:40:43 2022 +0100
+Commit:     Sam Lantinga <slouken@libsdl.org>
+CommitDate: Tue May 10 09:43:30 2022 -0700
+
+    Check for integer overflow when allocating surfaces
+    
+    On practical computers, doing memory-size calculations in the signed
+    integer domain should work fine; but it could be technically possible
+    for a crafted TTF file to make the height or width negative, resulting
+    in signed integer overflow, which is formally undefined behaviour
+    (although gcc -fwrapv defines it to wrap around as twos-complement).
+    
+    To make it more obvious that this is right, do all size calculations
+    in AllocateAlignedPixels in the unsigned size_t domain, with
+    range-checks that do not rely on the behaviour at overflow.
+    
+    SDL_size_add_overflow() and SDL_size_mul_overflow were added by
+    libsdl-org/SDL#5643, but a fallback implementation is included here to
+    avoid a dependency on the new SDL (which hasn't been released yet anyway).
+    
+    Signed-off-by: Simon McVittie <smcv@collabora.com>
+---
+ SDL_ttf.c | 66 ++++++++++++++++++++++++++++++++++++++++++++++++++-------------
+ 1 file changed, 53 insertions(+), 13 deletions(-)
+
+diff --git a/SDL_ttf.c b/SDL_ttf.c
+index 0cfccb0..ab9b561 100644
+--- a/SDL_ttf.c
++++ b/SDL_ttf.c
+@@ -1366,6 +1366,36 @@ static SDL_INLINE int Render_Line(const render_mode_t render_mode, int subpixel,
+ #endif
+ }
+ 
++#ifndef SIZE_MAX
++# define SIZE_MAX ((size_t) -1)
++#endif
++
++#if !SDL_VERSION_ATLEAST(2, 23, 1)
++SDL_FORCE_INLINE int compat_size_add_overflow (size_t a,
++                                               size_t b,
++                                               size_t *ret)
++{
++    if (b > SIZE_MAX - a) {
++        return -1;
++    }
++    *ret = a + b;
++    return 0;
++}
++
++SDL_FORCE_INLINE int compat_size_mul_overflow (size_t a,
++                                               size_t b,
++                                               size_t *ret)
++{
++    if (a != 0 && b > SIZE_MAX / a) {
++        return -1;
++    }
++    *ret = a * b;
++    return 0;
++}
++
++#define SDL_size_add_overflow(a, b, r) compat_size_add_overflow(a, b, r)
++#define SDL_size_mul_overflow(a, b, r) compat_size_mul_overflow(a, b, r)
++#endif /* SDL < 2.23.1 */
+ 
+ /* Create a surface with memory:
+  * - pitch is rounded to alignment
+@@ -1377,25 +1407,35 @@ static SDL_INLINE int Render_Line(const render_mode_t render_mode, int subpixel,
+  * Otherwise, the low byte of format is used to initialize each byte
+  * in the image data.
+  */
+-static SDL_Surface *AllocateAlignedPixels(int width, int height, SDL_PixelFormatEnum format, Uint32 bgcolor)
++static SDL_Surface *AllocateAlignedPixels(size_t width, size_t height, SDL_PixelFormatEnum format, Uint32 bgcolor)
+ {
+-    const int alignment = Get_Alignement() - 1;
+-    const int bytes_per_pixel = SDL_BYTESPERPIXEL(format);
++    const size_t alignment = Get_Alignement() - 1;
++    const size_t bytes_per_pixel = SDL_BYTESPERPIXEL(format);
+     SDL_Surface *textbuf = NULL;
+-    Sint64 size;
++    size_t size;
++    size_t data_bytes;
+     void *pixels, *ptr;
+-    /* Worst case at the end of line pulling 'alignment' extra blank pixels */
+-    Sint64 pitch = ((Sint64)width + (Sint64)alignment) * bytes_per_pixel;
++    size_t pitch;
+ 
+-    pitch += alignment;
++    /* Worst case at the end of line pulling 'alignment' extra blank pixels */
++    if (width > SDL_MAX_SINT32 ||
++        height > SDL_MAX_SINT32 ||
++        SDL_size_add_overflow(width, alignment, &pitch) ||
++        SDL_size_mul_overflow(pitch, bytes_per_pixel, &pitch) ||
++        SDL_size_add_overflow(pitch, alignment, &pitch) ||
++        pitch > SDL_MAX_SINT32) {
++        return NULL;
++    }
+     pitch &= ~alignment;
+-    size = height * pitch + sizeof (void *) + alignment;
+-    if (size < 0 || size > SDL_MAX_SINT32) {
++
++    if (SDL_size_mul_overflow(height, pitch, &data_bytes) ||
++        SDL_size_add_overflow(data_bytes, sizeof (void *) + alignment, &size) ||
++        size > SDL_MAX_SINT32) {
+         /* Overflow... */
+         return NULL;
+     }
+ 
+-    ptr = SDL_malloc((size_t)size);
++    ptr = SDL_malloc(size);
+     if (ptr == NULL) {
+         return NULL;
+     }
+@@ -1404,7 +1444,7 @@ static SDL_Surface *AllocateAlignedPixels(int width, int height, SDL_PixelFormat
+     pixels = (void *)(((uintptr_t)ptr + sizeof(void *) + alignment) & ~alignment);
+     ((void **)pixels)[-1] = ptr;
+ 
+-    textbuf = SDL_CreateRGBSurfaceWithFormatFrom(pixels, width, height, 0, (int)pitch, format);
++    textbuf = SDL_CreateRGBSurfaceWithFormatFrom(pixels, (int)width, (int)height, 0, (int)pitch, format);
+     if (textbuf == NULL) {
+         SDL_free(ptr);
+         return NULL;
+@@ -1415,10 +1455,10 @@ static SDL_Surface *AllocateAlignedPixels(int width, int height, SDL_PixelFormat
+     textbuf->flags |= SDL_SIMD_ALIGNED;
+ 
+     if (bytes_per_pixel == 4) {
+-        SDL_memset4(pixels, bgcolor, (height * pitch) / 4);
++        SDL_memset4(pixels, bgcolor, data_bytes / 4);
+     }
+     else {
+-        SDL_memset(pixels, (bgcolor & 0xff), height * pitch);
++        SDL_memset(pixels, (bgcolor & 0xff), data_bytes);
+     }
+ 
+     return textbuf;
+
+
+commit db1b41ab8bde6723c24b866e466cad78c2fa0448
+Author:     Sylvain <sylvain.becker@gmail.com>
+AuthorDate: Sat Mar 19 20:40:28 2022 +0100
+Commit:     Sylvain <sylvain.becker@gmail.com>
+CommitDate: Sat Mar 19 20:40:28 2022 +0100
+
+    More integer overflow (see bug #187)
+    Make sure that 'width + alignment' doesn't overflow, otherwise
+    it could create a SDL_Surface of 'width' but with wrong 'pitch'
+---
+ SDL_ttf.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/SDL_ttf.c b/SDL_ttf.c
+index 1c19458..6a0956b 100644
+--- a/SDL_ttf.c
++++ b/SDL_ttf.c
+@@ -1257,7 +1257,7 @@ static SDL_Surface* Create_Surface_Solid(int width, int height, SDL_Color fg, Ui
+      */
+     void *pixels, *ptr;
+     /* Worse case at the end of line pulling 'alignment' extra blank pixels */
+-    Sint64 pitch = width + alignment;
++    Sint64 pitch = (Sint64)width + (Sint64)alignment;
+     pitch += alignment;
+     pitch &= ~alignment;
+     size = height * pitch + sizeof (void *) + alignment;
+@@ -1321,7 +1321,7 @@ static SDL_Surface* Create_Surface_Shaded(int width, int height, SDL_Color fg, S
+      */
+     void *pixels, *ptr;
+     /* Worse case at the end of line pulling 'alignment' extra blank pixels */
+-    Sint64 pitch = width + alignment;
++    Sint64 pitch = (Sint64)width + (Sint64)alignment;
+     pitch += alignment;
+     pitch &= ~alignment;
+     size = height * pitch + sizeof (void *) + alignment;
+@@ -1418,7 +1418,7 @@ static SDL_Surface *Create_Surface_Blended(int width, int height, SDL_Color fg,
+         Sint64 size;
+         void *pixels, *ptr;
+         /* Worse case at the end of line pulling 'alignment' extra blank pixels */
+-        Sint64 pitch = (width + alignment) * 4;
++        Sint64 pitch = ((Sint64)width + (Sint64)alignment) * 4;
+         pitch += alignment;
+         pitch &= ~alignment;
+         size = height * pitch + sizeof (void *) + alignment;
+
+
+commit 2d3aa186d31285924ec28558161926ead3da917d
+Author:     Sam Lantinga <slouken@libsdl.org>
+AuthorDate: Sat Sep 9 22:06:24 2017 -0700
+Commit:     Sam Lantinga <slouken@libsdl.org>
+CommitDate: Sat Sep 9 22:06:24 2017 -0700
+
+    Fixed buffer overflow with long font file names
+---
+ showfont.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/showfont.c b/showfont.c
+index a2fcff9..80eeded 100644
+--- a/showfont.c
++++ b/showfont.c
+@@ -218,7 +218,7 @@ int main(int argc, char *argv[])
+ 
+             if( glyph ) {
+                 char outname[64];
+-                sprintf( outname, "glyph-%d.bmp", i );
++                SDL_snprintf( outname, sizeof(outname), "glyph-%d.bmp", i );
+                 SDL_SaveBMP( glyph, outname );
+             }
+ 
+@@ -233,7 +233,7 @@ int main(int argc, char *argv[])
+     }
+ 
+     /* Show which font file we're looking at */
+-    sprintf(string, "Font file: %s", argv[0]);  /* possible overflow */
++    SDL_snprintf(string, sizeof(string), "Font file: %s", argv[0]);  /* possible overflow */
+     if ( rendersolid ) {
+         text = TTF_RenderText_Solid(font, string, *forecol);
+     } else {
+
+
+commit c2d57040f0d281449febb9bb80287e63bfb271fe
+Author:     Slobodan Predolac <spredolac@fb.com>
+AuthorDate: Fri Mar 27 10:02:59 2026 -0700
+Commit:     Slobodan Predolac <spredolac@fb.com>
+CommitDate: Wed Apr 1 23:15:19 2026 -0400
+
+    Fix out-of-bounds write in malloc_vsnprintf when size is 0
+    
+    When called with size==0, the else branch wrote to str[size-1] which
+    is str[(size_t)-1], a massive out-of-bounds write. Standard vsnprintf
+    allows size==0 to mean "compute length only, write nothing".
+    
+    Add unit test for the size==0 case.
+---
+ src/malloc_io.c       |  2 +-
+ test/unit/malloc_io.c | 20 +++++++++++++++++++-
+ 2 files changed, 20 insertions(+), 2 deletions(-)
+
+diff --git a/src/malloc_io.c b/src/malloc_io.c
+index 779cdc05..9716c668 100644
+--- a/src/malloc_io.c
++++ b/src/malloc_io.c
+@@ -692,7 +692,7 @@ malloc_vsnprintf(char *str, size_t size, const char *format, va_list ap) {
+ label_out:
+ 	if (i < size) {
+ 		str[i] = '\0';
+-	} else {
++	} else if (size != 0) {
+ 		str[size - 1] = '\0';
+ 	}
+ 
+diff --git a/test/unit/malloc_io.c b/test/unit/malloc_io.c
+index f7895945..ee744a78 100644
+--- a/test/unit/malloc_io.c
++++ b/test/unit/malloc_io.c
+@@ -252,8 +252,26 @@ TEST_BEGIN(test_malloc_snprintf) {
+ }
+ TEST_END
+ 
++TEST_BEGIN(test_malloc_snprintf_zero_size) {
++	char   buf[8];
++	size_t result;
++
++	/*
++	 * malloc_snprintf with size==0 should not write anything but should
++	 * return the length that would have been written.  A previous bug
++	 * caused an out-of-bounds write via str[size - 1] when size was 0.
++	 */
++	memset(buf, 'X', sizeof(buf));
++	result = malloc_snprintf(buf, 0, "%s", "hello");
++	expect_zu_eq(result, 5, "Expected length 5 for \"hello\"");
++	/* buf should be untouched. */
++	expect_c_eq(buf[0], 'X', "Buffer should not have been modified");
++}
++TEST_END
++
+ int
+ main(void) {
+ 	return test(test_malloc_strtoumax_no_endptr, test_malloc_strtoumax,
+-	    test_malloc_snprintf_truncated, test_malloc_snprintf);
++	    test_malloc_snprintf_truncated, test_malloc_snprintf,
++	    test_malloc_snprintf_zero_size);
+ }
+
+
+commit 2902099f4f25ec6378281fc1e94b989e851571d6
+Author:     aizu-m <aizumusheer2@gmail.com>
+AuthorDate: Thu Aug 6 21:05:49 2026 +0530
+Commit:     GitHub <noreply@github.com>
+CommitDate: Thu Aug 6 08:35:49 2026 -0700
+
+    Fix use-after-free resolving reference type names in wast-parser (#2805)
+    
+    drop the deferred reference-type resolutions a module field registered
+    before it failed to parse, otherwise ParseModuleFieldList dereferences
+    pointers into a field that was destroyed instead of appended.
+---
+ include/wabt/wast-parser.h                  |  1 +
+ src/wast-parser.cc                          | 25 +++++++++++++++++++
+ test/parse/bad-ref-type-in-failed-field.txt | 37 +++++++++++++++++++++++++++++
+ 3 files changed, 63 insertions(+)
+
+diff --git a/include/wabt/wast-parser.h b/include/wabt/wast-parser.h
+index 56e5081..e071c5c 100644
+--- a/include/wabt/wast-parser.h
++++ b/include/wabt/wast-parser.h
+@@ -206,6 +206,7 @@ class WastParser {
+                                         ReferenceVars*, Errors*);
+   Result ParseModuleFieldList(Module*);
+   Result ParseModuleField(Module*);
++  Result ParseModuleFieldImpl(Module*);
+   Result ParseDataModuleField(Module*);
+   Result ParseElemModuleField(Module*);
+   Result ParseTagModuleField(Module*);
+diff --git a/src/wast-parser.cc b/src/wast-parser.cc
+index 78b05ee..9272de3 100644
+--- a/src/wast-parser.cc
++++ b/src/wast-parser.cc
+@@ -1494,6 +1494,31 @@ Result WastParser::ParseModuleFieldList(Module* module) {
+ 
+ Result WastParser::ParseModuleField(Module* module) {
+   WABT_TRACE(ParseModuleField);
++  // A field is only appended to the module once it has parsed successfully; a
++  // field that fails to parse is destroyed instead, so the deferred reference
++  // type resolutions registered while parsing it would point into freed
++  // memory. Remember where the resolve lists ended and drop those entries
++  // again if the field fails.
++  size_t ref_types_size = resolve_ref_types_.size();
++  size_t type_vectors_size = resolve_type_vectors_.size();
++  size_t funcs_size = resolve_funcs_.size();
++
++  Result result = ParseModuleFieldImpl(module);
++
++  if (Failed(result)) {
++    resolve_ref_types_.erase(resolve_ref_types_.begin() + ref_types_size,
++                             resolve_ref_types_.end());
++    resolve_type_vectors_.erase(
++        resolve_type_vectors_.begin() + type_vectors_size,
++        resolve_type_vectors_.end());
++    resolve_funcs_.erase(resolve_funcs_.begin() + funcs_size,
++                         resolve_funcs_.end());
++  }
++
++  return result;
++}
++
++Result WastParser::ParseModuleFieldImpl(Module* module) {
+   switch (Peek(1)) {
+     case TokenType::Data:   return ParseDataModuleField(module);
+     case TokenType::Elem:   return ParseElemModuleField(module);
+diff --git a/test/parse/bad-ref-type-in-failed-field.txt b/test/parse/bad-ref-type-in-failed-field.txt
+new file mode 100644
+index 0000000..5e0c2ab
+--- /dev/null
++++ b/test/parse/bad-ref-type-in-failed-field.txt
+@@ -0,0 +1,37 @@
++;;; TOOL: wat2wasm
++;;; ARGS: --enable-function-references
++;;; ERROR: 1
++(module
++  (type $t (func))
++
++  ;; Each field below names a reference type, which defers its resolution to
++  ;; the end of the module, and then fails to parse.
++  (func (param (ref $t)) (foo))
++  (func (result (ref null $t)) (foo))
++  (func (local (ref $t)) (foo))
++  (table 0 (ref null $t) (foo))
++  (elem declare (ref null $t) (item ref.null $t) foo)
++  (import "a" "b" (func (param (ref $t)) foo))
++
++  (memory 1)
++)
++(;; STDERR ;;;
++out/test/parse/bad-ref-type-in-failed-field.txt:9:27: error: unexpected token "foo", expected an instr.
++  (func (param (ref $t)) (foo))
++                          ^^^
++out/test/parse/bad-ref-type-in-failed-field.txt:10:33: error: unexpected token "foo", expected an instr.
++  (func (result (ref null $t)) (foo))
++                                ^^^
++out/test/parse/bad-ref-type-in-failed-field.txt:11:27: error: unexpected token "foo", expected an instr.
++  (func (local (ref $t)) (foo))
++                          ^^^
++out/test/parse/bad-ref-type-in-failed-field.txt:12:27: error: unexpected token "foo", expected an instr.
++  (table 0 (ref null $t) (foo))
++                          ^^^
++out/test/parse/bad-ref-type-in-failed-field.txt:13:50: error: unexpected token foo, expected ).
++  (elem declare (ref null $t) (item ref.null $t) foo)
++                                                 ^^^
++out/test/parse/bad-ref-type-in-failed-field.txt:14:42: error: unexpected token foo, expected ).
++  (import "a" "b" (func (param (ref $t)) foo))
++                                         ^^^
++;;; STDERR ;;)
+
+
+commit 33328a02b9d4ef3d5c008009795a7b621f03cad0
+Author:     aizu-m <aizumusheer2@gmail.com>
+AuthorDate: Sat Jul 11 22:11:03 2026 +0530
+Commit:     GitHub <noreply@github.com>
+CommitDate: Sat Jul 11 09:41:03 2026 -0700
+
+    Fix out-of-bounds read in BinaryReaderLogging::WriteIndent (#2795)
+    
+    Found with ASan while feeding fuzz-style modules to `wasm-objdump
+    --debug`:
+    
+        ==ERROR: AddressSanitizer: global-buffer-overflow
+        READ of size 144 at 0x... thread T0
+    #5 wabt::BinaryReaderLogging::WriteIndent() binary-reader-logging.cc:75
+            #6 wabt::BinaryReaderLogging::BeginGenericCustomSection(...)
+        0x... is located 0 bytes after global variable
+          'WriteIndent()::s_indent' ... of size 143
+    
+    WriteIndent emits the indent from a fixed 142-space buffer in chunks.
+    The loop writes full blocks and shrinks `i`; the leftover write then
+    passed `indent_`, the whole width, rather than `i`. Once the indent
+    grows past the buffer that leftover write runs off the end.
+    `WatWriter::WriteIndent` uses the same loop but writes the leftover
+    count, so this was the odd one out.
+    
+    How the indent gets that big: it rises by two on every section Begin. A
+    custom `name` section whose sub-section size runs past the section end
+    fails after `BeginNamesSection`, and objdump reads with
+    `stop_on_first_error` and `fail_on_custom_section_error` both off, so
+    the matching End callbacks never run and the indent leaks a little per
+    bad section. Enough of them and it passes the buffer during the prepass
+    logging.
+    
+    Regression test added under test/binary-reader; it overruns without the
+    change and is clean with it.
+---
+ src/binary-reader-logging.cc |  2 +-
+ src/test-binary-reader.cc    | 39 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 40 insertions(+), 1 deletion(-)
+
+diff --git a/src/binary-reader-logging.cc b/src/binary-reader-logging.cc
+index 2a7b5b5..0d84610 100644
+--- a/src/binary-reader-logging.cc
++++ b/src/binary-reader-logging.cc
+@@ -72,7 +72,7 @@ void BinaryReaderLogging::WriteIndent() {
+     i -= s_indent_len;
+   }
+   if (i > 0) {
+-    stream_->WriteData(s_indent, indent_);
++    stream_->WriteData(s_indent, i);
+   }
+ }
+ 
+diff --git a/src/test-binary-reader.cc b/src/test-binary-reader.cc
+index 834cc85..b950d39 100644
+--- a/src/test-binary-reader.cc
++++ b/src/test-binary-reader.cc
+@@ -23,6 +23,7 @@
+ #include "wabt/ir.h"
+ #include "wabt/leb128.h"
+ #include "wabt/opcode.h"
++#include "wabt/stream.h"
+ 
+ using namespace wabt;
+ 
+@@ -183,6 +184,44 @@ TEST(BinaryReader, NameSectionLocalFunctionIndexOutOfBounds) {
+   EXPECT_EQ(Result::Error, result);
+ }
+ 
++TEST(BinaryReaderLogging, DeepIndentDoesNotOverflowBuffer) {
++  // With verbose logging on (e.g. `wasm-objdump --debug`) every section Begin
++  // callback bumps the log indent.  A custom "name" section whose sub-section
++  // size runs past the section end fails after BeginNamesSection, so with
++  // stop_on_first_error / fail_on_custom_section_error both disabled the reader
++  // continues and the matching End callbacks are skipped, leaking indent.  Once
++  // the indent passed the fixed 142-byte indent buffer, WriteIndent's remainder
++  // write used the whole indent count instead of the leftover, reading off the
++  // end of the buffer (ASan: global-buffer-overflow READ).
++  // TODO: Move this test upstream into the spec repo.
++
++  std::vector<uint8_t> data = {
++      0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00,  // magic + version
++  };
++  // One malformed "name" custom section whose sub-section size overflows the
++  // section; each one leaks four columns of indent.
++  const uint8_t section[] = {
++      0x00,                        // custom section
++      0x09,                        // section size = 9
++      0x04, 'n',  'a',  'm', 'e',  // section name "name"
++      0x01,                        // subsection: function names
++      0x80, 0x80, 0x04,  // subsection size 65536, extends past section
++  };
++  // 60 sections drives the indent well past the buffer.
++  for (int i = 0; i < 60; i++) {
++    data.insert(data.end(), std::begin(section), std::end(section));
++  }
++
++  MemoryStream log_stream;
++  BinaryReaderError reader;
++  ReadBinaryOptions options(Features{}, &log_stream, /*read_debug_names=*/true,
++                            /*stop_on_first_error=*/false,
++                            /*fail_on_custom_section_error=*/false);
++  // Just ensure the deep indent is written without overrunning the buffer.
++  Result result = ReadBinary(data, &reader, options);
++  (void)result;
++}
++
+ TEST(Opcode, DecodeInvalidOpcode) {
+   Opcode opcode = Opcode::FromCode(0xfd, 0x13f);
+   EXPECT_TRUE(opcode.IsInvalid());
+
+
+commit 2a8dc8be6575f75e51e41d7a3835ee0a4541d1f5
+Author:     aizu-m <aizumusheer2@gmail.com>
+AuthorDate: Mon Jul 13 21:36:58 2026 +0530
+Commit:     GitHub <noreply@github.com>
+CommitDate: Mon Jul 13 09:06:58 2026 -0700
+
+    Fix out-of-bounds write in MakeTypeBindingReverseMapping (#2796)
+    
+    ASan, release build, `wasm2wat` on a crafted module:
+    
+        ==…==ERROR: AddressSanitizer: heap-buffer-overflow
+          #0 wabt::MakeTypeBindingReverseMapping(...) ir.cc
+          #1 wabt::ApplyNames(wabt::Module*)
+          #2 ProgramMain
+        ... located 1535 bytes after 24-byte region
+    
+    Found while going over the name-section handlers. The local subsection
+    stores a (local index, name) pair per entry. `OnLocalNameLocalCount`
+    checks the entry count against the function's param+local count, but the
+    per-entry local index in `OnLocalName` is never range-checked before it
+    becomes a `Binding`. `MakeTypeBindingReverseMapping` sizes the reverse
+    map to that local count and writes each name at `binding.index`, guarded
+    only by an `assert`. A name whose index sits past the function's locals
+    writes off the end of the vector: a debug build trips the assert, a
+    release build corrupts the heap. Reached from an untrusted `.wasm`
+    through `wasm2wat` and `wasm2c` (both call `ApplyNames` and read debug
+    names by default), on an otherwise valid module.
+    
+    Skip entries that land outside the mapping. Valid modules only name real
+    locals, so their output does not change. The added test names local
+    index 5 of a one-param function; before the fix `wasm2wat` aborts, after
+    it prints the module with the stray name dropped.
+---
+ src/ir.cc                                    |  9 ++++++--
+ test/binary/bad-name-section-local-index.txt | 34 ++++++++++++++++++++++++++++
+ 2 files changed, 41 insertions(+), 2 deletions(-)
+
+diff --git a/src/ir.cc b/src/ir.cc
+index c6d2b0a..06af03e 100644
+--- a/src/ir.cc
++++ b/src/ir.cc
+@@ -605,8 +605,13 @@ void MakeTypeBindingReverseMapping(
+   out_reverse_mapping->clear();
+   out_reverse_mapping->resize(num_types);
+   for (const auto& [name, binding] : bindings) {
+-    assert(static_cast<size_t>(binding.index) < out_reverse_mapping->size());
+-    (*out_reverse_mapping)[binding.index] = name;
++    // A binding index can come straight from the name section's local
++    // subsection, which is not otherwise range-checked against the function's
++    // local count, so skip entries that fall outside the mapping instead of
++    // writing past it.
++    if (static_cast<size_t>(binding.index) < out_reverse_mapping->size()) {
++      (*out_reverse_mapping)[binding.index] = name;
++    }
+   }
+ }
+ 
+diff --git a/test/binary/bad-name-section-local-index.txt b/test/binary/bad-name-section-local-index.txt
+new file mode 100644
+index 0000000..51c2938
+--- /dev/null
++++ b/test/binary/bad-name-section-local-index.txt
+@@ -0,0 +1,34 @@
++;;; TOOL: run-gen-wasm
++;; The name section's local subsection can carry a local index that is out of
++;; range for the function it names. The reader accepts such an entry, so
++;; MakeTypeBindingReverseMapping used to write past the reverse-mapping vector
++;; (heap overflow in a release build, assert in a debug build). The out of range
++;; name is now dropped and wasm2wat prints the module unchanged.
++magic
++version
++section(TYPE) {
++  count[1]
++  function params[1] i32 results[0]
++}
++section(FUNCTION) {
++  count[1]
++  type[0]
++}
++section(CODE) {
++  count[1]
++  func { locals[0] }
++}
++section("name") {
++  section(NAME_LOCALS) {
++    func_count[1]
++    index[0]
++    local_count[1]
++    index[5]           ;; function has a single param (index 0), so 5 is invalid
++    str("BAD")
++  }
++}
++(;; STDOUT ;;;
++(module
++  (type (;0;) (func (param i32)))
++  (func (;0;) (type 0) (param i32)))
++;;; STDOUT ;;)
+
+
+commit 3baa26374aa356e766ce71bb4631918f5a87923b
+Author:     aizu-m <aizumusheer2@gmail.com>
+AuthorDate: Wed Jun 24 20:26:45 2026 +0530
+Commit:     GitHub <noreply@github.com>
+CommitDate: Wed Jun 24 07:56:45 2026 -0700
+
+    Avoid out-of-bounds section_starts_ read on invalid reloc index (#2777)
+    
+    UBSan, `wasm-objdump -x` on a crafted module:
+    
+    binary-reader-objdump.cc:69:12: runtime error: index
+    18446744073709551615 out of bounds for type 'const Offset[14]'
+    #0 BinaryReaderObjdumpBase::GetSectionStart binary-reader-objdump.cc:69
+            #1 BinaryReaderObjdump::OnReloc binary-reader-objdump.cc:2176
+    
+    The input is a `reloc.*` custom section whose section index points past
+    the last section. The base `OnRelocCount` spots that, sets
+    `reloc_section_` to `BinarySection::Invalid` (`~0`) and returns `Error`
+    to abort the section. The details-mode override dropped that result and
+    returned `Ok`, so `ReadRelocSection` carried on into `OnReloc`, where
+    `GetSectionStart(reloc_section_)` reads `section_starts_[(size_t)-1]`.
+    
+    `Result` is not `[[nodiscard]]`, so the dropped error built clean.
+    Propagating it with `CHECK_RESULT` rejects the bad index the same way
+    the other reader modes already do.
+    
+    `bad-relocs.txt` used a zero relocation count, so it never reached
+    `OnReloc`; gave it one entry so it covers the read.
+---
+ src/binary-reader-objdump.cc | 2 +-
+ test/binary/bad-relocs.txt   | 6 ++++--
+ 2 files changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/src/binary-reader-objdump.cc b/src/binary-reader-objdump.cc
+index b2ae365..6c7039a 100644
+--- a/src/binary-reader-objdump.cc
++++ b/src/binary-reader-objdump.cc
+@@ -2161,7 +2161,7 @@ Result BinaryReaderObjdump::OnDylinkNeeded(std::string_view so_name) {
+ }
+ 
+ Result BinaryReaderObjdump::OnRelocCount(Index count, Index section_index) {
+-  BinaryReaderObjdumpBase::OnRelocCount(count, section_index);
++  CHECK_RESULT(BinaryReaderObjdumpBase::OnRelocCount(count, section_index));
+   PrintDetails("  - relocations for section: %d (" PRIstringview ") [%d]\n",
+                section_index,
+                WABT_PRINTF_STRING_VIEW_ARG(GetSectionName(section_index)),
+diff --git a/test/binary/bad-relocs.txt b/test/binary/bad-relocs.txt
+index 6240ced..2ca701a 100644
+--- a/test/binary/bad-relocs.txt
++++ b/test/binary/bad-relocs.txt
+@@ -4,7 +4,10 @@ magic
+ version
+ section("reloc.BAD") {
+   reloc_section[99]
+-  reloc_count[0]
++  reloc_count[1]
++  reloc_type[0]  ;; R_WASM_FUNCTION_INDEX_LEB
++  offset[0]
++  index[0]
+ }
+ (;; STDERR ;;;
+ invalid relocation section index: 99
+@@ -20,7 +23,6 @@ Section Details:
+ 
+ Custom:
+  - name: "reloc.BAD"
+-  - relocations for section: 99 () [0]
+ 
+ Code Disassembly:
+ 
+
+
+commit f42ead6ca363617f01dcf7d36a9008f35b872adb
+Author:     aizu-m <aizumusheer2@gmail.com>
+AuthorDate: Thu Jun 18 23:11:03 2026 +0530
+Commit:     GitHub <noreply@github.com>
+CommitDate: Thu Jun 18 17:41:03 2026 +0000
+
+    Avoid string_view underflow in ParseCodeMetadataAnnotation (#2761)
+    
+    ASAN, `wat2wasm --enable-annotations` on a `(@custom ...)` sat inside a
+    function body:
+    
+        ERROR: AddressSanitizer: heap-buffer-overflow READ of size 8
+          #5 std::__string_view_hash::operator()(std::string_view)
+          #9 wabt::BinaryWriter::WriteExpr() binary-writer.cc:1189
+          #11 wabt::BinaryWriter::WriteFunc() binary-writer.cc:1229
+    
+    `ParseCodeMetadataAnnotation` strips the `metadata.code.` prefix with
+    `remove_prefix(14)` and assumes it is always there. `ParseInstrList`
+    hands it every `(@...)` annotation in an instruction list, and `Peek`
+    admits the bare `(@custom ...)` token because that spelling is
+    meaningful at module scope. On the 6-byte `custom` text
+    `remove_prefix(14)` underflows the view length to ~2^64 and walks the
+    data pointer past the token. The `CodeMetadataExpr` then keeps a name
+    whose pointer and size are both rubbish. Nothing trips until the binary
+    writer hashes that name as a map key, which is where ASAN fires.
+    
+    The binary reader already guards the matching strip with
+    `find("metadata.code.") == 0` in binary-reader.cc; the parser never got
+    it. Reject annotations without the prefix.
+    
+    Repro:
+    
+        (module
+          (func
+            (@custom "x")))
+    
+    Turned up fuzzing wat2wasm with annotations enabled.
+---
+ src/wast-parser.cc                      | 24 ++++++++++++++++++++++++
+ test/dump/code-metadata-skip-custom.txt | 30 ++++++++++++++++++++++++++++++
+ 2 files changed, 54 insertions(+)
+
+diff --git a/src/wast-parser.cc b/src/wast-parser.cc
+index 479ab1f..5720cae 100644
+--- a/src/wast-parser.cc
++++ b/src/wast-parser.cc
+@@ -2311,6 +2311,30 @@ Result WastParser::ParseCodeMetadataAnnotation(ExprList* exprs) {
+   WABT_TRACE(ParseCodeMetadataAnnotation);
+   Token tk = Consume();
+   std::string_view name = tk.text();
++  if (name.find("metadata.code.") != 0) {
++    // Not a code metadata annotation. This can be reached when Peek admits a
++    // (@custom ...) annotation (only meaningful at module scope) into an
++    // instruction list. Discard it like any other unrecognised annotation
++    // rather than stripping a prefix that isn't there.
++    int indent = 1;
++    while (indent > 0) {
++      switch (Peek()) {
++        case TokenType::Lpar:
++        case TokenType::LparAnn:
++          indent++;
++          break;
++        case TokenType::Rpar:
++          indent--;
++          break;
++        case TokenType::Eof:
++          return ErrorExpected({"a close paren"});
++        default:
++          break;
++      }
++      Consume();
++    }
++    return Result::Ok;
++  }
+   name.remove_prefix(sizeof("metadata.code.") - 1);
+   std::string data_text;
+   CHECK_RESULT(ParseQuotedText(&data_text, false));
+diff --git a/test/dump/code-metadata-skip-custom.txt b/test/dump/code-metadata-skip-custom.txt
+new file mode 100644
+index 0000000..098b7a2
+--- /dev/null
++++ b/test/dump/code-metadata-skip-custom.txt
+@@ -0,0 +1,30 @@
++;;; TOOL: run-objdump
++;;; ARGS0: --enable-annotations --enable-code-metadata
++;;; ARGS1: --headers
++;; A (@custom ...) annotation is only meaningful at module scope. When one
++;; appears in an instruction list it reaches ParseCodeMetadataAnnotation; it
++;; should be skipped like any other unrecognised annotation, while a real
++;; metadata.code annotation in the same body is still emitted.
++(module
++  (func $f (result i32)
++    (@custom "x")
++    (@metadata.code.test "aa") i32.const 1
++    return))
++(;; STDOUT ;;;
++
++code-metadata-skip-custom.wasm:	file format wasm 0x1
++
++Sections:
++
++     Type start=0x0000000a end=0x0000000f (size=0x00000005) count: 1
++ Function start=0x00000011 end=0x00000013 (size=0x00000002) count: 1
++   Custom start=0x00000015 end=0x0000002f (size=0x0000001a) "metadata.code.test"
++     Code start=0x00000031 end=0x00000038 (size=0x00000007) count: 1
++
++Code Disassembly:
++
++000033 func[0]:
++ 000034: 41 01                      | i32.const 1
++ 000036: 0f                         | return
++ 000037: 0b                         | end
++;;; STDOUT ;;)
+
+
+commit 6ca912cf16345af74cb97506a8ceadfa54e428f4
+Author:     Yi Liu <yi@quantstamp.com>
+AuthorDate: Sat Feb 14 00:52:56 2026 +0800
+Commit:     GitHub <noreply@github.com>
+CommitDate: Fri Feb 13 08:52:56 2026 -0800
+
+    Fix integer overflow in section and subsection size checks (#2694)
+---
+ src/binary-reader.cc      | 18 ++++++++++--------
+ src/test-binary-reader.cc | 45 +++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 55 insertions(+), 8 deletions(-)
+
+diff --git a/src/binary-reader.cc b/src/binary-reader.cc
+index d480c68..3119859 100644
+--- a/src/binary-reader.cc
++++ b/src/binary-reader.cc
+@@ -417,7 +417,7 @@ Result BinaryReader::ReadStr(std::string_view* out_str, const char* desc) {
+   uint32_t str_len = 0;
+   CHECK_RESULT(ReadU32Leb128(&str_len, "string length"));
+ 
+-  ERROR_UNLESS(state_.offset + str_len <= read_end_,
++  ERROR_UNLESS(str_len <= read_end_ - state_.offset,
+                "unable to read string: %s", desc);
+ 
+   *out_str = std::string_view(
+@@ -442,7 +442,7 @@ Result BinaryReader::ReadBytes(const void** out_data,
+ Result BinaryReader::ReadBytesWithSize(const void** out_data,
+                                        Offset size,
+                                        const char* desc) {
+-  ERROR_UNLESS(state_.offset + size <= read_end_, "unable to read data: %s",
++  ERROR_UNLESS(size <= read_end_ - state_.offset, "unable to read data: %s",
+                desc);
+ 
+   *out_data = static_cast<const uint8_t*>(state_.data) + state_.offset;
+@@ -2033,9 +2033,9 @@ Result BinaryReader::ReadNameSection(Offset section_size) {
+     }
+     previous_subsection_type = name_type;
+     CHECK_RESULT(ReadOffset(&subsection_size, "subsection size"));
+-    size_t subsection_end = state_.offset + subsection_size;
+-    ERROR_UNLESS(subsection_end <= read_end_,
++    ERROR_UNLESS(subsection_size <= read_end_ - state_.offset,
+                  "invalid sub-section size: extends past end");
++    size_t subsection_end = state_.offset + subsection_size;
+     ReadEndRestoreGuard guard(this);
+     read_end_ = subsection_end;
+ 
+@@ -2224,9 +2224,9 @@ Result BinaryReader::ReadDylink0Section(Offset section_size) {
+     Offset subsection_size;
+     CHECK_RESULT(ReadU32Leb128(&dylink_type, "type"));
+     CHECK_RESULT(ReadOffset(&subsection_size, "subsection size"));
+-    size_t subsection_end = state_.offset + subsection_size;
+-    ERROR_UNLESS(subsection_end <= read_end_,
++    ERROR_UNLESS(subsection_size <= read_end_ - state_.offset,
+                  "invalid sub-section size: extends past end");
++    size_t subsection_end = state_.offset + subsection_size;
+     ReadEndRestoreGuard guard(this);
+     read_end_ = subsection_end;
+ 
+@@ -2356,9 +2356,9 @@ Result BinaryReader::ReadLinkingSection(Offset section_size) {
+     Offset subsection_size;
+     CHECK_RESULT(ReadU32Leb128(&linking_type, "type"));
+     CHECK_RESULT(ReadOffset(&subsection_size, "subsection size"));
+-    size_t subsection_end = state_.offset + subsection_size;
+-    ERROR_UNLESS(subsection_end <= read_end_,
++    ERROR_UNLESS(subsection_size <= read_end_ - state_.offset,
+                  "invalid sub-section size: extends past end");
++    size_t subsection_end = state_.offset + subsection_size;
+     ReadEndRestoreGuard guard(this);
+     read_end_ = subsection_end;
+ 
+@@ -3107,6 +3107,8 @@ Result BinaryReader::ReadSections(const ReadSectionsOptions& options) {
+     Offset section_size;
+     CHECK_RESULT(ReadU8(&section_code, "section code"));
+     CHECK_RESULT(ReadOffset(&section_size, "section size"));
++    ERROR_UNLESS(section_size <= state_.size - state_.offset,
++                 "invalid section size: extends past end");
+     ReadEndRestoreGuard guard(this);
+     read_end_ = state_.offset + section_size;
+     if (section_code >= kBinarySectionCount) {
+diff --git a/src/test-binary-reader.cc b/src/test-binary-reader.cc
+index ddc9f63..e29e4b7 100644
+--- a/src/test-binary-reader.cc
++++ b/src/test-binary-reader.cc
+@@ -99,3 +99,48 @@ TEST(BinaryReader, InvalidFunctionBodySize) {
+             reader.first_error.message.find("invalid function body size"))
+       << "Got: " << reader.first_error.message;
+ }
++
++TEST(BinaryReader, OversizedSectionSize) {
++  // A module whose section size extends past the end of the data.  The
++  // subtraction-based overflow check must reject this before computing
++  // read_end_ = offset + section_size, which would overflow on platforms
++  // where size_t is 32-bit.
++  // TODO: Move this test upstream into the spec repo.
++
++  uint8_t data[] = {
++      0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00,  // magic + version
++      0x01,                                            // section code: Type
++      0x80, 0x80, 0x80, 0x80, 0x08,  // section size: 0x80000000 (LEB128)
++  };
++
++  BinaryReaderError reader;
++  ReadBinaryOptions options;
++  Result result = ReadBinary(data, sizeof(data), &reader, options);
++  EXPECT_EQ(Result::Error, result);
++  EXPECT_NE(std::string::npos,
++            reader.first_error.message.find("invalid section size"))
++      << "Got: " << reader.first_error.message;
++}
++
++TEST(BinaryReader, OversizedSubsectionSize) {
++  // A module with a name section containing a subsection whose size extends
++  // past the section boundary.
++  // TODO: Move this test upstream into the spec repo.
++
++  uint8_t data[] = {
++      0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00,  // magic + version
++      // Custom section (name section)
++      0x00,  // section code: custom
++      0x09,  // section size: 9 bytes
++      0x04,  // name length
++      'n', 'a', 'm', 'e',
++      0x01,              // subsection type: function names
++      0x80, 0x80, 0x04,  // subsection size: 65536 (LEB128), exceeds section
++  };
++
++  BinaryReaderError reader;
++  ReadBinaryOptions options;
++  Result result = ReadBinary(data, sizeof(data), &reader, options);
++  // Custom section errors are not fatal by default, but ensure no crash.
++  (void)result;
++}

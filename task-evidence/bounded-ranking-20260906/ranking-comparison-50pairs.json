@@ -1,0 +1,2755 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-09-06T12:42:59.958Z",
+  "inputMeta": {
+    "inputSchemaVersion": 2,
+    "isLegacySchema": false,
+    "labelGranularity": "function-level-proxy",
+    "caveat": "Function-level proxy labels only; does not establish alert-location correctness"
+  },
+  "accounting": {
+    "totalAlertsInFile": 160,
+    "excludedNonUnresolved": 6,
+    "unresolvedPopulation": 154,
+    "usableLabeled": 154,
+    "positives": 77,
+    "negatives": 77
+  },
+  "randomBaselineExpectedPrecision": 0.5,
+  "ladderTies": {
+    "groupCount": 8,
+    "totalTiedAlerts": 154
+  },
+  "counterfactualTies": {
+    "groupCount": 7,
+    "totalTiedAlerts": 154
+  },
+  "subgroups": {
+    "byProject": {
+      "gpac": {
+        "total": 110,
+        "positives": 54
+      },
+      "ImageMagick": {
+        "total": 4,
+        "positives": 2
+      },
+      "uWebSockets": {
+        "total": 4,
+        "positives": 2
+      },
+      "squid": {
+        "total": 32,
+        "positives": 17
+      },
+      "postgres": {
+        "total": 4,
+        "positives": 2
+      }
+    },
+    "byEngine": {
+      "semgrep": {
+        "total": 154,
+        "positives": 77
+      }
+    }
+  },
+  "kEvaluations": [
+    {
+      "k": 5,
+      "inspected": 5,
+      "ladder": {
+        "hits": 0,
+        "precision": 0,
+        "recall": 0
+      },
+      "counterfactualPriority": {
+        "hits": 0,
+        "precision": 0,
+        "recall": 0
+      },
+      "delta": {
+        "precisionDelta": 0,
+        "recallDelta": 0
+      }
+    },
+    {
+      "k": 10,
+      "inspected": 10,
+      "ladder": {
+        "hits": 0,
+        "precision": 0,
+        "recall": 0
+      },
+      "counterfactualPriority": {
+        "hits": 0,
+        "precision": 0,
+        "recall": 0
+      },
+      "delta": {
+        "precisionDelta": 0,
+        "recallDelta": 0
+      }
+    },
+    {
+      "k": 20,
+      "inspected": 20,
+      "ladder": {
+        "hits": 10,
+        "precision": 0.5,
+        "recall": 0.12987012987012986
+      },
+      "counterfactualPriority": {
+        "hits": 10,
+        "precision": 0.5,
+        "recall": 0.12987012987012986
+      },
+      "delta": {
+        "precisionDelta": 0,
+        "recallDelta": 0
+      }
+    },
+    {
+      "k": 50,
+      "inspected": 50,
+      "ladder": {
+        "hits": 22,
+        "precision": 0.44,
+        "recall": 0.2857142857142857
+      },
+      "counterfactualPriority": {
+        "hits": 12,
+        "precision": 0.24,
+        "recall": 0.15584415584415584
+      },
+      "delta": {
+        "precisionDelta": 0.2,
+        "recallDelta": 0.12987012987012986
+      }
+    }
+  ],
+  "auditOrder": {
+    "ladderOrderAlertIds": [
+      {
+        "alertId": "patched_85:rules.cwe-787-direct-indexed-write@18",
+        "label": "patched",
+        "rankKey": [
+          0,
+          3,
+          4,
+          2,
+          0.5148728,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_85:rules.cwe-787-direct-indexed-write@24",
+        "label": "patched",
+        "rankKey": [
+          0,
+          3,
+          4,
+          2,
+          0.5148728,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_85:rules.cwe-787-direct-indexed-write@30",
+        "label": "patched",
+        "rankKey": [
+          0,
+          3,
+          4,
+          2,
+          0.5148728,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_85:rules.cwe-787-direct-indexed-write@33",
+        "label": "patched",
+        "rankKey": [
+          0,
+          3,
+          4,
+          2,
+          0.5148728,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_85:rules.cwe-787-direct-indexed-write@39",
+        "label": "patched",
+        "rankKey": [
+          0,
+          3,
+          4,
+          2,
+          0.5148728,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_85:rules.cwe-787-direct-indexed-write@42",
+        "label": "patched",
+        "rankKey": [
+          0,
+          3,
+          4,
+          2,
+          0.5148728,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_85:rules.cwe-787-direct-indexed-write@45",
+        "label": "patched",
+        "rankKey": [
+          0,
+          3,
+          4,
+          2,
+          0.5148728,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_85:rules.cwe-787-direct-indexed-write@53",
+        "label": "patched",
+        "rankKey": [
+          0,
+          3,
+          4,
+          2,
+          0.5148728,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_85:rules.cwe-787-direct-indexed-write@56",
+        "label": "patched",
+        "rankKey": [
+          0,
+          3,
+          4,
+          2,
+          0.5148728,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_85:rules.cwe-787-direct-indexed-write@79",
+        "label": "patched",
+        "rankKey": [
+          0,
+          3,
+          4,
+          2,
+          0.5148728,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_84:rules.cwe-787-direct-indexed-write@18",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          3,
+          4,
+          2,
+          0.5148728,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_84:rules.cwe-787-direct-indexed-write@24",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          3,
+          4,
+          2,
+          0.5148728,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_84:rules.cwe-787-direct-indexed-write@30",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          3,
+          4,
+          2,
+          0.5148728,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_84:rules.cwe-787-direct-indexed-write@33",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          3,
+          4,
+          2,
+          0.5148728,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_84:rules.cwe-787-direct-indexed-write@39",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          3,
+          4,
+          2,
+          0.5148728,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_84:rules.cwe-787-direct-indexed-write@42",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          3,
+          4,
+          2,
+          0.5148728,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_84:rules.cwe-787-direct-indexed-write@45",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          3,
+          4,
+          2,
+          0.5148728,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_84:rules.cwe-787-direct-indexed-write@53",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          3,
+          4,
+          2,
+          0.5148728,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_84:rules.cwe-787-direct-indexed-write@56",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          3,
+          4,
+          2,
+          0.5148728,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_84:rules.cwe-787-direct-indexed-write@79",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          3,
+          4,
+          2,
+          0.5148728,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_37:rules.cwe-119-memcpy-no-bounds@72",
+        "label": "patched",
+        "rankKey": [
+          0,
+          3,
+          2,
+          2,
+          0.743728,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_59:rules.cwe-119-memcpy-no-bounds@13",
+        "label": "patched",
+        "rankKey": [
+          0,
+          3,
+          2,
+          2,
+          0.743728,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_59:rules.cwe-119-memcpy-no-bounds@37",
+        "label": "patched",
+        "rankKey": [
+          0,
+          3,
+          2,
+          2,
+          0.743728,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_59:rules.cwe-119-memcpy-no-bounds@40",
+        "label": "patched",
+        "rankKey": [
+          0,
+          3,
+          2,
+          2,
+          0.743728,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_59:rules.cwe-119-memcpy-no-bounds@160",
+        "label": "patched",
+        "rankKey": [
+          0,
+          3,
+          2,
+          2,
+          0.743728,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-119-memcpy-no-bounds@72",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          3,
+          2,
+          2,
+          0.743728,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_58:rules.cwe-119-memcpy-no-bounds@13",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          3,
+          2,
+          2,
+          0.743728,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_58:rules.cwe-119-memcpy-no-bounds@37",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          3,
+          2,
+          2,
+          0.743728,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_58:rules.cwe-119-memcpy-no-bounds@40",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          3,
+          2,
+          2,
+          0.743728,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_58:rules.cwe-119-memcpy-no-bounds@159",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          3,
+          2,
+          2,
+          0.743728,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_37:rules.cwe-125-memcpy-src-unbounded@72",
+        "label": "patched",
+        "rankKey": [
+          0,
+          3,
+          1,
+          1,
+          0.743728,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_59:rules.cwe-125-memcpy-src-unbounded@13",
+        "label": "patched",
+        "rankKey": [
+          0,
+          3,
+          1,
+          1,
+          0.743728,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_59:rules.cwe-125-memcpy-src-unbounded@37",
+        "label": "patched",
+        "rankKey": [
+          0,
+          3,
+          1,
+          1,
+          0.743728,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_59:rules.cwe-125-memcpy-src-unbounded@40",
+        "label": "patched",
+        "rankKey": [
+          0,
+          3,
+          1,
+          1,
+          0.743728,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_59:rules.cwe-125-memcpy-src-unbounded@160",
+        "label": "patched",
+        "rankKey": [
+          0,
+          3,
+          1,
+          1,
+          0.743728,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-125-memcpy-src-unbounded@72",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          3,
+          1,
+          1,
+          0.743728,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_58:rules.cwe-125-memcpy-src-unbounded@13",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          3,
+          1,
+          1,
+          0.743728,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_58:rules.cwe-125-memcpy-src-unbounded@37",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          3,
+          1,
+          1,
+          0.743728,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_58:rules.cwe-125-memcpy-src-unbounded@40",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          3,
+          1,
+          1,
+          0.743728,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_58:rules.cwe-125-memcpy-src-unbounded@159",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          3,
+          1,
+          1,
+          0.743728,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_79:rules.cwe-787-unbounded-indexed-write-increment@30",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.57,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_79:rules.cwe-787-unbounded-indexed-write-increment@59",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.57,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_78:rules.cwe-787-unbounded-indexed-write-increment@29",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.57,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_78:rules.cwe-787-unbounded-indexed-write-increment@53",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.57,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_37:rules.cwe-119-memcpy-no-bounds@129",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_37:rules.cwe-125-memcpy-src-unbounded@129",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_37:rules.cwe-119-memcpy-no-bounds@139",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_37:rules.cwe-125-memcpy-src-unbounded@139",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_37:rules.cwe-119-memcpy-no-bounds@151",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_37:rules.cwe-125-memcpy-src-unbounded@151",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_37:rules.cwe-119-memcpy-no-bounds@206",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_37:rules.cwe-125-memcpy-src-unbounded@206",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_37:rules.cwe-119-memcpy-no-bounds@217",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_37:rules.cwe-125-memcpy-src-unbounded@217",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_37:rules.cwe-119-memcpy-no-bounds@256",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_37:rules.cwe-125-memcpy-src-unbounded@256",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_37:rules.cwe-119-memcpy-no-bounds@262",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_37:rules.cwe-125-memcpy-src-unbounded@262",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_37:rules.cwe-119-memcpy-no-bounds@275",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_37:rules.cwe-125-memcpy-src-unbounded@275",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_37:rules.cwe-119-memcpy-no-bounds@308",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_37:rules.cwe-125-memcpy-src-unbounded@308",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_37:rules.cwe-119-memcpy-no-bounds@352",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_37:rules.cwe-125-memcpy-src-unbounded@352",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_37:rules.cwe-119-memcpy-no-bounds@492",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_37:rules.cwe-125-memcpy-src-unbounded@492",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_37:rules.cwe-119-memcpy-no-bounds@498",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_37:rules.cwe-125-memcpy-src-unbounded@498",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_37:rules.cwe-119-memcpy-no-bounds@501",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_37:rules.cwe-125-memcpy-src-unbounded@501",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_37:rules.cwe-119-memcpy-no-bounds@530",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_37:rules.cwe-125-memcpy-src-unbounded@530",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_65:rules.cwe-416-use-after-release-helper-member@196",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_83:rules.cwe-119-memcpy-no-bounds@84",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_83:rules.cwe-125-memcpy-src-unbounded@84",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_83:rules.cwe-119-memcpy-no-bounds@90",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_83:rules.cwe-125-memcpy-src-unbounded@90",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_83:rules.cwe-119-memcpy-no-bounds@91",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_83:rules.cwe-125-memcpy-src-unbounded@91",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_83:rules.cwe-119-memcpy-no-bounds@95",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_83:rules.cwe-125-memcpy-src-unbounded@95",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_83:rules.cwe-787-pointer-increment-write@136",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_83:rules.cwe-787-pointer-increment-write@141",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_83:rules.cwe-787-pointer-increment-write@146",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_85:rules.cwe-120-strcpy-unsafe@57",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_85:rules.cwe-120-strcpy-unsafe@80",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-119-memcpy-no-bounds@129",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-125-memcpy-src-unbounded@129",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-119-memcpy-no-bounds@139",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-125-memcpy-src-unbounded@139",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-119-memcpy-no-bounds@151",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-125-memcpy-src-unbounded@151",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-119-memcpy-no-bounds@206",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-125-memcpy-src-unbounded@206",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-119-memcpy-no-bounds@217",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-125-memcpy-src-unbounded@217",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-119-memcpy-no-bounds@256",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-125-memcpy-src-unbounded@256",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-119-memcpy-no-bounds@262",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-125-memcpy-src-unbounded@262",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-119-memcpy-no-bounds@302",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-125-memcpy-src-unbounded@302",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-119-memcpy-no-bounds@346",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-125-memcpy-src-unbounded@346",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-119-memcpy-no-bounds@486",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-125-memcpy-src-unbounded@486",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-119-memcpy-no-bounds@492",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-125-memcpy-src-unbounded@492",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-119-memcpy-no-bounds@495",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-125-memcpy-src-unbounded@495",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-119-memcpy-no-bounds@524",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-125-memcpy-src-unbounded@524",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_64:rules.cwe-416-use-after-release-helper-member@196",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_82:rules.cwe-119-memcpy-no-bounds@86",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_82:rules.cwe-125-memcpy-src-unbounded@86",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_82:rules.cwe-119-memcpy-no-bounds@92",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_82:rules.cwe-125-memcpy-src-unbounded@92",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_82:rules.cwe-119-memcpy-no-bounds@93",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_82:rules.cwe-125-memcpy-src-unbounded@93",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_82:rules.cwe-119-memcpy-no-bounds@97",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_82:rules.cwe-125-memcpy-src-unbounded@97",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_82:rules.cwe-787-pointer-increment-write@138",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_82:rules.cwe-787-pointer-increment-write@143",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_82:rules.cwe-787-pointer-increment-write@148",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_84:rules.cwe-120-strcpy-unsafe@57",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_84:rules.cwe-120-strcpy-unsafe@80",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.526,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_65:rules.cwe-787-pointer-increment-write@115",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.49,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_97:rules.cwe-119-memcpy-no-bounds@281",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.49,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_97:rules.cwe-125-memcpy-src-unbounded@281",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.49,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_64:rules.cwe-787-pointer-increment-write@115",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.49,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_96:rules.cwe-119-memcpy-no-bounds@281",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.49,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_96:rules.cwe-125-memcpy-src-unbounded@281",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.49,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_37:rules.cwe-191-length-subtraction-as-size@139",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.466,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_37:rules.cwe-191-length-subtraction-as-size@308",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.466,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_37:rules.cwe-191-length-subtraction-as-size@352",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.466,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-191-length-subtraction-as-size@139",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.466,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-191-length-subtraction-as-size@302",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.466,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-191-length-subtraction-as-size@346",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.466,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_37:rules.cwe-125-memmove-unbounded@301",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.34190000000000004,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_37:rules.cwe-125-memmove-unbounded@345",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.34190000000000004,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_83:rules.cwe-787-memset-overflow@16",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.34190000000000004,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_83:rules.cwe-787-memset-overflow@105",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.34190000000000004,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_83:rules.cwe-787-memset-overflow@251",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.34190000000000004,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_83:rules.cwe-787-memset-overflow@255",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.34190000000000004,
+          1
+        ]
+      },
+      {
+        "alertId": "patched_85:rules.cwe-787-memset-overflow@8",
+        "label": "patched",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.34190000000000004,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-125-memmove-unbounded@295",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.34190000000000004,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-125-memmove-unbounded@339",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.34190000000000004,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_82:rules.cwe-787-memset-overflow@17",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.34190000000000004,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_82:rules.cwe-787-memset-overflow@18",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.34190000000000004,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_82:rules.cwe-787-memset-overflow@107",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.34190000000000004,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_82:rules.cwe-787-memset-overflow@224",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.34190000000000004,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_82:rules.cwe-787-memset-overflow@256",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.34190000000000004,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_82:rules.cwe-787-memset-overflow@260",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.34190000000000004,
+          1
+        ]
+      },
+      {
+        "alertId": "vulnerable_84:rules.cwe-787-memset-overflow@8",
+        "label": "vulnerable",
+        "rankKey": [
+          0,
+          2,
+          1,
+          1,
+          0.34190000000000004,
+          1
+        ]
+      }
+    ],
+    "counterfactualOrderAlertIds": [
+      {
+        "alertId": "patched_37:rules.cwe-119-memcpy-no-bounds@72",
+        "label": "patched",
+        "priorityScore": 0.743728
+      },
+      {
+        "alertId": "patched_37:rules.cwe-125-memcpy-src-unbounded@72",
+        "label": "patched",
+        "priorityScore": 0.743728
+      },
+      {
+        "alertId": "patched_59:rules.cwe-119-memcpy-no-bounds@13",
+        "label": "patched",
+        "priorityScore": 0.743728
+      },
+      {
+        "alertId": "patched_59:rules.cwe-125-memcpy-src-unbounded@13",
+        "label": "patched",
+        "priorityScore": 0.743728
+      },
+      {
+        "alertId": "patched_59:rules.cwe-119-memcpy-no-bounds@37",
+        "label": "patched",
+        "priorityScore": 0.743728
+      },
+      {
+        "alertId": "patched_59:rules.cwe-125-memcpy-src-unbounded@37",
+        "label": "patched",
+        "priorityScore": 0.743728
+      },
+      {
+        "alertId": "patched_59:rules.cwe-119-memcpy-no-bounds@40",
+        "label": "patched",
+        "priorityScore": 0.743728
+      },
+      {
+        "alertId": "patched_59:rules.cwe-125-memcpy-src-unbounded@40",
+        "label": "patched",
+        "priorityScore": 0.743728
+      },
+      {
+        "alertId": "patched_59:rules.cwe-119-memcpy-no-bounds@160",
+        "label": "patched",
+        "priorityScore": 0.743728
+      },
+      {
+        "alertId": "patched_59:rules.cwe-125-memcpy-src-unbounded@160",
+        "label": "patched",
+        "priorityScore": 0.743728
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-119-memcpy-no-bounds@72",
+        "label": "vulnerable",
+        "priorityScore": 0.743728
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-125-memcpy-src-unbounded@72",
+        "label": "vulnerable",
+        "priorityScore": 0.743728
+      },
+      {
+        "alertId": "vulnerable_58:rules.cwe-119-memcpy-no-bounds@13",
+        "label": "vulnerable",
+        "priorityScore": 0.743728
+      },
+      {
+        "alertId": "vulnerable_58:rules.cwe-125-memcpy-src-unbounded@13",
+        "label": "vulnerable",
+        "priorityScore": 0.743728
+      },
+      {
+        "alertId": "vulnerable_58:rules.cwe-119-memcpy-no-bounds@37",
+        "label": "vulnerable",
+        "priorityScore": 0.743728
+      },
+      {
+        "alertId": "vulnerable_58:rules.cwe-125-memcpy-src-unbounded@37",
+        "label": "vulnerable",
+        "priorityScore": 0.743728
+      },
+      {
+        "alertId": "vulnerable_58:rules.cwe-119-memcpy-no-bounds@40",
+        "label": "vulnerable",
+        "priorityScore": 0.743728
+      },
+      {
+        "alertId": "vulnerable_58:rules.cwe-125-memcpy-src-unbounded@40",
+        "label": "vulnerable",
+        "priorityScore": 0.743728
+      },
+      {
+        "alertId": "vulnerable_58:rules.cwe-119-memcpy-no-bounds@159",
+        "label": "vulnerable",
+        "priorityScore": 0.743728
+      },
+      {
+        "alertId": "vulnerable_58:rules.cwe-125-memcpy-src-unbounded@159",
+        "label": "vulnerable",
+        "priorityScore": 0.743728
+      },
+      {
+        "alertId": "patched_79:rules.cwe-787-unbounded-indexed-write-increment@30",
+        "label": "patched",
+        "priorityScore": 0.57
+      },
+      {
+        "alertId": "patched_79:rules.cwe-787-unbounded-indexed-write-increment@59",
+        "label": "patched",
+        "priorityScore": 0.57
+      },
+      {
+        "alertId": "vulnerable_78:rules.cwe-787-unbounded-indexed-write-increment@29",
+        "label": "vulnerable",
+        "priorityScore": 0.57
+      },
+      {
+        "alertId": "vulnerable_78:rules.cwe-787-unbounded-indexed-write-increment@53",
+        "label": "vulnerable",
+        "priorityScore": 0.57
+      },
+      {
+        "alertId": "patched_37:rules.cwe-119-memcpy-no-bounds@129",
+        "label": "patched",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "patched_37:rules.cwe-125-memcpy-src-unbounded@129",
+        "label": "patched",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "patched_37:rules.cwe-119-memcpy-no-bounds@139",
+        "label": "patched",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "patched_37:rules.cwe-125-memcpy-src-unbounded@139",
+        "label": "patched",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "patched_37:rules.cwe-119-memcpy-no-bounds@151",
+        "label": "patched",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "patched_37:rules.cwe-125-memcpy-src-unbounded@151",
+        "label": "patched",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "patched_37:rules.cwe-119-memcpy-no-bounds@206",
+        "label": "patched",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "patched_37:rules.cwe-125-memcpy-src-unbounded@206",
+        "label": "patched",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "patched_37:rules.cwe-119-memcpy-no-bounds@217",
+        "label": "patched",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "patched_37:rules.cwe-125-memcpy-src-unbounded@217",
+        "label": "patched",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "patched_37:rules.cwe-119-memcpy-no-bounds@256",
+        "label": "patched",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "patched_37:rules.cwe-125-memcpy-src-unbounded@256",
+        "label": "patched",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "patched_37:rules.cwe-119-memcpy-no-bounds@262",
+        "label": "patched",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "patched_37:rules.cwe-125-memcpy-src-unbounded@262",
+        "label": "patched",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "patched_37:rules.cwe-119-memcpy-no-bounds@275",
+        "label": "patched",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "patched_37:rules.cwe-125-memcpy-src-unbounded@275",
+        "label": "patched",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "patched_37:rules.cwe-119-memcpy-no-bounds@308",
+        "label": "patched",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "patched_37:rules.cwe-125-memcpy-src-unbounded@308",
+        "label": "patched",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "patched_37:rules.cwe-119-memcpy-no-bounds@352",
+        "label": "patched",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "patched_37:rules.cwe-125-memcpy-src-unbounded@352",
+        "label": "patched",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "patched_37:rules.cwe-119-memcpy-no-bounds@492",
+        "label": "patched",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "patched_37:rules.cwe-125-memcpy-src-unbounded@492",
+        "label": "patched",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "patched_37:rules.cwe-119-memcpy-no-bounds@498",
+        "label": "patched",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "patched_37:rules.cwe-125-memcpy-src-unbounded@498",
+        "label": "patched",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "patched_37:rules.cwe-119-memcpy-no-bounds@501",
+        "label": "patched",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "patched_37:rules.cwe-125-memcpy-src-unbounded@501",
+        "label": "patched",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "patched_37:rules.cwe-119-memcpy-no-bounds@530",
+        "label": "patched",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "patched_37:rules.cwe-125-memcpy-src-unbounded@530",
+        "label": "patched",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "patched_65:rules.cwe-416-use-after-release-helper-member@196",
+        "label": "patched",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "patched_83:rules.cwe-119-memcpy-no-bounds@84",
+        "label": "patched",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "patched_83:rules.cwe-125-memcpy-src-unbounded@84",
+        "label": "patched",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "patched_83:rules.cwe-119-memcpy-no-bounds@90",
+        "label": "patched",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "patched_83:rules.cwe-125-memcpy-src-unbounded@90",
+        "label": "patched",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "patched_83:rules.cwe-119-memcpy-no-bounds@91",
+        "label": "patched",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "patched_83:rules.cwe-125-memcpy-src-unbounded@91",
+        "label": "patched",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "patched_83:rules.cwe-119-memcpy-no-bounds@95",
+        "label": "patched",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "patched_83:rules.cwe-125-memcpy-src-unbounded@95",
+        "label": "patched",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "patched_83:rules.cwe-787-pointer-increment-write@136",
+        "label": "patched",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "patched_83:rules.cwe-787-pointer-increment-write@141",
+        "label": "patched",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "patched_83:rules.cwe-787-pointer-increment-write@146",
+        "label": "patched",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "patched_85:rules.cwe-120-strcpy-unsafe@57",
+        "label": "patched",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "patched_85:rules.cwe-120-strcpy-unsafe@80",
+        "label": "patched",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-119-memcpy-no-bounds@129",
+        "label": "vulnerable",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-125-memcpy-src-unbounded@129",
+        "label": "vulnerable",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-119-memcpy-no-bounds@139",
+        "label": "vulnerable",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-125-memcpy-src-unbounded@139",
+        "label": "vulnerable",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-119-memcpy-no-bounds@151",
+        "label": "vulnerable",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-125-memcpy-src-unbounded@151",
+        "label": "vulnerable",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-119-memcpy-no-bounds@206",
+        "label": "vulnerable",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-125-memcpy-src-unbounded@206",
+        "label": "vulnerable",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-119-memcpy-no-bounds@217",
+        "label": "vulnerable",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-125-memcpy-src-unbounded@217",
+        "label": "vulnerable",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-119-memcpy-no-bounds@256",
+        "label": "vulnerable",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-125-memcpy-src-unbounded@256",
+        "label": "vulnerable",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-119-memcpy-no-bounds@262",
+        "label": "vulnerable",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-125-memcpy-src-unbounded@262",
+        "label": "vulnerable",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-119-memcpy-no-bounds@302",
+        "label": "vulnerable",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-125-memcpy-src-unbounded@302",
+        "label": "vulnerable",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-119-memcpy-no-bounds@346",
+        "label": "vulnerable",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-125-memcpy-src-unbounded@346",
+        "label": "vulnerable",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-119-memcpy-no-bounds@486",
+        "label": "vulnerable",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-125-memcpy-src-unbounded@486",
+        "label": "vulnerable",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-119-memcpy-no-bounds@492",
+        "label": "vulnerable",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-125-memcpy-src-unbounded@492",
+        "label": "vulnerable",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-119-memcpy-no-bounds@495",
+        "label": "vulnerable",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-125-memcpy-src-unbounded@495",
+        "label": "vulnerable",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-119-memcpy-no-bounds@524",
+        "label": "vulnerable",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-125-memcpy-src-unbounded@524",
+        "label": "vulnerable",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "vulnerable_64:rules.cwe-416-use-after-release-helper-member@196",
+        "label": "vulnerable",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "vulnerable_82:rules.cwe-119-memcpy-no-bounds@86",
+        "label": "vulnerable",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "vulnerable_82:rules.cwe-125-memcpy-src-unbounded@86",
+        "label": "vulnerable",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "vulnerable_82:rules.cwe-119-memcpy-no-bounds@92",
+        "label": "vulnerable",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "vulnerable_82:rules.cwe-125-memcpy-src-unbounded@92",
+        "label": "vulnerable",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "vulnerable_82:rules.cwe-119-memcpy-no-bounds@93",
+        "label": "vulnerable",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "vulnerable_82:rules.cwe-125-memcpy-src-unbounded@93",
+        "label": "vulnerable",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "vulnerable_82:rules.cwe-119-memcpy-no-bounds@97",
+        "label": "vulnerable",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "vulnerable_82:rules.cwe-125-memcpy-src-unbounded@97",
+        "label": "vulnerable",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "vulnerable_82:rules.cwe-787-pointer-increment-write@138",
+        "label": "vulnerable",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "vulnerable_82:rules.cwe-787-pointer-increment-write@143",
+        "label": "vulnerable",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "vulnerable_82:rules.cwe-787-pointer-increment-write@148",
+        "label": "vulnerable",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "vulnerable_84:rules.cwe-120-strcpy-unsafe@57",
+        "label": "vulnerable",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "vulnerable_84:rules.cwe-120-strcpy-unsafe@80",
+        "label": "vulnerable",
+        "priorityScore": 0.526
+      },
+      {
+        "alertId": "patched_85:rules.cwe-787-direct-indexed-write@18",
+        "label": "patched",
+        "priorityScore": 0.5148728
+      },
+      {
+        "alertId": "patched_85:rules.cwe-787-direct-indexed-write@24",
+        "label": "patched",
+        "priorityScore": 0.5148728
+      },
+      {
+        "alertId": "patched_85:rules.cwe-787-direct-indexed-write@30",
+        "label": "patched",
+        "priorityScore": 0.5148728
+      },
+      {
+        "alertId": "patched_85:rules.cwe-787-direct-indexed-write@33",
+        "label": "patched",
+        "priorityScore": 0.5148728
+      },
+      {
+        "alertId": "patched_85:rules.cwe-787-direct-indexed-write@39",
+        "label": "patched",
+        "priorityScore": 0.5148728
+      },
+      {
+        "alertId": "patched_85:rules.cwe-787-direct-indexed-write@42",
+        "label": "patched",
+        "priorityScore": 0.5148728
+      },
+      {
+        "alertId": "patched_85:rules.cwe-787-direct-indexed-write@45",
+        "label": "patched",
+        "priorityScore": 0.5148728
+      },
+      {
+        "alertId": "patched_85:rules.cwe-787-direct-indexed-write@53",
+        "label": "patched",
+        "priorityScore": 0.5148728
+      },
+      {
+        "alertId": "patched_85:rules.cwe-787-direct-indexed-write@56",
+        "label": "patched",
+        "priorityScore": 0.5148728
+      },
+      {
+        "alertId": "patched_85:rules.cwe-787-direct-indexed-write@79",
+        "label": "patched",
+        "priorityScore": 0.5148728
+      },
+      {
+        "alertId": "vulnerable_84:rules.cwe-787-direct-indexed-write@18",
+        "label": "vulnerable",
+        "priorityScore": 0.5148728
+      },
+      {
+        "alertId": "vulnerable_84:rules.cwe-787-direct-indexed-write@24",
+        "label": "vulnerable",
+        "priorityScore": 0.5148728
+      },
+      {
+        "alertId": "vulnerable_84:rules.cwe-787-direct-indexed-write@30",
+        "label": "vulnerable",
+        "priorityScore": 0.5148728
+      },
+      {
+        "alertId": "vulnerable_84:rules.cwe-787-direct-indexed-write@33",
+        "label": "vulnerable",
+        "priorityScore": 0.5148728
+      },
+      {
+        "alertId": "vulnerable_84:rules.cwe-787-direct-indexed-write@39",
+        "label": "vulnerable",
+        "priorityScore": 0.5148728
+      },
+      {
+        "alertId": "vulnerable_84:rules.cwe-787-direct-indexed-write@42",
+        "label": "vulnerable",
+        "priorityScore": 0.5148728
+      },
+      {
+        "alertId": "vulnerable_84:rules.cwe-787-direct-indexed-write@45",
+        "label": "vulnerable",
+        "priorityScore": 0.5148728
+      },
+      {
+        "alertId": "vulnerable_84:rules.cwe-787-direct-indexed-write@53",
+        "label": "vulnerable",
+        "priorityScore": 0.5148728
+      },
+      {
+        "alertId": "vulnerable_84:rules.cwe-787-direct-indexed-write@56",
+        "label": "vulnerable",
+        "priorityScore": 0.5148728
+      },
+      {
+        "alertId": "vulnerable_84:rules.cwe-787-direct-indexed-write@79",
+        "label": "vulnerable",
+        "priorityScore": 0.5148728
+      },
+      {
+        "alertId": "patched_65:rules.cwe-787-pointer-increment-write@115",
+        "label": "patched",
+        "priorityScore": 0.49
+      },
+      {
+        "alertId": "patched_97:rules.cwe-119-memcpy-no-bounds@281",
+        "label": "patched",
+        "priorityScore": 0.49
+      },
+      {
+        "alertId": "patched_97:rules.cwe-125-memcpy-src-unbounded@281",
+        "label": "patched",
+        "priorityScore": 0.49
+      },
+      {
+        "alertId": "vulnerable_64:rules.cwe-787-pointer-increment-write@115",
+        "label": "vulnerable",
+        "priorityScore": 0.49
+      },
+      {
+        "alertId": "vulnerable_96:rules.cwe-119-memcpy-no-bounds@281",
+        "label": "vulnerable",
+        "priorityScore": 0.49
+      },
+      {
+        "alertId": "vulnerable_96:rules.cwe-125-memcpy-src-unbounded@281",
+        "label": "vulnerable",
+        "priorityScore": 0.49
+      },
+      {
+        "alertId": "patched_37:rules.cwe-191-length-subtraction-as-size@139",
+        "label": "patched",
+        "priorityScore": 0.466
+      },
+      {
+        "alertId": "patched_37:rules.cwe-191-length-subtraction-as-size@308",
+        "label": "patched",
+        "priorityScore": 0.466
+      },
+      {
+        "alertId": "patched_37:rules.cwe-191-length-subtraction-as-size@352",
+        "label": "patched",
+        "priorityScore": 0.466
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-191-length-subtraction-as-size@139",
+        "label": "vulnerable",
+        "priorityScore": 0.466
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-191-length-subtraction-as-size@302",
+        "label": "vulnerable",
+        "priorityScore": 0.466
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-191-length-subtraction-as-size@346",
+        "label": "vulnerable",
+        "priorityScore": 0.466
+      },
+      {
+        "alertId": "patched_37:rules.cwe-125-memmove-unbounded@301",
+        "label": "patched",
+        "priorityScore": 0.34190000000000004
+      },
+      {
+        "alertId": "patched_37:rules.cwe-125-memmove-unbounded@345",
+        "label": "patched",
+        "priorityScore": 0.34190000000000004
+      },
+      {
+        "alertId": "patched_83:rules.cwe-787-memset-overflow@16",
+        "label": "patched",
+        "priorityScore": 0.34190000000000004
+      },
+      {
+        "alertId": "patched_83:rules.cwe-787-memset-overflow@105",
+        "label": "patched",
+        "priorityScore": 0.34190000000000004
+      },
+      {
+        "alertId": "patched_83:rules.cwe-787-memset-overflow@251",
+        "label": "patched",
+        "priorityScore": 0.34190000000000004
+      },
+      {
+        "alertId": "patched_83:rules.cwe-787-memset-overflow@255",
+        "label": "patched",
+        "priorityScore": 0.34190000000000004
+      },
+      {
+        "alertId": "patched_85:rules.cwe-787-memset-overflow@8",
+        "label": "patched",
+        "priorityScore": 0.34190000000000004
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-125-memmove-unbounded@295",
+        "label": "vulnerable",
+        "priorityScore": 0.34190000000000004
+      },
+      {
+        "alertId": "vulnerable_36:rules.cwe-125-memmove-unbounded@339",
+        "label": "vulnerable",
+        "priorityScore": 0.34190000000000004
+      },
+      {
+        "alertId": "vulnerable_82:rules.cwe-787-memset-overflow@17",
+        "label": "vulnerable",
+        "priorityScore": 0.34190000000000004
+      },
+      {
+        "alertId": "vulnerable_82:rules.cwe-787-memset-overflow@18",
+        "label": "vulnerable",
+        "priorityScore": 0.34190000000000004
+      },
+      {
+        "alertId": "vulnerable_82:rules.cwe-787-memset-overflow@107",
+        "label": "vulnerable",
+        "priorityScore": 0.34190000000000004
+      },
+      {
+        "alertId": "vulnerable_82:rules.cwe-787-memset-overflow@224",
+        "label": "vulnerable",
+        "priorityScore": 0.34190000000000004
+      },
+      {
+        "alertId": "vulnerable_82:rules.cwe-787-memset-overflow@256",
+        "label": "vulnerable",
+        "priorityScore": 0.34190000000000004
+      },
+      {
+        "alertId": "vulnerable_82:rules.cwe-787-memset-overflow@260",
+        "label": "vulnerable",
+        "priorityScore": 0.34190000000000004
+      },
+      {
+        "alertId": "vulnerable_84:rules.cwe-787-memset-overflow@8",
+        "label": "vulnerable",
+        "priorityScore": 0.34190000000000004
+      }
+    ]
+  }
+}

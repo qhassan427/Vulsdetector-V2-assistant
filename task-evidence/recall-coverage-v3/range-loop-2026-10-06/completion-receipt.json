@@ -1,0 +1,130 @@
+{
+  "status": "implemented-bounded-step-not-final-acceptance",
+  "revision": "7c2ad142a83bcb92fad7ba42b2870be2baecdfcf",
+  "sourceSnapshotSha256": "9bc92523a466e9d78000d00f48991c3974a32ba82b16e7ef8c5faec5ca34760e",
+  "sourceFiles": 433,
+  "committedFiles": [
+    {
+      "file": "docs/2026-10-06-range-loop-implementation.md",
+      "sha256": "b61ee51fbc5cc2eb0dfa103aa0fa895f352968cb323b05b2b653fbef2b9dc894"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/package.json",
+      "sha256": "31956bd3feba62e6d6ebbcbd50fdb961511d19fecc9ac168b88c73ea2a38105f"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/scripts/compiler_target_layout_test.cjs",
+      "sha256": "e4fb314fe56f514b3df3214eae673e347eaf88c07216c6a047b77159783f2b52"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/scripts/fixtures/structural-recall/range-loop.c",
+      "sha256": "e096d6f9d51fe80e75b44a8409ba73c2132cf9d228fecde21b016924181c3279"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/scripts/structural_analysis_test.cjs",
+      "sha256": "d260c0d849fb2fdd1dd42649dde7c41aef8c656b0a28ffeb1b257c18efa1e153"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/scripts/structural_host_test.cjs",
+      "sha256": "052bff4d49956d5bab79d74d23d8e69c2c7fafbf7f272b5ea28cad0bd05689f9"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/scripts/structural_numeric_test.cjs",
+      "sha256": "5ec8a61800d2cefa8189f2c093d689f2d6f9952c6bbfbbdb2ce8644c0bdeea2d"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/scripts/structural_range_loop_test.cjs",
+      "sha256": "0c437727d296bce7c3fc9be668e1db52f77b9e87b044e20f3d5b15661ed9e542"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/src/compilerFacts.ts",
+      "sha256": "8e706b1e9b33a0a2b3e9d9bdfe48dd912c6bd0b71b11020f3788b6837a936ce6"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/src/compilerStructure.ts",
+      "sha256": "06f77dca505e26254db4247dfc2b02c83a806fd30ac9719fb8f8639cc55243dd"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/src/structuralAnalysis.ts",
+      "sha256": "b9d9c5cff19748a53b8a1fee1e23350a53a2e01030e9c2e59a1d951a9897889c"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/src/structuralNumeric.ts",
+      "sha256": "5883f450fbb38a8c1aeed7fef9825308728a0eac8da9444def6745f4725183c3"
+    }
+  ],
+  "vsix": {
+    "file": "D:\\FYP\\task-evidence\\recall-coverage-v3\\range-loop-2026-10-06\\vulsdetector-0.1.0-range-loop.vsix",
+    "sha256": "8cd88a268784f029cc61fe8b1febb22b23ffaa7431ee3bfdd462b2800a013349",
+    "smokePassed": true
+  },
+  "suitesPassed": [
+    "structural_numeric_test",
+    "compiler_target_layout_test",
+    "structural_range_loop_test",
+    "structural_analysis_test",
+    "structural_boundaries_test",
+    "structural_review_regression_test",
+    "structural_identity_test",
+    "structural_legacy_order_test",
+    "compiler_facts_test",
+    "compiler_filtered_ast_test",
+    "compiler_source_mapping_test",
+    "compiler_snapshot_test",
+    "compiler_output_limits_test",
+    "function_summaries_test",
+    "structural_host_test",
+    "evidence_contract_test",
+    "scan_outcome_test",
+    "scan_snapshot_test",
+    "scan_snapshot_host_test",
+    "recovery_mapping_test",
+    "recovery_coordinator_test",
+    "recovery_process_budget_test",
+    "adjudication_test",
+    "allocation_arithmetic_test",
+    "caller_capacity_test",
+    "workspace_context_test",
+    "constraint_solver_test",
+    "g3_s4_host_test",
+    "explainer_repair_behavior_test",
+    "repair_certification_test"
+  ],
+  "controlledRangeCases": {
+    "unsafeDetected": 14,
+    "safeClear": 17,
+    "incompleteControls": 7
+  },
+  "controlledCorpus": {
+    "expectationsPassed": 114,
+    "expectationsTotal": 114,
+    "TP": 59,
+    "TN": 36,
+    "FP": 11,
+    "FN": 2
+  },
+  "soundness": {
+    "held": 137,
+    "soundnessFailures": 0,
+    "recallRegressions": 0,
+    "notApplicable": 1117,
+    "baseRegressions": 0
+  },
+  "upstream": {
+    "campaignSummarySha256": "8ff78e26a86bb6bdaeb23bd7bb86eb4d4d4ec04b7cd3873d6a2da4adc86d251e",
+    "runtimeSha256": "131cbe5e2b677d2bc17869eddc3cb96ac737033944ca01fd1f6f3301cbf1012e",
+    "strictOriginHits": 1,
+    "vulnerableCases": 5,
+    "safeAlarms": 0,
+    "safeCases": 5,
+    "additionalRealBugHitsFromThisStep": 0,
+    "structuralOnlyHits": 0,
+    "exploratory": true
+  },
+  "originalProductFilesPreserved": 64,
+  "geminiCheckoutPreserved": true,
+  "delegationUsed": false,
+  "nativeUiVerified": false,
+  "finalOutcomesOpened": false,
+  "releaseAccepted": false
+}

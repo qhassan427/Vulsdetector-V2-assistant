@@ -1,0 +1,219 @@
+{
+  "dataset": {
+    "records": 30,
+    "labels": {
+      "false_positive": 13,
+      "true_positive": 17
+    },
+    "groups": 25
+  },
+  "overall": {
+    "severity": {
+      "records": 30,
+      "positives": 17,
+      "prevalence": 0.5666666666666667,
+      "unique_score_values": 2,
+      "tie_permutations": 500,
+      "average_precision": 0.7228947524331425,
+      "alerts_to_recover_90pct": 22.62,
+      "precision_at_5": 0.6884,
+      "recall_at_5": 0.20247058823529412,
+      "precision_at_10": 0.6928,
+      "recall_at_10": 0.40752941176470586,
+      "precision_at_20": 0.6921,
+      "recall_at_20": 0.8142352941176471,
+      "average_precision_lift_over_prevalence": 1.2756966219408397
+    },
+    "deterministic_evidence": {
+      "records": 30,
+      "positives": 17,
+      "prevalence": 0.5666666666666667,
+      "unique_score_values": 7,
+      "tie_permutations": 500,
+      "average_precision": 0.8434777672024066,
+      "alerts_to_recover_90pct": 23.0,
+      "precision_at_5": 1.0,
+      "recall_at_5": 0.29411764705882354,
+      "precision_at_10": 0.8326,
+      "recall_at_10": 0.48976470588235294,
+      "precision_at_20": 0.65,
+      "recall_at_20": 0.7647058823529411,
+      "average_precision_lift_over_prevalence": 1.4884901774160118
+    },
+    "external_development_rule_prior": {
+      "records": 30,
+      "positives": 17,
+      "prevalence": 0.5666666666666667,
+      "unique_score_values": 7,
+      "tie_permutations": 500,
+      "average_precision": 0.9654612215744987,
+      "alerts_to_recover_90pct": 17.498,
+      "precision_at_5": 1.0,
+      "recall_at_5": 0.29411764705882354,
+      "precision_at_10": 1.0,
+      "recall_at_10": 0.5882352941176471,
+      "precision_at_20": 0.8,
+      "recall_at_20": 0.9411764705882353,
+      "average_precision_lift_over_prevalence": 1.703755096896174
+    }
+  },
+  "by_source": {
+    "real_patch": {
+      "severity": {
+        "records": 30,
+        "positives": 17,
+        "prevalence": 0.5666666666666667,
+        "unique_score_values": 2,
+        "tie_permutations": 500,
+        "average_precision": 0.7228947524331425,
+        "alerts_to_recover_90pct": 22.62,
+        "precision_at_5": 0.6884,
+        "recall_at_5": 0.20247058823529412,
+        "precision_at_10": 0.6928,
+        "recall_at_10": 0.40752941176470586,
+        "precision_at_20": 0.6921,
+        "recall_at_20": 0.8142352941176471,
+        "average_precision_lift_over_prevalence": 1.2756966219408397
+      },
+      "deterministic_evidence": {
+        "records": 30,
+        "positives": 17,
+        "prevalence": 0.5666666666666667,
+        "unique_score_values": 7,
+        "tie_permutations": 500,
+        "average_precision": 0.8434777672024066,
+        "alerts_to_recover_90pct": 23.0,
+        "precision_at_5": 1.0,
+        "recall_at_5": 0.29411764705882354,
+        "precision_at_10": 0.8326,
+        "recall_at_10": 0.48976470588235294,
+        "precision_at_20": 0.65,
+        "recall_at_20": 0.7647058823529411,
+        "average_precision_lift_over_prevalence": 1.4884901774160118
+      },
+      "external_development_rule_prior": {
+        "records": 30,
+        "positives": 17,
+        "prevalence": 0.5666666666666667,
+        "unique_score_values": 7,
+        "tie_permutations": 500,
+        "average_precision": 0.9654612215744987,
+        "alerts_to_recover_90pct": 17.498,
+        "precision_at_5": 1.0,
+        "recall_at_5": 0.29411764705882354,
+        "precision_at_10": 1.0,
+        "recall_at_10": 0.5882352941176471,
+        "precision_at_20": 0.8,
+        "recall_at_20": 0.9411764705882353,
+        "average_precision_lift_over_prevalence": 1.703755096896174
+      }
+    }
+  },
+  "by_engine": {
+    "cppcheck": {
+      "severity": {
+        "records": 16,
+        "positives": 16,
+        "prevalence": 1.0,
+        "unique_score_values": 1,
+        "tie_permutations": 500,
+        "average_precision": 1.0,
+        "alerts_to_recover_90pct": 15.0,
+        "precision_at_5": 1.0,
+        "recall_at_5": 0.3125,
+        "precision_at_10": 1.0,
+        "recall_at_10": 0.625,
+        "precision_at_20": 1.0,
+        "recall_at_20": 1.0,
+        "average_precision_lift_over_prevalence": 1.0
+      },
+      "deterministic_evidence": {
+        "records": 16,
+        "positives": 16,
+        "prevalence": 1.0,
+        "unique_score_values": 5,
+        "tie_permutations": 500,
+        "average_precision": 1.0,
+        "alerts_to_recover_90pct": 15.0,
+        "precision_at_5": 1.0,
+        "recall_at_5": 0.3125,
+        "precision_at_10": 1.0,
+        "recall_at_10": 0.625,
+        "precision_at_20": 1.0,
+        "recall_at_20": 1.0,
+        "average_precision_lift_over_prevalence": 1.0
+      },
+      "external_development_rule_prior": {
+        "records": 16,
+        "positives": 16,
+        "prevalence": 1.0,
+        "unique_score_values": 3,
+        "tie_permutations": 500,
+        "average_precision": 1.0,
+        "alerts_to_recover_90pct": 15.0,
+        "precision_at_5": 1.0,
+        "recall_at_5": 0.3125,
+        "precision_at_10": 1.0,
+        "recall_at_10": 0.625,
+        "precision_at_20": 1.0,
+        "recall_at_20": 1.0,
+        "average_precision_lift_over_prevalence": 1.0
+      }
+    },
+    "semgrep": {
+      "severity": {
+        "records": 14,
+        "positives": 1,
+        "prevalence": 0.07142857142857142,
+        "unique_score_values": 2,
+        "tie_permutations": 500,
+        "average_precision": 0.09482453102453102,
+        "alerts_to_recover_90pct": 10.906,
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "precision_at_10": 0.04440000000000001,
+        "recall_at_10": 0.444,
+        "precision_at_20": 0.07142857142857142,
+        "recall_at_20": 1.0,
+        "average_precision_lift_over_prevalence": 1.3275434343434342
+      },
+      "deterministic_evidence": {
+        "records": 14,
+        "positives": 1,
+        "prevalence": 0.07142857142857142,
+        "unique_score_values": 3,
+        "tie_permutations": 500,
+        "average_precision": 0.10227979797979797,
+        "alerts_to_recover_90pct": 9.974,
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "precision_at_10": 0.06080000000000001,
+        "recall_at_10": 0.608,
+        "precision_at_20": 0.07142857142857142,
+        "recall_at_20": 1.0,
+        "average_precision_lift_over_prevalence": 1.4319171717171717
+      },
+      "external_development_rule_prior": {
+        "records": 14,
+        "positives": 1,
+        "prevalence": 0.07142857142857142,
+        "unique_score_values": 5,
+        "tie_permutations": 500,
+        "average_precision": 0.07735714285714286,
+        "alerts_to_recover_90pct": 12.978,
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "precision_at_10": 0.0,
+        "recall_at_10": 0.0,
+        "precision_at_20": 0.07142857142857142,
+        "recall_at_20": 1.0,
+        "average_precision_lift_over_prevalence": 1.0830000000000002
+      }
+    }
+  },
+  "methodology": {
+    "rule_prior": "Priors are learned only from the separately supplied development records. A Beta(1,1)-smoothed engine+rule prior falls back to engine then global prior; matching evaluation groups are excluded.",
+    "deterministic_evidence": "Uses only deployment-available engine, rule, severity, message, and flagged-line presence. It never reads labels, source provenance, Juliet target metadata, patches, or review fields.",
+    "tie_policy": "Metrics are means over 500 deterministic-seed random permutations within equal-score buckets; unique_score_values exposes coarse-ranking risk."
+  }
+}

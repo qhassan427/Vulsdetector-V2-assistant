@@ -1,0 +1,246 @@
+{
+  "corpus": {
+    "testcases": 90,
+    "ground_truth_locations": 100,
+    "languages": {
+      "c": 65,
+      "cplusplus": 25
+    },
+    "per_primary_cwe": {
+      "CWE-121": 10,
+      "CWE-122": 10,
+      "CWE-134": 10,
+      "CWE-190": 10,
+      "CWE-191": 10,
+      "CWE-415": 10,
+      "CWE-416": 10,
+      "CWE-476": 10,
+      "CWE-78": 10
+    }
+  },
+  "tools": {
+    "semgrep_source": "D:\\FYP\\juliet_evaluation\\semgrep_alerts.jsonl",
+    "cppcheck_command": "C:\\msys64\\ucrt64\\bin\\cppcheck.exe",
+    "cppcheck_version": "Cppcheck 2.21.0"
+  },
+  "analyzers": {
+    "semgrep": {
+      "alerts": 234,
+      "alerts_with_cwe": 234,
+      "target_matching_alerts": 13,
+      "detected_ground_truth_locations": 12,
+      "ground_truth_locations": 100,
+      "location_recall": 0.12,
+      "testcases_with_hit": 7,
+      "testcases": 90,
+      "testcase_recall": 0.07777777777777778,
+      "candidate_labels": {
+        "unlabeled": 212,
+        "target_positive": 13,
+        "false_positive_candidate": 9
+      },
+      "per_cwe": {
+        "CWE-121": {
+          "ground_truth": 10,
+          "detected": 0,
+          "recall": 0.0
+        },
+        "CWE-122": {
+          "ground_truth": 10,
+          "detected": 5,
+          "recall": 0.5
+        },
+        "CWE-126": {
+          "ground_truth": 5,
+          "detected": 5,
+          "recall": 1.0
+        },
+        "CWE-134": {
+          "ground_truth": 10,
+          "detected": 0,
+          "recall": 0.0
+        },
+        "CWE-135": {
+          "ground_truth": 5,
+          "detected": 0,
+          "recall": 0.0
+        },
+        "CWE-190": {
+          "ground_truth": 10,
+          "detected": 0,
+          "recall": 0.0
+        },
+        "CWE-191": {
+          "ground_truth": 10,
+          "detected": 0,
+          "recall": 0.0
+        },
+        "CWE-415": {
+          "ground_truth": 10,
+          "detected": 1,
+          "recall": 0.1
+        },
+        "CWE-416": {
+          "ground_truth": 10,
+          "detected": 1,
+          "recall": 0.1
+        },
+        "CWE-476": {
+          "ground_truth": 10,
+          "detected": 0,
+          "recall": 0.0
+        },
+        "CWE-78": {
+          "ground_truth": 10,
+          "detected": 0,
+          "recall": 0.0
+        }
+      }
+    },
+    "cppcheck": {
+      "alerts": 97,
+      "alerts_with_cwe": 31,
+      "target_matching_alerts": 19,
+      "detected_ground_truth_locations": 19,
+      "ground_truth_locations": 100,
+      "location_recall": 0.19,
+      "testcases_with_hit": 19,
+      "testcases": 90,
+      "testcase_recall": 0.2111111111111111,
+      "candidate_labels": {
+        "unlabeled": 78,
+        "target_positive": 19
+      },
+      "per_cwe": {
+        "CWE-121": {
+          "ground_truth": 10,
+          "detected": 0,
+          "recall": 0.0
+        },
+        "CWE-122": {
+          "ground_truth": 10,
+          "detected": 5,
+          "recall": 0.5
+        },
+        "CWE-126": {
+          "ground_truth": 5,
+          "detected": 0,
+          "recall": 0.0
+        },
+        "CWE-134": {
+          "ground_truth": 10,
+          "detected": 0,
+          "recall": 0.0
+        },
+        "CWE-135": {
+          "ground_truth": 5,
+          "detected": 0,
+          "recall": 0.0
+        },
+        "CWE-190": {
+          "ground_truth": 10,
+          "detected": 0,
+          "recall": 0.0
+        },
+        "CWE-191": {
+          "ground_truth": 10,
+          "detected": 0,
+          "recall": 0.0
+        },
+        "CWE-415": {
+          "ground_truth": 10,
+          "detected": 6,
+          "recall": 0.6
+        },
+        "CWE-416": {
+          "ground_truth": 10,
+          "detected": 0,
+          "recall": 0.0
+        },
+        "CWE-476": {
+          "ground_truth": 10,
+          "detected": 8,
+          "recall": 0.8
+        },
+        "CWE-78": {
+          "ground_truth": 10,
+          "detected": 0,
+          "recall": 0.0
+        }
+      }
+    }
+  },
+  "union": {
+    "detected_ground_truth_locations": 26,
+    "ground_truth_locations": 100,
+    "location_recall": 0.26,
+    "testcases_with_hit": 21,
+    "testcases": 90,
+    "testcase_recall": 0.23333333333333334,
+    "cppcheck_unique_ground_truth": 14,
+    "semgrep_unique_ground_truth": 7,
+    "per_cwe": {
+      "CWE-121": {
+        "ground_truth": 10,
+        "detected": 0,
+        "recall": 0.0
+      },
+      "CWE-122": {
+        "ground_truth": 10,
+        "detected": 5,
+        "recall": 0.5
+      },
+      "CWE-126": {
+        "ground_truth": 5,
+        "detected": 5,
+        "recall": 1.0
+      },
+      "CWE-134": {
+        "ground_truth": 10,
+        "detected": 0,
+        "recall": 0.0
+      },
+      "CWE-135": {
+        "ground_truth": 5,
+        "detected": 0,
+        "recall": 0.0
+      },
+      "CWE-190": {
+        "ground_truth": 10,
+        "detected": 0,
+        "recall": 0.0
+      },
+      "CWE-191": {
+        "ground_truth": 10,
+        "detected": 0,
+        "recall": 0.0
+      },
+      "CWE-415": {
+        "ground_truth": 10,
+        "detected": 7,
+        "recall": 0.7
+      },
+      "CWE-416": {
+        "ground_truth": 10,
+        "detected": 1,
+        "recall": 0.1
+      },
+      "CWE-476": {
+        "ground_truth": 10,
+        "detected": 8,
+        "recall": 0.8
+      },
+      "CWE-78": {
+        "ground_truth": 10,
+        "detected": 0,
+        "recall": 0.0
+      }
+    }
+  },
+  "cppcheck_runs": {
+    "ok": 90,
+    "failed": 0,
+    "duration_seconds": 13.812,
+    "max_case_seconds": 0.3003
+  }
+}

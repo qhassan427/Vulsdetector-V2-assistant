@@ -1,0 +1,4694 @@
+{
+  "project": "libsdl-org/SDL_ttf",
+  "revision": "2d3aa186d31285924ec28558161926ead3da917d",
+  "archiveUrl": "https://codeload.github.com/libsdl-org/SDL_ttf/zip/2d3aa186d31285924ec28558161926ead3da917d",
+  "archiveSha256": "e1ba72ae97f15d9b68f05e22e9ae27a12ecfd85d8d968edb4bcf1995f758c2b0",
+  "archiveBytes": 4834426,
+  "snapshot": "snapshots/SDL_ttf/2d3aa186d31285924ec28558161926ead3da917d",
+  "extractedBytes": 18919662,
+  "files": [
+    {
+      "file": ".hgignore",
+      "sha256": "c299b4c022578244599bd12df09b4ee0370b1d4fd113673feeb17de73fa21635",
+      "bytes": 172
+    },
+    {
+      "file": "Android.mk",
+      "sha256": "c2587a5589ba7ba7af3b08e78e16c8e525f38f70e928941cf808821c681e5d88",
+      "bytes": 2797
+    },
+    {
+      "file": "CHANGES.txt",
+      "sha256": "324ed4bcaebcd3dd99c5e17b109900f81c69c83f1cb624a95a782d708d9c42d0",
+      "bytes": 1259
+    },
+    {
+      "file": "COPYING.txt",
+      "sha256": "8d15afc2f598daeb35509393ef341236c73352a71baefb70f49bdd3ac2f6c07b",
+      "bytes": 1008
+    },
+    {
+      "file": "Makefile.am",
+      "sha256": "27156c3cf83a3e884d1dffa21ad909108d3ff73efc786d8d92273a95dac78b0d",
+      "bytes": 1218
+    },
+    {
+      "file": "Makefile.in",
+      "sha256": "5bcc5bad38a35ed4705b80c237e56e87b3f82dcd6f3d84820805e18e2b2e3433",
+      "bytes": 30436
+    },
+    {
+      "file": "README.txt",
+      "sha256": "8bb128007efee5179f2a556fac2e18b8f57edae0ec8103efa486d24329d0bc39",
+      "bytes": 1037
+    },
+    {
+      "file": "SDL2_ttf.pc.in",
+      "sha256": "85f3ade6df3e82e0d1fa88f574481032d5508975f9efe56f01a56664b988aef6",
+      "bytes": 286
+    },
+    {
+      "file": "SDL2_ttf.spec",
+      "sha256": "c45ae2fb07098c498a1bdf3b7dcbd1f8afd4262a35d9fa042ed62366ba92eef2",
+      "bytes": 1414
+    },
+    {
+      "file": "SDL2_ttf.spec.in",
+      "sha256": "6adfef51d94dca73443340e51a73a978a016e4b4f83857d82d951c5b707829df",
+      "bytes": 1418
+    },
+    {
+      "file": "SDL_ttf.c",
+      "sha256": "33b3d2477bbf2d337c568bd1114233a5b6891d623d07584079ebcf4b877c3eaa",
+      "bytes": 68266
+    },
+    {
+      "file": "SDL_ttf.h",
+      "sha256": "cc4ea134b11b0c6d2a817f5656eb74aa102cec68575341bba685089de0a38da9",
+      "bytes": 12651
+    },
+    {
+      "file": "VisualC-WinRT/WinPhone80_VS2012/SDL_ttf-WinPhone80.vcxproj",
+      "sha256": "a09457917dbd1170fd4324a9fbadffff7d5fe967070b52d2750bd6b06261acb2",
+      "bytes": 9145
+    },
+    {
+      "file": "VisualC-WinRT/WinPhone80_VS2012/SDL_ttf-WinPhone80.vcxproj.filters",
+      "sha256": "0c2f66ae17823a694c655447f4188f1045d9601aea3f971dd0337fdb9fb4667e",
+      "bytes": 295
+    },
+    {
+      "file": "VisualC-WinRT/WinPhone80_VS2012/freetype-WinPhone80.vcxproj",
+      "sha256": "ca645535d8b1c7cce97a3a7dcc5a205ad9b4af8b33b49b87cadcc7b673b5ca90",
+      "bytes": 11003
+    },
+    {
+      "file": "VisualC-WinRT/WinPhone80_VS2012/freetype-WinPhone80.vcxproj.filters",
+      "sha256": "13d91d78cb68466f6fa6d581e7195955784b41f9bfa7ab27f8a0e16d678dbb4e",
+      "bytes": 6785
+    },
+    {
+      "file": "VisualC-WinRT/WinPhone81_VS2013/SDL_ttf-WinPhone81.vcxproj",
+      "sha256": "bb8110b57e3c8c00957065037c3197773cadcded5ea3775da3d5f82c55d40907",
+      "bytes": 8943
+    },
+    {
+      "file": "VisualC-WinRT/WinPhone81_VS2013/SDL_ttf-WinPhone81.vcxproj.filters",
+      "sha256": "ff7347e59416c780236532fe018fb6c2f837a3a70d8926070401530ce6c6f54a",
+      "bytes": 296
+    },
+    {
+      "file": "VisualC-WinRT/WinPhone81_VS2013/freetype-WinPhone81.vcxproj",
+      "sha256": "eef71fe4115c3bcec34f07bc25b2da2fb15b49760d88d97694ff9f148976a733",
+      "bytes": 12017
+    },
+    {
+      "file": "VisualC-WinRT/WinPhone81_VS2013/freetype-WinPhone81.vcxproj.filters",
+      "sha256": "535c3b3b184ec0aada854d98490cd2b28f731c4cc571f3310d89f2ed430bdcd4",
+      "bytes": 6786
+    },
+    {
+      "file": "VisualC-WinRT/WinRT80_VS2012/SDL_ttf-WinRT80.vcxproj",
+      "sha256": "ac044a044ea10acb5ccaa4d53b31db83a90a98fffeb2c896e55a9b595ee8145f",
+      "bytes": 12538
+    },
+    {
+      "file": "VisualC-WinRT/WinRT80_VS2012/SDL_ttf-WinRT80.vcxproj.filters",
+      "sha256": "0c2f66ae17823a694c655447f4188f1045d9601aea3f971dd0337fdb9fb4667e",
+      "bytes": 295
+    },
+    {
+      "file": "VisualC-WinRT/WinRT80_VS2012/freetype-WinRT80.vcxproj",
+      "sha256": "22be0ed984090efe0b18432de60e33a21d96755b99569bb3d280cdd7dc488791",
+      "bytes": 15507
+    },
+    {
+      "file": "VisualC-WinRT/WinRT80_VS2012/freetype-WinRT80.vcxproj.filters",
+      "sha256": "ccdbf0c0b30bdd700def017088fc4d757942f90c51cc9a891bc4bb974ebc7429",
+      "bytes": 6785
+    },
+    {
+      "file": "VisualC-WinRT/WinRT81_VS2013/SDL_ttf-WinRT81.vcxproj",
+      "sha256": "09584964a8cde6dca604dce774515687d4adab6c653d75757f77447ef28cbf37",
+      "bytes": 12635
+    },
+    {
+      "file": "VisualC-WinRT/WinRT81_VS2013/SDL_ttf-WinRT81.vcxproj.filters",
+      "sha256": "ff7347e59416c780236532fe018fb6c2f837a3a70d8926070401530ce6c6f54a",
+      "bytes": 296
+    },
+    {
+      "file": "VisualC-WinRT/WinRT81_VS2013/freetype-WinRT81.vcxproj",
+      "sha256": "328ffdd6782f027f77fdebf1a80b4fbd8c5ba59da3eadaec4cbb51e9b7f6c669",
+      "bytes": 15741
+    },
+    {
+      "file": "VisualC-WinRT/WinRT81_VS2013/freetype-WinRT81.vcxproj.filters",
+      "sha256": "b01197b287e7497eed9517b0624b4dfaff06d427a7b17cad306cd95a70fbe635",
+      "bytes": 6786
+    },
+    {
+      "file": "VisualC/SDL_ttf.sln",
+      "sha256": "7a4ae602933a1a9fb541a1000449668e74c00fa79c073459a1aa92cefbe8da12",
+      "bytes": 2755
+    },
+    {
+      "file": "VisualC/SDL_ttf.vcxproj",
+      "sha256": "86745251085f4e3bbbe19dae2a0f6793ddfe632b54e61f8569dfdaef8ca30dd6",
+      "bytes": 21282
+    },
+    {
+      "file": "VisualC/SDL_ttf.vcxproj.filters",
+      "sha256": "b52292e53db02031185afcc090e7d7eecaaf9d68422514a5ca0d05a0dacef2c7",
+      "bytes": 1988
+    },
+    {
+      "file": "VisualC/SDL_ttf_VS2008.sln",
+      "sha256": "be63eb04c3c12d7d9b7f35398a22a95cc9b4783f55cc6f87dc88865427194ae8",
+      "bytes": 2773
+    },
+    {
+      "file": "VisualC/SDL_ttf_VS2008.vcproj",
+      "sha256": "ed56f784f943e81a953ada4d092f8127301095c85109e34e5a09c16926dc3c8c",
+      "bytes": 16207
+    },
+    {
+      "file": "VisualC/Version.rc",
+      "sha256": "7e7b730ff3fc07132436edd437049027fc97fef5375a27b6e0657792c6f93480",
+      "bytes": 2429
+    },
+    {
+      "file": "VisualC/clean.sh",
+      "sha256": "484c71036effec465c4c02900a17a0344ae5c56a5719fbd32bb08ee0a43f003f",
+      "bytes": 144
+    },
+    {
+      "file": "VisualC/external/include/freetype/config/ftconfig.h",
+      "sha256": "b24594ec7de76f597cfefeeea5a17849efea2d882ee2a17f728d64b6eecaacb0",
+      "bytes": 21391
+    },
+    {
+      "file": "VisualC/external/include/freetype/config/ftheader.h",
+      "sha256": "64d89950078c0229396af1f2603383b164c18d3112fce3693c1c358073ab1b77",
+      "bytes": 25768
+    },
+    {
+      "file": "VisualC/external/include/freetype/config/ftmodule.h",
+      "sha256": "0e069d8b692567962a5ddd832333c7915ed8a976ca08d2da017b64e001ab6834",
+      "bytes": 1056
+    },
+    {
+      "file": "VisualC/external/include/freetype/config/ftoption.h",
+      "sha256": "5276eb10d457b461c253a9ee1f20542b744972c455a8515e50203aad68ba0c74",
+      "bytes": 52210
+    },
+    {
+      "file": "VisualC/external/include/freetype/config/ftstdlib.h",
+      "sha256": "9205c35dd29336423991fb4df29400dbb30bc4e82ad0de8fbd2b39aef427d44d",
+      "bytes": 7313
+    },
+    {
+      "file": "VisualC/external/include/freetype/freetype.h",
+      "sha256": "3e53c3b2e31b4a804b0285925e57714adb323df459f77f6d26ae47eadcab99d4",
+      "bytes": 249981
+    },
+    {
+      "file": "VisualC/external/include/freetype/ftadvanc.h",
+      "sha256": "45ac28095d47c3ee5e7caf38f95434fd071c5417fe8884a61f47323a46b0b52b",
+      "bytes": 10342
+    },
+    {
+      "file": "VisualC/external/include/freetype/ftautoh.h",
+      "sha256": "1bf45ba785b7ee0807aea4fcf79e7bd831c3207d1ef3c9e3e4579444ff9943e2",
+      "bytes": 12765
+    },
+    {
+      "file": "VisualC/external/include/freetype/ftbbox.h",
+      "sha256": "907256df4791d4713ef09b8806a9d27b5c37479eb115f17764af78e3dd0cb696",
+      "bytes": 5245
+    },
+    {
+      "file": "VisualC/external/include/freetype/ftbdf.h",
+      "sha256": "10ec7c4cf43ff790df325473fedbd50606be50409e87039cbeb4ff415d31f88b",
+      "bytes": 6749
+    },
+    {
+      "file": "VisualC/external/include/freetype/ftbitmap.h",
+      "sha256": "d4d3b6528daf1285e8779a040c4ffef262b84f16543f464cce4cd86d47faf9a9",
+      "bytes": 13998
+    },
+    {
+      "file": "VisualC/external/include/freetype/ftbzip2.h",
+      "sha256": "0099f5a6f54a5de902b98bc404be22c4da31d4d6e21d43404ed79dc9f5b364ca",
+      "bytes": 4307
+    },
+    {
+      "file": "VisualC/external/include/freetype/ftcache.h",
+      "sha256": "dff20cd27dea461a41e761b14625fe7b25d03d7c22f8117398388cc0a9197c28",
+      "bytes": 60826
+    },
+    {
+      "file": "VisualC/external/include/freetype/ftcffdrv.h",
+      "sha256": "6661bf0e43c03e0a1dd5c2ccb4024d9d67afd454ab0b2ca96edbbdc5c06b4e35",
+      "bytes": 4589
+    },
+    {
+      "file": "VisualC/external/include/freetype/ftchapters.h",
+      "sha256": "8cf94c614f4a2764dbecbc3436f5a075a6e0d44ed1452169ff36e8037eb17b0b",
+      "bytes": 9218
+    },
+    {
+      "file": "VisualC/external/include/freetype/ftcid.h",
+      "sha256": "3dd3b1a20d9a0b2975369666e7e09c20454f996c581a02c1319663f46da8c9d4",
+      "bytes": 5579
+    },
+    {
+      "file": "VisualC/external/include/freetype/fterrdef.h",
+      "sha256": "b77c592abf2b8e167369fc32ec95d8ff95faeec20031277e728d15cda6a219a1",
+      "bytes": 12399
+    },
+    {
+      "file": "VisualC/external/include/freetype/fterrors.h",
+      "sha256": "ad92099b3db48d366c2136c1d96945fc6c6ae3cdd863455fe11d62d111f07cc8",
+      "bytes": 9292
+    },
+    {
+      "file": "VisualC/external/include/freetype/ftgasp.h",
+      "sha256": "edcafc768f1417b7c4b506f13fc85e3f57c0a247c048020fdc93e2f02851d5de",
+      "bytes": 4502
+    },
+    {
+      "file": "VisualC/external/include/freetype/ftglyph.h",
+      "sha256": "a63adf3d0ebd6c766457b85965ece07671cb320185738f7222a5f8e11c0079cc",
+      "bytes": 39819
+    },
+    {
+      "file": "VisualC/external/include/freetype/ftgxval.h",
+      "sha256": "ff9d9f01b7b7f804ce7c32c156bcf312af33403bd5e1e1ec0d04f59e61eab46b",
+      "bytes": 12600
+    },
+    {
+      "file": "VisualC/external/include/freetype/ftgzip.h",
+      "sha256": "0aee17357ab3b13afe68122f7774e6aa8ba1c2174a4b9543f04e9adb48a55f77",
+      "bytes": 4288
+    },
+    {
+      "file": "VisualC/external/include/freetype/ftimage.h",
+      "sha256": "0392dd58624e4e4beff883dd03257ae6a45aba10ce4ea1d4532563a21ca08497",
+      "bytes": 82550
+    },
+    {
+      "file": "VisualC/external/include/freetype/ftincrem.h",
+      "sha256": "c7b71a9a34ee396a3f9e6a92e29b5abee71ce16a49a8698aa0747c44f4669fc9",
+      "bytes": 11406
+    },
+    {
+      "file": "VisualC/external/include/freetype/ftlcdfil.h",
+      "sha256": "6a2a22cf103fcae5d4f3ef250f8aa3c01c0e7c2397071bc466c2918a0dd7b6a0",
+      "bytes": 9309
+    },
+    {
+      "file": "VisualC/external/include/freetype/ftlist.h",
+      "sha256": "64dd0055d44b11aa0cffbcc3fea5e6cfe690ca24278421b291062d6bd5089686",
+      "bytes": 16764
+    },
+    {
+      "file": "VisualC/external/include/freetype/ftlzw.h",
+      "sha256": "8f69c0c52920865fec98930e2d06397ad5ece1be2c52398e366d6cc93713460b",
+      "bytes": 4256
+    },
+    {
+      "file": "VisualC/external/include/freetype/ftmac.h",
+      "sha256": "eea5d3a950c1d9523cfb1b87cc5dfb851c887f4f92ffb0031e50b346b6fffee3",
+      "bytes": 17098
+    },
+    {
+      "file": "VisualC/external/include/freetype/ftmm.h",
+      "sha256": "3d8b6be348e38d4cf4cf619dfa18b208e16d0b89559e2cc7ef72e8fecb20b0bc",
+      "bytes": 22712
+    },
+    {
+      "file": "VisualC/external/include/freetype/ftmodapi.h",
+      "sha256": "5f87a95b9e52c0d5b890c459258216b4636a59bfb1af61a2053b70f2c6324674",
+      "bytes": 32293
+    },
+    {
+      "file": "VisualC/external/include/freetype/ftmoderr.h",
+      "sha256": "2426963f13de1412eefd218b2028cf94775f5f4dbc6ef4c0d95673483be9fd25",
+      "bytes": 10426
+    },
+    {
+      "file": "VisualC/external/include/freetype/ftotval.h",
+      "sha256": "19c414d1e6fc31989a5a90450ec048136eab2e49b6a1fdb2be5889ba87092ad9",
+      "bytes": 7136
+    },
+    {
+      "file": "VisualC/external/include/freetype/ftoutln.h",
+      "sha256": "d65ef8998a2c48491ce94fdc32c15552fa9aecb45cb4ea1b388a616d49adbd5d",
+      "bytes": 33922
+    },
+    {
+      "file": "VisualC/external/include/freetype/ftpfr.h",
+      "sha256": "6d2160db70ba0eca66b84318a018be390de53c538021af7370f7b42280eb71d3",
+      "bytes": 6289
+    },
+    {
+      "file": "VisualC/external/include/freetype/ftrender.h",
+      "sha256": "261fe2d866fe1cb76e95709ddb10809078d82fde9671b90dfd2290b9a62baec4",
+      "bytes": 11719
+    },
+    {
+      "file": "VisualC/external/include/freetype/ftsizes.h",
+      "sha256": "e3c675f77bae9ad2090c17041fbe242bbc441ee10772bcf1cbb5e88192999e67",
+      "bytes": 9561
+    },
+    {
+      "file": "VisualC/external/include/freetype/ftsnames.h",
+      "sha256": "c3913a63a4eea8aaceec6e5fb71c3f78eba6a7fe64214bea5d8cdada868429c7",
+      "bytes": 11175
+    },
+    {
+      "file": "VisualC/external/include/freetype/ftstroke.h",
+      "sha256": "a09bb514e0d0c9496092aa5e30ef72e63db2297cd483b0254c9bed5bd98e5257",
+      "bytes": 21601
+    },
+    {
+      "file": "VisualC/external/include/freetype/ftsynth.h",
+      "sha256": "0fe23c385334632cd2afac01e582abe662bb088fe96bd19f8df05c6b63c700be",
+      "bytes": 3975
+    },
+    {
+      "file": "VisualC/external/include/freetype/ftsystem.h",
+      "sha256": "9da106d39c230fff8e529cfc1826d122a33bda1d45d2957ab3d8d409f1752444",
+      "bytes": 10197
+    },
+    {
+      "file": "VisualC/external/include/freetype/fttrigon.h",
+      "sha256": "9b690e8246fdfbfbf7269ee1f2c64855406b2c23c701e83ee00b5cde11ee0789",
+      "bytes": 8443
+    },
+    {
+      "file": "VisualC/external/include/freetype/fttypes.h",
+      "sha256": "aea45a0f678d745ce77533ad90ce585c3eb1621e6c58ebc30e92ed7ad34a686b",
+      "bytes": 35378
+    },
+    {
+      "file": "VisualC/external/include/freetype/ftwinfnt.h",
+      "sha256": "368a3766c50262b44cdf0fa3e61d33734f31a2402b6a9521cfaa73baa0030324",
+      "bytes": 10403
+    },
+    {
+      "file": "VisualC/external/include/freetype/ftxf86.h",
+      "sha256": "ab4719ee5c66d3b2c6ec946dfbe412ee55c7f164cf59e6f213898b62aa0e28ac",
+      "bytes": 4721
+    },
+    {
+      "file": "VisualC/external/include/freetype/t1tables.h",
+      "sha256": "94d686beb25aff1235371303f212ca91a6aeb468c54ee44aaf60d2a06d240ac7",
+      "bytes": 27036
+    },
+    {
+      "file": "VisualC/external/include/freetype/ttnameid.h",
+      "sha256": "c5f0ce0572e76af8171c287bd9139fb7fba074a789cd061c6017f4b688992263",
+      "bytes": 61390
+    },
+    {
+      "file": "VisualC/external/include/freetype/tttables.h",
+      "sha256": "2aaf775558b1496d7242b4836749c1119c8340db5263db2792c1c7dd0366b64a",
+      "bytes": 41136
+    },
+    {
+      "file": "VisualC/external/include/freetype/tttags.h",
+      "sha256": "93205aad58692d933d60b1ee16d8a41f2f6cd3235695dfcdfaf01fe59f059bec",
+      "bytes": 5002
+    },
+    {
+      "file": "VisualC/external/include/freetype/ttunpat.h",
+      "sha256": "2e71bc232442ffb8592549963af7124e14c53367848549a6d1ccb870a7a4b4f0",
+      "bytes": 2229
+    },
+    {
+      "file": "VisualC/external/include/ft2build.h",
+      "sha256": "45df547ebbf589d1e4e4881b9886218ccccf5594209342e31e411be383753185",
+      "bytes": 3890
+    },
+    {
+      "file": "VisualC/external/lib/x64/LICENSE.freetype.txt",
+      "sha256": "82c8d5c0b552203dd1600157a82fa693ac7271de756c24ff91101e6fa0decc52",
+      "bytes": 7033
+    },
+    {
+      "file": "VisualC/external/lib/x64/LICENSE.zlib.txt",
+      "sha256": "0c9b1bd8cd0ee8d12caf358b4f25c96c877ccd73a6f8ca21c8b2085aa1c14cf6",
+      "bytes": 1446
+    },
+    {
+      "file": "VisualC/external/lib/x64/libfreetype-6.dll",
+      "sha256": "b5fd7292ac7b90e5372cfbd199ca4416fd3a12c33e14711b726c0eae928ab7e8",
+      "bytes": 540160
+    },
+    {
+      "file": "VisualC/external/lib/x64/libfreetype-6.lib",
+      "sha256": "6c967c05db9cd6b9ea17aad6e365d20bf1ed4f7ffaa9cf64f175f7d0aeb1893f",
+      "bytes": 56346
+    },
+    {
+      "file": "VisualC/external/lib/x64/zlib1.dll",
+      "sha256": "a004279a3c897dc5fbfd38a580077039ba89268525d07a1631a2989507ae412e",
+      "bytes": 133632
+    },
+    {
+      "file": "VisualC/external/lib/x86/LICENSE.freetype.txt",
+      "sha256": "82c8d5c0b552203dd1600157a82fa693ac7271de756c24ff91101e6fa0decc52",
+      "bytes": 7033
+    },
+    {
+      "file": "VisualC/external/lib/x86/LICENSE.zlib.txt",
+      "sha256": "0c9b1bd8cd0ee8d12caf358b4f25c96c877ccd73a6f8ca21c8b2085aa1c14cf6",
+      "bytes": 1446
+    },
+    {
+      "file": "VisualC/external/lib/x86/libfreetype-6.dll",
+      "sha256": "07599bd83448980307b09476bab0cd7f0d36e83811632be14946e762ec3907fa",
+      "bytes": 501760
+    },
+    {
+      "file": "VisualC/external/lib/x86/libfreetype-6.lib",
+      "sha256": "f2849c4279cd667db16b3e9400c24b510c0346aaa4438093c7445af5735c1166",
+      "bytes": 57544
+    },
+    {
+      "file": "VisualC/external/lib/x86/zlib1.dll",
+      "sha256": "a8e9de85d4369941da8e4f5329a38f58349a8b898c7cbd57e416039d05891334",
+      "bytes": 123904
+    },
+    {
+      "file": "VisualC/glfont/glfont.vcxproj",
+      "sha256": "398b897a23ad62c17d58e35294eddf2bedbfe700b673642e0c459107d13fb9d7",
+      "bytes": 12066
+    },
+    {
+      "file": "VisualC/glfont/glfont_VS2008.vcproj",
+      "sha256": "e01768377210c770a818e457f22bacd3d08fe7b4c507f152ea5bac0992db7b25",
+      "bytes": 8354
+    },
+    {
+      "file": "VisualC/resource.h",
+      "sha256": "cfeb7362d83f211c8a0a0ff75023c53189494f530f3d2afb8cb49ed8c4f2e3e4",
+      "bytes": 395
+    },
+    {
+      "file": "VisualC/showfont/showfont.vcxproj",
+      "sha256": "a69be0d18eb672f42f97729e7c37e0be3ad6a4d32d47f5b832d4c7d4ea6c3301",
+      "bytes": 11978
+    },
+    {
+      "file": "Xcode-iOS/SDL_ttf.xcodeproj/project.pbxproj",
+      "sha256": "068ef0edf3f8ec29d01ca015f1371c1ce381202d9106f88c4e5dbd63d47e189a",
+      "bytes": 25194
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/FreeType",
+      "sha256": "ebaee3c8baed1ad5361123440c379fb785008d1aa28fec87f0fde40a2a918cea",
+      "bytes": 1384540
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/config/ftconfig.h",
+      "sha256": "955655bbdc9b2059c3376d7ed02471e983a7ca57938251be6a283774ba9b1a67",
+      "bytes": 21385
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/config/ftheader.h",
+      "sha256": "64d89950078c0229396af1f2603383b164c18d3112fce3693c1c358073ab1b77",
+      "bytes": 25768
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/config/ftmodule.h",
+      "sha256": "0e069d8b692567962a5ddd832333c7915ed8a976ca08d2da017b64e001ab6834",
+      "bytes": 1056
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/config/ftoption.h",
+      "sha256": "5276eb10d457b461c253a9ee1f20542b744972c455a8515e50203aad68ba0c74",
+      "bytes": 52210
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/config/ftstdlib.h",
+      "sha256": "9205c35dd29336423991fb4df29400dbb30bc4e82ad0de8fbd2b39aef427d44d",
+      "bytes": 7313
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/freetype.h",
+      "sha256": "3e53c3b2e31b4a804b0285925e57714adb323df459f77f6d26ae47eadcab99d4",
+      "bytes": 249981
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/ftadvanc.h",
+      "sha256": "45ac28095d47c3ee5e7caf38f95434fd071c5417fe8884a61f47323a46b0b52b",
+      "bytes": 10342
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/ftautoh.h",
+      "sha256": "1bf45ba785b7ee0807aea4fcf79e7bd831c3207d1ef3c9e3e4579444ff9943e2",
+      "bytes": 12765
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/ftbbox.h",
+      "sha256": "907256df4791d4713ef09b8806a9d27b5c37479eb115f17764af78e3dd0cb696",
+      "bytes": 5245
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/ftbdf.h",
+      "sha256": "10ec7c4cf43ff790df325473fedbd50606be50409e87039cbeb4ff415d31f88b",
+      "bytes": 6749
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/ftbitmap.h",
+      "sha256": "d4d3b6528daf1285e8779a040c4ffef262b84f16543f464cce4cd86d47faf9a9",
+      "bytes": 13998
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/ftbzip2.h",
+      "sha256": "0099f5a6f54a5de902b98bc404be22c4da31d4d6e21d43404ed79dc9f5b364ca",
+      "bytes": 4307
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/ftcache.h",
+      "sha256": "dff20cd27dea461a41e761b14625fe7b25d03d7c22f8117398388cc0a9197c28",
+      "bytes": 60826
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/ftcffdrv.h",
+      "sha256": "6661bf0e43c03e0a1dd5c2ccb4024d9d67afd454ab0b2ca96edbbdc5c06b4e35",
+      "bytes": 4589
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/ftchapters.h",
+      "sha256": "8cf94c614f4a2764dbecbc3436f5a075a6e0d44ed1452169ff36e8037eb17b0b",
+      "bytes": 9218
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/ftcid.h",
+      "sha256": "3dd3b1a20d9a0b2975369666e7e09c20454f996c581a02c1319663f46da8c9d4",
+      "bytes": 5579
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/fterrdef.h",
+      "sha256": "b77c592abf2b8e167369fc32ec95d8ff95faeec20031277e728d15cda6a219a1",
+      "bytes": 12399
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/fterrors.h",
+      "sha256": "ad92099b3db48d366c2136c1d96945fc6c6ae3cdd863455fe11d62d111f07cc8",
+      "bytes": 9292
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/ftgasp.h",
+      "sha256": "edcafc768f1417b7c4b506f13fc85e3f57c0a247c048020fdc93e2f02851d5de",
+      "bytes": 4502
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/ftglyph.h",
+      "sha256": "a63adf3d0ebd6c766457b85965ece07671cb320185738f7222a5f8e11c0079cc",
+      "bytes": 39819
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/ftgxval.h",
+      "sha256": "ff9d9f01b7b7f804ce7c32c156bcf312af33403bd5e1e1ec0d04f59e61eab46b",
+      "bytes": 12600
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/ftgzip.h",
+      "sha256": "0aee17357ab3b13afe68122f7774e6aa8ba1c2174a4b9543f04e9adb48a55f77",
+      "bytes": 4288
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/ftimage.h",
+      "sha256": "0392dd58624e4e4beff883dd03257ae6a45aba10ce4ea1d4532563a21ca08497",
+      "bytes": 82550
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/ftincrem.h",
+      "sha256": "c7b71a9a34ee396a3f9e6a92e29b5abee71ce16a49a8698aa0747c44f4669fc9",
+      "bytes": 11406
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/ftlcdfil.h",
+      "sha256": "6a2a22cf103fcae5d4f3ef250f8aa3c01c0e7c2397071bc466c2918a0dd7b6a0",
+      "bytes": 9309
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/ftlist.h",
+      "sha256": "64dd0055d44b11aa0cffbcc3fea5e6cfe690ca24278421b291062d6bd5089686",
+      "bytes": 16764
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/ftlzw.h",
+      "sha256": "8f69c0c52920865fec98930e2d06397ad5ece1be2c52398e366d6cc93713460b",
+      "bytes": 4256
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/ftmac.h",
+      "sha256": "eea5d3a950c1d9523cfb1b87cc5dfb851c887f4f92ffb0031e50b346b6fffee3",
+      "bytes": 17098
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/ftmm.h",
+      "sha256": "3d8b6be348e38d4cf4cf619dfa18b208e16d0b89559e2cc7ef72e8fecb20b0bc",
+      "bytes": 22712
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/ftmodapi.h",
+      "sha256": "5f87a95b9e52c0d5b890c459258216b4636a59bfb1af61a2053b70f2c6324674",
+      "bytes": 32293
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/ftmoderr.h",
+      "sha256": "2426963f13de1412eefd218b2028cf94775f5f4dbc6ef4c0d95673483be9fd25",
+      "bytes": 10426
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/ftotval.h",
+      "sha256": "19c414d1e6fc31989a5a90450ec048136eab2e49b6a1fdb2be5889ba87092ad9",
+      "bytes": 7136
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/ftoutln.h",
+      "sha256": "d65ef8998a2c48491ce94fdc32c15552fa9aecb45cb4ea1b388a616d49adbd5d",
+      "bytes": 33922
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/ftpfr.h",
+      "sha256": "6d2160db70ba0eca66b84318a018be390de53c538021af7370f7b42280eb71d3",
+      "bytes": 6289
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/ftrender.h",
+      "sha256": "261fe2d866fe1cb76e95709ddb10809078d82fde9671b90dfd2290b9a62baec4",
+      "bytes": 11719
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/ftsizes.h",
+      "sha256": "e3c675f77bae9ad2090c17041fbe242bbc441ee10772bcf1cbb5e88192999e67",
+      "bytes": 9561
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/ftsnames.h",
+      "sha256": "c3913a63a4eea8aaceec6e5fb71c3f78eba6a7fe64214bea5d8cdada868429c7",
+      "bytes": 11175
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/ftstroke.h",
+      "sha256": "a09bb514e0d0c9496092aa5e30ef72e63db2297cd483b0254c9bed5bd98e5257",
+      "bytes": 21601
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/ftsynth.h",
+      "sha256": "0fe23c385334632cd2afac01e582abe662bb088fe96bd19f8df05c6b63c700be",
+      "bytes": 3975
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/ftsystem.h",
+      "sha256": "9da106d39c230fff8e529cfc1826d122a33bda1d45d2957ab3d8d409f1752444",
+      "bytes": 10197
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/fttrigon.h",
+      "sha256": "9b690e8246fdfbfbf7269ee1f2c64855406b2c23c701e83ee00b5cde11ee0789",
+      "bytes": 8443
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/fttypes.h",
+      "sha256": "aea45a0f678d745ce77533ad90ce585c3eb1621e6c58ebc30e92ed7ad34a686b",
+      "bytes": 35378
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/ftwinfnt.h",
+      "sha256": "368a3766c50262b44cdf0fa3e61d33734f31a2402b6a9521cfaa73baa0030324",
+      "bytes": 10403
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/ftxf86.h",
+      "sha256": "ab4719ee5c66d3b2c6ec946dfbe412ee55c7f164cf59e6f213898b62aa0e28ac",
+      "bytes": 4721
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/t1tables.h",
+      "sha256": "94d686beb25aff1235371303f212ca91a6aeb468c54ee44aaf60d2a06d240ac7",
+      "bytes": 27036
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/ttnameid.h",
+      "sha256": "c5f0ce0572e76af8171c287bd9139fb7fba074a789cd061c6017f4b688992263",
+      "bytes": 61390
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/tttables.h",
+      "sha256": "2aaf775558b1496d7242b4836749c1119c8340db5263db2792c1c7dd0366b64a",
+      "bytes": 41136
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/tttags.h",
+      "sha256": "93205aad58692d933d60b1ee16d8a41f2f6cd3235695dfcdfaf01fe59f059bec",
+      "bytes": 5002
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/freetype/ttunpat.h",
+      "sha256": "2e71bc232442ffb8592549963af7124e14c53367848549a6d1ccb870a7a4b4f0",
+      "bytes": 2229
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Headers/ft2build.h",
+      "sha256": "45df547ebbf589d1e4e4881b9886218ccccf5594209342e31e411be383753185",
+      "bytes": 3890
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Resources/English.lproj/InfoPlist.strings",
+      "sha256": "a727b5afc303c656707571957095e42fbc8259550bd8404a68fc1ba0e8a4fd8b",
+      "bytes": 664
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Resources/Info.plist",
+      "sha256": "2e02d688e01f78a7c49602516d72cbf5c833522746d3a02ac96b3922f619caf8",
+      "bytes": 716
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/A/Resources/LICENSE.freetype.txt",
+      "sha256": "7e8bc99dd13b4c2f6a5f7b8129ebb56beffa188c80c134127aab64ce7f53d225",
+      "bytes": 6860
+    },
+    {
+      "file": "Xcode/Info-Framework.plist",
+      "sha256": "b43aac2b92083face285fddaa429617274d5d3fdb4b26c1c35d0a216e0ee9847",
+      "bytes": 667
+    },
+    {
+      "file": "Xcode/SDL_ttf.xcodeproj/project.pbxproj",
+      "sha256": "353b1950d7192f9b71643d05612d61c908daa76f5a6dc0031a42944bd4e36253",
+      "bytes": 19931
+    },
+    {
+      "file": "Xcode/glfont/English.lproj/InfoPlist.strings",
+      "sha256": "ac7246987ed0694b8cf968b90faa2964763f37e4991ff10875388201839aeead",
+      "bytes": 532
+    },
+    {
+      "file": "Xcode/glfont/Info-glfont__Upgraded_.plist",
+      "sha256": "a84f6eae534d62fd4df3e0d2673789032dd3195ef789db0fb33922c6d3139639",
+      "bytes": 701
+    },
+    {
+      "file": "Xcode/glfont/SDLMain.h",
+      "sha256": "350013f0a74b18aa885e1c2f15e2fff28d7a2b57f530989ea899890ada385803",
+      "bytes": 374
+    },
+    {
+      "file": "Xcode/glfont/SDLMain.m",
+      "sha256": "e3aa3d1e48ce959f205455e23799cd3dcfc591fb7ed9974fe56dcb47f958359a",
+      "bytes": 11248
+    },
+    {
+      "file": "Xcode/glfont/glfont.xcodeproj/project.pbxproj",
+      "sha256": "db0b8af42b68268bbef2e8bd4b2700f8bf5b0e513581430e825effbb712b6cd8",
+      "bytes": 11616
+    },
+    {
+      "file": "Xcode/package",
+      "sha256": "4fd5129027a88e97844b78981a9a24f88ea9a7f14798e8c70883bcd2ce13f3f3",
+      "bytes": 6460
+    },
+    {
+      "file": "Xcode/pkg-support/SDL_ttf.info",
+      "sha256": "793db819965f21e8ce422faa3f9ce3f71b9536c80f4b6dc493393e74e37f755a",
+      "bytes": 321
+    },
+    {
+      "file": "Xcode/pkg-support/mkpackage.sh",
+      "sha256": "7d9f6bb7172023812deb59bd1336adbf09b7d001f4a164f45e792238c8256591",
+      "bytes": 707
+    },
+    {
+      "file": "Xcode/pkg-support/resources/ReadMe.txt",
+      "sha256": "aa21cdf33c4104932ff112864058aec173e980c5bbaae1c58a9513d6a96adb09",
+      "bytes": 1676
+    },
+    {
+      "file": "Xcode/pkg-support/resources/Welcome.txt",
+      "sha256": "f6881f5294ab76a04b65ac825761f7b3c962c48e2889123f688027c0d2df9d52",
+      "bytes": 185
+    },
+    {
+      "file": "Xcode/showfont/English.lproj/InfoPlist.strings",
+      "sha256": "ac7246987ed0694b8cf968b90faa2964763f37e4991ff10875388201839aeead",
+      "bytes": 532
+    },
+    {
+      "file": "Xcode/showfont/Info-showfont__Upgraded_.plist",
+      "sha256": "78bcb97b3455cb912cd74a8032ec9490e5a23f5572dc89d862262f94ca33ca20",
+      "bytes": 703
+    },
+    {
+      "file": "Xcode/showfont/SDLMain.h",
+      "sha256": "350013f0a74b18aa885e1c2f15e2fff28d7a2b57f530989ea899890ada385803",
+      "bytes": 374
+    },
+    {
+      "file": "Xcode/showfont/SDLMain.m",
+      "sha256": "e3aa3d1e48ce959f205455e23799cd3dcfc591fb7ed9974fe56dcb47f958359a",
+      "bytes": 11248
+    },
+    {
+      "file": "Xcode/showfont/showfont.xcodeproj/project.pbxproj",
+      "sha256": "51c9a1bf305c7adefe202cbcf98ae50ca59e7a9e3939e66c0b36a0b2c90adf43",
+      "bytes": 11331
+    },
+    {
+      "file": "acinclude/libtool.m4",
+      "sha256": "be3dac5b0e4f4a284296089565b484ad08286bc38969776a79f251e9afcf4d0c",
+      "bytes": 260282
+    },
+    {
+      "file": "acinclude/ltdl.m4",
+      "sha256": "8d97549b3bf91597673cedcd7208143a860aec67393b544e52dfc9f176ab53e8",
+      "bytes": 26665
+    },
+    {
+      "file": "acinclude/ltoptions.m4",
+      "sha256": "25335bc46ac4bf7f7086c74141c3b5823c8986357fc82daf029474f51d2f7874",
+      "bytes": 12018
+    },
+    {
+      "file": "acinclude/ltsugar.m4",
+      "sha256": "94be624a5012268893848d72463939eb0b11932e83a7337ce9e9c3a75a76d194",
+      "bytes": 4452
+    },
+    {
+      "file": "acinclude/ltversion.m4",
+      "sha256": "f6590808ddc4561c2816b9df5b68aa72324aff93c97a3617a1a4b7c5cf2dadcf",
+      "bytes": 781
+    },
+    {
+      "file": "acinclude/lt~obsolete.m4",
+      "sha256": "c381ebd410139c7afbb002dab09b043262c2357c4858bfa07416e2582b7a4ddd",
+      "bytes": 5786
+    },
+    {
+      "file": "acinclude/pkg.m4",
+      "sha256": "a4046b4795803251f46fd9e73601d7507a269a1a2da2819f8bc9a68cd3770c6c",
+      "bytes": 5221
+    },
+    {
+      "file": "acinclude/sdl2.m4",
+      "sha256": "2b9df59733970f48144b65d36e9b15f5c4d86c27cf750933f269871bb44bfc3c",
+      "bytes": 6982
+    },
+    {
+      "file": "aclocal.m4",
+      "sha256": "915cf74ec5938c690cefc6f09793a89e34cc48572044de4c5dca7566fa4d57fb",
+      "bytes": 42881
+    },
+    {
+      "file": "autogen.sh",
+      "sha256": "827a96a599995447cc17296fc7a7ce3b0359c73953e95ef115c4855ed8441cd3",
+      "bytes": 167
+    },
+    {
+      "file": "config.guess",
+      "sha256": "74864f1132e27449adb18f2ace0a1d738efc412217ea538e9b4d3c61dda63e83",
+      "bytes": 44338
+    },
+    {
+      "file": "config.sub",
+      "sha256": "08d6ed3ee907ae27b0b37bcec5e1161a9923b2a2617bf8de957d8d3c12952f78",
+      "bytes": 36985
+    },
+    {
+      "file": "configure",
+      "sha256": "5ffed7efbb42dc3f2ea8b37e9a9c4897117f44dfe8b2746d16c75350dc3468f7",
+      "bytes": 443394
+    },
+    {
+      "file": "configure.in",
+      "sha256": "e7daa8a745fcce8ef85fc82951d9386f58583730b5e0d3c3e1f3bdb968c3ac49",
+      "bytes": 4772
+    },
+    {
+      "file": "debian/changelog",
+      "sha256": "2e32c11f80a5191f5cf247d5efd1cb2513fa3366e666e2a6c5b587cfe63dcecb",
+      "bytes": 4499
+    },
+    {
+      "file": "debian/compat",
+      "sha256": "2e6d31a5983a91251bfae5aefa1c0a19d8ba3cf601d0e8a706b4cfa9661a6b8a",
+      "bytes": 2
+    },
+    {
+      "file": "debian/control",
+      "sha256": "ee934f0b368ec7e0321019109117ec67c3b94ae7890ec628f961a10011878d1e",
+      "bytes": 1338
+    },
+    {
+      "file": "debian/copyright",
+      "sha256": "3bd170f99ef16b5d2b96d4c0a0d9dc25ae04099432e202dd7c631b775d3c843a",
+      "bytes": 1610
+    },
+    {
+      "file": "debian/docs",
+      "sha256": "f09de17fd61e720f479e16a99243ada24aafe2cc7bcba5ab57e8bce710c5ae7a",
+      "bytes": 11
+    },
+    {
+      "file": "debian/examples/Makefile",
+      "sha256": "c85c3af9d8cc61e1b2c6402abd9aad475b93ba9ca319d4ace9e30fdef9f252aa",
+      "bytes": 318
+    },
+    {
+      "file": "debian/libsdl2-ttf-dev.examples",
+      "sha256": "31518fd6eaeabd3919aa75468e24dd796e0f6abb7366a5cb705f1da5af3b0175",
+      "bytes": 45
+    },
+    {
+      "file": "debian/libsdl2-ttf-dev.install",
+      "sha256": "cf70d43951322244dbf1b1f5d95b27466cb88f7f24bb06b84b03d49a539f1fdd",
+      "bytes": 67
+    },
+    {
+      "file": "debian/libsdl2-ttf.install",
+      "sha256": "0ff7b540b3e53d1d4d90544bc953d733e180b55ff772fa85ec29e497196454ef",
+      "bytes": 20
+    },
+    {
+      "file": "debian/rules",
+      "sha256": "53b695beb111e959658d317a4fb8bfaadb046b9b97804ddc8a9faa94091c390d",
+      "bytes": 446
+    },
+    {
+      "file": "debian/source/format",
+      "sha256": "e8e18df40bcd69d6aa404282679186d9b8256ac63a5b4e80d7f081e8a0095a2e",
+      "bytes": 13
+    },
+    {
+      "file": "debian/watch",
+      "sha256": "f61c6a5ca6802b253f69da2fbf20be5068159132471ae8ae2c9938c494dbe03b",
+      "bytes": 85
+    },
+    {
+      "file": "depcomp",
+      "sha256": "4e03a2dac17daf8c34da17c9f89935205982e2a0eda789f5c35ecce7bf2e0bcd",
+      "bytes": 17574
+    },
+    {
+      "file": "external/freetype-2.4.12/ChangeLog",
+      "sha256": "17cba443f35885c7dbdbf215db9ec538c4686b8ccdce70524408ac3d2f618e1f",
+      "bytes": 207314
+    },
+    {
+      "file": "external/freetype-2.4.12/ChangeLog.20",
+      "sha256": "f44209b26d6d78d5de6d3ef3676bfe69ec91b2ae0da97866fa80de15864a4ab6",
+      "bytes": 91573
+    },
+    {
+      "file": "external/freetype-2.4.12/ChangeLog.21",
+      "sha256": "44354ea3f3c51e7dfdd26dc3a383cf7491b9488a30482c6cafc16808e9ac227a",
+      "bytes": 329162
+    },
+    {
+      "file": "external/freetype-2.4.12/ChangeLog.22",
+      "sha256": "feed8579d8ce9c2abd8591599114f9fafc6a541d5be4569ac329384212cf3059",
+      "bytes": 99796
+    },
+    {
+      "file": "external/freetype-2.4.12/ChangeLog.23",
+      "sha256": "0b1f12c60b99ed9dfbbe4342132469a98f87465383d3baedef0074d8cecbc976",
+      "bytes": 272345
+    },
+    {
+      "file": "external/freetype-2.4.12/Jamfile",
+      "sha256": "d5dd442d80a28236681bfc27d1c37f40bd836cc50c0a65aaa534ae5866099c2f",
+      "bytes": 5719
+    },
+    {
+      "file": "external/freetype-2.4.12/Jamrules",
+      "sha256": "e35a76222f55b2da6b169236133b469c43be453b4fedddc035ddf333a3b46f06",
+      "bytes": 1469
+    },
+    {
+      "file": "external/freetype-2.4.12/Makefile",
+      "sha256": "157582a68835f80120d7380926fbba5181b263699834bf0387e414c4a9b51095",
+      "bytes": 854
+    },
+    {
+      "file": "external/freetype-2.4.12/README",
+      "sha256": "41a92d5b3e9447a6bf7dc770e5aeb40e9b410b4427199035778dd1e9168380d4",
+      "bytes": 2340
+    },
+    {
+      "file": "external/freetype-2.4.12/README.git",
+      "sha256": "7ec694efea2b79fd7cf307113c9a45bfc0761d4147cb0c211678a85744b8a6e6",
+      "bytes": 1549
+    },
+    {
+      "file": "external/freetype-2.4.12/autogen.sh",
+      "sha256": "4e409f465a3324c9e22c5979c302e3a723db7c72f1f8dd642081fa61ca04730a",
+      "bytes": 3979
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/amiga/README",
+      "sha256": "14b2d7b2314b4cf86913a942a9a97726788c0f2e772ef97c2bb0e42430e5e5b7",
+      "bytes": 4666
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/amiga/include/freetype/config/ftconfig.h",
+      "sha256": "5ae53ea56662908265e438496e2415252db76c6240ffbd303bbf63d35d5f2db0",
+      "bytes": 2197
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/amiga/include/freetype/config/ftmodule.h",
+      "sha256": "6afca59e2eea88b8ec21b2b6b515db5f0d5e0d8c88620837bdb30130b0bbb05c",
+      "bytes": 4530
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/amiga/makefile",
+      "sha256": "b294149e7203c4b05524f687021f8ac7d5c087f2e22b39f8102900f237fe41d9",
+      "bytes": 7431
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/amiga/makefile.os4",
+      "sha256": "9326a3e2c670cb38d34d8d44a45b2cd1171d04d4e53c5df4da898032151d128e",
+      "bytes": 8316
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/amiga/smakefile",
+      "sha256": "b6a44cbf8db7f11013a462175298ddb165fed552b2ff2ff354a362232972f432",
+      "bytes": 7530
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/amiga/src/base/ftdebug.c",
+      "sha256": "be9eff0d8266b3555f70c713a529ffaf7609247bbcee23c2ba62ed1093927e1a",
+      "bytes": 8542
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/amiga/src/base/ftsystem.c",
+      "sha256": "feafba119d23d32a51b98c87bbfbd94737278971523264e58577ec8750cc2435",
+      "bytes": 20184
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/ansi/ansi-def.mk",
+      "sha256": "fa8749bd3e1fc31d2b1a3b596624be4db637136b9616d0ee45f55f2161c08dc4",
+      "bytes": 1650
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/ansi/ansi.mk",
+      "sha256": "616c54b811ee3617b1a5fc6fd08fe9a840c92560750f570dfa6605959bb075fa",
+      "bytes": 596
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/atari/ATARI.H",
+      "sha256": "c57f3d5e8da3d1e3dad3ca1b2ad26279d5ab012c98514f32ecffc62ae26ff51d",
+      "bytes": 415
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/atari/FNames.SIC",
+      "sha256": "64974058ddb9e52d9b8275af365af198aaceaacd6599880766e82b4d97d15ae3",
+      "bytes": 709
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/atari/FREETYPE.PRJ",
+      "sha256": "5badf0844ff49c5e4c2901451b5770147c593aee6c32c17d56d9e9fa7b203fbc",
+      "bytes": 579
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/atari/README.TXT",
+      "sha256": "f3ec5ccc1bd440451fde25cb2471239ac245e2c66e9bb68e17ccbc843c68fd77",
+      "bytes": 1457
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/atari/deflinejoiner.awk",
+      "sha256": "cad719e4e7307b9c0b664e5c4beb9b2d5da420b0a9bdc0499bf216cd8c88cfe6",
+      "bytes": 3962
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/atari/gen-purec-patch.sh",
+      "sha256": "ac026820c008f787dc2b144e517d4b130c07897226e250da400edd4ae2e5715a",
+      "bytes": 1014
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/beos/beos-def.mk",
+      "sha256": "2266d48f8874dfbef8bb4093cbbf975490a8f2073c13ea85fb7baf800d6d9c76",
+      "bytes": 1718
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/beos/beos.mk",
+      "sha256": "929677818ff3938273e7d7a093f2933624033e63508a7d78221266ff411b0bc8",
+      "bytes": 581
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/beos/detect.mk",
+      "sha256": "1f14f8190a54324ed9ecb08101be4b0d5fdf2ed30c78fa018f86bed48769a18c",
+      "bytes": 793
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/compiler/ansi-cc.mk",
+      "sha256": "289873fc111fe53f99a6dd01e9cfd07be3ca40e243503cfa9ed551cbea37410f",
+      "bytes": 1787
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/compiler/bcc-dev.mk",
+      "sha256": "4a875401caa3929f64462174bd2b1ca62b53d5ba59b698fdda4794a5e5cddbfd",
+      "bytes": 2015
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/compiler/bcc.mk",
+      "sha256": "0b29431488fa68634a16d822b5a1f91b3a4d0de7130ba6a3d15ace96494f626f",
+      "bytes": 1986
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/compiler/emx.mk",
+      "sha256": "d24018039ac0fe4b87efae9e57ca4baa0d7a31c0a4477892c85396d8cc1c9122",
+      "bytes": 1760
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/compiler/gcc-dev.mk",
+      "sha256": "8ee82198ecdafd3dab6d5b3d724dc934d0709715cef85dc2b7901eac95e30237",
+      "bytes": 2178
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/compiler/gcc.mk",
+      "sha256": "b4f53dde398706438c942acacd8d78d40bac36ab782ea34f57403d3c83f59c67",
+      "bytes": 1739
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/compiler/intelc.mk",
+      "sha256": "12e56a0d769ca5f323bc087cd75b9119935d3ef9ea7155a4203d73432ccbdc9c",
+      "bytes": 2062
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/compiler/unix-lcc.mk",
+      "sha256": "faec8902f8c715205e5f5daed9fcf9dc60409084265cd74d92c0c19c9b468762",
+      "bytes": 1786
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/compiler/visualage.mk",
+      "sha256": "df42a8bc4b2126f7d935df7afbf47ac150df31550a9d34c6fc2a9bf6c33db4eb",
+      "bytes": 1633
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/compiler/visualc.mk",
+      "sha256": "4961b3a5e2be50b19c20b35b8462a8d4343e8fb8f5677f35102ef436392ab67e",
+      "bytes": 1791
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/compiler/watcom.mk",
+      "sha256": "d4bdad2e2e4634d2319e5a0598e7babd587d493be400988878db47e103fd1085",
+      "bytes": 1856
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/compiler/win-lcc.mk",
+      "sha256": "50a00de07e4e7c8987cc2b0abc32c5b85ff3c5647c644a26d00286eb89059db6",
+      "bytes": 1723
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/detect.mk",
+      "sha256": "56913b7a19f62037b3663a566807a4c12beee8ad8d6102e9a59b5a03d4316322",
+      "bytes": 5238
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/dos/detect.mk",
+      "sha256": "efa573627b2e8adfa97c0af86c38cb2ec76a8e95b91459ebce79ad4e66853462",
+      "bytes": 3608
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/dos/dos-def.mk",
+      "sha256": "2b821064b10824ff1838e1b3bc035d3153fa77127f094f44ac9c3e9825a29978",
+      "bytes": 1037
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/dos/dos-emx.mk",
+      "sha256": "18a5b578ae66a7b0794b38947e5522f51d50dadc6b2cc1a18fb3a2f3836dac44",
+      "bytes": 567
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/dos/dos-gcc.mk",
+      "sha256": "69646f0d0767ecb7537f0989779e2bcfdf6b194f51f1c9f8fb7e4c9d72f3b535",
+      "bytes": 576
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/dos/dos-wat.mk",
+      "sha256": "a14ac3c7eca2404b9a8e60385a0bba7bf98ce7dcf83670e756b698f23fa8d090",
+      "bytes": 574
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/exports.mk",
+      "sha256": "c182422afc7f263c1b6f13d030f0e3607bcdfd5ceb18df48b8ee7e5d16dcd900",
+      "bytes": 2214
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/freetype.mk",
+      "sha256": "b01e0a9628a53a940b5a289a2343cae3051e283a4c4ef3e034379e82a0ca2784",
+      "bytes": 10950
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/link_dos.mk",
+      "sha256": "81ac2972b02be069f45d56adf9eb039fed0b11ef87eae9a92340068a05b14d59",
+      "bytes": 1048
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/link_std.mk",
+      "sha256": "2f4239d5dec9ecb24fe728d8e36b69f846e51106356d9c29e38bd16caf7ce558",
+      "bytes": 1029
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/mac/FreeType.m68k_cfm.make.txt",
+      "sha256": "44d26db8f130a99562ce28eb04f166b235b7607956bdb75bdfc323725707ab8f",
+      "bytes": 6279
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/mac/FreeType.m68k_far.make.txt",
+      "sha256": "c9f061ee35cdf3c3e7db0267f3c94475da7eea29a7ea684fc362df1211b4e0f1",
+      "bytes": 6271
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/mac/FreeType.ppc_carbon.make.txt",
+      "sha256": "88a2f1ce83340fb60950e2de65a88d2824f223039e430758146a8ba02b42a5fc",
+      "bytes": 6405
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/mac/FreeType.ppc_classic.make.txt",
+      "sha256": "bcbcdc4e56a77e909c1d47d900c5aeed3306af56384107a921e6c4770585bfb1",
+      "bytes": 6473
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/mac/README",
+      "sha256": "b23ce763998b99d84a5f5ba740b0be089485e73fa72614127d608461f3e5ea4d",
+      "bytes": 14489
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/mac/ascii2mpw.py",
+      "sha256": "b32557072861da70dc61e190197dfb6a5035cf8506dcaf67b4524633cd620b18",
+      "bytes": 1033
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/mac/ftlib.prj.xml",
+      "sha256": "b5e60ec36935a86c8e193226b42d5f9296294eb6b80ba20cf51153c06ac7d745",
+      "bytes": 73504
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/mac/ftmac.c",
+      "sha256": "5735fdca0d4e3e01699a625eb0bedf11eedee30a828102d6c64bc3f5303ddc01",
+      "bytes": 43468
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/modules.mk",
+      "sha256": "d97917b125c32a3ee9e0d56b6e82319a3273a22c28c1cc4f3144affe8a78af25",
+      "bytes": 2034
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/newline",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "bytes": 1
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/os2/detect.mk",
+      "sha256": "966082429a9b8c353e4886546a1c537a2fe7d221648f7f60e6e9e84406654b7c",
+      "bytes": 1553
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/os2/os2-def.mk",
+      "sha256": "f90c2824f0f77b62dd84d037d1c6d716367db7ed3b342f25f2af56bc72a9124c",
+      "bytes": 1038
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/os2/os2-dev.mk",
+      "sha256": "333c4d5e9ffabba143f584d853695f8a8a0dc4ad0d5d3d44e23b3b0cf82c1ecb",
+      "bytes": 762
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/os2/os2-gcc.mk",
+      "sha256": "fb95bfbc2f9d3b4adc2d8439952534f2ed1efd0c1fe276c8d0d9d488424820ea",
+      "bytes": 670
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/symbian/bld.inf",
+      "sha256": "85934ca0787649ae80acc047e2403ba207eb21348005bee84b610eeacd7da37b",
+      "bytes": 2996
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/symbian/freetype.mmp",
+      "sha256": "08c91fe9dc6c80f131db1e180b7cf430093204844d3f0c4c557987dda8ef43f7",
+      "bytes": 2492
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/toplevel.mk",
+      "sha256": "0a4ae49a2c69d4718fc8bc6c6925515c5fb304e8f4dc5607c3335718c41345f8",
+      "bytes": 6865
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/unix/aclocal.m4",
+      "sha256": "ca304ce6eeaeaf628cf022501762fc5afdd22a239bed858a86283fcc3ca2f6b7",
+      "bytes": 309352
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/unix/config.guess",
+      "sha256": "7fc62cf585aaeb4104ac6d508f62caa8c9e55fd3d30ec01b99e3aeadf459f606",
+      "bytes": 44922
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/unix/config.sub",
+      "sha256": "4add30a10b137a5a4667e12868fb4783e385dbf865cfb7017b205321bd1a2f39",
+      "bytes": 35521
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/unix/configure",
+      "sha256": "963afebeb1b4eaa8d8ffaeb2aa42b8f4f6716c0e3bd1e38fd8e177fb59d49cab",
+      "bytes": 440305
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/unix/configure.ac",
+      "sha256": "8880a941ee2aec42bf3dc2c9b88cd5a7ff81dc4e1bb6096e3aa273e5ffefcd79",
+      "bytes": 19350
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/unix/configure.raw",
+      "sha256": "96e0e37c48e2fbc0662f4e192baf172775a9faf6847924fd00a45fee14571275",
+      "bytes": 19353
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/unix/detect.mk",
+      "sha256": "f2ee85414251287828b779243c059c2f483cd5f78719e457163f851f00aadcaf",
+      "bytes": 2549
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/unix/freetype-config.in",
+      "sha256": "a5c830c48df4b6ef8fea7ba40284859487a0bbc3d21b4cff300cb6aba0779af4",
+      "bytes": 3730
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/unix/freetype2.in",
+      "sha256": "3bdd5911b02a27cbb358d411ff309ba9699ddbb8bbfdd1aa7eca39f2b6066001",
+      "bytes": 327
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/unix/freetype2.m4",
+      "sha256": "6e6e22239ff0086ced9aff8b927d8299b83cdeed199567d5e0e189028b4d73ba",
+      "bytes": 6346
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/unix/ft-munmap.m4",
+      "sha256": "7769d91d8358891790eb2cee48c738c13bccd198951adf8876f1d0c391b8ec4e",
+      "bytes": 872
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/unix/ft2unix.h",
+      "sha256": "45df547ebbf589d1e4e4881b9886218ccccf5594209342e31e411be383753185",
+      "bytes": 3890
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/unix/ftconfig.in",
+      "sha256": "a574fb8d53ff0162f0edaa059be74259fa020aaf2d898eb762b465d61f90f8cb",
+      "bytes": 21303
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/unix/ftsystem.c",
+      "sha256": "cdd665ec955f2b516e911119724fa90d48908ca7d2fb5254a8ee68c81df92ca8",
+      "bytes": 15306
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/unix/install-sh",
+      "sha256": "e7064b5e01a8d173409749c337966698fa04661cde1e3ef1a93be250eec0d2c3",
+      "bytes": 13998
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/unix/install.mk",
+      "sha256": "c5bc0ec8f89ebd4eaf8a4534b226b213af33142a1fa0b139d4abd74fbb5a51ee",
+      "bytes": 3855
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/unix/ltmain.sh",
+      "sha256": "0d404f35780a8e2d9d82a9a34b122f0b26c8c423a2f8bf066fa5a28d1feb83ff",
+      "bytes": 283474
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/unix/mkinstalldirs",
+      "sha256": "d4d0ff854079502708813e1cbbe62d85d96ac6ea920585833ec3decfd0beda92",
+      "bytes": 3495
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/unix/unix-cc.in",
+      "sha256": "9460bb31cf5e9dbc13d4502a7cd48794af410c4e72fe03ff42e2490f6f23a150",
+      "bytes": 2825
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/unix/unix-def.in",
+      "sha256": "f1d898ba3e3eb2b26394f7fe5699f7822265c1c187fd3c6f955be32ce6dfee8b",
+      "bytes": 3957
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/unix/unix-dev.mk",
+      "sha256": "9bd325cfafe128d52cf59007e5a632870b03149823f66a3c9551b664fc39d467",
+      "bytes": 694
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/unix/unix-lcc.mk",
+      "sha256": "b9b3a69999baee96c68637104a2711d2f617496f7ea8b6d59bcf5c5663ef06bf",
+      "bytes": 652
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/unix/unix.mk",
+      "sha256": "be31da9f781e1c0f5e9bdb8a192ba1b77b31f3ae8c684448cda72d74a14c8230",
+      "bytes": 1635
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/unix/unixddef.mk",
+      "sha256": "b6d774c04829b2211a074bdcf4aa6e8e64012379f81621af9cbf6a89f4b46db6",
+      "bytes": 978
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/vms/ftconfig.h",
+      "sha256": "c2462b5b552a777ce5a8f9e319f5de47aae57e5e4a0cba91092ebe097aaf83f2",
+      "bytes": 12133
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/vms/ftsystem.c",
+      "sha256": "9cffd52b707c3fb44daa4d597d752aebc3862b32b9b603da9c931511f443a8d8",
+      "bytes": 11826
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/win32/detect.mk",
+      "sha256": "04cc6915422b9891010c016f01155a4448d23f729a22ea8880ad6b206ced205c",
+      "bytes": 5098
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/win32/ftdebug.c",
+      "sha256": "815ff2509d889d2e13cef3821731de11f60fb093de3ae99ff9c41561a8b826f0",
+      "bytes": 7565
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/win32/vc2005/freetype.sln",
+      "sha256": "5b557251b012b961f5fd5d3a4411cbc389acf1fe4b2ca000296748c8c0167ac8",
+      "bytes": 2075
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/win32/vc2005/freetype.vcproj",
+      "sha256": "865c9085f8edb570a84ee49d53ef2d1a4a11e531d93daafd0320a17d902d8d5e",
+      "bytes": 46323
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/win32/vc2005/index.html",
+      "sha256": "2fc68cf6ab4f1e6a32de8f7472d5344668b673b208ad9025cfda8c48384edb69",
+      "bytes": 1291
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/win32/vc2008/freetype.sln",
+      "sha256": "a753fd06ea268b99af27853b9efabf5c3a9838ef6f83d0187166ea9aa312a2db",
+      "bytes": 2076
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/win32/vc2008/freetype.vcproj",
+      "sha256": "d95cace1fb51854c512588633d4739226f5fbfcb76905b940985da7c2f56fa13",
+      "bytes": 53650
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/win32/vc2008/index.html",
+      "sha256": "49997e447796326b9c7886683625f1b86e8cdb07af8690af093cd1df1eb97acc",
+      "bytes": 1291
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/win32/vc2010/freetype.sln",
+      "sha256": "c5cc7009d6cb6062b055a83153fdc8f2a5b8206e42f8a614c53ddaef5a927980",
+      "bytes": 1986
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/win32/vc2010/freetype.vcxproj",
+      "sha256": "4fdcc65d538b31bf0a27d3cd2b1f99b965e49665341262e254ece5956eed649a",
+      "bytes": 91409
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/win32/vc2010/freetype.vcxproj.filters",
+      "sha256": "c3bbc11c38c1455f8a2e8d438c0aa19bd60341591a4718bf91bfe01dd0ec72d1",
+      "bytes": 6030
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/win32/vc2010/index.html",
+      "sha256": "d40ec958abff2d50a78612c5461e1d8eae53ecd01042a254f95c4fa5ddde3a31",
+      "bytes": 1293
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/win32/visualc/freetype.dsp",
+      "sha256": "5bb9b45a03cce62b8c51120f7006aaa2b7fd43b9b71e8cfcf0d19cf6df8fe340",
+      "bytes": 12001
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/win32/visualc/freetype.dsw",
+      "sha256": "61cf538b0979af711667e268afae32de75c2eeed636a45b355bd55419d6e5791",
+      "bytes": 539
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/win32/visualc/freetype.sln",
+      "sha256": "650c5c98ea789c82f0b92552358d03a368220c2b82cbd3cb02772636035500df",
+      "bytes": 1979
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/win32/visualc/freetype.vcproj",
+      "sha256": "fbbf3cf577cf5fc57d411b5e1918b6928119a4d80733b718b31848aebd2b89cb",
+      "bytes": 53394
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/win32/visualc/index.html",
+      "sha256": "5e695f6a802a3641a25f0860d7335dc79ee1985dccbd9c4747fdea92df8aee26",
+      "bytes": 1328
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/win32/visualce/freetype.dsp",
+      "sha256": "5bb9b45a03cce62b8c51120f7006aaa2b7fd43b9b71e8cfcf0d19cf6df8fe340",
+      "bytes": 12001
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/win32/visualce/freetype.dsw",
+      "sha256": "61cf538b0979af711667e268afae32de75c2eeed636a45b355bd55419d6e5791",
+      "bytes": 539
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/win32/visualce/freetype.vcproj",
+      "sha256": "d1b8dc79990e6e45a15ce294da1c90012ab29b32fcf59ae8a6c0b31e45bb266a",
+      "bytes": 374248
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/win32/visualce/index.html",
+      "sha256": "4baf60f9f1b0c17b5fe447cf100e7019a2c650331c0200a663c2bd01e2d03057",
+      "bytes": 1516
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/win32/w32-bcc.mk",
+      "sha256": "b38ce1d3e3437f502896fa31183b709bde693f42daacf6a94369828c40a0db5b",
+      "bytes": 763
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/win32/w32-bccd.mk",
+      "sha256": "6b1137b32511ce5a64851d8ad92af4469dfede8e089b5828d94b98b988e83992",
+      "bytes": 644
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/win32/w32-dev.mk",
+      "sha256": "532f4febcb41dd772ee9baa7d4d65f86574d4008334fb22317980b88e7555ec0",
+      "bytes": 806
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/win32/w32-gcc.mk",
+      "sha256": "7d1c6ac5a34a614ef5ecd6ba52f84860b7003e3a8e8973840bca994805be1799",
+      "bytes": 845
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/win32/w32-icc.mk",
+      "sha256": "6d2a76384dfb2547e39e3466588220bbf0b17a7fb47f5849a93ae78e20a9adc9",
+      "bytes": 792
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/win32/w32-intl.mk",
+      "sha256": "8640f0af73443db17f2bd5b683d6768f9b33af09cafb37f31d8335569e671aa2",
+      "bytes": 789
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/win32/w32-lcc.mk",
+      "sha256": "c941770ff38195f603cec2307732f301b3b29281a19ca9bac4f3794b1293d8d3",
+      "bytes": 612
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/win32/w32-mingw32.mk",
+      "sha256": "73d6dab4d97d24d124cd11254b36698f372d64809b06bfddec7799d3706c91e2",
+      "bytes": 867
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/win32/w32-vcc.mk",
+      "sha256": "e58aa6a889dd25367fdb8f467fcd1505be80f5114d8ca2afc5976e9af51f2396",
+      "bytes": 757
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/win32/w32-wat.mk",
+      "sha256": "9fd0505954b2202e4c9828da6f7f927d8e303e1c8d4f28c2977924b0f25b08d1",
+      "bytes": 780
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/win32/win32-def.mk",
+      "sha256": "6bc63c376314a6531e4da27f9f29735d6f08bb713fac561b34e1bc26aa7f309e",
+      "bytes": 1074
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/wince/ftdebug.c",
+      "sha256": "b35c8272bda4a8c9d005883b5a64582b368e70cebab04f67ddcb9ea3f075fb47",
+      "bytes": 8130
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/wince/vc2005-ce/freetype.sln",
+      "sha256": "7504f792b91a5d9b1f57403dd10aff10564295dd1092807e30f6b080506e46dd",
+      "bytes": 22199
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/wince/vc2005-ce/freetype.vcproj",
+      "sha256": "b60cb1abdf750ee45bc819bd3e9b6d9b4c798aade732bdfe953e248ad75b92d7",
+      "bytes": 318143
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/wince/vc2005-ce/index.html",
+      "sha256": "7c069cc440a673a42cd30a1956de05b4e6a9101d903b94f57885a3ac131ce12d",
+      "bytes": 1479
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/wince/vc2008-ce/freetype.sln",
+      "sha256": "a717dc7fa3e5a5c7866b34762508459c6604c4ebed89a8b4316081b06b6ceea3",
+      "bytes": 22199
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/wince/vc2008-ce/freetype.vcproj",
+      "sha256": "63b49868109a33e69fefb7f26178ccb62e91e08b4437e7544c95330cc6113f1b",
+      "bytes": 364391
+    },
+    {
+      "file": "external/freetype-2.4.12/builds/wince/vc2008-ce/index.html",
+      "sha256": "dc0807c4b42776ec9fcfad6e97a7d685d2feccac5858fa1fcde5d91df3c85de6",
+      "bytes": 1476
+    },
+    {
+      "file": "external/freetype-2.4.12/configure",
+      "sha256": "aba0887881f329cdd46366d7ef3f4f70e4eacd780d54df6636f1868f9e3bf8f4",
+      "bytes": 3929
+    },
+    {
+      "file": "external/freetype-2.4.12/devel/ft2build.h",
+      "sha256": "fe317d9a0da519df7c866d19fc7c6130f72a3a2b823566ac65d2fbfd8aadafc6",
+      "bytes": 2002
+    },
+    {
+      "file": "external/freetype-2.4.12/devel/ftoption.h",
+      "sha256": "a434414f31a062521f4f02021a3f8e31dd8fb93f76ce8e1e78de53f07359ea27",
+      "bytes": 52162
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/CHANGES",
+      "sha256": "f961896466553a0c64c3c3ce82ff6629b4b41f416aeaaf35e34df06686a406c2",
+      "bytes": 145229
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/CUSTOMIZE",
+      "sha256": "3456a7582f588a1657875113419d3d573e494414fac16077a9aceca398438fd4",
+      "bytes": 5383
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/DEBUG",
+      "sha256": "140069c7da5d7722003a11427ac977f28a95c7c3138016afc490d7c792d87ef8",
+      "bytes": 7815
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/FTL.TXT",
+      "sha256": "f4b133e25df1f86ad3ffea453aa0e613f0474f34778dbbb3e437e7b2724937d8",
+      "bytes": 6741
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/GPLv2.TXT",
+      "sha256": "c4120c6752c910c299e3bd9cb3a46ff262c268303ca2069b61f92f10a5656c18",
+      "bytes": 17994
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/INSTALL",
+      "sha256": "7dcac10a563264e13e1d15269ce99bb9332380ed9428d4eaa38629406a9014fe",
+      "bytes": 2850
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/INSTALL.ANY",
+      "sha256": "8378b6f1e147f9becc1dfdee990478dde87f5699097add0bafec8c0bc325be84",
+      "bytes": 6081
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/INSTALL.CROSS",
+      "sha256": "8a2e14e030acbde7a909cc8010f6bf6d6af145ed5f25f037e0dd284b482598fa",
+      "bytes": 4789
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/INSTALL.GNU",
+      "sha256": "318952fe9e49d179f18c1721cebc46693e94c522c4f41871ba12adedcfab00bc",
+      "bytes": 5970
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/INSTALL.MAC",
+      "sha256": "258b56f8393bc9320a1c9b40343db6c1afc34b27dfa5dd9beecf4f5171306aa6",
+      "bytes": 1401
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/INSTALL.UNIX",
+      "sha256": "b709e12f3e278f8eb5f14723b2daeb107508e1038af9d5e1a36ebbaf9328221f",
+      "bytes": 3191
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/INSTALL.VMS",
+      "sha256": "9e6f1ebd4b3ac0f69966077535700e13f00ef4aa128a699c823990d7136aab28",
+      "bytes": 1959
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/LICENSE.TXT",
+      "sha256": "f6333b3a9106f10190e96d9f994f934deb7a5632851a1aaf846b94651a80f4da",
+      "bytes": 1611
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/MAKEPP",
+      "sha256": "e75a5a3f1c9d947b77a98dc64c83c69ef3ae8c383ab4a9571924017d90caf853",
+      "bytes": 255
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/PROBLEMS",
+      "sha256": "952f7bda69d65416e52e027dace6b456e19f059a3e2e412a0e26ecffee03f37b",
+      "bytes": 2714
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/TODO",
+      "sha256": "17e1e95c084dc5c617807657f61a79602351ba6edfaec0479e285d7906ebf5f5",
+      "bytes": 1391
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/VERSION.DLL",
+      "sha256": "bf66b9810f8dd822c6d1e969dc00da038f6d0c5292b62514aa5cd200df8d8c10",
+      "bytes": 4036
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/formats.txt",
+      "sha256": "49fa3eb2f31139fcac572c779b3b57964c2eaa80aa230f47109b25c58d5fa3c8",
+      "bytes": 8247
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/raster.txt",
+      "sha256": "b4bad85b43e7b68d0e347bd21303d9f6146f9da7ae8b9695bd745ec551d7fe8e",
+      "bytes": 24018
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/reference/README",
+      "sha256": "5b8c85edd92694d893fc5684448dfc2dc9a255f2de0d041ab8c785070d1e97ec",
+      "bytes": 191
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/reference/ft2-auto_hinter.html",
+      "sha256": "9ecb0b070e38322a2037efed8fd91de2de419ed8b389cedc0c648dd3502ef880",
+      "bytes": 15714
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/reference/ft2-base_interface.html",
+      "sha256": "291f40347f77c768c3bd550782d7fa9deb53bffe1e761d52909d77461c34c4e1",
+      "bytes": 212640
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/reference/ft2-basic_types.html",
+      "sha256": "7f88880aa83e0e2b5c0b84d2ffd3f3897b924ce85192a9e707eddcb913c301e1",
+      "bytes": 56517
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/reference/ft2-bdf_fonts.html",
+      "sha256": "f62b66110e13e51f863420b524c454360433839023d9717363dca42cb9180b36",
+      "bytes": 11207
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/reference/ft2-bitmap_handling.html",
+      "sha256": "b0d4a205b8537cdc6ab227f4914a3f52ac336546c800a6187a05a4156f46d30d",
+      "bytes": 13704
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/reference/ft2-bzip2.html",
+      "sha256": "a987cdb6c53b32733ee623f21db0471dc71e85ab54a37651bd60d5a5c723f64a",
+      "bytes": 4228
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/reference/ft2-cache_subsystem.html",
+      "sha256": "3a8d9288b20f320205fa5e10d536b73e4388ac1a2d3664c4fb0034a74b8b671d",
+      "bytes": 64365
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/reference/ft2-cff_driver.html",
+      "sha256": "1d01abf0c0dea9a95d89ab7237e975186a433afdf1233dcca74d11cee40cba1d",
+      "bytes": 6018
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/reference/ft2-cid_fonts.html",
+      "sha256": "06f675e9773ce32ea8bdb1313bef1b7969d70874ee7eebcb4c6afeb0e1feef8d",
+      "bytes": 8861
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/reference/ft2-computations.html",
+      "sha256": "32389e87c2682a772f639ac9f0c986b77a60d7c5ee1ed4fb518dbd81c27c5a28",
+      "bytes": 36070
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/reference/ft2-font_formats.html",
+      "sha256": "a26b897dc17762cb7b5030f1669a6c7cdb401c38cc8a9fd39601aa5622f541f4",
+      "bytes": 3464
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/reference/ft2-gasp_table.html",
+      "sha256": "08883068275069f042a9a09a929ce10ab5f9f7bba6f624e5c305920551e25bea",
+      "bytes": 6743
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/reference/ft2-glyph_management.html",
+      "sha256": "b18af2c656542a3c7e8537d00d2383618ae1d3b242ac198ba8b4828a5181d37b",
+      "bytes": 35057
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/reference/ft2-glyph_stroker.html",
+      "sha256": "775e8af94c778a7f732a86320fc4b2bde1d80abfe99e2cb36385daa463074775",
+      "bytes": 47413
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/reference/ft2-glyph_variants.html",
+      "sha256": "341a550223cfdad3098158fdad9df574776324a6407fe46565c7647af509c42d",
+      "bytes": 14094
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/reference/ft2-gx_validation.html",
+      "sha256": "1b7fdb6a7caf47fd127dc0d12105c0ea38a27aa8c6bada7a00c504fc7ab22074",
+      "bytes": 18769
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/reference/ft2-gzip.html",
+      "sha256": "c0753e8e97be45fd13ba8c72c6b419bd535b70322d4f22f6968186ceef3aaa28",
+      "bytes": 4205
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/reference/ft2-header_file_macros.html",
+      "sha256": "680f3a811206fa97b1f7c58006d55a449cd5d5316d8b8afbc4f6090bdc3ff416",
+      "bytes": 41190
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/reference/ft2-incremental.html",
+      "sha256": "a42d48065b9e70cd52ebe51a122c669cf892fc32ee74bb70a12c316781b6be5c",
+      "bytes": 21206
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/reference/ft2-index.html",
+      "sha256": "9bfe55d9496da8f88128c13aab5d46048170f8eb2bb6a9cfac8e110d51a290ee",
+      "bytes": 65546
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/reference/ft2-lcd_filtering.html",
+      "sha256": "bf46f5423f8df262a6f4d7eb0a32bfce00afe431c27da0c8e3d9437ab974d6d5",
+      "bytes": 12960
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/reference/ft2-list_processing.html",
+      "sha256": "c2046029eee6daae74b559c414f98488035762192916e7e5a9463e47ab6ebb25",
+      "bytes": 20433
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/reference/ft2-lzw.html",
+      "sha256": "3ba95c6d8cb627cf78cdb0428976962434de1a1537f990f9f51669dc6cdfb3bc",
+      "bytes": 4204
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/reference/ft2-mac_specific.html",
+      "sha256": "3af1e406b09daca388e402ef946ee93edbca48c6f4bec2b43bb99d11ef8ef730",
+      "bytes": 16571
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/reference/ft2-module_management.html",
+      "sha256": "07bab5564cbcc1c689eb0f32bbc21147978ce92f1adbbc1a5ebf13249a9d18e7",
+      "bytes": 39027
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/reference/ft2-multiple_masters.html",
+      "sha256": "ca26da75da6d58fa5ff75b00b55c7b9d0b9512b4027d3639879358522234df69",
+      "bytes": 22532
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/reference/ft2-ot_validation.html",
+      "sha256": "8a14268f504f4194d0b9b83ef5bcf1ddb80af7a1a347d985dd41e8c066f84ba3",
+      "bytes": 9539
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/reference/ft2-outline_processing.html",
+      "sha256": "b0c0c3e7ed70797f3f0300157250871418a027785d758ae932fb88860ff15d71",
+      "bytes": 61869
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/reference/ft2-pfr_fonts.html",
+      "sha256": "a096aee77ba5a8a3c4f85ebf1ffd1d7ff07504659568e3e9db1c84c4e0581958",
+      "bytes": 9556
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/reference/ft2-quick_advance.html",
+      "sha256": "e9ec55301a6400f62ee083249a3a29c8ad420563e9277c730cd5c537ddc7a146",
+      "bytes": 9395
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/reference/ft2-raster.html",
+      "sha256": "716792c64dee5f691defb714afb82ba3a49dfb78a7391ec809fc744a2bf35f42",
+      "bytes": 30352
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/reference/ft2-sfnt_names.html",
+      "sha256": "da412b12c2c173b8e19f782df34a66ae608518f1d75f0f742b710d482b318946",
+      "bytes": 11185
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/reference/ft2-sizes_management.html",
+      "sha256": "50bcc297fe295493585fc16fb5483449cdc293a721867b03c27b8c59edb56ffe",
+      "bytes": 8270
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/reference/ft2-system_interface.html",
+      "sha256": "795b98ccddb82c3575094db832bc29fff8fe40e7524de55d4dda5d0743e34f31",
+      "bytes": 17748
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/reference/ft2-toc.html",
+      "sha256": "2419a097a8004fbec645969c4b73e5dfdc11e85469c4b2ea67a9243cb9708627",
+      "bytes": 8824
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/reference/ft2-truetype_engine.html",
+      "sha256": "186d6328eaffee9f0c768c4fb522520fd49779bd0010063b1fb901c91196e972",
+      "bytes": 5805
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/reference/ft2-truetype_tables.html",
+      "sha256": "e9501ed279fcd42ad239ff634036657e6acc4e5f15b5e3c3e7bfdd37bd304b71",
+      "bytes": 62425
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/reference/ft2-type1_tables.html",
+      "sha256": "64202f5e67fcdba911ad574c3c2684f33c5150d213c83d0802a3cd2bde9ba252",
+      "bytes": 34800
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/reference/ft2-user_allocation.html",
+      "sha256": "ee498d84344950a44da8a7fc3c7f3c1839c10fbd89175d4ebd901d8bfb6e6392",
+      "bytes": 1535
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/reference/ft2-version.html",
+      "sha256": "47b883914b330e60556b262bd3c3fd9aae44cdc213849f889faaf6f2c8500073",
+      "bytes": 10145
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/reference/ft2-winfnt_fonts.html",
+      "sha256": "d57b134494fba0621865bd5b110f4672fd629a3b14394144919d424b0c4cfd4a",
+      "bytes": 14373
+    },
+    {
+      "file": "external/freetype-2.4.12/docs/release",
+      "sha256": "c9073f2f4d4c7b198ea0e16444260b5131c451f0b51a2bd3ad2bc76f04f3cca8",
+      "bytes": 6391
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/config/ftconfig.h",
+      "sha256": "a516d7f5e51deca17e98603ba8970ff56c8273f71448d8debf666e7065c704c1",
+      "bytes": 20484
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/config/ftheader.h",
+      "sha256": "64d89950078c0229396af1f2603383b164c18d3112fce3693c1c358073ab1b77",
+      "bytes": 25768
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/config/ftmodule.h",
+      "sha256": "3b0693887d0ebe058838df635715ad31814d1d456d0a6079e96113e49945ac60",
+      "bytes": 1399
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/config/ftoption.h",
+      "sha256": "5276eb10d457b461c253a9ee1f20542b744972c455a8515e50203aad68ba0c74",
+      "bytes": 52210
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/config/ftstdlib.h",
+      "sha256": "9205c35dd29336423991fb4df29400dbb30bc4e82ad0de8fbd2b39aef427d44d",
+      "bytes": 7313
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/freetype.h",
+      "sha256": "3e53c3b2e31b4a804b0285925e57714adb323df459f77f6d26ae47eadcab99d4",
+      "bytes": 249981
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/ftadvanc.h",
+      "sha256": "45ac28095d47c3ee5e7caf38f95434fd071c5417fe8884a61f47323a46b0b52b",
+      "bytes": 10342
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/ftautoh.h",
+      "sha256": "1bf45ba785b7ee0807aea4fcf79e7bd831c3207d1ef3c9e3e4579444ff9943e2",
+      "bytes": 12765
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/ftbbox.h",
+      "sha256": "907256df4791d4713ef09b8806a9d27b5c37479eb115f17764af78e3dd0cb696",
+      "bytes": 5245
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/ftbdf.h",
+      "sha256": "10ec7c4cf43ff790df325473fedbd50606be50409e87039cbeb4ff415d31f88b",
+      "bytes": 6749
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/ftbitmap.h",
+      "sha256": "d4d3b6528daf1285e8779a040c4ffef262b84f16543f464cce4cd86d47faf9a9",
+      "bytes": 13998
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/ftbzip2.h",
+      "sha256": "0099f5a6f54a5de902b98bc404be22c4da31d4d6e21d43404ed79dc9f5b364ca",
+      "bytes": 4307
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/ftcache.h",
+      "sha256": "dff20cd27dea461a41e761b14625fe7b25d03d7c22f8117398388cc0a9197c28",
+      "bytes": 60826
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/ftcffdrv.h",
+      "sha256": "6661bf0e43c03e0a1dd5c2ccb4024d9d67afd454ab0b2ca96edbbdc5c06b4e35",
+      "bytes": 4589
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/ftchapters.h",
+      "sha256": "8cf94c614f4a2764dbecbc3436f5a075a6e0d44ed1452169ff36e8037eb17b0b",
+      "bytes": 9218
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/ftcid.h",
+      "sha256": "3dd3b1a20d9a0b2975369666e7e09c20454f996c581a02c1319663f46da8c9d4",
+      "bytes": 5579
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/fterrdef.h",
+      "sha256": "b77c592abf2b8e167369fc32ec95d8ff95faeec20031277e728d15cda6a219a1",
+      "bytes": 12399
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/fterrors.h",
+      "sha256": "ad92099b3db48d366c2136c1d96945fc6c6ae3cdd863455fe11d62d111f07cc8",
+      "bytes": 9292
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/ftgasp.h",
+      "sha256": "edcafc768f1417b7c4b506f13fc85e3f57c0a247c048020fdc93e2f02851d5de",
+      "bytes": 4502
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/ftglyph.h",
+      "sha256": "a63adf3d0ebd6c766457b85965ece07671cb320185738f7222a5f8e11c0079cc",
+      "bytes": 39819
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/ftgxval.h",
+      "sha256": "ff9d9f01b7b7f804ce7c32c156bcf312af33403bd5e1e1ec0d04f59e61eab46b",
+      "bytes": 12600
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/ftgzip.h",
+      "sha256": "0aee17357ab3b13afe68122f7774e6aa8ba1c2174a4b9543f04e9adb48a55f77",
+      "bytes": 4288
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/ftimage.h",
+      "sha256": "0392dd58624e4e4beff883dd03257ae6a45aba10ce4ea1d4532563a21ca08497",
+      "bytes": 82550
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/ftincrem.h",
+      "sha256": "c7b71a9a34ee396a3f9e6a92e29b5abee71ce16a49a8698aa0747c44f4669fc9",
+      "bytes": 11406
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/ftlcdfil.h",
+      "sha256": "6a2a22cf103fcae5d4f3ef250f8aa3c01c0e7c2397071bc466c2918a0dd7b6a0",
+      "bytes": 9309
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/ftlist.h",
+      "sha256": "64dd0055d44b11aa0cffbcc3fea5e6cfe690ca24278421b291062d6bd5089686",
+      "bytes": 16764
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/ftlzw.h",
+      "sha256": "8f69c0c52920865fec98930e2d06397ad5ece1be2c52398e366d6cc93713460b",
+      "bytes": 4256
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/ftmac.h",
+      "sha256": "eea5d3a950c1d9523cfb1b87cc5dfb851c887f4f92ffb0031e50b346b6fffee3",
+      "bytes": 17098
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/ftmm.h",
+      "sha256": "3d8b6be348e38d4cf4cf619dfa18b208e16d0b89559e2cc7ef72e8fecb20b0bc",
+      "bytes": 22712
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/ftmodapi.h",
+      "sha256": "5f87a95b9e52c0d5b890c459258216b4636a59bfb1af61a2053b70f2c6324674",
+      "bytes": 32293
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/ftmoderr.h",
+      "sha256": "2426963f13de1412eefd218b2028cf94775f5f4dbc6ef4c0d95673483be9fd25",
+      "bytes": 10426
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/ftotval.h",
+      "sha256": "19c414d1e6fc31989a5a90450ec048136eab2e49b6a1fdb2be5889ba87092ad9",
+      "bytes": 7136
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/ftoutln.h",
+      "sha256": "d65ef8998a2c48491ce94fdc32c15552fa9aecb45cb4ea1b388a616d49adbd5d",
+      "bytes": 33922
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/ftpfr.h",
+      "sha256": "6d2160db70ba0eca66b84318a018be390de53c538021af7370f7b42280eb71d3",
+      "bytes": 6289
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/ftrender.h",
+      "sha256": "261fe2d866fe1cb76e95709ddb10809078d82fde9671b90dfd2290b9a62baec4",
+      "bytes": 11719
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/ftsizes.h",
+      "sha256": "e3c675f77bae9ad2090c17041fbe242bbc441ee10772bcf1cbb5e88192999e67",
+      "bytes": 9561
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/ftsnames.h",
+      "sha256": "c3913a63a4eea8aaceec6e5fb71c3f78eba6a7fe64214bea5d8cdada868429c7",
+      "bytes": 11175
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/ftstroke.h",
+      "sha256": "a09bb514e0d0c9496092aa5e30ef72e63db2297cd483b0254c9bed5bd98e5257",
+      "bytes": 21601
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/ftsynth.h",
+      "sha256": "0fe23c385334632cd2afac01e582abe662bb088fe96bd19f8df05c6b63c700be",
+      "bytes": 3975
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/ftsystem.h",
+      "sha256": "9da106d39c230fff8e529cfc1826d122a33bda1d45d2957ab3d8d409f1752444",
+      "bytes": 10197
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/fttrigon.h",
+      "sha256": "9b690e8246fdfbfbf7269ee1f2c64855406b2c23c701e83ee00b5cde11ee0789",
+      "bytes": 8443
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/fttypes.h",
+      "sha256": "aea45a0f678d745ce77533ad90ce585c3eb1621e6c58ebc30e92ed7ad34a686b",
+      "bytes": 35378
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/ftwinfnt.h",
+      "sha256": "368a3766c50262b44cdf0fa3e61d33734f31a2402b6a9521cfaa73baa0030324",
+      "bytes": 10403
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/ftxf86.h",
+      "sha256": "ab4719ee5c66d3b2c6ec946dfbe412ee55c7f164cf59e6f213898b62aa0e28ac",
+      "bytes": 4721
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/internal/autohint.h",
+      "sha256": "5885a1ce4f70f15c5d1582bedc2ae89f0a15fec769877d3c840179dad5c922d6",
+      "bytes": 14448
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/internal/ftcalc.h",
+      "sha256": "6b1933bd4a265af339098212c25dbb662d9e107b6a3474fc2dae5108251713c9",
+      "bytes": 8902
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/internal/ftdebug.h",
+      "sha256": "e1350e0773ddd9595f62253ef850395583610128856a8c44e5948e1985670930",
+      "bytes": 11965
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/internal/ftdriver.h",
+      "sha256": "4ab40d046ac7e26e970923b4ccf1ddcaf87e3b3cc2d4af2259d50e82942201c3",
+      "bytes": 25099
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/internal/ftgloadr.h",
+      "sha256": "1e78cd2ce32e0e0660123969f008ea21cf2d2df2040d451d33a149c23da264f6",
+      "bytes": 6498
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/internal/ftmemory.h",
+      "sha256": "21cc0a2d6625ee333e848c9ffa4fc90102362506619f2870259718738eb9c625",
+      "bytes": 14848
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/internal/ftobjs.h",
+      "sha256": "31c9740efb4901b7f3448514ad91cddb976dc6e05144fdd69260d1af5d7005df",
+      "bytes": 80278
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/internal/ftpic.h",
+      "sha256": "1533a36e81260ee9cb601ca301d3e6c5a5dea81a06c4104e5ccff12429f6d7f7",
+      "bytes": 2522
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/internal/ftrfork.h",
+      "sha256": "26843ef30b20f93d3c446a23369271fbfafadef888e93a993e013d7aefe755ad",
+      "bytes": 14274
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/internal/ftserv.h",
+      "sha256": "d5f48d3e2f5d2ed0f7fbbd80e040546cd4f28d677a3e7b460a63f23b0f21e060",
+      "bytes": 45748
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/internal/ftstream.h",
+      "sha256": "624fa6ffde59db01fa15d7ce348d3b15efe3d47f9390c4b9e62e505b38c50865",
+      "bytes": 22758
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/internal/fttrace.h",
+      "sha256": "6055e0b387b8ac69c3f0be4b793cf35ea8d5f18bf9f2dcfba3d17573bd139fa2",
+      "bytes": 5619
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/internal/ftvalid.h",
+      "sha256": "1a8ab5d0542748dc7a8d86ae81f9d1c38d241e78638fb7990e8311eee79be4a1",
+      "bytes": 7104
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/internal/internal.h",
+      "sha256": "74af24cdfe4b064d2bde314c556d830273b3abe8694827f03ae7e8f9cef835a5",
+      "bytes": 3099
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/internal/psaux.h",
+      "sha256": "6c4b6de66d0aff958b6da3fae286ef24de086b10c7b21f8e17c60fa4e513e74c",
+      "bytes": 36206
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/internal/pshints.h",
+      "sha256": "d9f4c5970930c354d2023a2b25f1f8ec6079ccc89927b7c7802829dcac6337ed",
+      "bytes": 22535
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/internal/services/svbdf.h",
+      "sha256": "84d887807c6826e456132172be569fd47feca3c9ce54e4db250944aea0979af1",
+      "bytes": 3133
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/internal/services/svcid.h",
+      "sha256": "3d86b00fa084b33156ae261352e859783ee7feffed960d140af43ec019db5506",
+      "bytes": 3884
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/internal/services/svgldict.h",
+      "sha256": "957b520970f75150181471bb160914e82d8e1eabc0601cbc78326c281edcb675",
+      "bytes": 3442
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/internal/services/svgxval.h",
+      "sha256": "8a3044272224b93c178603ff317c6703ae68375b7db51d27fcc39e68b6a45725",
+      "bytes": 2739
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/internal/services/svkern.h",
+      "sha256": "372968f5adfb5f8007fd9296ff609fa972b39a61e99633e66309ab2d3b4ac245",
+      "bytes": 1783
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/internal/services/svmm.h",
+      "sha256": "2444f80f1bbd1ef08b5dad317c2f362cfabbf06cdfdfc350935d711934255fc6",
+      "bytes": 4484
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/internal/services/svotval.h",
+      "sha256": "4fe201e30d80de58306e05ddebe90e673a98f04deac76675bf65d9101078b5ae",
+      "bytes": 1946
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/internal/services/svpfr.h",
+      "sha256": "7eb3e58a03b0829246334020447cad39740ff0a37ae9c5a1810a1175a33f70f0",
+      "bytes": 2270
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/internal/services/svpostnm.h",
+      "sha256": "463f4392ac63f801db2956550516d4adebab18daf7b5b9d4d0bf60f3c21b1cf8",
+      "bytes": 2937
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/internal/services/svprop.h",
+      "sha256": "22a65307ef8af9942a38f57648ded95365c3e998635139fba9a9d62b722d2b5e",
+      "bytes": 2961
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/internal/services/svpscmap.h",
+      "sha256": "b0745c48218c54e2d51473e5daf0a5ad00c5ddf7ee63724bbf90274d853fc28d",
+      "bytes": 6871
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/internal/services/svpsinfo.h",
+      "sha256": "fa084b4a65ba4e03d3fd7e2a7362188717351bcf52830bd834a8bed35409aa0e",
+      "bytes": 4402
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/internal/services/svsfnt.h",
+      "sha256": "cbc37e87cc0b7ed66cd606ffe07ab3be9c9470069688eab46d985358e264132c",
+      "bytes": 3380
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/internal/services/svttcmap.h",
+      "sha256": "1b185b5bbdb873933b114c459777ece51bb5eb95f8c20bb3af77d49ee26cee93",
+      "bytes": 4746
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/internal/services/svtteng.h",
+      "sha256": "a26338ff2dd0b28c6e9d567a2e192a8a6dcc4ad7665d7981084fd3028192f7a8",
+      "bytes": 1687
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/internal/services/svttglyf.h",
+      "sha256": "f6b02d5a30923019cfeaac35fc77195b0d1832c8d364bc5d8e3978efcd04ee44",
+      "bytes": 2343
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/internal/services/svwinfnt.h",
+      "sha256": "138b183ac708b56268aba7ca793e6bfb36fb015a9a997d8b151cfba5ec87cae7",
+      "bytes": 1702
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/internal/services/svxf86nm.h",
+      "sha256": "d8a6e79076ab8360afbd5388539fc62781cc8d86a62cc314a06d38421831fe22",
+      "bytes": 2047
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/internal/sfnt.h",
+      "sha256": "084c62c4f7c8d96f39bc3daaf9938bea5d1a8020e33976fc74ad57643a783dba",
+      "bytes": 57933
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/internal/t1types.h",
+      "sha256": "342f584cae6ea1ed2a15ef32e1a9f3ab71b1b6a1c99f0ebebeab41c0f1db2b33",
+      "bytes": 9930
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/internal/tttypes.h",
+      "sha256": "6b07febcba26f75de2d6f856420b3c947dbbe23eb810e2cd6a219abfd907ac4f",
+      "bytes": 86913
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/t1tables.h",
+      "sha256": "94d686beb25aff1235371303f212ca91a6aeb468c54ee44aaf60d2a06d240ac7",
+      "bytes": 27036
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/ttnameid.h",
+      "sha256": "c5f0ce0572e76af8171c287bd9139fb7fba074a789cd061c6017f4b688992263",
+      "bytes": 61390
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/tttables.h",
+      "sha256": "2aaf775558b1496d7242b4836749c1119c8340db5263db2792c1c7dd0366b64a",
+      "bytes": 41136
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/tttags.h",
+      "sha256": "93205aad58692d933d60b1ee16d8a41f2f6cd3235695dfcdfaf01fe59f059bec",
+      "bytes": 5002
+    },
+    {
+      "file": "external/freetype-2.4.12/include/freetype/ttunpat.h",
+      "sha256": "2e71bc232442ffb8592549963af7124e14c53367848549a6d1ccb870a7a4b4f0",
+      "bytes": 2229
+    },
+    {
+      "file": "external/freetype-2.4.12/include/ft2build.h",
+      "sha256": "81df1967776d20cfae364fc2a96236c5eb8b67926e58f73cf7eb6e82cc65fe73",
+      "bytes": 2185
+    },
+    {
+      "file": "external/freetype-2.4.12/modules.cfg",
+      "sha256": "1d15e141ec30f1292572b2416f9d650a24e1faec815152a9670a987bcca01224",
+      "bytes": 6558
+    },
+    {
+      "file": "external/freetype-2.4.12/objs/README",
+      "sha256": "7c14384963ecf00d1a7d98539e672dd13fd54c61ada4f21e85b02efff63e8dda",
+      "bytes": 80
+    },
+    {
+      "file": "external/freetype-2.4.12/src/Jamfile",
+      "sha256": "9beff7a6b9a583cad659ab5052e541f3f88bf8ded5b4f9c76fddfc97b897954a",
+      "bytes": 783
+    },
+    {
+      "file": "external/freetype-2.4.12/src/autofit/Jamfile",
+      "sha256": "df90352469a57e35faf2150779154b28b381f6c7fddedc98a4b9e3d33a3b13b9",
+      "bytes": 936
+    },
+    {
+      "file": "external/freetype-2.4.12/src/autofit/afangles.c",
+      "sha256": "a23114762cecafe0e643fc0b7ecc45ed6ca0550efba88be0259310619248a156",
+      "bytes": 8016
+    },
+    {
+      "file": "external/freetype-2.4.12/src/autofit/afangles.h",
+      "sha256": "36ae6c0f4910113512b4f1e32b49f4cabf99341b152c13345b8b72e6d62ff842",
+      "bytes": 141
+    },
+    {
+      "file": "external/freetype-2.4.12/src/autofit/afcjk.c",
+      "sha256": "4a53ac5ee9d276de8eb33d607eabe327ebfe7c71496e1acfc1b7d99d8b503ddf",
+      "bytes": 67888
+    },
+    {
+      "file": "external/freetype-2.4.12/src/autofit/afcjk.h",
+      "sha256": "b356621bce38f2d89f6f495bcb02ff13eb45d99e7caae28ee98e0f7f528ec449",
+      "bytes": 4014
+    },
+    {
+      "file": "external/freetype-2.4.12/src/autofit/afdummy.c",
+      "sha256": "f652300167b280d4d74542c3361d61947f927337bab20ad1bff52f8d76071adb",
+      "bytes": 2175
+    },
+    {
+      "file": "external/freetype-2.4.12/src/autofit/afdummy.h",
+      "sha256": "bde95a900904e3befdac130093edc4a956ab339298c9cd3cef9fc9a58c94b20a",
+      "bytes": 1657
+    },
+    {
+      "file": "external/freetype-2.4.12/src/autofit/aferrors.h",
+      "sha256": "1135475f1922cdf06074199a3b5d4899d10d6590e351f86258a8b2974b1e4b7c",
+      "bytes": 1975
+    },
+    {
+      "file": "external/freetype-2.4.12/src/autofit/afglobal.c",
+      "sha256": "ad783ff8eabd4be4ca7f358029eb14ade39f93d841d7563715ef7abfae40eb0f",
+      "bytes": 8416
+    },
+    {
+      "file": "external/freetype-2.4.12/src/autofit/afglobal.h",
+      "sha256": "b2e0331be9bc768531a978d7d713750a1826f14a103700e6ebb72731a23e1167",
+      "bytes": 3853
+    },
+    {
+      "file": "external/freetype-2.4.12/src/autofit/afhints.c",
+      "sha256": "75c51ae4bf26521032919da80f36e4d3020e7b4234e951941de0e380975559c8",
+      "bytes": 33912
+    },
+    {
+      "file": "external/freetype-2.4.12/src/autofit/afhints.h",
+      "sha256": "78e7dc8add95b67e830b7b2cf72eb5459e779f7eccf247ea58f8be59f602f5ff",
+      "bytes": 16489
+    },
+    {
+      "file": "external/freetype-2.4.12/src/autofit/afindic.c",
+      "sha256": "21e2946427a7a523c35d72f2c1806a27922468096f1f4df3b65ef4e617581ab0",
+      "bytes": 4862
+    },
+    {
+      "file": "external/freetype-2.4.12/src/autofit/afindic.h",
+      "sha256": "a94475bb379d33239f544440079bb2d74fd152130560949bf2d534eaabdd071f",
+      "bytes": 1491
+    },
+    {
+      "file": "external/freetype-2.4.12/src/autofit/aflatin.c",
+      "sha256": "f932d591e904d1ea2ae95c64905920fd3950327ca6d3050eca67fbdceb88e017",
+      "bytes": 75578
+    },
+    {
+      "file": "external/freetype-2.4.12/src/autofit/aflatin.h",
+      "sha256": "cdb4c4280f00cc7f99d8028629a24824b6ff96cae230b459481aa1eb1e7cc934",
+      "bytes": 7087
+    },
+    {
+      "file": "external/freetype-2.4.12/src/autofit/aflatin2.c",
+      "sha256": "4d7c048b9bd896155f2b5a769d73e31b40dcdbb5f97361f102440f1e281209bf",
+      "bytes": 71670
+    },
+    {
+      "file": "external/freetype-2.4.12/src/autofit/aflatin2.h",
+      "sha256": "f323e3aa53038e7fd54911b3646fc222920a8e26488533a8928a604920434925",
+      "bytes": 1493
+    },
+    {
+      "file": "external/freetype-2.4.12/src/autofit/afloader.c",
+      "sha256": "ac0e2aa899395eee90885cc4bf3b286cf32d40ec8d0ca2587182444b9688ec52",
+      "bytes": 18575
+    },
+    {
+      "file": "external/freetype-2.4.12/src/autofit/afloader.h",
+      "sha256": "72af23b4f27fc6d88aea33f3fd725f548c7144b4969081bac61f0efe03451eaa",
+      "bytes": 2728
+    },
+    {
+      "file": "external/freetype-2.4.12/src/autofit/afmodule.c",
+      "sha256": "9af3a394e82bfcaac33043f613d012814f00f8e7947c40e162e90d5aaf3cc512",
+      "bytes": 7645
+    },
+    {
+      "file": "external/freetype-2.4.12/src/autofit/afmodule.h",
+      "sha256": "f3528fad5c0bee491e2d7cdbc6cd2d641ccd35796cf60e366c96b2076bce5a5c",
+      "bytes": 1939
+    },
+    {
+      "file": "external/freetype-2.4.12/src/autofit/afpic.c",
+      "sha256": "90177d86dce62dc69f77bc5c239ca27b6771b41559d458bd662416c3fa2af2d0",
+      "bytes": 4663
+    },
+    {
+      "file": "external/freetype-2.4.12/src/autofit/afpic.h",
+      "sha256": "b3783b31209fad3ee49feb44a4b8d19d08409fb3cd7fa506e4f79c4af8a23652",
+      "bytes": 3112
+    },
+    {
+      "file": "external/freetype-2.4.12/src/autofit/aftypes.h",
+      "sha256": "8c5fe0204bcb2f862edf57583662c34aa68dd633ed61421e3d7b853314804c98",
+      "bytes": 14710
+    },
+    {
+      "file": "external/freetype-2.4.12/src/autofit/afwarp.c",
+      "sha256": "7eea3c4497ca42487b50222b36597e895f7e2ddff25119a654c4b75c9c52b51d",
+      "bytes": 11198
+    },
+    {
+      "file": "external/freetype-2.4.12/src/autofit/afwarp.h",
+      "sha256": "632059cdce214a586c879a4403ce1a7a01193bd33a2fadd00931d9efb3dc7f10",
+      "bytes": 2133
+    },
+    {
+      "file": "external/freetype-2.4.12/src/autofit/autofit.c",
+      "sha256": "d4b96ed8e2437e722172241fdc75e0ab60edc7121a86d5c1ad7f554651c99858",
+      "bytes": 1650
+    },
+    {
+      "file": "external/freetype-2.4.12/src/autofit/module.mk",
+      "sha256": "6bb08189d525a9fd6996c16c45b3bbfc5835392e8e119839368e07789b446ea5",
+      "bytes": 671
+    },
+    {
+      "file": "external/freetype-2.4.12/src/autofit/rules.mk",
+      "sha256": "97ed72bbcf09d99d43860ef1f49d2b6948c502b223098ebc8b92190ce8966467",
+      "bytes": 2100
+    },
+    {
+      "file": "external/freetype-2.4.12/src/base/Jamfile",
+      "sha256": "9dfb026511d3c6bb936e16114fe245291fb03423f7a46cfbac945bc3269e6749",
+      "bytes": 1358
+    },
+    {
+      "file": "external/freetype-2.4.12/src/base/basepic.c",
+      "sha256": "a4d3831d91a6ee8852a63654511f957ab4d87810bbfa58128d8fe4b6cafca9fc",
+      "bytes": 3720
+    },
+    {
+      "file": "external/freetype-2.4.12/src/base/basepic.h",
+      "sha256": "741a879362a051e490b33716afd107d5e8efeab69edac3a5d57b219e5fa190ac",
+      "bytes": 2955
+    },
+    {
+      "file": "external/freetype-2.4.12/src/base/ftadvanc.c",
+      "sha256": "168c0d54c4d3e0808144da104cf024ba5bd157803a95885f539b90264d4fa6c6",
+      "bytes": 5176
+    },
+    {
+      "file": "external/freetype-2.4.12/src/base/ftapi.c",
+      "sha256": "8f651672a83e5c12433035c89b88f22cf2e5e9e0271c0dba2489b8561402bff0",
+      "bytes": 4042
+    },
+    {
+      "file": "external/freetype-2.4.12/src/base/ftbase.c",
+      "sha256": "fa5c5f0a08867f04f83bc07125d8fb1730c78ff1b77a0acfd1de6b6ecb3900c6",
+      "bytes": 1644
+    },
+    {
+      "file": "external/freetype-2.4.12/src/base/ftbase.h",
+      "sha256": "092aaf0ee42c721c2c8487190f62cf85c7a0c25be05b749c2f54375f805a1fe8",
+      "bytes": 2947
+    },
+    {
+      "file": "external/freetype-2.4.12/src/base/ftbbox.c",
+      "sha256": "ef54519cf65f49735e8b81e94080555617dadb34ffabbc5196f406d262b3f19f",
+      "bytes": 24225
+    },
+    {
+      "file": "external/freetype-2.4.12/src/base/ftbdf.c",
+      "sha256": "cf6648d1d7b179f4ffd56b5ca25d3b0b5b0dfe63be577470851a4e0a6b07d680",
+      "bytes": 2682
+    },
+    {
+      "file": "external/freetype-2.4.12/src/base/ftbitmap.c",
+      "sha256": "73c133c1acdba0dbed7dd7726567978796a78f5158cee87ab7a41b0281c2a7ba",
+      "bytes": 15698
+    },
+    {
+      "file": "external/freetype-2.4.12/src/base/ftcalc.c",
+      "sha256": "683df0feb08a2f68ba826391f02acaa7006009fc536e7534309928eb40716bab",
+      "bytes": 22357
+    },
+    {
+      "file": "external/freetype-2.4.12/src/base/ftcid.c",
+      "sha256": "36f9e7469f82d0e899795d21b2a8bb729ce47a2ddcad567cdb6fe0b819697873",
+      "bytes": 3164
+    },
+    {
+      "file": "external/freetype-2.4.12/src/base/ftdbgmem.c",
+      "sha256": "419dd7d4b40e3d552140fac1fe6e2d028ce49b17aa1023b004f76443973bd7a4",
+      "bytes": 25050
+    },
+    {
+      "file": "external/freetype-2.4.12/src/base/ftdebug.c",
+      "sha256": "27ea23e9d0c23f74835c97570203ea09854f71261001d9c5de22f37f581b1994",
+      "bytes": 7885
+    },
+    {
+      "file": "external/freetype-2.4.12/src/base/ftfstype.c",
+      "sha256": "8c9f8d15b7f7aa41bba0802921eace00c7eee83e869f7e4c67b30f2774b5603c",
+      "bytes": 2244
+    },
+    {
+      "file": "external/freetype-2.4.12/src/base/ftgasp.c",
+      "sha256": "24c72e0e9e0ea3dbee610ed15b9a2410670f8a09fc6d4d45b9ab837fac05522d",
+      "bytes": 2072
+    },
+    {
+      "file": "external/freetype-2.4.12/src/base/ftgloadr.c",
+      "sha256": "07350e03629e03561203087f90f16c4a7a727056b44378acecea7c5764d2d614",
+      "bytes": 13296
+    },
+    {
+      "file": "external/freetype-2.4.12/src/base/ftglyph.c",
+      "sha256": "be5d18c3453f745422c07765a9014ca2c9bdd477fc68fcdf819c4d8681e4dd9f",
+      "bytes": 17632
+    },
+    {
+      "file": "external/freetype-2.4.12/src/base/ftgxval.c",
+      "sha256": "383a99ed828894d17b5adade227b30791d59bc0c08814ee7a41ab551705c88e4",
+      "bytes": 4152
+    },
+    {
+      "file": "external/freetype-2.4.12/src/base/ftinit.c",
+      "sha256": "6bf58454a5477e7b2252e0039ff0e253b5021377e719a9aa5170db4bc1a76724",
+      "bytes": 8990
+    },
+    {
+      "file": "external/freetype-2.4.12/src/base/ftlcdfil.c",
+      "sha256": "1c6b861b8d30ac227d69d868e0d2a37e8100c6c6816bc414f8d35363b465bfe8",
+      "bytes": 9929
+    },
+    {
+      "file": "external/freetype-2.4.12/src/base/ftmac.c",
+      "sha256": "bcf788f8b8eda048bdb5c28d02e52f6d837a34c7a50fc1bb391356852fe4d879",
+      "bytes": 33029
+    },
+    {
+      "file": "external/freetype-2.4.12/src/base/ftmm.c",
+      "sha256": "69b26b125834ce01f2e0e65c2f5d40c96d08056ff1f9d02dcc7c3a38b8b5ddc3",
+      "bytes": 5782
+    },
+    {
+      "file": "external/freetype-2.4.12/src/base/ftobjs.c",
+      "sha256": "7b8a6d3d2165353f4a75e1e5dfa2737ba0842d362502ae195f4f45f20da3ca5e",
+      "bytes": 136078
+    },
+    {
+      "file": "external/freetype-2.4.12/src/base/ftotval.c",
+      "sha256": "7e70cfb0c65ad26df0c42d871464689c8984dcc1340177a66b14e8407f7b266f",
+      "bytes": 2910
+    },
+    {
+      "file": "external/freetype-2.4.12/src/base/ftoutln.c",
+      "sha256": "885bf2e070bb2c649b1a1f4b3aa4fa795204872c906971d375b5829870cf6824",
+      "bytes": 28365
+    },
+    {
+      "file": "external/freetype-2.4.12/src/base/ftpatent.c",
+      "sha256": "3f314475763c7793ea127ff78d8a5899308e4f17718b54ad32efcca355a20acb",
+      "bytes": 6890
+    },
+    {
+      "file": "external/freetype-2.4.12/src/base/ftpfr.c",
+      "sha256": "b7f5eb3baed86bab9e130fa485fda3676c73805df92dffd8dd874f577a48c9ed",
+      "bytes": 4224
+    },
+    {
+      "file": "external/freetype-2.4.12/src/base/ftpic.c",
+      "sha256": "752e538bfc78b2fda2e69f721ea367d5d163dc47733041d3df9b17ec435c6c27",
+      "bytes": 1985
+    },
+    {
+      "file": "external/freetype-2.4.12/src/base/ftrfork.c",
+      "sha256": "ecd367053cfe3d24dba9133aba6b99c75ff8c98e73e2cb216f1d2dad8d30ee3e",
+      "bytes": 26821
+    },
+    {
+      "file": "external/freetype-2.4.12/src/base/ftsnames.c",
+      "sha256": "5095b649e1c6f1be3bd16b7f57bc556f024dd1a98d16c41115caf9f1ac0c43b9",
+      "bytes": 3226
+    },
+    {
+      "file": "external/freetype-2.4.12/src/base/ftstream.c",
+      "sha256": "945911ee2d2209c8644288cbc828f13b84d2da381067f16682d57fdee3af5dfb",
+      "bytes": 20020
+    },
+    {
+      "file": "external/freetype-2.4.12/src/base/ftstroke.c",
+      "sha256": "967d5d1a7315c78e6d2d0b50c2b2d0f860ffd319a89457b1499466425a8f1d24",
+      "bytes": 66169
+    },
+    {
+      "file": "external/freetype-2.4.12/src/base/ftsynth.c",
+      "sha256": "1268f68ceba3e41fda7b67995e1f72d2d625550d7b01e611fca7e225f1f2e4ba",
+      "bytes": 5644
+    },
+    {
+      "file": "external/freetype-2.4.12/src/base/ftsystem.c",
+      "sha256": "95918c63cfc01123a2e12892126c8e1b43918fe8838144f4822917d115406558",
+      "bytes": 14001
+    },
+    {
+      "file": "external/freetype-2.4.12/src/base/fttrigon.c",
+      "sha256": "2694676aefafeb8bfd9df9fb155581f88d5acee318d39c0de02b135b1545a803",
+      "bytes": 11292
+    },
+    {
+      "file": "external/freetype-2.4.12/src/base/fttype1.c",
+      "sha256": "e26e74d5d3af220e18c704838291bcb98d4b79c2e175a5498e9e5f8047b9b11a",
+      "bytes": 3468
+    },
+    {
+      "file": "external/freetype-2.4.12/src/base/ftutil.c",
+      "sha256": "72de529d7597b3a3cd1279be19a0fa88eaaadd10ac4ab32ca99b8669d5b13b09",
+      "bytes": 12132
+    },
+    {
+      "file": "external/freetype-2.4.12/src/base/ftwinfnt.c",
+      "sha256": "f9006bb729097132c99919701235fc10c0435597d17a8cef15d0df2f23673142",
+      "bytes": 1866
+    },
+    {
+      "file": "external/freetype-2.4.12/src/base/ftxf86.c",
+      "sha256": "73fc6d4c44aad14181dc53f0f1ee1ea5d825543b544431bbdff78830d4413ad3",
+      "bytes": 1618
+    },
+    {
+      "file": "external/freetype-2.4.12/src/base/md5.c",
+      "sha256": "90e3e6c2238c06e640022acda1121efe194e43618a72baa19e97c3fc3a78c180",
+      "bytes": 8439
+    },
+    {
+      "file": "external/freetype-2.4.12/src/base/md5.h",
+      "sha256": "913e6f5ebfb017ce4f4f282cd37feddcb433b559ea4f67eba91db3463f6b4df0",
+      "bytes": 1404
+    },
+    {
+      "file": "external/freetype-2.4.12/src/base/rules.mk",
+      "sha256": "c01655ad164676e026cd67c0bfd082b17a1e3d20414c1b55261a3e2cef2335bf",
+      "bytes": 2865
+    },
+    {
+      "file": "external/freetype-2.4.12/src/bdf/Jamfile",
+      "sha256": "5dd2afa92f2064bbe77151c2feddea7532444c898c19dd21bafd7048cd020fcd",
+      "bytes": 629
+    },
+    {
+      "file": "external/freetype-2.4.12/src/bdf/README",
+      "sha256": "6b24814122a7c8e0efe554f116a1cd28ee27582068474e81fa119f9d990cb226",
+      "bytes": 5785
+    },
+    {
+      "file": "external/freetype-2.4.12/src/bdf/bdf.c",
+      "sha256": "1ea998608095b53c23cf457fe7c1d3eb198c4c386bdc23a517400108b1ec9b96",
+      "bytes": 1255
+    },
+    {
+      "file": "external/freetype-2.4.12/src/bdf/bdf.h",
+      "sha256": "b2d787f5850742afe4da4f31f03a73f0772197348cc7323eabe682a63800eec7",
+      "bytes": 10935
+    },
+    {
+      "file": "external/freetype-2.4.12/src/bdf/bdfdrivr.c",
+      "sha256": "fd56b4cc38301d84db2e3f3c6d3cbe0c8e012c624de437a10d0c1a233386fba4",
+      "bytes": 24181
+    },
+    {
+      "file": "external/freetype-2.4.12/src/bdf/bdfdrivr.h",
+      "sha256": "c1db92fcb9ef4b295b861bda102c12f37b731633f6323eddb6c1a9b081200ffc",
+      "bytes": 1981
+    },
+    {
+      "file": "external/freetype-2.4.12/src/bdf/bdferror.h",
+      "sha256": "8fb8cd60cb44d96e74e67516c91c335d7ae63c9fb30285e9708a33aa29516785",
+      "bytes": 1809
+    },
+    {
+      "file": "external/freetype-2.4.12/src/bdf/bdflib.c",
+      "sha256": "366d96578af73431ca8fabc86cb728bf7038b5673614c4c10ea88872dc240095",
+      "bytes": 76014
+    },
+    {
+      "file": "external/freetype-2.4.12/src/bdf/module.mk",
+      "sha256": "4c3f523d097a8afeb46d9c5653a92ff0ed996fc192ee333e2b96701a7ed53d36",
+      "bytes": 1372
+    },
+    {
+      "file": "external/freetype-2.4.12/src/bdf/rules.mk",
+      "sha256": "279588185b541f55803e710c5f41456989e856057ca07e634f1b99603b3f7aee",
+      "bytes": 2278
+    },
+    {
+      "file": "external/freetype-2.4.12/src/bzip2/Jamfile",
+      "sha256": "733996eded4483601d266b9aecf0a56dd9c491c04af748a005f884b2a73cfe40",
+      "bytes": 578
+    },
+    {
+      "file": "external/freetype-2.4.12/src/bzip2/ftbzip2.c",
+      "sha256": "accf819e3e80579e3b2c85b9b2313ebb669ca05b22b646d9f7e757cc986b01db",
+      "bytes": 13395
+    },
+    {
+      "file": "external/freetype-2.4.12/src/bzip2/rules.mk",
+      "sha256": "d86fc65675d0fc55b47d63c59a39d608fc66138dbacee272069dd26ee76f1dde",
+      "bytes": 1439
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cache/Jamfile",
+      "sha256": "dc8c4e789ea99a1f9ffb0a825917fbc741aa6933f736ed66b9da94439e4aeeb8",
+      "bytes": 1087
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cache/ftcache.c",
+      "sha256": "be2a2252c42d3e84ed7765afc18b07550e6f66c33a69573aa1431a99d02c6404",
+      "bytes": 1494
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cache/ftcbasic.c",
+      "sha256": "36df57ec93d87c138da71b695a134be9b2367fcbd31b80f02717f90c3c11da88",
+      "bytes": 23627
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cache/ftccache.c",
+      "sha256": "7ec9dc1553bf9892c6674de5193032b9f2043d0b24964a9414993396e81ba0ff",
+      "bytes": 15292
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cache/ftccache.h",
+      "sha256": "4c8163450fe07823104d30a8051a8a1c2b5b1a6c6017648c5c53f07a025188c8",
+      "bytes": 16457
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cache/ftccback.h",
+      "sha256": "68df134df662db205b6d364161bb7e812eccdace56d318f1f05713f23a506781",
+      "bytes": 2934
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cache/ftccmap.c",
+      "sha256": "20f55c2f6e9d397e7c809ca311693a4325e9cc728fd4b4d995ce2890cd3ac984",
+      "bytes": 13345
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cache/ftcerror.h",
+      "sha256": "04c9646ad1539c3e514b4d691ce6a7319ac977d4954b846871990e83912a8fc4",
+      "bytes": 1974
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cache/ftcglyph.c",
+      "sha256": "6863fe999142dc4b4bcf935fe2a1605174f8cca6860e429a275b015db87a5b23",
+      "bytes": 6053
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cache/ftcglyph.h",
+      "sha256": "5ce9fff43d0f52032ca5fcd227d8c1a8f4310ceb09d625c7439fc73a8ab9e088",
+      "bytes": 12822
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cache/ftcimage.c",
+      "sha256": "9319bd81081a5d3675440b51f3edea7e8ec2fe73b7b8813b954f99d44efb494a",
+      "bytes": 4299
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cache/ftcimage.h",
+      "sha256": "9e41f630c3dd7256165e629dcac47018d0b934d02b250a11ad3c73fc633a081d",
+      "bytes": 3638
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cache/ftcmanag.c",
+      "sha256": "44d84806829af8468438557edee1c5bbe2a7007b869f862dbb24925a1d796d6d",
+      "bytes": 18560
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cache/ftcmanag.h",
+      "sha256": "cdf13538f03b1e79a28dd432c7715be9b1fc32580a4a21d95b2580b9cbb6b5f2",
+      "bytes": 8542
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cache/ftcmru.c",
+      "sha256": "1ae1971fe2352de448fd9020622e8df126757e361496a5827e391a69a6e4d1ad",
+      "bytes": 7690
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cache/ftcmru.h",
+      "sha256": "afff79e9133da462a96042c796264dee3e0444f2739f8b4b1b8366a7ce72f978",
+      "bytes": 9874
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cache/ftcsbits.c",
+      "sha256": "42a6f0b5b35eb48b3d0378bbd999d859eee423c67e164e986f435fc2724922aa",
+      "bytes": 12675
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cache/ftcsbits.h",
+      "sha256": "28251b86df9f945de6d7828e7a9a3af6f5f6f718df4254e0a9f90ed1a5ade246",
+      "bytes": 3140
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cache/rules.mk",
+      "sha256": "d26556bf60cd1fb3d66eada6bfb12d0835a8ca5f476811fb7c0701d55cec6585",
+      "bytes": 2165
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cff/Jamfile",
+      "sha256": "992831dad54f58ee9e39799f497dea15c2e568b87b80523728d7975caed41116",
+      "bytes": 677
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cff/cf2arrst.c",
+      "sha256": "341a01f22fd06efe2095bb7df617e3b76f9a604c50de6e4b7d7edb0dd6365cae",
+      "bytes": 7583
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cff/cf2arrst.h",
+      "sha256": "76e6f458171312ce1b0e3dae533b62233cae8dbbe4e46b370d4134c26a941f84",
+      "bytes": 4470
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cff/cf2blues.c",
+      "sha256": "ccada3520ea7c0ac1a4137ab85607d3114315bdd23f7cfd1b4e78ef75dcb2ed9",
+      "bytes": 20649
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cff/cf2blues.h",
+      "sha256": "adbd00257a7ba0d1731586c25265517b49f6782e6ef22f1a5d0205c94a7eed26",
+      "bytes": 6917
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cff/cf2error.c",
+      "sha256": "1411502319ec92a0c2fab995c39dcf413890ec138ac87cc6ffa59286f541c47e",
+      "bytes": 3019
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cff/cf2error.h",
+      "sha256": "a0843870e8e752b60baa9f4601ba8e4dd7ea903d96dd69e2ce044c0b0df7ec1f",
+      "bytes": 4895
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cff/cf2fixed.h",
+      "sha256": "cedb09ffaf23018a19519e59b0323c274bb558631f67e8a2d282ed7c548f6d1d",
+      "bytes": 4579
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cff/cf2font.c",
+      "sha256": "fdc3fc80380bc6ecd06b180cedf6831c68de55aa56796de0befa91894c5d612b",
+      "bytes": 15465
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cff/cf2font.h",
+      "sha256": "62ac4a1f984b46eadfee0ea912e397e2568892a18583ddbf1ca98c3a03e5928f",
+      "bytes": 5312
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cff/cf2ft.c",
+      "sha256": "812131b599707d5e42e53dbdd15ef4ff0ce24afccb60771ee499b7d206def47f",
+      "bytes": 19383
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cff/cf2ft.h",
+      "sha256": "6c64bb497e604f4eed70df49312117b9c28e2a7cd342212aff6f80d4801c2757",
+      "bytes": 5647
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cff/cf2glue.h",
+      "sha256": "c0276f34a539065b8af58b56d040f4697b548171a18fe33d1e361abc7fd7dd3c",
+      "bytes": 5430
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cff/cf2hints.c",
+      "sha256": "1a1fd57a40029566b5629713a1f8f6aeb2377f1e41f0c0691764cf2b7509dba3",
+      "bytes": 58275
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cff/cf2hints.h",
+      "sha256": "59649302e9778f4b2d250bafa6415852abbc796e1475670306a71828cf41d303",
+      "bytes": 10720
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cff/cf2intrp.c",
+      "sha256": "b9fd68e6770dc091d07725a964e2f422c05cdb63325017b52e868f4bf6eff845",
+      "bytes": 45611
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cff/cf2intrp.h",
+      "sha256": "b731d3e96b5dcad85d68865c17013755ac522c8e0fe64b4fbc529853e0549b20",
+      "bytes": 4018
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cff/cf2read.c",
+      "sha256": "de3416fc29c040ab1cc98aa5973952171aee152773239a5635a4d3fb384f3add",
+      "bytes": 4428
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cff/cf2read.h",
+      "sha256": "092052f32a9c59d4f695deb32c8ddc206786a60e9bfaf516323182912ce78a80",
+      "bytes": 3226
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cff/cf2stack.c",
+      "sha256": "4752f6df8aaf7dbc4ac8b735001e79a964fb2ac14cd0e1409559bca935d7b714",
+      "bytes": 6469
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cff/cf2stack.h",
+      "sha256": "597f4e4cee2e11a2a7de7de321a0dcc102642df5166072c0b674ce448f04c8db",
+      "bytes": 4167
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cff/cf2types.h",
+      "sha256": "bcc6d80e9f1f5ddfc727930e109a61a5b7e50dadd3e97a3f13aed04fda67542b",
+      "bytes": 3605
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cff/cff.c",
+      "sha256": "e29e13ca2ae30a5190c911bf2c8728519caa909f0f6544968446b46de1602585",
+      "bytes": 1665
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cff/cffcmap.c",
+      "sha256": "4d5b7c65a33599b836c6da9a4bd94b151592af0c43a2fac2bb20c9c40f4736c1",
+      "bytes": 6689
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cff/cffcmap.h",
+      "sha256": "c34f3156e3841f0b5264215ccf66bb3cd2029113ba47edb4589f65378b18f697",
+      "bytes": 2853
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cff/cffdrivr.c",
+      "sha256": "4b2c7287767f69f4dc99f181255ada6a9306be486abb58da2d80369f6c38a4ce",
+      "bytes": 24418
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cff/cffdrivr.h",
+      "sha256": "eae978738a62cabe9c74783ab8623dacce5912d459c83ccae3441f9822976514",
+      "bytes": 1470
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cff/cfferrs.h",
+      "sha256": "e7afad2158ca9a8ad1ca65e3c645ecddae686da8261b629c1267fc1c56df2929",
+      "bytes": 1893
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cff/cffgload.c",
+      "sha256": "17d7cf6cdb4cd4a2e00e1217c599b906779f25498fda8b9bb7789954edd7ce0e",
+      "bytes": 94060
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cff/cffgload.h",
+      "sha256": "98b8423ac4eb98b33ffe9b69ff0cad0f91cad85813a205ed4360bada83c5a1db",
+      "bytes": 9277
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cff/cffload.c",
+      "sha256": "ee88b32565bb8fae99a71dff01b1cc5b2779abf38e38191dbdb8670fd3c08ed3",
+      "bytes": 48328
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cff/cffload.h",
+      "sha256": "39398b04581558872604499581eb16c24b436bca110729e78639ec0e4c2ae714",
+      "bytes": 2662
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cff/cffobjs.c",
+      "sha256": "bdebbb7f0a70260a8c14d49590fbffeee418b1940b38f386a7e8e892315c777b",
+      "bytes": 33221
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cff/cffobjs.h",
+      "sha256": "a18f6c58fa11a7704acce85638c8787d4d7181f42a876fecd1486063305a96e7",
+      "bytes": 7322
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cff/cffparse.c",
+      "sha256": "f55aec0ec72249a8a9e97a3f90ba7c5850eb263d6225ab97256a5a3cc311b140",
+      "bytes": 31891
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cff/cffparse.h",
+      "sha256": "3fe94d8f846872091492354a5815e9592b9dc72c830a08d6b6a8b700fbb04169",
+      "bytes": 2844
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cff/cffpic.c",
+      "sha256": "6811dc3a73f3fe2d8c5669090ad21c96e29ba3f9e49514c4c6744e99336bfd87",
+      "bytes": 5360
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cff/cffpic.h",
+      "sha256": "3eed055f8ad87992702e8bb8a0cfa3e3317802f7b462d7e46673e0d4553c60c8",
+      "bytes": 4368
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cff/cfftoken.h",
+      "sha256": "637e4effa13107f47feed0ed7b1926fd18fbfa5a29b14f70b89559891deb9cf6",
+      "bytes": 5275
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cff/cfftypes.h",
+      "sha256": "d159521ee226a9a692db8878556768ae3e15766fad29900e07a41374ea4ccf6c",
+      "bytes": 9195
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cff/module.mk",
+      "sha256": "9e9df50c71fe12bb62e5ec973aa92384d0d698fad5cac67474d26798968584ab",
+      "bytes": 658
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cff/rules.mk",
+      "sha256": "ee5fc20044f2bed0a03b495cdeefe3d4b39b35c93a87c8ab1111d31924feefb3",
+      "bytes": 2266
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cid/Jamfile",
+      "sha256": "8ecef4639372eff60557e1087d7cbd7d68cb8a1889978e42309d4241cc142f41",
+      "bytes": 661
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cid/ciderrs.h",
+      "sha256": "443f562a111cba625807e3a6622d5815359df3cc47a690f7010153c46c8e93cd",
+      "bytes": 1892
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cid/cidgload.c",
+      "sha256": "24a647fea45f8db9bf916fb373dc75caa261f5e60e8c1e6991f669bdae41d7c3",
+      "bytes": 15541
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cid/cidgload.h",
+      "sha256": "8138e81929b7adc014a00f1226c7cb78fb0c06557a11c2ac2e3df687a2c9e023",
+      "bytes": 1914
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cid/cidload.c",
+      "sha256": "4b2bd4cf214c526ebfd3fc21c37d823c8a01afe207bcd9daf14b55f062489225",
+      "bytes": 18380
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cid/cidload.h",
+      "sha256": "3b4f1d12bd55a1ce02272194e7784dea015c8254a0747df3888a3d8567690ad3",
+      "bytes": 1837
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cid/cidobjs.c",
+      "sha256": "133ac3029c617bc83ed9f9eb7cfa095565eff0f9c8380e56f9601d3b5d3d6481",
+      "bytes": 16886
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cid/cidobjs.h",
+      "sha256": "e11076dab5c529d5dbe20ad3b08195c821dbb2f2cae2b8dbf70d02f35563c019",
+      "bytes": 6312
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cid/cidparse.c",
+      "sha256": "bdb7c86aed586b85150d62317d352590062d2885cdb409d0fe04d3ee638d80bd",
+      "bytes": 7629
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cid/cidparse.h",
+      "sha256": "a29cc5f2052481148d0f035adfd2c56375b3392007fdb3f131fee040d835ba77",
+      "bytes": 5840
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cid/cidriver.c",
+      "sha256": "3466c70cd4f181f4bcbf329e591c57e42f87c996f6902c1bf06d32de05ea6fce",
+      "bytes": 6313
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cid/cidriver.h",
+      "sha256": "ed4e38f2d17353cf8f98cecac4a47fefcbef56a0af3395831d4463725c63c130",
+      "bytes": 1577
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cid/cidtoken.h",
+      "sha256": "b08c40641c593f7ef69bab88654bf6f2bb70141f7e519971de936962672d9409",
+      "bytes": 4991
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cid/module.mk",
+      "sha256": "2f30aa57f1444ea1bc97ffebfaaec831550a89bd47b5b18ce193f845ce8b9c73",
+      "bytes": 681
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cid/rules.mk",
+      "sha256": "7f8ebf7fd054e35dac90d768aef81d6d9e72d4956011cafe9e6d8a0339e47b39",
+      "bytes": 1672
+    },
+    {
+      "file": "external/freetype-2.4.12/src/cid/type1cid.c",
+      "sha256": "e9ba744674f8c6575287ce380da55269b98da097c71c0d67ce8f0562fb47e3b7",
+      "bytes": 1430
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gxvalid/Jamfile",
+      "sha256": "82573b28b2d80f9ea41a43420f6a815f5d4393197838fd8de403b8e4e2e6c7f4",
+      "bytes": 871
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gxvalid/README",
+      "sha256": "d66dd8cf999d5c50dd3aa44f864a940c2f3e1096f52acfd28257de8f4ab52089",
+      "bytes": 23332
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gxvalid/gxvalid.c",
+      "sha256": "7aeb574fcf2e85d905a1068fc5df43507786b6f8b7bb8455231ff5a7a80268f6",
+      "bytes": 1794
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gxvalid/gxvalid.h",
+      "sha256": "16e843c59dffdafd97057011ef85c99874e3fa402e7068a10c0f7d5d9eca0a7d",
+      "bytes": 3805
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gxvalid/gxvbsln.c",
+      "sha256": "43ffb3bcb0eb4b3a09b67aa2160a90d103448b00d10fb706e439a618c4b5240e",
+      "bytes": 10737
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gxvalid/gxvcommn.c",
+      "sha256": "90bccab387b72d80782506281a52433d5cf2bec5d8379f84a4212eff00d5c2a1",
+      "bytes": 55026
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gxvalid/gxvcommn.h",
+      "sha256": "d19388b975dfc73f2f65a788761cd9c5a0f8818f169d57374c353a1f4e634942",
+      "bytes": 23810
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gxvalid/gxverror.h",
+      "sha256": "aa8ce8cdf7f1cbdb3b1267e3c25fce3f9b1d3fbe759c87dd77cb3ff82d564114",
+      "bytes": 2602
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gxvalid/gxvfeat.c",
+      "sha256": "d99a28cf25daba7aa6a72bbe7b57aa964c9c6244e1ff9f641df774641e685c6c",
+      "bytes": 11134
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gxvalid/gxvfeat.h",
+      "sha256": "5706f656094a0aa74cbdb167cde2af89de0d5fabd3d53a626d56395f9b5d041d",
+      "bytes": 6993
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gxvalid/gxvfgen.c",
+      "sha256": "ad7b4be2521c8544fc9c93db756081bd91fd7468701d151e7a2175ef70f86fa2",
+      "bytes": 15595
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gxvalid/gxvjust.c",
+      "sha256": "4ca3a36e33427086c76c9d7c18418b7f4479f863f5f8394d472a4afcaaf4b53c",
+      "bytes": 21301
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gxvalid/gxvkern.c",
+      "sha256": "dc531d46d1eb3ea5e712ae05f6882b48774d73999af1d163dafb011fad527e54",
+      "bytes": 28243
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gxvalid/gxvlcar.c",
+      "sha256": "dee5839041567ff02c2ca075e583993ef6f4a9eee71e0aa650caf1c141890254",
+      "bytes": 8239
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gxvalid/gxvmod.c",
+      "sha256": "62e24a0229ee2053eeed35a07f6568d9c7795c102c8e3c1db230b4ee9557745c",
+      "bytes": 9064
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gxvalid/gxvmod.h",
+      "sha256": "ba4860bcefe5838a6b4f4865095ba5b60e5bdfb4c858456e994c1993d0c8a01b",
+      "bytes": 2178
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gxvalid/gxvmort.c",
+      "sha256": "5cb7791a909b6c148b63f44d2103dca2d03e210690db510384e969b2d82ef793",
+      "bytes": 9317
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gxvalid/gxvmort.h",
+      "sha256": "f3714e6023d3fafab1869d32e493a9264af29d248ece1fd4059119631721adc1",
+      "bytes": 3846
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gxvalid/gxvmort0.c",
+      "sha256": "c9d7f7d27f287c2ef4f515e57cb17d0cb6f466f84101a966e165d0529a9b54b3",
+      "bytes": 5487
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gxvalid/gxvmort1.c",
+      "sha256": "90da00fd8a2425546b2c99a0be508dcc98fb7de9dbb4159ddd83a16a84e724b5",
+      "bytes": 9239
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gxvalid/gxvmort2.c",
+      "sha256": "2f12b4602c3bc59bf10ac17db007f52b25be7c80e9c3654e047c6ab9d30e84e1",
+      "bytes": 11137
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gxvalid/gxvmort4.c",
+      "sha256": "a699a44c39795062dd60385d6692484ee3d623279b05dbc6eb547a371e6afc9e",
+      "bytes": 4909
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gxvalid/gxvmort5.c",
+      "sha256": "8fc3b9562d334088de1f6efd10093a19e5ef8e6aef0b9dfe599d07164da214da",
+      "bytes": 9162
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gxvalid/gxvmorx.c",
+      "sha256": "539b86ffd330f6b69673429de40b830f2d9a4303e504a9595541a7146310ca41",
+      "bytes": 6389
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gxvalid/gxvmorx.h",
+      "sha256": "c39e5c9d71f8e51b48f6b0b051d2907c083d0dac61b2bc11b126f50353e50dd0",
+      "bytes": 2955
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gxvalid/gxvmorx0.c",
+      "sha256": "08bda538a012c11cf2e4598ef6eff5f90c7d27e6f237757a9bf6f85b4804a4ee",
+      "bytes": 4284
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gxvalid/gxvmorx1.c",
+      "sha256": "c77b3bc84c9f713f0059e08a97b83b6d131a23c4b45399cbf9198093b89f1ef8",
+      "bytes": 9589
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gxvalid/gxvmorx2.c",
+      "sha256": "9cc39e5cf2bcbc8ef1beb3e809aa3c0024195123502faa239dc3dda375e87162",
+      "bytes": 11426
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gxvalid/gxvmorx4.c",
+      "sha256": "6a4faeb476d46ca25ee1fb20b3895aa1e6de9ff23a43c94dfdf6b039f5a5baab",
+      "bytes": 2830
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gxvalid/gxvmorx5.c",
+      "sha256": "fc768ace77e44e8ec75f1ae21811f1496c8ec0a2a99226cabb95e85156fe4fff",
+      "bytes": 8426
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gxvalid/gxvopbd.c",
+      "sha256": "af42d1315c27334c06bb6f3d4a4f4dd9dee96e7e44a2fed79dc1fcb365432e08",
+      "bytes": 8318
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gxvalid/gxvprop.c",
+      "sha256": "4a9310f22081aacfed67291cbe341836c2fdf631905c84e8290761886e61db5d",
+      "bytes": 11315
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gxvalid/gxvtrak.c",
+      "sha256": "8508f9b9138e3271e186a36203ec3c7d45c289245beaa349df0100e5b458aec9",
+      "bytes": 10589
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gxvalid/module.mk",
+      "sha256": "cca3c13bcba92114910428803c92bed95d97e67272c1417a1d98ffa6538f68d8",
+      "bytes": 717
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gxvalid/rules.mk",
+      "sha256": "4d9de5686bf27487acbd2e50a5e160e477a3e6e03c2574159199725654db9bdc",
+      "bytes": 2600
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gzip/Jamfile",
+      "sha256": "fdb8629bc0e22fb36b948ffc2bea8fcb72ceafcff2fe7a6923cfed9dbbc59b0a",
+      "bytes": 503
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gzip/adler32.c",
+      "sha256": "0d4f607533dfdc34067e59f65388129c3efd9ba2aa710f230a869cd3f655c124",
+      "bytes": 1267
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gzip/ftgzip.c",
+      "sha256": "5158082065978ea87c6331f72170acd228dd5493f7fd2f5a391ee57eec5139c0",
+      "bytes": 17588
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gzip/infblock.c",
+      "sha256": "8c2ced331afcf57c5bbee6236f1002f32fd0616508f4a60f785f06f0dce5da30",
+      "bytes": 12165
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gzip/infblock.h",
+      "sha256": "f01671278609c8ff08cd738fde77c0298d841a8ad8745b3a43d829adaf20ebb2",
+      "bytes": 1051
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gzip/infcodes.c",
+      "sha256": "0ad082c56b91b6d0b39b1caf084f369e1c2682f9ad5de5c106d578fd65cd4ed3",
+      "bytes": 7646
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gzip/infcodes.h",
+      "sha256": "74c64b003aa665b2302ad2cde3779cf52a2d66564f69f1b962f4c94200e33713",
+      "bytes": 799
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gzip/inffixed.h",
+      "sha256": "70d88a501013305652c62a7e2bf1d1340402510a605c60174c6f0f354338e65f",
+      "bytes": 8952
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gzip/inflate.c",
+      "sha256": "7bdb78033852daed76a923438ab0e382cf9a7b630392cfc3461f7d97d4c2cbe4",
+      "bytes": 7277
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gzip/inftrees.c",
+      "sha256": "d25cb3dabe2b4e6635dc2bbdb110bb9f6921191421c5262280fb17c843a8f048",
+      "bytes": 16135
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gzip/inftrees.h",
+      "sha256": "08750e1ed063eab3709d1f64d6659a0c71cda4b1912798092772d3943ea0ef0c",
+      "bytes": 2682
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gzip/infutil.c",
+      "sha256": "1f0b66e7c427fa91cd3359172890eac9e1245b42c1fdbf99aed5c6991473b0f2",
+      "bytes": 1957
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gzip/infutil.h",
+      "sha256": "c94c949faeee400f923122dd83e2f8e1c1e1fcd6443907b48d670b81cb77b538",
+      "bytes": 3638
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gzip/rules.mk",
+      "sha256": "d12c9bd9ce6709c01dfa81d2c035831517e9f3c5c297ab424160056e2630f287",
+      "bytes": 1646
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gzip/zconf.h",
+      "sha256": "04c64807a992fd6e19ec29cee921aa3f2da65a02dafa6ca176914c584af2005d",
+      "bytes": 8097
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gzip/zlib.h",
+      "sha256": "3bca7aa1c5dd5a67781d10f8d09c8e0d0955655e703307e23b183e9abae6b94c",
+      "bytes": 37304
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gzip/zutil.c",
+      "sha256": "e04509cf569c40d303fdc7855696a4440c26f20ff717397804a4c5def762326a",
+      "bytes": 4370
+    },
+    {
+      "file": "external/freetype-2.4.12/src/gzip/zutil.h",
+      "sha256": "47b1e10dffd83631b17671e3363964dabdec28caf8845db182520b31dfedb34e",
+      "bytes": 5404
+    },
+    {
+      "file": "external/freetype-2.4.12/src/lzw/Jamfile",
+      "sha256": "94cb926771e6a2ab503d2f1ea3bc289aa02b3ec02d72e9d2094d9cbd3c9fa8a0",
+      "bytes": 506
+    },
+    {
+      "file": "external/freetype-2.4.12/src/lzw/ftlzw.c",
+      "sha256": "8731aa56114729a24dc67a1e6b1a72cdfbb9f6addc0aeabbd8c0f01584e4b1cf",
+      "bytes": 10882
+    },
+    {
+      "file": "external/freetype-2.4.12/src/lzw/ftzopen.c",
+      "sha256": "fbf2eb3d5f16e226a48afb9c380a5071203593208ed966584f6c7fe3291952f2",
+      "bytes": 11034
+    },
+    {
+      "file": "external/freetype-2.4.12/src/lzw/ftzopen.h",
+      "sha256": "aba035fc3cc0568ce3e53e56cbe435fc2953f8071e95b97d7b391d53d6d20a99",
+      "bytes": 5941
+    },
+    {
+      "file": "external/freetype-2.4.12/src/lzw/rules.mk",
+      "sha256": "97d946c8454939ecfa40886643fae3b16de7494fda5ab4f58910a361741b79c9",
+      "bytes": 1552
+    },
+    {
+      "file": "external/freetype-2.4.12/src/otvalid/Jamfile",
+      "sha256": "259605af8babebc06e4a6f46f3880bf636819b5c7df2b4f035baeecc4b5ba267",
+      "bytes": 693
+    },
+    {
+      "file": "external/freetype-2.4.12/src/otvalid/module.mk",
+      "sha256": "4013ea5c2a765b7a0078c138748b849160818361a38bce30fa4930b566c64903",
+      "bytes": 653
+    },
+    {
+      "file": "external/freetype-2.4.12/src/otvalid/otvalid.c",
+      "sha256": "6c958c1a4165256bd1a0d3c3aeff7d2d5beb2f96165264d970ebd0b770e94779",
+      "bytes": 1489
+    },
+    {
+      "file": "external/freetype-2.4.12/src/otvalid/otvalid.h",
+      "sha256": "f3cda8c81bc7a1975b560f575b05e887690773d4d36f156fc526b9861439947b",
+      "bytes": 2832
+    },
+    {
+      "file": "external/freetype-2.4.12/src/otvalid/otvbase.c",
+      "sha256": "0a13594ab1c499824375ba12efddb049d1fdd96e73aa16955edf056ceaf9d75a",
+      "bytes": 8196
+    },
+    {
+      "file": "external/freetype-2.4.12/src/otvalid/otvcommn.c",
+      "sha256": "053dbb9b5ab3f3b8a5d3412fd1e504fd89ae6eb01216bc55ce68dd29585b1720",
+      "bytes": 28026
+    },
+    {
+      "file": "external/freetype-2.4.12/src/otvalid/otvcommn.h",
+      "sha256": "2c010d6be7c3167657db7f63feacebb366cc9d5f719d3ad73f20fdbe2f31a5dd",
+      "bytes": 18027
+    },
+    {
+      "file": "external/freetype-2.4.12/src/otvalid/otverror.h",
+      "sha256": "b932b6f1aeecf06347d47b611d43862201b072a4598f2226b3e6a32cf56aabc6",
+      "bytes": 1977
+    },
+    {
+      "file": "external/freetype-2.4.12/src/otvalid/otvgdef.c",
+      "sha256": "d288cd1c328cf17b074c10cc8f0d8599696e7f0c49657e7c7128ea5030d25dc2",
+      "bytes": 7654
+    },
+    {
+      "file": "external/freetype-2.4.12/src/otvalid/otvgpos.c",
+      "sha256": "6785b24941a4a4d3bd9981fd0f13a36804cadf5c55aa7bc55f27997ed00dccb5",
+      "bytes": 29754
+    },
+    {
+      "file": "external/freetype-2.4.12/src/otvalid/otvgpos.h",
+      "sha256": "c9c5737ff6c894dafe43cf3b4908de5c8bed1fc60b81723721d3da3ca477cdbd",
+      "bytes": 1495
+    },
+    {
+      "file": "external/freetype-2.4.12/src/otvalid/otvgsub.c",
+      "sha256": "0f1482184d65e523154fa36866c56780159969a8158066d862146d77fd043987",
+      "bytes": 18031
+    },
+    {
+      "file": "external/freetype-2.4.12/src/otvalid/otvjstf.c",
+      "sha256": "66f01acc5e45c6c79df19e2c1e1992bcaa3b5280157e580c4368b2631a60cbac",
+      "bytes": 7956
+    },
+    {
+      "file": "external/freetype-2.4.12/src/otvalid/otvmath.c",
+      "sha256": "a995d3699ae753075bfb6c0cd15795b5f30878e7dd7737127443798b7e28eea9",
+      "bytes": 14589
+    },
+    {
+      "file": "external/freetype-2.4.12/src/otvalid/otvmod.c",
+      "sha256": "016105e71db445aab6ae412660eecec6e0b048f3e051ea020e96c3e84925fea9",
+      "bytes": 7986
+    },
+    {
+      "file": "external/freetype-2.4.12/src/otvalid/otvmod.h",
+      "sha256": "276f1010a85086591ee526efe258dcccb9a0e5f1cf402bf9ca2f567533fed519",
+      "bytes": 1632
+    },
+    {
+      "file": "external/freetype-2.4.12/src/otvalid/rules.mk",
+      "sha256": "50e547cd746146846f557b9ef17436793138dc4e1cb45fb124deb1153440e459",
+      "bytes": 1926
+    },
+    {
+      "file": "external/freetype-2.4.12/src/pcf/Jamfile",
+      "sha256": "68e366bb4070981db4ff029e7cac2704d565ce56bc3097947015eaedef83b75e",
+      "bytes": 644
+    },
+    {
+      "file": "external/freetype-2.4.12/src/pcf/README",
+      "sha256": "3ca5dd86afa5094018dd278a234a59dbb91243bdfa7a7962dbf7512e86ca26b7",
+      "bytes": 3310
+    },
+    {
+      "file": "external/freetype-2.4.12/src/pcf/module.mk",
+      "sha256": "327d08399668ad14c131e8d9c9dd640e0aa20e8684ef38a0f068d218923c4735",
+      "bytes": 1366
+    },
+    {
+      "file": "external/freetype-2.4.12/src/pcf/pcf.c",
+      "sha256": "aec65ebedec28d723840eb3fcc0101b054497ba4be90aaf3c6109de8b59e3441",
+      "bytes": 1275
+    },
+    {
+      "file": "external/freetype-2.4.12/src/pcf/pcf.h",
+      "sha256": "8d69f23f8e00470f1c4fa313ac2862bc024215dd22e6b408df1df21b0475d8d6",
+      "bytes": 6092
+    },
+    {
+      "file": "external/freetype-2.4.12/src/pcf/pcfdrivr.c",
+      "sha256": "2f9d8ccad78410df15071df532f4cd96e714d2d7d3a7f8ecfc9c797e7c752d12",
+      "bytes": 17597
+    },
+    {
+      "file": "external/freetype-2.4.12/src/pcf/pcfdrivr.h",
+      "sha256": "95f8ad7bb7f84487b50488729ebefa7197e770898b6986eab100539e7f00c13b",
+      "bytes": 1463
+    },
+    {
+      "file": "external/freetype-2.4.12/src/pcf/pcferror.h",
+      "sha256": "6718b2afab9528a4de3856f2c1c1649682bbd670373600538f9027fd3c858084",
+      "bytes": 1895
+    },
+    {
+      "file": "external/freetype-2.4.12/src/pcf/pcfread.c",
+      "sha256": "67526a454a53ff6b28ac64f04e8b6f7d4facb82a7cde33ebf2e3bd8eaa8d69a5",
+      "bytes": 33754
+    },
+    {
+      "file": "external/freetype-2.4.12/src/pcf/pcfread.h",
+      "sha256": "6bd0baf20fa7eb184e33a754cbea4e3072fb5590ce3b8f07d6d664d5b9968541",
+      "bytes": 1392
+    },
+    {
+      "file": "external/freetype-2.4.12/src/pcf/pcfutil.c",
+      "sha256": "18a241f82c9fce4936b5b75ee28213c4746fa253229d38b1a1fedce77bd41dad",
+      "bytes": 2592
+    },
+    {
+      "file": "external/freetype-2.4.12/src/pcf/pcfutil.h",
+      "sha256": "35c3c6d557ab35fd3fc570d9d55ae5ce4bd7542480a82125444abe12ede1ed29",
+      "bytes": 1612
+    },
+    {
+      "file": "external/freetype-2.4.12/src/pcf/rules.mk",
+      "sha256": "bef801c2400c5273289392ef7dfe18e880ec9d5ad9c127dc35df6dcdcfe3e3f9",
+      "bytes": 2322
+    },
+    {
+      "file": "external/freetype-2.4.12/src/pfr/Jamfile",
+      "sha256": "97c6afec6fbd8eaa892e142333f8294131ebd01f6c4ee6aca93e0a860d9ddf24",
+      "bytes": 663
+    },
+    {
+      "file": "external/freetype-2.4.12/src/pfr/module.mk",
+      "sha256": "30f5e0f183ee23482890c078d6c2e9f4d8201c83904082eb87ee87f70e5e8211",
+      "bytes": 661
+    },
+    {
+      "file": "external/freetype-2.4.12/src/pfr/pfr.c",
+      "sha256": "b8afa65ad1c0f319ea6c927200ba103fa2e5f87da2fc3a1833843aac181dd4f8",
+      "bytes": 1449
+    },
+    {
+      "file": "external/freetype-2.4.12/src/pfr/pfrcmap.c",
+      "sha256": "25ca209707f215269e24e1a78b1737b163ac904ada02dedd1c061fc70866527c",
+      "bytes": 4178
+    },
+    {
+      "file": "external/freetype-2.4.12/src/pfr/pfrcmap.h",
+      "sha256": "65885449260b5ad026d814b010b8fd4118fe45db0f13b4e5b343ad54ca90d8fc",
+      "bytes": 1647
+    },
+    {
+      "file": "external/freetype-2.4.12/src/pfr/pfrdrivr.c",
+      "sha256": "66f941ba3256c59caebfa11e443d2978b628fc87e38cc40f94777ac430bdbb6f",
+      "bytes": 5660
+    },
+    {
+      "file": "external/freetype-2.4.12/src/pfr/pfrdrivr.h",
+      "sha256": "29eac37856d0a63e46acfdc2225ecb3ddead711ecaae4468f397c72d38ce509b",
+      "bytes": 1573
+    },
+    {
+      "file": "external/freetype-2.4.12/src/pfr/pfrerror.h",
+      "sha256": "11a4e3a4580af308f6958e67aa5ef79f440e9e4ca05e211e5280b4903f8d9b22",
+      "bytes": 1895
+    },
+    {
+      "file": "external/freetype-2.4.12/src/pfr/pfrgload.c",
+      "sha256": "bfd8fe6ae5b5093d3385afb612076f12c1e775f761d3fd438d665fb4ef58b3d5",
+      "bytes": 22761
+    },
+    {
+      "file": "external/freetype-2.4.12/src/pfr/pfrgload.h",
+      "sha256": "9c8ad79675dff862427b79b53104c64d410776230d37e7521ac96cd5ec28083d",
+      "bytes": 1771
+    },
+    {
+      "file": "external/freetype-2.4.12/src/pfr/pfrload.c",
+      "sha256": "e64bf0fd7f4aefe8a644892b586940b644176c6883624fea048099df1d262054",
+      "bytes": 25613
+    },
+    {
+      "file": "external/freetype-2.4.12/src/pfr/pfrload.h",
+      "sha256": "bf58664f31792a71d372769f57635afaf3083e34fa0b154aea8c2d6ff50f7aa9",
+      "bytes": 3870
+    },
+    {
+      "file": "external/freetype-2.4.12/src/pfr/pfrobjs.c",
+      "sha256": "66108d8a5cccbea8ca930702904214ba45f9c140e4a236bdf1aeea61d6a6495b",
+      "bytes": 17806
+    },
+    {
+      "file": "external/freetype-2.4.12/src/pfr/pfrobjs.h",
+      "sha256": "ea656e6b798483f536e20d5b0cebbcd437dc9c14367dd17953394c7a4ca4f58d",
+      "bytes": 2846
+    },
+    {
+      "file": "external/freetype-2.4.12/src/pfr/pfrsbit.c",
+      "sha256": "e7c828ec2047b0d48cc3eed1223ccb5a9c86a10ce8ca8839925f2b75db2e7d4d",
+      "bytes": 18430
+    },
+    {
+      "file": "external/freetype-2.4.12/src/pfr/pfrsbit.h",
+      "sha256": "52c0a6c17122afa43512f2741b64db220a81aada637b6e6d82ee761048d9dc63",
+      "bytes": 1543
+    },
+    {
+      "file": "external/freetype-2.4.12/src/pfr/pfrtypes.h",
+      "sha256": "7997aebe0c55efefcbb581246c8d828190faceccee032c813af478e78c4d829f",
+      "bytes": 8925
+    },
+    {
+      "file": "external/freetype-2.4.12/src/pfr/rules.mk",
+      "sha256": "62138d670f431ebcae5d7f1a391f1e5694f8e2e2c2edeb44418f064285f63df2",
+      "bytes": 1728
+    },
+    {
+      "file": "external/freetype-2.4.12/src/psaux/Jamfile",
+      "sha256": "2cababcfe0ff39eb55fd3c45368d057e24e9dfeb0e5369f1529c30592763a404",
+      "bytes": 709
+    },
+    {
+      "file": "external/freetype-2.4.12/src/psaux/afmparse.c",
+      "sha256": "e6d82327038b4085bd1dad7c05aecc15578a45786e683c5564141b73cc6b7ed9",
+      "bytes": 22569
+    },
+    {
+      "file": "external/freetype-2.4.12/src/psaux/afmparse.h",
+      "sha256": "1815e71c34ebad0c2b219abdd84515599050c933e35e3ce8e2211beb9115feec",
+      "bytes": 2556
+    },
+    {
+      "file": "external/freetype-2.4.12/src/psaux/module.mk",
+      "sha256": "90377bcd45962e6954b87731c85dc9067cbab3e01a4f11efe562ab0a9d267147",
+      "bytes": 668
+    },
+    {
+      "file": "external/freetype-2.4.12/src/psaux/psaux.c",
+      "sha256": "95beb93e9e4a698bcfd57507f85d6ad64d81a71668f0750ea3ce7c0ee5a63d51",
+      "bytes": 1489
+    },
+    {
+      "file": "external/freetype-2.4.12/src/psaux/psauxerr.h",
+      "sha256": "01ff537e4d1d11778963730c5d2d00f863c2f11b4d82daf4c12a14647bc354d1",
+      "bytes": 1977
+    },
+    {
+      "file": "external/freetype-2.4.12/src/psaux/psauxmod.c",
+      "sha256": "9ca19dcff7bc7fca2beeed03e8d9c84d4f446576ba267ee96aade6a0c7f63930",
+      "bytes": 3444
+    },
+    {
+      "file": "external/freetype-2.4.12/src/psaux/psauxmod.h",
+      "sha256": "22950ec953a19e78cae197ac52c6ed684e405bc92bf6c9c718b16ddba3b6edc0",
+      "bytes": 1562
+    },
+    {
+      "file": "external/freetype-2.4.12/src/psaux/psconv.c",
+      "sha256": "9deccdc9e2f7b8dcbc440b6307564320d02e68b431b6a036d4ec6186ad1875ca",
+      "bytes": 12307
+    },
+    {
+      "file": "external/freetype-2.4.12/src/psaux/psconv.h",
+      "sha256": "38498d25161922a00856915b921c174a1befb52d5be89eb5cd9e41f97da22717",
+      "bytes": 2434
+    },
+    {
+      "file": "external/freetype-2.4.12/src/psaux/psobjs.c",
+      "sha256": "c4d1872f089de6fa161429e54f54cd5c25bf19a7e25247e8f541b033dd9e3f01",
+      "bytes": 49665
+    },
+    {
+      "file": "external/freetype-2.4.12/src/psaux/psobjs.h",
+      "sha256": "2306253ead0730ec8518d90c993abd24e73dd2910cafa2b13c2b5be7f6352828",
+      "bytes": 7461
+    },
+    {
+      "file": "external/freetype-2.4.12/src/psaux/rules.mk",
+      "sha256": "ca2050aa2b272e9dc6e8aed198a4273006d4cd86413c97d91d44dbc69c06b29a",
+      "bytes": 1828
+    },
+    {
+      "file": "external/freetype-2.4.12/src/psaux/t1cmap.c",
+      "sha256": "d6520dc514d1b22564d66a2a9a457c26d9184a5f0862654dcaf59f2dea120856",
+      "bytes": 9913
+    },
+    {
+      "file": "external/freetype-2.4.12/src/psaux/t1cmap.h",
+      "sha256": "c1c74b149c738deb90f44ca96de2c690e7406930c2b85a52792d39e2dd1ce07c",
+      "bytes": 4004
+    },
+    {
+      "file": "external/freetype-2.4.12/src/psaux/t1decode.c",
+      "sha256": "fd338f03cc1f3a70a305812bbec643e8abbbce04f7ce5284c2b3c8cf61863971",
+      "bytes": 51012
+    },
+    {
+      "file": "external/freetype-2.4.12/src/psaux/t1decode.h",
+      "sha256": "7f54b3dfb89866504523c34355fc06486f296afd1c27505ca8a89df959bf14ef",
+      "bytes": 2368
+    },
+    {
+      "file": "external/freetype-2.4.12/src/pshinter/Jamfile",
+      "sha256": "2859de5d9b9db6961872ba84e5cc71d4686e2221b48174ef3473c4d5252fdde8",
+      "bytes": 676
+    },
+    {
+      "file": "external/freetype-2.4.12/src/pshinter/module.mk",
+      "sha256": "975a6e0c4e23ced77a315b62f2df8e607cad355d3019d079805cd3e5b306d24c",
+      "bytes": 664
+    },
+    {
+      "file": "external/freetype-2.4.12/src/pshinter/pshalgo.c",
+      "sha256": "ac8b99f5692ef87fcba923b9e5444bfe178276ecd13bc77f42bea5a8ca35adac",
+      "bytes": 61803
+    },
+    {
+      "file": "external/freetype-2.4.12/src/pshinter/pshalgo.h",
+      "sha256": "14f0d0eac1ec22cf55a718050686439a2959cd6a5cc7523b669a39d31caee210",
+      "bytes": 7634
+    },
+    {
+      "file": "external/freetype-2.4.12/src/pshinter/pshglob.c",
+      "sha256": "b2ac1a57260a63559bc950d704afae9b6d6038ef63d1af5b2384793d9da11c06",
+      "bytes": 23088
+    },
+    {
+      "file": "external/freetype-2.4.12/src/pshinter/pshglob.h",
+      "sha256": "60cb09f273a90985a135a03ad92227baa73cf04e0c397f2e06549abf7f3c80da",
+      "bytes": 6404
+    },
+    {
+      "file": "external/freetype-2.4.12/src/pshinter/pshinter.c",
+      "sha256": "8b46f3a12b1e6f682120ea632733c88da88dc3a21cf1b0b2d4b2d5dec7fa0b18",
+      "bytes": 1424
+    },
+    {
+      "file": "external/freetype-2.4.12/src/pshinter/pshmod.c",
+      "sha256": "e766ec971457deca8ac716a9158c947ce83c9ddac61bf7be520fe9d554490a57",
+      "bytes": 3521
+    },
+    {
+      "file": "external/freetype-2.4.12/src/pshinter/pshmod.h",
+      "sha256": "9f4c2b879e072b0b661cd240395a2384ba024d301189e5e2b434fd4ee913b04f",
+      "bytes": 1458
+    },
+    {
+      "file": "external/freetype-2.4.12/src/pshinter/pshnterr.h",
+      "sha256": "00c3b0e405f4ea162248679f57498b218ae6a2fdb14c642419702c6bea0c24ee",
+      "bytes": 1900
+    },
+    {
+      "file": "external/freetype-2.4.12/src/pshinter/pshpic.c",
+      "sha256": "8a2069962d58862ebd9f6ec17828317f12c864abed8ebf83345a5a48a091a81e",
+      "bytes": 2748
+    },
+    {
+      "file": "external/freetype-2.4.12/src/pshinter/pshpic.h",
+      "sha256": "8cbfda7bf502712e8292acab4e257a9055f6b3b43a0fcd67abfcbac714fd74d7",
+      "bytes": 2023
+    },
+    {
+      "file": "external/freetype-2.4.12/src/pshinter/pshrec.c",
+      "sha256": "b64ec57961a47ecb381a929255c7fce7e199336b7c6db38103e5d7e276d1e0c5",
+      "bytes": 32365
+    },
+    {
+      "file": "external/freetype-2.4.12/src/pshinter/pshrec.h",
+      "sha256": "727c27936692a98d642528b053a83674b7d00b3e912356b9c575851aa3f2af76",
+      "bytes": 5283
+    },
+    {
+      "file": "external/freetype-2.4.12/src/pshinter/rules.mk",
+      "sha256": "cfb67633c431e5822188d42b4e513641ff5d09797e6443b648178ee559ce3716",
+      "bytes": 1913
+    },
+    {
+      "file": "external/freetype-2.4.12/src/psnames/Jamfile",
+      "sha256": "e1c4fb8e1978bad8aac86eadfcb687983a086bb5f4909e5b7715cea678545579",
+      "bytes": 644
+    },
+    {
+      "file": "external/freetype-2.4.12/src/psnames/module.mk",
+      "sha256": "64c5f51bef4ea9ee2cc856e542b1ebffd8391680cbf572194df249086349a59b",
+      "bytes": 676
+    },
+    {
+      "file": "external/freetype-2.4.12/src/psnames/psmodule.c",
+      "sha256": "d744882583db01810bfd5a687fefffcaf1e43dffc1b014a6097bba74472590be",
+      "bytes": 15220
+    },
+    {
+      "file": "external/freetype-2.4.12/src/psnames/psmodule.h",
+      "sha256": "a5db1eb6047d937c81205aeae152d4d14cc86bb5eb71abca43ed45e274f6c0e2",
+      "bytes": 1462
+    },
+    {
+      "file": "external/freetype-2.4.12/src/psnames/psnamerr.h",
+      "sha256": "941d4fe840d9717c2896c58b4ba9c95cdba1a3e85ac06e43b0615878894b5dde",
+      "bytes": 1981
+    },
+    {
+      "file": "external/freetype-2.4.12/src/psnames/psnames.c",
+      "sha256": "e16a1ee7483a9d3df914ce003c51474219ac5cff3e057d3b9d4ab1ba56c14777",
+      "bytes": 1363
+    },
+    {
+      "file": "external/freetype-2.4.12/src/psnames/pspic.c",
+      "sha256": "0ff9a7f106177e79a5f4cbe55da79f348741973875b6d57d5d7aeed79da501e5",
+      "bytes": 3524
+    },
+    {
+      "file": "external/freetype-2.4.12/src/psnames/pspic.h",
+      "sha256": "19477da9dfcbb83c15997d23dd2c01f138ca40ef8b0123755e4944e70df5486e",
+      "bytes": 2222
+    },
+    {
+      "file": "external/freetype-2.4.12/src/psnames/pstables.h",
+      "sha256": "0ef1fc8a963b3043e64cfed6572443c69878bfdd6a71cd402a66801c80e2741e",
+      "bytes": 267881
+    },
+    {
+      "file": "external/freetype-2.4.12/src/psnames/rules.mk",
+      "sha256": "62dfe5a5890b323af64c0e0d2c98af32201b01c4444fb1d5b4ee9f011b728da8",
+      "bytes": 1785
+    },
+    {
+      "file": "external/freetype-2.4.12/src/raster/Jamfile",
+      "sha256": "11850014c4bfff4d55c8f3830f71fa9e1f6ad9563f74fd0d2263943bb18102ca",
+      "bytes": 650
+    },
+    {
+      "file": "external/freetype-2.4.12/src/raster/ftmisc.h",
+      "sha256": "4bce57cc519ccb64f39e51fa10ef03daefa8779457743a9624b88bd2b439cac5",
+      "bytes": 4055
+    },
+    {
+      "file": "external/freetype-2.4.12/src/raster/ftraster.c",
+      "sha256": "1feeabce743fb71ea8f3ebbcd702564cd572eb93533fa99921e5724a3dd15603",
+      "bytes": 120158
+    },
+    {
+      "file": "external/freetype-2.4.12/src/raster/ftraster.h",
+      "sha256": "10d79175ab5751ec89142792bd81e2debefcdc59094e9689a2f500c08aeda934",
+      "bytes": 1925
+    },
+    {
+      "file": "external/freetype-2.4.12/src/raster/ftrend1.c",
+      "sha256": "888162290a4e5374b19a5843f723b1096037e77d4f3b20a692e16f487ae80173",
+      "bytes": 9240
+    },
+    {
+      "file": "external/freetype-2.4.12/src/raster/ftrend1.h",
+      "sha256": "60ae6b68dfae2cfd09596d25684e989d321a6b0a8022a3b8c190f93afe7f21df",
+      "bytes": 1806
+    },
+    {
+      "file": "external/freetype-2.4.12/src/raster/module.mk",
+      "sha256": "31267175e5afc15b3dbde7a5a0f24fcef03345ab2bb0a711195442e1f8d1534e",
+      "bytes": 668
+    },
+    {
+      "file": "external/freetype-2.4.12/src/raster/raster.c",
+      "sha256": "95c5a35565cb1327510312a8c44be4f593f29c125b1842b30821c9d3aae1d7d6",
+      "bytes": 1386
+    },
+    {
+      "file": "external/freetype-2.4.12/src/raster/rasterrs.h",
+      "sha256": "f170de9add871952a0e358ff140e6ad8a430836db111c07113026819f8afaed5",
+      "bytes": 1979
+    },
+    {
+      "file": "external/freetype-2.4.12/src/raster/rastpic.c",
+      "sha256": "0fa196cefc7fd4650c5d669de2db761ece3637ff5ef74fff1e63946f9251b76c",
+      "bytes": 3365
+    },
+    {
+      "file": "external/freetype-2.4.12/src/raster/rastpic.h",
+      "sha256": "4978b83c08b319a28022a830db8bcaa65ba7b7e23022321e6130743b37140af8",
+      "bytes": 2203
+    },
+    {
+      "file": "external/freetype-2.4.12/src/raster/rules.mk",
+      "sha256": "536729a0b183f35611b81d3be22f5b0d5c984c27398d34e48c5f13ee155a486b",
+      "bytes": 1750
+    },
+    {
+      "file": "external/freetype-2.4.12/src/sfnt/Jamfile",
+      "sha256": "f1d32d3432b94e4dde12681416160541a1976820ab391e0a04e5cf1d6d91dd69",
+      "bytes": 706
+    },
+    {
+      "file": "external/freetype-2.4.12/src/sfnt/module.mk",
+      "sha256": "0cf311080864c584e4ec463d178cb1691f26efa98c5c2043bf6a83b3e238a4a1",
+      "bytes": 669
+    },
+    {
+      "file": "external/freetype-2.4.12/src/sfnt/rules.mk",
+      "sha256": "cdaa29ab680557170526977d8b3fd705fcac30b17b280736e7ade5f287bdc169",
+      "bytes": 2062
+    },
+    {
+      "file": "external/freetype-2.4.12/src/sfnt/sfdriver.c",
+      "sha256": "d837b930ac4457a5545c859d15284099841680e1fd7143a4bfe29d39b5ef240d",
+      "bytes": 17506
+    },
+    {
+      "file": "external/freetype-2.4.12/src/sfnt/sfdriver.h",
+      "sha256": "eda14781f4f7a9360acfc7c7e34cd4153f3f0eaf4f43bdf7ccd506a9828dce84",
+      "bytes": 1459
+    },
+    {
+      "file": "external/freetype-2.4.12/src/sfnt/sferrors.h",
+      "sha256": "37964f803051e2cb604fc53bb098877f6a36158276121c2ac7508998f65773c8",
+      "bytes": 1896
+    },
+    {
+      "file": "external/freetype-2.4.12/src/sfnt/sfnt.c",
+      "sha256": "af45cef569a9a3476dd7da6a80f49366bb7dbd0ef208287bbe4a9a26ba9f76b2",
+      "bytes": 1656
+    },
+    {
+      "file": "external/freetype-2.4.12/src/sfnt/sfntpic.c",
+      "sha256": "ce597e4140fe47de5ab5493170479d27c15246856aa2839240a53fd8b668d74f",
+      "bytes": 5157
+    },
+    {
+      "file": "external/freetype-2.4.12/src/sfnt/sfntpic.h",
+      "sha256": "3e1efa62b1733baeae88dbbf921e4808d35da902553df36261727d4ab2b196ca",
+      "bytes": 4156
+    },
+    {
+      "file": "external/freetype-2.4.12/src/sfnt/sfobjs.c",
+      "sha256": "954f0544d60cb26a6729b416d03ebb1189de6b40b6d03f05539040ee8bfb3a99",
+      "bytes": 39710
+    },
+    {
+      "file": "external/freetype-2.4.12/src/sfnt/sfobjs.h",
+      "sha256": "95ad4248e7d0f2fac1bd1b55e2c93dde97eb3517d10b198beedab9b1cf43adcd",
+      "bytes": 1980
+    },
+    {
+      "file": "external/freetype-2.4.12/src/sfnt/ttbdf.c",
+      "sha256": "26fe0281d5f8a96d562b995a6784d535e522e2fd0ccbb36659032f3916d69870",
+      "bytes": 6989
+    },
+    {
+      "file": "external/freetype-2.4.12/src/sfnt/ttbdf.h",
+      "sha256": "df4f54a9e1c8c580a66f0b4d5fb079c15f32c6ef8914561330c116691ce02965",
+      "bytes": 1672
+    },
+    {
+      "file": "external/freetype-2.4.12/src/sfnt/ttcmap.c",
+      "sha256": "ba857d5f126eea6c00a53856b0b7f4aa8bd6dbcfc842c6eb5ce3ef7cf7a62f6a",
+      "bytes": 106924
+    },
+    {
+      "file": "external/freetype-2.4.12/src/sfnt/ttcmap.h",
+      "sha256": "4c7fce9180040a528c848b3ed9d2f41005b637d218459f1b1eca43da4b41c3e9",
+      "bytes": 6071
+    },
+    {
+      "file": "external/freetype-2.4.12/src/sfnt/ttcmapc.h",
+      "sha256": "19d294ef88d8e6b34b6ec3f48e2edddf1a5be197df222f553cc7893b426a1d25",
+      "bytes": 1946
+    },
+    {
+      "file": "external/freetype-2.4.12/src/sfnt/ttkern.c",
+      "sha256": "c3666521512558f5dc538d7428c4d82d52e25f4e9234465f0201a719adf69452",
+      "bytes": 7923
+    },
+    {
+      "file": "external/freetype-2.4.12/src/sfnt/ttkern.h",
+      "sha256": "ab0cfb336af8fdcd2ae5b146d8ef9a5f46929713117320b0b4863eb19d3779fd",
+      "bytes": 1930
+    },
+    {
+      "file": "external/freetype-2.4.12/src/sfnt/ttload.c",
+      "sha256": "90a8f6de7857da2f06ad66dbfa0b7c504c00e4698cbffd04c791a5a7ce7b2f8a",
+      "bytes": 48019
+    },
+    {
+      "file": "external/freetype-2.4.12/src/sfnt/ttload.h",
+      "sha256": "8562b250327ed7e2037d1b70f7e602f26a74b9ad549863c2479a8cb10158c792",
+      "bytes": 3247
+    },
+    {
+      "file": "external/freetype-2.4.12/src/sfnt/ttmtx.c",
+      "sha256": "b043c909f2409c197740ba7d5c2f76fb09905f9b0184b7aad60edf64b52ab529",
+      "bytes": 15866
+    },
+    {
+      "file": "external/freetype-2.4.12/src/sfnt/ttmtx.h",
+      "sha256": "eab4b1b1a0ada8f21f94008def8929f46fc96e4163f489b522d83f4c6b8f24f2",
+      "bytes": 1993
+    },
+    {
+      "file": "external/freetype-2.4.12/src/sfnt/ttpost.c",
+      "sha256": "ffdab8746348f81010f7980f0cc7ae9173f3734c1ed5254bc2bf32d9e76ed02d",
+      "bytes": 16912
+    },
+    {
+      "file": "external/freetype-2.4.12/src/sfnt/ttpost.h",
+      "sha256": "33a080de0d1444f825f4fe8aaae9176bb8b7ef7e26d32c54018d95a57beba87c",
+      "bytes": 1749
+    },
+    {
+      "file": "external/freetype-2.4.12/src/sfnt/ttsbit.c",
+      "sha256": "7457d6fc26a7418ecdb3869aa612e5d22944374ce6a20e0aa824cd72dcd9cec0",
+      "bytes": 53951
+    },
+    {
+      "file": "external/freetype-2.4.12/src/sfnt/ttsbit.h",
+      "sha256": "bb3725e17c25c668acb19e9722f6d0016f84f1e88876b9059ad7bfbc04c6424c",
+      "bytes": 2969
+    },
+    {
+      "file": "external/freetype-2.4.12/src/sfnt/ttsbit0.c",
+      "sha256": "7008acb0eff7f6273c5eb4ff8f929e16f05b03e5601f6e89838a216963329709",
+      "bytes": 27126
+    },
+    {
+      "file": "external/freetype-2.4.12/src/smooth/Jamfile",
+      "sha256": "5a095a42f5756cf36cc2652530404f6336980930e688f3b31aa1fc9d203aa79b",
+      "bytes": 649
+    },
+    {
+      "file": "external/freetype-2.4.12/src/smooth/ftgrays.c",
+      "sha256": "fc6c48868e7c97d8a1f666ae39c2a1f52be91373b04ea6a9d24ec9e8f8e16a93",
+      "bytes": 61268
+    },
+    {
+      "file": "external/freetype-2.4.12/src/smooth/ftgrays.h",
+      "sha256": "a116ff4eb4cf2e09340ec7efc5f6a5c98b19c2242ee4c227e05057e906709536",
+      "bytes": 2318
+    },
+    {
+      "file": "external/freetype-2.4.12/src/smooth/ftsmerrs.h",
+      "sha256": "01fee73a501aa8e37e98da4f54b27b6b7d6e1b1f3f68c715e07a3fa9d39b3684",
+      "bytes": 1979
+    },
+    {
+      "file": "external/freetype-2.4.12/src/smooth/ftsmooth.c",
+      "sha256": "67ef58ec8cb74262af07003183b974a1cc5ee1a11babf6cf9d19b85f4f21f73b",
+      "bytes": 14219
+    },
+    {
+      "file": "external/freetype-2.4.12/src/smooth/ftsmooth.h",
+      "sha256": "5734bb80ddf07817795fd5f5df018bfd556108d4b50be6576c42984aca21b7f9",
+      "bytes": 1724
+    },
+    {
+      "file": "external/freetype-2.4.12/src/smooth/ftspic.c",
+      "sha256": "e0dd66b1068099315e9468546594bc8c8e6247bf3dcca2dee307c724f1550a3c",
+      "bytes": 3629
+    },
+    {
+      "file": "external/freetype-2.4.12/src/smooth/ftspic.h",
+      "sha256": "006075880126aa7a05a7bc4d140c8cbff896bf1bba44ba04a0d1d47ce724f14d",
+      "bytes": 2302
+    },
+    {
+      "file": "external/freetype-2.4.12/src/smooth/module.mk",
+      "sha256": "b1cbd1fc8180e95b5df77195f3bf8cc90f162ed8909951f5ee2e8c719d5a6ca8",
+      "bytes": 1048
+    },
+    {
+      "file": "external/freetype-2.4.12/src/smooth/rules.mk",
+      "sha256": "361755e4afcd0010db0592f7fd702ba64d8454eb045ff440c53c398ec8ca0b01",
+      "bytes": 1743
+    },
+    {
+      "file": "external/freetype-2.4.12/src/smooth/smooth.c",
+      "sha256": "e03ef37ce514e563c3de5e501b1aeb5da39ba08f2f389947bb9d500b17559130",
+      "bytes": 1385
+    },
+    {
+      "file": "external/freetype-2.4.12/src/tools/Jamfile",
+      "sha256": "8b50ecf2f510f4df170b4bed5b8d1d0b76b4f544fecd2e028a2dc6fe29586986",
+      "bytes": 84
+    },
+    {
+      "file": "external/freetype-2.4.12/src/tools/apinames.c",
+      "sha256": "594bfa7ed537ee37bf10654cd26364a80139751bdc84680cf186e68b3e6d1b74",
+      "bytes": 9562
+    },
+    {
+      "file": "external/freetype-2.4.12/src/tools/chktrcmp.py",
+      "sha256": "c9d2a0a5e45bbb2a61d954c636f13c9321c733a040eb784b9f01fc948587923a",
+      "bytes": 3826
+    },
+    {
+      "file": "external/freetype-2.4.12/src/tools/cordic.py",
+      "sha256": "f01e365907e51bfeb3bb0f66349ef0ffd33dbe096a0f18793d95d46c808f25c4",
+      "bytes": 784
+    },
+    {
+      "file": "external/freetype-2.4.12/src/tools/docmaker/content.py",
+      "sha256": "4fa007994a989e68971cdafa007445f7cc9b7889f01989ea4a3c980f02e7e4d9",
+      "bytes": 17667
+    },
+    {
+      "file": "external/freetype-2.4.12/src/tools/docmaker/docbeauty.py",
+      "sha256": "e295222848cd8520aa29ae38c21638434e778c81b5f3057ef09bdee3c45cc4c7",
+      "bytes": 2642
+    },
+    {
+      "file": "external/freetype-2.4.12/src/tools/docmaker/docmaker.py",
+      "sha256": "0f6e5d97a56d6488bf88f926c38302d73a71e991a158d7914a45735fdc5a2b84",
+      "bytes": 2766
+    },
+    {
+      "file": "external/freetype-2.4.12/src/tools/docmaker/formatter.py",
+      "sha256": "3a612468a202eb159d54c30488d3af0b7283117affdcac551e1f6687cc3742b2",
+      "bytes": 4962
+    },
+    {
+      "file": "external/freetype-2.4.12/src/tools/docmaker/sources.py",
+      "sha256": "89d45cd7164da5b41efaaee8ce1253ea559f0ff352dd5e1d772ac9f4396b6cb9",
+      "bytes": 10770
+    },
+    {
+      "file": "external/freetype-2.4.12/src/tools/docmaker/tohtml.py",
+      "sha256": "8df831e6a74bad1ef4ec230a386536ffd54a7f2489a770c4860c6e88ea14ad3e",
+      "bytes": 18715
+    },
+    {
+      "file": "external/freetype-2.4.12/src/tools/docmaker/utils.py",
+      "sha256": "3721088f0f9e04ddeffc8f199b71bb375f1f794c0467c84640d280a2baf2388c",
+      "bytes": 3063
+    },
+    {
+      "file": "external/freetype-2.4.12/src/tools/ftrandom/Makefile",
+      "sha256": "b916b6fe98b88525297a6ff02cc8843fab75f1761e2ceb29b2ab4dd8ddfa76ae",
+      "bytes": 770
+    },
+    {
+      "file": "external/freetype-2.4.12/src/tools/ftrandom/README",
+      "sha256": "13b136e73a600678a55457ff3731acdb1edd4cbef7d8df9ecbdcc912e679a1a6",
+      "bytes": 2188
+    },
+    {
+      "file": "external/freetype-2.4.12/src/tools/ftrandom/ftrandom.c",
+      "sha256": "3801058b74c1429b32027cc115c9aa40aca4f2ba473c33eb9ea69fe3dea35809",
+      "bytes": 15901
+    },
+    {
+      "file": "external/freetype-2.4.12/src/tools/glnames.py",
+      "sha256": "b170a9e5e398aaaaf5612228e9497efdc8716a49b6706617a798e81793efdb9a",
+      "bytes": 105239
+    },
+    {
+      "file": "external/freetype-2.4.12/src/tools/test_afm.c",
+      "sha256": "20e9b3da0545ddc74281fe4cd915c2e8a82e2d0fef984506c3ca9a51c87e8f9f",
+      "bytes": 3973
+    },
+    {
+      "file": "external/freetype-2.4.12/src/tools/test_bbox.c",
+      "sha256": "ef03fce7c790b5ba04ccf98f8bf44fdecb597cd0835e49daf042f37c4ff85e02",
+      "bytes": 4195
+    },
+    {
+      "file": "external/freetype-2.4.12/src/tools/test_trig.c",
+      "sha256": "33f08b71425e9647d015d8558284ce4b1d3886b9420c8fa9c033908601eb5b7a",
+      "bytes": 4838
+    },
+    {
+      "file": "external/freetype-2.4.12/src/truetype/Jamfile",
+      "sha256": "3a3ea00a012216f51226fc713405f9ebcb4eca4505a792c596579350873c241d",
+      "bytes": 694
+    },
+    {
+      "file": "external/freetype-2.4.12/src/truetype/module.mk",
+      "sha256": "4972a9407189dbd31343ee73b2a81244e299693c89b9a1bcc5b7900612c5e63a",
+      "bytes": 689
+    },
+    {
+      "file": "external/freetype-2.4.12/src/truetype/rules.mk",
+      "sha256": "9ef38f77c5d5083ebb1527b9fa1c57ce27c206b9c7cec3ed776e3aa4286b5dcd",
+      "bytes": 1794
+    },
+    {
+      "file": "external/freetype-2.4.12/src/truetype/truetype.c",
+      "sha256": "dd03cc92984958b85467b51c9c8387dcbb672338aeab657dbea28288fd657097",
+      "bytes": 1725
+    },
+    {
+      "file": "external/freetype-2.4.12/src/truetype/ttdriver.c",
+      "sha256": "9cd868350b25a3ccfb7a788f387097f6d21fa90c881f000b1a10241eff8c609c",
+      "bytes": 17938
+    },
+    {
+      "file": "external/freetype-2.4.12/src/truetype/ttdriver.h",
+      "sha256": "3644ea6286f03bb3ac6bcb61d57bce6e1716313e99fe6a1f1e0a5b39175c0958",
+      "bytes": 1466
+    },
+    {
+      "file": "external/freetype-2.4.12/src/truetype/tterrors.h",
+      "sha256": "146a64dfce2a337f090fe5916a7705a6178e581273228712d70bedee4adfad30",
+      "bytes": 1976
+    },
+    {
+      "file": "external/freetype-2.4.12/src/truetype/ttgload.c",
+      "sha256": "a30b67722767b3e494ffcd124aa2475b2b39cd019a078fb6221e1ff9d9f2db36",
+      "bytes": 74409
+    },
+    {
+      "file": "external/freetype-2.4.12/src/truetype/ttgload.h",
+      "sha256": "d03ac4496fa26fc5d6d83d54bc47f0ac45388d068361b0b72a75f26245f829d7",
+      "bytes": 2060
+    },
+    {
+      "file": "external/freetype-2.4.12/src/truetype/ttgxvar.c",
+      "sha256": "fc35cdcacfe8ac8ffbc9697fe43ace633d1e627ee12638e3ffc0718ac820c0b7",
+      "bytes": 56261
+    },
+    {
+      "file": "external/freetype-2.4.12/src/truetype/ttgxvar.h",
+      "sha256": "0cc8c6d8ca5bd56e0376454b4ac26c51483402caebebe7b0368f33ed15217e1b",
+      "bytes": 7810
+    },
+    {
+      "file": "external/freetype-2.4.12/src/truetype/ttinterp.c",
+      "sha256": "f9cdc6058996e48c09f03090509de7d59ed5eac73765b7c8c96f71b6eadafb37",
+      "bytes": 293715
+    },
+    {
+      "file": "external/freetype-2.4.12/src/truetype/ttinterp.h",
+      "sha256": "c2937fb007a24801ad2f1da33b09ec534909aa66b6983f2eb89184e65e3f5238",
+      "bytes": 16786
+    },
+    {
+      "file": "external/freetype-2.4.12/src/truetype/ttobjs.c",
+      "sha256": "aba4f90928a4a4dd6bc7d85e1d614f197955ba86eb6756ac11082d2fae31d44f",
+      "bytes": 44839
+    },
+    {
+      "file": "external/freetype-2.4.12/src/truetype/ttobjs.h",
+      "sha256": "7260221ceda805630ac98e475da21547f6611d4fcb1677cc318d8e082f34a67f",
+      "bytes": 19835
+    },
+    {
+      "file": "external/freetype-2.4.12/src/truetype/ttpic.c",
+      "sha256": "7575d5c1430d83d1e2f48a367369e66ca2dc39696edf6d5f84fa40d6196dfc89",
+      "bytes": 3619
+    },
+    {
+      "file": "external/freetype-2.4.12/src/truetype/ttpic.h",
+      "sha256": "ba845652dc1378146c3433a38ac93e18f882a0d4c60bf9c8a9df9a18744fa537",
+      "bytes": 2656
+    },
+    {
+      "file": "external/freetype-2.4.12/src/truetype/ttpload.c",
+      "sha256": "eee9a037657b194e507de26dccaca8cded56a6aa629d2daafc2ea399937d6187",
+      "bytes": 20325
+    },
+    {
+      "file": "external/freetype-2.4.12/src/truetype/ttpload.h",
+      "sha256": "6bb83c8216975bf61e9530dbf12ad925be9e64a0cea7f998a133c5ceb7a80d81",
+      "bytes": 2386
+    },
+    {
+      "file": "external/freetype-2.4.12/src/truetype/ttsubpix.c",
+      "sha256": "4e20e04a370e49d86ba49231de97fcfe777051b729c590241ac80309dbdb5a32",
+      "bytes": 35178
+    },
+    {
+      "file": "external/freetype-2.4.12/src/truetype/ttsubpix.h",
+      "sha256": "71b041b9361804ce2dfc9d746ec9c6e1a431ea8a83a1b6c0717528420cc7d10a",
+      "bytes": 5177
+    },
+    {
+      "file": "external/freetype-2.4.12/src/type1/Jamfile",
+      "sha256": "6fe1efb383a63e5d8138f81701e56fbba5610d9518ff3225001dcccb1589c100",
+      "bytes": 666
+    },
+    {
+      "file": "external/freetype-2.4.12/src/type1/module.mk",
+      "sha256": "12de884106a406a3f041f30cbb24fb7fe5ba0838ba2ab83e5cce050214c15d73",
+      "bytes": 679
+    },
+    {
+      "file": "external/freetype-2.4.12/src/type1/rules.mk",
+      "sha256": "fa1e593c3b2cf78a0ee94f803a5605fb5cdf7df4404c15a2cea06c8a6b2894f0",
+      "bytes": 1720
+    },
+    {
+      "file": "external/freetype-2.4.12/src/type1/t1afm.c",
+      "sha256": "cfb505e2233b53d04f8e8fe573448bf691ac5e73a9e07360a4ccc9a2b4a21f82",
+      "bytes": 11146
+    },
+    {
+      "file": "external/freetype-2.4.12/src/type1/t1afm.h",
+      "sha256": "ca4267854f37fe858248d47b09a49f4743b9a1d6096236eb7630719f92ca7b76",
+      "bytes": 2015
+    },
+    {
+      "file": "external/freetype-2.4.12/src/type1/t1driver.c",
+      "sha256": "61173e110c684461dbccc3b83e42877e954400cc4e457b75ae05a068d8b54f46",
+      "bytes": 22338
+    },
+    {
+      "file": "external/freetype-2.4.12/src/type1/t1driver.h",
+      "sha256": "c4f69aff25e4ec2b50b00b868bfceb0a3945d367753ab00b66391a0986902c28",
+      "bytes": 1571
+    },
+    {
+      "file": "external/freetype-2.4.12/src/type1/t1errors.h",
+      "sha256": "9f932d52ec191080ed7fb9498eed4b771a8fe9768bf50b7041258b261f9a4210",
+      "bytes": 1896
+    },
+    {
+      "file": "external/freetype-2.4.12/src/type1/t1gload.c",
+      "sha256": "8bcf1de28474520acd5b4561e95b58ce72b4db22a65889d6da124ab7e2807bef",
+      "bytes": 18134
+    },
+    {
+      "file": "external/freetype-2.4.12/src/type1/t1gload.h",
+      "sha256": "3e34916646c5892b1d2adea066b5681531b97a720cae116d80a7ef919588118f",
+      "bytes": 1934
+    },
+    {
+      "file": "external/freetype-2.4.12/src/type1/t1load.c",
+      "sha256": "a4a5bb644c4b70a1c5d7bad2dabd10f27a47b8d831e34913a29091edd3070538",
+      "bytes": 70964
+    },
+    {
+      "file": "external/freetype-2.4.12/src/type1/t1load.h",
+      "sha256": "8f015f4f71b4f38e808e40b171ce28afaea7336947591c8c07422d73eaa27061",
+      "bytes": 3279
+    },
+    {
+      "file": "external/freetype-2.4.12/src/type1/t1objs.c",
+      "sha256": "e51cc16caabee1b54b26623f502f62125629bb1377b2da07146dded7374d88bb",
+      "bytes": 20889
+    },
+    {
+      "file": "external/freetype-2.4.12/src/type1/t1objs.h",
+      "sha256": "827ce180eeb57c7519418434b549e0fd6ad10ae8a5ca8ebfb0e32733b51e9d23",
+      "bytes": 6797
+    },
+    {
+      "file": "external/freetype-2.4.12/src/type1/t1parse.c",
+      "sha256": "6d4c74b50e6227311224836184c5333a2962c2dc66d0df68c6498cff1f9ac9c9",
+      "bytes": 16675
+    },
+    {
+      "file": "external/freetype-2.4.12/src/type1/t1parse.h",
+      "sha256": "20e31d34a3460f45f516c251438ae7aed675019589c610c595059428352835ec",
+      "bytes": 6055
+    },
+    {
+      "file": "external/freetype-2.4.12/src/type1/t1tokens.h",
+      "sha256": "45752d6ffc3b1fb9daf1a4ae9e0ba7f1ab14734ea6aacc7f0a09272b076a6323",
+      "bytes": 5795
+    },
+    {
+      "file": "external/freetype-2.4.12/src/type1/type1.c",
+      "sha256": "542506466a8b10c9c8ec6ac1ebe279335f8cbc1d35e970cf831d0e7fd44ab146",
+      "bytes": 1485
+    },
+    {
+      "file": "external/freetype-2.4.12/src/type42/Jamfile",
+      "sha256": "aae14c37015dab87a21ba5c7cdc2dd60dbeb2349220ac92b6aa2a4decd50b6f8",
+      "bytes": 651
+    },
+    {
+      "file": "external/freetype-2.4.12/src/type42/module.mk",
+      "sha256": "1f58da7d100c5ea98beb4198fc182b98f5451c64b6ed3f12cd158ad136d73bec",
+      "bytes": 669
+    },
+    {
+      "file": "external/freetype-2.4.12/src/type42/rules.mk",
+      "sha256": "db9c266113658c6142adf64b8c80765f699208206b669dec077de14518f665f5",
+      "bytes": 1634
+    },
+    {
+      "file": "external/freetype-2.4.12/src/type42/t42drivr.c",
+      "sha256": "64dd1f0a983b0174fd217f9cec07986b07e6f88805951fe9032346c2dd72426c",
+      "bytes": 6956
+    },
+    {
+      "file": "external/freetype-2.4.12/src/type42/t42drivr.h",
+      "sha256": "92963ad3510fa2a314174d373f7f1f70988c42619a8211c6b3cc3ee982e1a961",
+      "bytes": 1495
+    },
+    {
+      "file": "external/freetype-2.4.12/src/type42/t42error.h",
+      "sha256": "604b1339b18d5037d7c961ffb01ce11214108ac6a34e9efb34ee0bc19c5ffb49",
+      "bytes": 1898
+    },
+    {
+      "file": "external/freetype-2.4.12/src/type42/t42objs.c",
+      "sha256": "167aa32afb8921bdd93d7f54e83229b3a294d7dcbd31a3713064a673c77d39f6",
+      "bytes": 20191
+    },
+    {
+      "file": "external/freetype-2.4.12/src/type42/t42objs.h",
+      "sha256": "f6f63ad96d36f4d78d5d179912719fd5c33210c2c9642d099856b90e094b9e9e",
+      "bytes": 3147
+    },
+    {
+      "file": "external/freetype-2.4.12/src/type42/t42parse.c",
+      "sha256": "ee5b119b56174b2463697dac64908b1061cfcc07bdc6ff1047906036cfe66e33",
+      "bytes": 35504
+    },
+    {
+      "file": "external/freetype-2.4.12/src/type42/t42parse.h",
+      "sha256": "774afb40c22803198631c50cb4e2a7cd9b0241dc7daf6396b31de908ddc83fd9",
+      "bytes": 2703
+    },
+    {
+      "file": "external/freetype-2.4.12/src/type42/t42types.h",
+      "sha256": "5b7640147c07c3db02056e20731ddf1161157694653d85c9647e82dc755143d5",
+      "bytes": 1852
+    },
+    {
+      "file": "external/freetype-2.4.12/src/type42/type42.c",
+      "sha256": "7d3cdb86920eac07ac417e751d083663d9e8916dc30aa3a0acc1df3a98c1f342",
+      "bytes": 1385
+    },
+    {
+      "file": "external/freetype-2.4.12/src/winfonts/Jamfile",
+      "sha256": "d4c2dc8f838ecd972396b2d98fa1680221e91cb03b094515f56a01bc56d2ab91",
+      "bytes": 516
+    },
+    {
+      "file": "external/freetype-2.4.12/src/winfonts/fnterrs.h",
+      "sha256": "1e2b6b11883c505a56c4aec3a83753b2e46ec3ad61098a9eaf9364ef1d2bae99",
+      "bytes": 1975
+    },
+    {
+      "file": "external/freetype-2.4.12/src/winfonts/module.mk",
+      "sha256": "9ef52e7decd3a0217f95a52f5ad36b046a7c4dd1b864f1f537eedb960c33c550",
+      "bytes": 696
+    },
+    {
+      "file": "external/freetype-2.4.12/src/winfonts/rules.mk",
+      "sha256": "77066df4fd6db24efb0dd2376fe166133d6071e1236ce36ab56d410698b86efe",
+      "bytes": 1518
+    },
+    {
+      "file": "external/freetype-2.4.12/src/winfonts/winfnt.c",
+      "sha256": "e5d658aae9cd1bc01c75bf0367aa01baec3de874afb42387c6cdf0b1567aefba",
+      "bytes": 33873
+    },
+    {
+      "file": "external/freetype-2.4.12/src/winfonts/winfnt.h",
+      "sha256": "c23b71c0228d22ea74e3901955548ab65c1b73f43dfbfba8764678cea8a4c0ef",
+      "bytes": 4026
+    },
+    {
+      "file": "external/freetype-2.4.12/version.sed",
+      "sha256": "72620504216046044fc739b6b1f0dd4f0caa220c0c9f48d4b8d60b32cafb6d82",
+      "bytes": 236
+    },
+    {
+      "file": "external/freetype-2.4.12/vms_make.com",
+      "sha256": "6ee064c23ca78f3b54d0e8ee6865511284604d80303e14a9b9176586ac42c9bb",
+      "bytes": 35819
+    },
+    {
+      "file": "gcc-fat.sh",
+      "sha256": "ee69281cab2b9656bc996ecbe21bcea030b5140233f40fff1add9710850e23a7",
+      "bytes": 2513
+    },
+    {
+      "file": "glfont.c",
+      "sha256": "ff835f2051e788187b80f5c92612c027b78a91e5f3b7a6d68fb8ba1cecd9a65f",
+      "bytes": 15222
+    },
+    {
+      "file": "install-sh",
+      "sha256": "06c4129711e3214932747716dded8eb585adcc1f920852fad62f3d6d5afda7cd",
+      "bytes": 13184
+    },
+    {
+      "file": "ltmain.sh",
+      "sha256": "1a1cbc01f13a29612306d1f1e1a6594388270a084a31943c8bb51011d59250eb",
+      "bytes": 243310
+    },
+    {
+      "file": "missing",
+      "sha256": "a67e772d8ad6aad493a784e41eeb98fb23c4237e9831c8687cc72f4b3454873c",
+      "bytes": 6873
+    },
+    {
+      "file": "showfont.c",
+      "sha256": "ae0257cbe513cc6b92abd4379b59992d23334a4e8f7997eeb61d86ab7d9c6031",
+      "bytes": 10379
+    },
+    {
+      "file": "version.rc",
+      "sha256": "a64430b0a9a61926469dc63ba6ff5ea232c2ee68bf852f988e75cb6d1307fa98",
+      "bytes": 972
+    }
+  ],
+  "unmaterializedSymlinks": [
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/FreeType",
+      "target": "Versions/Current/FreeType",
+      "extracted": false
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Headers",
+      "target": "Versions/Current/Headers",
+      "extracted": false
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Resources",
+      "target": "Versions/Current/Resources",
+      "extracted": false
+    },
+    {
+      "file": "Xcode/Frameworks/FreeType.framework/Versions/Current",
+      "target": "A",
+      "extracted": false
+    }
+  ],
+  "buildExecuted": false
+}

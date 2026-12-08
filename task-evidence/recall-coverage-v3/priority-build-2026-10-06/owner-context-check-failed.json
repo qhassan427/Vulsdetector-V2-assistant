@@ -1,0 +1,10 @@
+﻿{
+    "command":  "rtk proxy node evaluation/recall-coverage-v3/development-build-contexts/materialize.cjs prove",
+    "cwd":  "C:/Users/sfaiq/.codex/worktrees/recall-coverage-sol/FYP/vulsdetector-extension/vulsdetector",
+    "exitCode":  1,
+    "error":  "Original owner TU absent from CMake compile database",
+    "pair":  "wabt-reloc",
+    "revision":  "5d0a3a7b6a9ab1c846275db74d09855011fb5e36",
+    "cause":  "BUILD_TOOLS=OFF excludes src/binary-reader-objdump.cc; pinned upstream wasm-objdump target requires BUILD_TOOLS=ON",
+    "correction":  "Separate owner-tools build directories with BUILD_TOOLS=ON; initial receipts unchanged"
+}

@@ -1,0 +1,686 @@
+{
+  "schemaVersion": 1,
+  "split": "development",
+  "exploratory": true,
+  "manifestSha256": "b9092781fe098650d5a1e70f5341f17d76c254acb15a04c626d6b3fe2eb5e09b",
+  "profilesSha256": "11852d3a9a94c15b73fd054fe157b52515778bf8396fa76f5013aa6e15c0fd25",
+  "reviewSha256": "3464dbaa1aa646a8cad3fb882f170363ed55c4f9a5ea7d67356d81fc5e7f8216",
+  "moduleHashes": {
+    "buildConfiguration": "266c08b66157a5bba55f5f3854836184320de542cecda426052a4367da50c4c1",
+    "scanSnapshot": "a0997f4a12cfd6b5c6af5a32229ace6b2703d3b5eba9a2e63f6f4bdd6248c1ca",
+    "scanOutcome": "628ba6e80886ea0aa42db211af265cd96b29fa7570d7438b7b347184d665ce9e",
+    "semgrepOutcome": "d91d2c7e8aa09a2ae2e2195279f6083bc0e01b680a6e0f94049d70c10bcff9a1",
+    "semgrepProcess": "3b5f29dcff928c443caa03db0f62e9212591c783c017d6a68e829db772730941",
+    "recoveryCoordinator": "9a220e5db8fb5620f02e84b7b9fe4ed1d46136703cd251af970a994c17ba0217",
+    "compilerFacts": "38d9f670052a8451ed0043eefc69ae82fc9e4fd21652f8fdfe3473512c4d5ea4",
+    "compilerStructure": "2be3cf01a458492a6992af25b354fb7e1e8555bdfc219733c0f2909906b5d12e",
+    "structuralAnalysis": "cf092eb494452e6f1360843ecd691b624b555e5c5cc30321541a89f495a3db75",
+    "recallEvaluation": "97e0e6bb87b44b95c55c1a06013035935284d28cec0fd26c287bb36309b3fc04"
+  },
+  "runtime": {
+    "sha256": "0fab717272f32a2561295346932212c6283953a3d0eba9ceddf6b9436df2dd17",
+    "files": {
+      "out/abstention.js": "df3805eb80ebcb9d0a021281ee453a8efdd7161aa8351cb1ba0547d1822f64ca",
+      "out/abstention.js.map": "501551c9b272f69d368358702304b42655b30e608b5d170cab373c3d5d5c8cf2",
+      "out/adjudication.js": "84e81312d302fdc6a2e9d77690162158a3f0fb62fc4025d6657ddc26ecc31ba5",
+      "out/adjudication.js.map": "0b2d5f0e91591f48b150d767a1597ab7c0817d8d054b803d485ef1a1a031fdff",
+      "out/aiTriage.js": "a6d7c61189837aa69b3dba926e6604dccf555c0cc2c756d4b70aa41789ff73b6",
+      "out/aiTriage.js.map": "4b2ecd9deb233bac81a31b9d8e5fe90cb9c8bb6e12a7e701e4a6a240c5ecab18",
+      "out/allocationArithmetic.js": "8366ad3cb4ab0617087eb450cbfac5a1c404741da738c53d35b7e5276bf816d8",
+      "out/allocationArithmetic.js.map": "a4dae3cb3f5f67f3c567969bfcbfeae265c9bb8692d4dc5bf572393fc731f07b",
+      "out/allocationCapacity.js": "f8f39f6b2d354b818b1f3e05d263b98f80c71c4ea895e361f4d266496563058c",
+      "out/allocationCapacity.js.map": "938874b2d817f651bb0b3cdc9898b099506d9ff25459e5419254f31ea9b238de",
+      "out/analysisSettings.js": "cf166267449cf5006e11e13de3dec1def1db41f549843de4f7102788c37d180a",
+      "out/analysisSettings.js.map": "cf023a0364386770743de5957b7d012709064ce7124a2c639f9b32d87a97a0bf",
+      "out/analysisSetupHealth.js": "261992535b2c40d4673b71891f6390bd76a3b852a5d2a9a756e874ae1a9eda2b",
+      "out/analysisSetupHealth.js.map": "105fe10e74eb62a60d6b929a58dc2cd18e1461e71fcb8930d6b6807b3371fc68",
+      "out/assessmentCommitGuard.js": "9d9c38eba8e53025fd79080107927702a87fbc12bba25e4dfdf3eefe099873b8",
+      "out/assessmentCommitGuard.js.map": "f23a7cf6afd0060e24b240e69f62349ef6bd34fbc9a62585391beb704a9c867b",
+      "out/bmc.js": "4d7e81322a14f556f03140d894eea794d01bd16fa13cce7dbd019c8f02856d68",
+      "out/bmc.js.map": "9e16b83c050fde7ea902f871314b1655c40bd415eff688f0cb8cc04df97a1473",
+      "out/buildConfiguration.js": "266c08b66157a5bba55f5f3854836184320de542cecda426052a4367da50c4c1",
+      "out/buildConfiguration.js.map": "7a86db609623e868f60eb00a14e14082e4e4a5a4058a65240428bcc30fa6cd87",
+      "out/calibration.js": "a7131e1c8e7e0a9e627728d95bfac6c23c26f2308eed9f4c7ad5b05bb5b374e6",
+      "out/calibration.js.map": "cd3077303920dcac5e36881fe55b293fe7c83cb335d0b54fd2a1b4573c68f7f7",
+      "out/callerCapacity.js": "7bf69ff862f3790a8995bbdebba02177999f244321b235c3fc3e3cbffebed594",
+      "out/callerCapacity.js.map": "d9bd402de3b06f86890f950448f352c06dbddf620c40da95be8f6bd59d02f4f6",
+      "out/codeqlRepair.js": "b6008043ebe2587cb9a533f494c830b56bfa4c55d756fe824d794a2b4acf21f8",
+      "out/codeqlRepair.js.map": "01626b69b3691b4bc60101b52329f42e91afdcb333396e058c34cfc3dafdc300",
+      "out/codeqlRepairScheduling.js": "5b244d87c19a913866075630b53c4808eba0af4103b5b057d1ba44365c3cd8e7",
+      "out/codeqlRepairScheduling.js.map": "ca49af082dce8a4b46ccb2f41ff7309c6552d1539a12421d334407ac4eb3a5a7",
+      "out/compilerFacts.js": "38d9f670052a8451ed0043eefc69ae82fc9e4fd21652f8fdfe3473512c4d5ea4",
+      "out/compilerFacts.js.map": "958fb332f277243ba13b348154349166060ab0837956b44281b7eff7b6a6a631",
+      "out/compilerStructure.js": "2be3cf01a458492a6992af25b354fb7e1e8555bdfc219733c0f2909906b5d12e",
+      "out/compilerStructure.js.map": "60f9e52f75119ee48cfff3099b4ad58a5b39f926dd0e72ddf34727587dd14867",
+      "out/constantFold.js": "37c0f39583623c1b8bd39b7e94ec172f22a8fd61c372b759d65ccdc883e5beec",
+      "out/constantFold.js.map": "59b8e3198d21e4cd92df1234b29260eead3df939ff7e9af6c472a4969683d889",
+      "out/constraintSolver.js": "a56bc070525d6e009dc5463904da6d230e076255934d152f6e14e77530efea45",
+      "out/constraintSolver.js.map": "00a06fb53b10e06762707dc698682a09bfba37e22a0133e7b3942726a0879084",
+      "out/contextLookup.js": "101ada58f023ba0385f420efd6b483861d1aca834916608d9d4bc11c337e3f98",
+      "out/contextLookup.js.map": "3914253991ea6da181e0bdde35dcb771684028deb41ed6dfa9d0ead9c0cd330d",
+      "out/contextLookupCache.js": "1d09b4d079eece9c075796c823904695b2056f1b286e7302d0fedb3150fbed08",
+      "out/contextLookupCache.js.map": "a1cdac176deedd0d68fed19228fb618650660416726ec8111aa688c2ded6d163",
+      "out/coverageExport.js": "0fbe252cffdc47c02fb4b09c1a77efafb9c4927086e224ecc736dba611858907",
+      "out/coverageExport.js.map": "54acf4bae1e283faa67435e776b32fae9cd5f9179eea346c17bb0659ca242be2",
+      "out/declarationIndex.js": "883be4811359ed99224ceb35d90a96432eb95514fbc1314e2dfbf1891caecad0",
+      "out/declarationIndex.js.map": "0dd9e9e01a17248df40a3a3144f114755121e9106c8540790316c71de8181e41",
+      "out/diffScope.js": "d2b7750a80a4dae6e79b68793acb28ae056d5f11f5fd3360fb1f1d9ed783cad0",
+      "out/diffScope.js.map": "0e6e799604fc5f6f6d9b43e2ad73d19cbfb407b5ac09fe0918c8311b1fb8a379",
+      "out/evidenceContract.js": "1afd0b4cbc2154d17fa19c9191cb64774b076697aec68a517bb4a4c67c158728",
+      "out/evidenceContract.js.map": "f468dfd8f6a63e1d17111c3cb942de06a62bf505dc4bdeb4f342665f3938feec",
+      "out/explainDeadline.js": "de6281ffa9d9e909ea5a45c68b75eed67ea58aa3d4cbc52852b023a069ba3321",
+      "out/explainDeadline.js.map": "0b886bf0115a2eb023937bf3037f0e9389155f0a4a3f8854f1ba0e0d788bc97a",
+      "out/explainerContext.js": "9eeff72dbbb70a76f90296a4864c82ac0f345a9ea6b9e40352a370ff1d08aaff",
+      "out/explainerContext.js.map": "0a8b5d0c2586a5f61dfbe7e2ab5c593fce5beb51ea89f2e0b53f0bb0d6464ffb",
+      "out/explainerContract.js": "7bca1cb56f5b62b0527aefe0871c078a2e87b2a48bb2ce6f235a0448431d3a5e",
+      "out/explainerContract.js.map": "c88f53c63a0fdbe40eadad356ed16a2aa0e3b8b138a37acdd0b8482dc742a84f",
+      "out/explanationText.js": "eb1bba274a826f1c965d33d106e619fc648676a07256d5b26a548555d7776f39",
+      "out/explanationText.js.map": "d28b305e9de6bb62acd3e7db1be8290c930e22c678092dd516c2664de50ba8c6",
+      "out/extension.js": "570dcb2a33eec09aca37f843f250ecd0857262cae2a842af8c0bc02efb4d00d4",
+      "out/extension.js.map": "779639ece51cf7ec9539bc13924c65f6f7fa51d772a29771a86a8059e2b131db",
+      "out/findingClusters.js": "da0bbe61d68db19df4b4d0b3777bff9ef450142cf39a74f7669440bd2bb0cdb8",
+      "out/findingClusters.js.map": "f462f839e9000154f962170164045e8ef647098c4f428567984a8a7ae4203800",
+      "out/findingExport.js": "2372a3f4befbcb8066a8f0b9a420a85970ec0bb4711e8d7d2975aca19d3f7feb",
+      "out/findingExport.js.map": "66c9fc1af076b79e8fbb4267a9761bf2c79c12828291a2ea0a3e02611f2923e9",
+      "out/findingIdentity.js": "fd3514753d3c8f003c3a8fcf1ca9579efb9fde44db65458f6843de8af4fa02fe",
+      "out/findingIdentity.js.map": "02d284f24a61fb1ced5532fee57c1988281faa9e18064e875b4fd2c808efdbe9",
+      "out/findingRanking.js": "a1602e0f4847d9f3bb0d3f0a319bfffac4d672f2c050b6a0770c529a5ba133d9",
+      "out/findingRanking.js.map": "4e0f7acb4702f0846b545f992f7ab91f57da4b2199490a422eed5b18d3f6c5b1",
+      "out/findingTypes.js": "9c8ce7ffa54c0323e6d29acd7f79c75133219bc8bf13a2fea991d9d3f8d29bd4",
+      "out/findingTypes.js.map": "b302d8e03d9dd4671147a09f30bef2acd4e548e5b0703089a8fe1384afc0ec66",
+      "out/formatArgTypes.js": "b9b3552fa3b9ab6f08b6ed6e45f843b55f2f5123baf4163729cc3a1e6ba05d21",
+      "out/formatArgTypes.js.map": "064590dbb631e42c0925a088855837fca58770515dac0e9ac5e7134cbfdd1351",
+      "out/formatProvenance.js": "7a098effd7e01a164aa48c87af6653badf12cdaa7ae8050a118501024d8789f2",
+      "out/formatProvenance.js.map": "39bae35458d7b077320dbac8683ee47b3f72e12428b03b0b96a9dedbfb0b2874",
+      "out/functionContext.js": "de4b756d60f49395de8395dda796dc2df35443bfc6b73c6e019c5cfd1a16be81",
+      "out/functionContext.js.map": "3b846a76b521becb01285d39e6d7898fd5e06898093ec2fbe6c3d66d02666392",
+      "out/functionSummaries.js": "e91af4900ad43695492e401b9a3280b1bcea262261427f3959acb21f4a302603",
+      "out/functionSummaries.js.map": "59df4cc70a66f590c69d02656a197bac232c1a3e1624e726770a4efb59161ad2",
+      "out/intervalAnalyzer.js": "35567eb193c57dc55deb5cbc558bbaa6bdd80adda6d9e72094f7246acd92b3eb",
+      "out/intervalAnalyzer.js.map": "def18202ee5737807f46190de37af5eefa47bd9fceda3677bdc3d5002f222643",
+      "out/kaggleIntegration.js": "33dd52937e5649e4352908c299fcfb94869132ae98521d5aa79dc28f6fa200ad",
+      "out/kaggleIntegration.js.map": "9ae71fda382bfbf22643e424bb793cb125ce51b90b51e3dc4ad389225edb9d78",
+      "out/kaggleRuntime.js": "dcffe7f4b84a3c72a1fddacc1c24ebf75698d994446f37ee11d371fba3f47f4a",
+      "out/kaggleRuntime.js.map": "fcedc7f160a305d61c0b938bb8c3457489fa55c751b7e9e39809e1c0364c9e98",
+      "out/kaggleSession.js": "040432c2c29026c2493c2890525e3fd4a0c7b9f9243aba759f7eb8ef22976cea",
+      "out/kaggleSession.js.map": "85820981463146af7dce64338582a10ffc5adef753dae3a60bb5480e19cea944",
+      "out/lemmaVerifier.js": "4383cfe2169a9c8466d85f76a4d9b0898ef0fe0283314f34d0d9ccaac411bae4",
+      "out/lemmaVerifier.js.map": "22931a0af2f0b788f7fc0ad707c6ef38c4ea45e38cbbf543e975da06d245038d",
+      "out/liveDiagnostics.js": "20f45e0e6b006cbc437871011e538a187a469dfb7ad0594b31ddbc3773cd737e",
+      "out/liveDiagnostics.js.map": "d9ce3154ca5d906a2e55b7fa9cba99515c1f8168e33051ace5fcf46ff2cf6011",
+      "out/liveScanCoordinator.js": "884967297a09f06eec0bbf89d6fcf155b48aac5eb435f2989f10abc4decdfa84",
+      "out/liveScanCoordinator.js.map": "4c78d59666e1ed56101d9d36fa34a52362de8b3b7c4f53a30b125cb3d67692bf",
+      "out/llmProviders.js": "36532399a5f677ab68b91a3f5a855232ea3b38e93e709fc84a2041544f5904fc",
+      "out/llmProviders.js.map": "1b7817f39f75eb5577157b9d44e839d27144f7680e990c6fa9c602129d059082",
+      "out/macroResolver.js": "5e36ba9714c21d56bb058993d0f2ff7ec170f19afda5106c140fe147ad2aee2d",
+      "out/macroResolver.js.map": "6674d34c24eafe095cc83d330f98567af4f28bd6fc34f2c7e8b371edaeb9350f",
+      "out/nullDereference.js": "e9909ae20799b01d6e4a383a74e92f84257c0ff8af3c3b17f930cb76cf505e12",
+      "out/nullDereference.js.map": "e75f188222193dc2800a67a2c83ceb6836d515aa4c3d988c1d8461ee77425932",
+      "out/parseRecovery.js": "6d7ea4ad2d2e388e5e10e0b7395b3416c7ea858585a29339c61c748c3a267df9",
+      "out/parseRecovery.js.map": "ada4e535ef7d1347ffb23679ce1033b7632ab6ae10bb805afeb5eec4b91821f8",
+      "out/patchVerify.js": "1089bbac3f28d2aa51b57847eb451fbd1d3f66757d90affaea1c096ede9744af",
+      "out/patchVerify.js.map": "476bd9745a792305efda655b2be962d91bb520ef71273229f258dfd7be25394d",
+      "out/persistentScanManager.js": "cc73883fbed7e557de46c4054c0099f99479bf761c5cdaa5954ba04ac6740c49",
+      "out/persistentScanManager.js.map": "04e3fb00476f0435b1286eb6236bae42dd992f71acb6554ba29d49a2e973b44b",
+      "out/pocGeneration.js": "8c0cb87146e63ac588f40a4420e831a5eab44902aafcafd271e008353b67ce7b",
+      "out/pocGeneration.js.map": "b633ceb46172f94c67ceb1dafe95e2bb3ddd55bfb1e43cd5611d0ad4b98ad416",
+      "out/recallEvaluation.js": "97e0e6bb87b44b95c55c1a06013035935284d28cec0fd26c287bb36309b3fc04",
+      "out/recallEvaluation.js.map": "ac6937c049effc5af1c1c58f5b4fa94d27a6b7af965b17eb18c1a39c237e5fb2",
+      "out/recoveryCoordinator.js": "9a220e5db8fb5620f02e84b7b9fe4ed1d46136703cd251af970a994c17ba0217",
+      "out/recoveryCoordinator.js.map": "f2db650ca7e26d7e4e1f6efb37ab64dc94d9e934ef3206f172e6062afca8642c",
+      "out/repairVerification/cppcheck.js": "093ffae588016ebcb4d5d481eee3dd4068d2605cad602cf1566983173b136423",
+      "out/repairVerification/cppcheck.js.map": "06aed26da408a069457c73fd1724709098a63a9ac28178250c2581d74b8e9695",
+      "out/repairVerification/diagnostics.js": "0c4f5af0b1aa765a2f616aefaf6bf445993f6972461b368f9c5e48e61c3aa8bb",
+      "out/repairVerification/diagnostics.js.map": "00c9e65f46d6199ba1315c9a176164de21c8a5a0a7f521dcd4761679d660ba72",
+      "out/repoBuildCommand.js": "fb9a1d76756988bb5286ea96f1328f03826fe49f17d9e4228f89576cb2449f5f",
+      "out/repoBuildCommand.js.map": "edbdf813335af9ba8a761451cf58b18af734bc7bd8043a45306dd592631729f3",
+      "out/report/client/coverageClient.js": "0e89b1d7dba1c612b7e5de8ce3b2f52321f050a42cc9aa6106aee47ec088dda4",
+      "out/report/client/coverageClient.js.map": "52236144411d0b8c8a092070a6d107d59a6b6ceb3cbe77e556d87841f7b93725",
+      "out/report/client/filter.js": "7202718e71c85a0359295ac242e5fc6230a0d9d4e0fda0fce4929cab0c60f0da",
+      "out/report/client/filter.js.map": "00028d58caef48863c4d90c132989958187bdb3c615734cb189f17c68d045ef1",
+      "out/report/client/findingCard.js": "ab642e3f56e0c49a6fda7af3e20be7626cd37f11c5b5f0b79762642c68c9745b",
+      "out/report/client/findingCard.js.map": "913dbd835a2bfc72341c2b87e7c5baef74a9336cd5d03e083afe9b221e725b78",
+      "out/report/client/main.js": "fba9c7daf3ed99ef8aadbfb995be82d78eba499c6f7d594ccce9c39a35b90cb7",
+      "out/report/client/main.js.map": "19342bd40d1962dfa1adf12aebf2b57459d676bd37b741010f12958883aed6c2",
+      "out/report/client/overview.js": "266c888f53226edc6d0e33a09c82e15fc6afe225ed8e2db331e2674223c8fcb0",
+      "out/report/client/overview.js.map": "4f4b84915afd22c7817bfe0033b9a62f724448b13804d41b08cf485ba4f74761",
+      "out/report/client/state.js": "49a4dd2e6453fc75ff17c74da24efd6a39056e47ac674615cf5e07b3998b74f0",
+      "out/report/client/state.js.map": "a5e0117b3ccfea17f3a778352c5f5c1c0343bcf53ee36d41c9acd080d33a0f60",
+      "out/report/client/virtualList.js": "2da4ba9fc1703103d76fd251470af0cdd85ccf7f8286b009219e1010e5289f87",
+      "out/report/client/virtualList.js.map": "b8ce447aa9b4faf6b7d6ad713ca722e5244f1b3661d42192c0129c7d9f06fdd6",
+      "out/report/client/worklist.js": "f8438e9b28fe6d35e2b4a804327a72f21de6eb541e4fba8137fef12af1958c7c",
+      "out/report/client/worklist.js.map": "6de4290f673786ffcdb0cad8e52e96d55eaf3e122819f222eb3650ed2956dfed",
+      "out/report/coverageInteraction.js": "8bd714e668481352e434c91e2af02cee290093ccb010ebfbce631fe871ca90c8",
+      "out/report/coverageInteraction.js.map": "1a8c59a77e61a19f28b9e67e90a70fb384b2fbb46e68c29c554c0a21df822e9e",
+      "out/report/coveragePresentation.js": "ecea2089447e13ed06db56ab0552aebeb51f5bb9f9bc33f4130a14c343c7a5f6",
+      "out/report/coveragePresentation.js.map": "eeca16acdbfb2fc44a59f5f0827c10f8d9af288235400434463c3814a23acb0d",
+      "out/report/evidenceSummary.js": "cf5c76b064660bb45661940831c4e88f2f2934cfbd33d887043fb8d85289e3d4",
+      "out/report/evidenceSummary.js.map": "a6a260c1e35c4dc880ed48d9d033c0628e445338a52a3c8309320bc25ea78fda",
+      "out/report/evidenceVocabulary.js": "a29fb71b5320490357412f5155b2a9c559b660ea1af7b2297f9489b83aa3070f",
+      "out/report/evidenceVocabulary.js.map": "db28e232d0546e4fba1fab3beec3c66aad1f96656730e283cf51170f08d47f7e",
+      "out/report/host/reportPanel.js": "2bee175f52a4629040253aa885ae2c4da561abc54eefa416ba2aec41091682fd",
+      "out/report/host/reportPanel.js.map": "c61e147e3165224d6438e8a482b579a383aa07cb5977f846edd29c685a277314",
+      "out/report/model.js": "2c17fe8ab3cc3faeedc3ba25d5ffe539651c97b485caba355a1f4921b91fdf28",
+      "out/report/model.js.map": "7c86ffd477dba0e4474aa5bccd17f151cf29e5c1ba5a230ee8ab280e62444b45",
+      "out/report/reportViewModel.js": "2cdf4cb1fea38ebe74126581a197af771ebe5c3e3d9909c876b23b4a699155a5",
+      "out/report/reportViewModel.js.map": "7c0038cbe6fffdc88d858d46b9981a9a21c2e9d35652ef510002fd1212d8b62e",
+      "out/report/suggestedFixPreview.js": "c8b65fa1d9e7769a5aec14fd0b84bc256b1250a39da7b94cf12fbff41b8364ff",
+      "out/report/suggestedFixPreview.js.map": "c59bacf5d230f0a1b298c78a132bb84dae981fc6db4b75b3c6c06aeacd4ec1af",
+      "out/reportRender.js": "815f8bbbbdb6d45949a08a92d03c34bbf70d0bf1813db87f0527d469c68be7b9",
+      "out/reportRender.js.map": "0928daa21a4b1629593f6bbfea8a0e3496e1c3ebd9b1f19e643effebdbb54e77",
+      "out/ruleIdentity.js": "94592dd940974d5422d1dc38bf177f54478cf59c30d0453cfd94ca156b365287",
+      "out/ruleIdentity.js.map": "682506ca4afb87a9ac1db7dcc7e47b618467fe1f7ed8c2b010135d13282c8e09",
+      "out/sanitizerConfirmation.js": "892bff9ecb817474e251e25c9aa195f3db199d548209dd91869d41bb4a89af46",
+      "out/sanitizerConfirmation.js.map": "d0f8026bfdb37dc7a014589586bee8ec016c5a2695de66f559ca847d560efe69",
+      "out/sarifMapping.js": "2097a5432a980436aacb38a929e202747e3637bcf97b2aed298e052faa4a9aee",
+      "out/sarifMapping.js.map": "74f1b6d5ecd0eee1857a11400fc6a7813a8593e29147c45ad040c21b1711dacd",
+      "out/scanCampaign.js": "060102ce10d4f0d84f4d31d655d5b24b258e345a7fa7234159870a899d73003d",
+      "out/scanCampaign.js.map": "5558a10334b96b6999f4c574469cf80c9f178acde974ed108d1da661f97d1630",
+      "out/scanOutcome.js": "628ba6e80886ea0aa42db211af265cd96b29fa7570d7438b7b347184d665ce9e",
+      "out/scanOutcome.js.map": "9d1e43c3263328a7cd85ec888047fecd3da95eda1559de6994887dc56630c646",
+      "out/scanSnapshot.js": "a0997f4a12cfd6b5c6af5a32229ace6b2703d3b5eba9a2e63f6f4bdd6248c1ca",
+      "out/scanSnapshot.js.map": "12c995d82e693af79cdc0e002053602e154f1cc0feec24015db1c420945d75a4",
+      "out/secretScan.js": "6c0643189b21638d5187ddbc5746c3f82fc3eab630371e109e4ce9a3d5722459",
+      "out/secretScan.js.map": "2295b2bd9d5853a8de9320887507a4784d8b78d881e1728031855fca3ee40807",
+      "out/semgrepLspWorker.js": "38c2b516fdb8d9a704cf9a146d96c38a7a693d37671b281df72149f56fac11a4",
+      "out/semgrepLspWorker.js.map": "2a89be9f1e1222e5badf42e600dc7e72fde22c4597dd1bb6f7a2d7a060459eed",
+      "out/semgrepOutcome.js": "d91d2c7e8aa09a2ae2e2195279f6083bc0e01b680a6e0f94049d70c10bcff9a1",
+      "out/semgrepOutcome.js.map": "00609b8f8aac66672dca4605e94fb3844feb0c35d452680d36e612b079384a92",
+      "out/semgrepProcess.js": "3b5f29dcff928c443caa03db0f62e9212591c783c017d6a68e829db772730941",
+      "out/semgrepProcess.js.map": "cb389cc1d4c65b9ad5c296692dc71a33055d5e5721e69bfbda257fb9eb760216",
+      "out/semgrepRuleFiles.js": "b5d68139c9f9b4e9627bf4a2f8e67ece5b538f08dc67a914137422d2963f3c23",
+      "out/semgrepRuleFiles.js.map": "0c7fa094c4f268c8c4b8caa596d946128de1d6a1d760187903492028d31be9f8",
+      "out/setupAnalysisGuidance.js": "0285d9955c2d1263137f618916142d63f80f41827e1b126ae2bd8f0c509bb060",
+      "out/setupAnalysisGuidance.js.map": "185f161bd49c8457d18d3c8dfb963988f3a4d6e797162ad3bb44492b454048c7",
+      "out/sourceDiscovery.js": "13e8142b9da4962fbf2abdb41574832426bcaf49ab39d5c01756e04117019dd0",
+      "out/sourceDiscovery.js.map": "0ecf0547f0a8a131660eb6c53ad711d84bc846d3e10ffd3f895cca067724f0d5",
+      "out/structuralAnalysis.js": "cf092eb494452e6f1360843ecd691b624b555e5c5cc30321541a89f495a3db75",
+      "out/structuralAnalysis.js.map": "dc8661e7ddea75a4172c995cae0c73b47a4dd0d4640607c3eaea1a1a474be0ce",
+      "out/test/persistentLiveSave.test.js": "3703b7f0e1b28c3964ce16f7a1e7da96960443f533044086e62a3d6bee6a9a77",
+      "out/test/persistentLiveSave.test.js.map": "5ebcd1c938a994805cd82acec0a2cca88edca803af35041d2548bb90f0fd3157",
+      "out/test/reportScan.test.js": "1d464f209df805ebf632b2a5a4a0cdfbc1a08db53485b83216190572fa25cf81",
+      "out/test/reportScan.test.js.map": "389964c846bd7a1f1b3bcb38499d93dde69da05206c61ce109da8f2a083ad64a",
+      "out/textNormalize.js": "f9f3dd218f14b6945dcf4b03a70a63e025a070e01e140df5cfc834604f2529b1",
+      "out/textNormalize.js.map": "5eae9832d27d2fe3e98df2402c6baa00687edb3ff9f86363089092aa9a85cef5",
+      "out/toolExecution.js": "5d74a115cb956e027880941c1401e8800e2a534d0e264c080532cd22b4a6b5b4",
+      "out/toolExecution.js.map": "8e96507aa792113f4a1226d73bed2cafa2446a1217a5d8ec4bb71b051b0177a2",
+      "out/triageContext.js": "115930ceaf0ec6f7426ed0730cba9518180ced0fa4cf05d8a73c8b307eb8c5e6",
+      "out/triageContext.js.map": "5c7e9f9662dafa406139f557e683a53e7461fb029f26f2f23c1182e056b4db2a",
+      "out/unresolvedRanking.js": "84a0173d3f2fa033665fa17b596ee23cd2df0bbfaba5cc0e39b1f7d051b7cf58",
+      "out/unresolvedRanking.js.map": "c63a2745c097aed46fcf54debb68ae060713c27ddc10ae53e6882515f31fcb20",
+      "out/witnessEligibility.js": "74b0ae77b52fe3352efdedd20c4cbc245323f58b1bdd3cf5952e86a887dac8b9",
+      "out/witnessEligibility.js.map": "3b86b4c9eed7e03580546d392e3058916ce5608951328271c425bfd7c8682ad8",
+      "out/witnessHarness.js": "49cdef8c0ab96ddfb1647a7054d50b5fcb4014dddb0bf2771d6e0a088757bd1a",
+      "out/witnessHarness.js.map": "89d54acd2c5ba24490d976a8202ffe11379e215f6c29aa34f1802fe4ae998135",
+      "out/workspaceContext.js": "34bfa4a419db265c81e071c2d5b75cc60b6248e69a8cff151767974142594190",
+      "out/workspaceContext.js.map": "6aeadeba8c7b53c205720a1389d11adab74b72805bee3ff7726ba45037a2c7c4",
+      "out/writeLength.js": "ff803e270800262ad55bddc781c3a0cf86c055c009adb4384ea35e8677b1fd80",
+      "out/writeLength.js.map": "be987a2e09cb1fae84a3549740855b1c380a40b65e3a19500197ddfeba4c0f22",
+      "resources/kaggle/acceptance-gates.json": "182b9f3e7ae3e487ed6595259d1b317d2a57be7bcc9b55c5a34571f8b52e1d49",
+      "resources/kaggle/model-lock.json": "215ee7efa107a6171bc8dd6cf6dbe5710f6594e9e312e427c2f57497944e04cf",
+      "resources/kaggle/notebook-entry.py": "834e6d4711704f5257be472f7ee93db7aa8dde45fcb44e112472bfbae93849ae",
+      "resources/kaggle/preflight.example.json": "206618b2586f0a28713d7fb8e6f1c0a9740c00b47b1348391b9fee910febc231",
+      "resources/kaggle/runtime-lock.json": "65d819cee76b196a6f1ce6af7be56ae6718683fc60cf80d597d602a5b50f12fa",
+      "resources/kaggle/SETUP.md": "7a2f60be4c77a460841aa7370143e74cf7b23a718610c7604e8746b62ef26c05",
+      "resources/semgrepJobRunner.ps1": "cf7e9cef1143de899c0fe88aef472900fe48e267f35b054bdf3bb7fd89b96c59",
+      "scripts/evaluate_recall_coverage.cjs": "0d7a463976e6d8a5c899333f4e37689aa3161eefc31eef684d52dda403b6a63a",
+      "scripts/lib/sourceSnapshot.cjs": "f8f8e349d06dba09515156ed222122e746ed7f3569a344eb9e00ba7f56343110",
+      "scripts/recall_campaign_runner.cjs": "9e212a1e585c3d9d33fe48353e710b4712a173dc574a0dfde6c91af6de5afa34"
+    }
+  },
+  "counts": {
+    "vulnerable": 5,
+    "safe": 5,
+    "projects": 3
+  },
+  "review": {
+    "schemaVersion": 1,
+    "reviewer": "Sol parent; separate from corpus preparation agent",
+    "date": "2026-10-05",
+    "candidateManifestSha256": "b9092781fe098650d5a1e70f5341f17d76c254acb15a04c626d6b3fe2eb5e09b",
+    "status": "target-defect source labels reviewed; build and ancestry admission pending",
+    "sourceHashesAndRegionBoundsChecked": 10,
+    "sourceReviewedVulnerable": 5,
+    "sourceReviewedScopedSafe": 5,
+    "wholeTranslationUnitsCertifiedSafe": 0,
+    "scannerOutcomesSeenBeforeLabelReview": false,
+    "decisions": [
+      {
+        "pairId": "uriparser-34402",
+        "cwe": "CWE-190",
+        "reason": "Narrowing size_t string length to int before the bound permits values that invalidate the subsequent signed multiplication bound. Fixed size_t comparison precedes the narrowing and multiplication. CWE-197 is a related narrowing classification, not an automatically expanded scanner compatibility set."
+      },
+      {
+        "pairId": "uriparser-34403",
+        "cwe": "CWE-190",
+        "reason": "Unbounded signed charsRequired increment and allocation multiplication; fixed INT_MAX guard precedes the increment and calloc delegates checked factor allocation. Requires allocator callbacks that satisfy the documented allocation contract."
+      },
+      {
+        "pairId": "minizip-path-resolve",
+        "cwe": "CWE-125",
+        "reason": "Backwards search can decrement below output after first reaching output. The added target==output check short-circuits before dereference/decrement. Requires valid distinct source/output storage and positive declared output capacity."
+      },
+      {
+        "pairId": "minizip-empty-path",
+        "cwe": "CWE-125",
+        "reason": "Empty string has length zero and path[length-1] reads before storage. Added positive-length short-circuit protects the reviewed empty-input accesses; arbitrary oversized string-to-int conversions are outside this safe label."
+      },
+      {
+        "pairId": "pugixml-large-allocation",
+        "cwe": "CWE-190",
+        "reason": "Unchecked allocation addition/multiplication can wrap on the upstream 32-bit trigger. Fixed limits precede all four originating allocation operations. The four hunks constitute one upstream pair; wchar mode/STL and actual 32-bit target are required for relevant variant coverage."
+      }
+    ],
+    "limits": [
+      "Safe truth covers listed repaired origin operations only; sibling defects and unrelated alerts remain unlabeled.",
+      "Five pairs do not satisfy development40/40; validation20/20 and final40/40 remain unfilled.",
+      "Minizip fork ancestry exclusion remains provisional pending full spent-source identity audit.",
+      "No compiler/build or runtime witness was used as label truth; actual build/profile availability must be reported separately.",
+      "Upstream snapshots remain local ignored input caches. acquire.py and pinned source/archive/file hashes preserve reproducibility without committing 1042 copied upstream files.",
+      "The original main manifest remains unmodified; this batch is explicitly supplemental pending S1 admission."
+    ]
+  },
+  "profiles": [
+    {
+      "id": "development-probe",
+      "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c",
+      "compiler": "C:\\msys64\\ucrt64\\bin\\clang.exe",
+      "driver": "clang",
+      "cwd": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52",
+      "analysisArgs": [
+        "-std=c11",
+        "-IC:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\include"
+      ],
+      "origin": "explicit",
+      "dependencyState": "partial",
+      "dependencies": [],
+      "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "issues": [
+        {
+          "code": "dependency-closure-unknown",
+          "message": "Response and declared header hashes are recorded; transitive compiler include dependencies are not yet captured.",
+          "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+        }
+      ],
+      "selected": true,
+      "workspaceTrusted": true,
+      "language": "c"
+    },
+    {
+      "id": "development-probe",
+      "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\760ade2947415dbb100053cf793c2f96fe257386\\src\\UriQuery.c",
+      "compiler": "C:\\msys64\\ucrt64\\bin\\clang.exe",
+      "driver": "clang",
+      "cwd": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\760ade2947415dbb100053cf793c2f96fe257386",
+      "analysisArgs": [
+        "-std=c11",
+        "-IC:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\760ade2947415dbb100053cf793c2f96fe257386\\include"
+      ],
+      "origin": "explicit",
+      "dependencyState": "partial",
+      "dependencies": [],
+      "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "issues": [
+        {
+          "code": "dependency-closure-unknown",
+          "message": "Response and declared header hashes are recorded; transitive compiler include dependencies are not yet captured.",
+          "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\760ade2947415dbb100053cf793c2f96fe257386\\src\\UriQuery.c"
+        }
+      ],
+      "selected": true,
+      "workspaceTrusted": true,
+      "language": "c"
+    },
+    {
+      "id": "development-probe",
+      "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\bb6b9b3f25fbafeb12dac68574d9f677b09880e3\\src\\UriQuery.c",
+      "compiler": "C:\\msys64\\ucrt64\\bin\\clang.exe",
+      "driver": "clang",
+      "cwd": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\bb6b9b3f25fbafeb12dac68574d9f677b09880e3",
+      "analysisArgs": [
+        "-std=c11",
+        "-IC:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\bb6b9b3f25fbafeb12dac68574d9f677b09880e3\\include"
+      ],
+      "origin": "explicit",
+      "dependencyState": "partial",
+      "dependencies": [],
+      "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "issues": [
+        {
+          "code": "dependency-closure-unknown",
+          "message": "Response and declared header hashes are recorded; transitive compiler include dependencies are not yet captured.",
+          "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\bb6b9b3f25fbafeb12dac68574d9f677b09880e3\\src\\UriQuery.c"
+        }
+      ],
+      "selected": true,
+      "workspaceTrusted": true,
+      "language": "c"
+    },
+    {
+      "id": "development-probe",
+      "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\97d8e65dc839362cb55c65b3ae71caf15e55c4bb\\mz_os.c",
+      "compiler": "C:\\msys64\\ucrt64\\bin\\clang.exe",
+      "driver": "clang",
+      "cwd": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\97d8e65dc839362cb55c65b3ae71caf15e55c4bb",
+      "analysisArgs": [
+        "-std=c11",
+        "-IC:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\97d8e65dc839362cb55c65b3ae71caf15e55c4bb\\include"
+      ],
+      "origin": "explicit",
+      "dependencyState": "partial",
+      "dependencies": [],
+      "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "issues": [
+        {
+          "code": "dependency-closure-unknown",
+          "message": "Response and declared header hashes are recorded; transitive compiler include dependencies are not yet captured.",
+          "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\97d8e65dc839362cb55c65b3ae71caf15e55c4bb\\mz_os.c"
+        }
+      ],
+      "selected": true,
+      "workspaceTrusted": true,
+      "language": "c"
+    },
+    {
+      "id": "development-probe",
+      "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\3920698d13681c35f2daf929c1c7f70f12d2ab13\\mz_os.c",
+      "compiler": "C:\\msys64\\ucrt64\\bin\\clang.exe",
+      "driver": "clang",
+      "cwd": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\3920698d13681c35f2daf929c1c7f70f12d2ab13",
+      "analysisArgs": [
+        "-std=c11",
+        "-IC:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\3920698d13681c35f2daf929c1c7f70f12d2ab13\\include"
+      ],
+      "origin": "explicit",
+      "dependencyState": "partial",
+      "dependencies": [],
+      "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "issues": [
+        {
+          "code": "dependency-closure-unknown",
+          "message": "Response and declared header hashes are recorded; transitive compiler include dependencies are not yet captured.",
+          "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\3920698d13681c35f2daf929c1c7f70f12d2ab13\\mz_os.c"
+        }
+      ],
+      "selected": true,
+      "workspaceTrusted": true,
+      "language": "c"
+    },
+    {
+      "id": "development-probe",
+      "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\42b6b8997c3e5bf27ff299d263ffa18f6f765522\\mz_os.c",
+      "compiler": "C:\\msys64\\ucrt64\\bin\\clang.exe",
+      "driver": "clang",
+      "cwd": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\42b6b8997c3e5bf27ff299d263ffa18f6f765522",
+      "analysisArgs": [
+        "-std=c11",
+        "-IC:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\42b6b8997c3e5bf27ff299d263ffa18f6f765522\\include"
+      ],
+      "origin": "explicit",
+      "dependencyState": "partial",
+      "dependencies": [],
+      "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "issues": [
+        {
+          "code": "dependency-closure-unknown",
+          "message": "Response and declared header hashes are recorded; transitive compiler include dependencies are not yet captured.",
+          "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\42b6b8997c3e5bf27ff299d263ffa18f6f765522\\mz_os.c"
+        }
+      ],
+      "selected": true,
+      "workspaceTrusted": true,
+      "language": "c"
+    },
+    {
+      "id": "development-probe",
+      "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\341760887456e78ed9b86b5b3008c3ddfbd96f97\\mz_os.c",
+      "compiler": "C:\\msys64\\ucrt64\\bin\\clang.exe",
+      "driver": "clang",
+      "cwd": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\341760887456e78ed9b86b5b3008c3ddfbd96f97",
+      "analysisArgs": [
+        "-std=c11",
+        "-IC:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\341760887456e78ed9b86b5b3008c3ddfbd96f97\\include"
+      ],
+      "origin": "explicit",
+      "dependencyState": "partial",
+      "dependencies": [],
+      "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "issues": [
+        {
+          "code": "dependency-closure-unknown",
+          "message": "Response and declared header hashes are recorded; transitive compiler include dependencies are not yet captured.",
+          "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\341760887456e78ed9b86b5b3008c3ddfbd96f97\\mz_os.c"
+        }
+      ],
+      "selected": true,
+      "workspaceTrusted": true,
+      "language": "c"
+    },
+    {
+      "id": "development-probe",
+      "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\pugixml\\05fc589176abfb84b0e25a2e3ef907395d11cec1\\src\\pugixml.cpp",
+      "compiler": "C:\\msys64\\ucrt64\\bin\\clang++.exe",
+      "driver": "clang",
+      "cwd": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\pugixml\\05fc589176abfb84b0e25a2e3ef907395d11cec1",
+      "analysisArgs": [
+        "-std=c++17",
+        "-m32",
+        "-DPUGIXML_WCHAR_MODE"
+      ],
+      "origin": "explicit",
+      "dependencyState": "partial",
+      "dependencies": [],
+      "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "issues": [
+        {
+          "code": "dependency-closure-unknown",
+          "message": "Response and declared header hashes are recorded; transitive compiler include dependencies are not yet captured.",
+          "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\pugixml\\05fc589176abfb84b0e25a2e3ef907395d11cec1\\src\\pugixml.cpp"
+        }
+      ],
+      "selected": true,
+      "workspaceTrusted": true,
+      "language": "c++"
+    },
+    {
+      "id": "development-probe",
+      "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\pugixml\\8b863f56ade659933bc4bfd3a65e3a3a368c92ea\\src\\pugixml.cpp",
+      "compiler": "C:\\msys64\\ucrt64\\bin\\clang++.exe",
+      "driver": "clang",
+      "cwd": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\pugixml\\8b863f56ade659933bc4bfd3a65e3a3a368c92ea",
+      "analysisArgs": [
+        "-std=c++17",
+        "-m32",
+        "-DPUGIXML_WCHAR_MODE"
+      ],
+      "origin": "explicit",
+      "dependencyState": "partial",
+      "dependencies": [],
+      "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "issues": [
+        {
+          "code": "dependency-closure-unknown",
+          "message": "Response and declared header hashes are recorded; transitive compiler include dependencies are not yet captured.",
+          "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\pugixml\\8b863f56ade659933bc4bfd3a65e3a3a368c92ea\\src\\pugixml.cpp"
+        }
+      ],
+      "selected": true,
+      "workspaceTrusted": true,
+      "language": "c++"
+    }
+  ],
+  "toolIdentity": "semgrep@1.168.0",
+  "scope": "Current product Semgrep raw/recovery and Clang structural modules; baseline is raw scanning with the explicitly supplied baseline rule pack, not an archived full-product implementation. Excludes Cppcheck, CodeQL and legacy/interval engines. Arm durations include shared process caches and are not paired latency evidence.",
+  "comparisons": {
+    "raw-rule-change": {
+      "vulnerableCases": 5,
+      "safeCases": 5,
+      "baselineOriginHits": 0,
+      "candidateOriginHits": 1,
+      "baselineOriginRecall": 0,
+      "candidateOriginRecall": 0.2,
+      "originRecallDeltaPercentagePoints": 20,
+      "baselineFalseAlarmRate": 0,
+      "candidateFalseAlarmRate": 0,
+      "projects": [
+        {
+          "project": "uriparser/uriparser",
+          "vulnerableCases": 2,
+          "safeCases": 2,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        },
+        {
+          "project": "zeux/pugixml",
+          "vulnerableCases": 1,
+          "safeCases": 1,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        },
+        {
+          "project": "zlib-ng/minizip-ng",
+          "vulnerableCases": 2,
+          "safeCases": 2,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 1
+        }
+      ]
+    },
+    "recovery-only": {
+      "vulnerableCases": 5,
+      "safeCases": 5,
+      "baselineOriginHits": 0,
+      "candidateOriginHits": 0,
+      "baselineOriginRecall": 0,
+      "candidateOriginRecall": 0,
+      "originRecallDeltaPercentagePoints": 0,
+      "baselineFalseAlarmRate": 0,
+      "candidateFalseAlarmRate": 0,
+      "projects": [
+        {
+          "project": "uriparser/uriparser",
+          "vulnerableCases": 2,
+          "safeCases": 2,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        },
+        {
+          "project": "zeux/pugixml",
+          "vulnerableCases": 1,
+          "safeCases": 1,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        },
+        {
+          "project": "zlib-ng/minizip-ng",
+          "vulnerableCases": 2,
+          "safeCases": 2,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        }
+      ]
+    },
+    "structural-only": {
+      "vulnerableCases": 5,
+      "safeCases": 5,
+      "baselineOriginHits": 0,
+      "candidateOriginHits": 0,
+      "baselineOriginRecall": 0,
+      "candidateOriginRecall": 0,
+      "originRecallDeltaPercentagePoints": 0,
+      "baselineFalseAlarmRate": 0,
+      "candidateFalseAlarmRate": 0,
+      "projects": [
+        {
+          "project": "uriparser/uriparser",
+          "vulnerableCases": 2,
+          "safeCases": 2,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        },
+        {
+          "project": "zeux/pugixml",
+          "vulnerableCases": 1,
+          "safeCases": 1,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        },
+        {
+          "project": "zlib-ng/minizip-ng",
+          "vulnerableCases": 2,
+          "safeCases": 2,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        }
+      ]
+    },
+    "candidate-recovery": {
+      "vulnerableCases": 5,
+      "safeCases": 5,
+      "baselineOriginHits": 0,
+      "candidateOriginHits": 1,
+      "baselineOriginRecall": 0,
+      "candidateOriginRecall": 0.2,
+      "originRecallDeltaPercentagePoints": 20,
+      "baselineFalseAlarmRate": 0,
+      "candidateFalseAlarmRate": 0,
+      "projects": [
+        {
+          "project": "uriparser/uriparser",
+          "vulnerableCases": 2,
+          "safeCases": 2,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        },
+        {
+          "project": "zeux/pugixml",
+          "vulnerableCases": 1,
+          "safeCases": 1,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        },
+        {
+          "project": "zlib-ng/minizip-ng",
+          "vulnerableCases": 2,
+          "safeCases": 2,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 1
+        }
+      ]
+    },
+    "combined": {
+      "vulnerableCases": 5,
+      "safeCases": 5,
+      "baselineOriginHits": 0,
+      "candidateOriginHits": 1,
+      "baselineOriginRecall": 0,
+      "candidateOriginRecall": 0.2,
+      "originRecallDeltaPercentagePoints": 20,
+      "baselineFalseAlarmRate": 0,
+      "candidateFalseAlarmRate": 0,
+      "projects": [
+        {
+          "project": "uriparser/uriparser",
+          "vulnerableCases": 2,
+          "safeCases": 2,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        },
+        {
+          "project": "zeux/pugixml",
+          "vulnerableCases": 1,
+          "safeCases": 1,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        },
+        {
+          "project": "zlib-ng/minizip-ng",
+          "vulnerableCases": 2,
+          "safeCases": 2,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 1
+        }
+      ]
+    }
+  }
+}

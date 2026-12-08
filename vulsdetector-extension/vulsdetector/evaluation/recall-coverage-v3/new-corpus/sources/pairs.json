@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "pairs": [
+    {
+      "pairId": "uriparser-34402",
+      "project": "uriparser/uriparser",
+      "fixRevision": "760ade2947415dbb100053cf793c2f96fe257386",
+      "vulnerableRevision": "a532d840260072ef6b13c39e3e391240ceacfb52",
+      "upstreamFile": "src/UriQuery.c",
+      "cwe": "CWE-190",
+      "cve": "CVE-2024-34402",
+      "primarySource": "https://github.com/uriparser/uriparser/pull/185",
+      "commitSource": "https://github.com/uriparser/uriparser/commit/760ade2947415dbb100053cf793c2f96fe257386",
+      "commitEvidence": "sources/uriparser-34402-commit.json",
+      "labelsStatus": "author-proposed-awaiting-independent-review",
+      "variants": {
+        "vulnerable": {
+          "revision": "a532d840260072ef6b13c39e3e391240ceacfb52",
+          "file": "snapshots/uriparser/a532d840260072ef6b13c39e3e391240ceacfb52/src/UriQuery.c",
+          "sourceSha256": "acfbf0c52d8ebbbe3fbc758074a923da6f668bcb393b61cd3f8b60e0fff80bf1",
+          "bytes": 13522,
+          "lineCount": 501
+        },
+        "safe": {
+          "revision": "760ade2947415dbb100053cf793c2f96fe257386",
+          "file": "snapshots/uriparser/760ade2947415dbb100053cf793c2f96fe257386/src/UriQuery.c",
+          "sourceSha256": "ff4e506665120667291ef700ca21a4b2e00ec3df6550f17aeec8924e2130735d",
+          "bytes": 13577,
+          "lineCount": 502
+        }
+      }
+    },
+    {
+      "pairId": "uriparser-34403",
+      "project": "uriparser/uriparser",
+      "fixRevision": "bb6b9b3f25fbafeb12dac68574d9f677b09880e3",
+      "vulnerableRevision": "a532d840260072ef6b13c39e3e391240ceacfb52",
+      "upstreamFile": "src/UriQuery.c",
+      "cwe": "CWE-190",
+      "cve": "CVE-2024-34403",
+      "primarySource": "https://github.com/uriparser/uriparser/pull/186",
+      "commitSource": "https://github.com/uriparser/uriparser/commit/bb6b9b3f25fbafeb12dac68574d9f677b09880e3",
+      "commitEvidence": "sources/uriparser-34403-commit.json",
+      "labelsStatus": "author-proposed-awaiting-independent-review",
+      "variants": {
+        "vulnerable": {
+          "revision": "a532d840260072ef6b13c39e3e391240ceacfb52",
+          "file": "snapshots/uriparser/a532d840260072ef6b13c39e3e391240ceacfb52/src/UriQuery.c",
+          "sourceSha256": "acfbf0c52d8ebbbe3fbc758074a923da6f668bcb393b61cd3f8b60e0fff80bf1",
+          "bytes": 13522,
+          "lineCount": 501
+        },
+        "safe": {
+          "revision": "bb6b9b3f25fbafeb12dac68574d9f677b09880e3",
+          "file": "snapshots/uriparser/bb6b9b3f25fbafeb12dac68574d9f677b09880e3/src/UriQuery.c",
+          "sourceSha256": "b1a02bb911b196ba8e87fcbd3bb2648499b99a9f133f232835fcbb664185b05b",
+          "bytes": 13587,
+          "lineCount": 504
+        }
+      }
+    },
+    {
+      "pairId": "minizip-path-resolve",
+      "project": "zlib-ng/minizip-ng",
+      "fixRevision": "3920698d13681c35f2daf929c1c7f70f12d2ab13",
+      "vulnerableRevision": "97d8e65dc839362cb55c65b3ae71caf15e55c4bb",
+      "upstreamFile": "mz_os.c",
+      "cwe": "CWE-125",
+      "cve": null,
+      "primarySource": "https://github.com/zlib-ng/minizip-ng/issues/740",
+      "commitSource": "https://github.com/zlib-ng/minizip-ng/commit/3920698d13681c35f2daf929c1c7f70f12d2ab13",
+      "commitEvidence": "sources/minizip-path-resolve-commit.json",
+      "labelsStatus": "author-proposed-awaiting-independent-review",
+      "variants": {
+        "vulnerable": {
+          "revision": "97d8e65dc839362cb55c65b3ae71caf15e55c4bb",
+          "file": "snapshots/minizip-ng/97d8e65dc839362cb55c65b3ae71caf15e55c4bb/mz_os.c",
+          "sourceSha256": "90ccbc67dcf8b8c37c22524758193494b9fc6067283ff3c81837a7197324daec",
+          "bytes": 9027,
+          "lineCount": 353
+        },
+        "safe": {
+          "revision": "3920698d13681c35f2daf929c1c7f70f12d2ab13",
+          "file": "snapshots/minizip-ng/3920698d13681c35f2daf929c1c7f70f12d2ab13/mz_os.c",
+          "sourceSha256": "f54f7527890dcf9c6baab7edad343fc98c8cab8b2ccf307ec58e639489fc157c",
+          "bytes": 9082,
+          "lineCount": 353
+        }
+      }
+    },
+    {
+      "pairId": "minizip-empty-path",
+      "project": "zlib-ng/minizip-ng",
+      "fixRevision": "341760887456e78ed9b86b5b3008c3ddfbd96f97",
+      "vulnerableRevision": "42b6b8997c3e5bf27ff299d263ffa18f6f765522",
+      "upstreamFile": "mz_os.c",
+      "cwe": "CWE-125",
+      "cve": null,
+      "primarySource": "https://github.com/zlib-ng/minizip-ng/issues/739",
+      "commitSource": "https://github.com/zlib-ng/minizip-ng/commit/341760887456e78ed9b86b5b3008c3ddfbd96f97",
+      "commitEvidence": "sources/minizip-empty-path-commit.json",
+      "labelsStatus": "author-proposed-awaiting-independent-review",
+      "variants": {
+        "vulnerable": {
+          "revision": "42b6b8997c3e5bf27ff299d263ffa18f6f765522",
+          "file": "snapshots/minizip-ng/42b6b8997c3e5bf27ff299d263ffa18f6f765522/mz_os.c",
+          "sourceSha256": "f54f7527890dcf9c6baab7edad343fc98c8cab8b2ccf307ec58e639489fc157c",
+          "bytes": 9082,
+          "lineCount": 353
+        },
+        "safe": {
+          "revision": "341760887456e78ed9b86b5b3008c3ddfbd96f97",
+          "file": "snapshots/minizip-ng/341760887456e78ed9b86b5b3008c3ddfbd96f97/mz_os.c",
+          "sourceSha256": "3e067810f3af75774eef307ebb591d449885f56c84a86a9358c7ab851952a7cc",
+          "bytes": 9098,
+          "lineCount": 353
+        }
+      }
+    },
+    {
+      "pairId": "pugixml-large-allocation",
+      "project": "zeux/pugixml",
+      "fixRevision": "8b863f56ade659933bc4bfd3a65e3a3a368c92ea",
+      "vulnerableRevision": "05fc589176abfb84b0e25a2e3ef907395d11cec1",
+      "upstreamFile": "src/pugixml.cpp",
+      "cwe": "CWE-190",
+      "cve": null,
+      "primarySource": "https://github.com/zeux/pugixml/pull/712",
+      "commitSource": "https://github.com/zeux/pugixml/commit/8b863f56ade659933bc4bfd3a65e3a3a368c92ea",
+      "commitEvidence": "sources/pugixml-large-allocation-commit.json",
+      "labelsStatus": "author-proposed-awaiting-independent-review",
+      "variants": {
+        "vulnerable": {
+          "revision": "05fc589176abfb84b0e25a2e3ef907395d11cec1",
+          "file": "snapshots/pugixml/05fc589176abfb84b0e25a2e3ef907395d11cec1/src/pugixml.cpp",
+          "sourceSha256": "e75e2adbd6bbca48a9e38aa0fb3964fb5e872532addd01e2bd088f52d45b1235",
+          "bytes": 357784,
+          "lineCount": 13605
+        },
+        "safe": {
+          "revision": "8b863f56ade659933bc4bfd3a65e3a3a368c92ea",
+          "file": "snapshots/pugixml/8b863f56ade659933bc4bfd3a65e3a3a368c92ea/src/pugixml.cpp",
+          "sourceSha256": "ce9e127b5af6bdf7ff4ae2ec15b7e0e1bb225bf2a55e6fb345abe47a400e40e2",
+          "bytes": 358152,
+          "lineCount": 13609
+        }
+      }
+    }
+  ]
+}

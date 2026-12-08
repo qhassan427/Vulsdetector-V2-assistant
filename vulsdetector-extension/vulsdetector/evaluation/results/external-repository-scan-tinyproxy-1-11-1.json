@@ -1,0 +1,3004 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-08-22T17:40:37.867Z",
+  "startedAt": "2026-08-22T17:40:05.356Z",
+  "selection": {
+    "kind": "fixed-seed convenience sample",
+    "seed": 20260728,
+    "tuningPolicy": "No rules, thresholds, or property packs were changed after repository selection.",
+    "sourceFileCapPerRepository": 250,
+    "accuracyPolicy": "Unlabeled findings measure behavior and evidence coverage, not vulnerability precision or recall."
+  },
+  "tools": {
+    "semgrep": "1.168.0",
+    "cppcheck": "Cppcheck 2.21.0",
+    "lifetime": "vulsdetector interprocedural lifetime summaries"
+  },
+  "summary": {
+    "repositories": 1,
+    "sourceFiles": 65,
+    "findings": 92,
+    "findingsByEngine": {
+      "semgrep": 83,
+      "cppcheck": 9
+    },
+    "evidenceOutcomes": {
+      "unresolved": 85,
+      "bounded-safety-evidenced": 6,
+      "violation-supported": 1
+    },
+    "propertyPacks": {
+      "extent-range": 71,
+      "unsupported": 7,
+      "format-provenance": 1,
+      "allocation-arithmetic": 4,
+      "null-dereference": 8,
+      "format-argument-type": 1
+    },
+    "conditionalFindings": 20,
+    "decisiveEvidenceCoverage": 0.07608695652173914,
+    "actionableFindings": 86,
+    "rootCauseClusters": 41,
+    "clusterCompression": 2.097560975609756,
+    "scannerErrors": 9
+  },
+  "clusters": [
+    {
+      "key": "src/reverse-proxy.c::reverse_rewrite_url",
+      "file": "src/reverse-proxy.c",
+      "functionName": "reverse_rewrite_url",
+      "count": 5,
+      "buffers": [
+        "rewrite_url"
+      ],
+      "rules": [
+        "nullPointerOutOfMemory",
+        "rules.cwe-119-sprintf-unsafe",
+        "rules.cwe-120-strcat-unsafe",
+        "rules.cwe-120-strcpy-unsafe"
+      ],
+      "cwes": [
+        "CWE-119",
+        "CWE-120",
+        "CWE-476"
+      ],
+      "tier": "likely",
+      "score": 0.7822,
+      "startLine": 153,
+      "endLine": 172,
+      "refs": []
+    },
+    {
+      "key": "src/hsearch.c::htab_create",
+      "file": "src/hsearch.c",
+      "functionName": "htab_create",
+      "count": 2,
+      "buffers": [
+        "r"
+      ],
+      "rules": [
+        "nullPointerOutOfMemory",
+        "rules.cwe-476-calloc-no-null-check"
+      ],
+      "cwes": [
+        "CWE-476"
+      ],
+      "tier": "likely",
+      "score": 0.7489999999999999,
+      "startLine": 127,
+      "endLine": 132,
+      "refs": []
+    },
+    {
+      "key": "src/child.c::child_main_loop",
+      "file": "src/child.c",
+      "functionName": "child_main_loop",
+      "count": 3,
+      "buffers": [
+        "child",
+        "fds"
+      ],
+      "rules": [
+        "nullPointerOutOfMemory",
+        "rules.cwe-119-memcpy-no-bounds"
+      ],
+      "cwes": [
+        "CWE-119",
+        "CWE-476"
+      ],
+      "tier": "likely",
+      "score": 0.6524,
+      "startLine": 96,
+      "endLine": 203,
+      "refs": []
+    },
+    {
+      "key": "src/reqs.c::connect_to_upstream_proxy",
+      "file": "src/reqs.c",
+      "functionName": "connect_to_upstream_proxy",
+      "count": 14,
+      "buffers": [
+        "buff",
+        "cur"
+      ],
+      "rules": [
+        "rules.cwe-119-memcpy-no-bounds",
+        "rules.cwe-125-memcpy-src-unbounded",
+        "rules.cwe-787-pointer-increment-write"
+      ],
+      "cwes": [
+        "CWE-119",
+        "CWE-125",
+        "CWE-787"
+      ],
+      "tier": "uncertain",
+      "score": 0.39999999999999997,
+      "startLine": 1304,
+      "endLine": 1369,
+      "refs": []
+    },
+    {
+      "key": "src/reqs.c::extract_url",
+      "file": "src/reqs.c",
+      "functionName": "extract_url",
+      "count": 4,
+      "buffers": [
+        "request"
+      ],
+      "rules": [
+        "rules.cwe-119-memcpy-no-bounds",
+        "rules.cwe-125-memcpy-src-unbounded",
+        "rules.cwe-125-memmove-unbounded",
+        "rules.cwe-191-length-subtraction-as-size"
+      ],
+      "cwes": [
+        "CWE-119",
+        "CWE-125",
+        "CWE-191"
+      ],
+      "tier": "uncertain",
+      "score": 0.39999999999999997,
+      "startLine": 213,
+      "endLine": 235,
+      "refs": []
+    },
+    {
+      "key": "src/utils.c::create_file_safely",
+      "file": "src/utils.c",
+      "functionName": "create_file_safely",
+      "count": 3,
+      "buffers": [
+        "filename"
+      ],
+      "rules": [
+        "rules.cwe-22-open-non-literal-path"
+      ],
+      "cwes": [
+        "CWE-22"
+      ],
+      "tier": "uncertain",
+      "score": 0.39999999999999997,
+      "startLine": 92,
+      "endLine": 169,
+      "refs": []
+    },
+    {
+      "key": "src/network.c::readline",
+      "file": "src/network.c",
+      "functionName": "readline",
+      "count": 2,
+      "buffers": [
+        "whole_buffer"
+      ],
+      "rules": [
+        "rules.cwe-119-memcpy-no-bounds",
+        "rules.cwe-125-memcpy-src-unbounded"
+      ],
+      "cwes": [
+        "CWE-119",
+        "CWE-125"
+      ],
+      "tier": "uncertain",
+      "score": 0.39999999999999997,
+      "startLine": 228,
+      "endLine": 229,
+      "refs": []
+    },
+    {
+      "key": "src/reqs.c::strip_username_password",
+      "file": "src/reqs.c",
+      "functionName": "strip_username_password",
+      "count": 1,
+      "buffers": [
+        "host"
+      ],
+      "rules": [
+        "rules.cwe-787-pointer-increment-write"
+      ],
+      "cwes": [
+        "CWE-787"
+      ],
+      "tier": "uncertain",
+      "score": 0.39999999999999997,
+      "startLine": 165,
+      "endLine": 165,
+      "refs": []
+    },
+    {
+      "key": "src/transparent-proxy.c::do_transparent_proxy",
+      "file": "src/transparent-proxy.c",
+      "functionName": "do_transparent_proxy",
+      "count": 1,
+      "buffers": [],
+      "rules": [
+        "invalidscanf"
+      ],
+      "cwes": [
+        "CWE-119"
+      ],
+      "tier": "uncertain",
+      "score": 0.39999999999999997,
+      "startLine": 105,
+      "endLine": 105,
+      "refs": []
+    },
+    {
+      "key": "src/base64.c::BASE64ENC_BYTES",
+      "file": "src/base64.c",
+      "functionName": "BASE64ENC_BYTES",
+      "count": 4,
+      "buffers": [
+        "d"
+      ],
+      "rules": [
+        "rules.cwe-787-pointer-increment-write"
+      ],
+      "cwes": [
+        "CWE-787"
+      ],
+      "tier": "uncertain",
+      "score": 0.35,
+      "startLine": 50,
+      "endLine": 53,
+      "refs": []
+    },
+    {
+      "key": "src/hostspec.c::dotted_mask",
+      "file": "src/hostspec.c",
+      "functionName": "dotted_mask",
+      "count": 4,
+      "buffers": [
+        "array"
+      ],
+      "rules": [
+        "rules.cwe-119-memcpy-no-bounds",
+        "rules.cwe-125-memcpy-src-unbounded",
+        "rules.cwe-191-length-subtraction-as-size",
+        "rules.cwe-787-memset-overflow"
+      ],
+      "cwes": [
+        "CWE-119",
+        "CWE-125",
+        "CWE-191",
+        "CWE-787"
+      ],
+      "tier": "uncertain",
+      "score": 0.35,
+      "startLine": 10,
+      "endLine": 11,
+      "refs": []
+    },
+    {
+      "key": "src/hostspec.c::error",
+      "file": "src/hostspec.c",
+      "functionName": "error",
+      "count": 4,
+      "buffers": [
+        "h",
+        "mask"
+      ],
+      "rules": [
+        "rules.cwe-119-memcpy-no-bounds",
+        "rules.cwe-125-memcpy-src-unbounded",
+        "rules.cwe-787-memset-overflow",
+        "rules.cwe-787-pointer-increment-write"
+      ],
+      "cwes": [
+        "CWE-119",
+        "CWE-125",
+        "CWE-787"
+      ],
+      "tier": "uncertain",
+      "score": 0.35,
+      "startLine": 84,
+      "endLine": 92,
+      "refs": []
+    },
+    {
+      "key": "src/html-error.c::varsubst_sendline",
+      "file": "src/html-error.c",
+      "functionName": "varsubst_sendline",
+      "count": 3,
+      "buffers": [
+        "varname"
+      ],
+      "rules": [
+        "rules.cwe-119-memcpy-no-bounds",
+        "rules.cwe-125-memcpy-src-unbounded",
+        "rules.cwe-191-length-subtraction-as-size"
+      ],
+      "cwes": [
+        "CWE-119",
+        "CWE-125",
+        "CWE-191"
+      ],
+      "tier": "uncertain",
+      "score": 0.35,
+      "startLine": 104,
+      "endLine": 104,
+      "refs": []
+    },
+    {
+      "key": "src/buffer.c::makenewline",
+      "file": "src/buffer.c",
+      "functionName": "makenewline",
+      "count": 2,
+      "buffers": [
+        "newline"
+      ],
+      "rules": [
+        "rules.cwe-119-memcpy-no-bounds",
+        "rules.cwe-125-memcpy-src-unbounded"
+      ],
+      "cwes": [
+        "CWE-119",
+        "CWE-125"
+      ],
+      "tier": "uncertain",
+      "score": 0.35,
+      "startLine": 76,
+      "endLine": 76,
+      "refs": []
+    },
+    {
+      "key": "src/conf.c::get_string_arg",
+      "file": "src/conf.c",
+      "functionName": "get_string_arg",
+      "count": 2,
+      "buffers": [
+        "p"
+      ],
+      "rules": [
+        "rules.cwe-119-memcpy-no-bounds",
+        "rules.cwe-125-memcpy-src-unbounded"
+      ],
+      "cwes": [
+        "CWE-119",
+        "CWE-125"
+      ],
+      "tier": "uncertain",
+      "score": 0.35,
+      "startLine": 552,
+      "endLine": 552,
+      "refs": []
+    },
+    {
+      "key": "src/reqs.c::get_all_headers",
+      "file": "src/reqs.c",
+      "functionName": "get_all_headers",
+      "count": 2,
+      "buffers": [
+        "header"
+      ],
+      "rules": [
+        "rules.cwe-119-memcpy-no-bounds",
+        "rules.cwe-125-memcpy-src-unbounded"
+      ],
+      "cwes": [
+        "CWE-119",
+        "CWE-125"
+      ],
+      "tier": "uncertain",
+      "score": 0.35,
+      "startLine": 749,
+      "endLine": 749,
+      "refs": []
+    },
+    {
+      "key": "src/reverse-proxy.c::reversepath_add",
+      "file": "src/reverse-proxy.c",
+      "functionName": "reversepath_add",
+      "count": 2,
+      "buffers": [
+        "reverse"
+      ],
+      "rules": [
+        "rules.cwe-119-memcpy-no-bounds",
+        "rules.cwe-125-memcpy-src-unbounded"
+      ],
+      "cwes": [
+        "CWE-119",
+        "CWE-125"
+      ],
+      "tier": "uncertain",
+      "score": 0.35,
+      "startLine": 75,
+      "endLine": 75,
+      "refs": []
+    },
+    {
+      "key": "src/sblist.c::sblist_grow_if_needed",
+      "file": "src/sblist.c",
+      "functionName": "sblist_grow_if_needed",
+      "count": 2,
+      "buffers": [
+        "temp"
+      ],
+      "rules": [
+        "rules.cwe-190-malloc-multiplication",
+        "rules.vulsdetector-separated-allocation-multiplication"
+      ],
+      "cwes": [
+        "CWE-190"
+      ],
+      "tier": "uncertain",
+      "score": 0.35,
+      "startLine": 61,
+      "endLine": 61,
+      "refs": []
+    },
+    {
+      "key": "src/sblist.c::sblist_set",
+      "file": "src/sblist.c",
+      "functionName": "sblist_set",
+      "count": 2,
+      "buffers": [
+        "sblist_item_from_index"
+      ],
+      "rules": [
+        "rules.cwe-119-memcpy-no-bounds",
+        "rules.cwe-125-memcpy-src-unbounded"
+      ],
+      "cwes": [
+        "CWE-119",
+        "CWE-125"
+      ],
+      "tier": "uncertain",
+      "score": 0.35,
+      "startLine": 54,
+      "endLine": 54,
+      "refs": []
+    },
+    {
+      "key": "src/text.c::strlcat",
+      "file": "src/text.c",
+      "functionName": "strlcat",
+      "count": 2,
+      "buffers": [
+        "dst"
+      ],
+      "rules": [
+        "rules.cwe-119-memcpy-no-bounds",
+        "rules.cwe-125-memcpy-src-unbounded"
+      ],
+      "cwes": [
+        "CWE-119",
+        "CWE-125"
+      ],
+      "tier": "uncertain",
+      "score": 0.35,
+      "startLine": 66,
+      "endLine": 66,
+      "refs": []
+    },
+    {
+      "key": "src/text.c::strlcpy",
+      "file": "src/text.c",
+      "functionName": "strlcpy",
+      "count": 2,
+      "buffers": [
+        "dst"
+      ],
+      "rules": [
+        "rules.cwe-119-memcpy-no-bounds",
+        "rules.cwe-125-memcpy-src-unbounded"
+      ],
+      "cwes": [
+        "CWE-119",
+        "CWE-125"
+      ],
+      "tier": "uncertain",
+      "score": 0.35,
+      "startLine": 43,
+      "endLine": 43,
+      "refs": []
+    },
+    {
+      "key": "src/acl.c::acl_string_processing",
+      "file": "src/acl.c",
+      "functionName": "acl_string_processing",
+      "count": 1,
+      "buffers": [
+        "hints"
+      ],
+      "rules": [
+        "rules.cwe-787-memset-overflow"
+      ],
+      "cwes": [
+        "CWE-787"
+      ],
+      "tier": "uncertain",
+      "score": 0.35,
+      "startLine": 120,
+      "endLine": 120,
+      "refs": []
+    },
+    {
+      "key": "src/acl.c::insert_acl",
+      "file": "src/acl.c",
+      "functionName": "insert_acl",
+      "count": 1,
+      "buffers": [
+        "acl"
+      ],
+      "rules": [
+        "rules.cwe-787-memset-overflow"
+      ],
+      "cwes": [
+        "CWE-787"
+      ],
+      "tier": "uncertain",
+      "score": 0.35,
+      "startLine": 84,
+      "endLine": 84,
+      "refs": []
+    },
+    {
+      "key": "src/conf.c::get_bool_arg",
+      "file": "src/conf.c",
+      "functionName": "get_bool_arg",
+      "count": 1,
+      "buffers": [],
+      "rules": [
+        "nullPointerRedundantCheck"
+      ],
+      "cwes": [
+        "CWE-476"
+      ],
+      "tier": "uncertain",
+      "score": 0.35,
+      "startLine": 575,
+      "endLine": 575,
+      "refs": []
+    },
+    {
+      "key": "src/conf.c::HANDLE_FUNC",
+      "file": "src/conf.c",
+      "functionName": "HANDLE_FUNC",
+      "count": 1,
+      "buffers": [],
+      "rules": [
+        "invalidPrintfArgType_sint"
+      ],
+      "cwes": [
+        "CWE-686"
+      ],
+      "tier": "uncertain",
+      "score": 0.35,
+      "startLine": 740,
+      "endLine": 740,
+      "refs": []
+    },
+    {
+      "key": "src/conf.c::load_config_file",
+      "file": "src/conf.c",
+      "functionName": "load_config_file",
+      "count": 1,
+      "buffers": [
+        "config_file"
+      ],
+      "rules": [
+        "rules.cwe-22-fopen-non-literal-path"
+      ],
+      "cwes": [
+        "CWE-22"
+      ],
+      "tier": "uncertain",
+      "score": 0.35,
+      "startLine": 451,
+      "endLine": 451,
+      "refs": []
+    },
+    {
+      "key": "src/conf.c::reload_config_file",
+      "file": "src/conf.c",
+      "functionName": "reload_config_file",
+      "count": 1,
+      "buffers": [
+        "stderr"
+      ],
+      "rules": [
+        "rules.cwe-134-printf-non-literal-format"
+      ],
+      "cwes": [
+        "CWE-134"
+      ],
+      "tier": "uncertain",
+      "score": 0.35,
+      "startLine": 510,
+      "endLine": 511,
+      "refs": []
+    },
+    {
+      "key": "src/filter.c::filter_init",
+      "file": "src/filter.c",
+      "functionName": "filter_init",
+      "count": 1,
+      "buffers": [
+        "fd"
+      ],
+      "rules": [
+        "rules.cwe-22-fopen-non-literal-path"
+      ],
+      "cwes": [
+        "CWE-22"
+      ],
+      "tier": "uncertain",
+      "score": 0.35,
+      "startLine": 65,
+      "endLine": 65,
+      "refs": []
+    },
+    {
+      "key": "src/heap.c::debugging_strdup",
+      "file": "src/heap.c",
+      "functionName": "debugging_strdup",
+      "count": 1,
+      "buffers": [
+        "ptr"
+      ],
+      "rules": [
+        "rules.cwe-125-memcpy-src-unbounded"
+      ],
+      "cwes": [
+        "CWE-125"
+      ],
+      "tier": "uncertain",
+      "score": 0.35,
+      "startLine": 91,
+      "endLine": 91,
+      "refs": []
+    },
+    {
+      "key": "src/html-error.c::send_http_error_message",
+      "file": "src/html-error.c",
+      "functionName": "send_http_error_message",
+      "count": 1,
+      "buffers": [],
+      "rules": [
+        "rules.cwe-22-fopen-non-literal-path"
+      ],
+      "cwes": [
+        "CWE-22"
+      ],
+      "tier": "uncertain",
+      "score": 0.35,
+      "startLine": 192,
+      "endLine": 192,
+      "refs": []
+    },
+    {
+      "key": "src/http-message.c::http_message_destroy",
+      "file": "src/http-message.c",
+      "functionName": "http_message_destroy",
+      "count": 1,
+      "buffers": [
+        "msg"
+      ],
+      "rules": [
+        "nullPointerRedundantCheck"
+      ],
+      "cwes": [
+        "CWE-476"
+      ],
+      "tier": "uncertain",
+      "score": 0.35,
+      "startLine": 125,
+      "endLine": 125,
+      "refs": []
+    },
+    {
+      "key": "src/log.c::log_message",
+      "file": "src/log.c",
+      "functionName": "log_message",
+      "count": 1,
+      "buffers": [
+        "entry_buffer"
+      ],
+      "rules": [
+        "rules.cwe-119-sprintf-unsafe"
+      ],
+      "cwes": [
+        "CWE-119"
+      ],
+      "tier": "uncertain",
+      "score": 0.35,
+      "startLine": 157,
+      "endLine": 157,
+      "refs": []
+    },
+    {
+      "key": "src/loop.c::su_to_str",
+      "file": "src/loop.c",
+      "functionName": "su_to_str",
+      "count": 1,
+      "buffers": [
+        "buf"
+      ],
+      "rules": [
+        "rules.cwe-120-strcat-unsafe"
+      ],
+      "cwes": [
+        "CWE-120"
+      ],
+      "tier": "uncertain",
+      "score": 0.35,
+      "startLine": 33,
+      "endLine": 33,
+      "refs": []
+    },
+    {
+      "key": "src/reqs.c::add_header_to_connection",
+      "file": "src/reqs.c",
+      "functionName": "add_header_to_connection",
+      "count": 1,
+      "buffers": [
+        "sep"
+      ],
+      "rules": [
+        "rules.cwe-787-pointer-increment-write"
+      ],
+      "cwes": [
+        "CWE-787"
+      ],
+      "tier": "uncertain",
+      "score": 0.35,
+      "startLine": 657,
+      "endLine": 657,
+      "refs": []
+    },
+    {
+      "key": "src/reqs.c::remove_connection_headers",
+      "file": "src/reqs.c",
+      "functionName": "remove_connection_headers",
+      "count": 1,
+      "buffers": [
+        "ptr"
+      ],
+      "rules": [
+        "rules.cwe-787-pointer-increment-write"
+      ],
+      "cwes": [
+        "CWE-787"
+      ],
+      "tier": "uncertain",
+      "score": 0.35,
+      "startLine": 795,
+      "endLine": 795,
+      "refs": []
+    },
+    {
+      "key": "src/reqs.c::strip_return_port",
+      "file": "src/reqs.c",
+      "functionName": "strip_return_port",
+      "count": 1,
+      "buffers": [
+        "ptr1"
+      ],
+      "rules": [
+        "rules.cwe-787-pointer-increment-write"
+      ],
+      "cwes": [
+        "CWE-787"
+      ],
+      "tier": "uncertain",
+      "score": 0.35,
+      "startLine": 188,
+      "endLine": 188,
+      "refs": []
+    },
+    {
+      "key": "src/sblist.c::sblist_delete",
+      "file": "src/sblist.c",
+      "functionName": "sblist_delete",
+      "count": 1,
+      "buffers": [
+        "sblist_item_from_index"
+      ],
+      "rules": [
+        "rules.cwe-125-memmove-unbounded"
+      ],
+      "cwes": [
+        "CWE-125"
+      ],
+      "tier": "uncertain",
+      "score": 0.35,
+      "startLine": 77,
+      "endLine": 77,
+      "refs": []
+    },
+    {
+      "key": "src/sock.c::bind_socket",
+      "file": "src/sock.c",
+      "functionName": "bind_socket",
+      "count": 1,
+      "buffers": [
+        "hints"
+      ],
+      "rules": [
+        "rules.cwe-787-memset-overflow"
+      ],
+      "cwes": [
+        "CWE-787"
+      ],
+      "tier": "uncertain",
+      "score": 0.35,
+      "startLine": 74,
+      "endLine": 74,
+      "refs": []
+    },
+    {
+      "key": "src/sock.c::listen_sock",
+      "file": "src/sock.c",
+      "functionName": "listen_sock",
+      "count": 1,
+      "buffers": [
+        "hints"
+      ],
+      "rules": [
+        "rules.cwe-787-memset-overflow"
+      ],
+      "cwes": [
+        "CWE-787"
+      ],
+      "tier": "uncertain",
+      "score": 0.35,
+      "startLine": 336,
+      "endLine": 336,
+      "refs": []
+    },
+    {
+      "key": "src/sock.c::opensock",
+      "file": "src/sock.c",
+      "functionName": "opensock",
+      "count": 1,
+      "buffers": [
+        "hints"
+      ],
+      "rules": [
+        "rules.cwe-787-memset-overflow"
+      ],
+      "cwes": [
+        "CWE-787"
+      ],
+      "tier": "uncertain",
+      "score": 0.35,
+      "startLine": 148,
+      "endLine": 148,
+      "refs": []
+    },
+    {
+      "key": "src/stats.c::showstats",
+      "file": "src/stats.c",
+      "functionName": "showstats",
+      "count": 1,
+      "buffers": [],
+      "rules": [
+        "rules.cwe-22-fopen-non-literal-path"
+      ],
+      "cwes": [
+        "CWE-22"
+      ],
+      "tier": "uncertain",
+      "score": 0.35,
+      "startLine": 76,
+      "endLine": 76,
+      "refs": []
+    }
+  ],
+  "repositories": [
+    {
+      "repository": "tinyproxy",
+      "origin": "https://github.com/tinyproxy/tinyproxy.git",
+      "commit": "90adf28663874e6d34d3eebeae6279906443aea5",
+      "sourceFiles": 65,
+      "scannerDurationMs": 31755,
+      "scannerErrors": {
+        "semgrep": [
+          "{\"code\":3,\"level\":\"warn\",\"type\":[\"PartialParsing\",[{\"path\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\base64.c\",\"start\":{\"line\":32,\"col\":17,\"offset\":0},\"end\":{\"line\":32,\"col\":21,\"offset\":4}}]],\"message\":\"Syntax error at line D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\base64.c:32:\\n `char` was unexpected\",\"path\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\base64.c\",\"spans\":[{\"file\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\base64.c\",\"start\":{\"line\":32,\"col\":17,\"offset\":0},\"end\":{\"line\":32,\"col\":21,\"offset\":4}}]}",
+          "{\"code\":3,\"level\":\"warn\",\"type\":[\"PartialParsing\",[{\"path\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\child.c\",\"start\":{\"line\":139,\"col\":64,\"offset\":0},\"end\":{\"line\":139,\"col\":78,\"offset\":14}},{\"path\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\child.c\",\"start\":{\"line\":143,\"col\":51,\"offset\":0},\"end\":{\"line\":143,\"col\":62,\"offset\":11}}]],\"message\":\"Syntax error at line D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\child.c:139:\\n `SELECT_OR_POLL` was unexpected\",\"path\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\child.c\",\"spans\":[{\"file\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\child.c\",\"start\":{\"line\":139,\"col\":64,\"offset\":0},\"end\":{\"line\":139,\"col\":78,\"offset\":14}},{\"file\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\child.c\",\"start\":{\"line\":143,\"col\":51,\"offset\":0},\"end\":{\"line\":143,\"col\":62,\"offset\":11}}]}",
+          "{\"code\":3,\"level\":\"warn\",\"type\":[\"PartialParsing\",[{\"path\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\conf.c\",\"start\":{\"line\":220,\"col\":30,\"offset\":0},\"end\":{\"line\":220,\"col\":32,\"offset\":2}},{\"path\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\conf.c\",\"start\":{\"line\":225,\"col\":28,\"offset\":0},\"end\":{\"line\":225,\"col\":30,\"offset\":2}},{\"path\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\conf.c\",\"start\":{\"line\":227,\"col\":35,\"offset\":0},\"end\":{\"line\":227,\"col\":43,\"offset\":8}},{\"path\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\conf.c\",\"start\":{\"line\":228,\"col\":33,\"offset\":0},\"end\":{\"line\":228,\"col\":39,\"offset\":6}},{\"path\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\conf.c\",\"start\":{\"line\":229,\"col\":34,\"offset\":0},\"end\":{\"line\":229,\"col\":40,\"offset\":6}},{\"path\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\conf.c\",\"start\":{\"line\":231,\"col\":1,\"offset\":0},\"end\":{\"line\":231,\"col\":21,\"offset\":20}},{\"path\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\conf.c\",\"start\":{\"line\":239,\"col\":1,\"offset\":0},\"end\":{\"line\":240,\"col\":23,\"offset\":30}},{\"path\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\conf.c\",\"start\":{\"line\":246,\"col\":1,\"offset\":0},\"end\":{\"line\":247,\"col\":24,\"offset\":31}},{\"path\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\conf.c\",\"start\":{\"line\":254,\"col\":1,\"offset\":0},\"end\":{\"line\":254,\"col\":7,\"offset\":6}}]],\"message\":\"Syntax error at line D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\conf.c:220:\\n `IP` was unexpected\",\"path\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\conf.c\",\"spans\":[{\"file\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\conf.c\",\"start\":{\"line\":220,\"col\":30,\"offset\":0},\"end\":{\"line\":220,\"col\":32,\"offset\":2}},{\"file\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\conf.c\",\"start\":{\"line\":225,\"col\":28,\"offset\":0},\"end\":{\"line\":225,\"col\":30,\"offset\":2}},{\"file\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\conf.c\",\"start\":{\"line\":227,\"col\":35,\"offset\":0},\"end\":{\"line\":227,\"col\":43,\"offset\":8}},{\"file\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\conf.c\",\"start\":{\"line\":228,\"col\":33,\"offset\":0},\"end\":{\"line\":228,\"col\":39,\"offset\":6}},{\"file\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\conf.c\",\"start\":{\"line\":229,\"col\":34,\"offset\":0},\"end\":{\"line\":229,\"col\":40,\"offset\":6}},{\"file\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\conf.c\",\"start\":{\"line\":231,\"col\":1,\"offset\":0},\"end\":{\"line\":231,\"col\":21,\"offset\":20}},{\"file\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\conf.c\",\"start\":{\"line\":239,\"col\":1,\"offset\":0},\"end\":{\"line\":240,\"col\":23,\"offset\":30}},{\"file\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\conf.c\",\"start\":{\"line\":246,\"col\":1,\"offset\":0},\"end\":{\"line\":247,\"col\":24,\"offset\":31}},{\"file\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\conf.c\",\"start\":{\"line\":254,\"col\":1,\"offset\":0},\"end\":{\"line\":254,\"col\":7,\"offset\":6}}]}",
+          "{\"code\":3,\"level\":\"warn\",\"type\":[\"PartialParsing\",[{\"path\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\html-error.c\",\"start\":{\"line\":295,\"col\":33,\"offset\":0},\"end\":{\"line\":295,\"col\":41,\"offset\":8}},{\"path\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\html-error.c\",\"start\":{\"line\":296,\"col\":33,\"offset\":0},\"end\":{\"line\":296,\"col\":41,\"offset\":8}}]],\"message\":\"Syntax error at line D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\html-error.c:295:\\n `, char *` was unexpected\",\"path\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\html-error.c\",\"spans\":[{\"file\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\html-error.c\",\"start\":{\"line\":295,\"col\":33,\"offset\":0},\"end\":{\"line\":295,\"col\":41,\"offset\":8}},{\"file\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\html-error.c\",\"start\":{\"line\":296,\"col\":33,\"offset\":0},\"end\":{\"line\":296,\"col\":41,\"offset\":8}}]}",
+          "{\"code\":3,\"level\":\"warn\",\"type\":[\"PartialParsing\",[{\"path\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\log.h\",\"start\":{\"line\":97,\"col\":21,\"offset\":0},\"end\":{\"line\":97,\"col\":24,\"offset\":3}},{\"path\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\log.h\",\"start\":{\"line\":101,\"col\":21,\"offset\":0},\"end\":{\"line\":101,\"col\":24,\"offset\":3}}]],\"message\":\"Syntax error at line D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\log.h:97:\\n `...` was unexpected\",\"path\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\log.h\",\"spans\":[{\"file\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\log.h\",\"start\":{\"line\":97,\"col\":21,\"offset\":0},\"end\":{\"line\":97,\"col\":24,\"offset\":3}},{\"file\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\log.h\",\"start\":{\"line\":101,\"col\":21,\"offset\":0},\"end\":{\"line\":101,\"col\":24,\"offset\":3}}]}",
+          "{\"code\":3,\"level\":\"warn\",\"type\":[\"PartialParsing\",[{\"path\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\main.c\",\"start\":{\"line\":302,\"col\":50,\"offset\":0},\"end\":{\"line\":302,\"col\":57,\"offset\":7}}]],\"message\":\"Syntax error at line D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\main.c:302:\\n `PACKAGE` was unexpected\",\"path\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\main.c\",\"spans\":[{\"file\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\main.c\",\"start\":{\"line\":302,\"col\":50,\"offset\":0},\"end\":{\"line\":302,\"col\":57,\"offset\":7}}]}",
+          "{\"code\":3,\"level\":\"warn\",\"type\":[\"PartialParsing\",[{\"path\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\orderedmap.c\",\"start\":{\"line\":38,\"col\":6,\"offset\":0},\"end\":{\"line\":38,\"col\":7,\"offset\":1}},{\"path\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\orderedmap.c\",\"start\":{\"line\":40,\"col\":2,\"offset\":0},\"end\":{\"line\":40,\"col\":27,\"offset\":25}},{\"path\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\orderedmap.c\",\"start\":{\"line\":41,\"col\":9,\"offset\":0},\"end\":{\"line\":41,\"col\":12,\"offset\":3}}]],\"message\":\"Syntax error at line D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\orderedmap.c:38:\\n `=` was unexpected\",\"path\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\orderedmap.c\",\"spans\":[{\"file\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\orderedmap.c\",\"start\":{\"line\":38,\"col\":6,\"offset\":0},\"end\":{\"line\":38,\"col\":7,\"offset\":1}},{\"file\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\orderedmap.c\",\"start\":{\"line\":40,\"col\":2,\"offset\":0},\"end\":{\"line\":40,\"col\":27,\"offset\":25}},{\"file\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\orderedmap.c\",\"start\":{\"line\":41,\"col\":9,\"offset\":0},\"end\":{\"line\":41,\"col\":12,\"offset\":3}}]}",
+          "{\"code\":3,\"level\":\"warn\",\"type\":[\"PartialParsing\",[{\"path\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\reqs.c\",\"start\":{\"line\":1128,\"col\":38,\"offset\":0},\"end\":{\"line\":1128,\"col\":52,\"offset\":14}},{\"path\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\reqs.c\",\"start\":{\"line\":1221,\"col\":61,\"offset\":0},\"end\":{\"line\":1221,\"col\":75,\"offset\":14}},{\"path\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\reqs.c\",\"start\":{\"line\":1225,\"col\":59,\"offset\":0},\"end\":{\"line\":1225,\"col\":73,\"offset\":14}},{\"path\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\reqs.c\",\"start\":{\"line\":1500,\"col\":47,\"offset\":0},\"end\":{\"line\":1500,\"col\":61,\"offset\":14}},{\"path\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\reqs.c\",\"start\":{\"line\":1519,\"col\":66,\"offset\":0},\"end\":{\"line\":1519,\"col\":80,\"offset\":14}}]],\"message\":\"Syntax error at line D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\reqs.c:1128:\\n `\\\"Set-Cookie: \\\"` was unexpected\",\"path\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\reqs.c\",\"spans\":[{\"file\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\reqs.c\",\"start\":{\"line\":1128,\"col\":38,\"offset\":0},\"end\":{\"line\":1128,\"col\":52,\"offset\":14}},{\"file\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\reqs.c\",\"start\":{\"line\":1221,\"col\":61,\"offset\":0},\"end\":{\"line\":1221,\"col\":75,\"offset\":14}},{\"file\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\reqs.c\",\"start\":{\"line\":1225,\"col\":59,\"offset\":0},\"end\":{\"line\":1225,\"col\":73,\"offset\":14}},{\"file\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\reqs.c\",\"start\":{\"line\":1500,\"col\":47,\"offset\":0},\"end\":{\"line\":1500,\"col\":61,\"offset\":14}},{\"file\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\reqs.c\",\"start\":{\"line\":1519,\"col\":66,\"offset\":0},\"end\":{\"line\":1519,\"col\":80,\"offset\":14}}]}",
+          "{\"code\":3,\"level\":\"warn\",\"type\":[\"PartialParsing\",[{\"path\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\utils.c\",\"start\":{\"line\":42,\"col\":28,\"offset\":0},\"end\":{\"line\":42,\"col\":35,\"offset\":7}}]],\"message\":\"Syntax error at line D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\utils.c:42:\\n `PACKAGE` was unexpected\",\"path\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\utils.c\",\"spans\":[{\"file\":\"D:\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\.vulsdetector-tmp\\\\unseen-repos\\\\tinyproxy\\\\src\\\\utils.c\",\"start\":{\"line\":42,\"col\":28,\"offset\":0},\"end\":{\"line\":42,\"col\":35,\"offset\":7}}]}"
+        ],
+        "cppcheck": []
+      },
+      "parseRecovery": {
+        "unparsed": [],
+        "recovered": []
+      },
+      "findingCounts": {
+        "semgrep": 83,
+        "cppcheck": 9
+      },
+      "evidenceOutcomes": {
+        "unresolved": 85,
+        "bounded-safety-evidenced": 6,
+        "violation-supported": 1
+      },
+      "propertyPacks": {
+        "extent-range": 71,
+        "unsupported": 7,
+        "format-provenance": 1,
+        "allocation-arithmetic": 4,
+        "null-dereference": 8,
+        "format-argument-type": 1
+      },
+      "findings": [
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-787-memset-overflow",
+          "cwe": "CWE-787",
+          "file": "src/acl.c",
+          "startLine": 84,
+          "endLine": 84,
+          "message": "CWE-787: memset() count is not bounded by sizeof(destination) --- out-of-bounds write.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "insert_acl",
+          "rootBuffer": "acl",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "'acl' has 5 declarations in the indexed workspace that disagree about extent or pointer depth"
+          ],
+          "evidenceSha256": "186194c6417919ff744f706e4df3fc01630c005e11aa8715dd7a9a21b0f207df",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-787-memset-overflow",
+          "cwe": "CWE-787",
+          "file": "src/acl.c",
+          "startLine": 120,
+          "endLine": 120,
+          "message": "CWE-787: memset() count is not bounded by sizeof(destination) --- out-of-bounds write.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "acl_string_processing",
+          "rootBuffer": "hints",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "no array extent on the declaration of 'hints'"
+          ],
+          "evidenceSha256": "76c47b2ec7d4484073da1ce31737152e872f115cb09f8b875040973a292c7c7b",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-787-pointer-increment-write",
+          "cwe": "CWE-787",
+          "file": "src/base64.c",
+          "startLine": 50,
+          "endLine": 50,
+          "message": "CWE-787: Pointer-increment write can run past the destination buffer if the destination limit is not enforced.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "BASE64ENC_BYTES",
+          "rootBuffer": "d",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "decisive extent-range facts for the reported sink"
+          ],
+          "evidenceSha256": "2e2b91b613aa0aedf05accd399af7d5d1b94562e15aef2ade56944f8318f9979",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-787-pointer-increment-write",
+          "cwe": "CWE-787",
+          "file": "src/base64.c",
+          "startLine": 51,
+          "endLine": 51,
+          "message": "CWE-787: Pointer-increment write can run past the destination buffer if the destination limit is not enforced.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "BASE64ENC_BYTES",
+          "rootBuffer": "d",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "decisive extent-range facts for the reported sink"
+          ],
+          "evidenceSha256": "bf835e825cf70dd1d00530c24a593198826f956840aa284b3932cf95809cb147",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-787-pointer-increment-write",
+          "cwe": "CWE-787",
+          "file": "src/base64.c",
+          "startLine": 52,
+          "endLine": 52,
+          "message": "CWE-787: Pointer-increment write can run past the destination buffer if the destination limit is not enforced.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "BASE64ENC_BYTES",
+          "rootBuffer": "d",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "decisive extent-range facts for the reported sink"
+          ],
+          "evidenceSha256": "b857e30f49a58c66a7ceb7a001213461126209fed785e17593ad637a2bb2c1cc",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-787-pointer-increment-write",
+          "cwe": "CWE-787",
+          "file": "src/base64.c",
+          "startLine": 53,
+          "endLine": 53,
+          "message": "CWE-787: Pointer-increment write can run past the destination buffer if the destination limit is not enforced.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "BASE64ENC_BYTES",
+          "rootBuffer": "d",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "decisive extent-range facts for the reported sink"
+          ],
+          "evidenceSha256": "846250d90daa443fb7ea4c7c1cad03788b9b035615b6a4a7cb72db8421e468e1",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "file": "src/buffer.c",
+          "startLine": 76,
+          "endLine": 76,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "makenewline",
+          "rootBuffer": "newline",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "'bufline_s.string' is a pointer, so it has no intrinsic capacity"
+          ],
+          "evidenceSha256": "75aeb86d394fab0aab5e3a53c0e0127682f15150ea87161b2eef83e74bae2ca5",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "file": "src/buffer.c",
+          "startLine": 76,
+          "endLine": 76,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "makenewline",
+          "rootBuffer": "newline",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "'bufline_s.string' is a pointer, so it has no intrinsic capacity"
+          ],
+          "evidenceSha256": "70e66597b75d15d4e871ba8ccc229e63be825f8b46f193c3fc49f4e23e41f058",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "file": "src/child.c",
+          "startLine": 203,
+          "endLine": 203,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.\n",
+          "priorityTier": "likely",
+          "priorityScore": 0.6524,
+          "functionName": "child_main_loop",
+          "rootBuffer": "child",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "no array extent on the declaration of 'client.addr'",
+            "a concrete counterexample or proven capacity/extent contradiction",
+            "structured control-flow coverage up to the sink (preprocessor-controlled path)",
+            "structured control-flow coverage up to the sink (non-structured control flow)"
+          ],
+          "evidenceSha256": "bcce3fc576ed85b86f3be02a0409b16f365540de9a3732ed1d9c65c7638bedce",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "file": "src/child.c",
+          "startLine": 203,
+          "endLine": 203,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.\n",
+          "priorityTier": "likely",
+          "priorityScore": 0.6524,
+          "functionName": "child_main_loop",
+          "rootBuffer": "child",
+          "evidenceOutcome": "bounded-safety-evidenced",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "memcpy reads sizeof(cliaddr_storage) bytes, which is cliaddr_storage itself, so the read cannot pass the end of the source.",
+          "missingEvidence": [],
+          "evidenceSha256": "e94799f3c9ca829834a9819655946c203cdfea1ecdc0266c33af408a84be8fbe",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-22-fopen-non-literal-path",
+          "cwe": "CWE-22",
+          "file": "src/conf.c",
+          "startLine": 451,
+          "endLine": 451,
+          "message": "CWE-22: fopen() called with non-literal path. If path contains user input, validate against base directory and reject \"../\" sequences.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "load_config_file",
+          "rootBuffer": "config_file",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, null-dereference, format, or format-argument property pack"
+          ],
+          "evidenceSha256": "34cfd49ba55efb18a1888d1993410de4c1ff86310f6f6e03ddacdb458ee969c2",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-134-printf-non-literal-format",
+          "cwe": "CWE-134",
+          "file": "src/conf.c",
+          "startLine": 510,
+          "endLine": 511,
+          "message": "CWE-134: Non-literal format string in printf-family function --- use printf(\"%s\", input) for arbitrary strings.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "reload_config_file",
+          "rootBuffer": "stderr",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "format-provenance",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "'PACKAGE' is not a macro that expands to a string literal",
+            "decisive format-provenance facts for the reported sink",
+            "structured control-flow coverage up to the sink (non-structured control flow)"
+          ],
+          "evidenceSha256": "dbe81fb69acfbacace3acb99a5101e39ec4febcbe2ebe19a7b33e03952596ee0",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "file": "src/conf.c",
+          "startLine": 552,
+          "endLine": 552,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "get_string_arg",
+          "rootBuffer": "p",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "'p' is a pointer, so it has no intrinsic capacity"
+          ],
+          "evidenceSha256": "062f53b38dd18539af625b3463e891809e67b6809278ebaf7747ef125deb274e",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "file": "src/conf.c",
+          "startLine": 552,
+          "endLine": 552,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "get_string_arg",
+          "rootBuffer": "p",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "'p' is a pointer, so it has no intrinsic capacity"
+          ],
+          "evidenceSha256": "14fb342de2fa3ace0c8e29e5306b2c40f7423a805548d08b2d505ce971de69be",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-22-fopen-non-literal-path",
+          "cwe": "CWE-22",
+          "file": "src/filter.c",
+          "startLine": 65,
+          "endLine": 65,
+          "message": "CWE-22: fopen() called with non-literal path. If path contains user input, validate against base directory and reject \"../\" sequences.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "filter_init",
+          "rootBuffer": "fd",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, null-dereference, format, or format-argument property pack"
+          ],
+          "evidenceSha256": "11738366b5d06fd438557f4b7673e1b8eb237bda7e33c5cb24d4bc5dbd9c0f14",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "file": "src/heap.c",
+          "startLine": 91,
+          "endLine": 91,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "debugging_strdup",
+          "rootBuffer": "ptr",
+          "evidenceOutcome": "bounded-safety-evidenced",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "The write and the allocation are both len, so the write fits by construction.",
+          "missingEvidence": [],
+          "evidenceSha256": "ff1c553330c978af85202c5b842a46685ff1aa9e659e1ccddce29e9393e3aa8f",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "file": "src/heap.c",
+          "startLine": 91,
+          "endLine": 91,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "debugging_strdup",
+          "rootBuffer": "ptr",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "the allocation size 'len' does not fold to a constant"
+          ],
+          "evidenceSha256": "d046357ee1156d599aee7256c3734604c34119f510a3ad91adb33d7fa1c24c71",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-191-length-subtraction-as-size",
+          "cwe": "CWE-191",
+          "file": "src/hostspec.c",
+          "startLine": 10,
+          "endLine": 10,
+          "message": "CWE-191: Subtraction result used as size/length --- if subtrahend > minuend, unsigned underflow yields huge value passed to memory operation.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "dotted_mask",
+          "rootBuffer": "array",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "allocation-arithmetic",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "'IPV6_LEN' is not a literal",
+            "decisive allocation-arithmetic facts for the reported sink"
+          ],
+          "evidenceSha256": "5ec2240f659ed6528d0ce2d03ceae40072473f3476a68aa81935accf0b461bcc",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-787-memset-overflow",
+          "cwe": "CWE-787",
+          "file": "src/hostspec.c",
+          "startLine": 10,
+          "endLine": 10,
+          "message": "CWE-787: memset() count is not bounded by sizeof(destination) --- out-of-bounds write.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "dotted_mask",
+          "rootBuffer": "array",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "none of the 1 call sites of 'dotted_mask' pass an argument of known capacity"
+          ],
+          "evidenceSha256": "ce3e78d328d17db16e10b68cdb501e21fa2a72870a143c4b76568eb82a8907e1",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "file": "src/hostspec.c",
+          "startLine": 11,
+          "endLine": 11,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "dotted_mask",
+          "rootBuffer": "array",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "no array extent on the declaration of 'array'"
+          ],
+          "condition": {
+            "premise": "'IPV6_LEN-4' plus 4 bytes stays within the extent of 'array'",
+            "ifTrue": "bounded-safety-evidenced",
+            "observed": "the write starts at 'array' displaced by 'IPV6_LEN-4'; the extent of 'array' is not established here"
+          },
+          "evidenceSha256": "bc64baded1c066429e736d35530af563a5f88fb520f58073a687a8b2493e28db",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "file": "src/hostspec.c",
+          "startLine": 11,
+          "endLine": 11,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "dotted_mask",
+          "rootBuffer": "array",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "no array extent on the declaration of 'array'"
+          ],
+          "condition": {
+            "premise": "'IPV6_LEN-4' plus 4 bytes stays within the extent of 'array'",
+            "ifTrue": "bounded-safety-evidenced",
+            "observed": "the write starts at 'array' displaced by 'IPV6_LEN-4'; the extent of 'array' is not established here"
+          },
+          "evidenceSha256": "72960d975f01787c95ba55a3b932156e39e266fea751fddca3276b67825b51c8",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-787-pointer-increment-write",
+          "cwe": "CWE-787",
+          "file": "src/hostspec.c",
+          "startLine": 84,
+          "endLine": 84,
+          "message": "CWE-787: Pointer-increment write can run past the destination buffer if the destination limit is not enforced.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "error",
+          "rootBuffer": "mask",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "decisive extent-range facts for the reported sink"
+          ],
+          "evidenceSha256": "902cd00a72715b55e926bee31946a5636e1e2d7fad0b274be56395aa27b0bc58",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "file": "src/hostspec.c",
+          "startLine": 91,
+          "endLine": 91,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "error",
+          "rootBuffer": "h",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "the length argument of memcpy is not a constant — 'IPV6_LEN' is not a literal"
+          ],
+          "condition": {
+            "premise": "a write of more than 16 bytes reaches 'h->address.ip.network'",
+            "ifTrue": "violation-supported",
+            "observed": "'h->address.ip.network' holds 16 bytes (D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\unseen-repos\\tinyproxy\\src\\hostspec.c:91)"
+          },
+          "evidenceSha256": "9335d322b111ad21d8414d9362947539ec847d880068fe555f77153bae5591a7",
+          "resolvedCapacityCount": 1
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "file": "src/hostspec.c",
+          "startLine": 91,
+          "endLine": 91,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "error",
+          "rootBuffer": "h",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "the reported claim is about reading past the end of 'ip_dst', which the destination's capacity does not establish",
+            "the length argument of memcpy is not a constant — 'IPV6_LEN' is not a literal"
+          ],
+          "condition": {
+            "premise": "a write of more than 16 bytes reaches 'ip_dst'",
+            "ifTrue": "violation-supported",
+            "observed": "'ip_dst' holds 16 bytes (D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\unseen-repos\\tinyproxy\\src\\hostspec.c:91)"
+          },
+          "evidenceSha256": "607040a215805b2a5c0b609cf4a492caee45abf8ed6c8bed17c9f372b721e7b9",
+          "resolvedCapacityCount": 1
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-787-memset-overflow",
+          "cwe": "CWE-787",
+          "file": "src/hostspec.c",
+          "startLine": 92,
+          "endLine": 92,
+          "message": "CWE-787: memset() count is not bounded by sizeof(destination) --- out-of-bounds write.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "error",
+          "rootBuffer": "",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "the length argument of memset is not a constant — 'IPV6_LEN' is not a literal"
+          ],
+          "condition": {
+            "premise": "a write of more than 16 bytes reaches 'h->address.ip.mask'",
+            "ifTrue": "violation-supported",
+            "observed": "'h->address.ip.mask' holds 16 bytes (D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\unseen-repos\\tinyproxy\\src\\hostspec.c:92)"
+          },
+          "evidenceSha256": "5ff40883c3485bc8fc22a1f1b5a7049e587a230eb405cd4c78d0467dbd153192",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-476-calloc-no-null-check",
+          "cwe": "CWE-476",
+          "file": "src/hsearch.c",
+          "startLine": 127,
+          "endLine": 132,
+          "message": "CWE-476: calloc() result dereferenced without NULL check.\n",
+          "priorityTier": "likely",
+          "priorityScore": 0.7489999999999999,
+          "functionName": "htab_create",
+          "rootBuffer": "",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "null-dereference",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "'r' is reassigned between allocation and dereference",
+            "decisive null-dereference facts for the reported sink"
+          ],
+          "evidenceSha256": "4b90dddbe457895eb1a2303bc68fb69a4d0621d9aa5fa1fa633ff2c04568d9ef",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "file": "src/html-error.c",
+          "startLine": 104,
+          "endLine": 104,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "varsubst_sendline",
+          "rootBuffer": "varname",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "the length argument of memcpy is not a constant — 'l' is not a literal"
+          ],
+          "condition": {
+            "premise": "a write of more than 33 bytes reaches 'varname'",
+            "ifTrue": "violation-supported",
+            "observed": "'varname' holds 33 bytes (D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\unseen-repos\\tinyproxy\\src\\html-error.c:104)"
+          },
+          "evidenceSha256": "bacc56699eba4456bd808ef2a1a186502a66ede32bcd230f1fa359fca9481537",
+          "resolvedCapacityCount": 1
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "file": "src/html-error.c",
+          "startLine": 104,
+          "endLine": 104,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "varsubst_sendline",
+          "rootBuffer": "varname",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "the reported claim is about reading past the end of 'p+1', which the destination's capacity does not establish",
+            "the length argument of memcpy is not a constant — 'l' is not a literal"
+          ],
+          "condition": {
+            "premise": "a write of more than 33 bytes reaches 'p+1'",
+            "ifTrue": "violation-supported",
+            "observed": "'p+1' holds 33 bytes (D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\unseen-repos\\tinyproxy\\src\\html-error.c:104)"
+          },
+          "evidenceSha256": "c483383c57b7f10f16330e034410e67409584f652ab4cbbf7e631357b5453ec2",
+          "resolvedCapacityCount": 1
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-191-length-subtraction-as-size",
+          "cwe": "CWE-191",
+          "file": "src/html-error.c",
+          "startLine": 104,
+          "endLine": 104,
+          "message": "CWE-191: Subtraction result used as size/length --- if subtrahend > minuend, unsigned underflow yields huge value passed to memory operation.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "varsubst_sendline",
+          "rootBuffer": "varname",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "allocation-arithmetic",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "'l' is not a literal",
+            "decisive allocation-arithmetic facts for the reported sink"
+          ],
+          "evidenceSha256": "22ff94dba4962b3a8eaafa171fddbd749a7e7528a8f15658a51daa4b87c9a9bd",
+          "resolvedCapacityCount": 1
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-22-fopen-non-literal-path",
+          "cwe": "CWE-22",
+          "file": "src/html-error.c",
+          "startLine": 192,
+          "endLine": 192,
+          "message": "CWE-22: fopen() called with non-literal path. If path contains user input, validate against base directory and reject \"../\" sequences.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "send_http_error_message",
+          "rootBuffer": "",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, null-dereference, format, or format-argument property pack"
+          ],
+          "evidenceSha256": "4106df7cad4a002a3e62aecd792f9ce35fb10b877a54e468cea6f66abc68f4fc",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-119-sprintf-unsafe",
+          "cwe": "CWE-119",
+          "file": "src/log.c",
+          "startLine": 157,
+          "endLine": 157,
+          "message": "CWE-119: sprintf() writes without bounds. Use snprintf() with explicit size limit.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "log_message",
+          "rootBuffer": "entry_buffer",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "'entry_buffer' is a pointer, so it has no intrinsic capacity",
+            "structured control-flow coverage up to the sink (preprocessor-controlled path)",
+            "structured control-flow coverage up to the sink (non-structured control flow)"
+          ],
+          "evidenceSha256": "b75407d746b9106f034e7f36c7f55dd5f2edc02fbca848816877a2800dc70b3d",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-119-sprintf-unsafe",
+          "cwe": "CWE-119",
+          "file": "src/loop.c",
+          "startLine": 31,
+          "endLine": 31,
+          "message": "CWE-119: sprintf() writes without bounds. Use snprintf() with explicit size limit.\n",
+          "priorityTier": "likely",
+          "priorityScore": 0.7363999999999999,
+          "functionName": "su_to_str",
+          "rootBuffer": "portb",
+          "evidenceOutcome": "bounded-safety-evidenced",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "A maximum write of 12 bytes fits within the resolved capacity 32.",
+          "missingEvidence": [],
+          "evidenceSha256": "8656b4922562ffa5bf86f3aa19a5d74eb539441a9b247142a2e4d99a66636553",
+          "resolvedCapacityCount": 1
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-120-strcat-unsafe",
+          "cwe": "CWE-120",
+          "file": "src/loop.c",
+          "startLine": 33,
+          "endLine": 33,
+          "message": "CWE-120: Unsafe use of strcat() --- no bounds checking. Use strncat() or std::string append.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "su_to_str",
+          "rootBuffer": "buf",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "no call site of 'su_to_str' in the indexed workspace supplies 'buf'"
+          ],
+          "evidenceSha256": "18617d0ec585d1b97b7cebb5c51d6c4b6d275925d5bfcf3affcdd6be442ab9b1",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "file": "src/network.c",
+          "startLine": 228,
+          "endLine": 229,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.39999999999999997,
+          "functionName": "readline",
+          "rootBuffer": "whole_buffer",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "'whole_buffer' is a pointer, so it has no intrinsic capacity",
+            "structured control-flow coverage up to the sink (non-structured control flow)"
+          ],
+          "evidenceSha256": "f38918243f3603069a1bf0e3f0e3377674e5a3ce373c80e6c8116940d09dd3cc",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "file": "src/network.c",
+          "startLine": 228,
+          "endLine": 229,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.39999999999999997,
+          "functionName": "readline",
+          "rootBuffer": "whole_buffer",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "'whole_buffer' is a pointer, so it has no intrinsic capacity",
+            "structured control-flow coverage up to the sink (non-structured control flow)"
+          ],
+          "evidenceSha256": "ec38a94d653eb2418168c6b8bfbcd83432174b7d4c836769d0401e1c26350d20",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-787-pointer-increment-write",
+          "cwe": "CWE-787",
+          "file": "src/reqs.c",
+          "startLine": 165,
+          "endLine": 165,
+          "message": "CWE-787: Pointer-increment write can run past the destination buffer if the destination limit is not enforced.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.39999999999999997,
+          "functionName": "strip_username_password",
+          "rootBuffer": "host",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "decisive extent-range facts for the reported sink"
+          ],
+          "evidenceSha256": "a0b0893a9687b8bcfe3870a02318551637635d360602b0d69ba440d86323ed61",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-787-pointer-increment-write",
+          "cwe": "CWE-787",
+          "file": "src/reqs.c",
+          "startLine": 188,
+          "endLine": 188,
+          "message": "CWE-787: Pointer-increment write can run past the destination buffer if the destination limit is not enforced.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "strip_return_port",
+          "rootBuffer": "ptr1",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "decisive extent-range facts for the reported sink"
+          ],
+          "evidenceSha256": "1ac7259557ff73410e5b335cd914716f263b97aed69d4b6a58b1ae5fac809ba4",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "file": "src/reqs.c",
+          "startLine": 213,
+          "endLine": 213,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.39999999999999997,
+          "functionName": "extract_url",
+          "rootBuffer": "request",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "'request_s.host' is a pointer, so it has no intrinsic capacity"
+          ],
+          "evidenceSha256": "20468aebab4846eadb4ccb54307a40a46f21796b07ee9753b2318205c7389791",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "file": "src/reqs.c",
+          "startLine": 213,
+          "endLine": 213,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.39999999999999997,
+          "functionName": "extract_url",
+          "rootBuffer": "request",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "'request_s.host' is a pointer, so it has no intrinsic capacity"
+          ],
+          "evidenceSha256": "32a9e85559de4d310fcc224caa4625d9e2644934e30ee331f7911dcf33f450d0",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-125-memmove-unbounded",
+          "cwe": "CWE-125",
+          "file": "src/reqs.c",
+          "startLine": 234,
+          "endLine": 235,
+          "message": "CWE-125 / CWE-787: memmove() length not bounded by buffer size --- potential OOB read or write.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.39999999999999997,
+          "functionName": "extract_url",
+          "rootBuffer": "request",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "'request_s.host' is a pointer, so it has no intrinsic capacity",
+            "structured control-flow coverage up to the sink (non-structured control flow)"
+          ],
+          "evidenceSha256": "5ed73dacc843125ca5abe78076244c62a79722cb57c60b24b292aae1d518be89",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-191-length-subtraction-as-size",
+          "cwe": "CWE-191",
+          "file": "src/reqs.c",
+          "startLine": 234,
+          "endLine": 235,
+          "message": "CWE-191: Subtraction result used as size/length --- if subtrahend > minuend, unsigned underflow yields huge value passed to memory operation.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.39999999999999997,
+          "functionName": "extract_url",
+          "rootBuffer": "request",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "allocation-arithmetic",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "'strlen' is not a literal",
+            "decisive allocation-arithmetic facts for the reported sink",
+            "structured control-flow coverage up to the sink (non-structured control flow)"
+          ],
+          "evidenceSha256": "89a5945bb75ad0cccaa53d4b43760fbeaffbddb5e29cf530bb57acc6ec5f6438",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-787-pointer-increment-write",
+          "cwe": "CWE-787",
+          "file": "src/reqs.c",
+          "startLine": 657,
+          "endLine": 657,
+          "message": "CWE-787: Pointer-increment write can run past the destination buffer if the destination limit is not enforced.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "add_header_to_connection",
+          "rootBuffer": "sep",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "decisive extent-range facts for the reported sink"
+          ],
+          "evidenceSha256": "fa8570fd57511453266b641727dc70017edab01cd5d360c77331ef4ec0321472",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "file": "src/reqs.c",
+          "startLine": 749,
+          "endLine": 749,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "get_all_headers",
+          "rootBuffer": "header",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "'header' is a pointer, so it has no intrinsic capacity"
+          ],
+          "condition": {
+            "premise": "'len' plus the bytes it writes stays within the extent of 'header'",
+            "ifTrue": "bounded-safety-evidenced",
+            "observed": "the write starts at 'header' displaced by 'len'; the extent of 'header' is not established here"
+          },
+          "evidenceSha256": "b8717d1a7ffb72b2e3dce084f2b08b0605405e9c48624323f20890f603601332",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "file": "src/reqs.c",
+          "startLine": 749,
+          "endLine": 749,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "get_all_headers",
+          "rootBuffer": "header",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "'header' is a pointer, so it has no intrinsic capacity"
+          ],
+          "condition": {
+            "premise": "'len' plus the bytes it writes stays within the extent of 'header'",
+            "ifTrue": "bounded-safety-evidenced",
+            "observed": "the write starts at 'header' displaced by 'len'; the extent of 'header' is not established here"
+          },
+          "evidenceSha256": "ec268e57b71ebffcb44b6ffd5eba7b6635691f2a93af5607eb924fe2c5fc59f0",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-787-pointer-increment-write",
+          "cwe": "CWE-787",
+          "file": "src/reqs.c",
+          "startLine": 795,
+          "endLine": 795,
+          "message": "CWE-787: Pointer-increment write can run past the destination buffer if the destination limit is not enforced.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "remove_connection_headers",
+          "rootBuffer": "ptr",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "decisive extent-range facts for the reported sink"
+          ],
+          "evidenceSha256": "4208ff59cb0b105d0ab3aaf9b0d9b7df8ed99c981f9dd49b06766ee85a016153",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "file": "src/reqs.c",
+          "startLine": 1304,
+          "endLine": 1304,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.39999999999999997,
+          "functionName": "connect_to_upstream_proxy",
+          "rootBuffer": "buff",
+          "evidenceOutcome": "bounded-safety-evidenced",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "A exact write of 2 bytes fits within the resolved capacity 510.",
+          "missingEvidence": [],
+          "evidenceSha256": "f858a1258d3982535c0378cf9f634cb92dc0ce3cb83933cf65e60c06fb573595",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "file": "src/reqs.c",
+          "startLine": 1304,
+          "endLine": 1304,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.39999999999999997,
+          "functionName": "connect_to_upstream_proxy",
+          "rootBuffer": "buff",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "the reported claim is about reading past the end of '&port', which the destination's capacity does not establish",
+            "a concrete write length for the reported sink"
+          ],
+          "condition": {
+            "premise": "a write of more than 510 bytes reaches '&port'",
+            "ifTrue": "violation-supported",
+            "observed": "'&port' holds 510 bytes (D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\unseen-repos\\tinyproxy\\src\\reqs.c:1304)"
+          },
+          "evidenceSha256": "968044aa83895036abf8748b6d89e4e1d7a8f36baa146547262d6ad6bfc9819a",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "file": "src/reqs.c",
+          "startLine": 1305,
+          "endLine": 1306,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.39999999999999997,
+          "functionName": "connect_to_upstream_proxy",
+          "rootBuffer": "buff",
+          "evidenceOutcome": "bounded-safety-evidenced",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "A exact write of 5 bytes fits within the resolved capacity 508.",
+          "missingEvidence": [],
+          "evidenceSha256": "b0210d7c2992b4e8162a814a2f78488ac094557ec99cca6f4d7c05f609a384ec",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "file": "src/reqs.c",
+          "startLine": 1305,
+          "endLine": 1306,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.39999999999999997,
+          "functionName": "connect_to_upstream_proxy",
+          "rootBuffer": "buff",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "the reported claim is about reading past the end of '\"\\0\\0\\0\\1\" /* socks4a fake ip */\n\t\t\t\t \"\\0\" /* user */', which the destination's capacity does not establish",
+            "a concrete write length for the reported sink"
+          ],
+          "condition": {
+            "premise": "a write of more than 508 bytes reaches '\"\\0\\0\\0\\1\" /* socks4a fake ip */\n\t\t\t\t \"\\0\" /* user */'",
+            "ifTrue": "violation-supported",
+            "observed": "'\"\\0\\0\\0\\1\" /* socks4a fake ip */\n\t\t\t\t \"\\0\" /* user */' holds 508 bytes (D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\unseen-repos\\tinyproxy\\src\\reqs.c:1305)"
+          },
+          "evidenceSha256": "e8378253f1c754586a3e2ee4453b0eef97f0351da8120d63178ef9c756079aee",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "file": "src/reqs.c",
+          "startLine": 1310,
+          "endLine": 1310,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.39999999999999997,
+          "functionName": "connect_to_upstream_proxy",
+          "rootBuffer": "buff",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "the length argument of memcpy is not a constant — 'len' is not a literal"
+          ],
+          "condition": {
+            "premise": "a write of more than 503 bytes reaches '&buff[9]'",
+            "ifTrue": "violation-supported",
+            "observed": "'&buff[9]' holds 503 bytes (D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\unseen-repos\\tinyproxy\\src\\reqs.c:1310)"
+          },
+          "evidenceSha256": "928750558c5100a27df9a11df41497caee6dc3b922748643177e585e63808fa4",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "file": "src/reqs.c",
+          "startLine": 1310,
+          "endLine": 1310,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.39999999999999997,
+          "functionName": "connect_to_upstream_proxy",
+          "rootBuffer": "buff",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "the reported claim is about reading past the end of 'request->host', which the destination's capacity does not establish",
+            "the length argument of memcpy is not a constant — 'len' is not a literal"
+          ],
+          "condition": {
+            "premise": "a write of more than 503 bytes reaches 'request->host'",
+            "ifTrue": "violation-supported",
+            "observed": "'request->host' holds 503 bytes (D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\unseen-repos\\tinyproxy\\src\\reqs.c:1310)"
+          },
+          "evidenceSha256": "e5f712f7ef164ba79f655a78ad306750dda7d10318cb4785c8818e491f57ac0b",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-787-pointer-increment-write",
+          "cwe": "CWE-787",
+          "file": "src/reqs.c",
+          "startLine": 1339,
+          "endLine": 1339,
+          "message": "CWE-787: Pointer-increment write can run past the destination buffer if the destination limit is not enforced.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.39999999999999997,
+          "functionName": "connect_to_upstream_proxy",
+          "rootBuffer": "cur",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "decisive extent-range facts for the reported sink"
+          ],
+          "evidenceSha256": "cdf7d93b739efa938446bd11f694b097db7e575a7a69e7613586693b662d8eaf",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-787-pointer-increment-write",
+          "cwe": "CWE-787",
+          "file": "src/reqs.c",
+          "startLine": 1341,
+          "endLine": 1341,
+          "message": "CWE-787: Pointer-increment write can run past the destination buffer if the destination limit is not enforced.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "connect_to_upstream_proxy",
+          "rootBuffer": "cur",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "decisive extent-range facts for the reported sink"
+          ],
+          "evidenceSha256": "dd2134e33e46fad4a7f9dc92ce5a9169134106f6b651c9348a54c0de7feffe29",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "file": "src/reqs.c",
+          "startLine": 1342,
+          "endLine": 1342,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.39999999999999997,
+          "functionName": "connect_to_upstream_proxy",
+          "rootBuffer": "cur",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "'cur' is a pointer, so it has no intrinsic capacity"
+          ],
+          "evidenceSha256": "4e793deb289def88e433b6a1892ec4f1c9d102261ded20539b5f59de90817b02",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "file": "src/reqs.c",
+          "startLine": 1342,
+          "endLine": 1342,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.39999999999999997,
+          "functionName": "connect_to_upstream_proxy",
+          "rootBuffer": "cur",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "'cur' is a pointer, so it has no intrinsic capacity"
+          ],
+          "evidenceSha256": "77e848e7aa7628538da595432d767fbfa3e79ea64af31cbeb92634bdca10f880",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-787-pointer-increment-write",
+          "cwe": "CWE-787",
+          "file": "src/reqs.c",
+          "startLine": 1345,
+          "endLine": 1345,
+          "message": "CWE-787: Pointer-increment write can run past the destination buffer if the destination limit is not enforced.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "connect_to_upstream_proxy",
+          "rootBuffer": "cur",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "decisive extent-range facts for the reported sink"
+          ],
+          "evidenceSha256": "e01724c6ecc6a6989d19daa6292da24b0e9e06bbeb1ac0b741ad7ab645d44e45",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "file": "src/reqs.c",
+          "startLine": 1346,
+          "endLine": 1346,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.39999999999999997,
+          "functionName": "connect_to_upstream_proxy",
+          "rootBuffer": "cur",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "'cur' is a pointer, so it has no intrinsic capacity"
+          ],
+          "evidenceSha256": "ea62b502bad3efd282425cd3bac336836a43f91b8f4e8de81076b1393b5499e2",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "file": "src/reqs.c",
+          "startLine": 1346,
+          "endLine": 1346,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.39999999999999997,
+          "functionName": "connect_to_upstream_proxy",
+          "rootBuffer": "cur",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "'cur' is a pointer, so it has no intrinsic capacity"
+          ],
+          "evidenceSha256": "3926410c02d8ca23b3657659e6eafb92fa723640bd824bbdd1a2bfb33285178c",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "file": "src/reqs.c",
+          "startLine": 1367,
+          "endLine": 1367,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.39999999999999997,
+          "functionName": "connect_to_upstream_proxy",
+          "rootBuffer": "buff",
+          "evidenceOutcome": "bounded-safety-evidenced",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "A maximum write of 255 bytes fits within the resolved capacity 507.",
+          "missingEvidence": [],
+          "evidenceSha256": "4c3e137b3c72f914a882ca5302dbc632cd6f4fb669de8501857cd4db9ab7638f",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "file": "src/reqs.c",
+          "startLine": 1367,
+          "endLine": 1367,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.39999999999999997,
+          "functionName": "connect_to_upstream_proxy",
+          "rootBuffer": "buff",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "the reported claim is about reading past the end of 'request->host', which the destination's capacity does not establish",
+            "a concrete write length for the reported sink"
+          ],
+          "condition": {
+            "premise": "a write of more than 507 bytes reaches 'request->host'",
+            "ifTrue": "violation-supported",
+            "observed": "'request->host' holds 507 bytes (D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\unseen-repos\\tinyproxy\\src\\reqs.c:1367)"
+          },
+          "evidenceSha256": "9d5da84f3c2143551911e120dfabcf5f27e25e8fe43901f0ca6ad4aa69a40e9e",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "file": "src/reqs.c",
+          "startLine": 1369,
+          "endLine": 1369,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.39999999999999997,
+          "functionName": "connect_to_upstream_proxy",
+          "rootBuffer": "buff",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "the destination is 'buff' displaced by '5+len', which this analysis cannot bound"
+          ],
+          "condition": {
+            "premise": "'5+len' plus 2 bytes stays within 512",
+            "ifTrue": "bounded-safety-evidenced",
+            "observed": "the write starts at 'buff' displaced by '5+len', and 'buff' has capacity 512 (src/reqs.c:1285)"
+          },
+          "evidenceSha256": "e6adc3f16d22f43db4d5ad47a80114e020eea8cd45f1dbbf914f96355bc4a0a9",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "file": "src/reqs.c",
+          "startLine": 1369,
+          "endLine": 1369,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.39999999999999997,
+          "functionName": "connect_to_upstream_proxy",
+          "rootBuffer": "buff",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "the destination is 'buff' displaced by '5+len', which this analysis cannot bound"
+          ],
+          "condition": {
+            "premise": "'5+len' plus 2 bytes stays within 512",
+            "ifTrue": "bounded-safety-evidenced",
+            "observed": "the write starts at 'buff' displaced by '5+len', and 'buff' has capacity 512 (src/reqs.c:1285)"
+          },
+          "evidenceSha256": "396148799e6ba0e23ab088a7960a28e858bdfe531551ee2925108344fd33685a",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "file": "src/reverse-proxy.c",
+          "startLine": 75,
+          "endLine": 75,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "reversepath_add",
+          "rootBuffer": "reverse",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "'reversepath.path' is a pointer, so it has no intrinsic capacity"
+          ],
+          "evidenceSha256": "6c349c25768320ae732cea5149215bbbd465c108c14b545be03748b7df1d039a",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "file": "src/reverse-proxy.c",
+          "startLine": 75,
+          "endLine": 75,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "reversepath_add",
+          "rootBuffer": "reverse",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "'reversepath.path' is a pointer, so it has no intrinsic capacity"
+          ],
+          "evidenceSha256": "0631ace0331dca4d3eef49fc0b701b16c0345f7a8e05b825deb62d6afec16692",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-119-sprintf-unsafe",
+          "cwe": "CWE-119",
+          "file": "src/reverse-proxy.c",
+          "startLine": 153,
+          "endLine": 153,
+          "message": "CWE-119: sprintf() writes without bounds. Use snprintf() with explicit size limit.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.39999999999999997,
+          "functionName": "reverse_rewrite_url",
+          "rootBuffer": "rewrite_url",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "'rewrite_url' is a pointer, so it has no intrinsic capacity"
+          ],
+          "evidenceSha256": "7e9c9cad3c5eefcc3ffc41ca34a78f1523ecc0d3b0925d0899db39cb4206c3fc",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-120-strcpy-unsafe",
+          "cwe": "CWE-120",
+          "file": "src/reverse-proxy.c",
+          "startLine": 171,
+          "endLine": 171,
+          "message": "CWE-120: Unsafe use of strcpy() --- no bounds checking. Use strncpy(), strlcpy(), or std::string instead.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.39999999999999997,
+          "functionName": "reverse_rewrite_url",
+          "rootBuffer": "rewrite_url",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "'rewrite_url' is a pointer, so it has no intrinsic capacity"
+          ],
+          "evidenceSha256": "5ff13a6c7e585bbe049a31769adb6ef1ca922a170c94143a847ce2f0cf21e1a8",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-120-strcat-unsafe",
+          "cwe": "CWE-120",
+          "file": "src/reverse-proxy.c",
+          "startLine": 172,
+          "endLine": 172,
+          "message": "CWE-120: Unsafe use of strcat() --- no bounds checking. Use strncat() or std::string append.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.39999999999999997,
+          "functionName": "reverse_rewrite_url",
+          "rootBuffer": "rewrite_url",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "'rewrite_url' is a pointer, so it has no intrinsic capacity"
+          ],
+          "evidenceSha256": "7bbfe5d9c93044f4ea9335fa4209424b812045739e0c450596b71a81dd65915b",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "file": "src/sblist.c",
+          "startLine": 54,
+          "endLine": 54,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "sblist_set",
+          "rootBuffer": "sblist_item_from_index",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "'sblist_item_from_index' is not declared in the indexed workspace"
+          ],
+          "evidenceSha256": "05eb19985b7e0192678627fb8414afd9713409b414d48c1745155bf548925be5",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "file": "src/sblist.c",
+          "startLine": 54,
+          "endLine": 54,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "sblist_set",
+          "rootBuffer": "sblist_item_from_index",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "'sblist_item_from_index' is not declared in the indexed workspace"
+          ],
+          "evidenceSha256": "862f1c45f75c01d623527cbed0eeeda73c35ad26a99973cdd6e4d072f545e032",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.vulsdetector-separated-allocation-multiplication",
+          "cwe": "CWE-190",
+          "file": "src/sblist.c",
+          "startLine": 61,
+          "endLine": 61,
+          "message": "CWE-190: Separated multiplication used for allocation size without apparent bounds checking.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "sblist_grow_if_needed",
+          "rootBuffer": "temp",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "decisive extent-range facts for the reported sink"
+          ],
+          "evidenceSha256": "991e74f734bc2db1b3d1ca4f7da093a682e9fee272c21dfe365631b90dc04063",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-190-malloc-multiplication",
+          "cwe": "CWE-190",
+          "file": "src/sblist.c",
+          "startLine": 61,
+          "endLine": 61,
+          "message": "CWE-190: Multiplication in allocation size may overflow before being passed --- attacker can trigger undersized allocation.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "sblist_grow_if_needed",
+          "rootBuffer": "temp",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "allocation-arithmetic",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "'l' is not a literal",
+            "decisive allocation-arithmetic facts for the reported sink"
+          ],
+          "evidenceSha256": "04b7525c911dee82a564c66c7ae958eda3236211050d778fc36db709a37313c4",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-125-memmove-unbounded",
+          "cwe": "CWE-125",
+          "file": "src/sblist.c",
+          "startLine": 77,
+          "endLine": 77,
+          "message": "CWE-125 / CWE-787: memmove() length not bounded by buffer size --- potential OOB read or write.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "sblist_delete",
+          "rootBuffer": "sblist_item_from_index",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "'sblist_item_from_index' is not declared in the indexed workspace"
+          ],
+          "evidenceSha256": "6d60ea71dab5cd8ed6f61165a0ff37a0775779d47e4cd6b02a931fd388f25dba",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-787-memset-overflow",
+          "cwe": "CWE-787",
+          "file": "src/sock.c",
+          "startLine": 74,
+          "endLine": 74,
+          "message": "CWE-787: memset() count is not bounded by sizeof(destination) --- out-of-bounds write.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "bind_socket",
+          "rootBuffer": "hints",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "no array extent on the declaration of 'hints'"
+          ],
+          "evidenceSha256": "82e25db705856a437b89883dc0d3206a9e137f278b8c5a99ce3a0dcbaada1183",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-787-memset-overflow",
+          "cwe": "CWE-787",
+          "file": "src/sock.c",
+          "startLine": 148,
+          "endLine": 148,
+          "message": "CWE-787: memset() count is not bounded by sizeof(destination) --- out-of-bounds write.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "opensock",
+          "rootBuffer": "hints",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "no array extent on the declaration of 'hints'"
+          ],
+          "evidenceSha256": "89888c78afcf56884d7f3914d54bfe8b83eca099daf43959afa13928b5860ff5",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-787-memset-overflow",
+          "cwe": "CWE-787",
+          "file": "src/sock.c",
+          "startLine": 336,
+          "endLine": 336,
+          "message": "CWE-787: memset() count is not bounded by sizeof(destination) --- out-of-bounds write.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "listen_sock",
+          "rootBuffer": "hints",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "no array extent on the declaration of 'hints'"
+          ],
+          "evidenceSha256": "ad8f311c24c22e28146dd9bd9550f42f396644a88880380aee12f3beb8ac98cb",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-22-fopen-non-literal-path",
+          "cwe": "CWE-22",
+          "file": "src/stats.c",
+          "startLine": 76,
+          "endLine": 76,
+          "message": "CWE-22: fopen() called with non-literal path. If path contains user input, validate against base directory and reject \"../\" sequences.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "showstats",
+          "rootBuffer": "",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, null-dereference, format, or format-argument property pack"
+          ],
+          "evidenceSha256": "e05add8b7fdb494003d168a5bcc113fc44ad4e95a54aaeb5cefada9637995bc5",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "file": "src/text.c",
+          "startLine": 43,
+          "endLine": 43,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "strlcpy",
+          "rootBuffer": "dst",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "the length argument of memcpy is not a constant — 'len' is not a literal"
+          ],
+          "condition": {
+            "premise": "a write of more than 512 bytes reaches 'dst'",
+            "ifTrue": "violation-supported",
+            "observed": "'dst' holds 512 bytes (D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\unseen-repos\\tinyproxy\\src\\text.c:43)"
+          },
+          "evidenceSha256": "08df5e8452068de9ddfe4d62c5d08d147af653420f2d407f217042e13b87c4be",
+          "resolvedCapacityCount": 1
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "file": "src/text.c",
+          "startLine": 43,
+          "endLine": 43,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "strlcpy",
+          "rootBuffer": "dst",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "the reported claim is about reading past the end of 'src', which the destination's capacity does not establish",
+            "the length argument of memcpy is not a constant — 'len' is not a literal"
+          ],
+          "condition": {
+            "premise": "a write of more than 512 bytes reaches 'src'",
+            "ifTrue": "violation-supported",
+            "observed": "'src' holds 512 bytes (D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\unseen-repos\\tinyproxy\\src\\text.c:43)"
+          },
+          "evidenceSha256": "e4920913d4dc5166a85a9378dbe4e3b53911c588ff68c6fbd1b26807c14c6d97",
+          "resolvedCapacityCount": 1
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "file": "src/text.c",
+          "startLine": 66,
+          "endLine": 66,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "strlcat",
+          "rootBuffer": "dst",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "'dst' is a pointer, so it has no intrinsic capacity"
+          ],
+          "condition": {
+            "premise": "'len1' plus the bytes it writes stays within the extent of 'dst'",
+            "ifTrue": "bounded-safety-evidenced",
+            "observed": "the write starts at 'dst' displaced by 'len1'; the extent of 'dst' is not established here"
+          },
+          "evidenceSha256": "c9a8a923bc6d555a1e41b13453980501f5c96ac8bc0b4d040be826461056124a",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "file": "src/text.c",
+          "startLine": 66,
+          "endLine": 66,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "strlcat",
+          "rootBuffer": "dst",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "'dst' is a pointer, so it has no intrinsic capacity"
+          ],
+          "condition": {
+            "premise": "'len1' plus the bytes it writes stays within the extent of 'dst'",
+            "ifTrue": "bounded-safety-evidenced",
+            "observed": "the write starts at 'dst' displaced by 'len1'; the extent of 'dst' is not established here"
+          },
+          "evidenceSha256": "d25cb77a45957e7b9d097a2f4b240376bec88656f669f3f184e6f5459d08e1b8",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-22-open-non-literal-path",
+          "cwe": "CWE-22",
+          "file": "src/utils.c",
+          "startLine": 92,
+          "endLine": 92,
+          "message": "CWE-22: open() called with non-literal path. Validate path stays within an allowed base directory.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.39999999999999997,
+          "functionName": "create_file_safely",
+          "rootBuffer": "filename",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, null-dereference, format, or format-argument property pack"
+          ],
+          "evidenceSha256": "b4192fededd06b08ad8e12e5fbea7fb04879a632aeae3bfb836e088d5b4f73fa",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-22-open-non-literal-path",
+          "cwe": "CWE-22",
+          "file": "src/utils.c",
+          "startLine": 108,
+          "endLine": 108,
+          "message": "CWE-22: open() called with non-literal path. Validate path stays within an allowed base directory.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.39999999999999997,
+          "functionName": "create_file_safely",
+          "rootBuffer": "",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, null-dereference, format, or format-argument property pack"
+          ],
+          "evidenceSha256": "9d8ec12e58b306d17ad1667713ba6f4c4159c5e5dbdb6ce2866bce284bda7b46",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "semgrep",
+          "ruleId": "rules.cwe-22-open-non-literal-path",
+          "cwe": "CWE-22",
+          "file": "src/utils.c",
+          "startLine": 169,
+          "endLine": 169,
+          "message": "CWE-22: open() called with non-literal path. Validate path stays within an allowed base directory.\n",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.39999999999999997,
+          "functionName": "create_file_safely",
+          "rootBuffer": "filename",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "unsupported",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "a supported extent/range, allocation-arithmetic, null-dereference, format, or format-argument property pack"
+          ],
+          "evidenceSha256": "31b4458e802f8c409fa076cd6514f020eefc6dfaa602a30b040c44fa145727ef",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "nullPointerOutOfMemory",
+          "cwe": "CWE-476",
+          "file": "src/child.c",
+          "startLine": 96,
+          "endLine": 96,
+          "message": "If memory allocation fails, then there is a possible null pointer dereference: fds",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "child_main_loop",
+          "rootBuffer": "fds",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "null-dereference",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "no allocation site in the enclosing function to attribute the null check to",
+            "decisive null-dereference facts for the reported sink"
+          ],
+          "evidenceSha256": "2ef400506cbc19975ec559c8e73149a95ef8d59a855a7d125f1765c872d43dd5",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "nullPointerOutOfMemory",
+          "cwe": "CWE-476",
+          "file": "src/child.c",
+          "startLine": 97,
+          "endLine": 97,
+          "message": "If memory allocation fails, then there is a possible null pointer dereference: fds",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "child_main_loop",
+          "rootBuffer": "fds",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "null-dereference",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "no allocation site in the enclosing function to attribute the null check to",
+            "decisive null-dereference facts for the reported sink"
+          ],
+          "evidenceSha256": "0428b5e5de270a0597b710aa07ab2f29a0577c2055eab00ed0ee607bf191eb2f",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "invalidPrintfArgType_sint",
+          "cwe": "CWE-686",
+          "file": "src/conf.c",
+          "startLine": 740,
+          "endLine": 740,
+          "message": "%d in format string (no. 1) requires 'int' but the argument type is 'unsigned int'.",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "HANDLE_FUNC",
+          "rootBuffer": "",
+          "evidenceOutcome": "violation-supported",
+          "propertyPack": "format-argument-type",
+          "evidenceSummary": "%d requires a signed argument, but 'conf->port' is declared 'unsigned int'.",
+          "missingEvidence": [],
+          "evidenceSha256": "2d1307f418579a1cd285178e1b94c1312ae7297e209e2116f3a3f3df2f5abbbf",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "nullPointerRedundantCheck",
+          "cwe": "CWE-476",
+          "file": "src/conf.c",
+          "startLine": 575,
+          "endLine": 575,
+          "message": "Either the condition 'match' is redundant or there is possible null pointer dereference: match.",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "get_bool_arg",
+          "rootBuffer": "",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "null-dereference",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "no allocation site in the enclosing function to attribute the null check to",
+            "decisive null-dereference facts for the reported sink"
+          ],
+          "evidenceSha256": "1de97954fa2125510256c9f07a26ed8521854953c5087ae8514c0b7ab37310d9",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "nullPointerOutOfMemory",
+          "cwe": "CWE-476",
+          "file": "src/hsearch.c",
+          "startLine": 132,
+          "endLine": 132,
+          "message": "If memory allocation fails, then there is a possible null pointer dereference: r",
+          "priorityTier": "likely",
+          "priorityScore": 0.728,
+          "functionName": "htab_create",
+          "rootBuffer": "r",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "null-dereference",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "'r' is reassigned between allocation and dereference",
+            "decisive null-dereference facts for the reported sink"
+          ],
+          "evidenceSha256": "4af8ae67419c555c6317c7d3d1f55d56ca798935bdc6282e745c376de834630f",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "nullPointerRedundantCheck",
+          "cwe": "CWE-476",
+          "file": "src/http-message.c",
+          "startLine": 125,
+          "endLine": 125,
+          "message": "Either the condition 'msg==NULL' is redundant or there is possible null pointer dereference: msg.",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.35,
+          "functionName": "http_message_destroy",
+          "rootBuffer": "msg",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "null-dereference",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "no allocation site in the enclosing function to attribute the null check to",
+            "decisive null-dereference facts for the reported sink"
+          ],
+          "evidenceSha256": "b21c50be09b06ab55f221bbcb5f8e3ced243f366863242ad533ceb84419d1c9d",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "nullPointerOutOfMemory",
+          "cwe": "CWE-476",
+          "file": "src/reverse-proxy.c",
+          "startLine": 171,
+          "endLine": 171,
+          "message": "If memory allocation fails, then there is a possible null pointer dereference: rewrite_url",
+          "priorityTier": "likely",
+          "priorityScore": 0.7822,
+          "functionName": "reverse_rewrite_url",
+          "rootBuffer": "rewrite_url",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "null-dereference",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "no allocation site in the enclosing function to attribute the null check to",
+            "decisive null-dereference facts for the reported sink"
+          ],
+          "evidenceSha256": "8d7bb41e076be4357e7c58bdfe8c08b0c3ac7e8e8389060cfbef4694e97de4e0",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "nullPointerOutOfMemory",
+          "cwe": "CWE-476",
+          "file": "src/reverse-proxy.c",
+          "startLine": 172,
+          "endLine": 172,
+          "message": "If memory allocation fails, then there is a possible null pointer dereference: rewrite_url",
+          "priorityTier": "likely",
+          "priorityScore": 0.7822,
+          "functionName": "reverse_rewrite_url",
+          "rootBuffer": "rewrite_url",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "null-dereference",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "no allocation site in the enclosing function to attribute the null check to",
+            "decisive null-dereference facts for the reported sink"
+          ],
+          "evidenceSha256": "0f60023500a23800475e4199fc8a06ec383b33fe3c74ff656baa58b06c488974",
+          "resolvedCapacityCount": 0
+        },
+        {
+          "engine": "cppcheck",
+          "ruleId": "invalidscanf",
+          "cwe": "CWE-119",
+          "file": "src/transparent-proxy.c",
+          "startLine": 105,
+          "endLine": 105,
+          "message": "sscanf() without field width limits can crash with huge input data.",
+          "priorityTier": "uncertain",
+          "priorityScore": 0.39999999999999997,
+          "functionName": "do_transparent_proxy",
+          "rootBuffer": "",
+          "evidenceOutcome": "unresolved",
+          "propertyPack": "extent-range",
+          "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+          "missingEvidence": [
+            "decisive extent-range facts for the reported sink",
+            "structured control-flow coverage up to the sink (non-structured control flow)"
+          ],
+          "evidenceSha256": "730accc0d9108a1990ec4afa9675f9fe2cbefff865addc65c65cf23ab1974b0b",
+          "resolvedCapacityCount": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "project": "libarchive",
+  "commit": "f5509ae993ac30417f81acc5118f232ae3f2d27d",
+  "split": "sealed_test",
+  "eligible_candidates": 55,
+  "alerts_sampled": 10,
+  "alerts": [
+    {
+      "anonymous_review_id": "LIBARCHIVE-001-a20e7ded099cbd56",
+      "project": "libarchive",
+      "commit": "f5509ae993ac30417f81acc5118f232ae3f2d27d",
+      "engine": "semgrep",
+      "engines": [
+        "semgrep"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cwe-787-pointer-increment-write",
+      "cwe": "CWE-787",
+      "file": "libarchive/archive_blake2_impl.h",
+      "start_line": 88,
+      "end_line": 88,
+      "message": "CWE-787: Pointer-increment write can run past the destination buffer if the destination limit is not enforced.\n",
+      "code_slice": "#if defined(NATIVE_LITTLE_ENDIAN)\n  memcpy(dst, &w, sizeof w);\n#else\n  uint8_t *p = ( uint8_t * )dst;\n  *p++ = ( uint8_t )w; w >>= 8;\n  *p++ = ( uint8_t )w;\n#endif\n}\n\nstatic BLAKE2_INLINE void store32( void *dst, uint32_t w )\n{",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "LIBARCHIVE-002-8835b23c9054eb8e",
+      "project": "libarchive",
+      "commit": "f5509ae993ac30417f81acc5118f232ae3f2d27d",
+      "engine": "cppcheck",
+      "engines": [
+        "cppcheck"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cppcheck/nullPointerRedundantCheck",
+      "cwe": "CWE-476",
+      "file": "libarchive/archive_entry_xattr.c",
+      "start_line": 97,
+      "end_line": 97,
+      "message": "Either the condition '(xp=malloc(sizeof(struct ae_xattr)))==NULL' is redundant or there is possible null pointer dereference: xp.",
+      "code_slice": "\tstruct ae_xattr\t*xp;\n\n\tif ((xp = malloc(sizeof(struct ae_xattr))) == NULL)\n\t\t__archive_errx(1, \"Out of memory\");\n\n\tif ((xp->name = strdup(name)) == NULL)\n\t\t__archive_errx(1, \"Out of memory\");\n\n\tif ((xp->value = malloc(size)) == NULL)\n\t\t__archive_errx(1, \"Out of memory\");\n",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "LIBARCHIVE-003-101fa555d48388a3",
+      "project": "libarchive",
+      "commit": "f5509ae993ac30417f81acc5118f232ae3f2d27d",
+      "engine": "cppcheck",
+      "engines": [
+        "cppcheck"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cppcheck/memleak",
+      "cwe": "CWE-401",
+      "file": "libarchive/archive_match.c",
+      "start_line": 249,
+      "end_line": 249,
+      "message": "Memory leak: a",
+      "code_slice": "\t__archive_rb_tree_init(&(a->exclusion_tree), &rb_ops);\n\tentry_list_init(&(a->exclusion_entry_list));\n\tmatch_list_init(&(a->inclusion_unames));\n\tmatch_list_init(&(a->inclusion_gnames));\n\ttime(&a->now);\n\treturn (&(a->archive));\n}\n\n/*\n * Free an ARCHIVE_MATCH object.\n */",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "LIBARCHIVE-004-4cea9cda13c1f99d",
+      "project": "libarchive",
+      "commit": "f5509ae993ac30417f81acc5118f232ae3f2d27d",
+      "engine": "semgrep",
+      "engines": [
+        "semgrep"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cwe-125-memcpy-src-unbounded",
+      "cwe": "CWE-125",
+      "file": "libarchive/archive_blake2_impl.h",
+      "start_line": 38,
+      "end_line": 38,
+      "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.\n",
+      "code_slice": "\nstatic BLAKE2_INLINE uint32_t load32( const void *src )\n{\n#if defined(NATIVE_LITTLE_ENDIAN)\n  uint32_t w;\n  memcpy(&w, src, sizeof w);\n  return w;\n#else\n  const uint8_t *p = ( const uint8_t * )src;\n  return (( uint32_t )( p[0] ) <<  0) |\n         (( uint32_t )( p[1] ) <<  8) |",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "LIBARCHIVE-005-2bb5c834ac36fea4",
+      "project": "libarchive",
+      "commit": "f5509ae993ac30417f81acc5118f232ae3f2d27d",
+      "engine": "cppcheck",
+      "engines": [
+        "cppcheck"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cppcheck/nullPointerOutOfMemory",
+      "cwe": "CWE-476",
+      "file": "contrib/shar/tree.c",
+      "start_line": 165,
+      "end_line": 165,
+      "message": "If memory allocation fails, then there is a possible null pointer dereference: te",
+      "code_slice": "\n\tte = malloc(sizeof(*te));\n\tmemset(te, 0, sizeof(*te));\n\tte->next = t->stack;\n\tt->stack = te;\n\tte->fd = -1;\n\tte->name = strdup(path);\n\tte->flags = needsPreVisit | needsPostVisit;\n\tte->dirname_length = t->dirname_length;\n}\n",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "LIBARCHIVE-006-24368dcd92123326",
+      "project": "libarchive",
+      "commit": "f5509ae993ac30417f81acc5118f232ae3f2d27d",
+      "engine": "semgrep",
+      "engines": [
+        "semgrep"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cwe-787-pointer-increment-write",
+      "cwe": "CWE-787",
+      "file": "libarchive/archive_blake2_impl.h",
+      "start_line": 87,
+      "end_line": 87,
+      "message": "CWE-787: Pointer-increment write can run past the destination buffer if the destination limit is not enforced.\n",
+      "code_slice": "{\n#if defined(NATIVE_LITTLE_ENDIAN)\n  memcpy(dst, &w, sizeof w);\n#else\n  uint8_t *p = ( uint8_t * )dst;\n  *p++ = ( uint8_t )w; w >>= 8;\n  *p++ = ( uint8_t )w;\n#endif\n}\n\nstatic BLAKE2_INLINE void store32( void *dst, uint32_t w )",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "LIBARCHIVE-007-0a60e7cf8d82d9e6",
+      "project": "libarchive",
+      "commit": "f5509ae993ac30417f81acc5118f232ae3f2d27d",
+      "engine": "cppcheck",
+      "engines": [
+        "cppcheck"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cppcheck/memleak",
+      "cwe": "CWE-401",
+      "file": "libarchive_fe/line_reader.c",
+      "start_line": 79,
+      "end_line": 79,
+      "message": "Memory leak: lr.pathname",
+      "code_slice": "\tif (lr->f == NULL)\n\t\tlafe_errc(1, errno, \"Couldn't open %s\", pathname);\n\tlr->buff_length = 8192;\n\tlr->line_start = lr->line_end = lr->buff_end = lr->buff = NULL;\n\n\treturn (lr);\n}\n\nstatic void\nlafe_line_reader_find_eol(struct lafe_line_reader *lr)\n{",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "LIBARCHIVE-008-a0ef5ffef2008576",
+      "project": "libarchive",
+      "commit": "f5509ae993ac30417f81acc5118f232ae3f2d27d",
+      "engine": "semgrep",
+      "engines": [
+        "semgrep"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cwe-125-memcpy-src-unbounded",
+      "cwe": "CWE-125",
+      "file": "libarchive/archive_blake2_impl.h",
+      "start_line": 72,
+      "end_line": 72,
+      "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.\n",
+      "code_slice": "\nstatic BLAKE2_INLINE uint16_t load16( const void *src )\n{\n#if defined(NATIVE_LITTLE_ENDIAN)\n  uint16_t w;\n  memcpy(&w, src, sizeof w);\n  return w;\n#else\n  const uint8_t *p = ( const uint8_t * )src;\n  return ( uint16_t )((( uint32_t )( p[0] ) <<  0) |\n                      (( uint32_t )( p[1] ) <<  8));",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "LIBARCHIVE-009-b6907d08109d1026",
+      "project": "libarchive",
+      "commit": "f5509ae993ac30417f81acc5118f232ae3f2d27d",
+      "engine": "semgrep",
+      "engines": [
+        "semgrep"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cwe-119-memcpy-no-bounds",
+      "cwe": "CWE-119",
+      "file": "libarchive/archive_blake2_impl.h",
+      "start_line": 72,
+      "end_line": 72,
+      "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.\n",
+      "code_slice": "\nstatic BLAKE2_INLINE uint16_t load16( const void *src )\n{\n#if defined(NATIVE_LITTLE_ENDIAN)\n  uint16_t w;\n  memcpy(&w, src, sizeof w);\n  return w;\n#else\n  const uint8_t *p = ( const uint8_t * )src;\n  return ( uint16_t )((( uint32_t )( p[0] ) <<  0) |\n                      (( uint32_t )( p[1] ) <<  8));",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "LIBARCHIVE-010-12de47d03175f13e",
+      "project": "libarchive",
+      "commit": "f5509ae993ac30417f81acc5118f232ae3f2d27d",
+      "engine": "cppcheck",
+      "engines": [
+        "cppcheck"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cppcheck/nullPointerRedundantCheck",
+      "cwe": "CWE-476",
+      "file": "libarchive/archive_rb.c",
+      "start_line": 478,
+      "end_line": 478,
+      "message": "Either the condition '(self)==NULL' is redundant or there is possible null pointer dereference: self.",
+      "code_slice": " *\t__archive_rb_tree_node_swap(rbt, self, which);\n *\t__archive_rb_tree_prune_node(rbt, self, F);\n *\n * But it's more efficient to just evaluate and recolor the child.\n */\nstatic void\n__archive_rb_tree_prune_blackred_branch(\n    struct archive_rb_node *self, unsigned int which)\n{\n\tstruct archive_rb_node *father = RB_FATHER(self);\n\tstruct archive_rb_node *son = self->rb_nodes[which];",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    }
+  ]
+}

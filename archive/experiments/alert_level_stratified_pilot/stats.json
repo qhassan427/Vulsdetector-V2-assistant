@@ -1,0 +1,42 @@
+{
+  "status": "complete",
+  "inputs": [
+    "D:\\FYP\\juliet_analyzer_pilot\\normalized_alerts.jsonl"
+  ],
+  "raw_records": 331,
+  "selected_records": 159,
+  "requested_target": 200,
+  "labels": {
+    "needs_review": 127,
+    "true_positive": 32
+  },
+  "engines": {
+    "semgrep": 108,
+    "cppcheck": 51
+  },
+  "cwes": {
+    "CWE-190": 20,
+    "CWE-120": 20,
+    "CWE-476": 23,
+    "CWE-788": 5,
+    "CWE-415": 11,
+    "CWE-unknown": 20,
+    "CWE-457": 3,
+    "CWE-125": 5,
+    "CWE-787": 20,
+    "CWE-119": 5,
+    "CWE-398": 5,
+    "CWE-191": 20,
+    "CWE-416": 2
+  },
+  "splits": {
+    "train": 101,
+    "dev": 30,
+    "test": 28
+  },
+  "groups": 7,
+  "review_queue": 127,
+  "leakage_policy": "Juliet comments and identifiers containing good/bad are removed from model_input; provenance is excluded from model input.",
+  "training_ready": false,
+  "next_gate": "Complete intrinsic review, double-review at least 20%, and measure agreement before training."
+}

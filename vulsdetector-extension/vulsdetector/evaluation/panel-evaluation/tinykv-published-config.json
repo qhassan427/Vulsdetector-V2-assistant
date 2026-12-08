@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "benchmark": "lasaa-tinykv",
+  "publisher": "Carnegie Mellon University Software Engineering Institute",
+  "revision": "e0c5d90f10abaa50dfb33d5ecc254036adbe595f",
+  "sourcePrefix": "examples/tinykv",
+  "expectedLabelSha256": "4870dc14ffdbe30404b981a272969e49ba1f181114a72e6eb8208504fd37ad90",
+  "dataModel": "LP64",
+  "kCutoffs": [2, 5, 10, 15, 25, 50],
+  "ruleMap": {
+    "clang-analyzer": {
+      "alpha.unix.Stream": "CWE-775",
+      "core.CallAndMessage": "CWE-457",
+      "core.DivideZero": "CWE-369",
+      "core.NonNullParamChecker": "CWE-476",
+      "core.NullDereference": "CWE-476",
+      "core.StackAddressEscape": "CWE-562",
+      "core.UndefinedBinaryOperatorResult": "CWE-457",
+      "core.uninitialized.Assign": "CWE-457"
+    },
+    "cppcheck": {
+      "arrayIndexOutOfBoundsCond": "CWE-788",
+      "bufferAccessOutOfBounds": "CWE-788",
+      "memleak": "CWE-401",
+      "nullPointerRedundantCheck": "CWE-476",
+      "resourceLeak": "CWE-775",
+      "returnDanglingLifetime": "CWE-562"
+    }
+  }
+}

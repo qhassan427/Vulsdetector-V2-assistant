@@ -1,0 +1,199 @@
+{
+  "project": "memcached",
+  "commit": "2d51e364799bc9698bd4b11728ea978cea12da6e",
+  "split": "development",
+  "eligible_candidates": 47,
+  "alerts_sampled": 10,
+  "alerts": [
+    {
+      "anonymous_review_id": "MEMCACHED-001-f28d1694b7979f0e",
+      "project": "memcached",
+      "commit": "2d51e364799bc9698bd4b11728ea978cea12da6e",
+      "engine": "cppcheck",
+      "engines": [
+        "cppcheck"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cppcheck/nullPointerRedundantCheck",
+      "cwe": "CWE-476",
+      "file": "testapp.c",
+      "start_line": 595,
+      "end_line": 595,
+      "message": "Either the condition 'fp==NULL' is redundant or there is possible null pointer dereference: fp.",
+      "code_slice": "        assert(false);\n    }\n\n    *port_out = (in_port_t)-1;\n    char buffer[80];\n    while ((fgets(buffer, sizeof(buffer), fp)) != NULL) {\n        if (strncmp(buffer, \"TCP INET: \", 10) == 0) {\n            int32_t val;\n            assert(safe_strtol(buffer + 10, &val));\n            *port_out = (in_port_t)val;\n        }",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "MEMCACHED-002-cd90a727951ffe35",
+      "project": "memcached",
+      "commit": "2d51e364799bc9698bd4b11728ea978cea12da6e",
+      "engine": "cppcheck",
+      "engines": [
+        "cppcheck"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cppcheck/nullPointerRedundantCheck",
+      "cwe": "CWE-476",
+      "file": "proxy_luafgen.c",
+      "start_line": 242,
+      "end_line": 242,
+      "message": "Either the condition 'subrctx==NULL' is redundant or there is possible null pointer dereference: subrctx.",
+      "code_slice": "            }\n\n            // if this rctx ever had a request object assigned to it, we can get\n            // rid of it. we're pinning the subrctx in here and don't want\n            // to waste memory.\n            if (subrctx->request_ref) {\n                luaL_unref(L, LUA_REGISTRYINDEX, subrctx->request_ref);\n                subrctx->request_ref = 0;\n                subrctx->request = NULL;\n            }\n",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "MEMCACHED-003-42549c114c094c64",
+      "project": "memcached",
+      "commit": "2d51e364799bc9698bd4b11728ea978cea12da6e",
+      "engine": "cppcheck",
+      "engines": [
+        "cppcheck"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cppcheck/memleak",
+      "cwe": "CWE-401",
+      "file": "slabs_mover.c",
+      "start_line": 788,
+      "end_line": 788,
+      "message": "Memory leak: t",
+      "code_slice": "        t->sam = &slab_automove_default;\n    }\n    t->active_am = t->sam->init(&settings);\n    if (t->active_am == NULL) {\n        fprintf(stderr, \"Can't create slab rebalancer thread: failed to allocate automover memory\\n\");\n        return NULL;\n    }\n\n    if ((ret = pthread_create(&t->tid, NULL,\n                              slab_rebalance_thread, t)) != 0) {\n        fprintf(stderr, \"Can't create slab rebalancer thread: %s\\n\", strerror(ret));",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "MEMCACHED-004-2ec033c062d2025d",
+      "project": "memcached",
+      "commit": "2d51e364799bc9698bd4b11728ea978cea12da6e",
+      "engine": "cppcheck",
+      "engines": [
+        "cppcheck"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cppcheck/nullPointerOutOfMemory",
+      "cwe": "CWE-476",
+      "file": "authfile.c",
+      "start_line": 60,
+      "end_line": 60,
+      "message": "If memory allocation fails, then there is a possible null pointer dereference: auth_cur",
+      "code_slice": "    // newline we will end up chopping the last character of the password.\n    char *auth_end = auth_data + sb.st_size + 1;\n    auth_t *entry_cur = auth_entries;\n    int used = 0;\n\n    while ((fgets(auth_cur, auth_end - auth_cur < MAX_ENTRY_LEN ? auth_end - auth_cur : MAX_ENTRY_LEN, pwfile)) != NULL) {\n        int x;\n        int found = 0;\n\n        for (x = 0; x < MAX_ENTRY_LEN; x++) {\n            if (!found) {",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "MEMCACHED-005-d55062e9a2955219",
+      "project": "memcached",
+      "commit": "2d51e364799bc9698bd4b11728ea978cea12da6e",
+      "engine": "cppcheck",
+      "engines": [
+        "cppcheck"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cppcheck/invalidscanf",
+      "cwe": "CWE-119",
+      "file": "proxy_lua.c",
+      "start_line": 53,
+      "end_line": 53,
+      "message": "sscanf() without field width limits can crash with huge input data. Add a field width specifier to fix this problem.\\012\\012Sample program that can crash:\\012\\012#include <stdio.h>\\012int main()\\012{\\012    char c[5];\\012    scanf(\"%s\", c);\\012    return 0;\\012}\\012\\012Typing in 5 or more characters may make the program crash. The correct usage here is 'scanf(\"%4s\", c);', as the maximum field width does not include the terminating null byte.\\012Source: http://linux.die.net/man/3/scanf\\012Source: http://www.opensource.apple.com/source/xnu/xnu-1456.1.26/libkern/stdio/scanf.c",
+      "code_slice": "    // of range data. It is safe to use here because we're generating the\n    // strings, and we don't use this function on anything that has user\n    // defined data (ie; stats proxy). Otherwise sscanf saves a lot of code so\n    // we use it here.\n    if (sscanf(key, \"items:%ld:%s\", &section, stat) == 2\n            || sscanf(key, \"%ld:%s\", &section, stat) == 2) {\n        // stats [items, slabs, conns]\n        if (lua_rawgeti(L, tidx, section) == LUA_TNIL) {\n            lua_pop(L, 1); // drop the nil\n            // no sub-section table yet, create one.\n            lua_newtable(L);",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "MEMCACHED-006-2ff080b02858b804",
+      "project": "memcached",
+      "commit": "2d51e364799bc9698bd4b11728ea978cea12da6e",
+      "engine": "cppcheck",
+      "engines": [
+        "cppcheck"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cppcheck/nullPointerOutOfMemory",
+      "cwe": "CWE-476",
+      "file": "extstore.c",
+      "start_line": 419,
+      "end_line": 419,
+      "message": "If memory allocation fails, then there is a possible null pointer dereference: e->bg_thread",
+      "code_slice": "    }\n    e->io_threadcount = cf->io_threadcount;\n\n    // dedicated IO thread for certain non-hotpath functions.\n    e->bg_thread = calloc(1, sizeof(store_io_thread));\n    e->bg_thread->e = e;\n    pthread_mutex_init(&e->bg_thread->mutex, NULL);\n    pthread_cond_init(&e->bg_thread->cond, NULL);\n    pthread_create(&thread, NULL, extstore_io_thread, e->bg_thread);\n    thread_setname(thread, \"mc-ext-bgio\");\n",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "MEMCACHED-007-3444b1d4b2706b04",
+      "project": "memcached",
+      "commit": "2d51e364799bc9698bd4b11728ea978cea12da6e",
+      "engine": "cppcheck",
+      "engines": [
+        "cppcheck"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cppcheck/invalidscanf",
+      "cwe": "CWE-119",
+      "file": "proxy_lua.c",
+      "start_line": 52,
+      "end_line": 52,
+      "message": "sscanf() without field width limits can crash with huge input data. Add a field width specifier to fix this problem.\\012\\012Sample program that can crash:\\012\\012#include <stdio.h>\\012int main()\\012{\\012    char c[5];\\012    scanf(\"%s\", c);\\012    return 0;\\012}\\012\\012Typing in 5 or more characters may make the program crash. The correct usage here is 'scanf(\"%4s\", c);', as the maximum field width does not include the terminating null byte.\\012Source: http://linux.die.net/man/3/scanf\\012Source: http://www.opensource.apple.com/source/xnu/xnu-1456.1.26/libkern/stdio/scanf.c",
+      "code_slice": "    // NOTE: sscanf is not great, especially with numerics due to UD for out\n    // of range data. It is safe to use here because we're generating the\n    // strings, and we don't use this function on anything that has user\n    // defined data (ie; stats proxy). Otherwise sscanf saves a lot of code so\n    // we use it here.\n    if (sscanf(key, \"items:%ld:%s\", &section, stat) == 2\n            || sscanf(key, \"%ld:%s\", &section, stat) == 2) {\n        // stats [items, slabs, conns]\n        if (lua_rawgeti(L, tidx, section) == LUA_TNIL) {\n            lua_pop(L, 1); // drop the nil\n            // no sub-section table yet, create one.",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "MEMCACHED-008-91a37ea1a3f6e364",
+      "project": "memcached",
+      "commit": "2d51e364799bc9698bd4b11728ea978cea12da6e",
+      "engine": "cppcheck",
+      "engines": [
+        "cppcheck"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cppcheck/arrayIndexOutOfBoundsCond",
+      "cwe": "CWE-788",
+      "file": "slabs.c",
+      "start_line": 421,
+      "end_line": 421,
+      "message": "Either the condition 'id<1' is redundant or the array 'slabclass[64]' is accessed at index 65, which is out of bounds.",
+      "code_slice": "\n    if (id < POWER_SMALLEST || id > power_largest) {\n        MEMCACHED_SLABS_ALLOCATE_FAILED(id);\n        return NULL;\n    }\n    p = &slabclass[id];\n    assert(p->sl_curr == 0 || (((item *)p->slots)->it_flags & ITEM_SLABBED));\n\n    /* fail unless we have space at the end of a recently allocated page,\n       we have something on our freelist, or we could allocate a new page */\n    if (p->sl_curr == 0 && flags != SLABS_ALLOC_NO_NEWPAGE) {",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "MEMCACHED-009-84a2572d241e7a50",
+      "project": "memcached",
+      "commit": "2d51e364799bc9698bd4b11728ea978cea12da6e",
+      "engine": "cppcheck",
+      "engines": [
+        "cppcheck"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cppcheck/integerOverflowCond",
+      "cwe": "CWE-190",
+      "file": "proxy_lua.c",
+      "start_line": 304,
+      "end_line": 304,
+      "message": "Either the condition 'deadline<0' is redundant or there is signed integer overflow for expression 'deadline*1000'.",
+      "code_slice": "        int deadline = luaL_checkinteger(L, -1);\n        if (deadline < 0) {\n            proxy_lua_error(L, \"backend log deadline must be >= 0\");\n        }\n        // convert to milliseconds.\n        be->logging.deadline = deadline * 1000;\n    }\n    lua_pop(L, 1);\n\n    if (lua_getfield(L, -1, \"rate\") != LUA_TNIL) {\n        int rate = luaL_checkinteger(L, -1);",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "MEMCACHED-010-2aa3dea9c0a2e05a",
+      "project": "memcached",
+      "commit": "2d51e364799bc9698bd4b11728ea978cea12da6e",
+      "engine": "cppcheck",
+      "engines": [
+        "cppcheck"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cppcheck/ctunullpointerOutOfMemory",
+      "cwe": "CWE-476",
+      "file": "proxy_network.c",
+      "start_line": 1465,
+      "end_line": 1465,
+      "message": "If memory allocation fails, then there is a possible null pointer dereference: t",
+      "code_slice": "        _start_timeout_event(be);\n    }\n}\n\nvoid proxy_init_event_thread(proxy_event_thread_t *t, proxy_ctx_t *ctx, struct event_base *base) {\n    t->ctx = ctx;\n#ifdef USE_EVENTFD\n    t->event_fd = eventfd(0, EFD_NONBLOCK);\n    if (t->event_fd == -1) {\n        perror(\"failed to create backend notify eventfd\");\n        exit(1);",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    }
+  ]
+}

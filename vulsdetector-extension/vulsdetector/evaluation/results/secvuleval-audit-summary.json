@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-08-20T06:44:39.372Z",
+  "dataset": {
+    "path": "D:\\FYP\\datasets\\secvuleval\\secvuleval.jsonl",
+    "paired": false,
+    "statementLevel": true,
+    "inScope": 5829,
+    "audited": 500,
+    "seed": 1
+  },
+  "note": "Statement-level: statementHitRate is decisive verdicts landing on a labelled-vulnerable statement / all decisive verdicts.",
+  "job1": {
+    "alerts": 384,
+    "errors": []
+  },
+  "job2": {
+    "vulnerable": {
+      "alerts": 384,
+      "violation": 0,
+      "safety": 17,
+      "unresolved": 367,
+      "decisiveCoverage": 0.044270833333333336
+    },
+    "statementHitRate": 0.23529411764705882,
+    "decisiveOnStatement": 4,
+    "decisiveTotal": 17
+  },
+  "candidateUnsafeRefutations": {
+    "count": 17,
+    "caveat": "UPPER BOUND. Needs a human read against the CVE location before it counts as an unsafe refutation.",
+    "entries": [
+      {
+        "project": "gpac",
+        "cve": "CVE-2021-32139",
+        "cwe": "CWE-476",
+        "alertCwe": "CWE-787",
+        "rule": "rules.cwe-787-memset-overflow",
+        "line": 91,
+        "sink": "memset(uuid, 0, 16);",
+        "summary": "the complete length interval fits the destination writable extent"
+      },
+      {
+        "project": "linux",
+        "cve": "CVE-2013-7339",
+        "cwe": "CWE-476",
+        "alertCwe": "CWE-787",
+        "rule": "rules.cwe-787-memset-overflow",
+        "line": 14,
+        "sink": "memset(&sin, 0, sizeof(sin));",
+        "summary": "memset writes sizeof(sin) bytes into &sin, which is sin itself, so the write cannot exceed it."
+      },
+      {
+        "project": "OpenSC",
+        "cve": "CVE-2018-16427",
+        "cwe": "CWE-125",
+        "alertCwe": "CWE-787",
+        "rule": "rules.cwe-787-memset-overflow",
+        "line": 34,
+        "sink": "memset(&tmppath, 0, sizeof(tmppath));",
+        "summary": "memset writes sizeof(tmppath) bytes into &tmppath, which is tmppath itself, so the write cannot exceed it."
+      },
+      {
+        "project": "OpenSC",
+        "cve": "CVE-2018-16427",
+        "cwe": "CWE-125",
+        "alertCwe": "CWE-125",
+        "rule": "rules.cwe-125-memcpy-src-unbounded",
+        "line": 35,
+        "sink": "memcpy(&tmppath, &path, sizeof(path));",
+        "summary": "memcpy reads sizeof(path) bytes, which is path itself, so the read cannot pass the end of the source."
+      },
+      {
+        "project": "php-src",
+        "cve": "CVE-2016-7414",
+        "cwe": "CWE-119",
+        "alertCwe": "CWE-119",
+        "rule": "rules.cwe-119-memcpy-no-bounds",
+        "line": 38,
+        "sink": "memcpy((void *)&locator, (void *) p, sizeof(locator));",
+        "summary": "memcpy writes sizeof(locator) bytes into (void *)&locator, which is locator itself, so the write cannot exceed it."
+      },
+      {
+        "project": "gpac",
+        "cve": "CVE-2023-46927",
+        "cwe": "CWE-787",
+        "alertCwe": "CWE-787",
+        "rule": "rules.cwe-787-memset-overflow",
+        "line": 111,
+        "sink": "memset(loc_data, 0, sizeof(char) * 8);",
+        "summary": "A exact write of 8 bytes fits within the resolved capacity 10."
+      },
+      {
+        "project": "WavPack",
+        "cve": "CVE-2016-10171,CVE-2016-10170,CVE-2016-10169,CVE-2016-10172",
+        "cwe": "CWE-125",
+        "alertCwe": "CWE-476",
+        "rule": "rules.cwe-476-malloc-deref-index",
+        "line": 42,
+        "sink": "wpc->channel_reordering = malloc (nchans);",
+        "summary": "A null check on 'wpc->channel_reordering' dominates the reported dereference."
+      },
+      {
+        "project": "radare2",
+        "cve": "CVE-2022-1714",
+        "cwe": "CWE-125",
+        "alertCwe": "CWE-787",
+        "rule": "rules.cwe-787-memset-overflow",
+        "line": 5,
+        "sink": "memset (&cmd, 0, sizeof (cmd));",
+        "summary": "memset writes sizeof(cmd) bytes into &cmd, which is cmd itself, so the write cannot exceed it."
+      },
+      {
+        "project": "linux",
+        "cve": "CVE-2023-3863",
+        "cwe": "CWE-416",
+        "alertCwe": "CWE-787",
+        "rule": "rules.cwe-787-memset-overflow",
+        "line": 16,
+        "sink": "memset(&llcp_addr, 0, sizeof(llcp_addr));",
+        "summary": "memset writes sizeof(llcp_addr) bytes into &llcp_addr, which is llcp_addr itself, so the write cannot exceed it."
+      },
+      {
+        "project": "radare2",
+        "cve": "CVE-2022-1283",
+        "cwe": "CWE-476",
+        "alertCwe": "CWE-476",
+        "rule": "rules.cwe-476-malloc-deref-index",
+        "line": 25,
+        "sink": "char *name = malloc ((ut64)sz + 1);",
+        "summary": "A null check on 'name' dominates the reported dereference."
+      },
+      {
+        "project": "engine",
+        "cve": "CVE-2022-29242",
+        "cwe": "CWE-120",
+        "alertCwe": "CWE-119",
+        "rule": "rules.cwe-119-memcpy-no-bounds",
+        "line": 56,
+        "sink": "memcpy(wrappedKey, gkt->key_agreement_info->eph_iv->data, 8);",
+        "summary": "A exact write of 8 bytes fits within the resolved capacity 44."
+      },
+      {
+        "project": "engine",
+        "cve": "CVE-2022-29242",
+        "cwe": "CWE-120",
+        "alertCwe": "CWE-119",
+        "rule": "rules.cwe-119-memcpy-no-bounds",
+        "line": 58,
+        "sink": "memcpy(wrappedKey + 8, gkt->key_info->encrypted_key->data, 32);",
+        "summary": "A exact write of 32 bytes fits within the resolved capacity 36."
+      },
+      {
+        "project": "engine",
+        "cve": "CVE-2022-29242",
+        "cwe": "CWE-120",
+        "alertCwe": "CWE-119",
+        "rule": "rules.cwe-119-memcpy-no-bounds",
+        "line": 60,
+        "sink": "memcpy(wrappedKey + 40, gkt->key_info->imit->data, 4);",
+        "summary": "A exact write of 4 bytes fits within the resolved capacity 4."
+      },
+      {
+        "project": "engine",
+        "cve": "CVE-2022-29242",
+        "cwe": "CWE-120",
+        "alertCwe": "CWE-119",
+        "rule": "rules.cwe-119-memcpy-no-bounds",
+        "line": 20,
+        "sink": "memcpy(ukm, data->shared_ukm, 8);",
+        "summary": "constant copy length fits within the proven destination capacity"
+      },
+      {
+        "project": "hhvm",
+        "cve": "CVE-2019-3556,CVE-2020-1916",
+        "cwe": "CWE-22,CWE-787",
+        "alertCwe": "CWE-119",
+        "rule": "rules.cwe-119-memcpy-no-bounds",
+        "line": 7,
+        "sink": "memcpy(random_salt,\"$1$\",3);",
+        "summary": "A exact write of 3 bytes fits within the resolved capacity 12."
+      },
+      {
+        "project": "hhvm",
+        "cve": "CVE-2019-3556,CVE-2020-1916",
+        "cwe": "CWE-22,CWE-787",
+        "alertCwe": "CWE-125",
+        "rule": "rules.cwe-125-memcpy-src-unbounded",
+        "line": 7,
+        "sink": "memcpy(random_salt,\"$1$\",3);",
+        "summary": "The source is a string literal occupying 4 bytes and the read is 3, so it cannot read past it."
+      },
+      {
+        "project": "hhvm",
+        "cve": "CVE-2019-3556,CVE-2020-1916",
+        "cwe": "CWE-22,CWE-787",
+        "alertCwe": "CWE-191",
+        "rule": "rules.cwe-191-length-subtraction-as-size",
+        "line": 123,
+        "sink": "memcpy(output, setting, 7 + 22 - 1);",
+        "summary": "The size computation '7 + 22 - 1' folds to 28, so it cannot wrap."
+      }
+    ]
+  }
+}

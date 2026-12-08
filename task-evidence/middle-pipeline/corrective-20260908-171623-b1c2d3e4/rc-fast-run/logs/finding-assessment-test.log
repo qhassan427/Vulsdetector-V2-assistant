@@ -1,0 +1,12 @@
+--- Phase 1: assessFinding & applyAssessment Tests ---
+  ok   assessFinding returns all expected derived fields
+  ok   applyAssessment correctly mutates target finding with all derived fields
+  ok   Parity: rankFindingsPure and assessFinding produce identical assessments for initial scan
+  ok   Preserves compiler facts across assessment without dropping
+  ok   Preserves configured target data model in adjudication and contract
+  ok   Deduplicates corroborating engines and prevents duplicate votes/ledger inflation
+  ok   Enrichment with CodeQL path evidence updates assessment consistently
+  ok   Non-security findings receive non_security_rule evidenceReason and informational severity
+  ok   Resolved capacities from workspace context are passed to alertInput
+
+Results: 9 passed, 0 failed.

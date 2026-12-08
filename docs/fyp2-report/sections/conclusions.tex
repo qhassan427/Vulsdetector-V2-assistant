@@ -1,0 +1,54 @@
+\chapter{Conclusions and Future Work}
+\label{ch:conclusions}
+FYP-I built a C/C++ scanning and explanation workflow in the editor, with a fine-tuned classifier deciding which alerts reached the developer. FYP-II asked what evidence a developer needs to decide whether a warning warrants a change, and rebuilt the system around the answer: scanners find, a sound symbolic judge decides only when it can cite the source facts, and language models assist without deciding. This chapter summarizes the answers to the four research questions, reports what became of the FYP-I commitments, states the threats to validity, and outlines future work.
+
+\section{Contributions and Findings}
+\paragraph{RQ1: why alerts are hard, and whether repository facts help.} Reviewers abstained on about 60\% of snippet-only alerts, and the facts they named most often were a callee's contract and a destination's capacity. These facts usually live outside the flagged function. Giving a model reviewer tools to retrieve them raised decisive coverage on 110 previously unresolved alerts from 60.0\% to 83.6\%, and the retrieval study recovered 115 of 174 requested facts. Retrieval also introduced errors, so facts must carry their source location.
+
+\paragraph{RQ2: how much the evidence judge settles, and how it fails.} The judge decided 36\% of the reviewed corpus. On the unseen-repository C scan it decided 257 of 1,862 findings (13.8\%) and left the rest unresolved with a stated reason. On C++ it decided none of 80, so the method does not yet transfer beyond C. A blind review found two errors among 37 decisive verdicts, one of them an unsafe refutation, which bounds the error rate at 16.1\% (95\% Clopper--Pearson upper bound). A mutation audit found 45 unsafe refutations in earlier versions; all were fixed without loss of coverage and are now held by a regression gate.
+
+\paragraph{RQ3: sound judge versus LLM judge on the same alerts.} On the first 300 alerts of each of three real-vulnerability datasets, the sound judge decided 3.0--6.3\% and the LLM judge 80.0--93.3\%. The LLM judge refuted most alerts it decided, and a hand check of an earlier pass, re-checked by a project member, confirmed 5 unsafe refutations among its refutations against none among the sound judge's candidates; the assistant's first pass had reported 8. No reviewer outside the project took part (Section~\ref{sec:threats}). The result supports the design choice of a judge that abstains rather than guesses, while showing the price in coverage.
+
+\paragraph{RQ4: whether evidence improves repair, and whether repairs can be verified.} Grounding the repair model in retrieved facts changed little: 50 of 94 grounded repairs passed against 48 ungrounded. Independent verification before application works in the IDE: in the demonstration, all four proposed repairs were blocked, for example because the originating rule still fired after a guard was added, and the guarded control produced no patch. The gates protect the code, but a verified repair will often be unavailable; repair quality remains limited by the model.
+
+\paragraph{Product.} The final system is a VS Code extension that keeps every scanner finding visible, records engine coverage, attaches a typed evidence contract to each finding, clusters findings by function for review, and applies a repair only after compilation, scanner replay, no-new-findings and property replay checks, with a certificate, revalidation and rollback. A manual override is available but is labelled unverified and issues no certificate. Scanning, resolution and verification run in a host-independent core, which also serves a command-line tool with a pull-request CI workflow and a sandboxed MCP server; on the reference fixtures the command-line scan matched all 123 findings of the editor's golden reference.
+
+\section{Outcome of the FYP-I Commitments}
+\label{sec:fyp1_outcomes}
+FYP-I closed with five commitments for the second phase. Table~\ref{tab:fyp1_commitments} records what became of each.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{FYP-I commitments and their FYP-II outcome.}
+\label{tab:fyp1_commitments}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.28\textwidth} >{\raggedright\arraybackslash}p{0.14\textwidth} >{\raggedright\arraybackslash}p{0.48\textwidth}}
+\toprule
+\textbf{Commitment} & \textbf{Outcome} & \textbf{Evidence} \\
+\midrule
+Workspace-level scanning & Done & Repository scan over all C/C++ files with a project-wide results view and a per-engine, per-file coverage record. \\
+Real-time inline diagnostics & Done, on save & Findings are published as editor diagnostics. The scan runs on save (250\,ms debounce) rather than on every keystroke, with a size cap and stale-result protection. \\
+Code Actions / Quick Fix & Done, changed & A Quick Fix code action starts explanation and repair, but a generated patch is not applied in one click: it must pass the verification gates and the developer's approval. \\
+Retrained classifier above 80\% accuracy & Dropped by design & A classifier that filters findings conflicts with the invariant that every finding stays visible. Its role passed to the evidence judge, which abstains instead of guessing. \\
+Large-scale evaluation & Partly done & Unseen-repository C and C++ scans, a held-out Juliet study and three real-vulnerability datasets. The repository scans have no ground-truth labels, and the dataset audits were checked by the assistant, with only its positive calls re-checked by a project member. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Threats to Validity}
+\label{sec:threats}
+\paragraph{Internal validity.} The labels in the reviewed corpus were generated by a language model and cross-checked by a second model family; the two blind reviews covered only 74 alerts. Each blind review of the judge's verdicts was carried out by one reviewer, so inter-rater agreement on the decisive sample was not measured. The hand checks behind the RQ3 comparison were performed first by the project's AI coding assistant; a project member re-checked its eight positive calls and confirmed five, but the refutations it judged correct were not re-checked, no reviewer outside the project took part, and 616 refutations from the later runs were not checked. LLM-judge calls failed on 20--59 of each 300 alerts. The 37 reviewed verdicts were selected from decisive outcomes, so the 16.1\% bound applies to decisive verdicts, not to all findings. The two review errors were fixed afterwards and the sample was deliberately not re-scored.
+
+\paragraph{Construct validity.} Decisive coverage counts verdicts, not correct verdicts; it must be read with the unsafe-refutation and false-violation counts. A repair that passes the gates satisfies the checked property and the scanner rules; it is not proven correct in general. ``Bounded safety'' is relative to the enclosing function and one-step context.
+
+\paragraph{External validity.} The property packs were developed and tested on C. They do not transfer to C++ in the current form, and six weakness families are supported. The retrieval and repair experiments used one model family at temperature zero. The Juliet cases are synthetic, the unseen-repository scans are a snapshot of selected projects, and the LLM-judge comparison used the first 300 alerts of each dataset rather than a random sample.
+
+\section{Future Work}
+\begin{enumerate}
+    \item \textbf{Independent labelling.} Have two reviewers label a random sample of decisive and unresolved findings from the unseen repositories, and re-check the 616 unaudited LLM refutations, to replace the assistant's checks with an independent measurement.
+    \item \textbf{C++ support.} Extend the property packs and the sink anchoring to classes, references and standard containers, and measure coverage on the C++ scan again.
+    \item \textbf{Deeper context.} Follow callers and callees beyond one step for the two most commonly missing facts, callee contracts and capacities, while keeping each fact's provenance.
+    \item \textbf{Using the LLM judge safely.} Use the LLM judge only to rank unresolved findings or to propose a premise that the symbolic judge then checks, never to issue a safety verdict.
+    \item \textbf{Headless interfaces in practice.} Run the CI workflow on GitHub Actions and test the MCP bridge interactively in VS Code, since both were verified only locally or with a mocked API. Build the deferred parts: a CodeQL adapter for the headless host, a command-line patch-verification command, witness synthesis and an adversarial patch challenger.
+    \item \textbf{User study.} Measure whether developers using evidence contracts triage faster and more accurately than with raw scanner output.
+\end{enumerate}

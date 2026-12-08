@@ -1,0 +1,15 @@
+const fs=require('node:fs'),path=require('node:path'),{spawnSync}=require('node:child_process'),crypto=require('node:crypto');
+const product=path.join(process.env.VULSDETECTOR_RECALL_REPO||path.resolve(__dirname,'../../..'),'vulsdetector-extension/vulsdetector'),evidence=process.env.VULSDETECTOR_RECALL_EVIDENCE||'D:/FYP/task-evidence/recall-coverage-v3/s7',active=path.join(product,'rules/vulsdetector-semgrep-rules-v2.yaml');
+const sha=file=>crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex'),before=sha(active),folder=path.join(evidence,'config-probes');fs.mkdirSync(folder,{recursive:true});
+const custom='rules:\n  - id: custom-copy-lead\n    languages: [c]\n    pattern: memcpy($DST, $SRC, $N)\n    message: Custom syntactic lead\n    severity: WARNING\n    metadata:\n      cwe: CWE-125\n';
+fs.writeFileSync(path.join(folder,'custom.yaml'),custom);
+fs.writeFileSync(path.join(folder,'invalid.yaml'),'rules:\n  - id: invalid-rule\n    languages: [c]\n    pattern: [\n');
+const run=(args)=>{const result=spawnSync('semgrep',args,{cwd:product,encoding:'utf8',timeout:45000,maxBuffer:4*1024*1024,windowsHide:true});return {exitCode:result.status,stdout:result.stdout,stderr:result.stderr,error:result.error?.message};};
+const valid=run(['--validate','--config',path.join(folder,'custom.yaml')]);if(valid.exitCode!==0)throw new Error('Valid custom rules rejected');
+const invalid=run(['--validate','--config',path.join(folder,'invalid.yaml')]);if(invalid.exitCode===0)throw new Error('Invalid candidate unexpectedly validated');
+const scan=run(['scan','--config',path.join(folder,'custom.yaml'),'--json','--quiet','--metrics','off','--no-git-ignore',path.join(product,'scripts/fixtures/rule-recall/memcpy_source_extent.c')]);if(scan.exitCode!==0)throw new Error('Custom scan failed');
+const result=JSON.parse(scan.stdout);if(!result.results.length||result.results.some(r=>r.check_id.split('.').at(-1)!=='custom-copy-lead'))throw new Error('Configured custom rules not respected');
+const text=fs.readFileSync(active,'utf8'),ids=[...text.matchAll(/^  - id: (.+)$/gm)].map(m=>m[1]);if(new Set(ids).size!==ids.length)throw new Error('Duplicate active rule identifiers');
+if(sha(active)!==before)throw new Error('Validation/custom scan mutated active rules');
+fs.writeFileSync(path.join(evidence,'configuration-probe.json'),JSON.stringify({activeRulesSha256:before,uniqueActiveIds:ids.length,validCustomExit:valid.exitCode,invalidCandidateExit:invalid.exitCode,customScanExit:scan.exitCode,customFindings:result.results.length,activeRulesUnchanged:true,invalidOutput:invalid.stderr,scope:'temporary custom config; default new rule is not silently injected into custom/embedded configurations'},null,2)+'\n');
+console.log(JSON.stringify({uniqueActiveIds:ids.length,validCustomExit:valid.exitCode,invalidCandidateExit:invalid.exitCode,customScanExit:scan.exitCode,customFindings:result.results.length,activeRulesUnchanged:true}));

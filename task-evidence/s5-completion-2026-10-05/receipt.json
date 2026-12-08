@@ -1,0 +1,315 @@
+{
+  "schemaVersion": 1,
+  "completedAt": "2026-10-05T14:13:38.048Z",
+  "branch": "codex/recall-coverage-sol",
+  "baseCommit": "fc89dc05294311fb8e85555547ec63fe56e59e1c",
+  "reviewedStage": "S5 only",
+  "review": {
+    "model": "gpt-6.1-sol",
+    "effort": "max",
+    "findings": 4,
+    "severity": "P2",
+    "correction": "One fix pass, including build-profile changes during post-Apply; no second reviewer"
+  },
+  "sourceFileHashes": {
+    "vulsdetector-extension/vulsdetector/resources/semgrepJobRunner.ps1": "cf7e9cef1143de899c0fe88aef472900fe48e267f35b054bdf3bb7fd89b96c59",
+    "vulsdetector-extension/vulsdetector/scripts/compiler_facts_test.cjs": "4cca4061c529da4f42f202eca79bdac29f8a1754850a647f82b2776aed1e3b3d",
+    "vulsdetector-extension/vulsdetector/scripts/compiler_snapshot_test.cjs": "439fb3acbeceac259a827dab86650f940a953e3c91a7b908359c56086d76335e",
+    "vulsdetector-extension/vulsdetector/scripts/cppcheck_repair_host_test.cjs": "c48bea99a909fe5fd6b4856f131ccc5a5e44a8b984bbab0239787f5fbe3d9daa",
+    "vulsdetector-extension/vulsdetector/scripts/explainer_host_test.cjs": "118fd9d6d9fb741611224ecf80e422c535f772c57d29e038e7962b1ae2e5ccb6",
+    "vulsdetector-extension/vulsdetector/scripts/fixtures/fake_semgrep_lsp.cjs": "7667dad25a826686da4ecc67f4e394139bf14d67315988e9eea4a6d55b3213b2",
+    "vulsdetector-extension/vulsdetector/scripts/live_scan_test.cjs": "03f5397e119a7184b69f11ec97127bc7a0bb12ddbddf65b9a928bdb2a19f2230",
+    "vulsdetector-extension/vulsdetector/scripts/persistent_scan_manager_test.cjs": "3a4802546a7c9196e6275aabe44e8c105aa4e1786e9546a864e0a2e7008b5f6a",
+    "vulsdetector-extension/vulsdetector/scripts/persistent_snapshot_host_test.cjs": "3e145c6fe7c81f2192e603a3d511ad0fd4f6ed1165f62b6c5de84cdfb90f244f",
+    "vulsdetector-extension/vulsdetector/scripts/repair_certification_test.cjs": "58649993200c78489f0eb368487b76f9b2c4e8b06091cdc7af1b6a7f57372ae3",
+    "vulsdetector-extension/vulsdetector/scripts/repair_snapshot_test.cjs": "c77f132681a49c2a33a53f49818e2636e71dc672dadc02a8d32951d955bf6fa8",
+    "vulsdetector-extension/vulsdetector/scripts/scan_pipeline_integration_test.cjs": "e6e7776aa4f986115309e4a8c4276d1ddf7e347ca55471a91ca76970a8e00feb",
+    "vulsdetector-extension/vulsdetector/scripts/scan_snapshot_host_test.cjs": "84d25b22d74e4b12523a8daa7215678fd1a46a377c185ec7aa2bbfcba74e3630",
+    "vulsdetector-extension/vulsdetector/scripts/scan_snapshot_test.cjs": "c84ef29d2a9cd4e0f12f27ae8e9ab29aefaeafe56d56b1990830194898eaac94",
+    "vulsdetector-extension/vulsdetector/scripts/semgrep_lsp_failure_test.cjs": "2fa01e4750d23ea5428da5788cdb531265162a416f6d46838a7d36bd54ca8fdf",
+    "vulsdetector-extension/vulsdetector/scripts/threat_coverage_host_test.cjs": "3551ad0c3276d35db08fd09aaa054f20a2a2348cb0347b31333cd0b10dc37719",
+    "vulsdetector-extension/vulsdetector/src/compilerFacts.ts": "fd9526940d8b050c4cbd5d8566b7e790a8b8567f6586ae222981d2faecc4f1cf",
+    "vulsdetector-extension/vulsdetector/src/extension.ts": "3a3ed1bec0fe5e4375e08eeed67d7ec3bb6c9c2d8ad358f73b0186215ce58467",
+    "vulsdetector-extension/vulsdetector/src/findingIdentity.ts": "d2c402f64a622ce15a4c456a29324cd09848554ff68ec9e5e8996aa27d4435f0",
+    "vulsdetector-extension/vulsdetector/src/findingTypes.ts": "9838eb945a4f9d2b57cc9a30e76d07c59f83dae872423d9546aa95238de6ca3b",
+    "vulsdetector-extension/vulsdetector/src/liveScanCoordinator.ts": "2e352d5ade84fc697a683a2d556766ab0d79097992492e58a49eaa2e074c0e70",
+    "vulsdetector-extension/vulsdetector/src/patchVerify.ts": "7d9845156631267ffe68b0c9503334f559404ab44b760444943736d5ce93d4c1",
+    "vulsdetector-extension/vulsdetector/src/persistentScanManager.ts": "854d52525d9aa5bda44c6257433e460b177a4dc5c0ac60d49846ed00265a7025",
+    "vulsdetector-extension/vulsdetector/src/recoveryCoordinator.ts": "6c325e1c0b13440c8f62a441a9237a2cf95630bceb0f0a8dedc6470e3c578502",
+    "vulsdetector-extension/vulsdetector/src/scanCampaign.ts": "ac6ab4202e0427888848eb1f40daa7afec9c212eed0b685bbdc410b646661732",
+    "vulsdetector-extension/vulsdetector/src/scanOutcome.ts": "0afe35bd92edfe597214996d657aab51e90f4f257c6b94c48a1d2e762e694331",
+    "vulsdetector-extension/vulsdetector/src/scanSnapshot.ts": "23ac57d6189927c66c07d4ccf87dfa61eb774b6e20eb0b24d21f26975d7ca426",
+    "vulsdetector-extension/vulsdetector/src/semgrepLspWorker.ts": "86071547f8ad6f9f1a70add404fb55c3e4021679d67eab3382c944ac9121e00a",
+    "vulsdetector-extension/vulsdetector/src/test/persistentLiveSave.test.ts": "597e92b61a28bad2e517e5af786636ec357a888134e4d0e05d36d6262c6c2a80"
+  },
+  "compiledHashes": {
+    "dist": "351b9b4fc01e7d7e71bb0af69465410167d5ae9dd33d30c99a5787e5fd80efaf",
+    "out": "d048aa2608a001cde6187bbc92a93e9edc001eabdff4706f8db77858d3d90a22"
+  },
+  "checks": [
+    {
+      "command": "node scripts/scan_snapshot_test.cjs",
+      "exitCode": 0,
+      "durationMs": 186,
+      "receipt": "required-1791201744339.json"
+    },
+    {
+      "command": "node scripts/scan_pipeline_integration_test.cjs",
+      "exitCode": 0,
+      "durationMs": 328,
+      "receipt": "required-1791201744339.json"
+    },
+    {
+      "command": "node scripts/live_scan_test.cjs",
+      "exitCode": 0,
+      "durationMs": 395,
+      "receipt": "required-1791201744339.json"
+    },
+    {
+      "command": "node scripts/persistent_scan_manager_test.cjs",
+      "exitCode": 0,
+      "durationMs": 407,
+      "receipt": "required-1791201744339.json"
+    },
+    {
+      "command": "node scripts/semgrep_lsp_failure_test.cjs",
+      "exitCode": 0,
+      "durationMs": 16673,
+      "receipt": "required-1791201744339.json"
+    },
+    {
+      "command": "node scripts/live_diagnostics_test.cjs",
+      "exitCode": 0,
+      "durationMs": 219,
+      "receipt": "required-1791201744339.json"
+    },
+    {
+      "command": "node scripts/repair_certification_test.cjs",
+      "exitCode": 0,
+      "durationMs": 118746,
+      "receipt": "required-1791201744339.json"
+    },
+    {
+      "command": "node scripts/semgrep_process_cleanup_test.cjs",
+      "exitCode": 0,
+      "durationMs": 10356,
+      "receipt": "required-1791201744339.json"
+    },
+    {
+      "command": "node scripts/recovery_process_budget_test.cjs",
+      "exitCode": 0,
+      "durationMs": 1725,
+      "receipt": "required-1791201744339.json"
+    },
+    {
+      "command": "node scripts/recovery_coordinator_test.cjs",
+      "exitCode": 0,
+      "durationMs": 633,
+      "receipt": "required-1791201744339.json"
+    },
+    {
+      "command": "node scripts/build_configuration_test.cjs",
+      "exitCode": 0,
+      "durationMs": 7444,
+      "receipt": "required-1791201744339.json"
+    },
+    {
+      "command": "node scripts/compiler_facts_test.cjs",
+      "exitCode": 0,
+      "durationMs": 10259,
+      "receipt": "required-1791201744339.json"
+    },
+    {
+      "command": "node scripts/scan_snapshot_host_test.cjs",
+      "exitCode": 0,
+      "durationMs": 688,
+      "receipt": "required-1791201744339.json"
+    },
+    {
+      "command": "node scripts/repair_snapshot_test.cjs",
+      "exitCode": 0,
+      "durationMs": 863,
+      "receipt": "replay-1791202037149.json"
+    },
+    {
+      "command": "node scripts/compiler_snapshot_test.cjs",
+      "exitCode": 0,
+      "durationMs": 14637,
+      "receipt": "required-1791201744339.json"
+    },
+    {
+      "command": "node scripts/scan_outcome_test.cjs",
+      "exitCode": 0,
+      "durationMs": 116,
+      "receipt": "affected-1791201577574.json"
+    },
+    {
+      "command": "node scripts/semgrep_outcome_test.cjs",
+      "exitCode": 0,
+      "durationMs": 120,
+      "receipt": "affected-1791201577574.json"
+    },
+    {
+      "command": "node scripts/campaign_host_test.cjs",
+      "exitCode": 0,
+      "durationMs": 294,
+      "receipt": "affected-1791201577574.json"
+    },
+    {
+      "command": "node scripts/g3_s4_host_test.cjs",
+      "exitCode": 0,
+      "durationMs": 400,
+      "receipt": "affected-1791201577574.json"
+    },
+    {
+      "command": "node scripts/threat_coverage_host_test.cjs",
+      "exitCode": 0,
+      "durationMs": 617,
+      "receipt": "affected-1791201577574.json"
+    },
+    {
+      "command": "node scripts/report_panel_host_test.cjs",
+      "exitCode": 0,
+      "durationMs": 150,
+      "receipt": "affected-1791201577574.json"
+    },
+    {
+      "command": "node scripts/explainer_host_test.cjs",
+      "exitCode": 0,
+      "durationMs": 629,
+      "receipt": "affected-1791201577574.json"
+    },
+    {
+      "command": "node scripts/explainer_context_test.cjs",
+      "exitCode": 0,
+      "durationMs": 152,
+      "receipt": "affected-1791201577574.json"
+    },
+    {
+      "command": "node scripts/explainer_repair_behavior_test.cjs",
+      "exitCode": 0,
+      "durationMs": 10430,
+      "receipt": "affected-1791201577574.json"
+    },
+    {
+      "command": "node scripts/codeql_repair_host_test.cjs",
+      "exitCode": 0,
+      "durationMs": 328,
+      "receipt": "affected-1791201577574.json"
+    },
+    {
+      "command": "node scripts/cppcheck_repair_test.cjs",
+      "exitCode": 0,
+      "durationMs": 219,
+      "receipt": "affected-1791201577574.json"
+    },
+    {
+      "command": "node scripts/explain_deadline_test.cjs",
+      "exitCode": 0,
+      "durationMs": 2832,
+      "receipt": "affected-1791201577574.json"
+    },
+    {
+      "command": "node scripts/persistent_snapshot_host_test.cjs",
+      "exitCode": 0,
+      "durationMs": 296,
+      "receipt": "required-1791201744339.json"
+    },
+    {
+      "command": "node scripts/coverage_export_test.cjs",
+      "exitCode": 0,
+      "durationMs": 131,
+      "receipt": "affected-1791201577574.json"
+    },
+    {
+      "command": "node scripts/cppcheck_repair_host_test.cjs",
+      "exitCode": 0,
+      "durationMs": 22167,
+      "receipt": "replay-1791202037149.json"
+    }
+  ],
+  "builds": [
+    {
+      "command": "rtk proxy npm run compile-tests",
+      "exitCode": 0,
+      "log": "logs/compile-tests-final.log"
+    },
+    {
+      "command": "rtk proxy npm run compile",
+      "exitCode": 0,
+      "log": "logs/compile-final.log"
+    }
+  ],
+  "vscode": {
+    "command": "rtk proxy npx --no-install vscode-test",
+    "exitCode": 0,
+    "durationMs": 50497,
+    "log": "logs/vscode-host.log"
+  },
+  "processCleanup": {
+    "ownedWorkerJobWrapperProcesses": 0,
+    "receipt": "process-cleanup-final.json"
+  },
+  "actualCampaign": {
+    "file": "actual-snapshot-campaign.json",
+    "durationMs": 16962,
+    "coverage": {
+      "discoveryComplete": true,
+      "includedFiles": 1,
+      "excludedFiles": 0,
+      "analyzedFiles": 1,
+      "completeFiles": 0,
+      "partialFiles": 1,
+      "failedFiles": 0,
+      "skippedFiles": 0,
+      "cancelledFiles": 0,
+      "unknownFiles": 0,
+      "scopedComplete": false
+    },
+    "outcomes": [
+      {
+        "mode": "raw",
+        "state": "partial",
+        "findings": 1,
+        "dependencies": 0
+      },
+      {
+        "mode": "c-identifier-rewrite",
+        "state": "partial",
+        "findings": 1,
+        "dependencies": 0
+      },
+      {
+        "mode": "preprocessed",
+        "state": "partial",
+        "findings": 1,
+        "dependencies": 12
+      }
+    ]
+  },
+  "preservation": {
+    "originalProductInputs": {
+      "checked": 64,
+      "changed": []
+    },
+    "geminiCommit": "2864d21fe63af179e198d23356038c9493cdbd57",
+    "geminiClean": true,
+    "oldPlansReviewsChanged": false
+  },
+  "limits": [
+    "No held-out recall/accuracy gain claim",
+    "Owning headers without immutable translation units abstain",
+    "Unknown dependencies and incomplete persistent output do not reuse/clear evidence",
+    "Project compilation database/configuration flags abstain from fallback repair certification",
+    "G5 native screen acceptance and non-Windows cleanup not verified",
+    "S1 corpus measurements and S6-S8 pending"
+  ],
+  "priorIntegrationFailure": {
+    "result": "One concurrent real-campaign/VS Code attempt retained an old beta.cpp alert past the test deadline; the isolated rerun passed.",
+    "rootCause": "Not established from the first failure log; final repeated concurrent check is recorded above, not treated as proof of the initial cause."
+  },
+  "implementationCommit": "357b692721c8111bc50e0803e0df1c030689bf21",
+  "worktreeStatus": "",
+  "postCommitSourceHashesVerified": 29,
+  "postCommitVerificationAt": "2026-10-05T14:17:10.634Z"
+}

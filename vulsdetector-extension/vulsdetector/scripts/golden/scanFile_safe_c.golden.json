@@ -1,0 +1,744 @@
+{
+  "findingCount": 0,
+  "findings": [],
+  "campaignOutcomes": [
+    {
+      "configurationId": "default",
+      "engine": "semgrep",
+      "file": "<ROOT>/src/safe.c",
+      "findings": [],
+      "issues": [],
+      "mapping": "exact",
+      "receipt": {
+        "analysisVersion": "snapshot-v1",
+        "configurationId": "default",
+        "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "dependencyState": "unknown",
+        "id": "<UUID>",
+        "profileSha256": "<PATHHASH>",
+        "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+        "sourceSha256": "847707b4ae2992f381781c5085511f0a8c0b2720cf8c8d6ce4438272ccf4e7d0",
+        "sourceUri": "<ROOT>/src/safe.c",
+        "toolIdentity": "semgrep <VERSION>"
+      },
+      "sourceMode": "raw",
+      "state": "complete"
+    },
+    {
+      "configurationId": "default",
+      "engine": "cppcheck",
+      "file": "<ROOT>/src/safe.c",
+      "filteredFindings": 0,
+      "findings": [],
+      "issues": [],
+      "mapping": "exact",
+      "receipt": {
+        "analysisVersion": "cppcheck-sarif-v2",
+        "configurationId": "default",
+        "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "dependencyState": "unknown",
+        "id": "<UUID>",
+        "profileSha256": "<PATHHASH>",
+        "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+        "sourceSha256": "847707b4ae2992f381781c5085511f0a8c0b2720cf8c8d6ce4438272ccf4e7d0",
+        "sourceUri": "<ROOT>/src/safe.c",
+        "toolIdentity": "{\"command\":\"<cppcheck>\",\"args\":[\"--output-format=sarif\",\"--enable=warning,missingInclude\",\"--inconclusive\",\"--check-level=normal\",\"--inline-suppr\",\"--quiet\"],\"mode\":\"files\"}"
+      },
+      "sourceMode": "raw",
+      "state": "complete"
+    },
+    {
+      "configurationId": "default",
+      "engine": "vulsdetector-interval",
+      "file": "<ROOT>/src/safe.c",
+      "findings": [],
+      "issues": [],
+      "mapping": "exact",
+      "receipt": {
+        "analysisVersion": "bounded-text-v1",
+        "configurationId": "default",
+        "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "dependencyState": "unknown",
+        "id": "<UUID>",
+        "profileSha256": "<PATHHASH>",
+        "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+        "sourceSha256": "847707b4ae2992f381781c5085511f0a8c0b2720cf8c8d6ce4438272ccf4e7d0",
+        "sourceUri": "<ROOT>/src/safe.c",
+        "toolIdentity": "vulsdetector-interval:bounded-text-v1"
+      },
+      "sourceMode": "raw",
+      "state": "complete"
+    },
+    {
+      "configurationId": "default",
+      "engine": "vulsdetector-lifetime",
+      "file": "<ROOT>/src/safe.c",
+      "findings": [],
+      "issues": [],
+      "mapping": "exact",
+      "receipt": {
+        "analysisVersion": "bounded-text-v1",
+        "configurationId": "default",
+        "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "dependencyState": "unknown",
+        "id": "<UUID>",
+        "profileSha256": "<PATHHASH>",
+        "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+        "sourceSha256": "847707b4ae2992f381781c5085511f0a8c0b2720cf8c8d6ce4438272ccf4e7d0",
+        "sourceUri": "<ROOT>/src/safe.c",
+        "toolIdentity": "vulsdetector-lifetime:bounded-text-v1"
+      },
+      "sourceMode": "raw",
+      "state": "complete"
+    },
+    {
+      "configurationId": "default",
+      "engine": "vulsdetector-buffer-summary",
+      "file": "<ROOT>/src/safe.c",
+      "findings": [],
+      "issues": [],
+      "mapping": "exact",
+      "receipt": {
+        "analysisVersion": "bounded-text-v1",
+        "configurationId": "default",
+        "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "dependencyState": "unknown",
+        "id": "<UUID>",
+        "profileSha256": "<PATHHASH>",
+        "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+        "sourceSha256": "847707b4ae2992f381781c5085511f0a8c0b2720cf8c8d6ce4438272ccf4e7d0",
+        "sourceUri": "<ROOT>/src/safe.c",
+        "toolIdentity": "vulsdetector-buffer-summary:bounded-text-v1"
+      },
+      "sourceMode": "raw",
+      "state": "complete"
+    },
+    {
+      "configurationId": "default",
+      "engine": "secrets",
+      "file": "<ROOT>/src/safe.c",
+      "findings": [],
+      "issues": [],
+      "mapping": "exact",
+      "receipt": {
+        "analysisVersion": "bounded-text-v1",
+        "configurationId": "default",
+        "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "dependencyState": "unknown",
+        "id": "<UUID>",
+        "profileSha256": "<PATHHASH>",
+        "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+        "sourceSha256": "847707b4ae2992f381781c5085511f0a8c0b2720cf8c8d6ce4438272ccf4e7d0",
+        "sourceUri": "<ROOT>/src/safe.c",
+        "toolIdentity": "secrets:bounded-text-v1"
+      },
+      "sourceMode": "raw",
+      "state": "complete"
+    },
+    {
+      "configurationId": "default",
+      "engine": "vulsdetector-structural",
+      "file": "<ROOT>/src/safe.c",
+      "findings": [],
+      "issues": [
+        {
+          "code": "structural-compiler-unavailable",
+          "file": "<ROOT>/src/safe.c",
+          "message": "Build profile fallback-<PATHHASH>: JSON AST analysis requires the selected Clang driver. The project compiler is not automatically replaced."
+        },
+        {
+          "code": "structural-dependency-closure-unknown",
+          "file": "<ROOT>/src/safe.c",
+          "message": "Response and declared header hashes are recorded; transitive compiler include dependencies are not yet captured."
+        },
+        {
+          "code": "structural-build-database-missing",
+          "file": "<ROOT>/src/safe.c",
+          "message": "No compilation database; using disclosed fallback language flags."
+        },
+        {
+          "code": "structural-driver-mode-unsupported",
+          "file": "<ROOT>/src/safe.c",
+          "message": "JSON AST analysis requires the selected Clang driver. The project compiler is not automatically replaced."
+        }
+      ],
+      "mapping": "exact",
+      "receipt": {
+        "analysisVersion": "structural-v2-range-loop",
+        "configurationId": "default",
+        "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "dependencyState": "unknown",
+        "id": "<UUID>",
+        "profileSha256": "<PATHHASH>",
+        "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+        "sourceSha256": "847707b4ae2992f381781c5085511f0a8c0b2720cf8c8d6ce4438272ccf4e7d0",
+        "sourceUri": "<ROOT>/src/safe.c",
+        "toolIdentity": "semgrep <VERSION>"
+      },
+      "sourceMode": "compiler-ast",
+      "state": "partial"
+    }
+  ],
+  "scanSummary": {
+    "campaign": {
+      "availableEngines": [
+        "semgrep",
+        "cppcheck",
+        "codeql",
+        "vulsdetector-interval",
+        "vulsdetector-lifetime",
+        "vulsdetector-buffer-summary",
+        "secrets",
+        "vulsdetector-structural"
+      ],
+      "budgets": {
+        "admittedFiles": 1,
+        "contextIndexedBytes": 70,
+        "contextIndexedFiles": 1,
+        "contextResolutionMaxFiles": 4000,
+        "contextTruncated": false,
+        "deferredByAdmissionFiles": 0,
+        "localAnalysisMaxFiles": 500,
+        "localAnalysisMaxTotalBytes": 32000000,
+        "snapshotStoreBytes": 95,
+        "snapshotStoreEntries": 1,
+        "snapshotStoreEvictedCount": 0,
+        "sourceAdmissionLimit": 10000
+      },
+      "discovery": {
+        "discoveryComplete": true,
+        "excludePatterns": [],
+        "excludedFiles": [],
+        "includePatterns": [],
+        "includedFiles": [
+          "<ROOT>/src/safe.c"
+        ],
+        "issues": [],
+        "roots": []
+      },
+      "enabledEngines": [
+        "semgrep",
+        "cppcheck",
+        "vulsdetector-interval",
+        "vulsdetector-lifetime",
+        "vulsdetector-buffer-summary",
+        "secrets",
+        "vulsdetector-structural"
+      ],
+      "outcomes": [
+        {
+          "configurationId": "default",
+          "engine": "semgrep",
+          "file": "<ROOT>/src/safe.c",
+          "findings": [],
+          "issues": [],
+          "mapping": "exact",
+          "receipt": {
+            "analysisVersion": "snapshot-v1",
+            "configurationId": "default",
+            "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "dependencyState": "unknown",
+            "id": "<UUID>",
+            "profileSha256": "<PATHHASH>",
+            "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+            "sourceSha256": "847707b4ae2992f381781c5085511f0a8c0b2720cf8c8d6ce4438272ccf4e7d0",
+            "sourceUri": "<ROOT>/src/safe.c",
+            "toolIdentity": "semgrep <VERSION>"
+          },
+          "sourceMode": "raw",
+          "state": "complete"
+        },
+        {
+          "configurationId": "default",
+          "engine": "cppcheck",
+          "file": "<ROOT>/src/safe.c",
+          "filteredFindings": 0,
+          "findings": [],
+          "issues": [],
+          "mapping": "exact",
+          "receipt": {
+            "analysisVersion": "cppcheck-sarif-v2",
+            "configurationId": "default",
+            "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "dependencyState": "unknown",
+            "id": "<UUID>",
+            "profileSha256": "<PATHHASH>",
+            "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+            "sourceSha256": "847707b4ae2992f381781c5085511f0a8c0b2720cf8c8d6ce4438272ccf4e7d0",
+            "sourceUri": "<ROOT>/src/safe.c",
+            "toolIdentity": "{\"command\":\"<cppcheck>\",\"args\":[\"--output-format=sarif\",\"--enable=warning,missingInclude\",\"--inconclusive\",\"--check-level=normal\",\"--inline-suppr\",\"--quiet\"],\"mode\":\"files\"}"
+          },
+          "sourceMode": "raw",
+          "state": "complete"
+        },
+        {
+          "configurationId": "default",
+          "engine": "vulsdetector-interval",
+          "file": "<ROOT>/src/safe.c",
+          "findings": [],
+          "issues": [],
+          "mapping": "exact",
+          "receipt": {
+            "analysisVersion": "bounded-text-v1",
+            "configurationId": "default",
+            "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "dependencyState": "unknown",
+            "id": "<UUID>",
+            "profileSha256": "<PATHHASH>",
+            "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+            "sourceSha256": "847707b4ae2992f381781c5085511f0a8c0b2720cf8c8d6ce4438272ccf4e7d0",
+            "sourceUri": "<ROOT>/src/safe.c",
+            "toolIdentity": "vulsdetector-interval:bounded-text-v1"
+          },
+          "sourceMode": "raw",
+          "state": "complete"
+        },
+        {
+          "configurationId": "default",
+          "engine": "vulsdetector-lifetime",
+          "file": "<ROOT>/src/safe.c",
+          "findings": [],
+          "issues": [],
+          "mapping": "exact",
+          "receipt": {
+            "analysisVersion": "bounded-text-v1",
+            "configurationId": "default",
+            "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "dependencyState": "unknown",
+            "id": "<UUID>",
+            "profileSha256": "<PATHHASH>",
+            "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+            "sourceSha256": "847707b4ae2992f381781c5085511f0a8c0b2720cf8c8d6ce4438272ccf4e7d0",
+            "sourceUri": "<ROOT>/src/safe.c",
+            "toolIdentity": "vulsdetector-lifetime:bounded-text-v1"
+          },
+          "sourceMode": "raw",
+          "state": "complete"
+        },
+        {
+          "configurationId": "default",
+          "engine": "vulsdetector-buffer-summary",
+          "file": "<ROOT>/src/safe.c",
+          "findings": [],
+          "issues": [],
+          "mapping": "exact",
+          "receipt": {
+            "analysisVersion": "bounded-text-v1",
+            "configurationId": "default",
+            "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "dependencyState": "unknown",
+            "id": "<UUID>",
+            "profileSha256": "<PATHHASH>",
+            "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+            "sourceSha256": "847707b4ae2992f381781c5085511f0a8c0b2720cf8c8d6ce4438272ccf4e7d0",
+            "sourceUri": "<ROOT>/src/safe.c",
+            "toolIdentity": "vulsdetector-buffer-summary:bounded-text-v1"
+          },
+          "sourceMode": "raw",
+          "state": "complete"
+        },
+        {
+          "configurationId": "default",
+          "engine": "secrets",
+          "file": "<ROOT>/src/safe.c",
+          "findings": [],
+          "issues": [],
+          "mapping": "exact",
+          "receipt": {
+            "analysisVersion": "bounded-text-v1",
+            "configurationId": "default",
+            "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "dependencyState": "unknown",
+            "id": "<UUID>",
+            "profileSha256": "<PATHHASH>",
+            "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+            "sourceSha256": "847707b4ae2992f381781c5085511f0a8c0b2720cf8c8d6ce4438272ccf4e7d0",
+            "sourceUri": "<ROOT>/src/safe.c",
+            "toolIdentity": "secrets:bounded-text-v1"
+          },
+          "sourceMode": "raw",
+          "state": "complete"
+        },
+        {
+          "configurationId": "default",
+          "engine": "vulsdetector-structural",
+          "file": "<ROOT>/src/safe.c",
+          "findings": [],
+          "issues": [
+            {
+              "code": "structural-compiler-unavailable",
+              "file": "<ROOT>/src/safe.c",
+              "message": "Build profile fallback-<PATHHASH>: JSON AST analysis requires the selected Clang driver. The project compiler is not automatically replaced."
+            },
+            {
+              "code": "structural-dependency-closure-unknown",
+              "file": "<ROOT>/src/safe.c",
+              "message": "Response and declared header hashes are recorded; transitive compiler include dependencies are not yet captured."
+            },
+            {
+              "code": "structural-build-database-missing",
+              "file": "<ROOT>/src/safe.c",
+              "message": "No compilation database; using disclosed fallback language flags."
+            },
+            {
+              "code": "structural-driver-mode-unsupported",
+              "file": "<ROOT>/src/safe.c",
+              "message": "JSON AST analysis requires the selected Clang driver. The project compiler is not automatically replaced."
+            }
+          ],
+          "mapping": "exact",
+          "receipt": {
+            "analysisVersion": "structural-v2-range-loop",
+            "configurationId": "default",
+            "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "dependencyState": "unknown",
+            "id": "<UUID>",
+            "profileSha256": "<PATHHASH>",
+            "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+            "sourceSha256": "847707b4ae2992f381781c5085511f0a8c0b2720cf8c8d6ce4438272ccf4e7d0",
+            "sourceUri": "<ROOT>/src/safe.c",
+            "toolIdentity": "semgrep <VERSION>"
+          },
+          "sourceMode": "compiler-ast",
+          "state": "partial"
+        }
+      ],
+      "persistedReceiptPath": ".vulsdetector-reports/scan-coverage-receipt.json",
+      "requestedConfigurationIds": [
+        "default"
+      ],
+      "scanId": "<VOLATILE>",
+      "schemaVersion": 1
+    },
+    "codeqlAdditionalCount": 0,
+    "codeqlCount": 0,
+    "codeqlProfile": {
+      "customQueriesEnabled": true,
+      "durationMs": "<VOLATILE>",
+      "experimentalEnabled": false,
+      "profile": "standard",
+      "querySpecs": [
+        "codeql/cpp-queries:codeql-suites/cpp-security-extended.qls",
+        "D:\\FYP\\vulsdetector-extension\\vulsdetector\\vulsdetector-queries\\cpp\\codeql-suites\\vulsdetector-cpp-security.qls"
+      ],
+      "resolvedQueryCount": 0
+    },
+    "codeqlStatus": "disabled",
+    "cppcheckAdditionalCount": 0,
+    "cppcheckCount": 0,
+    "cppcheckStatus": "0 security findings",
+    "explainerLabel": "Ollama / vulsdetector-explainer (Privacy Mode)",
+    "rankingLabel": "Deterministic invariant evidence (all alerts retained)",
+    "scanTarget": "safe.c",
+    "scannedFiles": 1,
+    "semgrepCount": 0,
+    "unanalyzed": []
+  },
+  "coverageReceipt": [
+    {
+      "file": ".vulsdetector-reports/scan-coverage-receipt.json",
+      "content": {
+        "admissions": {
+          "admittedFiles": 1,
+          "deferredFiles": 0,
+          "discoveredFiles": 1,
+          "discoveryComplete": true,
+          "excludedDirectories": 0,
+          "excludedFiles": 0
+        },
+        "budgets": {
+          "admittedFiles": 1,
+          "contextIndexedBytes": 70,
+          "contextIndexedFiles": 1,
+          "contextResolutionMaxFiles": 4000,
+          "contextTruncated": false,
+          "deferredByAdmissionFiles": 0,
+          "localAnalysisMaxFiles": 500,
+          "localAnalysisMaxTotalBytes": 32000000,
+          "snapshotStoreBytes": 95,
+          "snapshotStoreEntries": 1,
+          "snapshotStoreEvictedCount": 0,
+          "sourceAdmissionLimit": 10000
+        },
+        "canReportNoFindings": false,
+        "cancelled": false,
+        "cleanResultDecision": {
+          "canReportNoFindings": false,
+          "reason": "One or more included files were not completely analyzed across all enabled checks."
+        },
+        "counts": {
+          "analyzedFiles": 1,
+          "cancelledFiles": 0,
+          "completeFiles": 0,
+          "cppcheckFilteredFindings": 0,
+          "discoveryComplete": true,
+          "excludedFiles": 0,
+          "failedFiles": 0,
+          "includedFiles": 1,
+          "partialFiles": 1,
+          "scopedComplete": false,
+          "skippedFiles": 0,
+          "unknownFiles": 0
+        },
+        "disabledEngines": [
+          "codeql"
+        ],
+        "discovery": {
+          "discoveryComplete": true,
+          "excludePatterns": [],
+          "excludedFiles": [],
+          "includePatterns": [],
+          "includedFiles": [
+            "safe.c"
+          ],
+          "issues": [],
+          "roots": []
+        },
+        "enabledEngines": [
+          "semgrep",
+          "cppcheck",
+          "vulsdetector-interval",
+          "vulsdetector-lifetime",
+          "vulsdetector-buffer-summary",
+          "secrets",
+          "vulsdetector-structural"
+        ],
+        "engineOutcomes": [
+          {
+            "configurationId": "default",
+            "engine": "semgrep",
+            "file": "safe.c",
+            "findings": [],
+            "issues": [],
+            "mapping": "exact",
+            "receipt": {
+              "analysisVersion": "snapshot-v1",
+              "configurationId": "default",
+              "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "dependencyState": "unknown",
+              "id": "<UUID>",
+              "profileSha256": "<PATHHASH>",
+              "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+              "sourceSha256": "847707b4ae2992f381781c5085511f0a8c0b2720cf8c8d6ce4438272ccf4e7d0",
+              "sourceUri": "safe.c",
+              "toolIdentity": "semgrep <VERSION>"
+            },
+            "sourceMode": "raw",
+            "state": "complete"
+          },
+          {
+            "configurationId": "default",
+            "engine": "cppcheck",
+            "file": "safe.c",
+            "filteredFindings": 0,
+            "findings": [],
+            "issues": [],
+            "mapping": "exact",
+            "receipt": {
+              "analysisVersion": "cppcheck-sarif-v2",
+              "configurationId": "default",
+              "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "dependencyState": "unknown",
+              "id": "<UUID>",
+              "profileSha256": "<PATHHASH>",
+              "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+              "sourceSha256": "847707b4ae2992f381781c5085511f0a8c0b2720cf8c8d6ce4438272ccf4e7d0",
+              "sourceUri": "safe.c",
+              "toolIdentity": "{\"command\":\"<cppcheck>\",\"args\":[\"--output-format=sarif\",\"--enable=warning,missingInclude\",\"--inconclusive\",\"--check-level=normal\",\"--inline-suppr\",\"--quiet\"],\"mode\":\"files\"}"
+            },
+            "sourceMode": "raw",
+            "state": "complete"
+          },
+          {
+            "configurationId": "default",
+            "engine": "vulsdetector-interval",
+            "file": "safe.c",
+            "findings": [],
+            "issues": [],
+            "mapping": "exact",
+            "receipt": {
+              "analysisVersion": "bounded-text-v1",
+              "configurationId": "default",
+              "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "dependencyState": "unknown",
+              "id": "<UUID>",
+              "profileSha256": "<PATHHASH>",
+              "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+              "sourceSha256": "847707b4ae2992f381781c5085511f0a8c0b2720cf8c8d6ce4438272ccf4e7d0",
+              "sourceUri": "safe.c",
+              "toolIdentity": "vulsdetector-interval:bounded-text-v1"
+            },
+            "sourceMode": "raw",
+            "state": "complete"
+          },
+          {
+            "configurationId": "default",
+            "engine": "vulsdetector-lifetime",
+            "file": "safe.c",
+            "findings": [],
+            "issues": [],
+            "mapping": "exact",
+            "receipt": {
+              "analysisVersion": "bounded-text-v1",
+              "configurationId": "default",
+              "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "dependencyState": "unknown",
+              "id": "<UUID>",
+              "profileSha256": "<PATHHASH>",
+              "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+              "sourceSha256": "847707b4ae2992f381781c5085511f0a8c0b2720cf8c8d6ce4438272ccf4e7d0",
+              "sourceUri": "safe.c",
+              "toolIdentity": "vulsdetector-lifetime:bounded-text-v1"
+            },
+            "sourceMode": "raw",
+            "state": "complete"
+          },
+          {
+            "configurationId": "default",
+            "engine": "vulsdetector-buffer-summary",
+            "file": "safe.c",
+            "findings": [],
+            "issues": [],
+            "mapping": "exact",
+            "receipt": {
+              "analysisVersion": "bounded-text-v1",
+              "configurationId": "default",
+              "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "dependencyState": "unknown",
+              "id": "<UUID>",
+              "profileSha256": "<PATHHASH>",
+              "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+              "sourceSha256": "847707b4ae2992f381781c5085511f0a8c0b2720cf8c8d6ce4438272ccf4e7d0",
+              "sourceUri": "safe.c",
+              "toolIdentity": "vulsdetector-buffer-summary:bounded-text-v1"
+            },
+            "sourceMode": "raw",
+            "state": "complete"
+          },
+          {
+            "configurationId": "default",
+            "engine": "secrets",
+            "file": "safe.c",
+            "findings": [],
+            "issues": [],
+            "mapping": "exact",
+            "receipt": {
+              "analysisVersion": "bounded-text-v1",
+              "configurationId": "default",
+              "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "dependencyState": "unknown",
+              "id": "<UUID>",
+              "profileSha256": "<PATHHASH>",
+              "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+              "sourceSha256": "847707b4ae2992f381781c5085511f0a8c0b2720cf8c8d6ce4438272ccf4e7d0",
+              "sourceUri": "safe.c",
+              "toolIdentity": "secrets:bounded-text-v1"
+            },
+            "sourceMode": "raw",
+            "state": "complete"
+          },
+          {
+            "configurationId": "default",
+            "engine": "vulsdetector-structural",
+            "file": "safe.c",
+            "findings": [],
+            "issues": [
+              {
+                "code": "structural-compiler-unavailable",
+                "file": "safe.c",
+                "message": "Build profile fallback-<PATHHASH>: JSON AST analysis requires the selected Clang driver. The project compiler is not automatically replaced."
+              },
+              {
+                "code": "structural-dependency-closure-unknown",
+                "file": "safe.c",
+                "message": "Response and declared header hashes are recorded; transitive compiler include dependencies are not yet captured."
+              },
+              {
+                "code": "structural-build-database-missing",
+                "file": "safe.c",
+                "message": "No compilation database; using disclosed fallback language flags."
+              },
+              {
+                "code": "structural-driver-mode-unsupported",
+                "file": "safe.c",
+                "message": "JSON AST analysis requires the selected Clang driver. The project compiler is not automatically replaced."
+              }
+            ],
+            "mapping": "exact",
+            "receipt": {
+              "analysisVersion": "structural-v2-range-loop",
+              "configurationId": "default",
+              "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "dependencyState": "unknown",
+              "id": "<UUID>",
+              "profileSha256": "<PATHHASH>",
+              "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+              "sourceSha256": "847707b4ae2992f381781c5085511f0a8c0b2720cf8c8d6ce4438272ccf4e7d0",
+              "sourceUri": "safe.c",
+              "toolIdentity": "semgrep <VERSION>"
+            },
+            "sourceMode": "compiler-ast",
+            "state": "partial"
+          }
+        ],
+        "engineTimings": {},
+        "headline": "Analysis coverage incomplete: 1 of 1 file analyzed (1 partial).",
+        "issues": [
+          {
+            "code": "structural-compiler-unavailable",
+            "configurationId": "default",
+            "engine": "vulsdetector-structural",
+            "file": "safe.c",
+            "message": "Build profile fallback-<PATHHASH>: JSON AST analysis requires the selected Clang driver. The project compiler is not automatically replaced."
+          },
+          {
+            "code": "structural-dependency-closure-unknown",
+            "configurationId": "default",
+            "engine": "vulsdetector-structural",
+            "file": "safe.c",
+            "message": "Response and declared header hashes are recorded; transitive compiler include dependencies are not yet captured."
+          },
+          {
+            "code": "structural-build-database-missing",
+            "configurationId": "default",
+            "engine": "vulsdetector-structural",
+            "file": "safe.c",
+            "message": "No compilation database; using disclosed fallback language flags."
+          },
+          {
+            "code": "structural-driver-mode-unsupported",
+            "configurationId": "default",
+            "engine": "vulsdetector-structural",
+            "file": "safe.c",
+            "message": "JSON AST analysis requires the selected Clang driver. The project compiler is not automatically replaced."
+          }
+        ],
+        "observedConfigurationIds": [
+          "default"
+        ],
+        "persistedReceiptPath": ".vulsdetector-reports/scan-coverage-receipt.json",
+        "requestedConfigurationIds": [
+          "default"
+        ],
+        "runState": "partial",
+        "scanId": "<VOLATILE>",
+        "schemaVersion": 1,
+        "scopeKnown": true,
+        "scopeNotes": [
+          "Coverage receipt saved to .vulsdetector-reports/scan-coverage-receipt.json."
+        ],
+        "status": "incomplete",
+        "superseded": false
+      }
+    }
+  ],
+  "messages": {
+    "error": [],
+    "information": [
+      "VulsDetector: Ranked 0 scanner alert(s); every alert remains visible."
+    ],
+    "warning": [
+      "VulsDetector: No findings returned; analysis coverage is incomplete. Review the report."
+    ]
+  }
+}

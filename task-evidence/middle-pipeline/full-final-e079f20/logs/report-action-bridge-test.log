@@ -1,0 +1,25 @@
+report_action_bridge_test
+  ok   resolves target finding by stable ID rather than array index
+  ok   rejects stale action request when scanId does not match host scanId
+  ok   rejects an action that omits the required scanId
+  ok   rejects duplicate in-progress request with the same requestId
+  ok   returns error for unknown finding ID
+  ok   returns error for ambiguous finding ID
+  ok   returns error when action requires finding ID but none provided
+  ok   dispatches explain action successfully
+  ok   dispatches apply action with success result
+  ok   dispatches apply action with rollback/failure result
+  ok   dispatches preview action successfully
+  ok   dispatches preview action with specific file and line
+  ok   dispatches deepAnalyze action successfully
+  ok   dispatches export action without finding ID
+  ok   handles exception thrown by action handler gracefully
+  ok   rejects apply when no patch candidate or certificate is present
+  ok   handles missing actionHandlers gracefully for all action types
+  ok   rejects unknown action type
+  ok   dynamic scanId update on host rejects actions from older scan
+  ok   hide/reshow retains latest model on subsequent report/ready
+  ok   handles null, undefined, primitive, and malformed messages gracefully without throwing
+  ok   returns error when action dispatched on context without findings array
+
+22 passed

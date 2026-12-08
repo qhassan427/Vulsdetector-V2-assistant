@@ -1,0 +1,664 @@
+{
+  "schemaVersion": 2,
+  "createdAt": "2026-07-28T12:44:44.720Z",
+  "suite": "Juliet Test Suite for C/C++ 1.3",
+  "source": "https://github.com/arichardson/juliet-test-suite-c.git",
+  "commit": "f88433e3443648a17671398797a04ea1f8e1a274",
+  "generation1PartitionSha256": "7adb42cc06b7d94b37bc921c64f9b06a714455fb6ecc8763e97e1fecea8eaf4e",
+  "groupingPolicy": "Directory plus filename with final Juliet flow number and translation-unit suffix removed. Each template group belongs to exactly one generation and split.",
+  "exposurePolicy": {
+    "development": "New generation-2 groups; labels and results may be used for implementation.",
+    "validation": "Held out for bounded implementation selection; never use individual cases for tuning.",
+    "frozenTest": "Sealed until generation-2 implementation lock exists; open exactly once."
+  },
+  "targetFamilies": [
+    "CWE121_Stack_Based_Buffer_Overflow",
+    "CWE122_Heap_Based_Buffer_Overflow",
+    "CWE126_Buffer_Overread",
+    "CWE190_Integer_Overflow",
+    "CWE191_Integer_Underflow"
+  ],
+  "excludedFamilies": {
+    "CWE415_Double_Free": "Only two template groups remain unseen after generation 1; evaluated in a separate lifetime-v2 corpus.",
+    "CWE416_Use_After_Free": "Paired with CWE-415 in a separate lifetime-v2 corpus to preserve independent templates."
+  },
+  "splits": {
+    "development": [
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s03/CWE121_Stack_Based_Buffer_Overflow__CWE805_char_alloca_memmove_16.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s03/CWE121_Stack_Based_Buffer_Overflow__CWE805_char_alloca_memmove",
+        "sha256": "e3ef260d3c48a6b4343c19df4da4d12ea0532812c3329652185de5bb981598fc",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s03/CWE121_Stack_Based_Buffer_Overflow__CWE805_char_alloca_memmove_18.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s03/CWE121_Stack_Based_Buffer_Overflow__CWE805_char_alloca_memmove",
+        "sha256": "eedcef723df8a6f056b56b9cf81bbc80c52e4d3c472fe61e29a4fd6089374600",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s03/CWE121_Stack_Based_Buffer_Overflow__CWE805_char_alloca_memmove_51b.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s03/CWE121_Stack_Based_Buffer_Overflow__CWE805_char_alloca_memmove",
+        "sha256": "f968268e348436999a2985fed10ab2983cf6235e87dcd4e180076d939f037005",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s06/CWE121_Stack_Based_Buffer_Overflow__CWE806_char_declare_loop_44.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s06/CWE121_Stack_Based_Buffer_Overflow__CWE806_char_declare_loop",
+        "sha256": "47b7785bfb187b2b5058faf76f34a52ba3c3aedb5d4eb478f8c5b9fa2972a1b3",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s06/CWE121_Stack_Based_Buffer_Overflow__CWE806_char_declare_loop_54a.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s06/CWE121_Stack_Based_Buffer_Overflow__CWE806_char_declare_loop",
+        "sha256": "3cb7349dd6d9fcf448e22683e7e4715f052ccabca8e383ced225ab7b3e963e41",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s06/CWE121_Stack_Based_Buffer_Overflow__CWE806_char_declare_loop_61a.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s06/CWE121_Stack_Based_Buffer_Overflow__CWE806_char_declare_loop",
+        "sha256": "f5917105c106425e97dd631b27b9996e5c3555dffd33b421dbcce12d17e7ae03",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s09/CWE121_Stack_Based_Buffer_Overflow__wchar_t_type_overrun_memcpy_03.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s09/CWE121_Stack_Based_Buffer_Overflow__wchar_t_type_overrun_memcpy",
+        "sha256": "8a0af8b6af3d60b7939e064e2416f5276a1a6f5083714e00cd3d4e5a7f14eced",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s09/CWE121_Stack_Based_Buffer_Overflow__wchar_t_type_overrun_memcpy_09.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s09/CWE121_Stack_Based_Buffer_Overflow__wchar_t_type_overrun_memcpy",
+        "sha256": "0bd32a024dca7a8cd8942d7f1d45513b861e966ac3ab99e9a274a8e1db505dc1",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s09/CWE121_Stack_Based_Buffer_Overflow__wchar_t_type_overrun_memcpy_10.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s09/CWE121_Stack_Based_Buffer_Overflow__wchar_t_type_overrun_memcpy",
+        "sha256": "2e64d173bb001445ac3c33763721583b44314a1254d7002ffd72bc8f9fd4511f",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s04/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE805_wchar_t_ncpy_32.cpp",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s04/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE805_wchar_t_ncpy",
+        "sha256": "5381a6d4163edf3fcb5d19e105f701ef4ebe97856b44e1a613ceb528964b26cc",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s04/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE805_wchar_t_ncpy_41.cpp",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s04/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE805_wchar_t_ncpy",
+        "sha256": "23b99b51a435dd8b41a12e79fad11a3503853862140555c863549e961a57c17c",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s04/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE805_wchar_t_ncpy_74b.cpp",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s04/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE805_wchar_t_ncpy",
+        "sha256": "7731eec7c6bb6cafd179ad9b3f6e4a201f04630c558289e316d2d35c4f464be2",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s08/CWE122_Heap_Based_Buffer_Overflow__c_CWE805_wchar_t_loop_03.c",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s08/CWE122_Heap_Based_Buffer_Overflow__c_CWE805_wchar_t_loop",
+        "sha256": "c219c0e98dbd5695511093b40f072f2b649b144580506bc08ccf1f7dd6ec9280",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s08/CWE122_Heap_Based_Buffer_Overflow__c_CWE805_wchar_t_loop_68a.c",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s08/CWE122_Heap_Based_Buffer_Overflow__c_CWE805_wchar_t_loop",
+        "sha256": "bb6f428d1f5964553c8f4cf09ac38edac4672a857944b89f49da35554b110d21",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s08/CWE122_Heap_Based_Buffer_Overflow__c_CWE805_wchar_t_loop_81a.cpp",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s08/CWE122_Heap_Based_Buffer_Overflow__c_CWE805_wchar_t_loop",
+        "sha256": "1bea32e08f6d093a7fc3da72b2b495e682f5b3997b099dea5f58eaaa071e9e4a",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s09/CWE122_Heap_Based_Buffer_Overflow__c_CWE805_wchar_t_ncat_02.c",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s09/CWE122_Heap_Based_Buffer_Overflow__c_CWE805_wchar_t_ncat",
+        "sha256": "0dd0823325cfc7df11b47572520bfabb4f314190dc3373cebf6476838454570c",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s09/CWE122_Heap_Based_Buffer_Overflow__c_CWE805_wchar_t_ncat_03.c",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s09/CWE122_Heap_Based_Buffer_Overflow__c_CWE805_wchar_t_ncat",
+        "sha256": "b9981de57968621dd90c1b4e886ac39faafa329297b74116f4dfcbb808bc2ef9",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s09/CWE122_Heap_Based_Buffer_Overflow__c_CWE805_wchar_t_ncat_05.c",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s09/CWE122_Heap_Based_Buffer_Overflow__c_CWE805_wchar_t_ncat",
+        "sha256": "48f433212a7c7825b00cbb458447c30c7f74f8c2bdbc88bd022b6f52dbcf4e0c",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_alloca_memcpy_01.c",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_alloca_memcpy",
+        "sha256": "942a0671b451d868c5fd107afcae1f4376d279f385da6d932c1cca2ef931d228",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_alloca_memcpy_03.c",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_alloca_memcpy",
+        "sha256": "297ddb51f157a9788cdd3548eaf48e2a264ab69a38cd26bbf025a0f44887b194",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_alloca_memcpy_68b.c",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_alloca_memcpy",
+        "sha256": "d507026550272f310f0e142795f6793a3bcb34b692eb85b76491f3e773480d83",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__CWE129_fscanf_16.c",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__CWE129_fscanf",
+        "sha256": "73047006414e9a397b6bbe1a2e441bdce38bd56dbd2bd2380bfc421907cab78e",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__CWE129_fscanf_17.c",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__CWE129_fscanf",
+        "sha256": "97971c7c4e4a9325f749ac4e95d3ac268f2ac1f1814e2c247f534780cd34daa2",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__CWE129_fscanf_72a.cpp",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__CWE129_fscanf",
+        "sha256": "8e2d7504502ca5d8635c8d08b8e903376d6eeedb1d81580458ddc6c8ece280c7",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_alloca_memmove_10.c",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_alloca_memmove",
+        "sha256": "bca64c09164803547495eff62decb6badb49fdf6dcc2be460d774b0e7a5de2e3",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_alloca_memmove_52c.c",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_alloca_memmove",
+        "sha256": "bffb066589a6f21ae48abb946364453a28ff05edd0928e1b4b5a169a71d8a5fc",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_alloca_memmove_53d.c",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_alloca_memmove",
+        "sha256": "f4598490dc6d9e19abffa0fea0bb29f33ba762015553ff0cb7e5072cf9489068",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s01/CWE190_Integer_Overflow__int64_t_fscanf_multiply_31.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s01/CWE190_Integer_Overflow__int64_t_fscanf_multiply",
+        "sha256": "d8eca710ec2902842e76e46596ede562126eef48292794bc0324c7babd808f1c",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s01/CWE190_Integer_Overflow__int64_t_fscanf_multiply_68a.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s01/CWE190_Integer_Overflow__int64_t_fscanf_multiply",
+        "sha256": "b5bca2b805579910dd7b03dc54e2feccabb5b9fbfca4e5dfa28b322f56ca52a3",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s01/CWE190_Integer_Overflow__int64_t_fscanf_multiply_74b.cpp",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s01/CWE190_Integer_Overflow__int64_t_fscanf_multiply",
+        "sha256": "b642f23e5adcaa64c4c344f40db57ad95d28847a0c645e1ea2aec3a34bab11b7",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s03/CWE190_Integer_Overflow__int_listen_socket_add_07.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s03/CWE190_Integer_Overflow__int_listen_socket_add",
+        "sha256": "944122f58e47b954a1fd68e68be97e6238a15bb1712b7f2a47c7c03ba3315760",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s03/CWE190_Integer_Overflow__int_listen_socket_add_21.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s03/CWE190_Integer_Overflow__int_listen_socket_add",
+        "sha256": "895111046c09c9ea9b395867de488fa096b1e0e1f2a545c9e2bac5e26ba096bc",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s03/CWE190_Integer_Overflow__int_listen_socket_add_61b.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s03/CWE190_Integer_Overflow__int_listen_socket_add",
+        "sha256": "73b1d54abd040a92043c77e05ae5412a2ad8dd9238ecf313966cfa7b677c8acf",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s03/CWE190_Integer_Overflow__int_listen_socket_multiply_44.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s03/CWE190_Integer_Overflow__int_listen_socket_multiply",
+        "sha256": "3604075c0f9748460e25599a0f38428df7b1beef369aab4460d14cf72f48e832",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s03/CWE190_Integer_Overflow__int_listen_socket_multiply_53d.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s03/CWE190_Integer_Overflow__int_listen_socket_multiply",
+        "sha256": "db7032494acbdf2311fc06fd552e9ce9f06ab7b1a55d10886fbb5b10b03b7f2f",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s03/CWE190_Integer_Overflow__int_listen_socket_multiply_54e.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s03/CWE190_Integer_Overflow__int_listen_socket_multiply",
+        "sha256": "5b56971cfcbe5a6ac03655c5b70570c1d3599093d647984fbb7c7752bfbd52ae",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s03/CWE191_Integer_Underflow__short_fscanf_multiply_54e.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s03/CWE191_Integer_Underflow__short_fscanf_multiply",
+        "sha256": "53135667acbe8901fdc00fbfc247a0ab91b638f0f010c5237d44fa800a3afc9c",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s03/CWE191_Integer_Underflow__short_fscanf_multiply_61b.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s03/CWE191_Integer_Underflow__short_fscanf_multiply",
+        "sha256": "4743ea9e59cd97158d5e2f1cdd1d1fa2c3a42ffa1decd797b1f4669f3df39f44",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s03/CWE191_Integer_Underflow__short_fscanf_multiply_66b.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s03/CWE191_Integer_Underflow__short_fscanf_multiply",
+        "sha256": "dd9a5466d04fc78ae4532bbfb8de6ed2b2885dda9144bfe4e50d53878aef5672",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s04/CWE191_Integer_Underflow__char_fscanf_postdec_34.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s04/CWE191_Integer_Underflow__char_fscanf_postdec",
+        "sha256": "c0b36a29ee43054761bed46599dfbc9e4c9002362b49260181560d4d132792aa",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s04/CWE191_Integer_Underflow__char_fscanf_postdec_45.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s04/CWE191_Integer_Underflow__char_fscanf_postdec",
+        "sha256": "2d04f913f089b112a93d2d1f8f8f1ff6cd4c7198313eaceb73d3903bd4bc877b",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s04/CWE191_Integer_Underflow__char_fscanf_postdec_67b.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s04/CWE191_Integer_Underflow__char_fscanf_postdec",
+        "sha256": "a1f1b7dfde2a5258a1ca5919d38ada18fa35f9b949d6a69d6efb172849798506",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s05/CWE191_Integer_Underflow__int64_t_rand_predec_08.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s05/CWE191_Integer_Underflow__int64_t_rand_predec",
+        "sha256": "dad888ffb73b4e8508f1bdcea2b88db6ffb52cf4221559f83285a275290c0aea",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s05/CWE191_Integer_Underflow__int64_t_rand_predec_16.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s05/CWE191_Integer_Underflow__int64_t_rand_predec",
+        "sha256": "47ac8ef44bf7fd23868e67043abd5c3c4be43a5cc73c114c36ac7dd43097277d",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s05/CWE191_Integer_Underflow__int64_t_rand_predec_18.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s05/CWE191_Integer_Underflow__int64_t_rand_predec",
+        "sha256": "75549df1c039b45d8cd54f3c456f8b3aa8a185d9a4a92ca55b7560a619c31aa2",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      }
+    ],
+    "validation": [
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s04/CWE121_Stack_Based_Buffer_Overflow__CWE805_struct_alloca_memcpy_51b.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s04/CWE121_Stack_Based_Buffer_Overflow__CWE805_struct_alloca_memcpy",
+        "sha256": "52648a351e08f455213822ac26fcbf800f12f95c1e4913c3ecd844d0e122d0f2",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s04/CWE121_Stack_Based_Buffer_Overflow__CWE805_struct_alloca_memcpy_65a.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s04/CWE121_Stack_Based_Buffer_Overflow__CWE805_struct_alloca_memcpy",
+        "sha256": "3b538d1e8e98ad03ffd3d7c188ff30174de6210b8d08a2479f6129cdc3e70094",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s04/CWE121_Stack_Based_Buffer_Overflow__CWE805_struct_alloca_memcpy_67b.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s04/CWE121_Stack_Based_Buffer_Overflow__CWE805_struct_alloca_memcpy",
+        "sha256": "f50595805af55921cebc00ceefea16c0fbbf05c6378b02f4f6f19ce918c1256e",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s08/CWE121_Stack_Based_Buffer_Overflow__dest_char_alloca_cpy_03.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s08/CWE121_Stack_Based_Buffer_Overflow__dest_char_alloca_cpy",
+        "sha256": "8093593b31c438441ef0794636df3e44a78a9852d45a9b3eb11274ce85a93739",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s08/CWE121_Stack_Based_Buffer_Overflow__dest_char_alloca_cpy_08.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s08/CWE121_Stack_Based_Buffer_Overflow__dest_char_alloca_cpy",
+        "sha256": "b9ca03f082392e655b7753f2ec3252bce2fab20fd44bb8bd8619b7b28bfe3fd3",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s08/CWE121_Stack_Based_Buffer_Overflow__dest_char_alloca_cpy_34.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s08/CWE121_Stack_Based_Buffer_Overflow__dest_char_alloca_cpy",
+        "sha256": "8177b1f795d1ec8b8b6e714fdf4daef52ddcf9f2d0a3c42aebd4bd374370682f",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s02/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE805_char_ncat_02.cpp",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s02/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE805_char_ncat",
+        "sha256": "7fec53938affb23986d28b25f52d4a64622c2d831bd167121d01ed8ebc79a914",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s02/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE805_char_ncat_43.cpp",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s02/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE805_char_ncat",
+        "sha256": "d3466df9a5d1540807e62e0aae75f383698842b4734133aab427aee0a4e0cbca",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s02/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE805_char_ncat_53a.cpp",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s02/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE805_char_ncat",
+        "sha256": "a5414d923199931356251d3f9c2869b671d2a79e2622101bc209819175140bdd",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s05/CWE122_Heap_Based_Buffer_Overflow__cpp_src_wchar_t_cpy_45.cpp",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s05/CWE122_Heap_Based_Buffer_Overflow__cpp_src_wchar_t_cpy",
+        "sha256": "0ba68da7d0de8ecc59a101fa7f7a10e418c541cc26424e0ff5c2f0fc53e73c7b",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s05/CWE122_Heap_Based_Buffer_Overflow__cpp_src_wchar_t_cpy_53d.cpp",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s05/CWE122_Heap_Based_Buffer_Overflow__cpp_src_wchar_t_cpy",
+        "sha256": "dbd88e71d8fe78ee70f5715e008a0899a138351eea3a912f59268ca4302c1795",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s05/CWE122_Heap_Based_Buffer_Overflow__cpp_src_wchar_t_cpy_81a.cpp",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s05/CWE122_Heap_Based_Buffer_Overflow__cpp_src_wchar_t_cpy",
+        "sha256": "bb04dac6883872f89300dfbc58d9af90e4ba06029d415d6db2e04ccf1a3efa3f",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_char_loop_33.cpp",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_char_loop",
+        "sha256": "efd07fc29c01ab9abf1020ebc5f6bda522820f93341504cb7b8657feeded84f7",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_char_loop_42.c",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_char_loop",
+        "sha256": "d6a81daf725958ff3b35cf3d3b3247d9fdcf83275054c84eec803e86669eddc9",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_char_loop_67b.c",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_char_loop",
+        "sha256": "ac3fa167769a1fe5e7b56bc4426b4a05ce864d3e13a59c8226220eb945685fd1",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_wchar_t_loop_45.c",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_wchar_t_loop",
+        "sha256": "2574d0037d783b3f5194f8c73a7db1af69719568f42630acf094713c7d658f86",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_wchar_t_loop_63b.c",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_wchar_t_loop",
+        "sha256": "0cc66d567303b63a78e0ca279984d9572bb8a9656a8c273bc42970979a77ffdf",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_wchar_t_loop_72a.cpp",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_wchar_t_loop",
+        "sha256": "2d395ff81450c6e9a20bf4a81648f8743a25a40af6b47510630ddc18de0aa140",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s06/CWE190_Integer_Overflow__int64_t_max_postinc_53a.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s06/CWE190_Integer_Overflow__int64_t_max_postinc",
+        "sha256": "3eb8a3146645319a4953466fbfe2eb3c2e0fea7260cbf46ff1446e85524dc05f",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s06/CWE190_Integer_Overflow__int64_t_max_postinc_65a.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s06/CWE190_Integer_Overflow__int64_t_max_postinc",
+        "sha256": "105e7e1c069d49bded77e43c876548765a9dc4617ea3ae12b12e4ffd449255f4",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s06/CWE190_Integer_Overflow__int64_t_max_postinc_66b.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s06/CWE190_Integer_Overflow__int64_t_max_postinc",
+        "sha256": "0f933451ccb9d8f154e88a4ce3665337a83c9ac9c61077e487f5e5e407c11a7e",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s06/CWE190_Integer_Overflow__int64_t_rand_postinc_03.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s06/CWE190_Integer_Overflow__int64_t_rand_postinc",
+        "sha256": "75b2a69555a31cd04d7f3674251acfb812481d5ee442f197cc1f49152e6f8532",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s06/CWE190_Integer_Overflow__int64_t_rand_postinc_07.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s06/CWE190_Integer_Overflow__int64_t_rand_postinc",
+        "sha256": "eddcca0db1263243415b21775b8eeae648be6ab338f85efee1aae5c246a20b26",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s06/CWE190_Integer_Overflow__int64_t_rand_postinc_66b.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s06/CWE190_Integer_Overflow__int64_t_rand_postinc",
+        "sha256": "fe1064048532c5b6cad9752dcba3388b64d78d852527251bdc4d16cbb5a5a43c",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s04/CWE191_Integer_Underflow__int_rand_postdec_10.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s04/CWE191_Integer_Underflow__int_rand_postdec",
+        "sha256": "34995de8f9df90727ba22164c58e59584501c346a79751c8a248b7b16a290958",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s04/CWE191_Integer_Underflow__int_rand_postdec_18.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s04/CWE191_Integer_Underflow__int_rand_postdec",
+        "sha256": "511c36fbd3af4b357a8169353ffd922638041bceaca9fbb066d2616ec614b33d",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s04/CWE191_Integer_Underflow__int_rand_postdec_61b.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s04/CWE191_Integer_Underflow__int_rand_postdec",
+        "sha256": "4f078b262264b0b92ba68c1b65b55c46d9f3347c5576b36f0215b7595b1b8c48",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s04/CWE191_Integer_Underflow__int64_t_rand_postdec_13.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s04/CWE191_Integer_Underflow__int64_t_rand_postdec",
+        "sha256": "25954eeae7402a1d432ca291a71060d18883ac4dcfcc14644e72933956572c06",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s04/CWE191_Integer_Underflow__int64_t_rand_postdec_31.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s04/CWE191_Integer_Underflow__int64_t_rand_postdec",
+        "sha256": "eb2abf2f4e103dbd51631f85a618b18d4310f53df930f66f983cd2bde8dc2597",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s04/CWE191_Integer_Underflow__int64_t_rand_postdec_67b.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s04/CWE191_Integer_Underflow__int64_t_rand_postdec",
+        "sha256": "9a50757af34f20510319f861fd90ecc81eefc77551d6dbef5e61b352f7cdaa7c",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      }
+    ],
+    "frozenTest": [
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s07/CWE121_Stack_Based_Buffer_Overflow__CWE806_wchar_t_alloca_snprintf_04.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s07/CWE121_Stack_Based_Buffer_Overflow__CWE806_wchar_t_alloca_snprintf",
+        "sha256": "9dc370ae34d18ecf435e30ca5af4250fc7f36edaa85bd843e35bc721bc309d3e",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s07/CWE121_Stack_Based_Buffer_Overflow__CWE806_wchar_t_alloca_snprintf_64a.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s07/CWE121_Stack_Based_Buffer_Overflow__CWE806_wchar_t_alloca_snprintf",
+        "sha256": "320903bfe481410071f2a2b5303ba672953436824ac009cb7d87c8e85ab6d5d1",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s07/CWE121_Stack_Based_Buffer_Overflow__CWE806_wchar_t_alloca_snprintf_72a.cpp",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s07/CWE121_Stack_Based_Buffer_Overflow__CWE806_wchar_t_alloca_snprintf",
+        "sha256": "ff54924bc8b00076ec5b90817a0c7275483bf42eddf5e24a5fd53b11500f6da5",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s09/CWE121_Stack_Based_Buffer_Overflow__src_wchar_t_declare_cpy_44.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s09/CWE121_Stack_Based_Buffer_Overflow__src_wchar_t_declare_cpy",
+        "sha256": "78ca3b75b33d125b54f1c767318bbb9a43deb874b0614d736ee0efbf3c001913",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s09/CWE121_Stack_Based_Buffer_Overflow__src_wchar_t_declare_cpy_51b.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s09/CWE121_Stack_Based_Buffer_Overflow__src_wchar_t_declare_cpy",
+        "sha256": "c978592decc344f7e2aa749cefbbb97e3954b06f3836ee0383acd383b85a0da7",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s09/CWE121_Stack_Based_Buffer_Overflow__src_wchar_t_declare_cpy_63b.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s09/CWE121_Stack_Based_Buffer_Overflow__src_wchar_t_declare_cpy",
+        "sha256": "3996ea8689f9da8bce74b46ae01ef7564ebe180a7e6516212876c93327263ad9",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s01/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE129_fgets_43.cpp",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s01/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE129_fgets",
+        "sha256": "7c49ca76380b8cd0c3aea806f2ebc4f8fc0aedf3593d9826fdc303b357a86ea2",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s01/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE129_fgets_62a.cpp",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s01/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE129_fgets",
+        "sha256": "843f4a7b65b163779ff5a76c0faf74d08addeb66c05540cb311b6e708ebb61d8",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s01/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE129_fgets_65b.cpp",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s01/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE129_fgets",
+        "sha256": "62a58410539a812dfbc49b8d89247f014682cb72a0fd0ba9a19731945ab992c1",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s03/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE805_wchar_t_memcpy_53d.cpp",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s03/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE805_wchar_t_memcpy",
+        "sha256": "9b768565aa31ae098a7bde54c3ccaee72bd59c5d2b32528478e1204119d71173",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s03/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE805_wchar_t_memcpy_65b.cpp",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s03/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE805_wchar_t_memcpy",
+        "sha256": "1cda2bb4aa83b24d4e12afa90767e371d8c232276153ec32cb0103f930a0542a",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s03/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE805_wchar_t_memcpy_66b.cpp",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s03/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE805_wchar_t_memcpy",
+        "sha256": "010b9689f18dde027c468e1983113b8a46eb282a84dd9db4e445b87cb382f2f7",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__CWE129_fgets_13.c",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__CWE129_fgets",
+        "sha256": "93f6507d2e5b96e128345bcd7ce83215d96ce20050b2e7a9e8095dfb8431876d",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__CWE129_fgets_51b.c",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__CWE129_fgets",
+        "sha256": "a56759c5478e2f138cf6fe994201f24b2cbf40c3cd7592de5a139be48e8e9fff",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__CWE129_fgets_68b.c",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__CWE129_fgets",
+        "sha256": "26bf1e6b3ad95cbe1376cf90ee6596317b45140e9203eaa11c2ffa299b451b24",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__CWE170_wchar_t_loop_01.c",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__CWE170_wchar_t_loop",
+        "sha256": "9d0a0f2653b35f60c5edb294e9734f9f93b6d9a88fcca2c1825aaba3e5b34c73",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__CWE170_wchar_t_loop_09.c",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__CWE170_wchar_t_loop",
+        "sha256": "5b085ea695ddbceb11048058634a5a3ea0adbdde4bb48cc8b6d3116cfcc85e4c",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__CWE170_wchar_t_loop_14.c",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__CWE170_wchar_t_loop",
+        "sha256": "91cc021af3839f2d7df663715f5f1af46df083b395031134b81bab581bda27cf",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s06/CWE190_Integer_Overflow__short_fscanf_postinc_07.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s06/CWE190_Integer_Overflow__short_fscanf_postinc",
+        "sha256": "99ace661df421f555e341c5823e47fa15d725fed8a4c07a77849197e12361455",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s06/CWE190_Integer_Overflow__short_fscanf_postinc_17.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s06/CWE190_Integer_Overflow__short_fscanf_postinc",
+        "sha256": "9c8aa594d5a3c477eb2a3ad4c602e67658983be18a6a7e042c30f9a183e36b35",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s06/CWE190_Integer_Overflow__short_fscanf_postinc_51b.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s06/CWE190_Integer_Overflow__short_fscanf_postinc",
+        "sha256": "198d69d2edca2adaed79dd88a122512336a6edcc4eb5daeb9c8ed591c263032b",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s07/CWE190_Integer_Overflow__int_fscanf_preinc_31.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s07/CWE190_Integer_Overflow__int_fscanf_preinc",
+        "sha256": "8f0d6929ddfc3afa07833beb4d86588b3d43529b71a332274247a0508f53f251",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s07/CWE190_Integer_Overflow__int_fscanf_preinc_61b.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s07/CWE190_Integer_Overflow__int_fscanf_preinc",
+        "sha256": "14004c5eec48a649d4625b5dafe57315566b1e8b602ca53b864c01b4d8113d27",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s07/CWE190_Integer_Overflow__int_fscanf_preinc_68a.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s07/CWE190_Integer_Overflow__int_fscanf_preinc",
+        "sha256": "d61148e8c875b5f8388144fda715a05827617b0d50fc55a3a216b679c4e1f8b5",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s02/CWE191_Integer_Underflow__int_fscanf_multiply_66a.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s02/CWE191_Integer_Underflow__int_fscanf_multiply",
+        "sha256": "a359dfd77b53ecdd87f17948cf5135408c83b055a6a624a0c4e8d9bb259fbf8e",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s02/CWE191_Integer_Underflow__int_fscanf_multiply_72b.cpp",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s02/CWE191_Integer_Underflow__int_fscanf_multiply",
+        "sha256": "10770dd265601719c7b9366c0722bf60e3d596c6e457773f0cc51e1441b9af9b",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s02/CWE191_Integer_Underflow__int_fscanf_multiply_73a.cpp",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s02/CWE191_Integer_Underflow__int_fscanf_multiply",
+        "sha256": "b7bff04c80229492e4d3e119d77272b60addce86e038f732867351ae7a73a6ce",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s03/CWE191_Integer_Underflow__int_rand_multiply_04.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s03/CWE191_Integer_Underflow__int_rand_multiply",
+        "sha256": "1bc08b22b7d3e5b0de747440b3a0c48986d7995d3604247467d48c95117b800a",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s03/CWE191_Integer_Underflow__int_rand_multiply_54e.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s03/CWE191_Integer_Underflow__int_rand_multiply",
+        "sha256": "5b6e67027092b9b58a660098ab00cffd7ac3bebb2ba78f7a327e321ab71d46cf",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s03/CWE191_Integer_Underflow__int_rand_multiply_63b.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s03/CWE191_Integer_Underflow__int_rand_multiply",
+        "sha256": "22ee79da55bbf32349bdbdfbda50e15fb3df6d7fd9c7bbbc7421ccfbe0c24073",
+        "priorExposure": "Absent from every generation-1 Juliet split."
+      }
+    ]
+  },
+  "partitionSha256": "7cf90c764788f7b390658b90fe503a1b3dbf2768738275e710f254927e251216"
+}

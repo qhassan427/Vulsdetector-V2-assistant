@@ -1,0 +1,291 @@
+rules:
+  - id: no_length_negative
+    languages: [c, cpp]
+    message: |
+      CWE-125: Reading the final character of a string using strlen minus one may read before the buffer when the string is empty. Check the caller contract and a nonempty guard before this access.
+    severity: WARNING
+    patterns:
+      - pattern: $BUF[$LEN - 1]
+      - pattern-not-inside: sizeof($BUF[$LEN - 1])
+      - pattern-not-inside: '&$BUF[$LEN - 1]'
+      - pattern-either:
+          - pattern: return $READ;
+          - pattern: $DEST = $READ
+          - pattern: $TYPE2 $DEST = $READ;
+          - pattern: if ($READ) { ... }
+          - pattern: while ($READ) { ... }
+          - pattern: $CALL(..., $READ, ...)
+      - metavariable-pattern:
+          metavariable: $READ
+          pattern: $BUF[$LEN - 1]
+      - focus-metavariable: $READ
+      - pattern-either:
+          - pattern-inside: |
+              $TYPE $LEN = strlen($BUF);
+              ...
+          - pattern-inside: |
+              $TYPE $LEN = ($CAST)strlen($BUF);
+              ...
+          - pattern-inside: |
+              $TYPE $LEN = std::strlen($BUF);
+              ...
+          - pattern-inside: |
+              $TYPE $LEN = static_cast<$CAST>(std::strlen($BUF));
+              ...
+      - pattern-either:
+          - pattern-inside: |
+              $RET $FUNC(..., const char *$BUF, ...) { ... }
+          - pattern-inside: |
+              $RET $FUNC(..., char *$BUF, ...) { ... }
+      - pattern-not-inside: |
+          if ($LEN > 0) { ... }
+      - pattern-not-inside: |
+          if ($LEN >= 1) { ... }
+      - pattern-not-inside: |
+          if ($LEN != 0) { ... }
+      - pattern-not-inside: |
+          if ($LEN) { ... }
+      - pattern-not-inside: |
+          while ($LEN > 0) { ... }
+      - pattern-not-inside: |
+          while ($LEN >= 1) { ... }
+      - pattern-not-inside: |
+          while ($LEN != 0) { ... }
+      - pattern-not-inside: |
+          while ($LEN) { ... }
+      - pattern-not-inside: |
+          for (...; $LEN > 0; ...) { ... }
+      - pattern-not-inside: |
+          for (...; $LEN >= 1; ...) { ... }
+      - pattern-not-inside: |
+          for (; $LEN > 0; ) { ... }
+      - pattern-not-inside: |
+          for (; $LEN >= 1; ) { ... }
+      - pattern-not-inside: |
+          if ($LEN == 0) return ...;
+          ...
+      - pattern-not-inside: |
+          if ($LEN <= 0) return ...;
+          ...
+      - pattern-not-inside: |
+          if (!$LEN) return ...;
+          ...
+      - pattern-not-inside: $LEN > 0 && ...
+      - pattern-not-inside: $LEN >= 1 && ...
+      - pattern-not-inside: $LEN != 0 && ...
+      - pattern-not-inside: $LEN && ...
+      - pattern-not-inside: $LEN == 0 || ...
+      - pattern-not-inside: $LEN <= 0 || ...
+      - pattern-not-inside: '!$LEN || ...'
+      - pattern-not-inside: |
+          $BUF = $NEW;
+          ...
+      - pattern-not-inside: |
+          $TYPE $LEN = $INIT;
+          ...
+          $TYPE2 $LEN = $NEW;
+          ...
+      - pattern-not-inside: |
+          $LEN++;
+          ...
+      - pattern-not-inside: |
+          ++$LEN;
+          ...
+      - pattern-not-inside: |
+          $LEN += $NEW;
+          ...
+    metadata:
+      cwe: CWE-125
+      confidence: MEDIUM
+      category: oob-read
+
+  - id: no_read_context
+    languages: [c, cpp]
+    message: |
+      CWE-125: Reading the final character of a string using strlen minus one may read before the buffer when the string is empty. Check the caller contract and a nonempty guard before this access.
+    severity: WARNING
+    patterns:
+      - pattern: $BUF[$LEN - 1]
+      - pattern-not-inside: sizeof($BUF[$LEN - 1])
+      - pattern-not-inside: '&$BUF[$LEN - 1]'
+      - pattern-either:
+          - pattern-inside: |
+              $TYPE $LEN = strlen($BUF);
+              ...
+          - pattern-inside: |
+              $TYPE $LEN = ($CAST)strlen($BUF);
+              ...
+          - pattern-inside: |
+              $TYPE $LEN = std::strlen($BUF);
+              ...
+          - pattern-inside: |
+              $TYPE $LEN = static_cast<$CAST>(std::strlen($BUF));
+              ...
+      - pattern-either:
+          - pattern-inside: |
+              $RET $FUNC(..., const char *$BUF, ...) { ... }
+          - pattern-inside: |
+              $RET $FUNC(..., char *$BUF, ...) { ... }
+      - pattern-not-inside: |
+          if ($LEN > 0) { ... }
+      - pattern-not-inside: |
+          if ($LEN >= 1) { ... }
+      - pattern-not-inside: |
+          if ($LEN != 0) { ... }
+      - pattern-not-inside: |
+          if ($LEN) { ... }
+      - pattern-not-inside: |
+          while ($LEN > 0) { ... }
+      - pattern-not-inside: |
+          while ($LEN >= 1) { ... }
+      - pattern-not-inside: |
+          while ($LEN != 0) { ... }
+      - pattern-not-inside: |
+          while ($LEN) { ... }
+      - pattern-not-inside: |
+          for (...; $LEN > 0; ...) { ... }
+      - pattern-not-inside: |
+          for (...; $LEN >= 1; ...) { ... }
+      - pattern-not-inside: |
+          for (; $LEN > 0; ) { ... }
+      - pattern-not-inside: |
+          for (; $LEN >= 1; ) { ... }
+      - pattern-not-inside: |
+          if ($LEN == 0) return ...;
+          ...
+      - pattern-not-inside: |
+          if ($LEN <= 0) return ...;
+          ...
+      - pattern-not-inside: |
+          if (!$LEN) return ...;
+          ...
+      - pattern-not-inside: $LEN > 0 && ...
+      - pattern-not-inside: $LEN >= 1 && ...
+      - pattern-not-inside: $LEN != 0 && ...
+      - pattern-not-inside: $LEN && ...
+      - pattern-not-inside: $LEN == 0 || ...
+      - pattern-not-inside: $LEN <= 0 || ...
+      - pattern-not-inside: '!$LEN || ...'
+      - pattern-not:
+          patterns:
+            - pattern-inside: |
+                $LEN = $NEW;
+                ...
+            - metavariable-pattern:
+                metavariable: $NEW
+                patterns:
+                  - pattern: $ANY
+                  - pattern-not: strlen($BUF)
+                  - pattern-not: ($CAST)strlen($BUF)
+                  - pattern-not: std::strlen($BUF)
+                  - pattern-not: static_cast<$CAST>(std::strlen($BUF))
+      - pattern-not-inside: |
+          $BUF = $NEW;
+          ...
+      - pattern-not-inside: |
+          $TYPE $LEN = $INIT;
+          ...
+          $TYPE2 $LEN = $NEW;
+          ...
+      - pattern-not-inside: |
+          $LEN++;
+          ...
+      - pattern-not-inside: |
+          ++$LEN;
+          ...
+      - pattern-not-inside: |
+          $LEN += $NEW;
+          ...
+    metadata:
+      cwe: CWE-125
+      confidence: MEDIUM
+      category: oob-read
+
+  - id: neither
+    languages: [c, cpp]
+    message: |
+      CWE-125: Reading the final character of a string using strlen minus one may read before the buffer when the string is empty. Check the caller contract and a nonempty guard before this access.
+    severity: WARNING
+    patterns:
+      - pattern: $BUF[$LEN - 1]
+      - pattern-not-inside: sizeof($BUF[$LEN - 1])
+      - pattern-not-inside: '&$BUF[$LEN - 1]'
+      - pattern-either:
+          - pattern-inside: |
+              $TYPE $LEN = strlen($BUF);
+              ...
+          - pattern-inside: |
+              $TYPE $LEN = ($CAST)strlen($BUF);
+              ...
+          - pattern-inside: |
+              $TYPE $LEN = std::strlen($BUF);
+              ...
+          - pattern-inside: |
+              $TYPE $LEN = static_cast<$CAST>(std::strlen($BUF));
+              ...
+      - pattern-either:
+          - pattern-inside: |
+              $RET $FUNC(..., const char *$BUF, ...) { ... }
+          - pattern-inside: |
+              $RET $FUNC(..., char *$BUF, ...) { ... }
+      - pattern-not-inside: |
+          if ($LEN > 0) { ... }
+      - pattern-not-inside: |
+          if ($LEN >= 1) { ... }
+      - pattern-not-inside: |
+          if ($LEN != 0) { ... }
+      - pattern-not-inside: |
+          if ($LEN) { ... }
+      - pattern-not-inside: |
+          while ($LEN > 0) { ... }
+      - pattern-not-inside: |
+          while ($LEN >= 1) { ... }
+      - pattern-not-inside: |
+          while ($LEN != 0) { ... }
+      - pattern-not-inside: |
+          while ($LEN) { ... }
+      - pattern-not-inside: |
+          for (...; $LEN > 0; ...) { ... }
+      - pattern-not-inside: |
+          for (...; $LEN >= 1; ...) { ... }
+      - pattern-not-inside: |
+          for (; $LEN > 0; ) { ... }
+      - pattern-not-inside: |
+          for (; $LEN >= 1; ) { ... }
+      - pattern-not-inside: |
+          if ($LEN == 0) return ...;
+          ...
+      - pattern-not-inside: |
+          if ($LEN <= 0) return ...;
+          ...
+      - pattern-not-inside: |
+          if (!$LEN) return ...;
+          ...
+      - pattern-not-inside: $LEN > 0 && ...
+      - pattern-not-inside: $LEN >= 1 && ...
+      - pattern-not-inside: $LEN != 0 && ...
+      - pattern-not-inside: $LEN && ...
+      - pattern-not-inside: $LEN == 0 || ...
+      - pattern-not-inside: $LEN <= 0 || ...
+      - pattern-not-inside: '!$LEN || ...'
+      - pattern-not-inside: |
+          $BUF = $NEW;
+          ...
+      - pattern-not-inside: |
+          $TYPE $LEN = $INIT;
+          ...
+          $TYPE2 $LEN = $NEW;
+          ...
+      - pattern-not-inside: |
+          $LEN++;
+          ...
+      - pattern-not-inside: |
+          ++$LEN;
+          ...
+      - pattern-not-inside: |
+          $LEN += $NEW;
+          ...
+    metadata:
+      cwe: CWE-125
+      confidence: MEDIUM
+      category: oob-read

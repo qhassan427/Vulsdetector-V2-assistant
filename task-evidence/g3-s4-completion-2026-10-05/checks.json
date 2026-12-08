@@ -1,0 +1,200 @@
+[
+  {
+    "name": "compile-tests",
+    "command": "rtk proxy npm run compile-tests",
+    "exitCode": 0,
+    "log": "logs/compile-tests.log"
+  },
+  {
+    "name": "compile",
+    "command": "rtk proxy npm run compile",
+    "exitCode": 0,
+    "log": "logs/compile.log"
+  },
+  {
+    "name": "recovery_mapping",
+    "command": "rtk proxy node scripts/recovery_mapping_test.cjs",
+    "exitCode": 0,
+    "log": "logs/recovery_mapping.log"
+  },
+  {
+    "name": "recovery_coordinator",
+    "command": "rtk proxy node scripts/recovery_coordinator_test.cjs",
+    "exitCode": 0,
+    "log": "logs/recovery_coordinator.log"
+  },
+  {
+    "name": "recovery_process_budget",
+    "command": "rtk proxy node scripts/recovery_process_budget_test.cjs",
+    "exitCode": 0,
+    "log": "logs/recovery_process_budget.log"
+  },
+  {
+    "name": "cxx_keyword_rename",
+    "command": "rtk proxy node scripts/cxx_keyword_rename_test.cjs",
+    "exitCode": 0,
+    "log": "logs/cxx_keyword_rename.log"
+  },
+  {
+    "name": "preprocess_slice",
+    "command": "rtk proxy node scripts/preprocess_slice_test.cjs",
+    "exitCode": 0,
+    "log": "logs/preprocess_slice.log"
+  },
+  {
+    "name": "parse_error_surfacing",
+    "command": "rtk proxy node scripts/parse_error_surfacing_test.cjs",
+    "exitCode": 0,
+    "log": "logs/parse_error_surfacing.log"
+  },
+  {
+    "name": "coverage_export",
+    "command": "rtk proxy node scripts/coverage_export_test.cjs",
+    "exitCode": 0,
+    "log": "logs/coverage_export.log"
+  },
+  {
+    "name": "finding_export",
+    "command": "rtk proxy node scripts/finding_export_test.cjs",
+    "exitCode": 0,
+    "log": "logs/finding_export.log"
+  },
+  {
+    "name": "coverage_presentation",
+    "command": "rtk proxy node scripts/coverage_presentation_test.cjs",
+    "exitCode": 0,
+    "log": "logs/coverage_presentation.log"
+  },
+  {
+    "name": "g3_s4_host",
+    "command": "rtk proxy node scripts/g3_s4_host_test.cjs",
+    "exitCode": 0,
+    "log": "logs/g3_s4_host.log"
+  },
+  {
+    "name": "threat_coverage_host",
+    "command": "rtk proxy node scripts/threat_coverage_host_test.cjs",
+    "exitCode": 0,
+    "log": "logs/threat_coverage_host.log"
+  },
+  {
+    "name": "scan_outcome",
+    "command": "rtk proxy node scripts/scan_outcome_test.cjs",
+    "exitCode": 0,
+    "log": "logs/scan_outcome.log"
+  },
+  {
+    "name": "source_discovery",
+    "command": "rtk proxy node scripts/source_discovery_test.cjs",
+    "exitCode": 0,
+    "log": "logs/source_discovery.log"
+  },
+  {
+    "name": "semgrep_outcome",
+    "command": "rtk proxy node scripts/semgrep_outcome_test.cjs",
+    "exitCode": 0,
+    "log": "logs/semgrep_outcome.log"
+  },
+  {
+    "name": "campaign_report",
+    "command": "rtk proxy node scripts/campaign_report_test.cjs",
+    "exitCode": 0,
+    "log": "logs/campaign_report.log"
+  },
+  {
+    "name": "campaign_host",
+    "command": "rtk proxy node scripts/campaign_host_test.cjs",
+    "exitCode": 0,
+    "log": "logs/campaign_host.log"
+  },
+  {
+    "name": "build_configuration",
+    "command": "rtk proxy node scripts/build_configuration_test.cjs",
+    "exitCode": 0,
+    "log": "logs/build_configuration.log"
+  },
+  {
+    "name": "analysis_settings",
+    "command": "rtk proxy node scripts/analysis_settings_test.cjs",
+    "exitCode": 0,
+    "log": "logs/analysis_settings.log"
+  },
+  {
+    "name": "setup_analysis_guidance",
+    "command": "rtk proxy node scripts/setup_analysis_guidance_test.cjs",
+    "exitCode": 0,
+    "log": "logs/setup_analysis_guidance.log"
+  },
+  {
+    "name": "setup_analysis_guidance_regression",
+    "command": "rtk proxy node scripts/setup_analysis_guidance_regression_test.cjs",
+    "exitCode": 0,
+    "log": "logs/setup_analysis_guidance_regression.log"
+  },
+  {
+    "name": "analysis_setup_host",
+    "command": "rtk proxy node scripts/analysis_setup_host_test.cjs",
+    "exitCode": 0,
+    "log": "logs/analysis_setup_host.log"
+  },
+  {
+    "name": "finding_identity",
+    "command": "rtk proxy node scripts/finding_identity_test.cjs",
+    "exitCode": 0,
+    "log": "logs/finding_identity.log"
+  },
+  {
+    "name": "report_view_model",
+    "command": "rtk proxy node scripts/report_view_model_test.cjs",
+    "exitCode": 0,
+    "log": "logs/report_view_model.log"
+  },
+  {
+    "name": "live_scan",
+    "command": "rtk proxy node scripts/live_scan_test.cjs",
+    "exitCode": 0,
+    "log": "logs/live_scan.log"
+  },
+  {
+    "name": "persistent_scan_manager",
+    "command": "rtk proxy node scripts/persistent_scan_manager_test.cjs",
+    "exitCode": 0,
+    "log": "logs/persistent_scan_manager.log"
+  },
+  {
+    "name": "semgrep_process_cleanup",
+    "command": "rtk proxy node scripts/semgrep_process_cleanup_test.cjs",
+    "exitCode": 0,
+    "log": "logs/semgrep_process_cleanup.log"
+  },
+  {
+    "name": "repair_certification",
+    "command": "rtk proxy node scripts/repair_certification_test.cjs",
+    "exitCode": 0,
+    "log": "logs/repair_certification.log"
+  },
+  {
+    "name": "codeql_repair",
+    "command": "rtk proxy node scripts/codeql_repair_test.cjs",
+    "exitCode": 0,
+    "log": "logs/codeql_repair.log"
+  },
+  {
+    "name": "codeql_repair_host",
+    "command": "rtk proxy node scripts/codeql_repair_host_test.cjs",
+    "exitCode": 0,
+    "log": "logs/codeql_repair_host.log"
+  },
+  {
+    "name": "bundle-smoke",
+    "command": "rtk proxy node scripts/smoke_test.cjs",
+    "exitCode": 0,
+    "log": "logs/bundle-smoke.log"
+  },
+  {
+    "name": "package-inventory",
+    "command": "rtk proxy npx --no-install vsce ls",
+    "exitCode": 1,
+    "log": "logs/package-inventory.log"
+  }
+]

@@ -1,0 +1,151 @@
+{
+  "frozenAt": "2026-08-07T12:26:34.404Z",
+  "purpose": "External-validity evaluation. Repositories never used to develop or tune any part of VulsDetector.",
+  "selection": {
+    "criteria": [
+      "absent from the phase0 corpus (118 repos)",
+      "zero references in extension src/scripts/docs/evaluation",
+      "mature production libraries, not deliberately-vulnerable teaching code"
+    ],
+    "excluded": {
+      "jsoncpp": "referenced in 10 extension files during development",
+      "Damn_Vulnerable_CPP_Program/insecure-coding-examples/vulnerable-c-and-cpp": "deliberately vulnerable; unrepresentative of false-positive rates in real code"
+    }
+  },
+  "repos": [
+    {
+      "name": "cpp-httplib",
+      "path": "real-repo/cpp-httplib",
+      "commit": "32abac3de5a1a5c57e0b06b4a8c261263c9e6499",
+      "describe": "latest-1-g32abac3"
+    },
+    {
+      "name": "tinyxml2",
+      "path": "real-repo/tinyxml2",
+      "commit": "8224e427b655b83dae5e2298f1e6919523a78737",
+      "describe": "8224e42"
+    },
+    {
+      "name": "yaml-cpp",
+      "path": "real-repo/yaml-cpp",
+      "commit": "562aefc114938e388457e6a531ed7b54d9dc1b62",
+      "describe": "yaml-cpp-0.6.2"
+    }
+  ],
+  "rules": {
+    "file": "vulsdetector-extension/vulsdetector/rules/vulsdetector-semgrep-rules-v2.yaml",
+    "md5": "b8a20f87552a9e9439cc9a9d973d3f1a",
+    "ruleCount": 54,
+    "divergence": "The research corpus was produced with the 41-rule D:/FYP/vulsdetector-semgrep-rules-v2.yaml (md5 7107aa851c1a2ef0de937eb792ccbcdc). The extension file supersedes it: 39 shared, 15 added, and the 2 research-only ids were split or recategorised (cwe-476-malloc-no-null-check -> -deref-star/-deref-index/-reassigned-untrusted/-conditional-allocation-deref; cwe-787-strncpy-no-null-term -> cwe-170-strncpy-no-null-term). Not merged backwards, which would invalidate the existing research numbers.",
+    "sha256": "3abf78c9f94eeeb921c347cf1d5118317f84cc644be157bc322b7eabcd4cafb9"
+  },
+  "extension": {
+    "versionControl": "NONE — D:/FYP/vulsdetector-extension is not a git repository, so no commit can be recorded.",
+    "sourceTreeSha256": "0d704f2e8892092f2856e74baff90da828f917b36d096c21ed708b45d6e9c2ed",
+    "fileCount": 19,
+    "files": {
+      "adjudication.ts": "b2bc0ee4b08e497a",
+      "aiTriage.ts": "4bbd436ca377f86b",
+      "compilerFacts.ts": "18c07de75f16e16e",
+      "constraintSolver.ts": "77437f763ab404a4",
+      "declarationIndex.ts": "027606fec7356739",
+      "evidenceContract.ts": "5df4f88052e9dd7a",
+      "extension.ts": "a91d35b7ce9f9642",
+      "findingIdentity.ts": "217da733f4116c17",
+      "functionSummaries.ts": "0e91569fabd51255",
+      "intervalAnalyzer.ts": "3dec577d3357fd85",
+      "liveScanCoordinator.ts": "65686548b4ce3419",
+      "macroResolver.ts": "0efbda4962933695",
+      "nullDereference.ts": "84da39537b2620db",
+      "persistentScanManager.ts": "b264034b37d71cb3",
+      "sanitizerConfirmation.ts": "40074e4462432115",
+      "semgrepLspWorker.ts": "cae4395d2574eb5f",
+      "triageContext.ts": "f3eaaa6821349c2c",
+      "workspaceContext.ts": "781e43bc09a1a58c",
+      "writeLength.ts": "7c3cff2afbf22f71"
+    }
+  },
+  "settings": {
+    "enableContextResolution": true,
+    "contextResolutionMaxFiles": 4000
+  },
+  "protocol": [
+    "Freeze this manifest before the first scan.",
+    "No rule, threshold, or pack may change after freezing.",
+    "Sample alerts for adjudication at random with a recorded seed.",
+    "Report coverage and precision as measured, including if lower than the development corpus."
+  ],
+  "harnessNotes": [
+    "scripts/evaluate_external_repositories.cjs was patched before the first successful run: repository discovery now stats through junctions/symlinks instead of trusting the dirent type, which silently found zero repositories. Plumbing only — no rule, threshold, pack, or scoring path was touched.",
+    "The same script was extended to build a WorkspaceContext per repository and pass resolvedCapacities, matching what a real scan does in the extension host. Toggled by VULSDETECTOR_CONTEXT_RESOLUTION."
+  ],
+  "arms": {
+    "cpp": {
+      "repos": [
+        "cpp-httplib",
+        "tinyxml2",
+        "yaml-cpp"
+      ],
+      "language": "C++ only (0 .c files)",
+      "note": "Run first. Confounds \"unseen\" with \"C++\", which is why the C arm exists."
+    },
+    "c": {
+      "language": "C only (0 .cpp/.cc files)",
+      "rationale": "Breaks the language confound. Same frozen rules, sources, and settings; only the corpus differs.",
+      "repos": [
+        {
+          "name": "libpng",
+          "path": "unseen_evaluation/repos_c/libpng",
+          "commit": "d1d0abeffede1cc898ddc3d0e600839cf026d749",
+          "origin": "https://github.com/pnggroup/libpng.git"
+        },
+        {
+          "name": "jansson",
+          "path": "unseen_evaluation/repos_c/jansson",
+          "commit": "851a2145e3256f2e67e5dfe24b0e456bf198b741",
+          "origin": "https://github.com/akheron/jansson.git"
+        },
+        {
+          "name": "toybox",
+          "path": "unseen_evaluation/repos_c/toybox",
+          "commit": "b7ec52ac35e075caffca5d330995d44e8dbfc8c3",
+          "origin": "https://github.com/landley/toybox.git"
+        }
+      ],
+      "selection": "absent from the 118 corpus repos and zero references in the extension. Excluded: curl/cJSON/redis/nginx/openssl/libgit2 (in corpus); zlib(7 refs)/mbedtls(3)/sqlite(3)/mongoose(13)/lua(100)/libuv(2)/zstd(1) (referenced in the extension)."
+    }
+  },
+  "postFreezeCorrections": [
+    {
+      "at": "2026-08-07T13:21:47.941Z",
+      "file": "src/writeLength.ts",
+      "found": "Verifying a violation-supported claim against toybox lib/utf8.c (char buf[11]; sprintf(buf,\"U+%04X\",wc)) showed the tool claiming a 14-byte write. Wrong: the decimal width (11) was applied to %X, whose 32-bit maximum is 8 characters. \"U+FFFFFFFF\" is 10 plus NUL and fits exactly.",
+      "change": "Integer widths are now per-radix and per-length-modifier (decimal/unsigned/octal/hex) instead of a single decimal width.",
+      "direction": "Reduces over-claiming. It can only remove false violations, never add them.",
+      "disclosure": "A correctness fix, not tuning: it was found by checking a claim against source, not by looking at scores. Both the pre-fix and post-fix numbers are reported."
+    },
+    {
+      "at": "2026-08-09T08:39:33.619Z",
+      "file": "src/callerCapacity.ts (new)",
+      "change": "Caller-argument capacity resolution. Chosen by profiling the 271 \"pointer has no intrinsic capacity\" abstentions on unseen C: 36% are function parameters, only 9% heap allocations.",
+      "soundness": "Asymmetric by design. A violation needs one caller passing a buffer smaller than the write (a real path, sound under an open world). Safety needs internal linkage (static) AND every call site resolved, because an unseen translation unit could pass less.",
+      "disclosure": "A capability addition made after the frozen scans. All arms were re-run and both pre- and post-change numbers are reported."
+    },
+    {
+      "at": "2026-08-09T09:00:31.220Z",
+      "file": "src/allocationCapacity.ts (new)",
+      "change": "Heap allocation capacity (malloc/calloc/realloc and x-prefixed wrappers), macro-folded. Completes the three sources of capacity: declaration, caller argument, allocation.",
+      "soundness": "sizeof(char) folds to 1 by the standard; sizeof of any other type abstains, since layout and padding are target-dependent. Multiple allocations of the same pointer, or reassignment after allocation, abstain.",
+      "measured": "Unseen C 90 -> 91 decisive. Unseen C++ unchanged at 0. Dev corpus unchanged at 16.",
+      "disclosure": "The smallest gain of the four resolvers, and the basis for the diminishing-returns table in UNSEEN.md."
+    },
+    {
+      "at": "2026-08-09T09:24:06.208Z",
+      "file": "src/formatProvenance.ts (new)",
+      "change": "Format-provenance property pack for CWE-134. Reframes \"non-literal format string\" from a syntactic claim to a provenance one: folds the format expression through macros (transitively), gettext-style wrappers, and adjacent-literal concatenation.",
+      "soundness": "Safety requires every part to fold to a literal. Violation requires the format to trace directly to an untrusted source (getenv/argv/fgets/read/...). gettext is assumed to preserve conversion specifiers, recorded as an explicit contract assumption rather than ignored.",
+      "measured": "Unseen C 91 -> 103 decisive (5.98% -> 6.78%). Unsupported pack 185 -> 121. All 12 new decisions are safety verdicts, two verified by hand against toybox kconfig sources.",
+      "disclosure": "Largest gain since the null-dereference pack."
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "receiptType": "large-repository-scale-probe-execution-receipt",
+  "probeId": "large-repo-scan-micropython-v1-24-1",
+  "attempt": "retry-2-durable-tmux",
+  "status": "ship",
+  "exitCode": 0,
+  "decisionAction": {
+    "action": "ship",
+    "description": "Large-repository explicit path scanned >2,000 eligible sources with zero unscanned files and complete timing/memory provenance"
+  },
+  "provenance": {
+    "branch": "codex/antigravity-audit-scale",
+    "implementationSha": "ebc818dd86f2707bedc047132cacf4c11d006cad",
+    "declarationPath": "vulsdetector-extension/vulsdetector/evaluation/probes/large-repo-scan.declaration.json",
+    "declarationSha256": "bf66d8e7a0cc3d64969d450b59075031fc9b4ab7680376c455f00f4121b450e6",
+    "declarationGitCommit": "ebc818dd86f2707bedc047132cacf4c11d006cad",
+    "declarationGitBlob": "c84d3258b89f22aa713c783043c479542a1554ab",
+    "preservedPriorFailedAttempt": {
+      "path": "vulsdetector-extension/vulsdetector/evaluation/results/last-iteration/probes/large-repo-scan.results.json",
+      "sha256": "3b86e2c2134e7ccc600209a10bab94a14b2a42c1f5e70f43c3be5900ad1b9f08",
+      "status": "failed",
+      "errorCode": "SCAN_TIMEOUT",
+      "scanTimeoutMs": 510000
+    }
+  },
+  "executionEnvironment": {
+    "os": "linux",
+    "cpuCount": 2,
+    "ulimitCpuTime": "unlimited",
+    "interactiveCommandLimit": "~600s (/usr/local/bin/cmdlauncher)",
+    "durableRunner": "tmux 3.4 detached session (large_repo_retry)",
+    "cwd": "vulsdetector-extension/vulsdetector",
+    "envSetupCommand": "source scripts/codex/environment.sh",
+    "exactCommand": [
+      "run_dir=\"../../.codex-cloud-evidence/large-repo-retry-20261127T121719Z\"",
+      "mkdir -p \"$run_dir\"",
+      "node scripts/run_large_repo_probe.cjs \\",
+      "  --declaration=evaluation/probes/large-repo-scan.declaration.json \\",
+      "  --allow-clone \\",
+      "  --scan-timeout-ms=3600000 \\",
+      "  --out=\"$run_dir/probe-result.json\" \\",
+      "  --scan-out=\"$run_dir/scan.json\" \\",
+      "  --failed-out=\"$run_dir/failure.json\""
+    ]
+  },
+  "target": {
+    "repository": "micropython/micropython",
+    "origin": "https://github.com/micropython/micropython.git",
+    "tag": "v1.24.1",
+    "commit": "ecfdd5d6f9be971852003c2049600dc7b3e2a838",
+    "checkoutPath": ".vulsdetector-tmp/large-eval/micropython",
+    "discoveryComplete": true,
+    "qualifies": true
+  },
+  "frozenSettings": {
+    "maxFiles": 10000,
+    "defaultMaxFilesPerRepository": 250,
+    "batchSize": 250,
+    "cppcheckJobs": 2,
+    "semgrep": true,
+    "cppcheck": true,
+    "contextResolution": true,
+    "scanTimeoutMs": 3600000,
+    "exclusions": [
+      "Shipped sourceDiscovery exclusions only (VCS directories, node_modules, build outputs, non-C/C++ files)"
+    ]
+  },
+  "engines": {
+    "node": {
+      "version": "v24.22.3",
+      "status": "completed"
+    },
+    "semgrep": {
+      "version": "1.168.0",
+      "status": "completed",
+      "batchesCompleted": 9,
+      "batchesTotal": 9,
+      "batchesDurationMs": 533631,
+      "findings": 874,
+      "unscannedFiles": 0,
+      "parserErrorNotices": 623,
+      "parserErrorBreakdown": {
+        "Syntax error": 117,
+        "PartialParsing": 504,
+        "Other syntax error": 2
+      },
+      "parseRecovery": {
+        "unparsedFiles": 119,
+        "recoveredFiles": 0,
+        "unrecoveredFiles": 119
+      }
+    },
+    "cppcheck": {
+      "version": "Cppcheck 2.20.0",
+      "jobs": 2,
+      "status": "completed",
+      "batchesCompleted": 9,
+      "batchesTotal": 9,
+      "findings": 186,
+      "scannerErrors": 0,
+      "unscannedFiles": 0
+    },
+    "interval": {
+      "version": "vulsdetector integer interval analyzer",
+      "status": "completed",
+      "findings": 1
+    },
+    "lifetime": {
+      "version": "vulsdetector interprocedural lifetime summaries",
+      "status": "completed",
+      "findings": 0
+    },
+    "workspaceContext": {
+      "status": "ready",
+      "indexedFiles": 2052,
+      "macros": 22891,
+      "declarations": 8658,
+      "durationMs": 9039
+    }
+  },
+  "counts": {
+    "discoveredFiles": 2052,
+    "eligibleFiles": 2052,
+    "excludedFiles": 0,
+    "excludedDirectories": 7,
+    "admittedFiles": 2052,
+    "deferredFiles": 0,
+    "scannedFiles": 2052,
+    "skippedFiles": 0,
+    "erroredFiles": 0,
+    "unscannedFiles": 0,
+    "findings": 1061,
+    "findingsByEngine": {
+      "semgrep": 874,
+      "cppcheck": 186,
+      "vulsdetector-interval": 1
+    },
+    "evidenceOutcomes": {
+      "unresolved": 1017,
+      "bounded-safety-evidenced": 41,
+      "violation-supported": 3
+    },
+    "abstentionBands": {
+      "nothing-established": 490,
+      "no-static-bound": 362,
+      "not-read": 419,
+      "out-of-scope": 112
+    },
+    "propertyPacks": {
+      "extent-range": 862,
+      "pointer-lifetime": 1,
+      "format-provenance": 21,
+      "unsupported": 112,
+      "allocation-arithmetic": 26,
+      "null-dereference": 27,
+      "format-argument-type": 12
+    },
+    "conditionalFindings": 142,
+    "decisiveEvidenceCoverage": 0.04147031102733271,
+    "actionableFindings": 1020,
+    "rootCauseClusters": 463,
+    "clusterCompression": 2.203023758099352
+  },
+  "thresholdEvaluation": {
+    "metric": "scannedFiles",
+    "operator": ">=",
+    "expected": 2001,
+    "observed": 2052,
+    "passed": true
+  },
+  "timing": {
+    "startedAt": "2026-11-27T12:17:19.848Z",
+    "frozenAt": "2026-11-27T12:17:22.460Z",
+    "finishedAt": "2026-11-27T12:28:38.083Z",
+    "probeElapsedMs": 678235,
+    "evaluatorWallClockMs": 674955,
+    "repoWallClockMs": 672004,
+    "scannerDurationMs": 630644,
+    "semgrepBatchesMs": 533631,
+    "workspaceContextMs": 9039
+  },
+  "memory": {
+    "units": "bytes",
+    "scope": "parent Node.js process peak RSS (process.resourceUsage().maxRSS * 1024 on Linux) plus child scanner trees peak RSS (POSIX RUSAGE_CHILDREN ru_maxrss * 1024 per batch via wait4)",
+    "maxRssBytes": 405483520,
+    "parentMaxRssBytes": 405483520,
+    "parentCurrentRssBytes": 405483520,
+    "parentHeapTotalBytes": 326246400,
+    "parentHeapUsedBytes": 206388360,
+    "childScannerPeakRssBytes": 183054336,
+    "childPeakByEngine": {
+      "semgrepBytes": 183054336,
+      "cppcheckBytes": 40734720
+    }
+  },
+  "outputArtifactsSha256": {
+    "declaration": {
+      "path": "vulsdetector-extension/vulsdetector/evaluation/probes/large-repo-scan.declaration.json",
+      "sha256": "bf66d8e7a0cc3d64969d450b59075031fc9b4ab7680376c455f00f4121b450e6"
+    },
+    "priorFailedAttempt": {
+      "path": "vulsdetector-extension/vulsdetector/evaluation/results/last-iteration/probes/large-repo-scan.results.json",
+      "sha256": "3b86e2c2134e7ccc600209a10bab94a14b2a42c1f5e70f43c3be5900ad1b9f08"
+    },
+    "retryProbeResult": {
+      "path": ".codex-cloud-evidence/large-repo-retry-20261127T121719Z/probe-result.json",
+      "sha256": "057ec6d2e36b295151e2ffb7455cbcef8db6fbd27af95eecf2fa1b80a48105bb"
+    },
+    "retryScanJson": {
+      "path": ".codex-cloud-evidence/large-repo-retry-20261127T121719Z/scan.json",
+      "sha256": "bad26f07bb83a236e07eebb6314065b5258f916301a57dfde291d9341a11624d"
+    },
+    "retryScanMarkdown": {
+      "path": ".codex-cloud-evidence/large-repo-retry-20261127T121719Z/scan.md",
+      "sha256": "d6bbba77e45ef0ed09d4c7126744112d0300b449b791918dd4e0dcd110088451"
+    },
+    "retryProbeLog": {
+      "path": ".codex-cloud-evidence/large-repo-retry-20261127T121719Z/probe.log",
+      "sha256": "583934aa6e0754c89cdb062aa2fd8bf48386e21e55196cb0a4b25a10c43a5767"
+    },
+    "retryProbeExitcode": {
+      "path": ".codex-cloud-evidence/large-repo-retry-20261127T121719Z/probe.exitcode",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "retryTargetManifest": {
+      "path": ".codex-cloud-evidence/results/large-repo-scan.target-manifest.json",
+      "sha256": "2bdf54fc1f9e9ba1ef516925b0a8868bc19e388a8127530e0be986dcac898f88"
+    },
+    "retryPreflight": {
+      "path": ".codex-cloud-evidence/results/large-repo-scan.preflight.json",
+      "sha256": "a0dde209a22c6a1ebce1dbc4171c190e8dbc4648ae9023b620c3b3bdd8032f7e"
+    }
+  }
+}

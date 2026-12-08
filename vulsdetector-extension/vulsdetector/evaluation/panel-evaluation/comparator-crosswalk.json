@@ -1,0 +1,433 @@
+{
+  "schemaVersion": 1,
+  "crosswalkId": "panel-comparator-crosswalk-v1",
+  "inputsSha256": {
+    "studyProtocolJson": "6f7707431d32781374753aa02e90ffd30a19d619d19f41c2fa8a775afa2df96b",
+    "candidateInventoryJson": "b6e90a4f502be54c42248b1f02835ce3ed21f0aaf07baa70afb65761006a4e65",
+    "calibrationPacketJson": "e4813ffe6946b7479585114937fb854557133ea13f4b046ed3ef01259b8d442f",
+    "heldOutProvisionalManifestJson": "7accec25b561d50e735ff2ac7f166896c3849b936c94dd7aefa03abeb42e584e",
+    "heldOutProvisionalInventoryJson": "e189fffb46afa991f506020dbf90693046225a79bd5d92e4d49fb40e283cac86"
+  },
+  "verifiedOfflineMetadataProvenance": {
+    "libicalRawFindingsSha256": "5bcc900296bad751f2ac5a5669a6118c3e022365564a00beb7ddeed2906d9754",
+    "siftingNoiseReleaseManifestSha256": "f9324a73c44bf1e6aaa825d88146ba7cae70b8a965f8923ea542af2cd38155a2",
+    "siftingNoiseArtifactSourceTarGzSha256": "ac5fb8dce46b8c301ca06653677c6c8c8ebdf69ef19be12572107bb346bb2cf3",
+    "lasaaGroundTruthSha256": "4870dc14ffdbe30404b981a272969e49ba1f181114a72e6eb8208504fd37ad90"
+  },
+  "vulsDetectorStudyBoundaries": {
+    "calibrationPilot": {
+      "alerts": 25,
+      "repositories": [
+        "westes/flex",
+        "simdjson/simdjson"
+      ],
+      "humanReviewStatus": "PENDING"
+    },
+    "heldOutFinalProvisional": {
+      "alerts": 163,
+      "plannedTarget": 185,
+      "plannedRange": "150-200",
+      "shortfall": 22,
+      "repositories": [
+        "libsdl-org/sdl_image",
+        "libsdl-org/sdl_ttf",
+        "recastnavigation/recastnavigation",
+        "zeromq/czmq",
+        "yaml/libyaml",
+        "jedisct1/libsodium",
+        "pjk/libcbor",
+        "kuba--/zip"
+      ],
+      "status": "PROVISIONAL_PRE_CALIBRATION",
+      "humanReviewStatus": "PENDING_AFTER_CALIBRATION"
+    },
+    "comparatorReserve": {
+      "repositories": [
+        "libical/libical"
+      ],
+      "libicalPinnedCommit": "f21eef35f4b4e325db7334fc84ca3243755dd52f",
+      "libicalGitDescribe": "v4.0.8-120-gf21eef3",
+      "zeroSelectedInCalibrationOrHeldOut": true
+    }
+  },
+  "comparators": {
+    "primary": {
+      "id": "sifting_the_noise_issta2026_rq3",
+      "citation": "Xiong & Zhang, \"Sifting the Noise: A Comparative Study of LLM Agents in Vulnerability False Positive Filtering\", PACMSE / ISSTA 2026 (DOI: 10.1145/3832100, arXiv:2601.22952v3)",
+      "artifactRecord": "https://zenodo.org/records/21282004 (doi:10.5281/zenodo.21282004)",
+      "verifiedLicense": "MIT License for author scripts/docs/manifests (LICENSE sha256 f8bb91e5ca7111c5e48c91a2f24c2cf91a72fd64e0e9bdb827a4426ea5550c73); generated outputs under non-commercial research/AE reuse; upstream repos and commercial LLM logs retain original terms.",
+      "artifactAuditStatus": {
+        "zenodoApiReachable": true,
+        "artifactSourceTarGzInspected": true,
+        "artifactDataCoreTarGzSizeBytes": 1523419813,
+        "artifactDataCoreTarGzSizeHuman": "1.52 GB (1.4 GiB compressed; 11.7 GiB unpacked)",
+        "artifactDataCoreDownloadedLocally": false,
+        "missingInputsGapForAlertReplay": [
+          "oss_fuzz_pipeline/batches/current_pool/judging/merged.jsonl (inside 1.52 GB artifact-data-core.tar.gz)",
+          "oss_fuzz_pipeline/batches/current_pool/manifest/materialized_cases.jsonl (inside artifact-data-core.tar.gz)",
+          "oss_fuzz_pipeline/batches/current_pool/sarif/codeql/*/codeql.sarif & snapshots/buggy/ (inside artifact-data-core.tar.gz)",
+          "No live commercial API keys (Claude Sonnet 4 / GPT-5 / DeepSeek Chat) in cloud verification environment"
+        ]
+      },
+      "sampleOverlapCheck": {
+        "siftingRq3Projects": [
+          "mpv",
+          "libhevc",
+          "libical",
+          "gpsd",
+          "quickjs"
+        ],
+        "overlapWithCalibrationPilot": [],
+        "overlapWithHeldOutFinal": [],
+        "overlapWithComparatorReserve": [
+          "libical"
+        ]
+      },
+      "authorReportedResults": {
+        "unitOfAnalysis": "CodeQL default C/C++ security alert (804 eligible alerts pooled across 5 post-cutoff OSS-Fuzz parent commits; n=50 sampled with seed=42)",
+        "sampleCountsByRepo": {
+          "gpsd": 16,
+          "libhevc": 13,
+          "mpv": 11,
+          "libical": 9,
+          "quickjs": 1
+        },
+        "humanGroundTruth": {
+          "raters": 2,
+          "rawAgreementPct": 86,
+          "cohensKappa": 0.725,
+          "mergedBinaryTruth": {
+            "FP": 22,
+            "TP": 28
+          },
+          "insufficientEvidenceRetained": false
+        },
+        "metricDefinitions": {
+          "positiveClass": "SAST_FALSE_POSITIVE",
+          "fpRecallDescription": "Identified FPs / Actual FPs (penalizes UNKNOWN predictions against FP denominator)",
+          "fpPrecisionDescription": "Identified FPs / Predicted FPs",
+          "tpRetentionDescription": "Actual TPs predicted as TP / Actual TPs",
+          "misIdFpDescription": "Unsafe suppression rate: Actual TP misclassified as FP = (1 - TP retention)"
+        },
+        "rq3SequenceTableFromVerifyClaimsPy": {
+          "4_swe_full": {
+            "label": "SWE-agent + Claude Sonnet 4 (full)",
+            "accuracyPct": 96,
+            "fpPrecisionPct": 95.5,
+            "fpRecallPct": 95.5,
+            "fpF1Pct": 95.5
+          },
+          "5_swe_no_multiturn": {
+            "label": "SWE-agent w/o multi-turn",
+            "accuracyPct": 70,
+            "fpF1Pct": 56.3
+          },
+          "6_swe_no_cross_file": {
+            "label": "SWE-agent w/o cross-file navigation",
+            "accuracyPct": 44,
+            "fpF1Pct": 62.5
+          },
+          "7_swe_no_compute": {
+            "label": "SWE-agent w/o tool compute",
+            "accuracyPct": 88,
+            "fpF1Pct": 88.9
+          },
+          "8_swe_no_config_read": {
+            "label": "SWE-agent w/o config read",
+            "accuracyPct": 98,
+            "fpF1Pct": 97.7
+          },
+          "1_llm_vanilla": {
+            "label": "Vanilla LLM (Claude Sonnet 4)",
+            "fpRecallPct": 36.4,
+            "fpF1Pct": 51.6
+          },
+          "2_llm_llm4sa": {
+            "label": "Vanilla LLM + LLM4SA prompt",
+            "fpRecallPct": 77.3,
+            "fpF1Pct": 70.8
+          },
+          "3_llm_context": {
+            "label": "Context-augmented vanilla LLM",
+            "fpRecallPct": 54.5,
+            "fpF1Pct": 66.7
+          },
+          "9_llm_oracle_context": {
+            "label": "Vanilla LLM + oracle context",
+            "fpRecallPct": 36.4,
+            "fpF1Pct": 51.6
+          }
+        }
+      },
+      "locallyReproducedFacts": {
+        "cweScopeAlignmentOn24EnumeratedRq3Cwes": {
+          "paperReportedMappedCweIdsAcross11Rules": 25,
+          "paperTextEnumeratedCwesCount": 24,
+          "inVulsDetectorSixPacks": [
+            {
+              "cwe": "CWE-190",
+              "vulsDetectorPack": "allocation-arithmetic"
+            },
+            {
+              "cwe": "CWE-476",
+              "vulsDetectorPack": "null-dereference"
+            }
+          ],
+          "outOfVulsDetectorSixPacks": [
+            {
+              "cwe": "CWE-22",
+              "vulsDetectorPack": "unsupported"
+            },
+            {
+              "cwe": "CWE-23",
+              "vulsDetectorPack": "unsupported"
+            },
+            {
+              "cwe": "CWE-36",
+              "vulsDetectorPack": "unsupported"
+            },
+            {
+              "cwe": "CWE-73",
+              "vulsDetectorPack": "unsupported"
+            },
+            {
+              "cwe": "CWE-610",
+              "vulsDetectorPack": "unsupported"
+            },
+            {
+              "cwe": "CWE-642",
+              "vulsDetectorPack": "unsupported"
+            },
+            {
+              "cwe": "CWE-706",
+              "vulsDetectorPack": "unsupported"
+            },
+            {
+              "cwe": "CWE-197",
+              "vulsDetectorPack": "unsupported"
+            },
+            {
+              "cwe": "CWE-681",
+              "vulsDetectorPack": "unsupported"
+            },
+            {
+              "cwe": "CWE-682",
+              "vulsDetectorPack": "unsupported"
+            },
+            {
+              "cwe": "CWE-704",
+              "vulsDetectorPack": "unsupported"
+            },
+            {
+              "cwe": "CWE-284",
+              "vulsDetectorPack": "unsupported"
+            },
+            {
+              "cwe": "CWE-285",
+              "vulsDetectorPack": "unsupported"
+            },
+            {
+              "cwe": "CWE-668",
+              "vulsDetectorPack": "unsupported"
+            },
+            {
+              "cwe": "CWE-693",
+              "vulsDetectorPack": "unsupported"
+            },
+            {
+              "cwe": "CWE-732",
+              "vulsDetectorPack": "unsupported"
+            },
+            {
+              "cwe": "CWE-457",
+              "vulsDetectorPack": "unsupported"
+            },
+            {
+              "cwe": "CWE-665",
+              "vulsDetectorPack": "unsupported"
+            },
+            {
+              "cwe": "CWE-546",
+              "vulsDetectorPack": "unsupported"
+            },
+            {
+              "cwe": "CWE-561",
+              "vulsDetectorPack": "unsupported"
+            },
+            {
+              "cwe": "CWE-563",
+              "vulsDetectorPack": "unsupported"
+            },
+            {
+              "cwe": "CWE-676",
+              "vulsDetectorPack": "unsupported"
+            }
+          ],
+          "inScopeShareAmongEnumeratedCwes": 0.0833
+        },
+        "disjointReserveLibicalDefensiveScan": {
+          "rawTotal": 389,
+          "rawByEngine": {
+            "cppcheck": 167,
+            "semgrep": 222
+          },
+          "protocolScopedTotal": 315,
+          "protocolScopedSupported": 136,
+          "protocolScopedUnsupported": 179,
+          "protocolScopedSupportedShare": 0.4317,
+          "protocolScopedUnsupportedShare": 0.5683,
+          "protocolScopedByPack": {
+            "allocation-arithmetic": 7,
+            "extent-range": 125,
+            "null-dereference": 4,
+            "unsupported": 179
+          },
+          "protocolScopedByCwe": {
+            "CWE-119": 11,
+            "CWE-120": 9,
+            "CWE-125": 25,
+            "CWE-170": 2,
+            "CWE-190": 6,
+            "CWE-191": 1,
+            "CWE-22": 19,
+            "CWE-398": 99,
+            "CWE-476": 4,
+            "CWE-758": 61,
+            "CWE-787": 77,
+            "CWE-788": 1
+          },
+          "level1UniqueSupportedSites": 120
+        }
+      }
+    },
+    "nextFeasibleOpenSource": {
+      "id": "cmu_sei_lasaa_2026",
+      "citation": "Klieber, Svoboda, Flynn, Martins (CMU SEI), \"Using LLMs to Adjudicate Static-Analysis Alerts with Error Reduction\", arXiv:2607.09979v1 (Jul 2026)",
+      "repository": "https://github.com/cmu-sei/lasaa",
+      "pinnedCommitChecked": "e0c5d90f10abaa50dfb33d5ecc254036adbe595f",
+      "verifiedLicense": "MIT (SEI)-style license (License.txt sha256 b70a961d7b4c2c4089b4fb599ec05576da09739f09d5dd545c07c3ee807dbba7), Distribution Statement A",
+      "whyFeasibleNextComparator": [
+        "100% open GitHub repository (~10 MB clone) with SARIF/Cppcheck converters, ctags enclosing-function resolver, and open runnable C demo examples/tinykv.",
+        "Directly shares VulsDetector abstention and uncertainty design: explicit uncertain class routed to human attention and 99% exact Clopper-Pearson intervals.",
+        "Includes 33 labeled C alerts (examples/tinykv/lasaa_demo/ground_truth.json) from Clang Static Analyzer (23) + Cppcheck (10) without needing the 1.52 GB Zenodo tarball or proprietary Tencent datasets."
+      ],
+      "sampleOverlapCheck": {
+        "overlapWithCalibrationPilot": [],
+        "overlapWithHeldOutFinal": [],
+        "tinykvCorpusNature": "LLM-generated ~10k-LOC key-value C server benchmark (not used in VulsDetector held-out corpus)"
+      },
+      "authorReportedResults": {
+        "benchmarks": [
+          "Juliet (sanitized, 100 pairs)",
+          "FormAI (manual three-way true/false/dependent adjudications + revisions)",
+          "SV-COMP (valid-deref memory-safety)"
+        ],
+        "reportedHeadline": "With Consistency Check (CC) + LRE, o4-mini, gpt-oss-120b, and gpt-oss-20b reach >=98% recall and >=94.8% specificity across suites, with 99% pooled Clopper-Pearson CIs.",
+        "metricDefinitions": {
+          "positiveClass": "REAL_FLAW_PRESENT (groups true, dependent, and uncertain together; only false dismisses an alert)",
+          "recallDescription": "Real bugs (true + dependent) NOT dismissed as false = (1 - unsafeRefutationRate)",
+          "specificityDescription": "Actually false alerts dismissed as false (false_alarm refutation recall)"
+        }
+      },
+      "locallyReproducedFacts": {
+        "tinykvGroundTruthCrosswalk": {
+          "totalAlerts": 33,
+          "byVerdict": {
+            "dependent": 1,
+            "false": 12,
+            "true": 20
+          },
+          "byTool": {
+            "clang-analyzer": 23,
+            "cppcheck": 10
+          },
+          "byPack": {
+            "extent-range": 2,
+            "null-dereference": 8,
+            "pointer-lifetime": 10,
+            "unsupported": 13
+          },
+          "byCwe": {
+            "CWE-369": 1,
+            "CWE-401": 5,
+            "CWE-415": 1,
+            "CWE-416": 4,
+            "CWE-457": 5,
+            "CWE-476": 8,
+            "CWE-562": 2,
+            "CWE-775": 5,
+            "CWE-788": 2
+          },
+          "vulsDetectorScopeSplit": {
+            "supportedAlerts": 20,
+            "supportedShare": 0.6061,
+            "supportedVerdicts": {
+              "dependent": 1,
+              "false": 6,
+              "true": 13
+            },
+            "unsupportedAlerts": 13,
+            "unsupportedShare": 0.3939,
+            "unsupportedVerdicts": {
+              "false": 6,
+              "true": 7
+            }
+          }
+        },
+        "vulsDetectorSemgrepOnTinykvSrcAndCli": {
+          "totalFindings": 114,
+          "supportedFindings": 107,
+          "unsupportedFindings": 7,
+          "byCwe": {
+            "CWE-787": 56,
+            "CWE-125": 19,
+            "CWE-119": 13,
+            "CWE-22": 7,
+            "CWE-415": 5,
+            "CWE-416": 5,
+            "CWE-190": 4,
+            "CWE-191": 2,
+            "CWE-120": 2,
+            "CWE-476": 1,
+            "note": "Sum across src+cli verified via pinned Semgrep 1.168.0 (56+19+13+7+5+5+4+2+2+1 = 114 hits; 107 supported across VulsDetector packs, 7 CWE-22 unsupported)"
+          }
+        }
+      }
+    },
+    "secondaryPathSensitivePeerChecked": {
+      "id": "safp_bench_c_llm4pfa_2025",
+      "citation": "Du et al., \"Minimizing False Positives in Static Bug Detection via LLM-Enhanced Path Feasibility Analysis\", arXiv:2506.10322v1",
+      "publicAvailabilityGap": "Public companion GitHub repo LLM4SFPR/static-bug-false-positives-reduction-in-practice explicitly states that source code fields were stripped and enterprise Tencent BkCheck alerts cannot be released; SAFP-Bench-C drops ambiguous alerts where annotators disagree (zero insufficient_evidence class)."
+    }
+  },
+  "metricAlignmentMatrix": [
+    {
+      "concept": "Positive Class Convention",
+      "vulsDetector": "true_alert (alert valid)",
+      "siftingTheNoise": "SAST False Positive (FP)",
+      "lasaa": "Real flaw present (true / dependent / uncertain)",
+      "comparabilityRule": "Do NOT equate precision or recall across systems without inverting class labels: Sifting-the-Noise fp_recall corresponds to VulsDetector false_alarm dismissal sensitivity; LASAA recall corresponds to (1 - VulsDetector unsafeRefutationRate)."
+    },
+    {
+      "concept": "Safety Failure (Suppressing a Real Flaw)",
+      "vulsDetector": "unsafeRefutationRate + 1-sided 95% Clopper-Pearson UB (confirmed/likely_bug -> false_positive on true_alert)",
+      "siftingTheNoise": "misIdFp = (1 - tp_retention)",
+      "lasaa": "Missed flaw = Wrong under actually true/dep (predicted false)",
+      "comparabilityRule": "Direct safety equivalent once normalized over true alerts; VulsDetector additionally places a 1-sided 95% exact binomial upper bound."
+    },
+    {
+      "concept": "Abstention / Uncertainty Handling",
+      "vulsDetector": "Model unresolved + human insufficient_evidence preserved cleanly in denominator; separate coverage & precisionAmongDecisive",
+      "siftingTheNoise": "Binary human ground truth only (TP/FP); agent UNKNOWN penalizes fp_recall in denominator",
+      "lasaa": "Explicit uncertain verdict treated as weak positive (routed to review; keeps Recall high, lowers Specificity)",
+      "comparabilityRule": "Never fold VulsDetector unresolved or insufficient_evidence rows into binary pass/fail counts when comparing against binary benchmarks."
+    },
+    {
+      "concept": "Deduplication & Unit of Analysis",
+      "vulsDetector": "Two-tier reporting: Level-1 site alerts + Level-2 (repo, file, fn, pack) family topK/recall",
+      "siftingTheNoise": "Single CodeQL C/C++ alert unit (raw sampled from 804-alert pool)",
+      "lasaa": "Single analyzer alert unit (with explicit dependent class for downstream same-flaw lines)",
+      "comparabilityRule": "Compare VulsDetector alert-level metrics to alert-level comparators while separately reporting Level-2 family counts to avoid double-counting unrolled loops."
+    }
+  ]
+}

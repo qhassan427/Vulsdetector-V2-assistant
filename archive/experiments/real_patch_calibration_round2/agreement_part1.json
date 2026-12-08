@@ -1,0 +1,50 @@
+{
+  "overlap": 14,
+  "agreements": 10,
+  "raw_agreement": 0.7142857142857143,
+  "expected_agreement": 0.4387755102040816,
+  "cohens_kappa": 0.4909090909090909,
+  "primary_counts": {
+    "uncertain": 11,
+    "true_positive": 1,
+    "false_positive": 2
+  },
+  "audit_counts": {
+    "uncertain": 7,
+    "true_positive": 5,
+    "false_positive": 2
+  },
+  "passes_raw_80_percent": false,
+  "passes_kappa_0_60": false,
+  "calibration_gate_passed": false,
+  "disagreements": [
+    {
+      "review_id": "cal-real-r2-005",
+      "primary": "uncertain",
+      "audit": "true_positive",
+      "primary_reason": "The destination is the fixed 1024-byte `pathName`, but the output length is governed by the caller-supplied `destFileName` format and its expansion with `pageNo`. No maximum format length or caller contract is supplied, so the packet does not establish the material output range required for a decisive bounds label.",
+      "audit_reason": "pathName is an exact 1024-byte destination, while destFileName is a caller-provided format string with no length bound before sprintf. The only validation checks for %d in one control-flow case and does not cap the resulting output. Thus the unbounded write can exceed the established destination capacity."
+    },
+    {
+      "review_id": "cal-real-r2-007",
+      "primary": "uncertain",
+      "audit": "true_positive",
+      "primary_reason": "The destination is exactly 256 bytes, and `url` and `port` are copied into it without a local length check. However, their possible lengths depend on the unavailable `json_string_value` and pool-field contracts, so the packet does not establish that the formatted output can exceed the destination.",
+      "audit_reason": "address is an exact 256-byte local array, and sprintf writes the full url, colon, port, and terminator without a bound. url and port can originate from JSON strings, and the shown checks constrain domain shape rather than total length. The packet therefore establishes an unbounded write into a fixed-capacity destination."
+    },
+    {
+      "review_id": "cal-real-r2-008",
+      "primary": "uncertain",
+      "audit": "true_positive",
+      "primary_reason": "The destination is 256 bytes and the precision passed to `sprintf` is `url_len`, but `url_len` is derived from the caller-provided URL with no maximum visible in this function. The caller contract is absent, so the packet does not establish whether `url_len` can exceed 255 and a decisive overflow label is not supported.",
+      "audit_reason": "url_address has an exact capacity of 256 bytes, while url_len is derived from the unbounded input string length or pointer difference. The precision limits reading to url_len characters but does not cap url_len to the destination capacity. Therefore sprintf can overflow url_address."
+    },
+    {
+      "review_id": "cal-real-r2-011",
+      "primary": "uncertain",
+      "audit": "true_positive",
+      "primary_reason": "The destination capacity is explicitly 256 bytes, but the formatted lengths come from `json_string_value` results or fallback pool strings. Their maximum lengths and the caller/helper contracts are not present, so the packet does not establish the output range needed to prove the claimed overflow.",
+      "audit_reason": "address is an exact 256-byte local array, while url and port can be supplied as JSON strings with no shown length limit. sprintf writes both complete strings plus punctuation and a terminator without a destination bound. This establishes the reported fixed-buffer overflow condition."
+    }
+  ]
+}

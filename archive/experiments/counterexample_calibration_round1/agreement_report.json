@@ -1,0 +1,29 @@
+{
+  "overlap": 41,
+  "agreements": 40,
+  "raw_agreement": 0.975609756097561,
+  "expected_agreement": 0.34027364663890536,
+  "cohens_kappa": 0.9630297565374211,
+  "primary_counts": {
+    "true_positive": 12,
+    "uncertain": 17,
+    "false_positive": 12
+  },
+  "audit_counts": {
+    "true_positive": 12,
+    "uncertain": 16,
+    "false_positive": 13
+  },
+  "passes_raw_80_percent": true,
+  "passes_kappa_0_60": true,
+  "calibration_gate_passed": true,
+  "disagreements": [
+    {
+      "review_id": "counter-r1-039",
+      "primary": "uncertain",
+      "audit": "false_positive",
+      "primary_reason": "The destination request and copy use the same SUPERBLOCK_SIZE, but proving both object capacities depends on the unavailable contracts of ext2fs_get_mem and io_channel_alloc_buf (and the macro expansion). Under the rubric, those missing helper contracts preclude a decisive bounds label.",
+      "audit_reason": "orig_super is allocated with exactly SUPERBLOCK_SIZE and only copied when non-null; the flagged copy uses that same constant as its length."
+    }
+  ]
+}

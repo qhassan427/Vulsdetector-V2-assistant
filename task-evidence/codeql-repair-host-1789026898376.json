@@ -1,0 +1,93 @@
+{
+  "passed": true,
+  "certificate": {
+    "version": 2,
+    "codeqlRepair": {
+      "workspaceRoot": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\codeql-repair-host-Uv0mV6",
+      "projectSha256": "e5864418045c5d0e7230dd4417cf991e213deb402c10cf063c5cc357879954a1",
+      "sourceSha256": "f3ed968a87eb5bf56d354c2d49b35711762baeebc6cec1f3bb11e7064c500ccf",
+      "patchedSourceSha256": "acb646c4b2f7f4df90b4b1b0ef59f46ea7b26cd4f687be2650afe547d08e39e2",
+      "queryRoots": [
+        "D:\\FYP\\codeql\\qlpacks\\codeql\\cpp-queries\\1.6.4",
+        "D:\\FYP\\codeql\\qlpacks\\codeql\\cpp-queries\\1.6.4\\.codeql\\libraries\\codeql\\controlflow\\2.0.35",
+        "D:\\FYP\\codeql\\qlpacks\\codeql\\cpp-queries\\1.6.4\\.codeql\\libraries\\codeql\\cpp-all\\10.2.0",
+        "D:\\FYP\\codeql\\qlpacks\\codeql\\cpp-queries\\1.6.4\\.codeql\\libraries\\codeql\\dataflow\\2.1.7",
+        "D:\\FYP\\codeql\\qlpacks\\codeql\\cpp-queries\\1.6.4\\.codeql\\libraries\\codeql\\mad\\1.0.51",
+        "D:\\FYP\\codeql\\qlpacks\\codeql\\cpp-queries\\1.6.4\\.codeql\\libraries\\codeql\\quantum\\0.0.29",
+        "D:\\FYP\\codeql\\qlpacks\\codeql\\cpp-queries\\1.6.4\\.codeql\\libraries\\codeql\\rangeanalysis\\1.0.51",
+        "D:\\FYP\\codeql\\qlpacks\\codeql\\cpp-queries\\1.6.4\\.codeql\\libraries\\codeql\\ssa\\2.0.27",
+        "D:\\FYP\\codeql\\qlpacks\\codeql\\cpp-queries\\1.6.4\\.codeql\\libraries\\codeql\\suite-helpers\\1.0.51",
+        "D:\\FYP\\codeql\\qlpacks\\codeql\\cpp-queries\\1.6.4\\.codeql\\libraries\\codeql\\tutorial\\1.0.51",
+        "D:\\FYP\\codeql\\qlpacks\\codeql\\cpp-queries\\1.6.4\\.codeql\\libraries\\codeql\\typeflow\\1.0.51",
+        "D:\\FYP\\codeql\\qlpacks\\codeql\\cpp-queries\\1.6.4\\.codeql\\libraries\\codeql\\typetracking\\2.0.35",
+        "D:\\FYP\\codeql\\qlpacks\\codeql\\cpp-queries\\1.6.4\\.codeql\\libraries\\codeql\\util\\2.0.38",
+        "D:\\FYP\\codeql\\qlpacks\\codeql\\cpp-queries\\1.6.4\\.codeql\\libraries\\codeql\\xml\\1.0.51"
+      ],
+      "queriesSha256": "8a7cc50fc41eccef1be4bf1b124b4d0593301978fad298a74e5d65a0b22c562c",
+      "queries": [
+        "D:\\FYP\\codeql\\qlpacks\\codeql\\cpp-queries\\1.6.4\\Critical\\UseAfterFree.ql"
+      ],
+      "codeqlVersion": "2.25.6",
+      "baselineSarifSha256": "8a45819f1408a41df44956e9751eb6b9422f05efa0aecf96782854bcf1693d1f",
+      "patchedSarifSha256": "e2b2d19b8a606d566e3203b90d1f81b8a7d5812e7ec12a172497a52128964934"
+    },
+    "id": "a8491d70-50a7-42a0-9967-5839a059ca37",
+    "issuedAt": "2026-09-10T07:53:42.018Z",
+    "sourceSha256": "f3ed968a87eb5bf56d354c2d49b35711762baeebc6cec1f3bb11e7064c500ccf",
+    "patchSha256": "985b54054245c4f1269a45f9fe16175c60dfc87826abfca5e158750557ce7dbf",
+    "rulesSha256": "eed352dbebc24439378b71837935d1dfd8b7c493561e0a555e57910906adeeeb",
+    "cwe": "CWE-416",
+    "ruleId": "cpp/use-after-free",
+    "engine": "codeql",
+    "compilerCommand": "g++",
+    "languageStandard": "c++17",
+    "syntaxStatus": "passed",
+    "scannerStatus": "passed",
+    "regressionStatus": "passed",
+    "configuredTestStatus": "not-configured",
+    "witnessStatus": "not-configured",
+    "configuredTestCommandSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnessCommandSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "propertyStatus": "passed",
+    "propertyDischarge": "origin-rule-discharged",
+    "originalEvidenceSha256": "2db9aaf734d9d328b293159863f5cb72bffbe4633ca8aebec9b8c93ec2ba3b89",
+    "patchedEvidenceSha256": "234193117fa6d42c6f8ff24e0160c67e1c0cfa5722834253cc769dcd7441e371",
+    "configurationSha256": "38795eb757aa0e63e6233526a721384ca960222a91bb2c7b21f271bfc2008fd6",
+    "toolVersions": {
+      "codeql": "2.25.6",
+      "compiler": "g++ (Rev5, Built by MSYS2 project) 16.1.0",
+      "semgrep": "1.168.0",
+      "extension": "unknown"
+    },
+    "assumptions": [
+      "Verification is bounded to a self-contained CMake/Ninja project, installed toolchain and resolved CodeQL suite. External build dependencies and general behavioral equivalence are not certified.",
+      "No project-specific test command was configured for this certificate.",
+      "No project-specific witness command was configured for this certificate."
+    ],
+    "coverage": [
+      "complete patched translation unit syntax",
+      "originating CodeQL rule reproduced on baseline and absent from patched function",
+      "resolved CodeQL suite no-new-findings comparison across isolated project",
+      "enclosing-function vulnerability property replay",
+      "configured project test replay not available",
+      "configured witness replay not available"
+    ],
+    "certificateSha256": "a9015856063b9e705ae312843da948d428bd7acd3d0ca7e7e3fe839bc92d6022"
+  },
+  "applied": {
+    "ok": true,
+    "state": "applied_reverified",
+    "postApplySyntaxStatus": "passed",
+    "postApplyScannerStatus": "passed",
+    "message": "Applied and reverified suggested fix for CWE-416.",
+    "cwe": "CWE-416"
+  },
+  "rolled": {
+    "ok": false,
+    "state": "rolled_back",
+    "postApplySyntaxStatus": "passed",
+    "postApplyScannerStatus": "failed",
+    "message": "Project inputs changed after CodeQL repair verification. The unverified edit was rolled back.",
+    "cwe": "CWE-416"
+  }
+}

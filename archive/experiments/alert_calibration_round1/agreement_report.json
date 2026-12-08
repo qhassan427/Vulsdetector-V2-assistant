@@ -1,0 +1,49 @@
+{
+  "overlap": 12,
+  "agreements": 8,
+  "raw_agreement": 0.6666666666666666,
+  "expected_agreement": 0.44444444444444453,
+  "cohens_kappa": 0.39999999999999986,
+  "primary_counts": {
+    "false_positive": 7,
+    "true_positive": 2,
+    "uncertain": 3
+  },
+  "audit_counts": {
+    "false_positive": 7,
+    "uncertain": 5
+  },
+  "passes_raw_80_percent": false,
+  "passes_kappa_0_60": false,
+  "calibration_gate_passed": false,
+  "disagreements": [
+    {
+      "review_id": "cal-r1-012",
+      "primary": "true_positive",
+      "audit": "uncertain",
+      "primary_reason": "The index i accumulates across copied fragments and across additional lines returned by fs->gets(), yet each memcpy writes sz bytes at buf + i without checking i + sz against the destination capacity. A sufficiently long quoted input can therefore advance the destination beyond its buffer; the supplied patch only adds an initial null check and does not bound these copies.",
+      "audit_reason": "The snippet performs several memcpy operations into buf + i using accumulated segment lengths, but the declaration and capacity invariant for buf are absent from the supplied function context. Without that destination bound, the claimed overflow cannot be confirmed or ruled out responsibly."
+    },
+    {
+      "review_id": "cal-r1-019",
+      "primary": "false_positive",
+      "audit": "uncertain",
+      "primary_reason": "Every p element included in qsort is initialized in the immediately preceding loop: both p[j].x and p[j].id are assigned for all j below g->values. g->values starts at two and can grow by at most 31 partitions times eight dimensions, matching the 31*8+2 array capacity. The shown patch adds a duplicate-coordinate check, not initialization of p.",
+      "audit_reason": "Cppcheck reports an uninitialized variable p, but the extracted function is very large, the diagnostic location is missing, and Semgrep recorded a partial-parse warning for the snippet. The available packet does not isolate the alleged use or prove whether every path initializes p."
+    },
+    {
+      "review_id": "cal-r1-029",
+      "primary": "true_positive",
+      "audit": "uncertain",
+      "primary_reason": "string_obj is an automatic local variable, and its address is stored in the caller-reachable args structure. The function does not restore args->value before returning, so the stored pointer becomes dangling as soon as this function exits. The supplied patch addresses an unrelated UTF-8 iteration boundary and does not change this stack-address escape.",
+      "audit_reason": "args->value is assigned the address of local string_obj and used by callbacks while the local remains alive. The packet does not show whether args->value is observed after this function returns or restored by the caller, so the claimed escaping-local lifetime bug cannot be decided from this context alone."
+    },
+    {
+      "review_id": "cal-r1-040",
+      "primary": "uncertain",
+      "audit": "false_positive",
+      "primary_reason": "The destination has 100 bytes and the append requires four available bytes including the terminator. However, the expansion and length of COMMAND_ARG2 are not present in the snippet, so the remaining capacity before strcat cannot be calculated. The operation could be safe for a short constant or overflow for a constant longer than 95 bytes.",
+      "audit_reason": "The destination is a 100-byte local array initialized from the fixed COMMAND_ARG2 macro and the shown append adds only the three-character literal *.* plus its terminator. No evidence in the supplied path indicates that this fixed initial string can approach the destination capacity."
+    }
+  ]
+}

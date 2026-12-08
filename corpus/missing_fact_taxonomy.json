@@ -1,0 +1,124 @@
+{
+  "addressable_by_clone_and_parse": 107,
+  "addressable_rate": 0.8992,
+  "categories_per_record": {
+    "1": 67,
+    "2": 34,
+    "3": 17,
+    "4": 1
+  },
+  "category_counts": {
+    "callee_contract_unknown": 54,
+    "caller_contract_unknown": 17,
+    "context_window_truncated": 1,
+    "dst_capacity_unknown": 53,
+    "macro_or_constant_unknown": 36,
+    "platform_model_unknown": 3,
+    "reachability_unknown": 5,
+    "src_extent_unknown": 11,
+    "struct_field_invariant_unknown": 1,
+    "type_size_or_range_unknown": 9
+  },
+  "category_reference": {
+    "callee_contract_unknown": {
+      "description": "A called helper's return/allocation contract or body is absent.",
+      "parse_only_sufficient": true,
+      "resolver": "resolve_function_definition"
+    },
+    "caller_contract_unknown": {
+      "description": "Caller-supplied argument bounds or invariants are absent.",
+      "parse_only_sufficient": true,
+      "resolver": "find_callers"
+    },
+    "context_window_truncated": {
+      "description": "The extracted code window starts or ends inside unmatched blocks, so the enclosing control flow is missing. Distinct from the other categories: the fact exists in the same function, the packet just cut it off.",
+      "parse_only_sufficient": true,
+      "resolver": "re_extract_full_function"
+    },
+    "dst_capacity_unknown": {
+      "description": "Destination buffer capacity or declaration is not in the packet.",
+      "parse_only_sufficient": true,
+      "resolver": "resolve_declaration + resolve_allocation_site"
+    },
+    "macro_or_constant_unknown": {
+      "description": "A macro expansion or named constant's value is unavailable.",
+      "parse_only_sufficient": true,
+      "resolver": "resolve_macro"
+    },
+    "platform_model_unknown": {
+      "description": "Result depends on the target data model / build configuration.",
+      "parse_only_sufficient": false,
+      "resolver": "build_configuration (NOT answerable by parsing alone)"
+    },
+    "reachability_unknown": {
+      "description": "Whether the flagged path is reachable cannot be established.",
+      "parse_only_sufficient": true,
+      "resolver": "resolve_global_or_const + guard_dominates"
+    },
+    "src_extent_unknown": {
+      "description": "Source object's readable extent is not in the packet.",
+      "parse_only_sufficient": true,
+      "resolver": "resolve_declaration + resolve_allocation_site"
+    },
+    "struct_field_invariant_unknown": {
+      "description": "A pointer/length pairing invariant inside a struct is absent.",
+      "parse_only_sufficient": true,
+      "resolver": "resolve_type_definition + scan_field_uses"
+    },
+    "type_size_or_range_unknown": {
+      "description": "A type definition, sizeof, or integer range is unavailable.",
+      "parse_only_sufficient": true,
+      "resolver": "resolve_type_definition"
+    }
+  },
+  "classified_rate": 1.0,
+  "per_engine": {
+    "cppcheck": {
+      "callee_contract_unknown": 18,
+      "context_window_truncated": 1,
+      "dst_capacity_unknown": 3,
+      "macro_or_constant_unknown": 13,
+      "reachability_unknown": 1,
+      "type_size_or_range_unknown": 4
+    },
+    "semgrep": {
+      "callee_contract_unknown": 36,
+      "caller_contract_unknown": 17,
+      "dst_capacity_unknown": 50,
+      "macro_or_constant_unknown": 23,
+      "platform_model_unknown": 3,
+      "reachability_unknown": 4,
+      "src_extent_unknown": 11,
+      "struct_field_invariant_unknown": 1,
+      "type_size_or_range_unknown": 5
+    }
+  },
+  "resolver_demand": {
+    "build_configuration (NOT answerable by parsing alone)": 3,
+    "find_callers": 17,
+    "re_extract_full_function": 1,
+    "resolve_declaration + resolve_allocation_site": 64,
+    "resolve_function_definition": 54,
+    "resolve_global_or_const + guard_dominates": 5,
+    "resolve_macro": 36,
+    "resolve_type_definition": 9,
+    "resolve_type_definition + scan_field_uses": 1
+  },
+  "top_combinations": {
+    "callee_contract_unknown": 19,
+    "callee_contract_unknown+caller_contract_unknown+dst_capacity_unknown": 5,
+    "callee_contract_unknown+dst_capacity_unknown": 8,
+    "callee_contract_unknown+dst_capacity_unknown+macro_or_constant_unknown": 4,
+    "callee_contract_unknown+macro_or_constant_unknown": 5,
+    "callee_contract_unknown+src_extent_unknown": 3,
+    "caller_contract_unknown": 4,
+    "caller_contract_unknown+dst_capacity_unknown": 2,
+    "dst_capacity_unknown": 19,
+    "dst_capacity_unknown+macro_or_constant_unknown": 4,
+    "macro_or_constant_unknown": 17,
+    "type_size_or_range_unknown": 4
+  },
+  "uncertain_records_coded": 119,
+  "unclassified": 0,
+  "unclassified_samples": []
+}

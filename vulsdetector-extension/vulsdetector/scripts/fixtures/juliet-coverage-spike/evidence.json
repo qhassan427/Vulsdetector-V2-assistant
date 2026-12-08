@@ -1,0 +1,44 @@
+{
+  "evidenceRows": [
+    {
+      "family": "CWE121_Stack_Based_Buffer_Overflow",
+      "file": "testcases/CWE121_Stack_Based_Buffer_Overflow/s03/CWE121_Stack_Based_Buffer_Overflow__CWE805_char_alloca_ncpy_12.c",
+      "function": "CWE121_Stack_Based_Buffer_Overflow__CWE805_char_alloca_ncpy_12_bad",
+      "line": 43,
+      "cwe": "CWE-787",
+      "ruleId": "rules.cwe-787-memset-overflow",
+      "engine": "semgrep",
+      "evidenceOutcome": "unresolved"
+    },
+    {
+      "family": "CWE134_Uncontrolled_Format_String",
+      "file": "testcases/CWE134_Uncontrolled_Format_String/s01/CWE134_Uncontrolled_Format_String__char_connect_socket_fprintf_22a.c",
+      "function": "CWE134_Uncontrolled_Format_String__char_connect_socket_fprintf_22_bad_sink",
+      "line": 30,
+      "cwe": "CWE-134",
+      "ruleId": "rules.cwe-134-format-string",
+      "engine": "semgrep",
+      "evidenceOutcome": "unresolved"
+    },
+    {
+      "family": "CWE134_Uncontrolled_Format_String",
+      "file": "testcases/CWE134_Uncontrolled_Format_String/s01/CWE134_Uncontrolled_Format_String__char_connect_socket_fprintf_22b.c",
+      "function": "CWE134_Uncontrolled_Format_String__char_connect_socket_fprintf_22_bad_source",
+      "line": 12,
+      "cwe": "CWE-134",
+      "ruleId": "rules.cwe-134-format-string",
+      "engine": "semgrep",
+      "evidenceOutcome": "unresolved"
+    },
+    {
+      "family": "CWE121_Stack_Based_Buffer_Overflow",
+      "file": "testcases/CWE121_Stack_Based_Buffer_Overflow/s03/CWE121_Stack_Based_Buffer_Overflow__CWE805_char_alloca_ncpy_12.c",
+      "function": "CWE121_Stack_Based_Buffer_Overflow__CWE805_char_alloca_ncpy_12_bad",
+      "line": 43,
+      "cwe": "CWE-787",
+      "ruleId": "rules.cwe-787-memset-overflow-resolved",
+      "engine": "semgrep",
+      "evidenceOutcome": "violation-supported"
+    }
+  ]
+}

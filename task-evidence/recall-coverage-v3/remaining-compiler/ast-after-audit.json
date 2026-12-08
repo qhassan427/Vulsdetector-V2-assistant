@@ -1,0 +1,6420 @@
+{
+  "time": "2026-10-05T20:34:35.028Z",
+  "artifacts": {
+    "src/compilerFacts.ts": "58debf6d1341bdf1c4cbd87fa879e9b5489e84c5ed373a19a857430de55b26cf",
+    "out/compilerFacts.js": "38d9f670052a8451ed0043eefc69ae82fc9e4fd21652f8fdfe3473512c4d5ea4",
+    "scripts/compiler_output_limits_test.cjs": "aa4e5c7b87920d2729c083f3c89534b2856e57cecb845eeeee18c7f2188c9d9a"
+  },
+  "originalAst": {
+    "sha256": "397537f30dd408efed538290d2e15436114a4307da18a9fba00ba86834ba3bbd",
+    "prettyBytes": 30225781,
+    "compactBytes": 15794892,
+    "astNodes": 17717,
+    "everyFieldEqual": true,
+    "chunkBytes": 65537,
+    "functionDefinitions": [
+      {
+        "name": "__debugbreak",
+        "loc": {
+          "offset": 17113,
+          "line": 605,
+          "col": 36,
+          "tokLen": 12,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/corecrt.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 2493,
+              "line": 90,
+              "col": 31,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/corecrt.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 17078,
+              "line": 605,
+              "col": 1,
+              "tokLen": 21,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/corecrt.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 17420,
+            "line": 616,
+            "col": 1,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/corecrt.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "__fastfail",
+        "loc": {
+          "offset": 17747,
+          "line": 626,
+          "col": 60,
+          "tokLen": 10,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/corecrt.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 2493,
+              "line": 90,
+              "col": 31,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/corecrt.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 17688,
+              "line": 626,
+              "col": 1,
+              "tokLen": 21,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/corecrt.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 18233,
+            "line": 640,
+            "col": 1,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/corecrt.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_vfscanf_s_l",
+        "loc": {
+          "offset": 1589,
+          "line": 40,
+          "col": 27,
+          "tokLen": 12,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 1565,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 40,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 1780,
+            "line": 43,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "vfscanf_s",
+        "loc": {
+          "offset": 1809,
+          "line": 45,
+          "col": 27,
+          "tokLen": 9,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 1785,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 45,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 1934,
+            "line": 48,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_vscanf_s_l",
+        "loc": {
+          "offset": 1963,
+          "line": 50,
+          "col": 27,
+          "tokLen": 11,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 1939,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 50,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 2099,
+            "line": 53,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "vscanf_s",
+        "loc": {
+          "offset": 2128,
+          "line": 55,
+          "col": 27,
+          "tokLen": 8,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 2104,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 55,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 2239,
+            "line": 58,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_fscanf_s_l",
+        "loc": {
+          "offset": 2268,
+          "line": 60,
+          "col": 27,
+          "tokLen": 11,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 2244,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 60,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 2542,
+            "line": 68,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "fscanf_s",
+        "loc": {
+          "offset": 2571,
+          "line": 70,
+          "col": 27,
+          "tokLen": 8,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 2547,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 70,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 2820,
+            "line": 78,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_scanf_s_l",
+        "loc": {
+          "offset": 2849,
+          "line": 80,
+          "col": 27,
+          "tokLen": 10,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 2825,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 80,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 3109,
+            "line": 88,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "scanf_s",
+        "loc": {
+          "offset": 3138,
+          "line": 90,
+          "col": 27,
+          "tokLen": 7,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 3114,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 90,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 3373,
+            "line": 98,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_vfscanf_l",
+        "loc": {
+          "offset": 3402,
+          "line": 100,
+          "col": 27,
+          "tokLen": 10,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 3378,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 100,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 3563,
+            "line": 103,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_vscanf_l",
+        "loc": {
+          "offset": 3592,
+          "line": 105,
+          "col": 27,
+          "tokLen": 9,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 3568,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 105,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 3724,
+            "line": 108,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_fscanf_l",
+        "loc": {
+          "offset": 3753,
+          "line": 110,
+          "col": 27,
+          "tokLen": 9,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 3729,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 110,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 4023,
+            "line": 118,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_scanf_l",
+        "loc": {
+          "offset": 4051,
+          "line": 119,
+          "col": 27,
+          "tokLen": 8,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 4027,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 119,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 4307,
+            "line": 127,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_vsscanf_s_l",
+        "loc": {
+          "offset": 4336,
+          "line": 129,
+          "col": 27,
+          "tokLen": 12,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 4312,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 129,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 4543,
+            "line": 132,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "vsscanf_s",
+        "loc": {
+          "offset": 4571,
+          "line": 133,
+          "col": 27,
+          "tokLen": 9,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 4547,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 133,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 4700,
+            "line": 136,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_sscanf_s_l",
+        "loc": {
+          "offset": 4728,
+          "line": 137,
+          "col": 27,
+          "tokLen": 11,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 4704,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 137,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 5006,
+            "line": 145,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "sscanf_s",
+        "loc": {
+          "offset": 5034,
+          "line": 146,
+          "col": 27,
+          "tokLen": 8,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 5010,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 146,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 5287,
+            "line": 154,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_vsscanf_l",
+        "loc": {
+          "offset": 5316,
+          "line": 156,
+          "col": 27,
+          "tokLen": 10,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 5292,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 156,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 5493,
+            "line": 159,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_sscanf_l",
+        "loc": {
+          "offset": 5521,
+          "line": 160,
+          "col": 27,
+          "tokLen": 9,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 5497,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 160,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 5795,
+            "line": 168,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_snscanf_s_l",
+        "loc": {
+          "offset": 5874,
+          "line": 171,
+          "col": 27,
+          "tokLen": 12,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 5850,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 171,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 6223,
+            "line": 179,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_snscanf_s",
+        "loc": {
+          "offset": 6251,
+          "line": 180,
+          "col": 27,
+          "tokLen": 10,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 6227,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 180,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 6576,
+            "line": 188,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_snscanf_l",
+        "loc": {
+          "offset": 6637,
+          "line": 191,
+          "col": 27,
+          "tokLen": 10,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 6613,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 191,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 6956,
+            "line": 199,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_vfprintf_s_l",
+        "loc": {
+          "offset": 6986,
+          "line": 202,
+          "col": 27,
+          "tokLen": 13,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 6962,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 202,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 7186,
+            "line": 205,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "vfprintf_s",
+        "loc": {
+          "offset": 7214,
+          "line": 206,
+          "col": 27,
+          "tokLen": 10,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 7190,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 206,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 7341,
+            "line": 209,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_vprintf_s_l",
+        "loc": {
+          "offset": 7369,
+          "line": 210,
+          "col": 27,
+          "tokLen": 12,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 7345,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 210,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 7508,
+            "line": 213,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "vprintf_s",
+        "loc": {
+          "offset": 7536,
+          "line": 214,
+          "col": 27,
+          "tokLen": 9,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 7512,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 214,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 7650,
+            "line": 217,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_fprintf_s_l",
+        "loc": {
+          "offset": 7678,
+          "line": 218,
+          "col": 27,
+          "tokLen": 12,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 7654,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 218,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 7954,
+            "line": 226,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_printf_s_l",
+        "loc": {
+          "offset": 7982,
+          "line": 227,
+          "col": 27,
+          "tokLen": 11,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 7958,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 227,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 8245,
+            "line": 235,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "fprintf_s",
+        "loc": {
+          "offset": 8273,
+          "line": 236,
+          "col": 27,
+          "tokLen": 9,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 8249,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 236,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 8524,
+            "line": 244,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "printf_s",
+        "loc": {
+          "offset": 8552,
+          "line": 245,
+          "col": 27,
+          "tokLen": 8,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 8528,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 245,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 8790,
+            "line": 253,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_vsnprintf_c_l",
+        "loc": {
+          "offset": 8819,
+          "line": 255,
+          "col": 27,
+          "tokLen": 14,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 8795,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 255,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 9051,
+            "line": 258,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_vsnprintf_c",
+        "loc": {
+          "offset": 9079,
+          "line": 259,
+          "col": 27,
+          "tokLen": 12,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 9055,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 259,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 9242,
+            "line": 262,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_snprintf_c_l",
+        "loc": {
+          "offset": 9270,
+          "line": 263,
+          "col": 27,
+          "tokLen": 13,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 9246,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 263,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 9581,
+            "line": 271,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_snprintf_c",
+        "loc": {
+          "offset": 9609,
+          "line": 272,
+          "col": 27,
+          "tokLen": 11,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 9585,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 272,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 9896,
+            "line": 280,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_vsnprintf_s_l",
+        "loc": {
+          "offset": 9925,
+          "line": 282,
+          "col": 27,
+          "tokLen": 14,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 9901,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 282,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 10187,
+            "line": 285,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "vsnprintf_s",
+        "loc": {
+          "offset": 10215,
+          "line": 286,
+          "col": 27,
+          "tokLen": 11,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 10191,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 286,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 10404,
+            "line": 289,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_vsnprintf_s",
+        "loc": {
+          "offset": 10432,
+          "line": 290,
+          "col": 27,
+          "tokLen": 12,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 10408,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 290,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 10622,
+            "line": 293,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_snprintf_s_l",
+        "loc": {
+          "offset": 10650,
+          "line": 294,
+          "col": 27,
+          "tokLen": 13,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 10626,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 294,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 10988,
+            "line": 302,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_snprintf_s",
+        "loc": {
+          "offset": 11016,
+          "line": 303,
+          "col": 27,
+          "tokLen": 11,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 10992,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 303,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 11330,
+            "line": 311,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_vsprintf_s_l",
+        "loc": {
+          "offset": 11359,
+          "line": 313,
+          "col": 27,
+          "tokLen": 13,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 11335,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 313,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 11590,
+            "line": 316,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "vsprintf_s",
+        "loc": {
+          "offset": 11618,
+          "line": 317,
+          "col": 27,
+          "tokLen": 10,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 11594,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 317,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 11770,
+            "line": 320,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_sprintf_s_l",
+        "loc": {
+          "offset": 11798,
+          "line": 321,
+          "col": 27,
+          "tokLen": 12,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 11774,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 321,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 12105,
+            "line": 329,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "sprintf_s",
+        "loc": {
+          "offset": 12133,
+          "line": 330,
+          "col": 27,
+          "tokLen": 9,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 12109,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 330,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 12415,
+            "line": 338,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_vfprintf_p_l",
+        "loc": {
+          "offset": 12444,
+          "line": 340,
+          "col": 27,
+          "tokLen": 13,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 12420,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 340,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 12644,
+            "line": 343,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_vfprintf_p",
+        "loc": {
+          "offset": 12672,
+          "line": 344,
+          "col": 27,
+          "tokLen": 11,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 12648,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 344,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 12800,
+            "line": 347,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_vprintf_p_l",
+        "loc": {
+          "offset": 12828,
+          "line": 348,
+          "col": 27,
+          "tokLen": 12,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 12804,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 348,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 12967,
+            "line": 351,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_vprintf_p",
+        "loc": {
+          "offset": 12995,
+          "line": 352,
+          "col": 27,
+          "tokLen": 10,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 12971,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 352,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 13110,
+            "line": 355,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_fprintf_p_l",
+        "loc": {
+          "offset": 13138,
+          "line": 356,
+          "col": 27,
+          "tokLen": 12,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 13114,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 356,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 13462,
+            "line": 364,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_fprintf_p",
+        "loc": {
+          "offset": 13490,
+          "line": 365,
+          "col": 27,
+          "tokLen": 10,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 13466,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 365,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 13742,
+            "line": 373,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_printf_p_l",
+        "loc": {
+          "offset": 13770,
+          "line": 374,
+          "col": 27,
+          "tokLen": 11,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 13746,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 374,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 14033,
+            "line": 382,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_printf_p",
+        "loc": {
+          "offset": 14061,
+          "line": 383,
+          "col": 27,
+          "tokLen": 9,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 14037,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 383,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 14300,
+            "line": 391,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_vsprintf_p_l",
+        "loc": {
+          "offset": 14329,
+          "line": 393,
+          "col": 27,
+          "tokLen": 13,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 14305,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 393,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 14562,
+            "line": 396,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_vsprintf_p",
+        "loc": {
+          "offset": 14590,
+          "line": 397,
+          "col": 27,
+          "tokLen": 11,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 14566,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 397,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 14745,
+            "line": 400,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_sprintf_p_l",
+        "loc": {
+          "offset": 14773,
+          "line": 401,
+          "col": 27,
+          "tokLen": 12,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 14749,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 401,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 15082,
+            "line": 409,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_sprintf_p",
+        "loc": {
+          "offset": 15110,
+          "line": 410,
+          "col": 27,
+          "tokLen": 10,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 15086,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 410,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 15389,
+            "line": 418,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_vscprintf_p_l",
+        "loc": {
+          "offset": 15418,
+          "line": 420,
+          "col": 27,
+          "tokLen": 14,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 15394,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 420,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 15621,
+            "line": 423,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_vscprintf_p",
+        "loc": {
+          "offset": 15649,
+          "line": 424,
+          "col": 27,
+          "tokLen": 12,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 15625,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 424,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 15759,
+            "line": 427,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_scprintf_p_l",
+        "loc": {
+          "offset": 15787,
+          "line": 428,
+          "col": 27,
+          "tokLen": 13,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 15763,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 428,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 16045,
+            "line": 436,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_scprintf_p",
+        "loc": {
+          "offset": 16073,
+          "line": 437,
+          "col": 27,
+          "tokLen": 11,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 16049,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 437,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 16307,
+            "line": 445,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_vfprintf_l",
+        "loc": {
+          "offset": 16336,
+          "line": 447,
+          "col": 27,
+          "tokLen": 11,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 16312,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 447,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 16532,
+            "line": 450,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_vprintf_l",
+        "loc": {
+          "offset": 16560,
+          "line": 451,
+          "col": 27,
+          "tokLen": 10,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 16536,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 451,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 16695,
+            "line": 454,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_fprintf_l",
+        "loc": {
+          "offset": 16723,
+          "line": 455,
+          "col": 27,
+          "tokLen": 10,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 16699,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 455,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 16995,
+            "line": 463,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_printf_l",
+        "loc": {
+          "offset": 17023,
+          "line": 464,
+          "col": 27,
+          "tokLen": 9,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 16999,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 464,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 17282,
+            "line": 472,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_vsnprintf_l",
+        "loc": {
+          "offset": 17311,
+          "line": 474,
+          "col": 27,
+          "tokLen": 12,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 17287,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 474,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 17560,
+            "line": 477,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_snprintf_l",
+        "loc": {
+          "offset": 17588,
+          "line": 478,
+          "col": 27,
+          "tokLen": 11,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 17564,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 478,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 17895,
+            "line": 486,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_vsprintf_l",
+        "loc": {
+          "offset": 17923,
+          "line": 487,
+          "col": 27,
+          "tokLen": 11,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 17899,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 487,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 18088,
+            "line": 490,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_sprintf_l",
+        "loc": {
+          "offset": 18116,
+          "line": 491,
+          "col": 27,
+          "tokLen": 10,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 18092,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 491,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 18392,
+            "line": 499,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_vscprintf_l",
+        "loc": {
+          "offset": 18421,
+          "line": 501,
+          "col": 27,
+          "tokLen": 12,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 18397,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 501,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 18620,
+            "line": 504,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_scprintf_l",
+        "loc": {
+          "offset": 18648,
+          "line": 505,
+          "col": 27,
+          "tokLen": 11,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 18624,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 505,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 18902,
+            "line": 513,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_vfwscanf_s_l",
+        "loc": {
+          "offset": 26189,
+          "line": 611,
+          "col": 27,
+          "tokLen": 13,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 26165,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 611,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 26421,
+            "line": 614,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "vfwscanf_s",
+        "loc": {
+          "offset": 26450,
+          "line": 616,
+          "col": 27,
+          "tokLen": 10,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 26426,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 616,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 26580,
+            "line": 619,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_vwscanf_s_l",
+        "loc": {
+          "offset": 26609,
+          "line": 621,
+          "col": 27,
+          "tokLen": 12,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 26585,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 621,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 26750,
+            "line": 624,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "vwscanf_s",
+        "loc": {
+          "offset": 26779,
+          "line": 626,
+          "col": 27,
+          "tokLen": 9,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 26755,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 626,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 26895,
+            "line": 629,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_fwscanf_s_l",
+        "loc": {
+          "offset": 26924,
+          "line": 631,
+          "col": 27,
+          "tokLen": 12,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 26900,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 631,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 27203,
+            "line": 639,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "fwscanf_s",
+        "loc": {
+          "offset": 27232,
+          "line": 641,
+          "col": 27,
+          "tokLen": 9,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 27208,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 641,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 27486,
+            "line": 649,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_wscanf_s_l",
+        "loc": {
+          "offset": 27515,
+          "line": 651,
+          "col": 27,
+          "tokLen": 11,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 27491,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 651,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 27780,
+            "line": 659,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "wscanf_s",
+        "loc": {
+          "offset": 27809,
+          "line": 661,
+          "col": 27,
+          "tokLen": 8,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 27785,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 661,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 28049,
+            "line": 669,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_vswscanf_s_l",
+        "loc": {
+          "offset": 28078,
+          "line": 671,
+          "col": 27,
+          "tokLen": 13,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 28054,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 671,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 28329,
+            "line": 674,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "vswscanf_s",
+        "loc": {
+          "offset": 28358,
+          "line": 676,
+          "col": 27,
+          "tokLen": 10,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 28334,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 676,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 28495,
+            "line": 679,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_swscanf_s_l",
+        "loc": {
+          "offset": 28524,
+          "line": 681,
+          "col": 27,
+          "tokLen": 12,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 28500,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 681,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 28810,
+            "line": 689,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "swscanf_s",
+        "loc": {
+          "offset": 28838,
+          "line": 690,
+          "col": 27,
+          "tokLen": 9,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 28814,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 690,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 29099,
+            "line": 698,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_vsnwscanf_s_l",
+        "loc": {
+          "offset": 29128,
+          "line": 700,
+          "col": 27,
+          "tokLen": 14,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 29104,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 700,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 29397,
+            "line": 703,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_snwscanf_s_l",
+        "loc": {
+          "offset": 29425,
+          "line": 704,
+          "col": 27,
+          "tokLen": 13,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 29401,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 704,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 29742,
+            "line": 712,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_snwscanf_s",
+        "loc": {
+          "offset": 29770,
+          "line": 713,
+          "col": 27,
+          "tokLen": 11,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 29746,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 713,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 30063,
+            "line": 721,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_vfwprintf_s_l",
+        "loc": {
+          "offset": 30092,
+          "line": 723,
+          "col": 27,
+          "tokLen": 14,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 30068,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 723,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 30297,
+            "line": 726,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_vwprintf_s_l",
+        "loc": {
+          "offset": 30325,
+          "line": 727,
+          "col": 27,
+          "tokLen": 13,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 30301,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 727,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 30469,
+            "line": 730,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "vfwprintf_s",
+        "loc": {
+          "offset": 30497,
+          "line": 731,
+          "col": 27,
+          "tokLen": 11,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 30473,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 731,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 30629,
+            "line": 734,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "vwprintf_s",
+        "loc": {
+          "offset": 30657,
+          "line": 735,
+          "col": 27,
+          "tokLen": 10,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 30633,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 735,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 30776,
+            "line": 738,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_fwprintf_s_l",
+        "loc": {
+          "offset": 30804,
+          "line": 739,
+          "col": 27,
+          "tokLen": 13,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 30780,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 739,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 31085,
+            "line": 747,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_wprintf_s_l",
+        "loc": {
+          "offset": 31113,
+          "line": 748,
+          "col": 27,
+          "tokLen": 12,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 31089,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 748,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 31381,
+            "line": 756,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "fwprintf_s",
+        "loc": {
+          "offset": 31409,
+          "line": 757,
+          "col": 27,
+          "tokLen": 10,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 31385,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 757,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 31665,
+            "line": 765,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "wprintf_s",
+        "loc": {
+          "offset": 31693,
+          "line": 766,
+          "col": 27,
+          "tokLen": 9,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 31669,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 766,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 31936,
+            "line": 774,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_vswprintf_s_l",
+        "loc": {
+          "offset": 31965,
+          "line": 776,
+          "col": 27,
+          "tokLen": 14,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 31941,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 776,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 32204,
+            "line": 779,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "vswprintf_s",
+        "loc": {
+          "offset": 32232,
+          "line": 780,
+          "col": 27,
+          "tokLen": 11,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 32208,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 780,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 32398,
+            "line": 783,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_swprintf_s_l",
+        "loc": {
+          "offset": 32426,
+          "line": 784,
+          "col": 27,
+          "tokLen": 13,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 32402,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 784,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 32741,
+            "line": 792,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "swprintf_s",
+        "loc": {
+          "offset": 32769,
+          "line": 793,
+          "col": 27,
+          "tokLen": 10,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 32745,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 793,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 33059,
+            "line": 801,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_vsnwprintf_s_l",
+        "loc": {
+          "offset": 33088,
+          "line": 803,
+          "col": 27,
+          "tokLen": 15,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 33064,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 803,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 33358,
+            "line": 806,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_vsnwprintf_s",
+        "loc": {
+          "offset": 33386,
+          "line": 807,
+          "col": 27,
+          "tokLen": 13,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 33362,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 807,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 33584,
+            "line": 810,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_snwprintf_s_l",
+        "loc": {
+          "offset": 33612,
+          "line": 811,
+          "col": 27,
+          "tokLen": 14,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 33588,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 811,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 33958,
+            "line": 819,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_snwprintf_s",
+        "loc": {
+          "offset": 33986,
+          "line": 820,
+          "col": 27,
+          "tokLen": 12,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdio.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 33962,
+              "file": "C:/msys64/ucrt64/include/sec_api/stdio_s.h",
+              "line": 820,
+              "col": 3,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/stdio.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 34308,
+            "line": 828,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdio.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "strnlen_s",
+        "loc": {
+          "offset": 3421,
+          "line": 56,
+          "col": 32,
+          "tokLen": 9,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/string.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 7853,
+              "file": "C:/msys64/ucrt64/include/_mingw.h",
+              "line": 290,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/corecrt.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 3392,
+              "file": "C:/msys64/ucrt64/include/sec_api/string_s.h",
+              "line": 56,
+              "col": 3,
+              "tokLen": 13,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/string.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 3514,
+            "line": 58,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/string.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "wcsnlen_s",
+        "loc": {
+          "offset": 6922,
+          "line": 97,
+          "col": 32,
+          "tokLen": 9,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/string.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 7853,
+              "file": "C:/msys64/ucrt64/include/_mingw.h",
+              "line": 290,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/corecrt.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 6893,
+              "file": "C:/msys64/ucrt64/include/sec_api/string_s.h",
+              "line": 97,
+              "col": 3,
+              "tokLen": 13,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/string.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 7018,
+            "line": 99,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/string.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_abs64",
+        "loc": {
+          "offset": 7651,
+          "line": 306,
+          "col": 41,
+          "tokLen": 6,
+          "includedFrom": {
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\include/uriparser/UriBase.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 2493,
+              "file": "C:/msys64/ucrt64/include/_mingw.h",
+              "line": 90,
+              "col": 31,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/corecrt.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 7613,
+              "file": "C:/msys64/ucrt64/include/stdlib.h",
+              "line": 306,
+              "col": 3,
+              "tokLen": 21,
+              "includedFrom": {
+                "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\include/uriparser/UriBase.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 7704,
+            "line": 308,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\include/uriparser/UriBase.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_mm_malloc",
+        "loc": {
+          "offset": 1178,
+          "file": "C:/msys64/ucrt64/lib/clang/22/include/mm_malloc.h",
+          "line": 33,
+          "col": 1,
+          "tokLen": 10,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/malloc.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "offset": 977,
+            "line": 30,
+            "col": 1,
+            "tokLen": 6,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/malloc.h"
+            }
+          },
+          "end": {
+            "offset": 1672,
+            "line": 52,
+            "col": 1,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/malloc.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_mm_free",
+        "loc": {
+          "offset": 1746,
+          "line": 55,
+          "col": 1,
+          "tokLen": 8,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/malloc.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "offset": 1675,
+            "line": 54,
+            "col": 1,
+            "tokLen": 6,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/malloc.h"
+            }
+          },
+          "end": {
+            "offset": 1892,
+            "line": 64,
+            "col": 1,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/malloc.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_MarkAllocaS",
+        "loc": {
+          "offset": 6412,
+          "line": 190,
+          "col": 25,
+          "tokLen": 12,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdlib.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "offset": 6390,
+            "col": 3,
+            "tokLen": 6,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdlib.h"
+            }
+          },
+          "end": {
+            "offset": 6590,
+            "line": 196,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdlib.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_freea",
+        "loc": {
+          "offset": 7161,
+          "line": 218,
+          "col": 32,
+          "tokLen": 6,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/stdlib.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "offset": 7132,
+            "col": 3,
+            "tokLen": 6,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdlib.h"
+            }
+          },
+          "end": {
+            "offset": 7535,
+            "line": 232,
+            "col": 3,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/stdlib.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "uriComposeQueryCharsRequiredA",
+        "loc": {
+          "spellingLoc": {
+            "offset": 1137,
+            "file": "<scratch space>",
+            "line": 78,
+            "col": 1,
+            "tokLen": 29
+          },
+          "expansionLoc": {
+            "offset": 3000,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c",
+            "line": 89,
+            "col": 5,
+            "tokLen": 8,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        },
+        "range": {
+          "begin": {
+            "offset": 2996,
+            "col": 1,
+            "tokLen": 3,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          },
+          "end": {
+            "offset": 3289,
+            "line": 96,
+            "col": 1,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        }
+      },
+      {
+        "name": "uriComposeQueryCharsRequiredExA",
+        "loc": {
+          "spellingLoc": {
+            "offset": 1294,
+            "file": "<scratch space>",
+            "line": 84,
+            "col": 1,
+            "tokLen": 31
+          },
+          "expansionLoc": {
+            "offset": 3298,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c",
+            "line": 100,
+            "col": 5,
+            "tokLen": 8,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        },
+        "range": {
+          "begin": {
+            "offset": 3294,
+            "col": 1,
+            "tokLen": 3,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          },
+          "end": {
+            "offset": 3642,
+            "line": 108,
+            "col": 1,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        }
+      },
+      {
+        "name": "uriComposeQueryA",
+        "loc": {
+          "spellingLoc": {
+            "offset": 1420,
+            "file": "<scratch space>",
+            "line": 90,
+            "col": 1,
+            "tokLen": 16
+          },
+          "expansionLoc": {
+            "offset": 3651,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c",
+            "line": 112,
+            "col": 5,
+            "tokLen": 8,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        },
+        "range": {
+          "begin": {
+            "offset": 3647,
+            "col": 1,
+            "tokLen": 3,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          },
+          "end": {
+            "offset": 3959,
+            "line": 119,
+            "col": 1,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        }
+      },
+      {
+        "name": "uriComposeQueryExA",
+        "loc": {
+          "spellingLoc": {
+            "offset": 1525,
+            "file": "<scratch space>",
+            "line": 96,
+            "col": 1,
+            "tokLen": 18
+          },
+          "expansionLoc": {
+            "offset": 3968,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c",
+            "line": 123,
+            "col": 5,
+            "tokLen": 8,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        },
+        "range": {
+          "begin": {
+            "offset": 3964,
+            "col": 1,
+            "tokLen": 3,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          },
+          "end": {
+            "offset": 4390,
+            "line": 136,
+            "col": 1,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        }
+      },
+      {
+        "name": "uriComposeQueryMallocA",
+        "loc": {
+          "spellingLoc": {
+            "offset": 1644,
+            "file": "<scratch space>",
+            "line": 102,
+            "col": 1,
+            "tokLen": 22
+          },
+          "expansionLoc": {
+            "offset": 4399,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c",
+            "line": 140,
+            "col": 5,
+            "tokLen": 8,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        },
+        "range": {
+          "begin": {
+            "offset": 4395,
+            "col": 1,
+            "tokLen": 3,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          },
+          "end": {
+            "offset": 4662,
+            "line": 147,
+            "col": 1,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        }
+      },
+      {
+        "name": "uriComposeQueryMallocExA",
+        "loc": {
+          "spellingLoc": {
+            "offset": 1773,
+            "file": "<scratch space>",
+            "line": 108,
+            "col": 1,
+            "tokLen": 24
+          },
+          "expansionLoc": {
+            "offset": 4671,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c",
+            "line": 151,
+            "col": 5,
+            "tokLen": 8,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        },
+        "range": {
+          "begin": {
+            "offset": 4667,
+            "col": 1,
+            "tokLen": 3,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          },
+          "end": {
+            "offset": 4909,
+            "line": 156,
+            "col": 1,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        }
+      },
+      {
+        "name": "uriComposeQueryMallocExMmA",
+        "loc": {
+          "spellingLoc": {
+            "offset": 1910,
+            "file": "<scratch space>",
+            "line": 114,
+            "col": 1,
+            "tokLen": 26
+          },
+          "expansionLoc": {
+            "offset": 4918,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c",
+            "line": 160,
+            "col": 5,
+            "tokLen": 8,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        },
+        "range": {
+          "begin": {
+            "offset": 4914,
+            "col": 1,
+            "tokLen": 3,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          },
+          "end": {
+            "offset": 5851,
+            "line": 198,
+            "col": 1,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        }
+      },
+      {
+        "name": "uriComposeQueryEngineA",
+        "loc": {
+          "spellingLoc": {
+            "offset": 2094,
+            "file": "<scratch space>",
+            "line": 122,
+            "col": 1,
+            "tokLen": 22
+          },
+          "expansionLoc": {
+            "offset": 5860,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c",
+            "line": 202,
+            "col": 5,
+            "tokLen": 8,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        },
+        "range": {
+          "begin": {
+            "offset": 5856,
+            "col": 1,
+            "tokLen": 3,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          },
+          "end": {
+            "offset": 7963,
+            "line": 281,
+            "col": 1,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        }
+      },
+      {
+        "name": "uriAppendQueryItemA",
+        "loc": {
+          "spellingLoc": {
+            "offset": 2221,
+            "file": "<scratch space>",
+            "line": 130,
+            "col": 1,
+            "tokLen": 19
+          },
+          "expansionLoc": {
+            "offset": 7976,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c",
+            "line": 285,
+            "col": 9,
+            "tokLen": 8,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        },
+        "range": {
+          "begin": {
+            "offset": 7968,
+            "col": 1,
+            "tokLen": 7,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          },
+          "end": {
+            "offset": 9915,
+            "line": 356,
+            "col": 1,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        }
+      },
+      {
+        "name": "uriFreeQueryListA",
+        "loc": {
+          "spellingLoc": {
+            "offset": 2408,
+            "file": "<scratch space>",
+            "line": 140,
+            "col": 1,
+            "tokLen": 17
+          },
+          "expansionLoc": {
+            "offset": 9925,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c",
+            "line": 360,
+            "col": 6,
+            "tokLen": 8,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        },
+        "range": {
+          "begin": {
+            "offset": 9920,
+            "col": 1,
+            "tokLen": 4,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          },
+          "end": {
+            "offset": 10029,
+            "line": 362,
+            "col": 1,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        }
+      },
+      {
+        "name": "uriFreeQueryListMmA",
+        "loc": {
+          "spellingLoc": {
+            "offset": 2517,
+            "file": "<scratch space>",
+            "line": 146,
+            "col": 1,
+            "tokLen": 19
+          },
+          "expansionLoc": {
+            "offset": 10038,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c",
+            "line": 366,
+            "col": 5,
+            "tokLen": 8,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        },
+        "range": {
+          "begin": {
+            "offset": 10034,
+            "col": 1,
+            "tokLen": 3,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          },
+          "end": {
+            "offset": 10489,
+            "line": 377,
+            "col": 1,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        }
+      },
+      {
+        "name": "uriDissectQueryMallocA",
+        "loc": {
+          "spellingLoc": {
+            "offset": 2619,
+            "file": "<scratch space>",
+            "line": 152,
+            "col": 1,
+            "tokLen": 22
+          },
+          "expansionLoc": {
+            "offset": 10498,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c",
+            "line": 381,
+            "col": 5,
+            "tokLen": 8,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        },
+        "range": {
+          "begin": {
+            "offset": 10494,
+            "col": 1,
+            "tokLen": 3,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          },
+          "end": {
+            "offset": 10840,
+            "line": 388,
+            "col": 1,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        }
+      },
+      {
+        "name": "uriDissectQueryMallocExA",
+        "loc": {
+          "spellingLoc": {
+            "offset": 2748,
+            "file": "<scratch space>",
+            "line": 158,
+            "col": 1,
+            "tokLen": 24
+          },
+          "expansionLoc": {
+            "offset": 10849,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c",
+            "line": 392,
+            "col": 5,
+            "tokLen": 8,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        },
+        "range": {
+          "begin": {
+            "offset": 10845,
+            "col": 1,
+            "tokLen": 3,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          },
+          "end": {
+            "offset": 11157,
+            "line": 397,
+            "col": 1,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        }
+      },
+      {
+        "name": "uriDissectQueryMallocExMmA",
+        "loc": {
+          "spellingLoc": {
+            "offset": 2885,
+            "file": "<scratch space>",
+            "line": 164,
+            "col": 1,
+            "tokLen": 26
+          },
+          "expansionLoc": {
+            "offset": 11166,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c",
+            "line": 401,
+            "col": 5,
+            "tokLen": 8,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        },
+        "range": {
+          "begin": {
+            "offset": 11162,
+            "col": 1,
+            "tokLen": 3,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          },
+          "end": {
+            "offset": 13510,
+            "line": 497,
+            "col": 1,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        }
+      },
+      {
+        "name": "_vcwprintf",
+        "loc": {
+          "offset": 1713,
+          "line": 55,
+          "col": 25,
+          "tokLen": 10,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/wchar.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 1689,
+              "file": "C:/msys64/ucrt64/include/corecrt_wconio.h",
+              "line": 55,
+              "col": 1,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/wchar.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 1877,
+            "line": 58,
+            "col": 1,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/wchar.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_cwprintf",
+        "loc": {
+          "offset": 1903,
+          "line": 59,
+          "col": 25,
+          "tokLen": 9,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/wchar.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 1879,
+              "file": "C:/msys64/ucrt64/include/corecrt_wconio.h",
+              "line": 59,
+              "col": 1,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/wchar.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 2125,
+            "line": 67,
+            "col": 1,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/wchar.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_cwscanf",
+        "loc": {
+          "offset": 2186,
+          "line": 69,
+          "col": 13,
+          "tokLen": 8,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/wchar.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 2127,
+              "file": "C:/msys64/ucrt64/include/corecrt_wconio.h",
+              "line": 68,
+              "col": 1,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/wchar.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 2461,
+            "line": 77,
+            "col": 1,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/wchar.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_cwscanf_l",
+        "loc": {
+          "offset": 2522,
+          "line": 79,
+          "col": 13,
+          "tokLen": 10,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/wchar.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 2463,
+              "file": "C:/msys64/ucrt64/include/corecrt_wconio.h",
+              "line": 78,
+              "col": 1,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/wchar.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 2820,
+            "line": 87,
+            "col": 1,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/wchar.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_vcwprintf_p",
+        "loc": {
+          "offset": 2846,
+          "line": 88,
+          "col": 25,
+          "tokLen": 12,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/wchar.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 2822,
+              "file": "C:/msys64/ucrt64/include/corecrt_wconio.h",
+              "line": 88,
+              "col": 1,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/wchar.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 3014,
+            "line": 91,
+            "col": 1,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/wchar.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_cwprintf_p",
+        "loc": {
+          "offset": 3040,
+          "line": 92,
+          "col": 25,
+          "tokLen": 11,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/wchar.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 3016,
+              "file": "C:/msys64/ucrt64/include/corecrt_wconio.h",
+              "line": 92,
+              "col": 1,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/wchar.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 3266,
+            "line": 100,
+            "col": 1,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/wchar.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_vcwprintf_l",
+        "loc": {
+          "offset": 3292,
+          "line": 101,
+          "col": 25,
+          "tokLen": 12,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/wchar.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 3268,
+              "file": "C:/msys64/ucrt64/include/corecrt_wconio.h",
+              "line": 101,
+              "col": 1,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/wchar.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 3479,
+            "line": 104,
+            "col": 1,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/wchar.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_cwprintf_l",
+        "loc": {
+          "offset": 3505,
+          "line": 105,
+          "col": 25,
+          "tokLen": 11,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/wchar.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 3481,
+              "file": "C:/msys64/ucrt64/include/corecrt_wconio.h",
+              "line": 105,
+              "col": 1,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/wchar.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 3758,
+            "line": 113,
+            "col": 1,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/wchar.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_vcwprintf_p_l",
+        "loc": {
+          "offset": 3784,
+          "line": 114,
+          "col": 25,
+          "tokLen": 14,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/wchar.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 3760,
+              "file": "C:/msys64/ucrt64/include/corecrt_wconio.h",
+              "line": 114,
+              "col": 1,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/wchar.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 3975,
+            "line": 117,
+            "col": 1,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/wchar.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "_cwprintf_p_l",
+        "loc": {
+          "offset": 4001,
+          "line": 118,
+          "col": 25,
+          "tokLen": 13,
+          "includedFrom": {
+            "file": "C:/msys64/ucrt64/include/wchar.h"
+          }
+        },
+        "range": {
+          "begin": {
+            "spellingLoc": {
+              "offset": 9142,
+              "file": "C:/msys64/ucrt64/include/_mingw_mac.h",
+              "line": 311,
+              "col": 23,
+              "tokLen": 6,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/_mingw.h"
+              }
+            },
+            "expansionLoc": {
+              "offset": 3977,
+              "file": "C:/msys64/ucrt64/include/corecrt_wconio.h",
+              "line": 118,
+              "col": 1,
+              "tokLen": 11,
+              "includedFrom": {
+                "file": "C:/msys64/ucrt64/include/wchar.h"
+              }
+            }
+          },
+          "end": {
+            "offset": 4258,
+            "line": 126,
+            "col": 1,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/msys64/ucrt64/include/wchar.h"
+            }
+          }
+        }
+      },
+      {
+        "name": "uriComposeQueryCharsRequiredW",
+        "loc": {
+          "spellingLoc": {
+            "offset": 3734,
+            "file": "<scratch space>",
+            "line": 238,
+            "col": 1,
+            "tokLen": 29
+          },
+          "expansionLoc": {
+            "offset": 3000,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c",
+            "line": 89,
+            "col": 5,
+            "tokLen": 8,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        },
+        "range": {
+          "begin": {
+            "offset": 2996,
+            "col": 1,
+            "tokLen": 3,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          },
+          "end": {
+            "offset": 3289,
+            "line": 96,
+            "col": 1,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        }
+      },
+      {
+        "name": "uriComposeQueryCharsRequiredExW",
+        "loc": {
+          "spellingLoc": {
+            "offset": 3891,
+            "file": "<scratch space>",
+            "line": 244,
+            "col": 1,
+            "tokLen": 31
+          },
+          "expansionLoc": {
+            "offset": 3298,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c",
+            "line": 100,
+            "col": 5,
+            "tokLen": 8,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        },
+        "range": {
+          "begin": {
+            "offset": 3294,
+            "col": 1,
+            "tokLen": 3,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          },
+          "end": {
+            "offset": 3642,
+            "line": 108,
+            "col": 1,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        }
+      },
+      {
+        "name": "uriComposeQueryW",
+        "loc": {
+          "spellingLoc": {
+            "offset": 4017,
+            "file": "<scratch space>",
+            "line": 250,
+            "col": 1,
+            "tokLen": 16
+          },
+          "expansionLoc": {
+            "offset": 3651,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c",
+            "line": 112,
+            "col": 5,
+            "tokLen": 8,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        },
+        "range": {
+          "begin": {
+            "offset": 3647,
+            "col": 1,
+            "tokLen": 3,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          },
+          "end": {
+            "offset": 3959,
+            "line": 119,
+            "col": 1,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        }
+      },
+      {
+        "name": "uriComposeQueryExW",
+        "loc": {
+          "spellingLoc": {
+            "offset": 74,
+            "file": "<scratch space>",
+            "line": 6,
+            "col": 1,
+            "tokLen": 18
+          },
+          "expansionLoc": {
+            "offset": 3968,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c",
+            "line": 123,
+            "col": 5,
+            "tokLen": 8,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        },
+        "range": {
+          "begin": {
+            "offset": 3964,
+            "col": 1,
+            "tokLen": 3,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          },
+          "end": {
+            "offset": 4390,
+            "line": 136,
+            "col": 1,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        }
+      },
+      {
+        "name": "uriComposeQueryMallocW",
+        "loc": {
+          "spellingLoc": {
+            "offset": 193,
+            "file": "<scratch space>",
+            "line": 12,
+            "col": 1,
+            "tokLen": 22
+          },
+          "expansionLoc": {
+            "offset": 4399,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c",
+            "line": 140,
+            "col": 5,
+            "tokLen": 8,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        },
+        "range": {
+          "begin": {
+            "offset": 4395,
+            "col": 1,
+            "tokLen": 3,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          },
+          "end": {
+            "offset": 4662,
+            "line": 147,
+            "col": 1,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        }
+      },
+      {
+        "name": "uriComposeQueryMallocExW",
+        "loc": {
+          "spellingLoc": {
+            "offset": 322,
+            "file": "<scratch space>",
+            "line": 18,
+            "col": 1,
+            "tokLen": 24
+          },
+          "expansionLoc": {
+            "offset": 4671,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c",
+            "line": 151,
+            "col": 5,
+            "tokLen": 8,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        },
+        "range": {
+          "begin": {
+            "offset": 4667,
+            "col": 1,
+            "tokLen": 3,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          },
+          "end": {
+            "offset": 4909,
+            "line": 156,
+            "col": 1,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        }
+      },
+      {
+        "name": "uriComposeQueryMallocExMmW",
+        "loc": {
+          "spellingLoc": {
+            "offset": 459,
+            "file": "<scratch space>",
+            "line": 24,
+            "col": 1,
+            "tokLen": 26
+          },
+          "expansionLoc": {
+            "offset": 4918,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c",
+            "line": 160,
+            "col": 5,
+            "tokLen": 8,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        },
+        "range": {
+          "begin": {
+            "offset": 4914,
+            "col": 1,
+            "tokLen": 3,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          },
+          "end": {
+            "offset": 5851,
+            "line": 198,
+            "col": 1,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        }
+      },
+      {
+        "name": "uriComposeQueryEngineW",
+        "loc": {
+          "spellingLoc": {
+            "offset": 643,
+            "file": "<scratch space>",
+            "line": 32,
+            "col": 1,
+            "tokLen": 22
+          },
+          "expansionLoc": {
+            "offset": 5860,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c",
+            "line": 202,
+            "col": 5,
+            "tokLen": 8,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        },
+        "range": {
+          "begin": {
+            "offset": 5856,
+            "col": 1,
+            "tokLen": 3,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          },
+          "end": {
+            "offset": 7963,
+            "line": 281,
+            "col": 1,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        }
+      },
+      {
+        "name": "uriAppendQueryItemW",
+        "loc": {
+          "spellingLoc": {
+            "offset": 789,
+            "file": "<scratch space>",
+            "line": 43,
+            "col": 1,
+            "tokLen": 19
+          },
+          "expansionLoc": {
+            "offset": 7976,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c",
+            "line": 285,
+            "col": 9,
+            "tokLen": 8,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        },
+        "range": {
+          "begin": {
+            "offset": 7968,
+            "col": 1,
+            "tokLen": 7,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          },
+          "end": {
+            "offset": 9915,
+            "line": 356,
+            "col": 1,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        }
+      },
+      {
+        "name": "uriFreeQueryListW",
+        "loc": {
+          "spellingLoc": {
+            "offset": 990,
+            "file": "<scratch space>",
+            "line": 55,
+            "col": 1,
+            "tokLen": 17
+          },
+          "expansionLoc": {
+            "offset": 9925,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c",
+            "line": 360,
+            "col": 6,
+            "tokLen": 8,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        },
+        "range": {
+          "begin": {
+            "offset": 9920,
+            "col": 1,
+            "tokLen": 4,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          },
+          "end": {
+            "offset": 10029,
+            "line": 362,
+            "col": 1,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        }
+      },
+      {
+        "name": "uriFreeQueryListMmW",
+        "loc": {
+          "spellingLoc": {
+            "offset": 1099,
+            "file": "<scratch space>",
+            "line": 61,
+            "col": 1,
+            "tokLen": 19
+          },
+          "expansionLoc": {
+            "offset": 10038,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c",
+            "line": 366,
+            "col": 5,
+            "tokLen": 8,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        },
+        "range": {
+          "begin": {
+            "offset": 10034,
+            "col": 1,
+            "tokLen": 3,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          },
+          "end": {
+            "offset": 10489,
+            "line": 377,
+            "col": 1,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        }
+      },
+      {
+        "name": "uriDissectQueryMallocW",
+        "loc": {
+          "spellingLoc": {
+            "offset": 1201,
+            "file": "<scratch space>",
+            "line": 67,
+            "col": 1,
+            "tokLen": 22
+          },
+          "expansionLoc": {
+            "offset": 10498,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c",
+            "line": 381,
+            "col": 5,
+            "tokLen": 8,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        },
+        "range": {
+          "begin": {
+            "offset": 10494,
+            "col": 1,
+            "tokLen": 3,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          },
+          "end": {
+            "offset": 10840,
+            "line": 388,
+            "col": 1,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        }
+      },
+      {
+        "name": "uriDissectQueryMallocExW",
+        "loc": {
+          "spellingLoc": {
+            "offset": 1330,
+            "file": "<scratch space>",
+            "line": 73,
+            "col": 1,
+            "tokLen": 24
+          },
+          "expansionLoc": {
+            "offset": 10849,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c",
+            "line": 392,
+            "col": 5,
+            "tokLen": 8,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        },
+        "range": {
+          "begin": {
+            "offset": 10845,
+            "col": 1,
+            "tokLen": 3,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          },
+          "end": {
+            "offset": 11157,
+            "line": 397,
+            "col": 1,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        }
+      },
+      {
+        "name": "uriDissectQueryMallocExMmW",
+        "loc": {
+          "spellingLoc": {
+            "offset": 1467,
+            "file": "<scratch space>",
+            "line": 79,
+            "col": 1,
+            "tokLen": 26
+          },
+          "expansionLoc": {
+            "offset": 11166,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c",
+            "line": 401,
+            "col": 5,
+            "tokLen": 8,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        },
+        "range": {
+          "begin": {
+            "offset": 11162,
+            "col": 1,
+            "tokLen": 3,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          },
+          "end": {
+            "offset": 13510,
+            "line": 497,
+            "col": 1,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "facts": []
+}

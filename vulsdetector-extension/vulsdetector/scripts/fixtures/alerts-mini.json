@@ -1,0 +1,4 @@
+{ "alerts": [
+  { "alertId": "vulnerable_0:r@3", "label": "vulnerable", "cwe": "CWE-787", "labelledCwe": "CWE-787", "ruleId": "r", "engine": "semgrep", "message": "overflow", "startLine": 3, "endLine": 3, "findingCode": "strcpy(dst, x)", "focusedCode": "void f(){char dst[8];strcpy(dst,x);}", "soundOutcome": "violation-supported", "summary": "", "contractEvidence": ["E1: dst capacity 8 (f.c:2)"], "project": "p", "cve": "CVE-0", "statementHit": null },
+  { "alertId": "vulnerable_1:r@2", "label": "vulnerable", "cwe": "CWE-476", "labelledCwe": "CWE-476", "ruleId": "r", "engine": "semgrep", "message": "null deref", "startLine": 2, "endLine": 2, "findingCode": "*p=1", "focusedCode": "void g(char*p){*p=1;}", "soundOutcome": "unresolved", "summary": "", "contractEvidence": [], "project": "p", "cve": "CVE-1", "statementHit": null }
+] }

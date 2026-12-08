@@ -1,0 +1,97 @@
+{
+  "contractVersion": 1,
+  "stage": "S3",
+  "parentIntegrationCommit": "3483e2d",
+  "hashAlgorithm": "SHA256 of UTF8 text with CRLF normalized to LF",
+  "contractHashes": [
+    {
+      "file": "src/buildConfiguration.ts",
+      "sha256": "69015101392545f4b0eecf2742c8b95fe160fa3e349e424cbcd76fbd2f841ccb"
+    },
+    {
+      "file": "src/scanOutcome.ts",
+      "sha256": "0e0ae7ae6f20228a3027d3d3207e003eec6968d2236fc7c355f0294f88955bcc"
+    },
+    {
+      "file": "src/sourceDiscovery.ts",
+      "sha256": "a8df2c3af50e8ab45bf1382e6797ddccca5d328d016206e3d848cf11dd669db3"
+    },
+    {
+      "file": "src/compilerFacts.ts",
+      "sha256": "92bc2e551619af0bee530224f81bd121b1523834c7fc47cb0bbab56f1aca614a"
+    },
+    {
+      "file": "src/parseRecovery.ts",
+      "sha256": "f6076fdbcaceb411fff5b12cd1761a34533efac5717c0e0479c6e88c5fb9c621"
+    },
+    {
+      "file": "scripts/fixtures/build-config/setup_profiles.cjs",
+      "sha256": "30b8b7937fa57a29da9f452a7d9f22314eec069be54c80883803010e3534d7bd"
+    }
+  ],
+  "issueCodes": [
+    "workspace-untrusted",
+    "unsupported-filesystem",
+    "build-file-outside-roots",
+    "source-unavailable",
+    "build-cwd-unavailable",
+    "build-database-missing",
+    "build-database-invalid",
+    "build-database-too-large",
+    "build-file-not-found",
+    "build-command-invalid",
+    "compiler-driver-unsupported",
+    "compiler-unavailable",
+    "compiler-not-allowed",
+    "build-argument-unsupported",
+    "response-file-outside-roots",
+    "response-file-cycle",
+    "response-file-limit",
+    "build-dependency-missing",
+    "build-dependency-limit",
+    "dependency-closure-unknown",
+    "multiple-build-profiles",
+    "configuration-not-found",
+    "configuration-id-collision",
+    "configuration-not-selected",
+    "header-language-unknown",
+    "header-owner-context",
+    "driver-mode-unsupported"
+  ],
+  "advisoryIssueCodes": [
+    "build-database-missing",
+    "build-file-not-found",
+    "dependency-closure-unknown",
+    "multiple-build-profiles",
+    "header-owner-context"
+  ],
+  "defaults": {
+    "maxDatabaseBytes": 16777216,
+    "maxResponseBytes": 262144,
+    "maxResponseDepth": 8,
+    "headerReadSizeLimit": 16777216
+  },
+  "constraints": [
+    "workspace trust required for compiler execution",
+    "resolveBuildProfiles reads metadata without processes",
+    "no compiler substitution",
+    "no project build/header generation",
+    "transitive dependency closure remains partial/unknown",
+    "legacy wrappers analyze one selected profile only"
+  ],
+  "validation": {
+    "buildConfigurationScenarios": 36,
+    "installedDriverPasses": [
+      "clang 22.1.8",
+      "clang++ 22.1.8",
+      "gcc 16.1.0",
+      "g++ 16.1.0",
+      "clang-cl 22.1.8"
+    ],
+    "skipped": [
+      "MSVC cl unavailable"
+    ],
+    "originalProductInputHashesUnchanged": 64,
+    "evidenceDirectory": "D:/FYP/task-evidence/recall-coverage-s3-2026-10-04"
+  }
+}

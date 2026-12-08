@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "CodeQL",
+          "semanticVersion": "2.17.6",
+          "rules": [
+            {
+              "id": "cpp/unbounded-write",
+              "shortDescription": {
+                "text": "Unbounded write to fixed-size buffer"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-120",
+                  "external/cwe/cwe-787"
+                ],
+                "security-severity": "9.3"
+              }
+            }
+          ]
+        }
+      },
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "results": [
+        {
+          "ruleId": "cpp/unbounded-write",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "This write may overflow fixed buffer 'dst'."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/parser.c"
+                },
+                "region": {
+                  "startLine": 6,
+                  "endLine": 6,
+                  "startColumn": 5,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "codeql-sample-fp-001"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "src/parser.c"
+                          },
+                          "region": {
+                            "startLine": 4,
+                            "startColumn": 24,
+                            "endColumn": 35
+                          }
+                        },
+                        "message": {
+                          "text": "Untrusted input parameter 'src'"
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "src/parser.c"
+                          },
+                          "region": {
+                            "startLine": 6,
+                            "startColumn": 5,
+                            "endColumn": 21
+                          }
+                        },
+                        "message": {
+                          "text": "Unbounded strcpy into 'dst'"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

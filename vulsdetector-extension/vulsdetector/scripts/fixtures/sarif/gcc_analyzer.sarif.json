@@ -1,0 +1,199 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "GNU C17",
+          "fullName": "GNU C17 (Ubuntu 13.3.0-6ubuntu2~24.04.1) version 13.3.0 (x86_64-linux-gnu)",
+          "version": "13.3.0",
+          "informationUri": "https://gcc.gnu.org/gcc-13/",
+          "rules": [
+            {
+              "id": "-Wanalyzer-use-after-free",
+              "helpUri": "https://gcc.gnu.org/onlinedocs/gcc/Static-Analyzer-Options.html#index-Wanalyzer-use-after-free"
+            },
+            {
+              "id": "-Wanalyzer-out-of-bounds",
+              "helpUri": "https://gcc.gnu.org/onlinedocs/gcc/Static-Analyzer-Options.html#index-Wanalyzer-out-of-bounds"
+            }
+          ]
+        }
+      },
+      "taxonomies": [
+        {
+          "name": "CWE",
+          "version": "4.7",
+          "organization": "MITRE",
+          "shortDescription": {
+            "text": "The MITRE Common Weakness Enumeration"
+          },
+          "taxa": [
+            {
+              "id": "416",
+              "helpUri": "https://cwe.mitre.org/data/definitions/416.html"
+            },
+            {
+              "id": "121",
+              "helpUri": "https://cwe.mitre.org/data/definitions/121.html"
+            }
+          ]
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "results": [
+        {
+          "ruleId": "-Wanalyzer-use-after-free",
+          "level": "warning",
+          "message": {
+            "text": "use after 'free' of 'p'"
+          },
+          "taxa": [
+            {
+              "id": "416",
+              "toolComponent": {
+                "name": "cwe"
+              }
+            }
+          ],
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/mem_ops.c"
+                },
+                "region": {
+                  "startLine": 10,
+                  "startColumn": 5,
+                  "endColumn": 14
+                }
+              }
+            }
+          ],
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "src/mem_ops.c"
+                          },
+                          "region": {
+                            "startLine": 9,
+                            "startColumn": 5,
+                            "endColumn": 12
+                          }
+                        },
+                        "message": {
+                          "text": "freed here"
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "src/mem_ops.c"
+                          },
+                          "region": {
+                            "startLine": 10,
+                            "startColumn": 5,
+                            "endColumn": 14
+                          }
+                        },
+                        "message": {
+                          "text": "use after 'free' of 'p'"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "-Wanalyzer-out-of-bounds",
+          "level": "warning",
+          "message": {
+            "text": "stack-based buffer overflow"
+          },
+          "taxa": [
+            {
+              "id": "121",
+              "toolComponent": {
+                "name": "cwe"
+              }
+            }
+          ],
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/mem_ops.c"
+                },
+                "region": {
+                  "startLine": 16,
+                  "startColumn": 5,
+                  "endColumn": 25
+                }
+              }
+            }
+          ],
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "src/mem_ops.c"
+                          },
+                          "region": {
+                            "startLine": 15,
+                            "startColumn": 10,
+                            "endColumn": 16
+                          }
+                        },
+                        "message": {
+                          "text": "capacity: 8 bytes"
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "src/mem_ops.c"
+                          },
+                          "region": {
+                            "startLine": 16,
+                            "startColumn": 5,
+                            "endColumn": 25
+                          }
+                        },
+                        "message": {
+                          "text": "out-of-bounds write of 16 bytes"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

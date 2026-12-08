@@ -1,0 +1,933 @@
+[
+ {
+  "repo": "jansson",
+  "file": "src/strconv.c",
+  "ln": 26,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "sprintf(buf, \"%#.0f\", 1.0); // \"1.\" in the current locale"
+ },
+ {
+  "repo": "toybox",
+  "file": "kconfig/confdata.c",
+  "ln": 70,
+  "rule": "cwe-120-strcat-unsafe",
+  "line": "strcat(res_value, sym_get_string_value(sym));"
+ },
+ {
+  "repo": "toybox",
+  "file": "kconfig/confdata.c",
+  "ln": 73,
+  "rule": "cwe-120-strcat-unsafe",
+  "line": "strcat(res_value, in);"
+ },
+ {
+  "repo": "toybox",
+  "file": "kconfig/confdata.c",
+  "ln": 87,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "sprintf(fullname, \"%s/%s\", env, name);"
+ },
+ {
+  "repo": "toybox",
+  "file": "kconfig/confdata.c",
+  "ln": 416,
+  "rule": "cwe-120-strcpy-unsafe",
+  "line": "strcpy(dirname, name);"
+ },
+ {
+  "repo": "toybox",
+  "file": "kconfig/confdata.c",
+  "ln": 417,
+  "rule": "cwe-120-strcat-unsafe",
+  "line": "strcat(dirname, \"/\");"
+ },
+ {
+  "repo": "toybox",
+  "file": "kconfig/confdata.c",
+  "ln": 421,
+  "rule": "cwe-119-memcpy-no-bounds",
+  "line": "memcpy(dirname, name, size);"
+ },
+ {
+  "repo": "toybox",
+  "file": "kconfig/confdata.c",
+  "ln": 421,
+  "rule": "cwe-125-memcpy-src-unbounded",
+  "line": "memcpy(dirname, name, size);"
+ },
+ {
+  "repo": "toybox",
+  "file": "kconfig/confdata.c",
+  "ln": 432,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "sprintf(newname, \"%s%s\", dirname, basename);"
+ },
+ {
+  "repo": "toybox",
+  "file": "kconfig/confdata.c",
+  "ln": 435,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "sprintf(tmpname, \"%s.tmpconfig.%d\", dirname, (int)getpid());"
+ },
+ {
+  "repo": "toybox",
+  "file": "kconfig/confdata.c",
+  "ln": 559,
+  "rule": "cwe-120-strcat-unsafe",
+  "line": "strcat(dirname, basename);"
+ },
+ {
+  "repo": "toybox",
+  "file": "kconfig/confdata.c",
+  "ln": 560,
+  "rule": "cwe-120-strcat-unsafe",
+  "line": "strcat(dirname, \".old\");"
+ },
+ {
+  "repo": "toybox",
+  "file": "kconfig/lxdialog/util.c",
+  "ln": 320,
+  "rule": "cwe-120-strcpy-unsafe",
+  "line": "strcpy(tempstr, prompt);"
+ },
+ {
+  "repo": "toybox",
+  "file": "kconfig/mconf.c",
+  "ln": 876,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "sprintf(menu_backtitle, _(PROJECT_NAME\" v%s Configuration\"),"
+ },
+ {
+  "repo": "toybox",
+  "file": "lib/hash.c",
+  "ln": 274,
+  "rule": "cwe-125-memmove-unbounded",
+  "line": "memmove(rot+1, rot, 7*sizeof(*rot));"
+ },
+ {
+  "repo": "toybox",
+  "file": "lib/portability.h",
+  "ln": 339,
+  "rule": "cwe-120-strcpy-unsafe",
+  "line": "static inline void confstr(int a, char *b, int c) {strcpy(b, a ? \"POSIXLY_CORRECT=1\" : \"/bin:/usr/bin\");}"
+ },
+ {
+  "repo": "toybox",
+  "file": "lib/xwrap.c",
+  "ln": 840,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "sprintf(pidfile, \"/var/run/%s.pid\", name);"
+ },
+ {
+  "repo": "toybox",
+  "file": "main.c",
+  "ln": 191,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "sprintf(toybuf, \" (is not GNU %s 9.0)\", toys.which->name);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/net/httpd.c",
+  "ln": 63,
+  "rule": "cwe-120-strcpy-unsafe",
+  "line": "strcpy(toybuf, types[i]+strlen(types[i])+1);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/net/httpd.c",
+  "ln": 66,
+  "rule": "cwe-120-strcat-unsafe",
+  "line": "if (!strncmp(toybuf, \"text/\", 5)) strcat(toybuf, \"; charset=UTF-8\");"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/net/ifconfig.c",
+  "ln": 465,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "sprintf(toybuf, \"/sys/class/net/%s/address\", ifre.ifr_name);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/net/netstat.c",
+  "ln": 85,
+  "rule": "cwe-120-strcpy-unsafe",
+  "line": "strcpy(buf, pres);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/net/netstat.c",
+  "ln": 105,
+  "rule": "cwe-125-memcpy-src-unbounded",
+  "line": "memcpy(cut, proto, 3);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/net/netstat.c",
+  "ln": 226,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "sprintf(toybuf, \"[ %s]\", flags ? \"ACC \" : \"\");"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/net/wget.c",
+  "ln": 312,
+  "rule": "cwe-125-memmove-unbounded",
+  "line": "if (chunked) memmove(toybuf, body-2, len += 2);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/net/wget.c",
+  "ln": 313,
+  "rule": "cwe-125-memmove-unbounded",
+  "line": "else memmove(toybuf, body, len);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/net/wget.c",
+  "ln": 327,
+  "rule": "cwe-125-memmove-unbounded",
+  "line": "memmove(toybuf, toybuf + c_len, len);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/net/wget.c",
+  "ln": 345,
+  "rule": "cwe-125-memmove-unbounded",
+  "line": "memmove(toybuf, c + 2, len);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/other/blkid.c",
+  "ln": 186,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "} else sprintf(buf, \"%.*s\", len, s);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/other/bzcat.c",
+  "ln": 221,
+  "rule": "cwe-125-memmove-unbounded",
+  "line": "memmove(bd->mtfSymbol+1, bd->mtfSymbol, jj);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/other/bzcat.c",
+  "ln": 596,
+  "rule": "cwe-125-memmove-unbounded",
+  "line": "if (bd->outbufPos) memmove(bd->outbuf, bd->outbuf+len, bd->outbufPos);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/other/count.c",
+  "ln": 47,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "sprintf(toybuf+1024, \", %sb, %sb/s, %um%02us\", toybuf+256, toybuf+512,"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/other/gpiod.c",
+  "ln": 72,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "sprintf(toybuf, isdigit(*chip) ? \"/dev/gpiochip%s\" : \"/dev/%s\", chip);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/other/gpiod.c",
+  "ln": 112,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "sprintf(toybuf, \"/dev/%s\", sorted[i]->data);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/other/gpiod.c",
+  "ln": 182,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "if (*line.name) sprintf(toybuf, \"\\\"%s\\\"\", line.name);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/other/gpiod.c",
+  "ln": 184,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "if (*line.consumer) sprintf(toybuf+64, \"\\\"%s\\\"\", line.consumer);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/other/help.c",
+  "ln": 68,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "sprintf(toybuf, \"Toybox %s command help\", toybox_version);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/other/help.c",
+  "ln": 81,
+  "rule": "cwe-119-memcpy-no-bounds",
+  "line": "memcpy(toybuf+3, toy_list[i].name, strlen(toy_list[i].name));"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/other/help.c",
+  "ln": 81,
+  "rule": "cwe-125-memcpy-src-unbounded",
+  "line": "memcpy(toybuf+3, toy_list[i].name, strlen(toy_list[i].name));"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/other/insmod.c",
+  "ln": 27,
+  "rule": "cwe-120-strcat-unsafe",
+  "line": "strcat(toybuf, toys.optargs[i++]);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/other/insmod.c",
+  "ln": 28,
+  "rule": "cwe-120-strcat-unsafe",
+  "line": "strcat(toybuf, \" \");"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/other/lsusb.c",
+  "ln": 142,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "sprintf(toybuf, \"%s.gz\", name);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/other/lsusb.c",
+  "ln": 371,
+  "rule": "cwe-170-strncpy-no-null-term",
+  "line": "strncpy(dev->manufacturer, chomp(readat(fd, \"manufacturer\")),"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/other/lsusb.c",
+  "ln": 373,
+  "rule": "cwe-170-strncpy-no-null-term",
+  "line": "strncpy(dev->product, chomp(readat(fd, \"product\")), sizeof(dev->product));"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/other/lsusb.c",
+  "ln": 374,
+  "rule": "cwe-170-strncpy-no-null-term",
+  "line": "strncpy(dev->speed, chomp(readat(fd, \"speed\")), sizeof(dev->speed));"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/other/lsusb.c",
+  "ln": 495,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "sprintf(buf, \"%0*x\", 6-2*(ii||!FLAG(e)), cvd[ii]);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/other/modinfo.c",
+  "ln": 67,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "int slen = sprintf(toybuf, \"%c%s=\", 0, field);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/other/oneit.c",
+  "ln": 85,
+  "rule": "cwe-125-memmove-unbounded",
+  "line": "memmove(toybuf+5, TT.c, strlen(TT.c));"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/other/pmap.c",
+  "ln": 49,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "sprintf(toybuf, \"/proc/%u/%smaps\", pid, \"s\"+!FLAG(x));"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/other/pmap.c",
+  "ln": 69,
+  "rule": "cwe-120-strcpy-unsafe",
+  "line": "strcpy(toybuf, name);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/other/sha3sum.c",
+  "ln": 72,
+  "rule": "cwe-119-memcpy-no-bounds",
+  "line": "memcpy(toybuf, ss, span);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/other/sha3sum.c",
+  "ln": 72,
+  "rule": "cwe-125-memcpy-src-unbounded",
+  "line": "memcpy(toybuf, ss, span);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/other/stat.c",
+  "ln": 58,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "sprintf(toybuf, \"%.*sll%c\", TT.patlen, TT.pattern, c);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/other/stat.c",
+  "ln": 65,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "sprintf(toybuf, \"%.*ss\", TT.patlen, TT.pattern);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/other/watch.c",
+  "ln": 77,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "len = sprintf(toybuf, \"Every %u.%0*us:\", TT.n/1000, len, i)+1;"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/arp.c",
+  "ln": 182,
+  "rule": "cwe-120-strcpy-unsafe",
+  "line": "strcpy(toybuf, hbuf);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/arping.c",
+  "ln": 77,
+  "rule": "cwe-125-memcpy-src-unbounded",
+  "line": "memcpy(mac, req.ifr_hwaddr.sa_data, 6);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/awk.c",
+  "ln": 365,
+  "rule": "cwe-125-memmove-unbounded",
+  "line": "memmove(op, ops + 3 * (tk - tksemi) + 1, 2);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/awk.c",
+  "ln": 806,
+  "rule": "cwe-120-strcat-unsafe",
+  "line": "strcat(s, TT.scs->tokstr);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/awk.c",
+  "ln": 807,
+  "rule": "cwe-120-strcat-unsafe",
+  "line": "strcat(s, \" \");"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/awk.c",
+  "ln": 818,
+  "rule": "cwe-120-strcat-unsafe",
+  "line": "strcat(s, TT.scs->tokstr);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/awk.c",
+  "ln": 819,
+  "rule": "cwe-120-strcat-unsafe",
+  "line": "strcat(s, \" \");"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/awk.c",
+  "ln": 1332,
+  "rule": "cwe-125-memmove-unbounded",
+  "line": "if (tk < tkatan2) memmove(tkstr, keywords + 1 + 10 * (tk - tkin), 10);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/awk.c",
+  "ln": 1333,
+  "rule": "cwe-125-memmove-unbounded",
+  "line": "else memmove(tkstr, builtins + 1 + 10 * (tk - tkatan2), 10);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/awk.c",
+  "ln": 1527,
+  "rule": "cwe-120-strcpy-unsafe",
+  "line": "strcpy(builtin_name, TT.tokstr);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/brctl.c",
+  "ln": 50,
+  "rule": "cwe-787-memset-overflow",
+  "line": "memset(ifindices, 0, MAX_BRIDGES);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/dhcp.c",
+  "ln": 310,
+  "rule": "cwe-125-memcpy-src-unbounded",
+  "line": "memcpy(mac, req.ifr_hwaddr.sa_data, 6);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/dhcp6.c",
+  "ln": 170,
+  "rule": "cwe-125-memcpy-src-unbounded",
+  "line": "memcpy(mac, req.ifr_hwaddr.sa_data, 6);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/dhcp6.c",
+  "ln": 372,
+  "rule": "cwe-125-memcpy-src-unbounded",
+  "line": "memcpy(dhcp_data.ipaddr,t+4,16);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/dhcpd.c",
+  "ln": 400,
+  "rule": "cwe-125-memcpy-src-unbounded",
+  "line": "memcpy(mac, req.ifr_hwaddr.sa_data, 6);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/dhcpd.c",
+  "ln": 944,
+  "rule": "cwe-125-memcpy-src-unbounded",
+  "line": "memcpy(gstate.client_nip6, &c_addr.sin6_addr, sizeof(uint32_t)*4);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/dhcpd.c",
+  "ln": 1001,
+  "rule": "cwe-125-memcpy-src-unbounded",
+  "line": "memcpy(gstate.send.send_pkt.chaddr, gstate.rcvd.rcvd_pkt.chaddr, 16);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/dhcpd.c",
+  "ln": 1010,
+  "rule": "cwe-125-memcpy-src-unbounded",
+  "line": "memcpy(gstate.send.send_pkt6.transaction_id, gstate.rcvd.rcvd_pkt6.transaction_id, 3);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/dhcpd.c",
+  "ln": 1348,
+  "rule": "cwe-125-memcpy-src-unbounded",
+  "line": "memcpy(dls->lease_mac, mac, 6);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/dhcpd.c",
+  "ln": 1350,
+  "rule": "cwe-125-memcpy-src-unbounded",
+  "line": "if (hostname) memcpy(dls->hostname, hostname, 20);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/dhcpd.c",
+  "ln": 1380,
+  "rule": "cwe-119-memcpy-no-bounds",
+  "line": "memcpy(dls6->duid, duid, duid_len);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/dhcpd.c",
+  "ln": 1380,
+  "rule": "cwe-125-memcpy-src-unbounded",
+  "line": "memcpy(dls6->duid, duid, duid_len);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/dhcpd.c",
+  "ln": 1383,
+  "rule": "cwe-125-memcpy-src-unbounded",
+  "line": "memcpy(dls6->lease_nip6, assigned_nip, sizeof(uint32_t)*4);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/dhcpd.c",
+  "ln": 1719,
+  "rule": "cwe-125-memcpy-src-unbounded",
+  "line": "memcpy(&transactionid, &gstate.rcvd.rcvd_pkt6.transaction_id,"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/fdisk.c",
+  "ln": 545,
+  "rule": "cwe-119-memcpy-no-bounds",
+  "line": "if (outp) memcpy(outp, p, strlen(p) + 1); //1 for nul"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/fdisk.c",
+  "ln": 545,
+  "rule": "cwe-125-memcpy-src-unbounded",
+  "line": "if (outp) memcpy(outp, p, strlen(p) + 1); //1 for nul"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/fdisk.c",
+  "ln": 847,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "sprintf(mesg, \"First %s (%lld - %lld, default %lld): \", disp_unit_cyl? \"cylinder\" : \"sector\","
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/fdisk.c",
+  "ln": 894,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "sprintf(mesg, \"Last %s or +size or +sizeM or +sizeK (%lld - %lld, default %lld): \","
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/groupadd.c",
+  "ln": 87,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "sprintf(toybuf, \"%s:x:%ld:\", s, TT.g);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/groupadd.c",
+  "ln": 89,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "sprintf(toybuf, \"%s:!::\", s);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/init.c",
+  "ln": 217,
+  "rule": "cwe-170-strncpy-no-null-term",
+  "line": "next_command = strncpy(toybuf, command - hyphen, sizeof(toybuf));"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/ip.c",
+  "ln": 867,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "sprintf(toybuf,\"%s@%s\", link->iface, iface);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/ip.c",
+  "ln": 1648,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "sprintf(out,\"%s%s \", out,rtmtype_idx2str(msg->rtm_type));"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/ip.c",
+  "ln": 1658,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "sprintf(out,\"%s%s\",out,inetval);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/ip.c",
+  "ln": 1660,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "if (msg->rtm_dst_len) sprintf(out,\"%s/%d \", out,msg->rtm_dst_len);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/ip.c",
+  "ln": 1661,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "else sprintf(out,\"%s%s\",out,\"default \");"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/ip.c",
+  "ln": 1672,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "sprintf(out, \"%s from %s\", out, inetval);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/ip.c",
+  "ln": 1674,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "if (msg->rtm_src_len) sprintf(out, \"%s/%d \", out, msg->rtm_src_len);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/ip.c",
+  "ln": 1679,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "sprintf(out, \"%s via %s \", out, inetval);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/ip.c",
+  "ln": 1693,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "sprintf(out, \"%s dev %s \", out,"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/ip.c",
+  "ln": 1700,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "sprintf(out, \"%s src %s \", out, inetval);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/ip.c",
+  "ln": 1703,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "sprintf(out, \"%s metric %d \", out, *(uint32_t*)RTA_DATA(attr[RTA_PRIORITY]));"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/ip.c",
+  "ln": 1708,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "if (msg->rtm_flags & RTM_F_CLONED) sprintf(out, \"%s%s    cache \","
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/ip.c",
+  "ln": 1723,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "sprintf(out, \"%s expires %dsec\", out, ci->rta_expires /hz);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/ip.c",
+  "ln": 1725,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "if (ci && ci->rta_error) sprintf(out, \"%s error %d\", out, ci->rta_error);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/ip.c",
+  "ln": 1728,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "sprintf(out, \"%s error %d\", out, ci->rta_error);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/ip.c",
+  "ln": 1731,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "sprintf(out, \"%s iif %s\", out,"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/ip.c",
+  "ln": 1738,
+  "rule": "cwe-119-memcpy-no-bounds",
+  "line": "memcpy(toybuf, (void*)mhdr,mhdr->nlmsg_len);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/ip.c",
+  "ln": 1738,
+  "rule": "cwe-125-memcpy-src-unbounded",
+  "line": "memcpy(toybuf, (void*)mhdr,mhdr->nlmsg_len);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/lsof.c",
+  "ln": 130,
+  "rule": "cwe-120-strcpy-unsafe",
+  "line": "strcpy(fi->type, type);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/lsof.c",
+  "ln": 234,
+  "rule": "cwe-120-strcpy-unsafe",
+  "line": "strcpy(fi->type, s->type);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/lsof.c",
+  "ln": 294,
+  "rule": "cwe-120-strcpy-unsafe",
+  "line": "strcpy(fi->fd, fd);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/lsof.c",
+  "ln": 390,
+  "rule": "cwe-125-memcpy-src-unbounded",
+  "line": "memcpy(pi.cmd, s+1, sizeof(pi.cmd)-1);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/man.c",
+  "ln": 134,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "sprintf(toybuf, \"%czcat\"+2*(suf[1]=='g'), suf[1]);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/mdev.c",
+  "ln": 226,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "sprintf(toybuf, \"/dev/%s\", custom_name);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/mdev.c",
+  "ln": 235,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "sprintf(toybuf, \"/dev/%s\", device_name);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/strace.c",
+  "ln": 335,
+  "rule": "cwe-119-memcpy-no-bounds",
+  "line": "memcpy(toybuf, &v, sizeof(v));"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/strace.c",
+  "ln": 335,
+  "rule": "cwe-125-memcpy-src-unbounded",
+  "line": "memcpy(toybuf, &v, sizeof(v));"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/stty.c",
+  "ln": 439,
+  "rule": "cwe-120-strcat-unsafe",
+  "line": "else if (ch == _POSIX_VDISABLE) strcat(vis, \"<undef>\");"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/stty.c",
+  "ln": 442,
+  "rule": "cwe-120-strcat-unsafe",
+  "line": "strcat(vis, \"M-\");"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/stty.c",
+  "ln": 446,
+  "rule": "cwe-120-strcat-unsafe",
+  "line": "else if (ch == 0x7f) strcat(vis, \"^?\");"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/syslogd.c",
+  "ln": 345,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "if (toys.optflags & FLAG_K) len = sprintf(toybuf, \"<%d> %s\", pri, msg);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/syslogd.c",
+  "ln": 354,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "if (toys.optflags & FLAG_S) len = sprintf(toybuf, \"%s %s\", ts, msg);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/syslogd.c",
+  "ln": 355,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "else len = sprintf(toybuf, \"%s %s %s.%s %s\", ts, p, facstr, lvlstr, msg);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/userdel.c",
+  "ln": 54,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "sprintf(toybuf, \"%s:\",username);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/userdel.c",
+  "ln": 110,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "sprintf(toybuf, \"/var/spool/mail/%s\",pwd->pw_name);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/vi.c",
+  "ln": 455,
+  "rule": "cwe-125-memcpy-src-unbounded",
+  "line": "if (dest) memcpy(dest, scratch, 8);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/vi.c",
+  "ln": 627,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "sprintf(toybuf, \"%s.swp\", filename);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/xzcat.c",
+  "ln": 834,
+  "rule": "cwe-125-memmove-unbounded",
+  "line": "memmove(s->temp.buf, s->temp.buf + copy_size, s->temp.size);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/xzcat.c",
+  "ln": 896,
+  "rule": "cwe-119-memcpy-no-bounds",
+  "line": "memcpy(s->temp.buf, b->out + b->out_pos, s->temp.size);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/xzcat.c",
+  "ln": 896,
+  "rule": "cwe-125-memcpy-src-unbounded",
+  "line": "memcpy(s->temp.buf, b->out + b->out_pos, s->temp.size);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/xzcat.c",
+  "ln": 1638,
+  "rule": "cwe-125-memmove-unbounded",
+  "line": "memmove(s->temp.buf, s->temp.buf + s->rc.in_pos,"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/xzcat.c",
+  "ln": 1672,
+  "rule": "cwe-119-memcpy-no-bounds",
+  "line": "memcpy(s->temp.buf, b->in + b->in_pos, in_avail);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/pending/xzcat.c",
+  "ln": 1672,
+  "rule": "cwe-125-memcpy-src-unbounded",
+  "line": "memcpy(s->temp.buf, b->in + b->in_pos, in_avail);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/posix/chmod.c",
+  "ln": 68,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "sprintf(toybuf, \"changed from %04o (%s) to\", old, ss+(*ss=='-'));"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/posix/cpio.c",
+  "ln": 78,
+  "rule": "cwe-119-sprintf-unsafe",
+  "line": "sprintf(pattern, \"%%%dX%%n\", inpos);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/posix/cpio.c",
+  "ln": 146,
+  "rule": "cwe-125-memmove-unbounded",
+  "line": "memmove(toybuf, toybuf+size, len-size);"
+ },
+ {
+  "repo": "toybox",
+  "file": "toys/posix/cpio.c",
+  "ln": 244,
+  "rule": "cwe-787-memset-overflow",
+  "line": "memset(times, 0, sizeof(struct timespec)*2);"
+ }
+]

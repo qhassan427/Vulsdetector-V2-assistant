@@ -1,0 +1,45 @@
+rules:
+  - id: embedded-cwe-190-integer-overflow-delay
+    patterns:
+      - pattern-either:
+          - pattern: delay($X * $Y)
+          - pattern: sleep($X * $Y)
+          - pattern: HAL_Delay($X * $Y)
+    message: |
+      [CWE-190] Integer overflow in delay functions. Multiplying variables inside a sleep/delay function on embedded systems (e.g. 16-bit or 32-bit timers) can cause unexpected roll-overs and hang the device.
+    languages: [c, cpp]
+    severity: WARNING
+    metadata:
+      cwe: CWE-190
+      confidence: HIGH
+
+  - id: embedded-cwe-119-out-of-bounds-adc
+    patterns:
+      - pattern: |
+          $VAL = HAL_ADC_GetValue(...);
+          ...
+          $ARR[$VAL] = ...;
+    message: |
+      [CWE-119] Direct use of raw ADC values as array indices. Raw hardware sensor data (like ADC) can spike beyond expected ranges due to electrical noise, leading to buffer overflows.
+    languages: [c, cpp]
+    severity: ERROR
+    metadata:
+      cwe: CWE-119
+      confidence: HIGH
+
+  - id: embedded-cwe-400-infinite-loop-irq
+    patterns:
+      - pattern: |
+          void $ISR(void) {
+            ...
+            while($COND) {
+              ...
+            }
+          }
+    message: |
+      [CWE-400] Potential infinite loop or blocking delay inside an Interrupt Service Routine (ISR). This can freeze the entire embedded system. ISRs must be kept extremely short and deterministic.
+    languages: [c, cpp]
+    severity: WARNING
+    metadata:
+      cwe: CWE-400
+      confidence: MEDIUM

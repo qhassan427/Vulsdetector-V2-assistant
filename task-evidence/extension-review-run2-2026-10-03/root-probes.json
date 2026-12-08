@@ -1,0 +1,41 @@
+{
+  "temporaryDirectory": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vuls-run2-probes-wtfOaq",
+  "inputChangesSinceRun1": [],
+  "hook": {
+    "firstExit": 0,
+    "firstOutput": "[VulsDetector] Scanning for secrets...\n[VulsDetector] No secrets found. Proceeding with commit.\nOLD_HOOK_REJECTED\n",
+    "secondExit": 0,
+    "secondOutput": "[VulsDetector] Scanning for secrets...\n[VulsDetector] No secrets found. Proceeding with commit.\n",
+    "firstChainsBackup": true,
+    "secondChainsBackup": false,
+    "notices": [
+      "VulsDetector Pre-commit Hook installed successfully! Existing hook backed up as pre-commit.vulsdetector-backup-20261003125343.",
+      "VulsDetector Pre-commit Hook installed successfully!"
+    ]
+  },
+  "generatedRule": {
+    "malformedAccepted": true,
+    "persisted": "rules:\n  - id: broken\n    languages: [cpp\n    message: bad\n    pattern: strcpy(...)\n"
+  },
+  "quotedDiff": {
+    "ranges": [
+      {
+        "file": "\"b/space name.cpp\"",
+        "startLine": 1,
+        "endLine": 1
+      }
+    ],
+    "expectedFile": "space name.cpp",
+    "matched": false,
+    "actualGitDiff": "diff --git \"a/caf\\303\\251.cpp\" \"b/caf\\303\\251.cpp\"\nindex 788b307..0b4e6d4 100644\n--- \"a/caf\\303\\251.cpp\"\n+++ \"b/caf\\303\\251.cpp\"\n@@ -1 +1 @@\n-int x=1;\n+int x=2;\n",
+    "actualRanges": [
+      {
+        "file": "\"b/caf/303/251.cpp\"",
+        "startLine": 1,
+        "endLine": 1
+      }
+    ],
+    "actualExpectedFile": "café.cpp",
+    "actualMatched": false
+  }
+}

@@ -1,0 +1,292 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-08-28T06:30:51.391Z",
+  "evidenceSource": ".vulsdetector-tmp\\codeql-path-coverage-spike-chunks\\evidence-chunk-2.json",
+  "corpusRoot": "..\\..\\..\\..\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\juliet-cpp-1.3",
+  "querySuite": "codeql/cpp-queries:codeql-suites/cpp-security-extended.qls",
+  "lineTolerance": 3,
+  "groupsTotal": 20,
+  "groupsProcessed": 20,
+  "alertsTotal": 22,
+  "counts": {
+    "path-found": 5,
+    "no-codeql-result": 17
+  },
+  "byFamily": {
+    "CWE415_Double_Free": {
+      "total": 19,
+      "pathFound": 3
+    },
+    "CWE416_Use_After_Free": {
+      "total": 3,
+      "pathFound": 2
+    }
+  },
+  "failures": [],
+  "alerts": [
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_struct_02.cpp",
+      "function": "bad",
+      "line": 41,
+      "cwe": "CWE-415",
+      "ruleId": "doubleFree",
+      "engine": "cppcheck",
+      "absFile": "D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\juliet-cpp-1.3\\testcases\\CWE415_Double_Free\\s02\\CWE415_Double_Free__new_delete_struct_02.cpp",
+      "outcome": "path-found",
+      "pathLength": 2
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_class_18.cpp",
+      "function": "bad",
+      "line": 35,
+      "cwe": "CWE-415",
+      "ruleId": "rules.cwe-415-double-delete",
+      "engine": "semgrep",
+      "absFile": "D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\juliet-cpp-1.3\\testcases\\CWE415_Double_Free\\s02\\CWE415_Double_Free__new_delete_class_18.cpp",
+      "outcome": "no-codeql-result",
+      "pathLength": null
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_class_18.cpp",
+      "function": "bad",
+      "line": 35,
+      "cwe": "CWE-415",
+      "ruleId": "rules.vulsdetector-call-site-double-free",
+      "engine": "semgrep",
+      "absFile": "D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\juliet-cpp-1.3\\testcases\\CWE415_Double_Free\\s02\\CWE415_Double_Free__new_delete_class_18.cpp",
+      "outcome": "no-codeql-result",
+      "pathLength": null
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_class_09.cpp",
+      "function": "bad",
+      "line": 41,
+      "cwe": "CWE-415",
+      "ruleId": "doubleFree",
+      "engine": "cppcheck",
+      "absFile": "D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\juliet-cpp-1.3\\testcases\\CWE415_Double_Free\\s02\\CWE415_Double_Free__new_delete_class_09.cpp",
+      "outcome": "no-codeql-result",
+      "pathLength": null
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__new_delete_array_char_13.cpp",
+      "function": "bad",
+      "line": 40,
+      "cwe": "CWE-415",
+      "ruleId": "doubleFree",
+      "engine": "cppcheck",
+      "absFile": "D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\juliet-cpp-1.3\\testcases\\CWE415_Double_Free\\s01\\CWE415_Double_Free__new_delete_array_char_13.cpp",
+      "outcome": "no-codeql-result",
+      "pathLength": null
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_array_struct_09.cpp",
+      "function": "bad",
+      "line": 41,
+      "cwe": "CWE-415",
+      "ruleId": "doubleFree",
+      "engine": "cppcheck",
+      "absFile": "D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\juliet-cpp-1.3\\testcases\\CWE415_Double_Free\\s02\\CWE415_Double_Free__new_delete_array_struct_09.cpp",
+      "outcome": "no-codeql-result",
+      "pathLength": null
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_class_11.cpp",
+      "function": "bad",
+      "line": 40,
+      "cwe": "CWE-415",
+      "ruleId": "doubleFree",
+      "engine": "cppcheck",
+      "absFile": "D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\juliet-cpp-1.3\\testcases\\CWE415_Double_Free\\s02\\CWE415_Double_Free__new_delete_class_11.cpp",
+      "outcome": "no-codeql-result",
+      "pathLength": null
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_struct_05.cpp",
+      "function": "bad",
+      "line": 47,
+      "cwe": "CWE-415",
+      "ruleId": "doubleFree",
+      "engine": "cppcheck",
+      "absFile": "D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\juliet-cpp-1.3\\testcases\\CWE415_Double_Free\\s02\\CWE415_Double_Free__new_delete_struct_05.cpp",
+      "outcome": "no-codeql-result",
+      "pathLength": null
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_struct_13.cpp",
+      "function": "bad",
+      "line": 40,
+      "cwe": "CWE-415",
+      "ruleId": "doubleFree",
+      "engine": "cppcheck",
+      "absFile": "D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\juliet-cpp-1.3\\testcases\\CWE415_Double_Free\\s02\\CWE415_Double_Free__new_delete_struct_13.cpp",
+      "outcome": "no-codeql-result",
+      "pathLength": null
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__new_delete_array_char_09.cpp",
+      "function": "bad",
+      "line": 41,
+      "cwe": "CWE-415",
+      "ruleId": "doubleFree",
+      "engine": "cppcheck",
+      "absFile": "D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\juliet-cpp-1.3\\testcases\\CWE415_Double_Free\\s01\\CWE415_Double_Free__new_delete_array_char_09.cpp",
+      "outcome": "no-codeql-result",
+      "pathLength": null
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__new_delete_array_long_14.cpp",
+      "function": "bad",
+      "line": 40,
+      "cwe": "CWE-415",
+      "ruleId": "doubleFree",
+      "engine": "cppcheck",
+      "absFile": "D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\juliet-cpp-1.3\\testcases\\CWE415_Double_Free\\s01\\CWE415_Double_Free__new_delete_array_long_14.cpp",
+      "outcome": "no-codeql-result",
+      "pathLength": null
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__new_delete_array_long_18.cpp",
+      "function": "bad",
+      "line": 35,
+      "cwe": "CWE-415",
+      "ruleId": "rules.vulsdetector-call-site-double-free",
+      "engine": "semgrep",
+      "absFile": "D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\juliet-cpp-1.3\\testcases\\CWE415_Double_Free\\s01\\CWE415_Double_Free__new_delete_array_long_18.cpp",
+      "outcome": "no-codeql-result",
+      "pathLength": null
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__new_delete_array_long_05.cpp",
+      "function": "bad",
+      "line": 47,
+      "cwe": "CWE-415",
+      "ruleId": "doubleFree",
+      "engine": "cppcheck",
+      "absFile": "D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\juliet-cpp-1.3\\testcases\\CWE415_Double_Free\\s01\\CWE415_Double_Free__new_delete_array_long_05.cpp",
+      "outcome": "no-codeql-result",
+      "pathLength": null
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__malloc_free_wchar_t_09.c",
+      "function": "CWE415_Double_Free__malloc_free_wchar_t_09_bad",
+      "line": 39,
+      "cwe": "CWE-415",
+      "ruleId": "doubleFree",
+      "engine": "cppcheck",
+      "absFile": "D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\juliet-cpp-1.3\\testcases\\CWE415_Double_Free\\s01\\CWE415_Double_Free__malloc_free_wchar_t_09.c",
+      "outcome": "no-codeql-result",
+      "pathLength": null
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__malloc_free_char_05.c",
+      "function": "CWE415_Double_Free__malloc_free_char_05_bad",
+      "line": 45,
+      "cwe": "CWE-415",
+      "ruleId": "doubleFree",
+      "engine": "cppcheck",
+      "absFile": "D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\juliet-cpp-1.3\\testcases\\CWE415_Double_Free\\s01\\CWE415_Double_Free__malloc_free_char_05.c",
+      "outcome": "no-codeql-result",
+      "pathLength": null
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_class_05.cpp",
+      "function": "bad",
+      "line": 47,
+      "cwe": "CWE-415",
+      "ruleId": "doubleFree",
+      "engine": "cppcheck",
+      "absFile": "D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\juliet-cpp-1.3\\testcases\\CWE415_Double_Free\\s02\\CWE415_Double_Free__new_delete_class_05.cpp",
+      "outcome": "no-codeql-result",
+      "pathLength": null
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__new_delete_array_int_01.cpp",
+      "function": "bad",
+      "line": 34,
+      "cwe": "CWE-415",
+      "ruleId": "rules.vulsdetector-call-site-double-free",
+      "engine": "semgrep",
+      "absFile": "D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\juliet-cpp-1.3\\testcases\\CWE415_Double_Free\\s01\\CWE415_Double_Free__new_delete_array_int_01.cpp",
+      "outcome": "path-found",
+      "pathLength": 2
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__new_delete_array_int_01.cpp",
+      "function": "bad",
+      "line": 36,
+      "cwe": "CWE-415",
+      "ruleId": "doubleFree",
+      "engine": "cppcheck",
+      "absFile": "D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\juliet-cpp-1.3\\testcases\\CWE415_Double_Free\\s01\\CWE415_Double_Free__new_delete_array_int_01.cpp",
+      "outcome": "path-found",
+      "pathLength": 2
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__malloc_free_int64_t_12.c",
+      "function": "CWE415_Double_Free__malloc_free_int64_t_12_bad",
+      "line": 45,
+      "cwe": "CWE-415",
+      "ruleId": "doubleFree",
+      "engine": "cppcheck",
+      "absFile": "D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\juliet-cpp-1.3\\testcases\\CWE415_Double_Free\\s01\\CWE415_Double_Free__malloc_free_int64_t_12.c",
+      "outcome": "no-codeql-result",
+      "pathLength": null
+    },
+    {
+      "family": "CWE416_Use_After_Free",
+      "file": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_class_01.cpp",
+      "function": "bad",
+      "line": 36,
+      "cwe": "CWE-416",
+      "ruleId": "rules.cwe-416-use-after-delete",
+      "engine": "semgrep",
+      "absFile": "D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\juliet-cpp-1.3\\testcases\\CWE416_Use_After_Free\\CWE416_Use_After_Free__new_delete_class_01.cpp",
+      "outcome": "path-found",
+      "pathLength": 2
+    },
+    {
+      "family": "CWE416_Use_After_Free",
+      "file": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_wchar_t_10.cpp",
+      "function": "bad",
+      "line": 42,
+      "cwe": "CWE-416",
+      "ruleId": "deallocuse",
+      "engine": "cppcheck",
+      "absFile": "D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\juliet-cpp-1.3\\testcases\\CWE416_Use_After_Free\\CWE416_Use_After_Free__new_delete_wchar_t_10.cpp",
+      "outcome": "no-codeql-result",
+      "pathLength": null
+    },
+    {
+      "family": "CWE416_Use_After_Free",
+      "file": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_int64_t_01.cpp",
+      "function": "bad",
+      "line": 37,
+      "cwe": "CWE-416",
+      "ruleId": "deallocuse",
+      "engine": "cppcheck",
+      "absFile": "D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\juliet-cpp-1.3\\testcases\\CWE416_Use_After_Free\\CWE416_Use_After_Free__new_delete_int64_t_01.cpp",
+      "outcome": "path-found",
+      "pathLength": 2
+    }
+  ]
+}

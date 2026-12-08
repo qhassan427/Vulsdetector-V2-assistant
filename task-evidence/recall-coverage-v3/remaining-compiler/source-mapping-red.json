@@ -1,0 +1,1713 @@
+{
+  "physicalFile": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-compiler-OWa9QZ\\mapping.c",
+  "originalFile": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-source-map-CIYHNB\\mapping.c",
+  "prefixBytes": 75,
+  "source": "#ifndef MAPPING_PASS\n#define MAPPING_PASS 1\n#include \"mapping.c\"\n#else\n#include \"header.h\"\n#define JOIN_INNER(a,b) a ## b\n#define JOIN(a,b) JOIN_INNER(a,b)\nvoid JOIN(entry,_mapped)(void) {\n  /* UTF8 é 😺 */ char data[8]={0};\n  data[1]=7;\n  data[HEADER_OFFSET]=9;\n}\nBODY_FROM_HEADER(macro_body)\nvoid plain_after_macro(void) {\n#include \"fragment.h\"\n  int own=0;\n  own++;\n}\n#endif\n",
+  "definitions": [
+    {
+      "name": "helper_header",
+      "loc": {
+        "spellingLoc": {
+          "offset": 50,
+          "file": "<scratch space>",
+          "line": 4,
+          "col": 1,
+          "tokLen": 13
+        },
+        "expansionLoc": {
+          "offset": 151,
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-source-map-CIYHNB/header.h",
+          "line": 6,
+          "col": 12,
+          "tokLen": 5,
+          "includedFrom": {
+            "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+          }
+        }
+      },
+      "range": {
+        "begin": {
+          "offset": 140,
+          "col": 1,
+          "tokLen": 6,
+          "includedFrom": {
+            "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+          }
+        },
+        "end": {
+          "offset": 200,
+          "col": 61,
+          "tokLen": 1,
+          "includedFrom": {
+            "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+          }
+        }
+      },
+      "inner": [
+        {
+          "id": "0x2b9a10bc608",
+          "kind": "ParmVarDecl",
+          "loc": {
+            "offset": 177,
+            "col": 38,
+            "tokLen": 5,
+            "includedFrom": {
+              "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+            }
+          },
+          "range": {
+            "begin": {
+              "offset": 173,
+              "col": 34,
+              "tokLen": 3,
+              "includedFrom": {
+                "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+              }
+            },
+            "end": {
+              "offset": 177,
+              "col": 38,
+              "tokLen": 5,
+              "includedFrom": {
+                "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+              }
+            }
+          },
+          "isUsed": true,
+          "name": "value",
+          "type": {
+            "qualType": "int"
+          }
+        },
+        {
+          "id": "0x2b9a10bc818",
+          "kind": "CompoundStmt",
+          "range": {
+            "begin": {
+              "offset": 184,
+              "col": 45,
+              "tokLen": 1,
+              "includedFrom": {
+                "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+              }
+            },
+            "end": {
+              "offset": 200,
+              "col": 61,
+              "tokLen": 1,
+              "includedFrom": {
+                "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+              }
+            }
+          },
+          "inner": [
+            {
+              "id": "0x2b9a10bc808",
+              "kind": "ReturnStmt",
+              "range": {
+                "begin": {
+                  "offset": 186,
+                  "col": 47,
+                  "tokLen": 6,
+                  "includedFrom": {
+                    "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                  }
+                },
+                "end": {
+                  "offset": 193,
+                  "col": 54,
+                  "tokLen": 5,
+                  "includedFrom": {
+                    "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                  }
+                }
+              },
+              "inner": [
+                {
+                  "id": "0x2b9a10bc7f0",
+                  "kind": "ImplicitCastExpr",
+                  "range": {
+                    "begin": {
+                      "offset": 193,
+                      "col": 54,
+                      "tokLen": 5,
+                      "includedFrom": {
+                        "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                      }
+                    },
+                    "end": {
+                      "offset": 193,
+                      "col": 54,
+                      "tokLen": 5,
+                      "includedFrom": {
+                        "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                      }
+                    }
+                  },
+                  "type": {
+                    "qualType": "int"
+                  },
+                  "valueCategory": "prvalue",
+                  "castKind": "LValueToRValue",
+                  "inner": [
+                    {
+                      "id": "0x2b9a10bc7d0",
+                      "kind": "DeclRefExpr",
+                      "range": {
+                        "begin": {
+                          "offset": 193,
+                          "col": 54,
+                          "tokLen": 5,
+                          "includedFrom": {
+                            "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                          }
+                        },
+                        "end": {
+                          "offset": 193,
+                          "col": 54,
+                          "tokLen": 5,
+                          "includedFrom": {
+                            "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                          }
+                        }
+                      },
+                      "type": {
+                        "qualType": "int"
+                      },
+                      "valueCategory": "lvalue",
+                      "referencedDecl": {
+                        "id": "0x2b9a10bc608",
+                        "kind": "ParmVarDecl",
+                        "name": "value",
+                        "type": {
+                          "qualType": "int"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "entry_mapped",
+      "loc": {
+        "spellingLoc": {
+          "offset": 65,
+          "file": "<scratch space>",
+          "line": 5,
+          "col": 1,
+          "tokLen": 12
+        },
+        "expansionLoc": {
+          "offset": 236,
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-compiler-OWa9QZ\\mapping.c",
+          "line": 9,
+          "presumedFile": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c",
+          "presumedLine": 8,
+          "col": 6,
+          "tokLen": 4,
+          "includedFrom": {
+            "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+          }
+        }
+      },
+      "range": {
+        "begin": {
+          "offset": 231,
+          "col": 1,
+          "tokLen": 4,
+          "includedFrom": {
+            "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+          }
+        },
+        "end": {
+          "offset": 341,
+          "line": 13,
+          "presumedLine": 12,
+          "col": 1,
+          "tokLen": 1,
+          "includedFrom": {
+            "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+          }
+        }
+      },
+      "inner": [
+        {
+          "id": "0x2b9a1213548",
+          "kind": "CompoundStmt",
+          "range": {
+            "begin": {
+              "offset": 262,
+              "line": 9,
+              "presumedLine": 8,
+              "col": 32,
+              "tokLen": 1,
+              "includedFrom": {
+                "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+              }
+            },
+            "end": {
+              "offset": 341,
+              "line": 13,
+              "presumedLine": 12,
+              "col": 1,
+              "tokLen": 1,
+              "includedFrom": {
+                "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+              }
+            }
+          },
+          "inner": [
+            {
+              "id": "0x2b9a1213390",
+              "kind": "DeclStmt",
+              "range": {
+                "begin": {
+                  "offset": 285,
+                  "line": 10,
+                  "presumedLine": 9,
+                  "col": 22,
+                  "tokLen": 4,
+                  "includedFrom": {
+                    "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                  }
+                },
+                "end": {
+                  "offset": 301,
+                  "col": 38,
+                  "tokLen": 1,
+                  "includedFrom": {
+                    "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                  }
+                }
+              },
+              "inner": [
+                {
+                  "id": "0x2b9a1213240",
+                  "kind": "VarDecl",
+                  "loc": {
+                    "offset": 290,
+                    "col": 27,
+                    "tokLen": 4,
+                    "includedFrom": {
+                      "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                    }
+                  },
+                  "range": {
+                    "begin": {
+                      "offset": 285,
+                      "col": 22,
+                      "tokLen": 4,
+                      "includedFrom": {
+                        "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                      }
+                    },
+                    "end": {
+                      "offset": 300,
+                      "col": 37,
+                      "tokLen": 1,
+                      "includedFrom": {
+                        "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                      }
+                    }
+                  },
+                  "isUsed": true,
+                  "name": "data",
+                  "type": {
+                    "qualType": "char[8]"
+                  },
+                  "init": "c",
+                  "inner": [
+                    {
+                      "id": "0x2b9a1213320",
+                      "kind": "InitListExpr",
+                      "range": {
+                        "begin": {
+                          "offset": 298,
+                          "col": 35,
+                          "tokLen": 1,
+                          "includedFrom": {
+                            "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                          }
+                        },
+                        "end": {
+                          "offset": 300,
+                          "col": 37,
+                          "tokLen": 1,
+                          "includedFrom": {
+                            "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                          }
+                        }
+                      },
+                      "type": {
+                        "qualType": "char[8]"
+                      },
+                      "valueCategory": "prvalue",
+                      "array_filler": [
+                        {
+                          "id": "0x2b9a1213380",
+                          "kind": "ImplicitValueInitExpr",
+                          "range": {
+                            "begin": {},
+                            "end": {}
+                          },
+                          "type": {
+                            "qualType": "char"
+                          },
+                          "valueCategory": "prvalue"
+                        },
+                        {
+                          "id": "0x2b9a1213360",
+                          "kind": "ImplicitCastExpr",
+                          "range": {
+                            "begin": {
+                              "offset": 299,
+                              "col": 36,
+                              "tokLen": 1,
+                              "includedFrom": {
+                                "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                              }
+                            },
+                            "end": {
+                              "offset": 299,
+                              "col": 36,
+                              "tokLen": 1,
+                              "includedFrom": {
+                                "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                              }
+                            }
+                          },
+                          "type": {
+                            "qualType": "char"
+                          },
+                          "valueCategory": "prvalue",
+                          "castKind": "IntegralCast",
+                          "inner": [
+                            {
+                              "id": "0x2b9a12132a8",
+                              "kind": "IntegerLiteral",
+                              "range": {
+                                "begin": {
+                                  "offset": 299,
+                                  "col": 36,
+                                  "tokLen": 1,
+                                  "includedFrom": {
+                                    "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                                  }
+                                },
+                                "end": {
+                                  "offset": 299,
+                                  "col": 36,
+                                  "tokLen": 1,
+                                  "includedFrom": {
+                                    "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                                  }
+                                }
+                              },
+                              "type": {
+                                "qualType": "int"
+                              },
+                              "valueCategory": "prvalue",
+                              "value": "0"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "0x2b9a1213458",
+              "kind": "BinaryOperator",
+              "range": {
+                "begin": {
+                  "offset": 305,
+                  "line": 11,
+                  "presumedLine": 10,
+                  "col": 3,
+                  "tokLen": 4,
+                  "includedFrom": {
+                    "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                  }
+                },
+                "end": {
+                  "offset": 313,
+                  "col": 11,
+                  "tokLen": 1,
+                  "includedFrom": {
+                    "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                  }
+                }
+              },
+              "type": {
+                "qualType": "char"
+              },
+              "valueCategory": "prvalue",
+              "opcode": "=",
+              "inner": [
+                {
+                  "id": "0x2b9a1213400",
+                  "kind": "ArraySubscriptExpr",
+                  "range": {
+                    "begin": {
+                      "offset": 305,
+                      "col": 3,
+                      "tokLen": 4,
+                      "includedFrom": {
+                        "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                      }
+                    },
+                    "end": {
+                      "offset": 311,
+                      "col": 9,
+                      "tokLen": 1,
+                      "includedFrom": {
+                        "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                      }
+                    }
+                  },
+                  "type": {
+                    "qualType": "char"
+                  },
+                  "valueCategory": "lvalue",
+                  "inner": [
+                    {
+                      "id": "0x2b9a12133e8",
+                      "kind": "ImplicitCastExpr",
+                      "range": {
+                        "begin": {
+                          "offset": 305,
+                          "col": 3,
+                          "tokLen": 4,
+                          "includedFrom": {
+                            "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                          }
+                        },
+                        "end": {
+                          "offset": 305,
+                          "col": 3,
+                          "tokLen": 4,
+                          "includedFrom": {
+                            "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                          }
+                        }
+                      },
+                      "type": {
+                        "qualType": "char *"
+                      },
+                      "valueCategory": "prvalue",
+                      "castKind": "ArrayToPointerDecay",
+                      "inner": [
+                        {
+                          "id": "0x2b9a12133a8",
+                          "kind": "DeclRefExpr",
+                          "range": {
+                            "begin": {
+                              "offset": 305,
+                              "col": 3,
+                              "tokLen": 4,
+                              "includedFrom": {
+                                "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                              }
+                            },
+                            "end": {
+                              "offset": 305,
+                              "col": 3,
+                              "tokLen": 4,
+                              "includedFrom": {
+                                "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                              }
+                            }
+                          },
+                          "type": {
+                            "qualType": "char[8]"
+                          },
+                          "valueCategory": "lvalue",
+                          "referencedDecl": {
+                            "id": "0x2b9a1213240",
+                            "kind": "VarDecl",
+                            "name": "data",
+                            "type": {
+                              "qualType": "char[8]"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "0x2b9a12133c8",
+                      "kind": "IntegerLiteral",
+                      "range": {
+                        "begin": {
+                          "offset": 310,
+                          "col": 8,
+                          "tokLen": 1,
+                          "includedFrom": {
+                            "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                          }
+                        },
+                        "end": {
+                          "offset": 310,
+                          "col": 8,
+                          "tokLen": 1,
+                          "includedFrom": {
+                            "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                          }
+                        }
+                      },
+                      "type": {
+                        "qualType": "int"
+                      },
+                      "valueCategory": "prvalue",
+                      "value": "1"
+                    }
+                  ]
+                },
+                {
+                  "id": "0x2b9a1213440",
+                  "kind": "ImplicitCastExpr",
+                  "range": {
+                    "begin": {
+                      "offset": 313,
+                      "col": 11,
+                      "tokLen": 1,
+                      "includedFrom": {
+                        "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                      }
+                    },
+                    "end": {
+                      "offset": 313,
+                      "col": 11,
+                      "tokLen": 1,
+                      "includedFrom": {
+                        "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                      }
+                    }
+                  },
+                  "type": {
+                    "qualType": "char"
+                  },
+                  "valueCategory": "prvalue",
+                  "castKind": "IntegralCast",
+                  "inner": [
+                    {
+                      "id": "0x2b9a1213420",
+                      "kind": "IntegerLiteral",
+                      "range": {
+                        "begin": {
+                          "offset": 313,
+                          "col": 11,
+                          "tokLen": 1,
+                          "includedFrom": {
+                            "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                          }
+                        },
+                        "end": {
+                          "offset": 313,
+                          "col": 11,
+                          "tokLen": 1,
+                          "includedFrom": {
+                            "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                          }
+                        }
+                      },
+                      "type": {
+                        "qualType": "int"
+                      },
+                      "valueCategory": "prvalue",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "0x2b9a1213528",
+              "kind": "BinaryOperator",
+              "range": {
+                "begin": {
+                  "offset": 318,
+                  "line": 12,
+                  "presumedLine": 11,
+                  "col": 3,
+                  "tokLen": 4,
+                  "includedFrom": {
+                    "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                  }
+                },
+                "end": {
+                  "offset": 338,
+                  "col": 23,
+                  "tokLen": 1,
+                  "includedFrom": {
+                    "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                  }
+                }
+              },
+              "type": {
+                "qualType": "char"
+              },
+              "valueCategory": "prvalue",
+              "opcode": "=",
+              "inner": [
+                {
+                  "id": "0x2b9a12134d0",
+                  "kind": "ArraySubscriptExpr",
+                  "range": {
+                    "begin": {
+                      "offset": 318,
+                      "col": 3,
+                      "tokLen": 4,
+                      "includedFrom": {
+                        "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                      }
+                    },
+                    "end": {
+                      "offset": 336,
+                      "col": 21,
+                      "tokLen": 1,
+                      "includedFrom": {
+                        "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                      }
+                    }
+                  },
+                  "type": {
+                    "qualType": "char"
+                  },
+                  "valueCategory": "lvalue",
+                  "inner": [
+                    {
+                      "id": "0x2b9a12134b8",
+                      "kind": "ImplicitCastExpr",
+                      "range": {
+                        "begin": {
+                          "offset": 318,
+                          "col": 3,
+                          "tokLen": 4,
+                          "includedFrom": {
+                            "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                          }
+                        },
+                        "end": {
+                          "offset": 318,
+                          "col": 3,
+                          "tokLen": 4,
+                          "includedFrom": {
+                            "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                          }
+                        }
+                      },
+                      "type": {
+                        "qualType": "char *"
+                      },
+                      "valueCategory": "prvalue",
+                      "castKind": "ArrayToPointerDecay",
+                      "inner": [
+                        {
+                          "id": "0x2b9a1213478",
+                          "kind": "DeclRefExpr",
+                          "range": {
+                            "begin": {
+                              "offset": 318,
+                              "col": 3,
+                              "tokLen": 4,
+                              "includedFrom": {
+                                "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                              }
+                            },
+                            "end": {
+                              "offset": 318,
+                              "col": 3,
+                              "tokLen": 4,
+                              "includedFrom": {
+                                "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                              }
+                            }
+                          },
+                          "type": {
+                            "qualType": "char[8]"
+                          },
+                          "valueCategory": "lvalue",
+                          "referencedDecl": {
+                            "id": "0x2b9a1213240",
+                            "kind": "VarDecl",
+                            "name": "data",
+                            "type": {
+                              "qualType": "char[8]"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "0x2b9a1213498",
+                      "kind": "IntegerLiteral",
+                      "range": {
+                        "begin": {
+                          "spellingLoc": {
+                            "offset": 70,
+                            "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-source-map-CIYHNB/header.h",
+                            "line": 3,
+                            "col": 23,
+                            "tokLen": 1,
+                            "includedFrom": {
+                              "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                            }
+                          },
+                          "expansionLoc": {
+                            "offset": 323,
+                            "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-compiler-OWa9QZ\\mapping.c",
+                            "line": 12,
+                            "presumedFile": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c",
+                            "presumedLine": 11,
+                            "col": 8,
+                            "tokLen": 13,
+                            "includedFrom": {
+                              "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                            }
+                          }
+                        },
+                        "end": {
+                          "spellingLoc": {
+                            "offset": 70,
+                            "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-source-map-CIYHNB/header.h",
+                            "line": 3,
+                            "col": 23,
+                            "tokLen": 1,
+                            "includedFrom": {
+                              "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                            }
+                          },
+                          "expansionLoc": {
+                            "offset": 323,
+                            "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-compiler-OWa9QZ\\mapping.c",
+                            "line": 12,
+                            "presumedFile": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c",
+                            "presumedLine": 11,
+                            "col": 8,
+                            "tokLen": 13,
+                            "includedFrom": {
+                              "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                            }
+                          }
+                        }
+                      },
+                      "type": {
+                        "qualType": "int"
+                      },
+                      "valueCategory": "prvalue",
+                      "value": "2"
+                    }
+                  ]
+                },
+                {
+                  "id": "0x2b9a1213510",
+                  "kind": "ImplicitCastExpr",
+                  "range": {
+                    "begin": {
+                      "offset": 338,
+                      "col": 23,
+                      "tokLen": 1,
+                      "includedFrom": {
+                        "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                      }
+                    },
+                    "end": {
+                      "offset": 338,
+                      "col": 23,
+                      "tokLen": 1,
+                      "includedFrom": {
+                        "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                      }
+                    }
+                  },
+                  "type": {
+                    "qualType": "char"
+                  },
+                  "valueCategory": "prvalue",
+                  "castKind": "IntegralCast",
+                  "inner": [
+                    {
+                      "id": "0x2b9a12134f0",
+                      "kind": "IntegerLiteral",
+                      "range": {
+                        "begin": {
+                          "offset": 338,
+                          "col": 23,
+                          "tokLen": 1,
+                          "includedFrom": {
+                            "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                          }
+                        },
+                        "end": {
+                          "offset": 338,
+                          "col": 23,
+                          "tokLen": 1,
+                          "includedFrom": {
+                            "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                          }
+                        }
+                      },
+                      "type": {
+                        "qualType": "int"
+                      },
+                      "valueCategory": "prvalue",
+                      "value": "9"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "macro_body",
+      "loc": {
+        "spellingLoc": {
+          "offset": 360,
+          "line": 14,
+          "presumedLine": 13,
+          "col": 18,
+          "tokLen": 10,
+          "includedFrom": {
+            "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+          }
+        },
+        "expansionLoc": {
+          "offset": 343,
+          "col": 1,
+          "tokLen": 16,
+          "includedFrom": {
+            "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+          },
+          "isMacroArgExpansion": true
+        }
+      },
+      "range": {
+        "begin": {
+          "spellingLoc": {
+            "offset": 233,
+            "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-source-map-CIYHNB/header.h",
+            "line": 7,
+            "col": 32,
+            "tokLen": 4,
+            "includedFrom": {
+              "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+            }
+          },
+          "expansionLoc": {
+            "offset": 343,
+            "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-compiler-OWa9QZ\\mapping.c",
+            "line": 14,
+            "presumedFile": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c",
+            "presumedLine": 13,
+            "col": 1,
+            "tokLen": 16,
+            "includedFrom": {
+              "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+            }
+          }
+        },
+        "end": {
+          "spellingLoc": {
+            "offset": 283,
+            "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-source-map-CIYHNB/header.h",
+            "line": 7,
+            "col": 82,
+            "tokLen": 1,
+            "includedFrom": {
+              "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+            }
+          },
+          "expansionLoc": {
+            "offset": 343,
+            "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-compiler-OWa9QZ\\mapping.c",
+            "line": 14,
+            "presumedFile": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c",
+            "presumedLine": 13,
+            "col": 1,
+            "tokLen": 16,
+            "includedFrom": {
+              "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+            }
+          }
+        }
+      },
+      "inner": [
+        {
+          "id": "0x2b9a12137a0",
+          "kind": "CompoundStmt",
+          "range": {
+            "begin": {
+              "spellingLoc": {
+                "offset": 249,
+                "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-source-map-CIYHNB/header.h",
+                "line": 7,
+                "col": 48,
+                "tokLen": 1,
+                "includedFrom": {
+                  "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                }
+              },
+              "expansionLoc": {
+                "offset": 343,
+                "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-compiler-OWa9QZ\\mapping.c",
+                "line": 14,
+                "presumedFile": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c",
+                "presumedLine": 13,
+                "col": 1,
+                "tokLen": 16,
+                "includedFrom": {
+                  "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                }
+              }
+            },
+            "end": {
+              "spellingLoc": {
+                "offset": 283,
+                "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-source-map-CIYHNB/header.h",
+                "line": 7,
+                "col": 82,
+                "tokLen": 1,
+                "includedFrom": {
+                  "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                }
+              },
+              "expansionLoc": {
+                "offset": 343,
+                "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-compiler-OWa9QZ\\mapping.c",
+                "line": 14,
+                "presumedFile": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c",
+                "presumedLine": 13,
+                "col": 1,
+                "tokLen": 16,
+                "includedFrom": {
+                  "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                }
+              }
+            }
+          },
+          "inner": [
+            {
+              "id": "0x2b9a1213750",
+              "kind": "DeclStmt",
+              "range": {
+                "begin": {
+                  "spellingLoc": {
+                    "offset": 251,
+                    "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-source-map-CIYHNB/header.h",
+                    "line": 7,
+                    "col": 50,
+                    "tokLen": 3,
+                    "includedFrom": {
+                      "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                    }
+                  },
+                  "expansionLoc": {
+                    "offset": 343,
+                    "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-compiler-OWa9QZ\\mapping.c",
+                    "line": 14,
+                    "presumedFile": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c",
+                    "presumedLine": 13,
+                    "col": 1,
+                    "tokLen": 16,
+                    "includedFrom": {
+                      "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                    }
+                  }
+                },
+                "end": {
+                  "spellingLoc": {
+                    "offset": 267,
+                    "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-source-map-CIYHNB/header.h",
+                    "line": 7,
+                    "col": 66,
+                    "tokLen": 1,
+                    "includedFrom": {
+                      "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                    }
+                  },
+                  "expansionLoc": {
+                    "offset": 343,
+                    "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-compiler-OWa9QZ\\mapping.c",
+                    "line": 14,
+                    "presumedFile": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c",
+                    "presumedLine": 13,
+                    "col": 1,
+                    "tokLen": 16,
+                    "includedFrom": {
+                      "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                    }
+                  }
+                }
+              },
+              "inner": [
+                {
+                  "id": "0x2b9a12136c8",
+                  "kind": "VarDecl",
+                  "loc": {
+                    "spellingLoc": {
+                      "offset": 255,
+                      "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-source-map-CIYHNB/header.h",
+                      "line": 7,
+                      "col": 54,
+                      "tokLen": 10,
+                      "includedFrom": {
+                        "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                      }
+                    },
+                    "expansionLoc": {
+                      "offset": 343,
+                      "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-compiler-OWa9QZ\\mapping.c",
+                      "line": 14,
+                      "presumedFile": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c",
+                      "presumedLine": 13,
+                      "col": 1,
+                      "tokLen": 16,
+                      "includedFrom": {
+                        "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                      }
+                    }
+                  },
+                  "range": {
+                    "begin": {
+                      "spellingLoc": {
+                        "offset": 251,
+                        "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-source-map-CIYHNB/header.h",
+                        "line": 7,
+                        "col": 50,
+                        "tokLen": 3,
+                        "includedFrom": {
+                          "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                        }
+                      },
+                      "expansionLoc": {
+                        "offset": 343,
+                        "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-compiler-OWa9QZ\\mapping.c",
+                        "line": 14,
+                        "presumedFile": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c",
+                        "presumedLine": 13,
+                        "col": 1,
+                        "tokLen": 16,
+                        "includedFrom": {
+                          "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                        }
+                      }
+                    },
+                    "end": {
+                      "spellingLoc": {
+                        "offset": 266,
+                        "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-source-map-CIYHNB/header.h",
+                        "line": 7,
+                        "col": 65,
+                        "tokLen": 1,
+                        "includedFrom": {
+                          "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                        }
+                      },
+                      "expansionLoc": {
+                        "offset": 343,
+                        "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-compiler-OWa9QZ\\mapping.c",
+                        "line": 14,
+                        "presumedFile": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c",
+                        "presumedLine": 13,
+                        "col": 1,
+                        "tokLen": 16,
+                        "includedFrom": {
+                          "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                        }
+                      }
+                    }
+                  },
+                  "isUsed": true,
+                  "name": "fabricated",
+                  "type": {
+                    "qualType": "int"
+                  },
+                  "init": "c",
+                  "inner": [
+                    {
+                      "id": "0x2b9a1213730",
+                      "kind": "IntegerLiteral",
+                      "range": {
+                        "begin": {
+                          "spellingLoc": {
+                            "offset": 266,
+                            "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-source-map-CIYHNB/header.h",
+                            "line": 7,
+                            "col": 65,
+                            "tokLen": 1,
+                            "includedFrom": {
+                              "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                            }
+                          },
+                          "expansionLoc": {
+                            "offset": 343,
+                            "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-compiler-OWa9QZ\\mapping.c",
+                            "line": 14,
+                            "presumedFile": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c",
+                            "presumedLine": 13,
+                            "col": 1,
+                            "tokLen": 16,
+                            "includedFrom": {
+                              "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                            }
+                          }
+                        },
+                        "end": {
+                          "spellingLoc": {
+                            "offset": 266,
+                            "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-source-map-CIYHNB/header.h",
+                            "line": 7,
+                            "col": 65,
+                            "tokLen": 1,
+                            "includedFrom": {
+                              "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                            }
+                          },
+                          "expansionLoc": {
+                            "offset": 343,
+                            "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-compiler-OWa9QZ\\mapping.c",
+                            "line": 14,
+                            "presumedFile": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c",
+                            "presumedLine": 13,
+                            "col": 1,
+                            "tokLen": 16,
+                            "includedFrom": {
+                              "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                            }
+                          }
+                        }
+                      },
+                      "type": {
+                        "qualType": "int"
+                      },
+                      "valueCategory": "prvalue",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "0x2b9a1213788",
+              "kind": "UnaryOperator",
+              "range": {
+                "begin": {
+                  "spellingLoc": {
+                    "offset": 269,
+                    "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-source-map-CIYHNB/header.h",
+                    "line": 7,
+                    "col": 68,
+                    "tokLen": 10,
+                    "includedFrom": {
+                      "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                    }
+                  },
+                  "expansionLoc": {
+                    "offset": 343,
+                    "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-compiler-OWa9QZ\\mapping.c",
+                    "line": 14,
+                    "presumedFile": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c",
+                    "presumedLine": 13,
+                    "col": 1,
+                    "tokLen": 16,
+                    "includedFrom": {
+                      "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                    }
+                  }
+                },
+                "end": {
+                  "spellingLoc": {
+                    "offset": 279,
+                    "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-source-map-CIYHNB/header.h",
+                    "line": 7,
+                    "col": 78,
+                    "tokLen": 2,
+                    "includedFrom": {
+                      "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                    }
+                  },
+                  "expansionLoc": {
+                    "offset": 343,
+                    "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-compiler-OWa9QZ\\mapping.c",
+                    "line": 14,
+                    "presumedFile": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c",
+                    "presumedLine": 13,
+                    "col": 1,
+                    "tokLen": 16,
+                    "includedFrom": {
+                      "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                    }
+                  }
+                }
+              },
+              "type": {
+                "qualType": "int"
+              },
+              "valueCategory": "prvalue",
+              "isPostfix": true,
+              "opcode": "++",
+              "inner": [
+                {
+                  "id": "0x2b9a1213768",
+                  "kind": "DeclRefExpr",
+                  "range": {
+                    "begin": {
+                      "spellingLoc": {
+                        "offset": 269,
+                        "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-source-map-CIYHNB/header.h",
+                        "line": 7,
+                        "col": 68,
+                        "tokLen": 10,
+                        "includedFrom": {
+                          "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                        }
+                      },
+                      "expansionLoc": {
+                        "offset": 343,
+                        "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-compiler-OWa9QZ\\mapping.c",
+                        "line": 14,
+                        "presumedFile": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c",
+                        "presumedLine": 13,
+                        "col": 1,
+                        "tokLen": 16,
+                        "includedFrom": {
+                          "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                        }
+                      }
+                    },
+                    "end": {
+                      "spellingLoc": {
+                        "offset": 269,
+                        "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-source-map-CIYHNB/header.h",
+                        "line": 7,
+                        "col": 68,
+                        "tokLen": 10,
+                        "includedFrom": {
+                          "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                        }
+                      },
+                      "expansionLoc": {
+                        "offset": 343,
+                        "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-compiler-OWa9QZ\\mapping.c",
+                        "line": 14,
+                        "presumedFile": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c",
+                        "presumedLine": 13,
+                        "col": 1,
+                        "tokLen": 16,
+                        "includedFrom": {
+                          "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                        }
+                      }
+                    }
+                  },
+                  "type": {
+                    "qualType": "int"
+                  },
+                  "valueCategory": "lvalue",
+                  "referencedDecl": {
+                    "id": "0x2b9a12136c8",
+                    "kind": "VarDecl",
+                    "name": "fabricated",
+                    "type": {
+                      "qualType": "int"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "plain_after_macro",
+      "loc": {
+        "offset": 377,
+        "line": 15,
+        "presumedLine": 14,
+        "col": 6,
+        "tokLen": 17,
+        "includedFrom": {
+          "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+        }
+      },
+      "range": {
+        "begin": {
+          "offset": 372,
+          "col": 1,
+          "tokLen": 4,
+          "includedFrom": {
+            "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+          }
+        },
+        "end": {
+          "offset": 447,
+          "line": 19,
+          "presumedLine": 18,
+          "col": 1,
+          "tokLen": 1,
+          "includedFrom": {
+            "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+          }
+        }
+      },
+      "inner": [
+        {
+          "id": "0x2b9a1213ae0",
+          "kind": "CompoundStmt",
+          "range": {
+            "begin": {
+              "offset": 401,
+              "line": 15,
+              "presumedLine": 14,
+              "col": 30,
+              "tokLen": 1,
+              "includedFrom": {
+                "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+              }
+            },
+            "end": {
+              "offset": 447,
+              "line": 19,
+              "presumedLine": 18,
+              "col": 1,
+              "tokLen": 1,
+              "includedFrom": {
+                "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+              }
+            }
+          },
+          "inner": [
+            {
+              "id": "0x2b9a12139a0",
+              "kind": "DeclStmt",
+              "range": {
+                "begin": {
+                  "offset": 167,
+                  "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-source-map-CIYHNB/fragment.h",
+                  "line": 2,
+                  "col": 3,
+                  "tokLen": 3,
+                  "includedFrom": {
+                    "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                  }
+                },
+                "end": {
+                  "offset": 180,
+                  "col": 16,
+                  "tokLen": 1,
+                  "includedFrom": {
+                    "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                  }
+                }
+              },
+              "inner": [
+                {
+                  "id": "0x2b9a1213918",
+                  "kind": "VarDecl",
+                  "loc": {
+                    "offset": 171,
+                    "col": 7,
+                    "tokLen": 7,
+                    "includedFrom": {
+                      "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                    }
+                  },
+                  "range": {
+                    "begin": {
+                      "offset": 167,
+                      "col": 3,
+                      "tokLen": 3,
+                      "includedFrom": {
+                        "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                      }
+                    },
+                    "end": {
+                      "offset": 179,
+                      "col": 15,
+                      "tokLen": 1,
+                      "includedFrom": {
+                        "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                      }
+                    }
+                  },
+                  "isUsed": true,
+                  "name": "foreign",
+                  "type": {
+                    "qualType": "int"
+                  },
+                  "init": "c",
+                  "inner": [
+                    {
+                      "id": "0x2b9a1213980",
+                      "kind": "IntegerLiteral",
+                      "range": {
+                        "begin": {
+                          "offset": 179,
+                          "col": 15,
+                          "tokLen": 1,
+                          "includedFrom": {
+                            "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                          }
+                        },
+                        "end": {
+                          "offset": 179,
+                          "col": 15,
+                          "tokLen": 1,
+                          "includedFrom": {
+                            "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                          }
+                        }
+                      },
+                      "type": {
+                        "qualType": "int"
+                      },
+                      "valueCategory": "prvalue",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "0x2b9a12139d8",
+              "kind": "UnaryOperator",
+              "range": {
+                "begin": {
+                  "offset": 184,
+                  "line": 3,
+                  "col": 3,
+                  "tokLen": 7,
+                  "includedFrom": {
+                    "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                  }
+                },
+                "end": {
+                  "offset": 191,
+                  "col": 10,
+                  "tokLen": 2,
+                  "includedFrom": {
+                    "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                  }
+                }
+              },
+              "type": {
+                "qualType": "int"
+              },
+              "valueCategory": "prvalue",
+              "isPostfix": true,
+              "opcode": "++",
+              "inner": [
+                {
+                  "id": "0x2b9a12139b8",
+                  "kind": "DeclRefExpr",
+                  "range": {
+                    "begin": {
+                      "offset": 184,
+                      "col": 3,
+                      "tokLen": 7,
+                      "includedFrom": {
+                        "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                      }
+                    },
+                    "end": {
+                      "offset": 184,
+                      "col": 3,
+                      "tokLen": 7,
+                      "includedFrom": {
+                        "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                      }
+                    }
+                  },
+                  "type": {
+                    "qualType": "int"
+                  },
+                  "valueCategory": "lvalue",
+                  "referencedDecl": {
+                    "id": "0x2b9a1213918",
+                    "kind": "VarDecl",
+                    "name": "foreign",
+                    "type": {
+                      "qualType": "int"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "0x2b9a1213a90",
+              "kind": "DeclStmt",
+              "range": {
+                "begin": {
+                  "offset": 427,
+                  "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-compiler-OWa9QZ\\mapping.c",
+                  "line": 17,
+                  "presumedFile": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c",
+                  "presumedLine": 16,
+                  "col": 3,
+                  "tokLen": 3,
+                  "includedFrom": {
+                    "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                  }
+                },
+                "end": {
+                  "offset": 436,
+                  "col": 12,
+                  "tokLen": 1,
+                  "includedFrom": {
+                    "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                  }
+                }
+              },
+              "inner": [
+                {
+                  "id": "0x2b9a1213a08",
+                  "kind": "VarDecl",
+                  "loc": {
+                    "offset": 431,
+                    "col": 7,
+                    "tokLen": 3,
+                    "includedFrom": {
+                      "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                    }
+                  },
+                  "range": {
+                    "begin": {
+                      "offset": 427,
+                      "col": 3,
+                      "tokLen": 3,
+                      "includedFrom": {
+                        "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                      }
+                    },
+                    "end": {
+                      "offset": 435,
+                      "col": 11,
+                      "tokLen": 1,
+                      "includedFrom": {
+                        "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                      }
+                    }
+                  },
+                  "isUsed": true,
+                  "name": "own",
+                  "type": {
+                    "qualType": "int"
+                  },
+                  "init": "c",
+                  "inner": [
+                    {
+                      "id": "0x2b9a1213a70",
+                      "kind": "IntegerLiteral",
+                      "range": {
+                        "begin": {
+                          "offset": 435,
+                          "col": 11,
+                          "tokLen": 1,
+                          "includedFrom": {
+                            "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                          }
+                        },
+                        "end": {
+                          "offset": 435,
+                          "col": 11,
+                          "tokLen": 1,
+                          "includedFrom": {
+                            "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                          }
+                        }
+                      },
+                      "type": {
+                        "qualType": "int"
+                      },
+                      "valueCategory": "prvalue",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "0x2b9a1213ac8",
+              "kind": "UnaryOperator",
+              "range": {
+                "begin": {
+                  "offset": 440,
+                  "line": 18,
+                  "presumedLine": 17,
+                  "col": 3,
+                  "tokLen": 3,
+                  "includedFrom": {
+                    "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                  }
+                },
+                "end": {
+                  "offset": 443,
+                  "col": 6,
+                  "tokLen": 2,
+                  "includedFrom": {
+                    "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                  }
+                }
+              },
+              "type": {
+                "qualType": "int"
+              },
+              "valueCategory": "prvalue",
+              "isPostfix": true,
+              "opcode": "++",
+              "inner": [
+                {
+                  "id": "0x2b9a1213aa8",
+                  "kind": "DeclRefExpr",
+                  "range": {
+                    "begin": {
+                      "offset": 440,
+                      "col": 3,
+                      "tokLen": 3,
+                      "includedFrom": {
+                        "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                      }
+                    },
+                    "end": {
+                      "offset": 440,
+                      "col": 3,
+                      "tokLen": 3,
+                      "includedFrom": {
+                        "file": "C:/Users/sfaiq/AppData/Local/Temp/vd-source-map-CIYHNB/mapping.c"
+                      }
+                    }
+                  },
+                  "type": {
+                    "qualType": "int"
+                  },
+                  "valueCategory": "lvalue",
+                  "referencedDecl": {
+                    "id": "0x2b9a1213a08",
+                    "kind": "VarDecl",
+                    "name": "own",
+                    "type": {
+                      "qualType": "int"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "mapped": [],
+  "skipped": 0
+}

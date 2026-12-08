@@ -1,0 +1,27 @@
+
+extent classification
+  ok   a counted write with a literal that fits can never fault
+  ok   a counted write with a literal that exceeds is arithmetic, not execution
+  ok   a counted write with a runtime extent is input-driven
+  ok   nested sizeof does not truncate the argument scan
+  ok   strcpy and strcat are input-driven
+  ok   snprintf carries its own bound
+  ok   strncpy is self-capped even though it looks like strcpy
+  ok   a pointer increment is an increment
+
+eligibility
+  ok   a real declared capacity with an input-driven extent is eligible
+  ok   a caller-supplied capacity is real too
+  ok   NO capacity means any overflow would be one the harness invented
+  ok   a capacity from an unrecognised source is not a fact of the code
+  ok   a constant that fits is declined, not run
+  ok   a self-capped write is declined
+  ok   an increment is admitted, because silence costs only a compile
+
+local destination rewrite
+  ok   a single declaration becomes a guarded allocation
+  ok   sibling declarators on the same line are preserved
+  ok   a missing declaration returns undefined rather than a wrong buffer
+  ok   the rewrite reaches the generated harness
+
+all witness eligibility tests passed (19 checks)

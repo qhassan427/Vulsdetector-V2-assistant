@@ -1,0 +1,94 @@
+{
+  "check": 7,
+  "finding": {
+    "file": "d:\\FYP\\task-evidence\\recall-coverage-v3\\ui-new-acceptance-sol-2026-10-06\\repair-workspace\\main.cpp",
+    "engine": "codeql",
+    "ruleId": "cpp/use-after-free"
+  },
+  "verification": {
+    "status": "passed",
+    "warnings": [],
+    "verifiedInputs": {
+      "originalSourceSha256": "f3ed968a87eb5bf56d354c2d49b35711762baeebc6cec1f3bb11e7064c500ccf",
+      "patchSha256": "985b54054245c4f1269a45f9fe16175c60dfc87826abfca5e158750557ce7dbf",
+      "rulesSha256": "b35d32b75c851dfa12946aeac7fb00824c1fe0eafc9f20813d920d2f08d6b2be",
+      "configurationSha256": "f9fe4b7fd4954d7f9a21ac30eaec01c418e9557843f3c59152bb1b6472bf1749",
+      "compilerCommand": "clang++",
+      "languageStandard": "c++17",
+      "toolVersions": {
+        "compiler": "clang version 22.1.8 (https://github.com/msys2/MINGW-packages 6e4e79c2f86eeb534e324e583f2057dc9fd5ecab)"
+      },
+      "configuredTestCommandSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "witnessCommandSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceReceipt": {
+        "id": "a2e27a05-e874-43c0-82f9-f1237162cfc4",
+        "sourceUri": "d:\\FYP\\task-evidence\\recall-coverage-v3\\ui-new-acceptance-sol-2026-10-06\\repair-workspace\\main.cpp",
+        "sourceSha256": "4a1644b83940ef445ec56544ab6ca58f27b045130c15ae79ca0254b84519c04a",
+        "configurationId": "default",
+        "rulesSha256": "b91a254b1308bd3b5bd1c5b79e88ffebfe28d5f9bded91ec3913bfc34ff214d8",
+        "toolIdentity": "verification-unrecorded",
+        "dependencyState": "unknown",
+        "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "profileSha256": "ebbf693fceb141671c8e190c5af1a61db1760c7bfee78d7548fd6061e2034528",
+        "analysisVersion": "snapshot-v1"
+      },
+      "patchedReceipt": {
+        "id": "2dc336fc-e32e-4241-93dc-b7559aeca693",
+        "sourceUri": "d:\\FYP\\task-evidence\\recall-coverage-v3\\ui-new-acceptance-sol-2026-10-06\\repair-workspace\\main.cpp",
+        "sourceSha256": "acb646c4b2f7f4df90b4b1b0ef59f46ea7b26cd4f687be2650afe547d08e39e2",
+        "configurationId": "default",
+        "rulesSha256": "b91a254b1308bd3b5bd1c5b79e88ffebfe28d5f9bded91ec3913bfc34ff214d8",
+        "toolIdentity": "verification-unrecorded",
+        "dependencyState": "unknown",
+        "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "profileSha256": "ebbf693fceb141671c8e190c5af1a61db1760c7bfee78d7548fd6061e2034528",
+        "analysisVersion": "snapshot-v1"
+      },
+      "dependencyHashes": []
+    },
+    "syntaxStatus": "passed",
+    "syntaxMessage": "clang++ -fsyntax-only passed for the complete patched translation unit.",
+    "scannerStatus": "passed",
+    "scannerMessage": "Fresh CMake builds and CodeQL analyses reproduced then removed the originating alert; no unmatched findings were introduced across the selected query suite.",
+    "regressionStatus": "passed",
+    "regressionMessage": "Fresh CMake builds and CodeQL analyses reproduced then removed the originating alert; no unmatched findings were introduced across the selected query suite.",
+    "configuredTestStatus": "not-configured",
+    "configuredTestMessage": "No project-specific repair test command is configured.",
+    "witnessStatus": "not-configured",
+    "witnessMessage": "No project-specific repair witness command is configured.",
+    "propertyStatus": "passed",
+    "propertyMessage": "The exact reported sink was removed and the originating rule no longer reports the replacement region.",
+    "propertyDischarge": "origin-rule-discharged",
+    "originalEvidenceSha256": "e12edeb524a7f5958696b710a88f2c0c4882b5f7b80a8ebf4bc1339f985e5928",
+    "patchedEvidenceSha256": "74691e9f26d4a9eb507c69479fdec4632cdeeb6dbb5a55b0e70df75150a87ba6",
+    "codeqlRepair": {
+      "workspaceRoot": "d:\\FYP\\task-evidence\\recall-coverage-v3\\ui-new-acceptance-sol-2026-10-06\\repair-workspace",
+      "projectSha256": "6b666d8330be08e538063e68cd0ac4458daf0aa93c4fb79589ed036b7072bd00",
+      "sourceSha256": "4a1644b83940ef445ec56544ab6ca58f27b045130c15ae79ca0254b84519c04a",
+      "patchedSourceSha256": "acb646c4b2f7f4df90b4b1b0ef59f46ea7b26cd4f687be2650afe547d08e39e2",
+      "queryRoots": [
+        "D:\\FYP\\codeql\\qlpacks\\codeql\\cpp-queries\\1.6.4",
+        "D:\\FYP\\codeql\\qlpacks\\codeql\\cpp-queries\\1.6.4\\.codeql\\libraries\\codeql\\controlflow\\2.0.35",
+        "D:\\FYP\\codeql\\qlpacks\\codeql\\cpp-queries\\1.6.4\\.codeql\\libraries\\codeql\\cpp-all\\10.2.0",
+        "D:\\FYP\\codeql\\qlpacks\\codeql\\cpp-queries\\1.6.4\\.codeql\\libraries\\codeql\\dataflow\\2.1.7",
+        "D:\\FYP\\codeql\\qlpacks\\codeql\\cpp-queries\\1.6.4\\.codeql\\libraries\\codeql\\mad\\1.0.51",
+        "D:\\FYP\\codeql\\qlpacks\\codeql\\cpp-queries\\1.6.4\\.codeql\\libraries\\codeql\\quantum\\0.0.29",
+        "D:\\FYP\\codeql\\qlpacks\\codeql\\cpp-queries\\1.6.4\\.codeql\\libraries\\codeql\\rangeanalysis\\1.0.51",
+        "D:\\FYP\\codeql\\qlpacks\\codeql\\cpp-queries\\1.6.4\\.codeql\\libraries\\codeql\\ssa\\2.0.27",
+        "D:\\FYP\\codeql\\qlpacks\\codeql\\cpp-queries\\1.6.4\\.codeql\\libraries\\codeql\\suite-helpers\\1.0.51",
+        "D:\\FYP\\codeql\\qlpacks\\codeql\\cpp-queries\\1.6.4\\.codeql\\libraries\\codeql\\tutorial\\1.0.51",
+        "D:\\FYP\\codeql\\qlpacks\\codeql\\cpp-queries\\1.6.4\\.codeql\\libraries\\codeql\\typeflow\\1.0.51",
+        "D:\\FYP\\codeql\\qlpacks\\codeql\\cpp-queries\\1.6.4\\.codeql\\libraries\\codeql\\typetracking\\2.0.35",
+        "D:\\FYP\\codeql\\qlpacks\\codeql\\cpp-queries\\1.6.4\\.codeql\\libraries\\codeql\\util\\2.0.38",
+        "D:\\FYP\\codeql\\qlpacks\\codeql\\cpp-queries\\1.6.4\\.codeql\\libraries\\codeql\\xml\\1.0.51"
+      ],
+      "queriesSha256": "8a7cc50fc41eccef1be4bf1b124b4d0593301978fad298a74e5d65a0b22c562c",
+      "queries": [
+        "D:\\FYP\\codeql\\qlpacks\\codeql\\cpp-queries\\1.6.4\\Critical\\UseAfterFree.ql"
+      ],
+      "codeqlVersion": "2.25.6",
+      "baselineSarifSha256": "29c98b0cfb18dd02cbcd81a1dea8bf84bf9281ae54c11783f179a55a9fe4a0e3",
+      "patchedSarifSha256": "0cd3e1f369c4f5b0f8f9d245944365fb07ffafd8d3f58728471b5d8a16af4c38"
+    }
+  }
+}

@@ -1,0 +1,1052 @@
+commit 4bf74cf04db45dd0c67c4b1e45843ebe06691065
+Author:     Sebastian Pipping <sebastian@pipping.org>
+AuthorDate: Wed May 20 20:38:30 2026 +0200
+Commit:     Sebastian Pipping <sebastian@pipping.org>
+CommitDate: Wed May 20 20:40:19 2026 +0200
+
+    Protect `ComposeQueryEngine` from integer overflow
+
+diff --git a/src/UriQuery.c b/src/UriQuery.c
+index de3a040..ffc07c2 100644
+--- a/src/UriQuery.c
++++ b/src/UriQuery.c
+@@ -213,8 +213,18 @@ int URI_FUNC(ComposeQueryEngine)(URI_CHAR * dest, const URI_TYPE(QueryList) * qu
+         valueRequiredChars = worstCase * (int)valueLen;
+ 
+         if (dest == NULL) {
+-            (*charsRequired) += ampersandLen + keyRequiredChars
+-                                + ((value == NULL) ? 0 : 1 + valueRequiredChars);
++            const int equalSignLen = (value == NULL) ? 0 : 1;
++
++            // Detect and avoid integer overflow
++            if (ampersandLen > INT_MAX - keyRequiredChars
++                || ampersandLen + keyRequiredChars > INT_MAX - equalSignLen
++                || ampersandLen + keyRequiredChars + equalSignLen
++                       > INT_MAX - valueRequiredChars) {
++                return URI_ERROR_OUTPUT_TOO_LARGE;
++            }
++
++            (*charsRequired) +=
++                ampersandLen + keyRequiredChars + equalSignLen + valueRequiredChars;
+ 
+             if (firstItem == URI_TRUE) {
+                 ampersandLen = 1;
+
+commit cd1e43defb957656bcbef0f06782d03542c60b65
+Author:     Sebastian Pipping <sebastian@pipping.org>
+AuthorDate: Wed May 20 14:03:32 2026 +0200
+Commit:     Sebastian Pipping <sebastian@pipping.org>
+CommitDate: Wed May 20 14:05:38 2026 +0200
+
+    Protect `ToStringEngine` from integer overflow
+
+diff --git a/src/UriRecompose.c b/src/UriRecompose.c
+index 055e048..cc794e2 100644
+--- a/src/UriRecompose.c
++++ b/src/UriRecompose.c
+@@ -165,6 +165,11 @@ static URI_INLINE int URI_FUNC(ToStringEngine)(URI_CHAR * dest, const URI_TYPE(U
+                             return URI_ERROR_TOSTRING_TOO_LONG;
+                         }
+                     } else {
++                        // Detect and avoid integer overflow
++                        if (1 > (size_t)INT_MAX - *charsRequired) {
++                            return URI_ERROR_TOSTRING_TOO_LONG;
++                        }
++
+                         (*charsRequired) += 1;
+                     }
+                     /* clang-format off */
+@@ -190,6 +195,11 @@ static URI_INLINE int URI_FUNC(ToStringEngine)(URI_CHAR * dest, const URI_TYPE(U
+                             return URI_ERROR_TOSTRING_TOO_LONG;
+                         }
+                     } else {
++                        // Detect and avoid integer overflow
++                        if (2 > (size_t)INT_MAX - *charsRequired) {
++                            return URI_ERROR_TOSTRING_TOO_LONG;
++                        }
++
+                         (*charsRequired) += 2;
+                     }
+                     /* clang-format off */
+@@ -290,7 +300,15 @@ static URI_INLINE int URI_FUNC(ToStringEngine)(URI_CHAR * dest, const URI_TYPE(U
+                                     }
+                                 }
+                             } else {
+-                                (*charsRequired) += charsToWrite + ((i == 3) ? 0 : 1);
++                                const int extra = (i == 3) ? 0 : 1;
++
++                                // Detect and avoid integer overflow
++                                if (charsToWrite > INT_MAX - extra
++                                    || charsToWrite + extra > INT_MAX - *charsRequired) {
++                                    return URI_ERROR_TOSTRING_TOO_LONG;
++                                }
++
++                                (*charsRequired) += charsToWrite + extra;
+                             }
+                         }
+                     } else if (uri->hostData.ip6 != NULL) {
+@@ -308,6 +326,11 @@ static URI_INLINE int URI_FUNC(ToStringEngine)(URI_CHAR * dest, const URI_TYPE(U
+                                 return URI_ERROR_TOSTRING_TOO_LONG;
+                             }
+                         } else {
++                            // Detect and avoid integer overflow
++                            if (1 > (size_t)INT_MAX - *charsRequired) {
++                                return URI_ERROR_TOSTRING_TOO_LONG;
++                            }
++
+                             (*charsRequired) += 1;
+                         }
+ 
+@@ -331,6 +354,11 @@ static URI_INLINE int URI_FUNC(ToStringEngine)(URI_CHAR * dest, const URI_TYPE(U
+                                     return URI_ERROR_TOSTRING_TOO_LONG;
+                                 }
+                             } else {
++                                // Detect and avoid integer overflow
++                                if (2 > (size_t)INT_MAX - *charsRequired) {
++                                    return URI_ERROR_TOSTRING_TOO_LONG;
++                                }
++
+                                 (*charsRequired) += 2;
+                             }
+                             if (((i & 1) == 1) && (i < 15)) {
+@@ -347,6 +375,11 @@ static URI_INLINE int URI_FUNC(ToStringEngine)(URI_CHAR * dest, const URI_TYPE(U
+                                         return URI_ERROR_TOSTRING_TOO_LONG;
+                                     }
+                                 } else {
++                                    // Detect and avoid integer overflow
++                                    if (1 > (size_t)INT_MAX - *charsRequired) {
++                                        return URI_ERROR_TOSTRING_TOO_LONG;
++                                    }
++
+                                     (*charsRequired) += 1;
+                                 }
+                             }
+@@ -364,6 +397,11 @@ static URI_INLINE int URI_FUNC(ToStringEngine)(URI_CHAR * dest, const URI_TYPE(U
+                                 return URI_ERROR_TOSTRING_TOO_LONG;
+                             }
+                         } else {
++                            // Detect and avoid integer overflow
++                            if (1 > (size_t)INT_MAX - *charsRequired) {
++                                return URI_ERROR_TOSTRING_TOO_LONG;
++                            }
++
+                             (*charsRequired) += 1;
+                         }
+                     } else if (uri->hostData.ipFuture.first != NULL) {
+@@ -532,6 +570,11 @@ static URI_INLINE int URI_FUNC(ToStringEngine)(URI_CHAR * dest, const URI_TYPE(U
+                             return URI_ERROR_TOSTRING_TOO_LONG;
+                         }
+                     } else {
++                        // Detect and avoid integer overflow
++                        if (1 > (size_t)INT_MAX - *charsRequired) {
++                            return URI_ERROR_TOSTRING_TOO_LONG;
++                        }
++
+                         (*charsRequired) += 1;
+                     }
+                 }
+@@ -587,6 +630,11 @@ static URI_INLINE int URI_FUNC(ToStringEngine)(URI_CHAR * dest, const URI_TYPE(U
+                                     return URI_ERROR_TOSTRING_TOO_LONG;
+                                 }
+                             } else {
++                                // Detect and avoid integer overflow
++                                if (1 > (size_t)INT_MAX - *charsRequired) {
++                                    return URI_ERROR_TOSTRING_TOO_LONG;
++                                }
++
+                                 (*charsRequired) += 1;
+                             }
+                         }
+@@ -613,6 +661,11 @@ static URI_INLINE int URI_FUNC(ToStringEngine)(URI_CHAR * dest, const URI_TYPE(U
+                             return URI_ERROR_TOSTRING_TOO_LONG;
+                         }
+                     } else {
++                        // Detect and avoid integer overflow
++                        if (1 > (size_t)INT_MAX - *charsRequired) {
++                            return URI_ERROR_TOSTRING_TOO_LONG;
++                        }
++
+                         (*charsRequired) += 1;
+                     }
+                     /* clang-format off */
+@@ -672,6 +725,11 @@ static URI_INLINE int URI_FUNC(ToStringEngine)(URI_CHAR * dest, const URI_TYPE(U
+                             return URI_ERROR_TOSTRING_TOO_LONG;
+                         }
+                     } else {
++                        // Detect and avoid integer overflow
++                        if (1 > (size_t)INT_MAX - *charsRequired) {
++                            return URI_ERROR_TOSTRING_TOO_LONG;
++                        }
++
+                         (*charsRequired) += 1;
+                     }
+                     /* clang-format off */
+
+commit 763eefd0d4254f9df9774dd11a39876213cfb4c2
+Author:     Sebastian Pipping <sebastian@pipping.org>
+AuthorDate: Wed May 20 13:44:11 2026 +0200
+Commit:     Sebastian Pipping <sebastian@pipping.org>
+CommitDate: Wed May 20 13:44:11 2026 +0200
+
+    Protect `AppendQueryItem` from item count integer overflow
+
+diff --git a/src/UriQuery.c b/src/UriQuery.c
+index de3a040..111b40f 100644
+--- a/src/UriQuery.c
++++ b/src/UriQuery.c
+@@ -286,6 +286,12 @@ UriBool URI_FUNC(AppendQueryItem)(URI_TYPE(QueryList) * *prevNext, int * itemCou
+         return URI_TRUE;
+     }
+ 
++    // Detect integer overflow
++    // (since we will add 1 to it near the end of the function)
++    if (*itemCount == INT_MAX) {
++        return URI_FALSE; /* Raises malloc error */
++    }
++
+     /* Append new empty item */
+     *prevNext = memory->malloc(memory, 1 * sizeof(URI_TYPE(QueryList)));
+     if (*prevNext == NULL) {
+
+commit 760ade2947415dbb100053cf793c2f96fe257386
+Author:     Sebastian Pipping <sebastian@pipping.org>
+AuthorDate: Sun Apr 28 21:26:45 2024 +0200
+Commit:     Sebastian Pipping <sebastian@pipping.org>
+CommitDate: Sun Apr 28 21:41:24 2024 +0200
+
+    Protect against integer overflow in ComposeQueryEngine
+    
+    Requires string input that is longer than INT_MAX to exploit.
+
+diff --git a/src/UriQuery.c b/src/UriQuery.c
+index b2734bc..29c6f47 100644
+--- a/src/UriQuery.c
++++ b/src/UriQuery.c
+@@ -70,6 +70,7 @@
+ 
+ 
+ #include <limits.h>
++#include <stddef.h> /* size_t */
+ 
+ 
+ 
+@@ -218,16 +219,16 @@ int URI_FUNC(ComposeQueryEngine)(URI_CHAR * dest,
+ 		const URI_CHAR * const key = queryList->key;
+ 		const URI_CHAR * const value = queryList->value;
+ 		const int worstCase = (normalizeBreaks == URI_TRUE ? 6 : 3);
+-		const int keyLen = (key == NULL) ? 0 : (int)URI_STRLEN(key);
++		const size_t keyLen = (key == NULL) ? 0 : URI_STRLEN(key);
+ 		int keyRequiredChars;
+-		const int valueLen = (value == NULL) ? 0 : (int)URI_STRLEN(value);
++		const size_t valueLen = (value == NULL) ? 0 : URI_STRLEN(value);
+ 		int valueRequiredChars;
+ 
+-		if ((keyLen >= INT_MAX / worstCase) || (valueLen >= INT_MAX / worstCase)) {
++		if ((keyLen >= (size_t)INT_MAX / worstCase) || (valueLen >= (size_t)INT_MAX / worstCase)) {
+ 			return URI_ERROR_OUTPUT_TOO_LARGE;
+ 		}
+-		keyRequiredChars = worstCase * keyLen;
+-		valueRequiredChars = worstCase * valueLen;
++		keyRequiredChars = worstCase * (int)keyLen;
++		valueRequiredChars = worstCase * (int)valueLen;
+ 
+ 		if (dest == NULL) {
+ 			(*charsRequired) += ampersandLen + keyRequiredChars + ((value == NULL)
+
+commit bb6b9b3f25fbafeb12dac68574d9f677b09880e3
+Author:     Sebastian Pipping <sebastian@pipping.org>
+AuthorDate: Sun Apr 28 21:57:27 2024 +0200
+Commit:     Sebastian Pipping <sebastian@pipping.org>
+CommitDate: Sun Apr 28 22:38:27 2024 +0200
+
+    Protect against integer overflow in ComposeQueryMallocExMm
+    
+    Requires string input that is longer than INT_MAX / 6 - 1 to exploit.
+
+diff --git a/src/UriQuery.c b/src/UriQuery.c
+index b2734bc..4885ff0 100644
+--- a/src/UriQuery.c
++++ b/src/UriQuery.c
+@@ -177,10 +177,13 @@ int URI_FUNC(ComposeQueryMallocExMm)(URI_CHAR ** dest,
+ 	if (res != URI_SUCCESS) {
+ 		return res;
+ 	}
++	if (charsRequired == INT_MAX) {
++	    return URI_ERROR_MALLOC;
++	}
+ 	charsRequired++;
+ 
+ 	/* Allocate space */
+-	queryString = memory->malloc(memory, charsRequired * sizeof(URI_CHAR));
++	queryString = memory->calloc(memory, charsRequired, sizeof(URI_CHAR));
+ 	if (queryString == NULL) {
+ 		return URI_ERROR_MALLOC;
+ 	}
+
+commit f76275d4a91b28d687250525d3a0c5509bbd666f
+Author:     Sebastian Pipping <sebastian@pipping.org>
+AuthorDate: Sun Sep 23 21:30:39 2018 +0200
+Commit:     Sebastian Pipping <sebastian@pipping.org>
+CommitDate: Sun Sep 23 21:30:39 2018 +0200
+
+    UriQuery.c: Catch integer overflow in ComposeQuery and ...Ex
+
+diff --git a/ChangeLog b/ChangeLog
+index 7c32d86..fae1ede 100644
+--- a/ChangeLog
++++ b/ChangeLog
+@@ -4,6 +4,8 @@
+       Thanks to Google Autofuzz team for the report!
+   * Fixed: Fix off-by-one in uriComposeQueryCharsRequired* and ...Ex*
+       Reported space requirements were 1 byte bigger than necessary
++  * Fixed: Detect integer overflow in uriComposeQuery* and uriComposeQueryEx*
++      Thanks to Google Autofuzz team for the report!
+   * TODO BUMP SONAME
+ 
+ 2018-08-18 -- 0.8.6
+diff --git a/src/UriQuery.c b/src/UriQuery.c
+index 45acf5a..9165ec8 100644
+--- a/src/UriQuery.c
++++ b/src/UriQuery.c
+@@ -68,6 +68,10 @@
+ 
+ 
+ 
++#include <limits.h>
++
++
++
+ static int URI_FUNC(ComposeQueryEngine)(URI_CHAR * dest,
+ 		const URI_TYPE(QueryList) * queryList,
+ 		int maxChars, int * charsWritten, int * charsRequired,
+@@ -201,9 +205,15 @@ int URI_FUNC(ComposeQueryEngine)(URI_CHAR * dest,
+ 		const URI_CHAR * const value = queryList->value;
+ 		const int worstCase = (normalizeBreaks == URI_TRUE ? 6 : 3);
+ 		const int keyLen = (key == NULL) ? 0 : (int)URI_STRLEN(key);
+-		const int keyRequiredChars = worstCase * keyLen;
++		int keyRequiredChars;
+ 		const int valueLen = (value == NULL) ? 0 : (int)URI_STRLEN(value);
+-		const int valueRequiredChars = worstCase * valueLen;
++		int valueRequiredChars;
++
++		if ((keyLen >= INT_MAX / worstCase) || (valueLen >= INT_MAX / worstCase)) {
++			return URI_ERROR_OUTPUT_TOO_LARGE;
++		}
++		keyRequiredChars = worstCase * keyLen;
++		valueRequiredChars = worstCase * valueLen;
+ 
+ 		if (dest == NULL) {
+ 			(*charsRequired) += ampersandLen + keyRequiredChars + ((value == NULL)
+
+commit cef25028de5ff872c2e1f0a6c562eb3ea9ecbce4
+Author:     Sebastian Pipping <sebastian@pipping.org>
+AuthorDate: Sat Dec 8 18:44:11 2018 +0100
+Commit:     Sebastian Pipping <sebastian@pipping.org>
+CommitDate: Sat Dec 8 18:44:25 2018 +0100
+
+    Fix uriParse*Ex* out-of-bounds read
+
+diff --git a/ChangeLog b/ChangeLog
+index 8a3f49c..1ab4552 100644
+--- a/ChangeLog
++++ b/ChangeLog
+@@ -4,6 +4,12 @@ NOTE: uriparser is looking for help with a few things:
+ 
+ 201x-xx-xx -- x.x.x
+ 
++  * Fixed:
++      Out-of-bounds read in uriParse*Ex* for incomplete URIs with IPv6
++      addresses with embedded IPv4 address, e.g. "//[::44.1";
++      mitigated if passed parameter <afterLast> points to readable memory
++      containing a '\0' byte.
++      Thanks to Joergen Ibsen for the report!
+   * Fixed: uriToStringCharsRequired* reported 1 more byte than actually needed
+       for IPv4 address URIs (GitHub #41); Thanks to @gyh007 for the patch!
+   * Fixed: Compilation with MinGW
+diff --git a/src/UriParse.c b/src/UriParse.c
+index f4bdda9..33ac891 100644
+--- a/src/UriParse.c
++++ b/src/UriParse.c
+@@ -692,6 +692,11 @@ static const URI_CHAR * URI_FUNC(ParseIPv6address2)(
+ 					return NULL;
+ 				}
+ 				first++;
++
++				if (first >= afterLast) {
++					URI_FUNC(StopSyntax)(state, first, memory);
++					return NULL;
++				}
+ 			}
+ 		} else {
+ 			/* Eat while no dot in sight */
+diff --git a/test/test.cpp b/test/test.cpp
+index 2ffbc82..8eabee6 100644
+--- a/test/test.cpp
++++ b/test/test.cpp
+@@ -242,6 +242,19 @@ TEST(UriSuite, TestIpSixFail) {
+ 		URI_TEST_IP_SIX_FAIL("g:0:0:0:0:0:0");
+ }
+ 
++TEST(UriSuite, TestIpSixOverread) {
++		UriUriA uri;
++		const char * errorPos;
++
++		// NOTE: This string is designed to not have a terminator
++		char uriText[2 + 3 + 2 + 1 + 1];
++		strncpy(uriText, "//[::44.1", sizeof(uriText));
++
++		EXPECT_EQ(uriParseSingleUriExA(&uri, uriText,
++				uriText + sizeof(uriText), &errorPos), URI_ERROR_SYNTAX);
++		EXPECT_EQ(errorPos, uriText + sizeof(uriText));
++}
++
+ TEST(UriSuite, TestUri) {
+ 		UriParserStateA stateA;
+ 		UriParserStateW stateW;
+
+commit 864f5d4c127def386dd5cc926ad96934b297f04e
+Author:     Sebastian Pipping <sebastian@pipping.org>
+AuthorDate: Sun Sep 23 20:07:25 2018 +0200
+Commit:     Sebastian Pipping <sebastian@pipping.org>
+CommitDate: Sun Sep 23 20:54:50 2018 +0200
+
+    UriQuery.c: Fix out-of-bounds-write in ComposeQuery and ...Ex
+    
+    Reported by Google Autofuzz team
+
+diff --git a/src/UriQuery.c b/src/UriQuery.c
+index 5fd6b68..eb22157 100644
+--- a/src/UriQuery.c
++++ b/src/UriQuery.c
+@@ -223,6 +223,7 @@ int URI_FUNC(ComposeQueryEngine)(URI_CHAR * dest,
+ 
+ 			/* Copy key */
+ 			if (firstItem == URI_TRUE) {
++				ampersandLen = 1;
+ 				firstItem = URI_FALSE;
+ 			} else {
+ 				write[0] = _UT('&');
+diff --git a/test/test.cpp b/test/test.cpp
+index 41e3912..dbb8adb 100644
+--- a/test/test.cpp
++++ b/test/test.cpp
+@@ -104,6 +104,7 @@ public:
+ 		TEST_ADD(UriSuite::testQueryList)
+ 		TEST_ADD(UriSuite::testQueryListPair)
+ 		TEST_ADD(UriSuite::testQueryDissection_Bug3590761)
++		TEST_ADD(UriSuite::testQueryCompositionMathWrite_GoogleAutofuzz113244572)
+ 		TEST_ADD(UriSuite::testFreeCrash_Bug20080827)
+ 		TEST_ADD(UriSuite::testParseInvalid_Bug16)
+ 		TEST_ADD(UriSuite::testRangeComparison)
+@@ -1749,6 +1750,37 @@ Rule                                | Example | hostSet | absPath | emptySeg
+ 		uriFreeQueryListA(queryList);
+ 	}
+ 
++	void testQueryCompositionMathWrite_GoogleAutofuzz113244572() {
++		UriQueryListA second = { .key = "\x11", .value = NULL, .next = NULL };
++		UriQueryListA first = { .key = "\x01", .value = "\x02", .next = &second };
++
++		const UriBool spaceToPlus = URI_TRUE;
++		const UriBool normalizeBreaks = URI_FALSE;  /* for factor 3 but 6 */
++
++		const int charsRequired = (3 + 1 + 3) + 1 + (3);
++
++		{
++			// Minimum space to hold everything fine
++			const char * const expected = "%01=%02" "&" "%11";
++			char dest[charsRequired + 1];
++			int charsWritten;
++			TEST_ASSERT(uriComposeQueryExA(dest, &first, sizeof(dest),
++					&charsWritten, spaceToPlus, normalizeBreaks)
++				== URI_SUCCESS);
++			TEST_ASSERT(! strcmp(dest, expected));
++			TEST_ASSERT(charsWritten == strlen(expected) + 1);
++		}
++
++		{
++			// Previous math failed to take ampersand into account
++			char dest[charsRequired + 1 - 1];
++			int charsWritten;
++			TEST_ASSERT(uriComposeQueryExA(dest, &first, sizeof(dest),
++					&charsWritten, spaceToPlus, normalizeBreaks)
++				== URI_ERROR_OUTPUT_TOO_LARGE);
++		}
++	}
++
+ 	void testFreeCrash_Bug20080827() {
+ 		char const * const sourceUri = "abc";
+ 		char const * const baseUri = "http://www.example.org/";
+
+commit 07d5a0ccb462b754e245290c7404f127f2bab08a
+Author:     Sebastian Pipping <sebastian@pipping.org>
+AuthorDate: Sun Oct 4 23:27:36 2015 +0200
+Commit:     Sebastian Pipping <sebastian@pipping.org>
+CommitDate: Sun Oct 4 23:27:36 2015 +0200
+
+    Fix use-after-free in out-of-memory code of uriMakeOwner (bug #28)
+
+diff --git a/ChangeLog b/ChangeLog
+index 2aaf5a6..9af6a2d 100644
+--- a/ChangeLog
++++ b/ChangeLog
+@@ -3,6 +3,8 @@
+   * Fixed: uriCompareRange reported NULL pointer and range of
+       length zero as equal, by mistake.
+       Thanks to Robert Kausch and his Coverity report.
++  * Fixed: Use-after-free in out-of-memory code of uriMakeOwner.
++      Thanks to Chris Hills and his Klocwork-based report (bug #28)
+   * Soname: 1:19:0
+ 
+ 2015-04-27 -- 0.8.2
+diff --git a/THANKS b/THANKS
+index f676e48..04c8762 100644
+--- a/THANKS
++++ b/THANKS
+@@ -3,6 +3,7 @@ Adeodato Sim
+ Adrian Manrique
+ Arkadiusz Miskiewicz
+ Blair Sadewitz
++Chris Hills
+ Cristian Rodriguez
+ Daniel Chapiesky
+ Daniel Solano Gómez
+diff --git a/src/UriNormalize.c b/src/UriNormalize.c
+index dbbc23e..49db9ff 100644
+--- a/src/UriNormalize.c
++++ b/src/UriNormalize.c
+@@ -424,9 +424,11 @@ static URI_INLINE UriBool URI_FUNC(MakeOwner)(URI_TYPE(Uri) * uri,
+ 	if ((*doneMask & URI_NORMALIZE_PATH) == 0) {
+ 		while (walker != NULL) {
+ 			if (!URI_FUNC(MakeRangeOwner)(doneMask, 0, &(walker->text))) {
+-				/* Kill path to one before walker */
++				/* Free allocations done so far and kill path */
++
++				/* Kill path to one before walker (if any) */
+ 				URI_TYPE(PathSegment) * ranger = uri->pathHead;
+-				while (ranger->next != walker) {
++				while (ranger != walker) {
+ 					URI_TYPE(PathSegment) * const next = ranger->next;
+ 					if ((ranger->text.first != NULL)
+ 							&& (ranger->text.afterLast != NULL)
+
+commit 34dafc4bc1c13d43709d8f3700ffe807b5ee9bd2
+Author:     semvis123 <28219076+semvis123@users.noreply.github.com>
+AuthorDate: Mon Sep 7 17:30:12 2026 +0200
+Commit:     GitHub <noreply@github.com>
+CommitDate: Mon Sep 7 08:30:12 2026 -0700
+
+    Fix heap buffer overflow on encrypted entries with an undersized compressed size (#1046)
+
+diff --git a/mz_strm.c b/mz_strm.c
+index 1bacb2e..3bb0444 100644
+--- a/mz_strm.c
++++ b/mz_strm.c
+@@ -33,7 +33,7 @@ int32_t mz_stream_is_open(void *stream) {
+ 
+ int32_t mz_stream_read(void *stream, void *buf, int32_t size) {
+     mz_stream *strm = (mz_stream *)stream;
+-    if (!strm || !strm->vtbl || !strm->vtbl->read)
++    if (!strm || !strm->vtbl || !strm->vtbl->read || size < 0)
+         return MZ_PARAM_ERROR;
+     if (mz_stream_is_open(strm) != MZ_OK)
+         return MZ_STREAM_ERROR;
+diff --git a/mz_zip.c b/mz_zip.c
+index 4c7beb9..902d327 100644
+--- a/mz_zip.c
++++ b/mz_zip.c
+@@ -1855,7 +1855,10 @@ static int32_t mz_zip_entry_open_int(void *handle, uint8_t raw, int16_t compress
+                 if (mz_stream_get_prop_int64(zip->crypt_stream, MZ_STREAM_PROP_FOOTER_SIZE, &footer_size) == MZ_OK)
+                     max_total_in -= footer_size;
+ 
+-                mz_stream_set_prop_int64(zip->compress_stream, MZ_STREAM_PROP_TOTAL_IN_MAX, max_total_in);
++                if (max_total_in < 0)
++                    err = MZ_FORMAT_ERROR;
++                else
++                    mz_stream_set_prop_int64(zip->compress_stream, MZ_STREAM_PROP_TOTAL_IN_MAX, max_total_in);
+             }
+ 
+             switch (zip->file_info.compression_method) {
+@@ -1876,9 +1879,11 @@ static int32_t mz_zip_entry_open_int(void *handle, uint8_t raw, int16_t compress
+             }
+         }
+ 
+-        mz_stream_set_base(zip->compress_stream, zip->crypt_stream);
++        if (err == MZ_OK) {
++            mz_stream_set_base(zip->compress_stream, zip->crypt_stream);
+ 
+-        err = mz_stream_open(zip->compress_stream, NULL, zip->open_mode);
++            err = mz_stream_open(zip->compress_stream, NULL, zip->open_mode);
++        }
+     }
+ 
+     if (err == MZ_OK) {
+
+commit 4eee41620260606c0bf612b73150a744c6759cf4
+Author:     Nathan Moin Vaziri <nathan@nathanm.com>
+AuthorDate: Fri Sep 4 13:53:48 2026 -0700
+Commit:     Nathan Moin Vaziri <nathan@nathanm.com>
+CommitDate: Fri Sep 4 16:07:46 2026 -0700
+
+    Fix stack overflow in mz_zip_reader_entry_get_hash
+    
+    The digest read used the caller-supplied digest size rather than the
+    record size validated against MZ_HASH_MAX_SIZE. An entry carrying two
+    hash extra fields, one oversized to poison the stored digest size and
+    one small enough to pass validation, could copy up to 65535 bytes into
+    a 256-byte stack buffer. Copy only the validated record digest size.
+    
+    Closes #1023
+    
+    Assisted-By: Claude Opus 4.8 <noreply@anthropic.com>
+
+diff --git a/mz_zip_rw.c b/mz_zip_rw.c
+index baed730..2307dd5 100644
+--- a/mz_zip_rw.c
++++ b/mz_zip_rw.c
+@@ -538,8 +538,8 @@ int32_t mz_zip_reader_entry_get_hash(void *handle, uint16_t algorithm, uint8_t *
+             err = mz_stream_read_uint16(file_extra_stream, &cur_digest_size);
+         if ((err == MZ_OK) && (cur_algorithm == algorithm) && (cur_digest_size <= digest_size) &&
+             (cur_digest_size <= MZ_HASH_MAX_SIZE)) {
+-            /* Read hash digest */
+-            if (mz_stream_read(file_extra_stream, digest, digest_size) == cur_digest_size)
++            /* Read only this record's validated digest size, not the caller-supplied length */
++            if (mz_stream_read(file_extra_stream, digest, cur_digest_size) == cur_digest_size)
+                 return_err = MZ_OK;
+             break;
+         } else {
+
+commit 9963dd30c58f833e86cf71116f9a0dd92391b58d
+Author:     Nathan Moinvaziri <nathan@nathanm.com>
+AuthorDate: Tue Jan 27 09:27:44 2026 -0800
+Commit:     Nathan Moinvaziri <nathan@nathanm.com>
+CommitDate: Tue Jan 27 09:29:49 2026 -0800
+
+    Add buffer overflow check in mz_os_read_symlink function #944
+
+diff --git a/mz_os.c b/mz_os.c
+index 19a35ca..01d36dc 100644
+--- a/mz_os.c
++++ b/mz_os.c
+@@ -329,8 +329,10 @@ int32_t mz_dir_has_unsafe_symlink(const char *path, const char *base_path) {
+         /* Check if this existing path component is a symlink */
+         if (mz_os_is_symlink(check_path) != MZ_OK)
+             continue;
+-        if (mz_os_read_symlink(check_path, symlink_target, (int32_t)(path_len + 1)) != MZ_OK)
+-            continue;
++        if (mz_os_read_symlink(check_path, symlink_target, (int32_t)(path_len + 1)) != MZ_OK) {
++            err = MZ_EXIST_ERROR;
++            break;
++        }
+ 
+         /* Absolute symlink targets are not allowed */
+         if (mz_os_is_dir_separator(symlink_target[0])) {
+diff --git a/mz_os_posix.c b/mz_os_posix.c
+index d5d35c8..2f46961 100644
+--- a/mz_os_posix.c
++++ b/mz_os_posix.c
+@@ -342,6 +342,8 @@ int32_t mz_os_read_symlink(const char *path, char *target_path, int32_t max_targ
+     length = (size_t)readlink(path, target_path, max_target_path - 1);
+     if (length == (size_t)-1)
+         return MZ_EXIST_ERROR;
++    if (length >= (size_t)(max_target_path - 1))
++        return MZ_BUF_ERROR;
+ 
+     target_path[length] = 0;
+     return MZ_OK;
+
+commit 35785414916d0f11612015f94bc72595b40b2e4e
+Author:     Nathan Moinvaziri <nathan@nathanm.com>
+AuthorDate: Thu Apr 27 09:52:00 2023 -0700
+Commit:     Nathan Moinvaziri <nathan@nathanm.com>
+CommitDate: Thu Apr 27 11:45:57 2023 -0700
+
+    Use block sized IV length internally to prevent heap overflow in BCrypt.
+
+diff --git a/mz_crypt_winvista.c b/mz_crypt_winvista.c
+index 84c9d27..f65f025 100644
+--- a/mz_crypt_winvista.c
++++ b/mz_crypt_winvista.c
+@@ -99,8 +99,8 @@ int32_t mz_crypt_sha_begin(void *handle) {
+ 
+     status = BCryptOpenAlgorithmProvider(&sha->provider, alg_id, NULL, 0);
+     if (NT_SUCCESS(status)) {
+-        status = BCryptGetProperty(sha->provider, BCRYPT_OBJECT_LENGTH, (PUCHAR)&buffer_size, result_size, &result_size,
+-            0);
++        status = BCryptGetProperty(sha->provider, BCRYPT_OBJECT_LENGTH, (PUCHAR)&buffer_size, result_size, 
++            &result_size, 0);
+     }
+     if (NT_SUCCESS(status)) {
+         sha->buffer = malloc(buffer_size);
+@@ -352,10 +352,11 @@ static int32_t mz_crypt_aes_set_key(void *handle, const void *key, int32_t key_l
+     mz_crypt_aes_reset(handle);
+ 
+     if (iv) {
+-        aes->iv_length = iv_length;
+-        aes->iv = calloc(iv_length, sizeof(uint8_t));
++        aes->iv_length = MZ_AES_BLOCK_SIZE;
++        aes->iv = calloc(MZ_AES_BLOCK_SIZE, sizeof(uint8_t));
+         if (!aes->iv)
+             return MZ_MEM_ERROR;
++        memcpy(aes->iv, iv, iv_length);
+     }
+ 
+     status = BCryptOpenAlgorithmProvider(&aes->provider, BCRYPT_AES_ALGORITHM, NULL, 0);
+@@ -427,7 +428,7 @@ static int32_t mz_crypt_aes_set_key(void *handle, const void *key, int32_t key_l
+                 if (aes->iv_length > block_length)
+                     return MZ_CRYPT_ERROR;
+ 
+-                aes->nonce_length = aes->iv_length;
++                aes->nonce_length = iv_length;
+                 if (aes->nonce_length > MZ_AES_MAX_NONCE_SIZE)
+                     aes->nonce_length = MZ_AES_MAX_NONCE_SIZE;
+                 memcpy(aes->nonce, iv, aes->nonce_length);
+
+commit 4f46a3d79982d1120178619391189dc987e1c84d
+Author:     Peter Harris <pharris2@rocketsoftware.com>
+AuthorDate: Mon Jun 16 14:19:12 2025 -0400
+Commit:     Nathan Moinvaziri <nathan@nathanm.com>
+CommitDate: Mon Jun 16 15:08:16 2025 -0700
+
+    fix stack overrun in mz_os_utf8_string_create
+    
+    The string_encoding variable goes out of scope right after assignment to
+    from_encoding. Referencing from_encoding after this point is technically a
+    use-after-free error, which leads to arbitrary (undefined) behaviour.
+    
+    Move string_encoding up to function scope so it survives for as long as it
+    could be referenced.
+
+diff --git a/mz_os_posix.c b/mz_os_posix.c
+index 3422fbf..08b8299 100644
+--- a/mz_os_posix.c
++++ b/mz_os_posix.c
+@@ -46,6 +46,8 @@
+ #if defined(HAVE_ICONV)
+ char *mz_os_utf8_string_create(const char *string, int32_t encoding) {
+     iconv_t cd;
++    /// up to CP2147483647
++    char string_encoding[13];
+     const char *from_encoding = NULL;
+     size_t result = 0;
+     size_t string_length = 0;
+@@ -59,8 +61,6 @@ char *mz_os_utf8_string_create(const char *string, int32_t encoding) {
+     if (encoding == MZ_ENCODING_UTF8)
+         from_encoding = "UTF-8";
+     else {
+-        /// up to CP2147483647
+-        char string_encoding[13];
+         snprintf(string_encoding, sizeof(string_encoding), "CP%03" PRId32, encoding);
+         from_encoding = string_encoding;
+     }
+
+commit 8b863f56ade659933bc4bfd3a65e3a3a368c92ea
+Author:     Arseny Kapoulkine <arseny.kapoulkine@gmail.com>
+AuthorDate: Thu May 14 07:50:31 2026 -0700
+Commit:     GitHub <noreply@github.com>
+CommitDate: Thu May 14 07:50:31 2026 -0700
+
+    Guard against integer overflow when attempting to load large files (#712)
+    
+    This fixes two classes of possible integer overflows on 32-bit systems:
+    
+    - Loading a large stream/file could sometimes result in integer overflow
+      when computing the allocation size; the subsequent read/copy would
+      attempt to fill ~4 GB of space and crash
+    
+    - Loading a large (1+ GB) UTF8 document in PUGIXML_WCHAR_MODE would
+      result in an integer overflow during wchar_t allocation; the
+      subsequent decoding would attempt to fill ~4 GB of space and crash
+    
+    In either case, we detect this early and return status_out_of_memory.
+
+diff --git a/src/pugixml.cpp b/src/pugixml.cpp
+index 1afc339..b8fb8a9 100644
+--- a/src/pugixml.cpp
++++ b/src/pugixml.cpp
+@@ -2187,6 +2187,7 @@ PUGI_IMPL_NS_BEGIN
+ 
+ 		// first pass: get length in wchar_t units
+ 		size_t length = D::process(data, data_length, 0, wchar_counter());
++		if (static_cast<size_t>(-1) / sizeof(char_t) <= length) return false;
+ 
+ 		// allocate buffer of suitable length
+ 		char_t* buffer = static_cast<char_t*>(xml_memory::allocate((length + 1) * sizeof(char_t)));
+@@ -4933,6 +4934,7 @@ PUGI_IMPL_NS_BEGIN
+ 		if (size_status != status_ok) return make_parse_result(size_status);
+ 
+ 		size_t max_suffix_size = sizeof(char_t);
++		if (static_cast<size_t>(-1) - max_suffix_size < size) return make_parse_result(status_out_of_memory);
+ 
+ 		// allocate buffer for the whole file
+ 		char* contents = static_cast<char*>(xml_memory::allocate(size + max_suffix_size));
+@@ -5022,6 +5024,7 @@ PUGI_IMPL_NS_BEGIN
+ 		}
+ 
+ 		size_t max_suffix_size = sizeof(char_t);
++		if (static_cast<size_t>(-1) - max_suffix_size < total) return status_out_of_memory;
+ 
+ 		// copy chunk list to a contiguous buffer
+ 		char* buffer = static_cast<char*>(xml_memory::allocate(total + max_suffix_size));
+@@ -5061,6 +5064,7 @@ PUGI_IMPL_NS_BEGIN
+ 		if (static_cast<std::streamsize>(read_length) != length || length < 0) return status_out_of_memory;
+ 
+ 		size_t max_suffix_size = sizeof(char_t);
++		if ((static_cast<size_t>(-1) - max_suffix_size) / sizeof(T) < read_length) return status_out_of_memory;
+ 
+ 		// read stream data into memory (guard against stream exceptions with buffer holder)
+ 		auto_deleter<void> buffer(xml_memory::allocate(read_length * sizeof(T) + max_suffix_size), xml_memory::deallocate);
+
+commit ec81c66a09aa75274fbc6363f25f442065da3c28
+Author:     Arseny Kapoulkine <arseny.kapoulkine@gmail.com>
+AuthorDate: Mon Apr 13 10:01:32 2026 -0700
+Commit:     Arseny Kapoulkine <arseny.kapoulkine@gmail.com>
+CommitDate: Tue Apr 14 07:23:36 2026 -0700
+
+    Use stackless traversal for tree destruction to avoid stack overflow
+    
+    For very deep trees that can be parsed using our stackless parser,
+    attempts to remove the relevant nodes may cause a stack overflow due to
+    deep recursion.
+    
+    Instead, use a stackless traversal; this is a little different from
+    other traversals we already have in the library, as it needs to process
+    each node *after* the entire subtree to avoid accessing destroyed
+    memory.
+    
+    This is part of a new destroy_tree function; destroy_node now only
+    destroys the node's attributes/name/value.
+
+diff --git a/src/pugixml.cpp b/src/pugixml.cpp
+index d0f0d99..177b52b 100644
+--- a/src/pugixml.cpp
++++ b/src/pugixml.cpp
+@@ -1260,16 +1260,36 @@ PUGI_IMPL_NS_BEGIN
+ 			attr = next;
+ 		}
+ 
+-		for (xml_node_struct* child = n->first_child; child; )
++		alloc.deallocate_memory(n, sizeof(xml_node_struct), PUGI_IMPL_GETPAGE(n));
++	}
++
++	inline void destroy_tree(xml_node_struct* n, xml_allocator& alloc)
++	{
++		xml_node_struct* cur = n;
++
++		while (cur->first_child)
++			cur = cur->first_child;
++
++		while (cur != n)
+ 		{
+-			xml_node_struct* next = child->next_sibling;
++			// loop invariant: cur is inside the subtree rooted at n, cur's subtree is destroyed
++			xml_node_struct* parent = cur->parent;
++			xml_node_struct* next = cur->next_sibling;
+ 
+-			destroy_node(child, alloc);
++			destroy_node(cur, alloc);
+ 
+-			child = next;
++			if (next)
++			{
++				cur = next;
++
++				while (cur->first_child)
++					cur = cur->first_child;
++			}
++			else
++				cur = parent;
+ 		}
+ 
+-		alloc.deallocate_memory(n, sizeof(xml_node_struct), PUGI_IMPL_GETPAGE(n));
++		destroy_node(n, alloc);
+ 	}
+ 
+ 	inline void append_node(xml_node_struct* child, xml_node_struct* node)
+@@ -6606,7 +6626,7 @@ namespace pugi
+ 		if (!alloc.reserve()) return false;
+ 
+ 		impl::remove_node(n._root);
+-		impl::destroy_node(n._root, alloc);
++		impl::destroy_tree(n._root, alloc);
+ 
+ 		return true;
+ 	}
+@@ -6622,7 +6642,7 @@ namespace pugi
+ 		{
+ 			xml_node_struct* next = cur->next_sibling;
+ 
+-			impl::destroy_node(cur, alloc);
++			impl::destroy_tree(cur, alloc);
+ 
+ 			cur = next;
+ 		}
+
+commit 21b129a7e49f25b1963f3371a910272725013dff
+Author:     arseny.kapoulkine <arseny.kapoulkine@99668b35-9821-0410-8761-19e4c4f06640>
+AuthorDate: Mon Sep 20 21:26:21 2010 +0000
+Commit:     arseny.kapoulkine <arseny.kapoulkine@99668b35-9821-0410-8761-19e4c4f06640>
+CommitDate: Mon Sep 20 21:26:21 2010 +0000
+
+    Improved large file support: added overflow checks, _ftelli64/_fseeki64 are used on MSVC
+    
+    git-svn-id: http://pugixml.googlecode.com/svn/trunk@743 99668b35-9821-0410-8761-19e4c4f06640
+
+diff --git a/src/pugixml.cpp b/src/pugixml.cpp
+index 24b4a6a..5c327ff 100644
+--- a/src/pugixml.cpp
++++ b/src/pugixml.cpp
+@@ -2981,34 +2981,58 @@ namespace
+ 	{
+ 		if (!file) return make_parse_result(status_file_not_found);
+ 
++		// we need to get length of entire file to load it in memory; the only (relatively) sane way to do it is via seek/tell trick
++	#if defined(_MSC_VER) && _MSC_VER >= 1400
++		// there are 64-bit versions of fseek/ftell, let's use them
++		typedef __int64 length_type;
++
++		_fseeki64(file, 0, SEEK_END);
++		length_type length = _ftelli64(file);
++		_fseeki64(file, 0, SEEK_SET);
++	#else
++		// if this is a 32-bit OS, long is enough; if this is a unix system, long is 64-bit, which is enough; otherwise we can't do anything anyway.
++		typedef long length_type;
++
+ 		fseek(file, 0, SEEK_END);
+-		long length = ftell(file);
++		length_type length = ftell(file);
+ 		fseek(file, 0, SEEK_SET);
++	#endif
+ 
++		// check for I/O errors
+ 		if (length < 0)
+ 		{
+ 			fclose(file);
+ 			return make_parse_result(status_io_error);
+ 		}
+ 		
+-		char* s = static_cast<char*>(global_allocate(length > 0 ? length : 1));
++		// check for overflow
++		if (static_cast<length_type>(static_cast<size_t>(length)) != length)
++		{
++			fclose(file);
++			return make_parse_result(status_out_of_memory);
++		}
++
++		// allocate buffer for the whole file
++		size_t size = static_cast<size_t>(length);
++		char* contents = static_cast<char*>(global_allocate(length > 0 ? size : 1));
+ 
+-		if (!s)
++		if (!contents)
+ 		{
+ 			fclose(file);
+ 			return make_parse_result(status_out_of_memory);
+ 		}
+ 
+-		size_t read = fread(s, 1, (size_t)length, file);
++		// read file in memory
++		size_t read_size = fread(contents, 1, size, file);
+ 		fclose(file);
+ 
+-		if (read != (size_t)length)
++		if (read_size != size)
+ 		{
+-			global_deallocate(s);
++			global_deallocate(contents);
+ 			return make_parse_result(status_io_error);
+ 		}
+ 		
+-		return doc.load_buffer_inplace_own(s, length, options, encoding);
++		return doc.load_buffer_inplace_own(contents, size, options, encoding);
+ 	}
+ 
+ #ifndef PUGIXML_NO_STL
+
+commit 0e09571f21d41969a26e9ec73ef0da78d9371d38
+Author:     Arseny Kapoulkine <arseny.kapoulkine@gmail.com>
+AuthorDate: Sat Oct 17 10:33:50 2015 -0700
+Commit:     Arseny Kapoulkine <arseny.kapoulkine@gmail.com>
+CommitDate: Sat Oct 17 10:33:50 2015 -0700
+
+    Fix integer overflow detection with leading zeros
+    
+    Since they don't contribute to the resulting value just skip them before
+    parsing. This matches the behavior of strtol/strtoll and results in more
+    intuitive behavior.
+
+diff --git a/src/pugixml.cpp b/src/pugixml.cpp
+index 694a1a6..9bb054e 100644
+--- a/src/pugixml.cpp
++++ b/src/pugixml.cpp
+@@ -4350,6 +4350,10 @@ PUGI__NS_BEGIN
+ 		{
+ 			s += 2;
+ 
++			// since overflow detection relies on length of the sequence skip leading zeros
++			while (*s == '0')
++				s++;
++
+ 			const char_t* start = s;
+ 
+ 			for (;;)
+@@ -4370,6 +4374,10 @@ PUGI__NS_BEGIN
+ 		}
+ 		else
+ 		{
++			// since overflow detection relies on length of the sequence skip leading zeros
++			while (*s == '0')
++				s++;
++
+ 			const char_t* start = s;
+ 
+ 			for (;;)
+diff --git a/tests/test_dom_traverse.cpp b/tests/test_dom_traverse.cpp
+index c7408cb..6cebd50 100644
+--- a/tests/test_dom_traverse.cpp
++++ b/tests/test_dom_traverse.cpp
+@@ -1188,6 +1188,22 @@ TEST_XML(dom_as_uint_hex_overflow, "<node attr1='-0x1' attr2='0x100000000' attr3
+ 	CHECK(node.attribute(STR("attr3")).as_uint() == 4294967295);
+ }
+ 
++TEST_XML(dom_as_int_many_digits, "<node attr1='0000000000000000000000000000000000000000000000001' />")
++{
++	xml_node node = doc.child(STR("node"));
++
++	CHECK(node.attribute(STR("attr1")).as_int() == 1);
++	CHECK(node.attribute(STR("attr1")).as_uint() == 1);
++}
++
++TEST_XML(dom_as_int_hex_many_digits, "<node attr1='0x0000000000000000000000000000000000000000000000001' />")
++{
++	xml_node node = doc.child(STR("node"));
++
++	CHECK(node.attribute(STR("attr1")).as_int() == 1);
++	CHECK(node.attribute(STR("attr1")).as_uint() == 1);
++}
++
+ #ifdef PUGIXML_HAS_LONG_LONG
+ TEST_XML(dom_as_llong_overflow, "<node attr1='-9223372036854775809' attr2='9223372036854775808' attr3='-18446744073709551616' />")
+ {
+@@ -1224,6 +1240,22 @@ TEST_XML(dom_as_ullong_hex_overflow, "<node attr1='-0x1' attr2='0x10000000000000
+ 	CHECK(node.attribute(STR("attr2")).as_ullong() == 18446744073709551615ull);
+ 	CHECK(node.attribute(STR("attr3")).as_ullong() == 18446744073709551615ull);
+ }
++
++TEST_XML(dom_as_llong_many_digits, "<node attr1='0000000000000000000000000000000000000000000000001' />")
++{
++	xml_node node = doc.child(STR("node"));
++
++	CHECK(node.attribute(STR("attr1")).as_llong() == 1);
++	CHECK(node.attribute(STR("attr1")).as_ullong() == 1);
++}
++
++TEST_XML(dom_as_llong_hex_many_digits, "<node attr1='0x0000000000000000000000000000000000000000000000001' />")
++{
++	xml_node node = doc.child(STR("node"));
++
++	CHECK(node.attribute(STR("attr1")).as_llong() == 1);
++	CHECK(node.attribute(STR("attr1")).as_ullong() == 1);
++}
+ #endif
+ 
+ TEST_XML(dom_as_int_plus, "<node attr1='+1' attr2='+0xa' />")

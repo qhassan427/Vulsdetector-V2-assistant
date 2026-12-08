@@ -1,0 +1,44 @@
+{
+  "records": 30,
+  "supported_target_records": 14,
+  "unsupported_target_records": 16,
+  "context_mode": "full",
+  "window_lines_each_side": null,
+  "overall": {
+    "records": 30,
+    "positives": 17,
+    "prevalence": 0.5666666666666667,
+    "unique_score_values": 27,
+    "tie_permutations": 500,
+    "average_precision": 0.5641240831272664,
+    "alerts_to_recover_90pct": 26.0,
+    "precision_at_5": 0.4,
+    "recall_at_5": 0.11764705882352941,
+    "precision_at_10": 0.5,
+    "recall_at_10": 0.29411764705882354,
+    "precision_at_20": 0.65,
+    "recall_at_20": 0.7647058823529411,
+    "average_precision_lift_over_prevalence": 0.9955130878716465
+  },
+  "supported_target_only": {
+    "records": 14,
+    "positives": 4,
+    "prevalence": 0.2857142857142857,
+    "unique_score_values": 14,
+    "tie_permutations": 500,
+    "average_precision": 0.33819444444444446,
+    "alerts_to_recover_90pct": 9.0,
+    "precision_at_5": 0.2,
+    "recall_at_5": 0.25,
+    "precision_at_10": 0.4,
+    "recall_at_10": 1.0,
+    "precision_at_20": 0.2857142857142857,
+    "recall_at_20": 1.0,
+    "average_precision_lift_over_prevalence": 1.1836805555555556
+  },
+  "caveats": [
+    "This is a source-code vulnerability/CWE classifier, not a purpose-trained alert-validity model.",
+    "Only the selected full code text is tokenized and it is right-truncated to 512 tokens by the deployed scorer.",
+    "Scores are not calibrated probabilities; no labels, patches, provenance, or reviewer evidence were passed to the model."
+  ]
+}

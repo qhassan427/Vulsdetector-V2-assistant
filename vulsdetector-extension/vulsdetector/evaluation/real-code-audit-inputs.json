@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "description": "Pinned real-source supplemental audit cases outside the unseen 250-file scan denominators, targeting property pack and outcome pairs missing from unseen-c-v53-post12.",
+  "excludesSynthetic": true,
+  "unseenDenominatorIsolated": true,
+  "entries": [
+    {
+      "id": "supp-format-arg-virglrenderer-2206",
+      "repository": "virglrenderer",
+      "checkoutPath": "phase0/repos/virglrenderer/a2f12a1b0f95",
+      "origin": "https://gitlab.freedesktop.org/virglrenderer.git",
+      "commit": "a2f12a1b0f95b13b6f8dc3d05d7b74b4386394e4",
+      "file": "src/vrend_renderer.c",
+      "sourceSha256": "63a3cd77953c0bf41027262b4de9f154b3bbb0c828fc2952280eae03a4370f4e",
+      "startLine": 2206,
+      "endLine": 2206,
+      "engine": "cppcheck",
+      "ruleId": "invalidPrintfArgType_sint",
+      "cwe": "CWE-686",
+      "propertyPack": "format-argument-type",
+      "expectedOutcome": "violation-supported",
+      "provenance": {
+        "source": "reviewed-alert-ranking",
+        "reviewedId": "alert-7041d057ae80",
+        "note": "Real open-source virglrenderer finding where unsigned handle (uint32_t) is formatted with signed %d."
+      }
+    },
+    {
+      "id": "supp-format-arg-virglrenderer-2213",
+      "repository": "virglrenderer",
+      "checkoutPath": "phase0/repos/virglrenderer/a2f12a1b0f95",
+      "origin": "https://gitlab.freedesktop.org/virglrenderer.git",
+      "commit": "a2f12a1b0f95b13b6f8dc3d05d7b74b4386394e4",
+      "file": "src/vrend_renderer.c",
+      "sourceSha256": "63a3cd77953c0bf41027262b4de9f154b3bbb0c828fc2952280eae03a4370f4e",
+      "startLine": 2213,
+      "endLine": 2213,
+      "engine": "cppcheck",
+      "ruleId": "invalidPrintfArgType_sint",
+      "cwe": "CWE-686",
+      "propertyPack": "format-argument-type",
+      "expectedOutcome": "violation-supported",
+      "provenance": {
+        "source": "reviewed-alert-ranking",
+        "reviewedId": "alert-e6fb0a5bf645",
+        "note": "Real open-source virglrenderer finding where unsigned offlen is formatted with signed %d."
+      }
+    },
+    {
+      "id": "supp-format-arg-libxtst-811",
+      "repository": "xorg_lib_libXtst",
+      "checkoutPath": "phase0/repos/xorg_lib_libXtst/48d2656fa1dd",
+      "origin": "https://gitlab.freedesktop.org/xorg/lib/libXtst.git",
+      "commit": "48d2656fa1dd98e9d88b31211fa4f09f813e7b30",
+      "file": "src/XRecord.c",
+      "sourceSha256": "1c8ffed7982d8223c7042854f5d4935ae923579357cefb825b0dd56bbb3ac4f3",
+      "startLine": 811,
+      "endLine": 811,
+      "startColumn": 3,
+      "endColumn": 3,
+      "coordinateUnit": "utf8Bytes",
+      "engine": "cppcheck",
+      "ruleId": "invalidPrintfArgType_uint",
+      "cwe": "CWE-686",
+      "propertyPack": "format-argument-type",
+      "expectedOutcome": "violation-supported",
+      "provenance": {
+        "source": "reviewed-alert-ranking",
+        "reviewedId": "alert-0ae76911482d",
+        "scannerVersion": "cppcheck 2.20.0",
+        "note": "Real open-source libXtst finding formatting signed long expression with %lu."
+      }
+    },
+    {
+      "id": "supp-null-safety-heimdal-658",
+      "repository": "heimdal",
+      "checkoutPath": "phase0/repos/heimdal/f82cd2e4df74",
+      "origin": "https://github.com/heimdal/heimdal.git",
+      "commit": "f82cd2e4df74e95e61c5b9df5d2cb4b72b6586b3",
+      "file": "lib/gssapi/spnego/accept_sec_context.c",
+      "sourceSha256": "03dc3b8e25bab82e571d93cf89de6189392182f8efa6574e2eca176ae9b9d805",
+      "startLine": 658,
+      "endLine": 663,
+      "startColumn": 6,
+      "endColumn": 7,
+      "coordinateUnit": "unicodeCodePoints",
+      "engine": "semgrep",
+      "ruleId": "cwe-476-calloc-no-null-check",
+      "cwe": "CWE-476",
+      "propertyPack": "null-dereference",
+      "expectedOutcome": "bounded-safety-evidenced",
+      "provenance": {
+        "source": "reviewed-alert-ranking",
+        "reviewedId": "alert-53248a9c9c90",
+        "scannerVersion": "semgrep 1.168.0",
+        "note": "Real guarded calloc in heimdal; live Semgrep spans statements 658..663 so Task 9/10 sink anchor abstains unless single-statement sink anchoring is restored."
+      }
+    },
+    {
+      "id": "supp-null-safety-libmobi-1094",
+      "repository": "bfabiszewski_libmobi",
+      "checkoutPath": "phase0/repos/bfabiszewski_libmobi/eafc415bc606",
+      "origin": "https://github.com/bfabiszewski/libmobi.git",
+      "commit": "eafc415bc6067e72577f70d6dd5acbf057ce6e6f",
+      "file": "src/opf.c",
+      "sourceSha256": "d17bb99ae8b676b79224647c10748b9652f43c5bb8edeacb59f52b8588af953f",
+      "startLine": 1094,
+      "endLine": 1133,
+      "startColumn": 5,
+      "endColumn": 6,
+      "coordinateUnit": "unicodeCodePoints",
+      "engine": "semgrep",
+      "ruleId": "cwe-476-calloc-no-null-check",
+      "cwe": "CWE-476",
+      "propertyPack": "null-dereference",
+      "expectedOutcome": "bounded-safety-evidenced",
+      "provenance": {
+        "source": "reviewed-alert-ranking",
+        "reviewedId": "alert-de6cbb46f71a",
+        "scannerVersion": "semgrep 1.168.0",
+        "note": "Real guarded calloc in libmobi; live Semgrep multi-statement span 1094..1133 fails Task 9/10 sink anchor."
+      }
+    },
+    {
+      "id": "supp-null-safety-pywin32-722",
+      "repository": "mhammond_pywin32",
+      "checkoutPath": "phase0/repos/mhammond_pywin32/07643ec47274",
+      "origin": "https://github.com/mhammond/pywin32.git",
+      "commit": "07643ec47274ee98334c9495a25c892e48a18263",
+      "file": "win32/src/PyACL.cpp",
+      "sourceSha256": "3fbbc762b7fb178c3bacf46abdc24123cdcd23c725b974b2d5a90a4179e3aa59",
+      "startLine": 722,
+      "endLine": 728,
+      "engine": "semgrep",
+      "ruleId": "cwe-476-malloc-no-null-check",
+      "cwe": "CWE-476",
+      "propertyPack": "null-dereference",
+      "expectedOutcome": "bounded-safety-evidenced",
+      "provenance": {
+        "source": "reviewed-alert-ranking",
+        "reviewedId": "alert-b474de0eb007",
+        "note": "Real braceless-return guarded malloc in pywin32; multi-statement span 722..728 fails Task 9/10 sink anchor."
+      }
+    }
+  ]
+}

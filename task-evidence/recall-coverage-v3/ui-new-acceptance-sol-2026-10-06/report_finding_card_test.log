@@ -1,0 +1,52 @@
+  ok   agreement distinguishes external scanners from built-in checks using source names
+  ok   finding details carry source provenance into rendered scanner agreement
+layer 1
+  ok   an undecided row shows its plain-language reason, not blank
+  ok   every unresolved row exposes review priority without implying exploit probability
+  ok   escapes a hostile undecided reason
+  ok   shows plain label, not the internal outcome string
+  ok   shows location and headline
+  ok   escapes a hostile headline
+layers 2 and 3
+  ok   layer 3 preserves the internal outcome verbatim
+  ok   layer 2 links evidence to its source line
+  ok   groups mixed ledger evidence and explains its limits in plain language
+  ok   preserves the specific reason for an inconclusive pointer check
+  ok   labels all semantic validators in plain language and groups every semantic effect
+  ok   handles every known effect and the lifetime alias without calling known classifications unknown
+  ok   dynamic reason templates reject prose qualifications and retain exact originals beside neutral summaries
+  ok   uses the destination-copy wording emitted by the analyzer
+  ok   uses readable summaries for scanner, path, engine-agreement, and policy evidence
+  ok   qualified source reasons use neutral summaries and keep path links honest
+  ok   keeps unknown validator, source, and effect entries visible with a fallback
+  ok   retains verbatim ledger metadata and safely renders legacy hostile evidence
+  ok   both layers are present so detail is at most two clicks away
+analyzer path
+  ok   renders the path as an ordered source-to-sink list with locations
+  ok   escapes a hostile node message and a hostile node path
+  ok   no analyzer-path section when the detail has none
+actions and explanations
+  ok   card layer 2/3 renders Explain & fix button by default
+  ok   card layer 2/3 renders explanation summary and error when explainer fails
+  ok   card layer 2/3 renders disabled apply button and reason when fix is unverified
+  ok   a pending CodeQL suggestion offers verification but keeps Apply disabled
+  ok   CodeQL verification progress is labelled as verification, not generation
+  ok   card shows a completed CodeQL failure reason and leaves verification retryable
+  ok   card hides suggestion regeneration while verification is pending or proof passed
+  ok   card shows success only alongside an enabled certified Apply action
+  ok   card layer 2/3 renders enabled apply and preview buttons with cert digest when verified
+  ok   card layer 2/3 renders Explain & fix button when explanation has prompt text but no remediation
+  ok   card layer 2/3 renders disabled Generating... button while explanation is in progress
+  ok   card-where renders as clickable preview target with file and line
+  ok   card layer 2/3 renders Open in editor button when no remediation exists
+  ok   card layer 2/3 renders condition question, verdict, and observed context
+  ok   card layer 2/3 renders deep CodeQL button when eligible
+  ok   card layer 2/3 renders deep CodeQL disabled button when running
+  ok   card layer 2/3 renders deep CodeQL disabled when not eligible
+  ok   renders path-loc as clickable preview target with file and line
+  ok   card renders scanner-specific verify button label for Semgrep and Cppcheck
+  ok   renders V2 assessments and keeps no-fix actions available without fix controls
+  ok   expanded card layers 2/3 renders original raw vs recovered mode and named configuration
+
+45 passed
+[rtk] /!\ No hook installed — run `rtk init -g` for automatic token savings

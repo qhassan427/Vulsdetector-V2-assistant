@@ -1,0 +1,39 @@
+rules:
+  - id: cpp-indexed-use-after-free
+    languages: [cpp]
+    message: |
+      CWE-416: Indexed use of a pointer after it was freed.
+    severity: ERROR
+    patterns:
+      - pattern-inside: |
+          free($PTR);
+          ...
+      - pattern: $PTR[$IDX]
+      - pattern-not-inside: |
+          free($PTR);
+          ...
+          $PTR = $X;
+          ...
+          $PTR[$IDX] = $Y;
+      - pattern-not-inside: |
+          free($PTR);
+          ...
+          $PTR = $X;
+          ...
+          $PTR[$IDX];
+      - pattern-not-inside: |
+          free($PTR);
+          ...
+          $PTR = $X;
+          ...
+          $Y = $PTR[$IDX];
+      - pattern-not-inside: |
+          free($PTR);
+          ...
+          $PTR = $X;
+          ...
+          $FUNC(..., $PTR[$IDX], ...);
+    metadata:
+      cwe: CWE-416
+      confidence: HIGH
+      category: use-after-free

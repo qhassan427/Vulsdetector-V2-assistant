@@ -1,0 +1,6 @@
+Failed verification step from the initial PowerShell download orchestration:
+Get-FileHash -LiteralPath "D:/FYP/task-evidence/recall-coverage-v3/priority-build-2026-10-06/tools/cmake-3.31.6-windows-x86_64.zip" -Algorithm SHA256
+
+Observed error: Get-FileHash was not recognized as a cmdlet/function/program. The subsequent comparison stopped with an empty computed hash; archive extraction and executable invocation had not started.
+
+Corrected verification used Node's crypto SHA256 and the downloaded official Kitware SHA256 manifest. The archive matched d163cd3ab4959b0a53fa8988f2ddbd2e6c501658201e6a154386bad9dbe4f836. Successful verification is preserved in tools/verification.json. This initial failure did not indicate an archive checksum mismatch.

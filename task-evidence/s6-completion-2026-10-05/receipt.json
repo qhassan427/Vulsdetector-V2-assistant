@@ -1,0 +1,415 @@
+{
+  "schemaVersion": 1,
+  "task": "S6",
+  "date": "2026-10-05",
+  "branch": "codex/recall-coverage-sol",
+  "baseCommit": "357b692721c8111bc50e0803e0df1c030689bf21",
+  "implementationCommit": "99d7f8c7b8e658e433df664dd7f76fa77083ab92",
+  "status": "implementation and local regression complete; independent real-project acceptance pending",
+  "scope": "fresh authored paired development fixtures; no historical frozen partitions reopened or tuned",
+  "commands": [
+    {
+      "command": "rtk npm run compile-tests",
+      "exitCode": 0,
+      "durationMs": null,
+      "log": "logs/compile-final.log"
+    },
+    {
+      "command": "node scripts/structural_analysis_test.cjs",
+      "exitCode": 0,
+      "durationMs": 4679
+    },
+    {
+      "command": "node scripts/function_summaries_test.cjs",
+      "exitCode": 0,
+      "durationMs": 98
+    },
+    {
+      "command": "node scripts/workspace_context_test.cjs",
+      "exitCode": 0,
+      "durationMs": 114
+    },
+    {
+      "command": "node scripts/caller_capacity_test.cjs",
+      "exitCode": 0,
+      "durationMs": 150
+    },
+    {
+      "command": "node scripts/allocation_arithmetic_test.cjs",
+      "exitCode": 0,
+      "durationMs": 125
+    },
+    {
+      "command": "node scripts/evidence_contract_test.cjs",
+      "exitCode": 0,
+      "durationMs": 161
+    },
+    {
+      "command": "node scripts/structural_identity_test.cjs",
+      "exitCode": 0,
+      "durationMs": 26023
+    },
+    {
+      "command": "node scripts/structural_boundaries_test.cjs",
+      "exitCode": 0,
+      "durationMs": 11257
+    },
+    {
+      "command": "node scripts/structural_host_test.cjs",
+      "exitCode": 0,
+      "durationMs": 5685
+    },
+    {
+      "command": "node scripts/compiler_facts_test.cjs",
+      "exitCode": 0,
+      "durationMs": 4665
+    },
+    {
+      "command": "node scripts/compiler_snapshot_test.cjs",
+      "exitCode": 0,
+      "durationMs": 7043
+    },
+    {
+      "command": "node scripts/build_configuration_test.cjs",
+      "exitCode": 0,
+      "durationMs": 3345
+    },
+    {
+      "command": "node scripts/scan_snapshot_test.cjs",
+      "exitCode": 0,
+      "durationMs": 221
+    },
+    {
+      "command": "node scripts/scan_snapshot_host_test.cjs",
+      "exitCode": 0,
+      "durationMs": 487
+    },
+    {
+      "command": "node scripts/recovery_mapping_test.cjs",
+      "exitCode": 0,
+      "durationMs": 112
+    },
+    {
+      "command": "node scripts/recovery_coordinator_test.cjs",
+      "exitCode": 0,
+      "durationMs": 367
+    },
+    {
+      "command": "node scripts/recovery_process_budget_test.cjs",
+      "exitCode": 0,
+      "durationMs": 1131
+    },
+    {
+      "command": "node scripts/repair_snapshot_test.cjs",
+      "exitCode": 0,
+      "durationMs": 340
+    },
+    {
+      "command": "node scripts/repair_certification_test.cjs",
+      "exitCode": 0,
+      "durationMs": 55681
+    },
+    {
+      "command": "node scripts/cppcheck_repair_test.cjs",
+      "exitCode": 0,
+      "durationMs": 132
+    },
+    {
+      "command": "node scripts/cppcheck_repair_host_test.cjs",
+      "exitCode": 0,
+      "durationMs": 10194
+    },
+    {
+      "command": "node scripts/codeql_repair_host_test.cjs",
+      "exitCode": 0,
+      "durationMs": 167
+    },
+    {
+      "command": "node scripts/g3_s4_host_test.cjs",
+      "exitCode": 0,
+      "durationMs": 209
+    },
+    {
+      "command": "node scripts/campaign_host_test.cjs",
+      "exitCode": 0,
+      "durationMs": 156
+    },
+    {
+      "command": "node scripts/analysis_setup_host_test.cjs",
+      "exitCode": 0,
+      "durationMs": 499
+    },
+    {
+      "command": "node scripts/threat_coverage_host_test.cjs",
+      "exitCode": 0,
+      "durationMs": 316
+    },
+    {
+      "command": "node scripts/persistent_snapshot_host_test.cjs",
+      "exitCode": 0,
+      "durationMs": 171
+    },
+    {
+      "command": "node scripts/scan_pipeline_integration_test.cjs",
+      "exitCode": 0,
+      "durationMs": 185
+    },
+    {
+      "command": "node scripts/scan_outcome_test.cjs",
+      "exitCode": 0,
+      "durationMs": 97
+    },
+    {
+      "command": "node scripts/structural_review_regression_test.cjs",
+      "exitCode": 0,
+      "durationMs": 4014
+    },
+    {
+      "command": "node scripts/structural_legacy_order_test.cjs",
+      "exitCode": 0,
+      "durationMs": 91
+    },
+    {
+      "command": "rtk npm run compile",
+      "exitCode": 0,
+      "durationMs": null,
+      "log": "logs/build-final.log"
+    },
+    {
+      "command": "rtk proxy node scripts/structural_development_compare.cjs D:/FYP/task-evidence/s6-completion-2026-10-05/development-comparison-final.json",
+      "exitCode": 0,
+      "durationMs": null
+    },
+    {
+      "command": "rtk git diff --check",
+      "exitCode": 0,
+      "durationMs": null
+    }
+  ],
+  "finalSuiteReceipt": "final-1791214750489.json",
+  "tools": {
+    "semgrep": "1.168.0",
+    "compiler": "C:\\msys64\\ucrt64\\bin\\clang.exe@clang version 22.1.8 (https://github.com/msys2/MINGW-packages 6e4e79c2f86eeb534e324e583f2057dc9fd5ecab)\nTarget: x86_64-w64-windows-gnu\nThread model: posix\nInstalledDir: C:/msys64/ucrt64/bin",
+    "cppcheck": "Cppcheck 2.21.0"
+  },
+  "sourceHashes": [
+    {
+      "file": "vulsdetector-extension/vulsdetector/src/callerCapacity.ts",
+      "sha256": "6076e1bc50f26a1730c237a80f37498615675ef579aa1e290356856b973239dc"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/src/compilerFacts.ts",
+      "sha256": "96b4b89321714d0b023c229ea4599794d1a72f527923f539caf448dba24175f0"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/src/compilerStructure.ts",
+      "sha256": "767a9b3ccab548d98b52d879d601748e1f9cfc89049f9dfd60cf45ffb1cfff71"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/src/extension.ts",
+      "sha256": "04575ea264959ae34231637744eff5ecf213027981bbcb2f27f72fd5295eb07b"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/src/findingTypes.ts",
+      "sha256": "b6a1c0a4ffabc4f56ac39bd22b385443456d0d899c70afb4deba6ababe724133"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/src/functionSummaries.ts",
+      "sha256": "cbd1b99cace184b65c19480d35ecda6d9f629ea1402406152ce9d520ec909a09"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/src/structuralAnalysis.ts",
+      "sha256": "6706e2109c0ec7621d66b1726e688eb1fe9902bd6f68bca0202d0b522259cb39"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/src/workspaceContext.ts",
+      "sha256": "d923a1e64405c49a68a322b9f32c1be126cc55624309532bf9005d1101e2c6d4"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/scripts/structural_analysis_test.cjs",
+      "sha256": "25883f0022f41002aaa8f7c1bd76a4e55e7e8665a931d15655cb8781b3b8ad69"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/scripts/structural_boundaries_test.cjs",
+      "sha256": "0f434412f50ea966b93c9b5d42ebfd4f91f57f5c637ae7c7ef02d95bf9273a41"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/scripts/structural_development_compare.cjs",
+      "sha256": "92e0cf411acdc6c5c71b2384a9fe8dd32bd495c80f5c8483088d652c181448e9"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/scripts/structural_host_test.cjs",
+      "sha256": "24121da55aa88d543cd238012d355c82d217aa15702595e5f32652f594459e13"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/scripts/structural_identity_test.cjs",
+      "sha256": "89175023e5f620db5f1254adcfb10aaf3c9df6c987b7bed0f18b2bda14952272"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/scripts/structural_legacy_order_test.cjs",
+      "sha256": "ecd02d9f155f5838dc69a040a5d081b3410153f7d8d5290849a7e7a79ad756ee"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/scripts/structural_review_regression_test.cjs",
+      "sha256": "6f9e7ffefe1e736b05333f915d280242a09e0053a21e32e5357d1ebf7fd3545f"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/scripts/fixtures/structural-recall/paired.c",
+      "sha256": "af78833ff923f73993f536ef5a916a87ca4b008ed3808afa2f436e6d3dd9f1eb"
+    },
+    {
+      "file": "docs/2026-10-05-s6-completion.md",
+      "sha256": "fd060136f329caf787be38f7de4be1d08b29727d6d0b16e25e9a48deeb8f938a"
+    }
+  ],
+  "bundles": [
+    {
+      "file": "vulsdetector-extension/vulsdetector/dist/extension.js",
+      "sha256": "07ca5e26777ffc0ef3a4638650f8827c29a12f6d0d522854fce85b6621d2bf3f"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/dist/reportClient.js",
+      "sha256": "86b783573eaf143301081326b0f2f4052287dd750e0da97063866465c7771b03"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/dist/coverageClient.js",
+      "sha256": "8382d46a16cb8289fc758c5046f457e3b4db33c0eaebeebabebbf40b745aaa89"
+    }
+  ],
+  "fixtureSha256": "af78833ff923f73993f536ef5a916a87ca4b008ed3808afa2f436e6d3dd9f1eb",
+  "rulesSha256": "7fbc79330c95d90ab95717c1895eb1d1404dca69627e73fc883a1fc14a2bc991",
+  "scoring": "unsafe: expected CWE in function/structural entry scope; safe: any targeted lifetime or extent CWE in that scope; case-level candidates, not strict sink recall or proof",
+  "scores": {
+    "raw": {
+      "unsafeDetected": 2,
+      "unsafeTotal": 17,
+      "safeAlerts": 2,
+      "safeTotal": 15
+    },
+    "cppcheck": {
+      "unsafeDetected": 3,
+      "unsafeTotal": 17,
+      "safeAlerts": 0,
+      "safeTotal": 15
+    },
+    "legacy": {
+      "unsafeDetected": 5,
+      "unsafeTotal": 17,
+      "safeAlerts": 4,
+      "safeTotal": 15
+    },
+    "baseline": {
+      "unsafeDetected": 8,
+      "unsafeTotal": 17,
+      "safeAlerts": 6,
+      "safeTotal": 15
+    },
+    "structural": {
+      "unsafeDetected": 17,
+      "unsafeTotal": 17,
+      "safeAlerts": 0,
+      "safeTotal": 15
+    },
+    "currentLegacy": {
+      "unsafeDetected": 3,
+      "unsafeTotal": 17,
+      "safeAlerts": 0,
+      "safeTotal": 15
+    },
+    "combined": {
+      "unsafeDetected": 17,
+      "unsafeTotal": 17,
+      "safeAlerts": 2,
+      "safeTotal": 15
+    }
+  },
+  "namedBaselineMisses": [
+    "life_field_bad",
+    "extent_direct_bad",
+    "extent_two_bad",
+    "extent_three_bad",
+    "extent_source_bad",
+    "extent_offset_bad",
+    "extent_field_bad",
+    "extent_guard_bad",
+    "extent_integer_array_bad"
+  ],
+  "remainingSemgrepSafeCases": [
+    "extent_direct_safe",
+    "extent_guard_safe"
+  ],
+  "review": {
+    "reviewer": "s6_final_review; Sol 6.1/max; one read-only review",
+    "initialImportant": 7,
+    "initialCritical": 0,
+    "correctionPasses": 1,
+    "postCorrectionSecondReview": false,
+    "reviewRegressionChecks": 11,
+    "legacyOrderingChecks": 5
+  },
+  "evidenceHashes": [
+    {
+      "file": "logs/compile-final.log",
+      "sha256": "aa0b1b8df9c8445bcfdb17ae1b2d2620e2e6569d209e3459fb9a4180c6d21c27"
+    },
+    {
+      "file": "logs/build-final.log",
+      "sha256": "bc5c853de600f618e7f81a64ea917e6f7c45a3b2d3d96108aafeb4cba9938a18"
+    },
+    {
+      "file": "logs/review-all-red.log",
+      "sha256": "ad0b771a38eed0a1e9de92c0e2dac968d6e4ff8708853fd95e2ad893168c8844"
+    },
+    {
+      "file": "logs/review-green.log",
+      "sha256": "e8fb7b4d13645f35f3f719281077297881f833533d612ec63bef54d98266b36d"
+    },
+    {
+      "file": "logs/legacy-order-red.log",
+      "sha256": "846d67a5d55a64043ab77344ae9845e4b364e85f2f256c07ef0ccb28405ba2ed"
+    },
+    {
+      "file": "logs/legacy-order-green.log",
+      "sha256": "69779eea1a3fa8413c8039348dd748cbfd25651692d0293fa3a6efd2b34de8d0"
+    },
+    {
+      "file": "final-1791214750489.json",
+      "sha256": "a0b377c3f24b1ebbf4bccb0d1959eedb652cbe4bd785af9054e3c45e894d1a16"
+    },
+    {
+      "file": "development-comparison-final.json",
+      "sha256": "fddab4bcf52b98d838f7f8aa4167177f4baa8d6d74d8f690dda559f495059f25"
+    }
+  ],
+  "preservation": {
+    "original": {
+      "checked": 64,
+      "changed": []
+    },
+    "gemini": {
+      "head": "2864d21fe63af179e198d23356038c9493cdbd57",
+      "status": ""
+    },
+    "completionMirror": {
+      "file": "D:/FYP/docs/2026-10-05-s6-completion.md",
+      "sha256": "fd060136f329caf787be38f7de4be1d08b29727d6d0b16e25e9a48deeb8f938a"
+    },
+    "oldPlansAndReviews": "not edited; only the new completion document staged under docs"
+  },
+  "limits": [
+    "S1 independent corpus awaiting review; no real-project recall acceptance",
+    "G5 native UI and S8 release acceptance pending",
+    "mocked VS Code host; actual Clang/Semgrep/Cppcheck, no native screen result",
+    "case/function scope scores, not strict sink recall or runtime proof",
+    "unsupported constructs, missing compiler facts, additional configurations and budget cutoffs remain incomplete",
+    "new engine is candidate-only; S5 repair allowlist unchanged",
+    "two raw Semgrep safe cases remain for S7",
+    "generic host configuration display label deferred to S8",
+    "no build or comparison duration inferred where not captured"
+  ],
+  "sourceHashVerification": {
+    "beforeCommit": "passed",
+    "afterCommit": "passed"
+  },
+  "postCommitVerificationAt": "2026-10-05T15:47:06.212Z"
+}

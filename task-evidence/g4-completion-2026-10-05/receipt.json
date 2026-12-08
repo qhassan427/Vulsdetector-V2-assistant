@@ -1,0 +1,44 @@
+{
+  "task": "G4 corrected guidance and Sol setup integration",
+  "completedAt": "2026-10-04T19:08:58.561Z",
+  "branch": "codex/recall-coverage-sol",
+  "commit": "6219ef09c4867fde75445b339f3bb472d6c61a9f",
+  "solCheckoutClean": true,
+  "candidateHead": "2864d21fe63af179e198d23356038c9493cdbd57",
+  "candidateCheckoutClean": true,
+  "original": {
+    "checked": 64,
+    "changed": []
+  },
+  "frozen": "Verified 6 frozen hashes and 27 blocked presentation fixtures",
+  "checks": [
+    {
+      "name": "setup-analysis",
+      "command": "rtk proxy npm run setup-analysis:test",
+      "exitCode": 0,
+      "log": "setup-analysis.log"
+    },
+    {
+      "name": "bundle-smoke",
+      "command": "rtk proxy npm run smoke",
+      "exitCode": 0,
+      "log": "bundle-smoke.log"
+    },
+    {
+      "name": "package-inventory",
+      "command": "rtk proxy npx --no-install vsce ls",
+      "exitCode": 0,
+      "log": "package-inventory.log",
+      "installedGuideIncluded": true
+    }
+  ],
+  "finalHostExitCode": 0,
+  "completionNote": "D:/FYP/docs/2026-10-05-g4-completion.md",
+  "priorReviewSha256": "6b0bd96fdc3c2fd21a3fce691ed8d18ca48f7c8ad7d6a48810acc1e93b28737c",
+  "limits": [
+    "G3 not implemented",
+    "G5 native UI acceptance pending",
+    "G2 scanner settings wiring pending",
+    "No measured recall improvement"
+  ]
+}

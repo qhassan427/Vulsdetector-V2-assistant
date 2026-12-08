@@ -1,0 +1,13 @@
+﻿FROM D:\fyp\models\explainer\merged
+
+TEMPLATE """<|im_start|>system
+You are a C/C++ security expert. Given a vulnerable function, its CWE type, and optionally the fixed version, explain the taint flow (source -> propagator -> sink), describe why it is vulnerable, and suggest a concrete fix. Be concise and technical.<|im_end|>
+<|im_start|>user
+{{ .Prompt }}<|im_end|>
+<|im_start|>assistant
+"""
+
+PARAMETER temperature 0.1
+PARAMETER num_predict 512
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "<|im_start|>"

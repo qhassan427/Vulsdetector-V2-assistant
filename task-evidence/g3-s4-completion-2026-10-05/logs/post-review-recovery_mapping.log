@@ -1,0 +1,11 @@
+PASS collision-safe names preserve two distinct C variables and reverse evidence
+PASS continued literals and comments keep their bytes and physical lines
+PASS ambiguous headers are not guessed to be C
+PASS equal basenames in different directories never share an origin
+PASS unmapped legacy positions do not invent original lines
+PASS full translation-unit mapping preserves header context and region boundaries
+PASS invalid line markers disable attribution until a valid marker
+PASS physical line splices cannot hide collisions in generated identifiers
+PASS C++ scope syntax is rejected even with a misdeclared C header profile
+9 passed, 0 failed
+[rtk] /!\ No hook installed — run `rtk init -g` for automatic token savings

@@ -1,0 +1,123 @@
+
+> vulsdetector@0.1.0 pretest
+> npm run compile-tests && npm run compile && npm run lint
+
+
+> vulsdetector@0.1.0 compile-tests
+> tsc -p . --outDir out && node scripts/abstention_guard.cjs
+
+abstention guard: ok
+
+> vulsdetector@0.1.0 compile
+> npm run check-types && npm run lint && node esbuild.js
+
+
+> vulsdetector@0.1.0 check-types
+> tsc --noEmit
+
+
+> vulsdetector@0.1.0 lint
+> eslint src
+
+[watch] build started
+[watch] build started
+[watch] build started
+[watch] build started
+[watch] build finished
+[watch] build finished
+[watch] build finished
+[watch] build finished
+
+> vulsdetector@0.1.0 lint
+> eslint src
+
+
+> vulsdetector@0.1.0 test
+> vscode-test
+
+- Resolving version...
+√ Validated version: 1.145.0
+√ Found existing install in C:\Users\sfaiq\.codex\worktrees\master-sync\FYP\vulsdetector-extension\vulsdetector\.vscode-test\vscode-win32-x64-archive-1.145.0
+(node:3824) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+[main 2026-11-05T18:18:51.427Z] [node-compile-cache] main: packaged cache enabled (status: enabled, configured: C:\Users\sfaiq\.codex\worktrees\master-sync\FYP\vulsdetector-extension\vulsdetector\.vscode-test\vscode-win32-x64-archive-1.145.0\a717861c07\resources\app\node-compile-cache\main, active: C:\Users\sfaiq\.codex\worktrees\master-sync\FYP\vulsdetector-extension\vulsdetector\.vscode-test\vscode-win32-x64-archive-1.145.0\a717861c07\resources\app\node-compile-cache\main\v24.22.1-x64-60e4fe36)
+[main 2026-11-05T18:18:51.524Z] StorageMainService: creating application shared storage
+[main 2026-11-05T18:18:51.716Z] [shared storage] Creating shared storage database at ':memory:' (wasCreated: true)
+[main 2026-11-05T18:18:51.717Z] [shared storage] Initializing fallback application storage (path: in-memory)
+[main 2026-11-05T18:18:51.779Z] [shared storage] Fallback application storage initialized with 3 items
+[main 2026-11-05T18:18:51.779Z] update#setState disabled
+[main 2026-11-05T18:18:51.780Z] update#ctor - updates are disabled by the environment
+Via 'product.json#extensionEnabledApiProposals' extension 'ms-vscode.remote-repositories' wants API proposal 'timeline' but that proposal DOES NOT EXIST. Likely, the proposal has been finalized (check 'vscode.d.ts') or was abandoned.
+Via 'product.json#extensionEnabledApiProposals' extension 'github.vscode-pull-request-github' wants API proposal 'agentsWindowActivation' but that proposal DOES NOT EXIST. Likely, the proposal has been finalized (check 'vscode.d.ts') or was abandoned.
+Via 'product.json#extensionEnabledApiProposals' extension 'github.remotehub' wants API proposal 'timeline' but that proposal DOES NOT EXIST. Likely, the proposal has been finalized (check 'vscode.d.ts') or was abandoned.
+[RemoteAgentHost] Reconciling: desired=[], current=[]
+[AgentHost:renderer] Acquiring MessagePort to agent host...
+[main 2026-11-05T18:18:52.942Z] AgentHostProcessManager: agent host started
+[ChatModelSelection] event=no-model-at-toolbar-build surface="workbench" sessionKey=undefined conversationKey=undefined modelTarget=undefined storageKey="chat.currentLanguageModel.panel" widgetViewKind="view"
+[AgentHost:renderer] MessagePort acquired, creating client...
+Started local extension host with pid 14560.
+Loading development extension at c:\Users\sfaiq\.codex\worktrees\master-sync\FYP\vulsdetector-extension\vulsdetector
+[AccountPolicyGate] apply: state=inactive, reason=undefined, isRestricted=false
+[RemoteAgentHost] Reconciling: desired=[], current=[]
+[ChatModelSelection] event=no-model-at-toolbar-build surface="workbench" sessionKey=undefined conversationKey=undefined modelTarget=undefined storageKey="chat.currentLanguageModel.panel" widgetViewKind="view"
+Settings Sync: Account status changed from uninitialized to unavailable
+[AccountPolicyGate] apply: state=inactive, reason=undefined, isRestricted=false
+[CloudSandboxApi] No 'github' session with scopes [read:user, user:email, repo, workflow]
+[ChatModelSelection] event=no-model-at-toolbar-build surface="workbench" sessionKey="local" conversationKey="vscode-chat-session://local/ZjA5ZjEwZDQtYjdiMi00MTZlLWFhMjMtODMxZjExMzQxYTcw" modelTarget=undefined storageKey="chat.currentLanguageModel.panel" widgetViewKind="view"
+
+  Rebuilt report scan in VS Code host
+[main 2026-11-05T18:19:02.056Z] [AgentHost:stderr] (node:17028) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+(Use `Code --trace-deprecation ...` to show where the warning was created)
+
+[RemoteAgentHostProtocol] Sending initialize: address=local clientId=773025de-a814-4532-9d36-7f6aa4a40ef9 requestId=1
+[RemoteAgentHostProtocol] Initialized: address=local clientId=773025de-a814-4532-9d36-7f6aa4a40ef9 durationMs=9130
+[AgentHost:renderer] Protocol connection established; clientId=773025de-a814-4532-9d36-7f6aa4a40ef9
+(node:14560) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+(Use `Code --trace-deprecation ...` to show where the warning was created)
+[AgentHost] No signed-in session resolved for resource: https://api.github.com
+[AgentHost] No signed-in session resolved for resource: https://api.github.com
+[AgentHost] No signed-in session resolved for resource: https://api.github.com
+[AgentHost] No signed-in session resolved for resource: https://api.github.com
+[AgentHost] No signed-in session resolved for resource: https://api.github.com
+[AgentHost] No signed-in session resolved for resource: https://api.github.com
+VulsDetector activated
+[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos
+[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos
+[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos
+[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos
+[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos
+[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos
+Uncaught TypeError: Failed to fetch dynamically imported module: vscode-file://vscode-app/c:/Users/sfaiq/.codex/worktrees/master-sync/FYP/vulsdetector-extension/vulsdetector/.vscode-test/vscode-win32-x64-archive-1.145.0/a717861c07/resources/app/out/vs/workbench/services/textMate/browser/backgroundTokenization/worker/textMateTokenizationWorker.workerMain.js#TextMateWorker
+[AgentHost] No signed-in session resolved for resource: https://api.github.com
+[AgentHost] No signed-in session resolved for resource: https://api.github.com
+[AgentHost] No signed-in session resolved for resource: https://api.github.com
+[AgentHost] No signed-in session resolved for resource: https://api.github.com
+[AgentHost] No signed-in session resolved for resource: https://api.github.com
+[AgentHost] No signed-in session resolved for resource: https://api.github.com
+[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos
+[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos
+[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos
+[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos
+[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos
+[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos
+Unknown channel: agentHostClientByokLm
+Unknown channel: agentHostClientProxy
+Unknown channel: agentHostClientProxy
+[ChatModelSelection] event=no-model-at-toolbar-build surface="workbench" sessionKey="local" conversationKey="vscode-chat-session://local/ZjA5ZjEwZDQtYjdiMi00MTZlLWFhMjMtODMxZjExMzQxYTcw" modelTarget=undefined storageKey="chat.currentLanguageModel.panel" widgetViewKind="view"
+Unknown channel: agentHostClientProxy
+[ChatModelSelection] event=no-model-at-toolbar-build surface="workbench" sessionKey="local" conversationKey="vscode-chat-session://local/ZjA5ZjEwZDQtYjdiMi00MTZlLWFhMjMtODMxZjExMzQxYTcw" modelTarget=undefined storageKey="chat.currentLanguageModel.panel" widgetViewKind="view"
+[ChatModelSelection] event=no-model-at-toolbar-build surface="workbench" sessionKey="local" conversationKey="vscode-chat-session://local/ZjA5ZjEwZDQtYjdiMi00MTZlLWFhMjMtODMxZjExMzQxYTcw" modelTarget=undefined storageKey="chat.currentLanguageModel.panel" widgetViewKind="view"
+    √ scans a C++ file and opens the rebuilt results panel (13608ms)
+  Packaged-style persistent live scanning
+VulsDetector Live: published 1 finding(s) in 1613ms.
+VulsDetector Live: published 1 finding(s) in 2975ms.
+VulsDetector Live: published 1 finding(s) in 4347ms.
+VulsDetector Live: published 0 finding(s) in 7270ms.
+VulsDetector Live: published 0 finding(s) in 7303ms.
+VulsDetector Live: published 0 finding(s) in 13652ms.
+VulsDetector Live: published 1 finding(s) in 1302ms.
+    √ isolates rapid saves, retains unknown coverage and clears only after a complete CLI scan (35944ms)
+  2 passing (50s)
+[main 2026-11-05T18:19:51.698Z] Extension host with pid 14560 exited with code: 0, signal: unknown.
+Exit code:   0

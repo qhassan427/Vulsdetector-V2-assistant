@@ -1,0 +1,1954 @@
+{
+  "findingCount": 1,
+  "findings": [
+    {
+      "adjudicationRationale": [
+        "strcpy performs an unbounded write into a fixed or externally influenced destination",
+        "2 analysis sources reported this alert."
+      ],
+      "adjudicationScore": 0.8363999999999999,
+      "analysisProvenance": {
+        "configurationId": "default",
+        "mapping": "exact",
+        "observations": [
+          {
+            "configurationId": "default",
+            "mapping": "exact",
+            "originalSpan": {
+              "endColumn": 36,
+              "endLine": 3,
+              "startColumn": 5,
+              "startLine": 3
+            },
+            "receiptId": "<VOLATILE>",
+            "sourceMode": "raw"
+          }
+        ],
+        "originalSpan": {
+          "endColumn": 36,
+          "endLine": 3,
+          "startColumn": 5,
+          "startLine": 3
+        },
+        "receiptId": "<VOLATILE>",
+        "sourceMode": "raw"
+      },
+      "clusterId": "95d887a22ce67b3f3c152cfe2d344fe3ec8ac7df06d8ba8c0197332cd8a2dadc",
+      "clusterMembers": [
+        {
+          "cwe": "CWE-120",
+          "endLine": 3,
+          "engine": "semgrep",
+          "fingerprint": "2692f70ea1a4a68f56a75bf1d404e7f0928055f6cdbda8c65a12bad543e6e22e",
+          "message": "CWE-120: Unsafe use of strcpy() --- no bounds checking. Use strncpy(), strlcpy(), or std::string instead.\n",
+          "ruleId": "cwe-120-strcpy-unsafe",
+          "startLine": 3
+        },
+        {
+          "cwe": "CWE-788",
+          "endLine": 3,
+          "engine": "cppcheck",
+          "fingerprint": "86747715be452c87a01d2f57c7efcf1bd7bb24e6d8e8acff303a120ecbc12cad",
+          "message": "Buffer is accessed out of bounds: dst",
+          "ruleId": "bufferAccessOutOfBounds",
+          "startLine": 3
+        }
+      ],
+      "code": "void copy_fixed(const char *src) {\n    char dst[8];\n    strcpy(dst, \"0123456789012345\");\n}",
+      "codeStartLine": 1,
+      "confidence": "HIGH",
+      "confidenceTier": "likely",
+      "coordinateUnit": "utf16CodeUnits",
+      "corroboratingEngines": [
+        "semgrep",
+        "cppcheck"
+      ],
+      "cwe": "CWE-120",
+      "deepEvidence": {
+        "coverage": "unknown",
+        "databaseCache": "unknown",
+        "detail": "Repository CodeQL escalation was not requested; this does not imply safety.",
+        "profile": "none",
+        "status": "not-requested"
+      },
+      "endColumn": 36,
+      "endLine": 3,
+      "engine": "semgrep",
+      "evidenceContract": {
+        "abstentions": [],
+        "assumptions": [
+          "Reasoning is bounded to the supplied enclosing-function context."
+        ],
+        "claim": {
+          "cwe": "CWE-120",
+          "id": "vec-<PATHHASH>",
+          "property": "source string extent must not exceed the proven capacity of dst",
+          "propertyPack": "extent-range",
+          "range": {
+            "coordinateSpace": "file",
+            "endLine": 3,
+            "file": "<ROOT>/src/overflow.c",
+            "startLine": 3
+          },
+          "sink": "strcpy(dst, \"0123456789012345\")",
+          "subject": "dst"
+        },
+        "configurationId": "default",
+        "coverage": {
+          "analyzedLines": 4,
+          "completeForVerdict": true,
+          "scope": "enclosing-function",
+          "unsupportedConstructs": []
+        },
+        "evidenceSha256": "<PATHHASH>",
+        "facts": [
+          {
+            "kind": "sink",
+            "provenance": "structural",
+            "range": {
+              "coordinateSpace": "file",
+              "endLine": 3,
+              "file": "<ROOT>/src/overflow.c",
+              "startLine": 3
+            },
+            "statement": "strcpy(dst, \"0123456789012345\")"
+          },
+          {
+            "kind": "semantic",
+            "provenance": "semantic-validator",
+            "range": {
+              "coordinateSpace": "file",
+              "endLine": 3,
+              "file": "<ROOT>/src/overflow.c",
+              "startLine": 3
+            },
+            "statement": "strcpy performs an unbounded write into a fixed or externally influenced destination"
+          },
+          {
+            "kind": "capacity",
+            "provenance": "semantic-validator",
+            "range": {
+              "coordinateSpace": "file",
+              "endLine": 2,
+              "file": "<ROOT>/src/overflow.c",
+              "startLine": 2
+            },
+            "statement": "destination dst has capacity 8"
+          },
+          {
+            "kind": "capacity",
+            "provenance": "semantic-validator",
+            "range": {
+              "coordinateSpace": "file",
+              "endLine": 3,
+              "file": "<ROOT>/src/overflow.c",
+              "startLine": 3
+            },
+            "statement": "capacity of dst resolved from <ROOT>/src/overflow.c:2 (declared 8)"
+          },
+          {
+            "kind": "corroboration",
+            "provenance": "analyzer",
+            "range": {
+              "coordinateSpace": "file",
+              "endLine": 3,
+              "file": "<ROOT>/src/overflow.c",
+              "startLine": 3
+            },
+            "statement": "2 engines corroborate the normalized finding."
+          },
+          {
+            "kind": "capacity",
+            "provenance": "resolved-context",
+            "range": {
+              "coordinateSpace": "file",
+              "endLine": 3,
+              "file": "<ROOT>/src/overflow.c",
+              "startLine": 3
+            },
+            "statement": "dst has capacity 8 (declared 8), resolved from <ROOT>/src/overflow.c:2"
+          },
+          {
+            "kind": "extent",
+            "provenance": "structural",
+            "range": {
+              "coordinateSpace": "file",
+              "endLine": 3,
+              "file": "<ROOT>/src/overflow.c",
+              "startLine": 3
+            },
+            "statement": "strcpy copies a 16-character literal plus a terminating NUL (exact 17 bytes)"
+          }
+        ],
+        "missingEvidence": [],
+        "outcome": "violation-supported",
+        "signature": "<PATHHASH>",
+        "sinkAnchor": {
+          "endColumn": 36,
+          "endLine": 3,
+          "file": "<ROOT>/src/overflow.c",
+          "revision": "3ef469c524cc96a899970128cdc882bef6748eaf8df4eb1e5f98217623cf57a1",
+          "snippet": "strcpy(dst, \"0123456789012345\")",
+          "startColumn": 5,
+          "startLine": 3,
+          "status": "anchored"
+        },
+        "sourceSha256": "673954dc3b57d0c500169763333a093badb0acabc2085c70d1ec5e35ee4b1ee5",
+        "summary": "A exact write of 17 bytes exceeds the resolved capacity 8.",
+        "version": 1
+      },
+      "evidenceLedger": [
+        {
+          "effect": "supports",
+          "reason": "strcpy performs an unbounded write into a fixed or externally influenced destination",
+          "source": "semantic",
+          "strength": 0.92,
+          "validator": "buffer"
+        },
+        {
+          "effect": "inconclusive",
+          "reason": "no stale local bounds guard was established",
+          "source": "semantic",
+          "strength": 0.15,
+          "validator": "guard_validity"
+        },
+        {
+          "effect": "supports",
+          "reason": "2 analysis sources reported this alert.",
+          "source": "engine_agreement",
+          "strength": 0.7
+        },
+        {
+          "effect": "priority_only",
+          "reason": "A narrow deterministic rule invariant increases review priority but does not prove likelihood.",
+          "source": "policy",
+          "strength": 0.8
+        }
+      ],
+      "evidencePacket": {
+        "alert": {
+          "code": "void copy_fixed(const char *src) {\n    char dst[8];\n    strcpy(dst, \"0123456789012345\");\n}",
+          "codeStartLine": 1,
+          "confidence": "HIGH",
+          "configurationId": "default",
+          "coordinateUnit": "utf16CodeUnits",
+          "corroboratingEngines": [
+            "semgrep",
+            "cppcheck"
+          ],
+          "cwe": "CWE-120",
+          "dataModel": "unknown",
+          "endColumn": 36,
+          "endLine": 3,
+          "engine": "semgrep",
+          "file": "<ROOT>/src/overflow.c",
+          "findingCode": "strcpy(dst, \"0123456789012345\");",
+          "message": "CWE-120: Unsafe use of strcpy() --- no bounds checking. Use strncpy(), strlcpy(), or std::string instead.\n",
+          "resolvedCapacities": [
+            {
+              "byteCapacity": 8,
+              "evidence": "<ROOT>/src/overflow.c:2",
+              "expression": "dst",
+              "sizeExpression": "8",
+              "symbol": "dst"
+            }
+          ],
+          "ruleId": "cwe-120-strcpy-unsafe",
+          "scannerSnippet": "strcpy(dst, \"0123456789012345\")",
+          "sinkAnchor": {
+            "endColumn": 36,
+            "endLine": 3,
+            "file": "<ROOT>/src/overflow.c",
+            "revision": "3ef469c524cc96a899970128cdc882bef6748eaf8df4eb1e5f98217623cf57a1",
+            "snippet": "strcpy(dst, \"0123456789012345\")",
+            "startColumn": 5,
+            "startLine": 3,
+            "status": "anchored"
+          },
+          "sourceRevision": "3ef469c524cc96a899970128cdc882bef6748eaf8df4eb1e5f98217623cf57a1",
+          "sourceSha256": "0cb2099a739fc147ac6a8a9e2a0d4779cca29cb12daf6d3e558f378af5568c54",
+          "startColumn": 5,
+          "startLine": 3
+        },
+        "analyzerPathLength": 0,
+        "engineAgreement": 2,
+        "externalInputSignals": [],
+        "focusedSlice": "void copy_fixed(const char *src) {\n    char dst[8];\n    strcpy(dst, \"0123456789012345\");\n}",
+        "guardSignals": [],
+        "relevantLines": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "semanticEvidence": [
+          {
+            "facts": [
+              "destination dst has capacity 8",
+              "capacity of dst resolved from <ROOT>/src/overflow.c:2 (declared 8)"
+            ],
+            "reason": "strcpy performs an unbounded write into a fixed or externally influenced destination",
+            "strength": 0.92,
+            "validator": "buffer",
+            "verdict": "supports"
+          },
+          {
+            "facts": [],
+            "reason": "no stale local bounds guard was established",
+            "strength": 0.15,
+            "validator": "guard_validity",
+            "verdict": "inconclusive"
+          }
+        ]
+      },
+      "evidenceReason": "deterministic_priority_invariant",
+      "explainerError": "Select Explain to request an evidence-grounded explanation and optional verified fix.",
+      "file": "<ROOT>/src/overflow.c",
+      "findingCode": "strcpy(dst, \"0123456789012345\");",
+      "fingerprint": "2692f70ea1a4a68f56a75bf1d404e7f0928055f6cdbda8c65a12bad543e6e22e",
+      "leadKind": "property-specific",
+      "likelihoodScore": 0.8363999999999999,
+      "likelihoodTier": "likely",
+      "mappingQuality": "exact",
+      "matchId": "requires login",
+      "message": "CWE-120: Unsafe use of strcpy() --- no bounds checking. Use strncpy(), strlcpy(), or std::string instead.\n",
+      "priorityScore": 0.9202079999999999,
+      "rankingFeatures": {
+        "engineAgreement": 2,
+        "isHighConfidence": true,
+        "leadKind": "property-specific",
+        "likelihoodScore": 0.8363999999999999,
+        "likelihoodTier": "likely",
+        "priorityScore": 0.9202079999999999,
+        "rankableUnresolved": {
+          "engineAgreement": 2,
+          "establishedFactCount": 7,
+          "missingEvidence": [],
+          "priorityScore": 0.9202079999999999,
+          "tier": "likely"
+        },
+        "reviewQueue": "verified",
+        "securitySeverity": "high"
+      },
+      "reviewQueue": "verified",
+      "ruleId": "cwe-120-strcpy-unsafe",
+      "scannerSnippet": "strcpy(dst, \"0123456789012345\")",
+      "securitySeverity": "high",
+      "sinkAnchor": {
+        "endColumn": 36,
+        "endLine": 3,
+        "file": "<ROOT>/src/overflow.c",
+        "revision": "3ef469c524cc96a899970128cdc882bef6748eaf8df4eb1e5f98217623cf57a1",
+        "snippet": "strcpy(dst, \"0123456789012345\")",
+        "startColumn": 5,
+        "startLine": 3,
+        "status": "anchored"
+      },
+      "sourceRevision": "3ef469c524cc96a899970128cdc882bef6748eaf8df4eb1e5f98217623cf57a1",
+      "sourceSha256": "0cb2099a739fc147ac6a8a9e2a0d4779cca29cb12daf6d3e558f378af5568c54",
+      "startColumn": 5,
+      "startLine": 3
+    }
+  ],
+  "campaignOutcomes": [
+    {
+      "configurationId": "default",
+      "engine": "semgrep",
+      "file": "<ROOT>/src/overflow.c",
+      "findings": [
+        {
+          "analysisProvenance": {
+            "configurationId": "default",
+            "mapping": "exact",
+            "observations": [
+              {
+                "configurationId": "default",
+                "mapping": "exact",
+                "originalSpan": {
+                  "endColumn": 36,
+                  "endLine": 3,
+                  "startColumn": 5,
+                  "startLine": 3
+                },
+                "receiptId": "<VOLATILE>",
+                "sourceMode": "raw"
+              }
+            ],
+            "originalSpan": {
+              "endColumn": 36,
+              "endLine": 3,
+              "startColumn": 5,
+              "startLine": 3
+            },
+            "receiptId": "<VOLATILE>",
+            "sourceMode": "raw"
+          },
+          "confidence": "HIGH",
+          "coordinateUnit": "utf16CodeUnits",
+          "cwe": "CWE-120",
+          "endColumn": 36,
+          "endLine": 3,
+          "engine": "semgrep",
+          "file": "<ROOT>/src/overflow.c",
+          "findingCode": "strcpy(dst, \"0123456789012345\");",
+          "mappingQuality": "exact",
+          "matchId": "requires login",
+          "message": "CWE-120: Unsafe use of strcpy() --- no bounds checking. Use strncpy(), strlcpy(), or std::string instead.\n",
+          "ruleId": "cwe-120-strcpy-unsafe",
+          "scannerSnippet": "strcpy(dst, \"0123456789012345\")",
+          "sourceSha256": "0cb2099a739fc147ac6a8a9e2a0d4779cca29cb12daf6d3e558f378af5568c54",
+          "startColumn": 5,
+          "startLine": 3
+        }
+      ],
+      "issues": [],
+      "mapping": "exact",
+      "receipt": {
+        "analysisVersion": "snapshot-v1",
+        "configurationId": "default",
+        "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "dependencyState": "unknown",
+        "id": "<UUID>",
+        "profileSha256": "<PATHHASH>",
+        "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+        "sourceSha256": "0cb2099a739fc147ac6a8a9e2a0d4779cca29cb12daf6d3e558f378af5568c54",
+        "sourceUri": "<ROOT>/src/overflow.c",
+        "toolIdentity": "semgrep <VERSION>"
+      },
+      "sourceMode": "raw",
+      "state": "complete"
+    },
+    {
+      "configurationId": "default",
+      "engine": "cppcheck",
+      "file": "<ROOT>/src/overflow.c",
+      "filteredFindings": 0,
+      "findings": [
+        {
+          "clusterId": "f44efa1695cd500281ebf4625f65881e46838c4aa9a7eb5b76bda8ac77fcc2c4",
+          "clusterMembers": [
+            {
+              "cwe": "CWE-788",
+              "endLine": 3,
+              "engine": "cppcheck",
+              "fingerprint": "86747715be452c87a01d2f57c7efcf1bd7bb24e6d8e8acff303a120ecbc12cad",
+              "message": "Buffer is accessed out of bounds: dst",
+              "ruleId": "bufferAccessOutOfBounds",
+              "startLine": 3
+            }
+          ],
+          "code": "void copy_fixed(const char *src) {\n    char dst[8];\n    strcpy(dst, \"0123456789012345\");\n}",
+          "codeStartLine": 1,
+          "confidence": "high",
+          "coordinateUnit": "utf16CodeUnits",
+          "corroboratingEngines": [
+            "semgrep",
+            "cppcheck"
+          ],
+          "cwe": "CWE-788",
+          "endColumn": 12,
+          "endLine": 3,
+          "engine": "cppcheck",
+          "file": "<ROOT>/src/overflow.c",
+          "findingCode": "strcpy(dst, \"0123456789012345\");",
+          "fingerprint": "86747715be452c87a01d2f57c7efcf1bd7bb24e6d8e8acff303a120ecbc12cad",
+          "mappingQuality": "exact",
+          "message": "Buffer is accessed out of bounds: dst",
+          "ruleId": "bufferAccessOutOfBounds",
+          "sinkAnchor": {
+            "endColumn": 12,
+            "endLine": 3,
+            "file": "<ROOT>/src/overflow.c",
+            "revision": "3ef469c524cc96a899970128cdc882bef6748eaf8df4eb1e5f98217623cf57a1",
+            "snippet": "strcpy(dst, \"0123456789012345\");",
+            "startColumn": 12,
+            "startLine": 3,
+            "status": "anchored"
+          },
+          "sourceRevision": "3ef469c524cc96a899970128cdc882bef6748eaf8df4eb1e5f98217623cf57a1",
+          "sourceSha256": "0cb2099a739fc147ac6a8a9e2a0d4779cca29cb12daf6d3e558f378af5568c54",
+          "startColumn": 12,
+          "startLine": 3
+        }
+      ],
+      "issues": [],
+      "mapping": "exact",
+      "receipt": {
+        "analysisVersion": "cppcheck-sarif-v2",
+        "configurationId": "default",
+        "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "dependencyState": "unknown",
+        "id": "<UUID>",
+        "profileSha256": "<PATHHASH>",
+        "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+        "sourceSha256": "0cb2099a739fc147ac6a8a9e2a0d4779cca29cb12daf6d3e558f378af5568c54",
+        "sourceUri": "<ROOT>/src/overflow.c",
+        "toolIdentity": "{\"command\":\"<cppcheck>\",\"args\":[\"--output-format=sarif\",\"--enable=warning,missingInclude\",\"--inconclusive\",\"--check-level=normal\",\"--inline-suppr\",\"--quiet\"],\"mode\":\"files\"}"
+      },
+      "sourceMode": "raw",
+      "state": "complete"
+    },
+    {
+      "configurationId": "default",
+      "engine": "vulsdetector-interval",
+      "file": "<ROOT>/src/overflow.c",
+      "findings": [],
+      "issues": [],
+      "mapping": "exact",
+      "receipt": {
+        "analysisVersion": "bounded-text-v1",
+        "configurationId": "default",
+        "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "dependencyState": "unknown",
+        "id": "<UUID>",
+        "profileSha256": "<PATHHASH>",
+        "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+        "sourceSha256": "0cb2099a739fc147ac6a8a9e2a0d4779cca29cb12daf6d3e558f378af5568c54",
+        "sourceUri": "<ROOT>/src/overflow.c",
+        "toolIdentity": "vulsdetector-interval:bounded-text-v1"
+      },
+      "sourceMode": "raw",
+      "state": "complete"
+    },
+    {
+      "configurationId": "default",
+      "engine": "vulsdetector-lifetime",
+      "file": "<ROOT>/src/overflow.c",
+      "findings": [],
+      "issues": [],
+      "mapping": "exact",
+      "receipt": {
+        "analysisVersion": "bounded-text-v1",
+        "configurationId": "default",
+        "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "dependencyState": "unknown",
+        "id": "<UUID>",
+        "profileSha256": "<PATHHASH>",
+        "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+        "sourceSha256": "0cb2099a739fc147ac6a8a9e2a0d4779cca29cb12daf6d3e558f378af5568c54",
+        "sourceUri": "<ROOT>/src/overflow.c",
+        "toolIdentity": "vulsdetector-lifetime:bounded-text-v1"
+      },
+      "sourceMode": "raw",
+      "state": "complete"
+    },
+    {
+      "configurationId": "default",
+      "engine": "vulsdetector-buffer-summary",
+      "file": "<ROOT>/src/overflow.c",
+      "findings": [],
+      "issues": [],
+      "mapping": "exact",
+      "receipt": {
+        "analysisVersion": "bounded-text-v1",
+        "configurationId": "default",
+        "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "dependencyState": "unknown",
+        "id": "<UUID>",
+        "profileSha256": "<PATHHASH>",
+        "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+        "sourceSha256": "0cb2099a739fc147ac6a8a9e2a0d4779cca29cb12daf6d3e558f378af5568c54",
+        "sourceUri": "<ROOT>/src/overflow.c",
+        "toolIdentity": "vulsdetector-buffer-summary:bounded-text-v1"
+      },
+      "sourceMode": "raw",
+      "state": "complete"
+    },
+    {
+      "configurationId": "default",
+      "engine": "secrets",
+      "file": "<ROOT>/src/overflow.c",
+      "findings": [],
+      "issues": [],
+      "mapping": "exact",
+      "receipt": {
+        "analysisVersion": "bounded-text-v1",
+        "configurationId": "default",
+        "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "dependencyState": "unknown",
+        "id": "<UUID>",
+        "profileSha256": "<PATHHASH>",
+        "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+        "sourceSha256": "0cb2099a739fc147ac6a8a9e2a0d4779cca29cb12daf6d3e558f378af5568c54",
+        "sourceUri": "<ROOT>/src/overflow.c",
+        "toolIdentity": "secrets:bounded-text-v1"
+      },
+      "sourceMode": "raw",
+      "state": "complete"
+    },
+    {
+      "configurationId": "default",
+      "engine": "semgrep",
+      "file": "<ROOT>/src/safe.c",
+      "findings": [],
+      "issues": [],
+      "mapping": "exact",
+      "receipt": {
+        "analysisVersion": "snapshot-v1",
+        "configurationId": "default",
+        "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "dependencyState": "unknown",
+        "id": "<UUID>",
+        "profileSha256": "<PATHHASH>",
+        "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+        "sourceSha256": "847707b4ae2992f381781c5085511f0a8c0b2720cf8c8d6ce4438272ccf4e7d0",
+        "sourceUri": "<ROOT>/src/safe.c",
+        "toolIdentity": "semgrep <VERSION>"
+      },
+      "sourceMode": "raw",
+      "state": "complete"
+    },
+    {
+      "configurationId": "default",
+      "engine": "cppcheck",
+      "file": "<ROOT>/src/safe.c",
+      "filteredFindings": 0,
+      "findings": [],
+      "issues": [],
+      "mapping": "exact",
+      "receipt": {
+        "analysisVersion": "cppcheck-sarif-v2",
+        "configurationId": "default",
+        "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "dependencyState": "unknown",
+        "id": "<UUID>",
+        "profileSha256": "<PATHHASH>",
+        "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+        "sourceSha256": "847707b4ae2992f381781c5085511f0a8c0b2720cf8c8d6ce4438272ccf4e7d0",
+        "sourceUri": "<ROOT>/src/safe.c",
+        "toolIdentity": "{\"command\":\"<cppcheck>\",\"args\":[\"--output-format=sarif\",\"--enable=warning,missingInclude\",\"--inconclusive\",\"--check-level=normal\",\"--inline-suppr\",\"--quiet\"],\"mode\":\"files\"}"
+      },
+      "sourceMode": "raw",
+      "state": "complete"
+    },
+    {
+      "configurationId": "default",
+      "engine": "vulsdetector-interval",
+      "file": "<ROOT>/src/safe.c",
+      "findings": [],
+      "issues": [],
+      "mapping": "exact",
+      "receipt": {
+        "analysisVersion": "bounded-text-v1",
+        "configurationId": "default",
+        "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "dependencyState": "unknown",
+        "id": "<UUID>",
+        "profileSha256": "<PATHHASH>",
+        "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+        "sourceSha256": "847707b4ae2992f381781c5085511f0a8c0b2720cf8c8d6ce4438272ccf4e7d0",
+        "sourceUri": "<ROOT>/src/safe.c",
+        "toolIdentity": "vulsdetector-interval:bounded-text-v1"
+      },
+      "sourceMode": "raw",
+      "state": "complete"
+    },
+    {
+      "configurationId": "default",
+      "engine": "vulsdetector-lifetime",
+      "file": "<ROOT>/src/safe.c",
+      "findings": [],
+      "issues": [],
+      "mapping": "exact",
+      "receipt": {
+        "analysisVersion": "bounded-text-v1",
+        "configurationId": "default",
+        "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "dependencyState": "unknown",
+        "id": "<UUID>",
+        "profileSha256": "<PATHHASH>",
+        "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+        "sourceSha256": "847707b4ae2992f381781c5085511f0a8c0b2720cf8c8d6ce4438272ccf4e7d0",
+        "sourceUri": "<ROOT>/src/safe.c",
+        "toolIdentity": "vulsdetector-lifetime:bounded-text-v1"
+      },
+      "sourceMode": "raw",
+      "state": "complete"
+    },
+    {
+      "configurationId": "default",
+      "engine": "vulsdetector-buffer-summary",
+      "file": "<ROOT>/src/safe.c",
+      "findings": [],
+      "issues": [],
+      "mapping": "exact",
+      "receipt": {
+        "analysisVersion": "bounded-text-v1",
+        "configurationId": "default",
+        "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "dependencyState": "unknown",
+        "id": "<UUID>",
+        "profileSha256": "<PATHHASH>",
+        "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+        "sourceSha256": "847707b4ae2992f381781c5085511f0a8c0b2720cf8c8d6ce4438272ccf4e7d0",
+        "sourceUri": "<ROOT>/src/safe.c",
+        "toolIdentity": "vulsdetector-buffer-summary:bounded-text-v1"
+      },
+      "sourceMode": "raw",
+      "state": "complete"
+    },
+    {
+      "configurationId": "default",
+      "engine": "secrets",
+      "file": "<ROOT>/src/safe.c",
+      "findings": [],
+      "issues": [],
+      "mapping": "exact",
+      "receipt": {
+        "analysisVersion": "bounded-text-v1",
+        "configurationId": "default",
+        "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "dependencyState": "unknown",
+        "id": "<UUID>",
+        "profileSha256": "<PATHHASH>",
+        "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+        "sourceSha256": "847707b4ae2992f381781c5085511f0a8c0b2720cf8c8d6ce4438272ccf4e7d0",
+        "sourceUri": "<ROOT>/src/safe.c",
+        "toolIdentity": "secrets:bounded-text-v1"
+      },
+      "sourceMode": "raw",
+      "state": "complete"
+    },
+    {
+      "configurationId": "default",
+      "engine": "vulsdetector-structural",
+      "file": "<ROOT>/src/overflow.c",
+      "findings": [],
+      "issues": [
+        {
+          "code": "structural-compiler-unavailable",
+          "file": "<ROOT>/src/overflow.c",
+          "message": "Build profile fallback-<PATHHASH>: JSON AST analysis requires the selected Clang driver. The project compiler is not automatically replaced."
+        },
+        {
+          "code": "structural-dependency-closure-unknown",
+          "file": "<ROOT>/src/overflow.c",
+          "message": "Response and declared header hashes are recorded; transitive compiler include dependencies are not yet captured."
+        },
+        {
+          "code": "structural-build-database-missing",
+          "file": "<ROOT>/src/overflow.c",
+          "message": "No compilation database; using disclosed fallback language flags."
+        },
+        {
+          "code": "structural-driver-mode-unsupported",
+          "file": "<ROOT>/src/overflow.c",
+          "message": "JSON AST analysis requires the selected Clang driver. The project compiler is not automatically replaced."
+        }
+      ],
+      "mapping": "exact",
+      "receipt": {
+        "analysisVersion": "structural-v2-range-loop",
+        "configurationId": "default",
+        "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "dependencyState": "unknown",
+        "id": "<UUID>",
+        "profileSha256": "<PATHHASH>",
+        "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+        "sourceSha256": "0cb2099a739fc147ac6a8a9e2a0d4779cca29cb12daf6d3e558f378af5568c54",
+        "sourceUri": "<ROOT>/src/overflow.c",
+        "toolIdentity": "semgrep <VERSION>"
+      },
+      "sourceMode": "compiler-ast",
+      "state": "partial"
+    },
+    {
+      "configurationId": "default",
+      "engine": "vulsdetector-structural",
+      "file": "<ROOT>/src/safe.c",
+      "findings": [],
+      "issues": [
+        {
+          "code": "structural-compiler-unavailable",
+          "file": "<ROOT>/src/safe.c",
+          "message": "Build profile fallback-<PATHHASH>: JSON AST analysis requires the selected Clang driver. The project compiler is not automatically replaced."
+        },
+        {
+          "code": "structural-dependency-closure-unknown",
+          "file": "<ROOT>/src/safe.c",
+          "message": "Response and declared header hashes are recorded; transitive compiler include dependencies are not yet captured."
+        },
+        {
+          "code": "structural-build-database-missing",
+          "file": "<ROOT>/src/safe.c",
+          "message": "No compilation database; using disclosed fallback language flags."
+        },
+        {
+          "code": "structural-driver-mode-unsupported",
+          "file": "<ROOT>/src/safe.c",
+          "message": "JSON AST analysis requires the selected Clang driver. The project compiler is not automatically replaced."
+        }
+      ],
+      "mapping": "exact",
+      "receipt": {
+        "analysisVersion": "structural-v2-range-loop",
+        "configurationId": "default",
+        "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "dependencyState": "unknown",
+        "id": "<UUID>",
+        "profileSha256": "<PATHHASH>",
+        "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+        "sourceSha256": "847707b4ae2992f381781c5085511f0a8c0b2720cf8c8d6ce4438272ccf4e7d0",
+        "sourceUri": "<ROOT>/src/safe.c",
+        "toolIdentity": "semgrep <VERSION>"
+      },
+      "sourceMode": "compiler-ast",
+      "state": "partial"
+    }
+  ],
+  "scanSummary": {
+    "campaign": {
+      "availableEngines": [
+        "semgrep",
+        "cppcheck",
+        "codeql",
+        "vulsdetector-interval",
+        "vulsdetector-lifetime",
+        "vulsdetector-buffer-summary",
+        "secrets",
+        "vulsdetector-structural"
+      ],
+      "budgets": {
+        "admittedFiles": 2,
+        "contextIndexedBytes": 165,
+        "contextIndexedFiles": 2,
+        "contextResolutionMaxFiles": 4000,
+        "contextTruncated": false,
+        "deferredByAdmissionFiles": 0,
+        "localAnalysisDeferredFiles": 0,
+        "localAnalysisMaxFiles": 500,
+        "localAnalysisMaxTotalBytes": 32000000,
+        "localAnalysisSelectedFiles": 2,
+        "snapshotStoreBytes": 190,
+        "snapshotStoreEntries": 2,
+        "snapshotStoreEvictedCount": 0,
+        "sourceAdmissionLimit": 10000
+      },
+      "cancelled": false,
+      "discovery": {
+        "discoveryComplete": true,
+        "excludePatterns": [
+          "**/{.git,node_modules,dist,out,build,cmake-build*,.vscode,.vulsdetector-*,test,tests,docs,examples,contrib,vendor,third_party,external}/**",
+          "**/{test,tests,demo,example,examples,sample,samples}{,[-_]*}/**",
+          "**/*{test,tests}.cpp",
+          "**/{test,tests,demo,example,sample}{,[-_.]*}.{c,cc,cpp,cxx,h,hh,hpp,hxx}",
+          "**/*[-_.]{test,tests,demo,example,sample}{,[-_.]*}.{c,cc,cpp,cxx,h,hh,hpp,hxx}"
+        ],
+        "excludedDirectories": [],
+        "excludedFiles": [],
+        "includePatterns": [
+          "**/*.{c,cc,cpp,cxx,h,hh,hpp,hxx}"
+        ],
+        "includedFiles": [
+          "<ROOT>/src/overflow.c",
+          "<ROOT>/src/safe.c"
+        ],
+        "issues": [],
+        "roots": [
+          "<ROOT>"
+        ]
+      },
+      "enabledEngines": [
+        "semgrep",
+        "cppcheck",
+        "vulsdetector-interval",
+        "vulsdetector-lifetime",
+        "vulsdetector-buffer-summary",
+        "secrets",
+        "vulsdetector-structural"
+      ],
+      "engineTimings": {
+        "codeqlMs": "<VOLATILE>",
+        "cppcheckMs": "<VOLATILE>",
+        "discoveryMs": "<VOLATILE>",
+        "interproceduralLocalMs": "<VOLATILE>",
+        "semgrepMs": "<VOLATILE>"
+      },
+      "outcomes": [
+        {
+          "configurationId": "default",
+          "engine": "semgrep",
+          "file": "<ROOT>/src/overflow.c",
+          "findings": [
+            {
+              "analysisProvenance": {
+                "configurationId": "default",
+                "mapping": "exact",
+                "observations": [
+                  {
+                    "configurationId": "default",
+                    "mapping": "exact",
+                    "originalSpan": {
+                      "endColumn": 36,
+                      "endLine": 3,
+                      "startColumn": 5,
+                      "startLine": 3
+                    },
+                    "receiptId": "<VOLATILE>",
+                    "sourceMode": "raw"
+                  }
+                ],
+                "originalSpan": {
+                  "endColumn": 36,
+                  "endLine": 3,
+                  "startColumn": 5,
+                  "startLine": 3
+                },
+                "receiptId": "<VOLATILE>",
+                "sourceMode": "raw"
+              },
+              "confidence": "HIGH",
+              "coordinateUnit": "utf16CodeUnits",
+              "cwe": "CWE-120",
+              "endColumn": 36,
+              "endLine": 3,
+              "engine": "semgrep",
+              "file": "<ROOT>/src/overflow.c",
+              "findingCode": "strcpy(dst, \"0123456789012345\");",
+              "mappingQuality": "exact",
+              "matchId": "requires login",
+              "message": "CWE-120: Unsafe use of strcpy() --- no bounds checking. Use strncpy(), strlcpy(), or std::string instead.\n",
+              "ruleId": "cwe-120-strcpy-unsafe",
+              "scannerSnippet": "strcpy(dst, \"0123456789012345\")",
+              "sourceSha256": "0cb2099a739fc147ac6a8a9e2a0d4779cca29cb12daf6d3e558f378af5568c54",
+              "startColumn": 5,
+              "startLine": 3
+            }
+          ],
+          "issues": [],
+          "mapping": "exact",
+          "receipt": {
+            "analysisVersion": "snapshot-v1",
+            "configurationId": "default",
+            "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "dependencyState": "unknown",
+            "id": "<UUID>",
+            "profileSha256": "<PATHHASH>",
+            "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+            "sourceSha256": "0cb2099a739fc147ac6a8a9e2a0d4779cca29cb12daf6d3e558f378af5568c54",
+            "sourceUri": "<ROOT>/src/overflow.c",
+            "toolIdentity": "semgrep <VERSION>"
+          },
+          "sourceMode": "raw",
+          "state": "complete"
+        },
+        {
+          "configurationId": "default",
+          "engine": "cppcheck",
+          "file": "<ROOT>/src/overflow.c",
+          "filteredFindings": 0,
+          "findings": [
+            {
+              "clusterId": "f44efa1695cd500281ebf4625f65881e46838c4aa9a7eb5b76bda8ac77fcc2c4",
+              "clusterMembers": [
+                {
+                  "cwe": "CWE-788",
+                  "endLine": 3,
+                  "engine": "cppcheck",
+                  "fingerprint": "86747715be452c87a01d2f57c7efcf1bd7bb24e6d8e8acff303a120ecbc12cad",
+                  "message": "Buffer is accessed out of bounds: dst",
+                  "ruleId": "bufferAccessOutOfBounds",
+                  "startLine": 3
+                }
+              ],
+              "code": "void copy_fixed(const char *src) {\n    char dst[8];\n    strcpy(dst, \"0123456789012345\");\n}",
+              "codeStartLine": 1,
+              "confidence": "high",
+              "coordinateUnit": "utf16CodeUnits",
+              "corroboratingEngines": [
+                "semgrep",
+                "cppcheck"
+              ],
+              "cwe": "CWE-788",
+              "endColumn": 12,
+              "endLine": 3,
+              "engine": "cppcheck",
+              "file": "<ROOT>/src/overflow.c",
+              "findingCode": "strcpy(dst, \"0123456789012345\");",
+              "fingerprint": "86747715be452c87a01d2f57c7efcf1bd7bb24e6d8e8acff303a120ecbc12cad",
+              "mappingQuality": "exact",
+              "message": "Buffer is accessed out of bounds: dst",
+              "ruleId": "bufferAccessOutOfBounds",
+              "sinkAnchor": {
+                "endColumn": 12,
+                "endLine": 3,
+                "file": "<ROOT>/src/overflow.c",
+                "revision": "3ef469c524cc96a899970128cdc882bef6748eaf8df4eb1e5f98217623cf57a1",
+                "snippet": "strcpy(dst, \"0123456789012345\");",
+                "startColumn": 12,
+                "startLine": 3,
+                "status": "anchored"
+              },
+              "sourceRevision": "3ef469c524cc96a899970128cdc882bef6748eaf8df4eb1e5f98217623cf57a1",
+              "sourceSha256": "0cb2099a739fc147ac6a8a9e2a0d4779cca29cb12daf6d3e558f378af5568c54",
+              "startColumn": 12,
+              "startLine": 3
+            }
+          ],
+          "issues": [],
+          "mapping": "exact",
+          "receipt": {
+            "analysisVersion": "cppcheck-sarif-v2",
+            "configurationId": "default",
+            "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "dependencyState": "unknown",
+            "id": "<UUID>",
+            "profileSha256": "<PATHHASH>",
+            "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+            "sourceSha256": "0cb2099a739fc147ac6a8a9e2a0d4779cca29cb12daf6d3e558f378af5568c54",
+            "sourceUri": "<ROOT>/src/overflow.c",
+            "toolIdentity": "{\"command\":\"<cppcheck>\",\"args\":[\"--output-format=sarif\",\"--enable=warning,missingInclude\",\"--inconclusive\",\"--check-level=normal\",\"--inline-suppr\",\"--quiet\"],\"mode\":\"files\"}"
+          },
+          "sourceMode": "raw",
+          "state": "complete"
+        },
+        {
+          "configurationId": "default",
+          "engine": "vulsdetector-interval",
+          "file": "<ROOT>/src/overflow.c",
+          "findings": [],
+          "issues": [],
+          "mapping": "exact",
+          "receipt": {
+            "analysisVersion": "bounded-text-v1",
+            "configurationId": "default",
+            "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "dependencyState": "unknown",
+            "id": "<UUID>",
+            "profileSha256": "<PATHHASH>",
+            "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+            "sourceSha256": "0cb2099a739fc147ac6a8a9e2a0d4779cca29cb12daf6d3e558f378af5568c54",
+            "sourceUri": "<ROOT>/src/overflow.c",
+            "toolIdentity": "vulsdetector-interval:bounded-text-v1"
+          },
+          "sourceMode": "raw",
+          "state": "complete"
+        },
+        {
+          "configurationId": "default",
+          "engine": "vulsdetector-lifetime",
+          "file": "<ROOT>/src/overflow.c",
+          "findings": [],
+          "issues": [],
+          "mapping": "exact",
+          "receipt": {
+            "analysisVersion": "bounded-text-v1",
+            "configurationId": "default",
+            "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "dependencyState": "unknown",
+            "id": "<UUID>",
+            "profileSha256": "<PATHHASH>",
+            "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+            "sourceSha256": "0cb2099a739fc147ac6a8a9e2a0d4779cca29cb12daf6d3e558f378af5568c54",
+            "sourceUri": "<ROOT>/src/overflow.c",
+            "toolIdentity": "vulsdetector-lifetime:bounded-text-v1"
+          },
+          "sourceMode": "raw",
+          "state": "complete"
+        },
+        {
+          "configurationId": "default",
+          "engine": "vulsdetector-buffer-summary",
+          "file": "<ROOT>/src/overflow.c",
+          "findings": [],
+          "issues": [],
+          "mapping": "exact",
+          "receipt": {
+            "analysisVersion": "bounded-text-v1",
+            "configurationId": "default",
+            "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "dependencyState": "unknown",
+            "id": "<UUID>",
+            "profileSha256": "<PATHHASH>",
+            "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+            "sourceSha256": "0cb2099a739fc147ac6a8a9e2a0d4779cca29cb12daf6d3e558f378af5568c54",
+            "sourceUri": "<ROOT>/src/overflow.c",
+            "toolIdentity": "vulsdetector-buffer-summary:bounded-text-v1"
+          },
+          "sourceMode": "raw",
+          "state": "complete"
+        },
+        {
+          "configurationId": "default",
+          "engine": "secrets",
+          "file": "<ROOT>/src/overflow.c",
+          "findings": [],
+          "issues": [],
+          "mapping": "exact",
+          "receipt": {
+            "analysisVersion": "bounded-text-v1",
+            "configurationId": "default",
+            "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "dependencyState": "unknown",
+            "id": "<UUID>",
+            "profileSha256": "<PATHHASH>",
+            "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+            "sourceSha256": "0cb2099a739fc147ac6a8a9e2a0d4779cca29cb12daf6d3e558f378af5568c54",
+            "sourceUri": "<ROOT>/src/overflow.c",
+            "toolIdentity": "secrets:bounded-text-v1"
+          },
+          "sourceMode": "raw",
+          "state": "complete"
+        },
+        {
+          "configurationId": "default",
+          "engine": "semgrep",
+          "file": "<ROOT>/src/safe.c",
+          "findings": [],
+          "issues": [],
+          "mapping": "exact",
+          "receipt": {
+            "analysisVersion": "snapshot-v1",
+            "configurationId": "default",
+            "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "dependencyState": "unknown",
+            "id": "<UUID>",
+            "profileSha256": "<PATHHASH>",
+            "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+            "sourceSha256": "847707b4ae2992f381781c5085511f0a8c0b2720cf8c8d6ce4438272ccf4e7d0",
+            "sourceUri": "<ROOT>/src/safe.c",
+            "toolIdentity": "semgrep <VERSION>"
+          },
+          "sourceMode": "raw",
+          "state": "complete"
+        },
+        {
+          "configurationId": "default",
+          "engine": "cppcheck",
+          "file": "<ROOT>/src/safe.c",
+          "filteredFindings": 0,
+          "findings": [],
+          "issues": [],
+          "mapping": "exact",
+          "receipt": {
+            "analysisVersion": "cppcheck-sarif-v2",
+            "configurationId": "default",
+            "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "dependencyState": "unknown",
+            "id": "<UUID>",
+            "profileSha256": "<PATHHASH>",
+            "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+            "sourceSha256": "847707b4ae2992f381781c5085511f0a8c0b2720cf8c8d6ce4438272ccf4e7d0",
+            "sourceUri": "<ROOT>/src/safe.c",
+            "toolIdentity": "{\"command\":\"<cppcheck>\",\"args\":[\"--output-format=sarif\",\"--enable=warning,missingInclude\",\"--inconclusive\",\"--check-level=normal\",\"--inline-suppr\",\"--quiet\"],\"mode\":\"files\"}"
+          },
+          "sourceMode": "raw",
+          "state": "complete"
+        },
+        {
+          "configurationId": "default",
+          "engine": "vulsdetector-interval",
+          "file": "<ROOT>/src/safe.c",
+          "findings": [],
+          "issues": [],
+          "mapping": "exact",
+          "receipt": {
+            "analysisVersion": "bounded-text-v1",
+            "configurationId": "default",
+            "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "dependencyState": "unknown",
+            "id": "<UUID>",
+            "profileSha256": "<PATHHASH>",
+            "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+            "sourceSha256": "847707b4ae2992f381781c5085511f0a8c0b2720cf8c8d6ce4438272ccf4e7d0",
+            "sourceUri": "<ROOT>/src/safe.c",
+            "toolIdentity": "vulsdetector-interval:bounded-text-v1"
+          },
+          "sourceMode": "raw",
+          "state": "complete"
+        },
+        {
+          "configurationId": "default",
+          "engine": "vulsdetector-lifetime",
+          "file": "<ROOT>/src/safe.c",
+          "findings": [],
+          "issues": [],
+          "mapping": "exact",
+          "receipt": {
+            "analysisVersion": "bounded-text-v1",
+            "configurationId": "default",
+            "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "dependencyState": "unknown",
+            "id": "<UUID>",
+            "profileSha256": "<PATHHASH>",
+            "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+            "sourceSha256": "847707b4ae2992f381781c5085511f0a8c0b2720cf8c8d6ce4438272ccf4e7d0",
+            "sourceUri": "<ROOT>/src/safe.c",
+            "toolIdentity": "vulsdetector-lifetime:bounded-text-v1"
+          },
+          "sourceMode": "raw",
+          "state": "complete"
+        },
+        {
+          "configurationId": "default",
+          "engine": "vulsdetector-buffer-summary",
+          "file": "<ROOT>/src/safe.c",
+          "findings": [],
+          "issues": [],
+          "mapping": "exact",
+          "receipt": {
+            "analysisVersion": "bounded-text-v1",
+            "configurationId": "default",
+            "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "dependencyState": "unknown",
+            "id": "<UUID>",
+            "profileSha256": "<PATHHASH>",
+            "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+            "sourceSha256": "847707b4ae2992f381781c5085511f0a8c0b2720cf8c8d6ce4438272ccf4e7d0",
+            "sourceUri": "<ROOT>/src/safe.c",
+            "toolIdentity": "vulsdetector-buffer-summary:bounded-text-v1"
+          },
+          "sourceMode": "raw",
+          "state": "complete"
+        },
+        {
+          "configurationId": "default",
+          "engine": "secrets",
+          "file": "<ROOT>/src/safe.c",
+          "findings": [],
+          "issues": [],
+          "mapping": "exact",
+          "receipt": {
+            "analysisVersion": "bounded-text-v1",
+            "configurationId": "default",
+            "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "dependencyState": "unknown",
+            "id": "<UUID>",
+            "profileSha256": "<PATHHASH>",
+            "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+            "sourceSha256": "847707b4ae2992f381781c5085511f0a8c0b2720cf8c8d6ce4438272ccf4e7d0",
+            "sourceUri": "<ROOT>/src/safe.c",
+            "toolIdentity": "secrets:bounded-text-v1"
+          },
+          "sourceMode": "raw",
+          "state": "complete"
+        },
+        {
+          "configurationId": "default",
+          "engine": "vulsdetector-structural",
+          "file": "<ROOT>/src/overflow.c",
+          "findings": [],
+          "issues": [
+            {
+              "code": "structural-compiler-unavailable",
+              "file": "<ROOT>/src/overflow.c",
+              "message": "Build profile fallback-<PATHHASH>: JSON AST analysis requires the selected Clang driver. The project compiler is not automatically replaced."
+            },
+            {
+              "code": "structural-dependency-closure-unknown",
+              "file": "<ROOT>/src/overflow.c",
+              "message": "Response and declared header hashes are recorded; transitive compiler include dependencies are not yet captured."
+            },
+            {
+              "code": "structural-build-database-missing",
+              "file": "<ROOT>/src/overflow.c",
+              "message": "No compilation database; using disclosed fallback language flags."
+            },
+            {
+              "code": "structural-driver-mode-unsupported",
+              "file": "<ROOT>/src/overflow.c",
+              "message": "JSON AST analysis requires the selected Clang driver. The project compiler is not automatically replaced."
+            }
+          ],
+          "mapping": "exact",
+          "receipt": {
+            "analysisVersion": "structural-v2-range-loop",
+            "configurationId": "default",
+            "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "dependencyState": "unknown",
+            "id": "<UUID>",
+            "profileSha256": "<PATHHASH>",
+            "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+            "sourceSha256": "0cb2099a739fc147ac6a8a9e2a0d4779cca29cb12daf6d3e558f378af5568c54",
+            "sourceUri": "<ROOT>/src/overflow.c",
+            "toolIdentity": "semgrep <VERSION>"
+          },
+          "sourceMode": "compiler-ast",
+          "state": "partial"
+        },
+        {
+          "configurationId": "default",
+          "engine": "vulsdetector-structural",
+          "file": "<ROOT>/src/safe.c",
+          "findings": [],
+          "issues": [
+            {
+              "code": "structural-compiler-unavailable",
+              "file": "<ROOT>/src/safe.c",
+              "message": "Build profile fallback-<PATHHASH>: JSON AST analysis requires the selected Clang driver. The project compiler is not automatically replaced."
+            },
+            {
+              "code": "structural-dependency-closure-unknown",
+              "file": "<ROOT>/src/safe.c",
+              "message": "Response and declared header hashes are recorded; transitive compiler include dependencies are not yet captured."
+            },
+            {
+              "code": "structural-build-database-missing",
+              "file": "<ROOT>/src/safe.c",
+              "message": "No compilation database; using disclosed fallback language flags."
+            },
+            {
+              "code": "structural-driver-mode-unsupported",
+              "file": "<ROOT>/src/safe.c",
+              "message": "JSON AST analysis requires the selected Clang driver. The project compiler is not automatically replaced."
+            }
+          ],
+          "mapping": "exact",
+          "receipt": {
+            "analysisVersion": "structural-v2-range-loop",
+            "configurationId": "default",
+            "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "dependencyState": "unknown",
+            "id": "<UUID>",
+            "profileSha256": "<PATHHASH>",
+            "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+            "sourceSha256": "847707b4ae2992f381781c5085511f0a8c0b2720cf8c8d6ce4438272ccf4e7d0",
+            "sourceUri": "<ROOT>/src/safe.c",
+            "toolIdentity": "semgrep <VERSION>"
+          },
+          "sourceMode": "compiler-ast",
+          "state": "partial"
+        }
+      ],
+      "persistedReceiptPath": ".vulsdetector-reports/scan-coverage-receipt.json",
+      "requestedConfigurationIds": [
+        "default"
+      ],
+      "scanId": "<VOLATILE>",
+      "schemaVersion": 1,
+      "superseded": false
+    },
+    "codeqlAdditionalCount": 0,
+    "codeqlCount": 0,
+    "codeqlStatus": "disabled",
+    "cppcheckAdditionalCount": 0,
+    "cppcheckCount": 1,
+    "cppcheckStatus": "1 security findings",
+    "explainerLabel": "Ollama / vulsdetector-explainer (Privacy Mode)",
+    "rankingLabel": "Deterministic invariant evidence (all alerts retained)",
+    "scanTarget": "vulsdetector-golden-<ID>",
+    "scannedFiles": 2,
+    "semgrepCount": 1
+  },
+  "coverageReceipt": [
+    {
+      "file": ".vulsdetector-reports/scan-coverage-receipt.json",
+      "content": {
+        "admissions": {
+          "admittedFiles": 2,
+          "deferredFiles": 0,
+          "discoveredFiles": 2,
+          "discoveryComplete": true,
+          "excludedDirectories": 0,
+          "excludedFiles": 0
+        },
+        "budgets": {
+          "admittedFiles": 2,
+          "contextIndexedBytes": 165,
+          "contextIndexedFiles": 2,
+          "contextResolutionMaxFiles": 4000,
+          "contextTruncated": false,
+          "deferredByAdmissionFiles": 0,
+          "localAnalysisDeferredFiles": 0,
+          "localAnalysisMaxFiles": 500,
+          "localAnalysisMaxTotalBytes": 32000000,
+          "localAnalysisSelectedFiles": 2,
+          "snapshotStoreBytes": 190,
+          "snapshotStoreEntries": 2,
+          "snapshotStoreEvictedCount": 0,
+          "sourceAdmissionLimit": 10000
+        },
+        "canReportNoFindings": false,
+        "cancelled": false,
+        "cleanResultDecision": {
+          "canReportNoFindings": false,
+          "reason": "One or more checks reported findings."
+        },
+        "counts": {
+          "analyzedFiles": 2,
+          "cancelledFiles": 0,
+          "completeFiles": 0,
+          "cppcheckFilteredFindings": 0,
+          "discoveryComplete": true,
+          "excludedFiles": 0,
+          "failedFiles": 0,
+          "includedFiles": 2,
+          "partialFiles": 2,
+          "scopedComplete": false,
+          "skippedFiles": 0,
+          "unknownFiles": 0
+        },
+        "disabledEngines": [
+          "codeql"
+        ],
+        "discovery": {
+          "discoveryComplete": true,
+          "excludePatterns": [
+            "**/{.git,node_modules,dist,out,build,cmake-build*,.vscode,.vulsdetector-*,test,tests,docs,examples,contrib,vendor,third_party,external}/**",
+            "**/{test,tests,demo,example,examples,sample,samples}{,[-_]*}/**",
+            "**/*{test,tests}.cpp",
+            "**/{test,tests,demo,example,sample}{,[-_.]*}.{c,cc,cpp,cxx,h,hh,hpp,hxx}",
+            "**/*[-_.]{test,tests,demo,example,sample}{,[-_.]*}.{c,cc,cpp,cxx,h,hh,hpp,hxx}"
+          ],
+          "excludedDirectories": [],
+          "excludedFiles": [],
+          "includePatterns": [
+            "**/*.{c,cc,cpp,cxx,h,hh,hpp,hxx}"
+          ],
+          "includedFiles": [
+            "src/overflow.c",
+            "src/safe.c"
+          ],
+          "issues": [],
+          "roots": [
+            "."
+          ]
+        },
+        "enabledEngines": [
+          "semgrep",
+          "cppcheck",
+          "vulsdetector-interval",
+          "vulsdetector-lifetime",
+          "vulsdetector-buffer-summary",
+          "secrets",
+          "vulsdetector-structural"
+        ],
+        "engineOutcomes": [
+          {
+            "configurationId": "default",
+            "engine": "semgrep",
+            "file": "src/overflow.c",
+            "findings": [
+              {
+                "analysisProvenance": {
+                  "configurationId": "default",
+                  "mapping": "exact",
+                  "observations": [
+                    {
+                      "configurationId": "default",
+                      "mapping": "exact",
+                      "originalSpan": {
+                        "endColumn": 36,
+                        "endLine": 3,
+                        "startColumn": 5,
+                        "startLine": 3
+                      },
+                      "receiptId": "<VOLATILE>",
+                      "sourceMode": "raw"
+                    }
+                  ],
+                  "originalSpan": {
+                    "endColumn": 36,
+                    "endLine": 3,
+                    "startColumn": 5,
+                    "startLine": 3
+                  },
+                  "receiptId": "<VOLATILE>",
+                  "sourceMode": "raw"
+                },
+                "confidence": "HIGH",
+                "coordinateUnit": "utf16CodeUnits",
+                "cwe": "CWE-120",
+                "endColumn": 36,
+                "endLine": 3,
+                "engine": "semgrep",
+                "file": "<ROOT>/src/overflow.c",
+                "findingCode": "strcpy(dst, \"0123456789012345\");",
+                "mappingQuality": "exact",
+                "matchId": "requires login",
+                "message": "CWE-120: Unsafe use of strcpy() --- no bounds checking. Use strncpy(), strlcpy(), or std::string instead.\n",
+                "ruleId": "cwe-120-strcpy-unsafe",
+                "scannerSnippet": "strcpy(dst, \"0123456789012345\")",
+                "sourceSha256": "0cb2099a739fc147ac6a8a9e2a0d4779cca29cb12daf6d3e558f378af5568c54",
+                "startColumn": 5,
+                "startLine": 3
+              }
+            ],
+            "issues": [],
+            "mapping": "exact",
+            "receipt": {
+              "analysisVersion": "snapshot-v1",
+              "configurationId": "default",
+              "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "dependencyState": "unknown",
+              "id": "<UUID>",
+              "profileSha256": "<PATHHASH>",
+              "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+              "sourceSha256": "0cb2099a739fc147ac6a8a9e2a0d4779cca29cb12daf6d3e558f378af5568c54",
+              "sourceUri": "src/overflow.c",
+              "toolIdentity": "semgrep <VERSION>"
+            },
+            "sourceMode": "raw",
+            "state": "complete"
+          },
+          {
+            "configurationId": "default",
+            "engine": "cppcheck",
+            "file": "src/overflow.c",
+            "filteredFindings": 0,
+            "findings": [
+              {
+                "clusterId": "f44efa1695cd500281ebf4625f65881e46838c4aa9a7eb5b76bda8ac77fcc2c4",
+                "clusterMembers": [
+                  {
+                    "cwe": "CWE-788",
+                    "endLine": 3,
+                    "engine": "cppcheck",
+                    "fingerprint": "86747715be452c87a01d2f57c7efcf1bd7bb24e6d8e8acff303a120ecbc12cad",
+                    "message": "Buffer is accessed out of bounds: dst",
+                    "ruleId": "bufferAccessOutOfBounds",
+                    "startLine": 3
+                  }
+                ],
+                "code": "void copy_fixed(const char *src) {\n    char dst[8];\n    strcpy(dst, \"0123456789012345\");\n}",
+                "codeStartLine": 1,
+                "confidence": "high",
+                "coordinateUnit": "utf16CodeUnits",
+                "corroboratingEngines": [
+                  "semgrep",
+                  "cppcheck"
+                ],
+                "cwe": "CWE-788",
+                "endColumn": 12,
+                "endLine": 3,
+                "engine": "cppcheck",
+                "file": "<ROOT>/src/overflow.c",
+                "findingCode": "strcpy(dst, \"0123456789012345\");",
+                "fingerprint": "86747715be452c87a01d2f57c7efcf1bd7bb24e6d8e8acff303a120ecbc12cad",
+                "mappingQuality": "exact",
+                "message": "Buffer is accessed out of bounds: dst",
+                "ruleId": "bufferAccessOutOfBounds",
+                "sinkAnchor": {
+                  "endColumn": 12,
+                  "endLine": 3,
+                  "file": "<ROOT>/src/overflow.c",
+                  "revision": "3ef469c524cc96a899970128cdc882bef6748eaf8df4eb1e5f98217623cf57a1",
+                  "snippet": "strcpy(dst, \"0123456789012345\");",
+                  "startColumn": 12,
+                  "startLine": 3,
+                  "status": "anchored"
+                },
+                "sourceRevision": "3ef469c524cc96a899970128cdc882bef6748eaf8df4eb1e5f98217623cf57a1",
+                "sourceSha256": "0cb2099a739fc147ac6a8a9e2a0d4779cca29cb12daf6d3e558f378af5568c54",
+                "startColumn": 12,
+                "startLine": 3
+              }
+            ],
+            "issues": [],
+            "mapping": "exact",
+            "receipt": {
+              "analysisVersion": "cppcheck-sarif-v2",
+              "configurationId": "default",
+              "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "dependencyState": "unknown",
+              "id": "<UUID>",
+              "profileSha256": "<PATHHASH>",
+              "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+              "sourceSha256": "0cb2099a739fc147ac6a8a9e2a0d4779cca29cb12daf6d3e558f378af5568c54",
+              "sourceUri": "src/overflow.c",
+              "toolIdentity": "{\"command\":\"<cppcheck>\",\"args\":[\"--output-format=sarif\",\"--enable=warning,missingInclude\",\"--inconclusive\",\"--check-level=normal\",\"--inline-suppr\",\"--quiet\"],\"mode\":\"files\"}"
+            },
+            "sourceMode": "raw",
+            "state": "complete"
+          },
+          {
+            "configurationId": "default",
+            "engine": "vulsdetector-interval",
+            "file": "src/overflow.c",
+            "findings": [],
+            "issues": [],
+            "mapping": "exact",
+            "receipt": {
+              "analysisVersion": "bounded-text-v1",
+              "configurationId": "default",
+              "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "dependencyState": "unknown",
+              "id": "<UUID>",
+              "profileSha256": "<PATHHASH>",
+              "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+              "sourceSha256": "0cb2099a739fc147ac6a8a9e2a0d4779cca29cb12daf6d3e558f378af5568c54",
+              "sourceUri": "src/overflow.c",
+              "toolIdentity": "vulsdetector-interval:bounded-text-v1"
+            },
+            "sourceMode": "raw",
+            "state": "complete"
+          },
+          {
+            "configurationId": "default",
+            "engine": "vulsdetector-lifetime",
+            "file": "src/overflow.c",
+            "findings": [],
+            "issues": [],
+            "mapping": "exact",
+            "receipt": {
+              "analysisVersion": "bounded-text-v1",
+              "configurationId": "default",
+              "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "dependencyState": "unknown",
+              "id": "<UUID>",
+              "profileSha256": "<PATHHASH>",
+              "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+              "sourceSha256": "0cb2099a739fc147ac6a8a9e2a0d4779cca29cb12daf6d3e558f378af5568c54",
+              "sourceUri": "src/overflow.c",
+              "toolIdentity": "vulsdetector-lifetime:bounded-text-v1"
+            },
+            "sourceMode": "raw",
+            "state": "complete"
+          },
+          {
+            "configurationId": "default",
+            "engine": "vulsdetector-buffer-summary",
+            "file": "src/overflow.c",
+            "findings": [],
+            "issues": [],
+            "mapping": "exact",
+            "receipt": {
+              "analysisVersion": "bounded-text-v1",
+              "configurationId": "default",
+              "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "dependencyState": "unknown",
+              "id": "<UUID>",
+              "profileSha256": "<PATHHASH>",
+              "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+              "sourceSha256": "0cb2099a739fc147ac6a8a9e2a0d4779cca29cb12daf6d3e558f378af5568c54",
+              "sourceUri": "src/overflow.c",
+              "toolIdentity": "vulsdetector-buffer-summary:bounded-text-v1"
+            },
+            "sourceMode": "raw",
+            "state": "complete"
+          },
+          {
+            "configurationId": "default",
+            "engine": "secrets",
+            "file": "src/overflow.c",
+            "findings": [],
+            "issues": [],
+            "mapping": "exact",
+            "receipt": {
+              "analysisVersion": "bounded-text-v1",
+              "configurationId": "default",
+              "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "dependencyState": "unknown",
+              "id": "<UUID>",
+              "profileSha256": "<PATHHASH>",
+              "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+              "sourceSha256": "0cb2099a739fc147ac6a8a9e2a0d4779cca29cb12daf6d3e558f378af5568c54",
+              "sourceUri": "src/overflow.c",
+              "toolIdentity": "secrets:bounded-text-v1"
+            },
+            "sourceMode": "raw",
+            "state": "complete"
+          },
+          {
+            "configurationId": "default",
+            "engine": "semgrep",
+            "file": "src/safe.c",
+            "findings": [],
+            "issues": [],
+            "mapping": "exact",
+            "receipt": {
+              "analysisVersion": "snapshot-v1",
+              "configurationId": "default",
+              "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "dependencyState": "unknown",
+              "id": "<UUID>",
+              "profileSha256": "<PATHHASH>",
+              "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+              "sourceSha256": "847707b4ae2992f381781c5085511f0a8c0b2720cf8c8d6ce4438272ccf4e7d0",
+              "sourceUri": "src/safe.c",
+              "toolIdentity": "semgrep <VERSION>"
+            },
+            "sourceMode": "raw",
+            "state": "complete"
+          },
+          {
+            "configurationId": "default",
+            "engine": "cppcheck",
+            "file": "src/safe.c",
+            "filteredFindings": 0,
+            "findings": [],
+            "issues": [],
+            "mapping": "exact",
+            "receipt": {
+              "analysisVersion": "cppcheck-sarif-v2",
+              "configurationId": "default",
+              "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "dependencyState": "unknown",
+              "id": "<UUID>",
+              "profileSha256": "<PATHHASH>",
+              "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+              "sourceSha256": "847707b4ae2992f381781c5085511f0a8c0b2720cf8c8d6ce4438272ccf4e7d0",
+              "sourceUri": "src/safe.c",
+              "toolIdentity": "{\"command\":\"<cppcheck>\",\"args\":[\"--output-format=sarif\",\"--enable=warning,missingInclude\",\"--inconclusive\",\"--check-level=normal\",\"--inline-suppr\",\"--quiet\"],\"mode\":\"files\"}"
+            },
+            "sourceMode": "raw",
+            "state": "complete"
+          },
+          {
+            "configurationId": "default",
+            "engine": "vulsdetector-interval",
+            "file": "src/safe.c",
+            "findings": [],
+            "issues": [],
+            "mapping": "exact",
+            "receipt": {
+              "analysisVersion": "bounded-text-v1",
+              "configurationId": "default",
+              "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "dependencyState": "unknown",
+              "id": "<UUID>",
+              "profileSha256": "<PATHHASH>",
+              "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+              "sourceSha256": "847707b4ae2992f381781c5085511f0a8c0b2720cf8c8d6ce4438272ccf4e7d0",
+              "sourceUri": "src/safe.c",
+              "toolIdentity": "vulsdetector-interval:bounded-text-v1"
+            },
+            "sourceMode": "raw",
+            "state": "complete"
+          },
+          {
+            "configurationId": "default",
+            "engine": "vulsdetector-lifetime",
+            "file": "src/safe.c",
+            "findings": [],
+            "issues": [],
+            "mapping": "exact",
+            "receipt": {
+              "analysisVersion": "bounded-text-v1",
+              "configurationId": "default",
+              "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "dependencyState": "unknown",
+              "id": "<UUID>",
+              "profileSha256": "<PATHHASH>",
+              "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+              "sourceSha256": "847707b4ae2992f381781c5085511f0a8c0b2720cf8c8d6ce4438272ccf4e7d0",
+              "sourceUri": "src/safe.c",
+              "toolIdentity": "vulsdetector-lifetime:bounded-text-v1"
+            },
+            "sourceMode": "raw",
+            "state": "complete"
+          },
+          {
+            "configurationId": "default",
+            "engine": "vulsdetector-buffer-summary",
+            "file": "src/safe.c",
+            "findings": [],
+            "issues": [],
+            "mapping": "exact",
+            "receipt": {
+              "analysisVersion": "bounded-text-v1",
+              "configurationId": "default",
+              "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "dependencyState": "unknown",
+              "id": "<UUID>",
+              "profileSha256": "<PATHHASH>",
+              "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+              "sourceSha256": "847707b4ae2992f381781c5085511f0a8c0b2720cf8c8d6ce4438272ccf4e7d0",
+              "sourceUri": "src/safe.c",
+              "toolIdentity": "vulsdetector-buffer-summary:bounded-text-v1"
+            },
+            "sourceMode": "raw",
+            "state": "complete"
+          },
+          {
+            "configurationId": "default",
+            "engine": "secrets",
+            "file": "src/safe.c",
+            "findings": [],
+            "issues": [],
+            "mapping": "exact",
+            "receipt": {
+              "analysisVersion": "bounded-text-v1",
+              "configurationId": "default",
+              "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "dependencyState": "unknown",
+              "id": "<UUID>",
+              "profileSha256": "<PATHHASH>",
+              "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+              "sourceSha256": "847707b4ae2992f381781c5085511f0a8c0b2720cf8c8d6ce4438272ccf4e7d0",
+              "sourceUri": "src/safe.c",
+              "toolIdentity": "secrets:bounded-text-v1"
+            },
+            "sourceMode": "raw",
+            "state": "complete"
+          },
+          {
+            "configurationId": "default",
+            "engine": "vulsdetector-structural",
+            "file": "src/overflow.c",
+            "findings": [],
+            "issues": [
+              {
+                "code": "structural-compiler-unavailable",
+                "file": "src/overflow.c",
+                "message": "Build profile fallback-<PATHHASH>: JSON AST analysis requires the selected Clang driver. The project compiler is not automatically replaced."
+              },
+              {
+                "code": "structural-dependency-closure-unknown",
+                "file": "src/overflow.c",
+                "message": "Response and declared header hashes are recorded; transitive compiler include dependencies are not yet captured."
+              },
+              {
+                "code": "structural-build-database-missing",
+                "file": "src/overflow.c",
+                "message": "No compilation database; using disclosed fallback language flags."
+              },
+              {
+                "code": "structural-driver-mode-unsupported",
+                "file": "src/overflow.c",
+                "message": "JSON AST analysis requires the selected Clang driver. The project compiler is not automatically replaced."
+              }
+            ],
+            "mapping": "exact",
+            "receipt": {
+              "analysisVersion": "structural-v2-range-loop",
+              "configurationId": "default",
+              "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "dependencyState": "unknown",
+              "id": "<UUID>",
+              "profileSha256": "<PATHHASH>",
+              "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+              "sourceSha256": "0cb2099a739fc147ac6a8a9e2a0d4779cca29cb12daf6d3e558f378af5568c54",
+              "sourceUri": "src/overflow.c",
+              "toolIdentity": "semgrep <VERSION>"
+            },
+            "sourceMode": "compiler-ast",
+            "state": "partial"
+          },
+          {
+            "configurationId": "default",
+            "engine": "vulsdetector-structural",
+            "file": "src/safe.c",
+            "findings": [],
+            "issues": [
+              {
+                "code": "structural-compiler-unavailable",
+                "file": "src/safe.c",
+                "message": "Build profile fallback-<PATHHASH>: JSON AST analysis requires the selected Clang driver. The project compiler is not automatically replaced."
+              },
+              {
+                "code": "structural-dependency-closure-unknown",
+                "file": "src/safe.c",
+                "message": "Response and declared header hashes are recorded; transitive compiler include dependencies are not yet captured."
+              },
+              {
+                "code": "structural-build-database-missing",
+                "file": "src/safe.c",
+                "message": "No compilation database; using disclosed fallback language flags."
+              },
+              {
+                "code": "structural-driver-mode-unsupported",
+                "file": "src/safe.c",
+                "message": "JSON AST analysis requires the selected Clang driver. The project compiler is not automatically replaced."
+              }
+            ],
+            "mapping": "exact",
+            "receipt": {
+              "analysisVersion": "structural-v2-range-loop",
+              "configurationId": "default",
+              "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "dependencyState": "unknown",
+              "id": "<UUID>",
+              "profileSha256": "<PATHHASH>",
+              "rulesSha256": "c6829258740f85fc82109b4e6eee29f7615ab81e066fd545d5bf08942dfc0061",
+              "sourceSha256": "847707b4ae2992f381781c5085511f0a8c0b2720cf8c8d6ce4438272ccf4e7d0",
+              "sourceUri": "src/safe.c",
+              "toolIdentity": "semgrep <VERSION>"
+            },
+            "sourceMode": "compiler-ast",
+            "state": "partial"
+          }
+        ],
+        "engineTimings": {
+          "codeqlMs": "<VOLATILE>",
+          "cppcheckMs": "<VOLATILE>",
+          "discoveryMs": "<VOLATILE>",
+          "interproceduralLocalMs": "<VOLATILE>",
+          "semgrepMs": "<VOLATILE>"
+        },
+        "headline": "Analysis coverage incomplete: 2 of 2 files analyzed (2 partial).",
+        "issues": [
+          {
+            "code": "structural-compiler-unavailable",
+            "configurationId": "default",
+            "engine": "vulsdetector-structural",
+            "file": "src/overflow.c",
+            "message": "Build profile fallback-<PATHHASH>: JSON AST analysis requires the selected Clang driver. The project compiler is not automatically replaced."
+          },
+          {
+            "code": "structural-dependency-closure-unknown",
+            "configurationId": "default",
+            "engine": "vulsdetector-structural",
+            "file": "src/overflow.c",
+            "message": "Response and declared header hashes are recorded; transitive compiler include dependencies are not yet captured."
+          },
+          {
+            "code": "structural-build-database-missing",
+            "configurationId": "default",
+            "engine": "vulsdetector-structural",
+            "file": "src/overflow.c",
+            "message": "No compilation database; using disclosed fallback language flags."
+          },
+          {
+            "code": "structural-driver-mode-unsupported",
+            "configurationId": "default",
+            "engine": "vulsdetector-structural",
+            "file": "src/overflow.c",
+            "message": "JSON AST analysis requires the selected Clang driver. The project compiler is not automatically replaced."
+          },
+          {
+            "code": "structural-compiler-unavailable",
+            "configurationId": "default",
+            "engine": "vulsdetector-structural",
+            "file": "src/safe.c",
+            "message": "Build profile fallback-<PATHHASH>: JSON AST analysis requires the selected Clang driver. The project compiler is not automatically replaced."
+          },
+          {
+            "code": "structural-dependency-closure-unknown",
+            "configurationId": "default",
+            "engine": "vulsdetector-structural",
+            "file": "src/safe.c",
+            "message": "Response and declared header hashes are recorded; transitive compiler include dependencies are not yet captured."
+          },
+          {
+            "code": "structural-build-database-missing",
+            "configurationId": "default",
+            "engine": "vulsdetector-structural",
+            "file": "src/safe.c",
+            "message": "No compilation database; using disclosed fallback language flags."
+          },
+          {
+            "code": "structural-driver-mode-unsupported",
+            "configurationId": "default",
+            "engine": "vulsdetector-structural",
+            "file": "src/safe.c",
+            "message": "JSON AST analysis requires the selected Clang driver. The project compiler is not automatically replaced."
+          }
+        ],
+        "observedConfigurationIds": [
+          "default"
+        ],
+        "persistedReceiptPath": ".vulsdetector-reports/scan-coverage-receipt.json",
+        "requestedConfigurationIds": [
+          "default"
+        ],
+        "runState": "partial",
+        "scanId": "<VOLATILE>",
+        "schemaVersion": 1,
+        "scopeKnown": true,
+        "scopeNotes": [
+          "Coverage receipt saved to .vulsdetector-reports/scan-coverage-receipt.json."
+        ],
+        "status": "incomplete",
+        "superseded": false
+      }
+    }
+  ],
+  "messages": {
+    "error": [],
+    "information": [
+      "VulsDetector: Ranked 1 scanner alert(s) across 2 files; every alert remains visible."
+    ],
+    "warning": []
+  }
+}

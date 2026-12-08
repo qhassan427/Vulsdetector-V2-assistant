@@ -1,0 +1,101 @@
+[
+  {
+    "findingFingerprint": "04c171dc832e1011968e2c4e9c371e224deb740df67893bcf5815f190d017829",
+    "file": "D:\\FYP\\task-evidence\\middle-pipeline\\mocked-synthetic-stage1-20260908143213\\sample_pilot_buffer.c",
+    "line": 9,
+    "ruleId": "cwe-120-memcpy-unbounded",
+    "cwe": "CWE-120",
+    "pendingPremise": "capacity of local_payload >= len",
+    "candidateCatalogId": "catalog-cwe-120-memcpy-unbounded-9-b171b98f",
+    "candidateCount": 2,
+    "promptLengthChars": 1898,
+    "cacheHit": false,
+    "latencyMs": 65,
+    "promptTokens": 320,
+    "completionTokens": 42,
+    "proposalDecision": "lookup",
+    "disposition": "retrieved_unverified",
+    "reasons": [
+      "no call site of 'handle_network_packet' in the indexed workspace supplies 'len'"
+    ],
+    "verifiedFactsCount": 0,
+    "contractTransition": {
+      "baselineOutcome": "unresolved",
+      "enrichedOutcome": "unresolved"
+    }
+  },
+  {
+    "findingFingerprint": "2b419c5f4c2d0648a0aba7d87648a1db1109e1030d8f5e3e4c8ac27c7d26fdf4",
+    "file": "D:\\FYP\\task-evidence\\middle-pipeline\\mocked-synthetic-stage1-20260908143213\\sample_pilot_buffer.c",
+    "line": 10,
+    "ruleId": "cwe-119-memcpy-rx",
+    "cwe": "CWE-119",
+    "pendingPremise": "capacity of network_rx_buffer >= 512",
+    "candidateCatalogId": "catalog-cwe-119-memcpy-rx-10-5f69eb38",
+    "candidateCount": 1,
+    "promptLengthChars": 1522,
+    "cacheHit": false,
+    "latencyMs": 65,
+    "promptTokens": 320,
+    "completionTokens": 42,
+    "proposalDecision": "lookup",
+    "disposition": "fact_verified",
+    "reasons": [
+      "Exact pending premise 'capacity of network_rx_buffer >= 512' was discharged by verified repository facts (network_rx_buffer)."
+    ],
+    "verifiedFactsCount": 1,
+    "verifiedFacts": [
+      {
+        "expression": "network_rx_buffer",
+        "symbol": "network_rx_buffer",
+        "byteCapacity": 1024,
+        "sizeExpression": "PACKET_MAX",
+        "evidence": "D:\\FYP\\task-evidence\\middle-pipeline\\mocked-synthetic-stage1-20260908143213\\sample_pilot_buffer.c:4"
+      }
+    ],
+    "contractTransition": {
+      "baselineOutcome": "unresolved",
+      "enrichedOutcome": "bounded-safety-evidenced"
+    },
+    "commitResult": {
+      "ok": true
+    }
+  },
+  {
+    "findingFingerprint": "e77d8285adde359d69915ae9b7cc6a6512fe444990d64be0bdcf0d78a626fb1c",
+    "file": "D:\\FYP\\task-evidence\\middle-pipeline\\mocked-synthetic-stage1-20260908143213\\sample_pilot_buffer.c",
+    "line": 11,
+    "ruleId": "cwe-121-strcpy-token",
+    "cwe": "CWE-121",
+    "pendingPremise": "capacity of session_token_buf >= strlen(raw_data)",
+    "candidateCatalogId": "catalog-cwe-121-strcpy-token-11-4bf9c691",
+    "candidateCount": 2,
+    "promptLengthChars": 1838,
+    "cacheHit": false,
+    "latencyMs": 65,
+    "promptTokens": 320,
+    "completionTokens": 42,
+    "proposalDecision": "lookup",
+    "disposition": "fact_verified",
+    "reasons": [
+      "Exact pending premise 'capacity of session_token_buf >= strlen(raw_data)' was discharged by verified repository facts (session_token_buf)."
+    ],
+    "verifiedFactsCount": 1,
+    "verifiedFacts": [
+      {
+        "expression": "session_token_buf",
+        "symbol": "session_token_buf",
+        "byteCapacity": 64,
+        "sizeExpression": "64",
+        "evidence": "D:\\FYP\\task-evidence\\middle-pipeline\\mocked-synthetic-stage1-20260908143213\\sample_pilot_buffer.c:5"
+      }
+    ],
+    "contractTransition": {
+      "baselineOutcome": "unresolved",
+      "enrichedOutcome": "unresolved"
+    },
+    "commitResult": {
+      "ok": true
+    }
+  }
+]

@@ -1,0 +1,32 @@
+// Place your settings in this file to overwrite default and user settings.
+{
+    "files.exclude": {
+        "out": false, // set this to true to hide the "out" folder with the compiled JS files
+        "dist": false // set this to true to hide the "dist" folder with the compiled JS files
+    },
+    "search.exclude": {
+        "out": true, // set this to false to include "out" folder in search results
+        "dist": true // set this to false to include "dist" folder in search results
+    },
+    // Turn off tsc task auto detection since we have the necessary tasks as npm scripts
+    "typescript.tsc.autoDetect": "off",
+    "vulsdetector.semgrepRulesPath": "D:\\FYP\\vulsdetector-semgrep-rules-v2.yaml",
+    "vulsdetector.semgrepCommand": "python",
+    "vulsdetector.semgrepCommandArgs": [
+        "-c",
+        "from semgrep.console_scripts.pysemgrep import main; main()"
+    ],
+    "vulsdetector.enableCppcheck": true,
+    "vulsdetector.cppcheckCommand": "C:\\msys64\\ucrt64\\bin\\cppcheck.exe",
+    "vulsdetector.cppcheckSecurityOnly": true,
+    "vulsdetector.codeqlCommand": "D:\\FYP\\codeql\\codeql.exe",
+    "vulsdetector.classifierProvider": "huggingface",
+    "vulsdetector.hfClassifierPythonPath": "D:\\FYP\\vulsdetector-extension\\vulsdetector\\.venv-hf-classifier\\Scripts\\python.exe",
+    "vulsdetector.hfClassifierModelPath": "D:\\FYP\\models\\hf-graphcodebert-vuln-classifier",
+    "vulsdetector.hfClassifierThreshold": 0.3,
+    "vulsdetector.hfClassifierTimeoutMs": 180000,
+    "vulsdetector.explainerProvider": "auto",
+    "vulsdetector.ollamaTimeoutMs": 300000,
+    "vulsdetector.geminiExplainerModel": "gemini-3.1-flash-lite",
+    "vulsdetector.maxAutoGroqExplanations": 3
+}

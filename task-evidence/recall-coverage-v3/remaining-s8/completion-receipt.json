@@ -1,0 +1,985 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-06",
+  "commit": "62a469defc33533c684870573a79c5f329686f58",
+  "branch": "codex/recall-coverage-sol",
+  "testedSourceFiles": [
+    {
+      "file": "docs/2026-10-06-recall-coverage-continuation.md",
+      "sha256": "bfe9d7b31bb380d39f618af7ca93e0ee1d1eeb65950157b7db0cac03c7d3b06f"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/.gitignore",
+      "sha256": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/README.md",
+      "sha256": "f6d8dc1fce9fd654922d0d5db0bcdcae0ec1b64b7c656a160634dcef3083001b"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/acquire.py",
+      "sha256": "231aa5323888176e7ead5ea96017ad0e784bc65ffa7c3babc09b59eb09533479"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/additional_specs.py",
+      "sha256": "3e124c436bf1d41961d6a06b78eb931d4282aa73f4dfc0bf8245cf0e684ae59f"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/development-patch-review.txt",
+      "sha256": "4c86176168e0f8275250d3ece627052332fa0707817866eed8cd5727b1b2b307"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/discover.py",
+      "sha256": "5e66f609ae8c8ab4bd89269f91dc0e320c940a4ca67e2166b6bcb6a9dbafc08b"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/discovery-inventory.json",
+      "sha256": "cf23d4bd2b5384054cfb6f66735f97df2307587ed47cebfb9e4010b9214d9d3f"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/discovery/SDL_image-history.json",
+      "sha256": "c27591061a1f0cbcecb6f75bbbf59896f1a747e6360bd68fa88d2f7c4ec05517"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/discovery/SDL_ttf-history.json",
+      "sha256": "4a40fd4cca75717b8e010ec5e6721d1ac2792002b2143c0c2270531260606a89"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/discovery/jemalloc-history.json",
+      "sha256": "3e094c4a4dcf299b81e4c38584fe6d743daa43a213d891bbf471c17f3d8e0a2a"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/discovery/libical-history.json",
+      "sha256": "684cd503dd26d92eab8bdc8bf01fbcaef6cf7742cd1fe0a99615e009ffbf44a1"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/discovery/minizip-ng.json",
+      "sha256": "364a38d99583f39f70145ade90a6a72db3f6aa53e399bbe3f4d32cf5fcd3a33f"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/discovery/pugixml.json",
+      "sha256": "82705b69add3fcd0f5e7e136a4ef02fda8b301d0f771492bfb29d14418ca6431"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/discovery/simdjson-history.json",
+      "sha256": "1d4891ae7b2c20e21f371f814e4f8b19317448cefc881d17b03c2857bf528283"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/discovery/uriparser.json",
+      "sha256": "3ae775cf1fefe097a7fc0cec829ba6e537c056ebe0417f8e07de4f19f5392e08"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/discovery/wabt-history.json",
+      "sha256": "02339a2349d71e11a3531571e288168fecddae6c2abaa38820baecbcdbcadb0e"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/discovery/xxHash-history.json",
+      "sha256": "25cf34937d6d454178c8e1c1623fe57b97c978e7be2a3e78ce448ad0f57809c9"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/historical-identities.json",
+      "sha256": "07ab391d3abfe396963f26e05dbed4940decb7b6f8adbb74bee4c8c62ed4b65b"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/history_discovery.py",
+      "sha256": "9de432690ca12bc8856bd8cbcb9c94a998be4df88f961768e60d0b07f8d17f55"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/patch-review.txt",
+      "sha256": "6fa75206eeede3448dab53e930e026ffdc7122ccf6109dbb8b9b47cc447b2c9b"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/prepare_review.py",
+      "sha256": "13d143740699da5f22908208eae2a1633e53be6dd7894c212d55f9a1a53b38ed"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/snapshots/.gitignore",
+      "sha256": "240a3e0d37d2e86b614063f5347eb02d4f99ca6c254de6b82871ff8d95532a7d"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/jemalloc-zero-vsnprintf.patch",
+      "sha256": "540d1a639bc6e8189e6332551a0f17312f6fcfd1597541f822c14fde808fc224"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/libical-geo-capacity.patch",
+      "sha256": "a55a91f3323ec1c3c55e027762fae68ab6f0b5677952ae95456a195b855dc39e"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/libical-parameter-ownership.patch",
+      "sha256": "7a82387e9d224dc63c31f5f91bc3e9a07fa45d0ff8e92c630c4403e9ebbb144b"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/minizip-encrypted-negative-size.patch",
+      "sha256": "14421cce623523c1c23b9f223da1acb11152aa704547344e31f425c42daa3651"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/minizip-hash-record-capacity.patch",
+      "sha256": "e21a3ff329055634862a5439b058f33953ca24e8bd984bbb6119135f9d4ce5fc"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/minizip-iconv-scope.patch",
+      "sha256": "621cd5f69f5544d1b6437a34a6374342ce4bf5b4f8b975d6485812fb0128edfd"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/pairs.json",
+      "sha256": "02c3d14cdda339c6c9d5b2c05aa1c87ccae93ee811fbadf7c69b7b7cc3103972"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/parent-review.json",
+      "sha256": "0d76e15b9eb9ad3c755abdc365784a6333625e99aae0ee1cbdf96a2bb58ed532"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/pugixml-file-allocation-size.patch",
+      "sha256": "a862416023c4f28b32ae007108a76606a6f70a5d81961ffa0ce66a72cfe98cec"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/SDL_image/0ea4c21e45788e8f7682e5b45cb1600b6d8a6b61.json",
+      "sha256": "a01f54982356beb7098ee91d76f08f083bb02afd0127d8aa00ee890e8cf0168a"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/SDL_image/1bcd894bfe5a540c6eeeda964964c4d74e765384.json",
+      "sha256": "b0bf058e3133e4d5f5b230ec03cda8b96d9079a1203d7999843fc10c9f9dbe4c"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/SDL_image/20a4b7686bfeda6551c739f4a4f1feaf63979375.json",
+      "sha256": "86e10f4febd1b36a9ad37e4ca6f687b9172096d09dc725366c2862d84a89c019"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/SDL_image/34382299ff7c8628300e2e7c95c7ee4ca5b26ea0.json",
+      "sha256": "01c4d09f5a9692d69575c76e45a5ea636767dbfc140cc036e6386d9ad2f127ae"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/SDL_image/4c830d4862461b5d0b086289b251b850884cbd57.json",
+      "sha256": "0fe7061a9095a2ac9ee0dc51c66c83af570ae2e77a1605f1fe7d3256932828f1"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/SDL_image/5c6aabafd6a61bda554602eaa26e973274702ce3.json",
+      "sha256": "cc2c16de178c789ce1e9680a666cf50a010d0d6bac8853d73a65b90b08f068ff"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/SDL_image/60d78aa08c50177f52778b0d0323cd13024574c6.json",
+      "sha256": "0159150851e629cd4572150119028d5cf96252919ba4409b0df3a947c5fdec01"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/SDL_image/72763082c98ed023467fb92d1a4278fa75f7229b.json",
+      "sha256": "1ff4db603553613caf25e8fb32b741b049a66321d97ddd8613a78c05d9819f92"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/SDL_image/79751ddfbd4153c8f3c5dc54d34f98f11f6d7d7d.json",
+      "sha256": "e80d50bdd80327a841a19baff596fdf5b85a3d9e88df82e5a03ab655ea3a9382"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/SDL_image/bfaefe1bcdf8731c8e343b3bbcb15e2a445ea318.json",
+      "sha256": "efb551bae29f902e3659f19725d6bb0b41b0a5d0d41dd9b0e8a34f0a5ad198bf"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/SDL_image/cbd2e4c140fdcc1daa5deb468e307d00909da535.json",
+      "sha256": "7e47350e3441d314472db9654bd070aad6b309e2efbd752e143bb350c66e6542"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/SDL_image/d0ea78d16f5db49e1c7a39f03621bd2162e5ef5f.json",
+      "sha256": "0440d6ead72e293a195412930d8760651551a9456323bfd8cf213990d8693184"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/SDL_image/d85c6118e2cad9b4c24531a67bd900d64e19091f.json",
+      "sha256": "a0d1e087887e030c8f6baf07817b941a557734144ec5b64c138cd2f4af4c8f4f"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/SDL_image/df0ff2f11e27582ad2d88a2ec95a9f5964c2b4c6.json",
+      "sha256": "9b5ea3b6ef4d73959fdab0d2fb2506c6728c076b5b1616128a678bdb590945ed"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/SDL_image/e615cc8e3b70da5f10289935cde3d2c26adf3b55.json",
+      "sha256": "3f30ec412341b2626531e46d1a7059fb47a524a2a1fe37697e78e9d27d5c4d40"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/SDL_ttf/09a2294338d7907ae955b07affdac229546f9cc9.json",
+      "sha256": "75ecd212ad5319a142d9a923e5c298eaee9d01729e81f9e919a235d90453df55"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/SDL_ttf/2d3aa186d31285924ec28558161926ead3da917d.json",
+      "sha256": "c0182dd1260faa7a0ee92a86fb2a5ba982cc14f08f50f63955b388329fe80a6c"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/SDL_ttf/a3c9c332c6696171e7e70b9df4a38714e6477b06.json",
+      "sha256": "bd51a91c0e85f90d4a0d742bc5c3b2f16c33e5a8c459eaca0cb361b98b4ea494"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/SDL_ttf/db1b41ab8bde6723c24b866e466cad78c2fa0448.json",
+      "sha256": "2ee0beb39171d62337eac6995c34e136f535fda1c64885b0402e3fdd47a7bb81"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/jemalloc/c2d57040f0d281449febb9bb80287e63bfb271fe.json",
+      "sha256": "09f2a578d543e7086bf8e3a3f51497da689ee8bbd4b190c05d0da4b276b3c018"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/jemalloc/eab2b29736a3f499f7be1236950ed9aab57c4267.json",
+      "sha256": "fa349b1a1ce19aac88f2b84869cb15378264726e6f3a1c2d793e6f2a9820efa3"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/libical/0728c00ba2cd55c067b390b77ac7a98f87f15c18.json",
+      "sha256": "e02c44aacca42e508763280af9306d68f6320cd7a9ff8b12b24091cccf5e4ef9"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/libical/0790346e493c30a21a11c070ec87df0dd6654783.json",
+      "sha256": "b334003b22e5cb20630ecf746dc61c70e6b8ba992f22027d052b9a21a3c70361"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/libical/a8ef3de84cc5740978a49dcf7b8eeb2cd5fc6cb8.json",
+      "sha256": "0634c2192c2dd6a060d325c8fd5116785306be9e00b98a4813e41f8b5231a0bf"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/libical/d86a86dbcddba0414f0dea13c3357f1c38826cb2.json",
+      "sha256": "190b4809e816f83caac3bd4e38efe08458d98d71456ac3767a0b482b894aeaa3"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/minizip-ng/257e889579f74055ab545bc6b5a97b24b21560ec.json",
+      "sha256": "e1766af93c4ee61c0e58a3b18150a5897ee4d2fe96597a571ded29eeb7300d44"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/minizip-ng/34dafc4bc1c13d43709d8f3700ffe807b5ee9bd2.json",
+      "sha256": "6787546cce23b7c04ee76e76577a3355a7e3a6919706aaaf40cf95c7d61997f6"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/minizip-ng/4eee41620260606c0bf612b73150a744c6759cf4.json",
+      "sha256": "1cc06c453fafea2c4564ff9ae5d04eb824dc1ae25514d39e1d09b0a6e0c90995"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/minizip-ng/4f46a3d79982d1120178619391189dc987e1c84d.json",
+      "sha256": "5ed409e0fbc4bbe4a0d1b3b34ac9d0d2f9aad8c6b7f657390948d35b16b85967"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/minizip-ng/86dd3e2b5628125dc6a7d17287187c0732d1bc70.json",
+      "sha256": "e787eda1ee64210770f0f8da81853318c8177f06e7401106cddfe5783aad47c3"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/minizip-ng/c665368d7f72edc5dffe97e9dc75a3213b72e22b.json",
+      "sha256": "47db1217731f66c08cde4a7ce6dc21da147a359515bdd47c5eb5b820ca1a1a3e"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/pugixml/05fc589176abfb84b0e25a2e3ef907395d11cec1.json",
+      "sha256": "f7260a0fb0aad8562d9f50a41366cc118efddd7af0a74a389c772bce4f28444c"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/pugixml/8b863f56ade659933bc4bfd3a65e3a3a368c92ea.json",
+      "sha256": "da10e21ffc799f914c185c5a8f3b4dd8135b432038abb3551fe4fed487a3ce09"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/simdjson/20b28712ffce8320237b75a587d35a2e89140577.json",
+      "sha256": "9b1f02c44321d9f3a15deb68c6b2cc24958f83a37154c0db702c93bfdb8741e2"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/simdjson/d9fc0a7ca3888b3409e57ffd871711d3447e202a.json",
+      "sha256": "9cca4b2c7dcd92920fe3cc46610939d8dba89fe97233f34e71e3aea506b4a7d3"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/uriparser/07d5a0ccb462b754e245290c7404f127f2bab08a.json",
+      "sha256": "3683b6ebbb4f776af720f226b30f521e5f3a167382bfe5b79636fafbc0731f9f"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/uriparser/499214c7f0b3935c6c14436e6aabb9e82990377d.json",
+      "sha256": "f51e69839d8fc7fe81346d4d2455d78f48a58669728228baa7ebdbcd41030068"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/uriparser/864f5d4c127def386dd5cc926ad96934b297f04e.json",
+      "sha256": "27ab3a68135dcd430a73a0a0671ce7c22aa15859411dcc5adee4528a4abbdfe0"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/uriparser/a532d840260072ef6b13c39e3e391240ceacfb52.json",
+      "sha256": "34e31e5442940afa1d1fc688694126da39ffd475a54533b80a42f1912ceddef5"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/uriparser/bb6b9b3f25fbafeb12dac68574d9f677b09880e3.json",
+      "sha256": "3041b3911db2bba8a8f2092baeaad1a87499fdbf4ca2be86ace02a92dee5167b"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/uriparser/c035376bab8098aa2bfc6d173fe3d456b5050c73.json",
+      "sha256": "e151dd57369ea067e3f755d81623ba98a2b9361fc1aee813b8e7726772e54b7c"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/uriparser/cef25028de5ff872c2e1f0a6c562eb3ea9ecbce4.json",
+      "sha256": "3b4636a3bb2888d218ee0c37454c63fde34a357fc45a741834b22690c7f91b01"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/uriparser/f7230d6a0c1b12c9857cf8562a47e2f616713070.json",
+      "sha256": "187a0d11978d076402dc24a105d493fc29d0ffd3a27450d029b58c8ec2eabf59"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/wabt/1298485498c1163e48ad11433b77a545f4b66067.json",
+      "sha256": "9c6c2133eeaf687952fd9164f8dceb6dd7a7a43bffd297ba6c40b06c5f155f4c"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/wabt/2902099f4f25ec6378281fc1e94b989e851571d6.json",
+      "sha256": "c3928a744bbaf90a7395c0ea13cf1df6ef52c5984399db09568380e5fc0a0793"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/wabt/2a8dc8be6575f75e51e41d7a3835ee0a4541d1f5.json",
+      "sha256": "caa3cd39d782acb56612dfafa8f8eea5c353c800f3d7e3d6977e4268803a1ec4"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/wabt/33328a02b9d4ef3d5c008009795a7b621f03cad0.json",
+      "sha256": "b6bc866917209cf890962d72e27ce6444640d6d5e68c5724d3cc1a28a4369378"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/wabt/3baa26374aa356e766ce71bb4631918f5a87923b.json",
+      "sha256": "80fb39c01d82cc71276f6b23cb4288b31710f615b5b55b3b796b479d1fa8a5a4"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/wabt/4421c6cf73592dc3dfde95d380df1697bc5f116b.json",
+      "sha256": "49e6dfe69bb6b546375cef5cffeb49c8d99cce21d2386a33842f6d8bb4ccc187"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/wabt/5d0a3a7b6a9ab1c846275db74d09855011fb5e36.json",
+      "sha256": "97daab5ddf7816062d01977da99635b3c7c025401525df688d36b11ae0ba547e"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/wabt/6ca912cf16345af74cb97506a8ceadfa54e428f4.json",
+      "sha256": "c8aee58a57b90f10ad138cd0a966cf7831e750acebd78cc0d839d494749432d3"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/wabt/cd490a12d331a04478482bd71425970d9d936e45.json",
+      "sha256": "e181392b670763455b17e3cb7387c64bde17f4a8ed6669f1c36c790d6c5956af"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/wabt/f42ead6ca363617f01dcf7d36a9008f35b872adb.json",
+      "sha256": "6e86422d2a89d423b27d2dc1d42323e4e9c504e33173c0e5249a114e888a5254"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/receipts/wabt/f93b9215d74627b4e8ae8bf94e804438c6fff2d9.json",
+      "sha256": "a42c035c08846914416d67bb6ab578cd08ab6ac5b6539e73b213fa105a1fc360"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/review-packet.json",
+      "sha256": "721ca56a945086dc8e754c8b07f2abaaaea5625f359c456fefc43b8b5d2efc5b"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/sdlimage-gif-cycle.patch",
+      "sha256": "4720464c5486744369e4dbed77922239ce758c967da3dac4beaf9a7854b33a70"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/sdlimage-lbm-palette.patch",
+      "sha256": "73eb96483d9886e9bcf8c0b720d88ffb3136deacaff7654914052f89307db18a"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/sdlimage-pcx-plane-read.patch",
+      "sha256": "a44b428069c00c25b7bee32dec8d637258a8a51bdab455d9d404c912724e214f"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/sdlimage-png-size.patch",
+      "sha256": "9771efeff40d7aef2afcfe0256d2f0a9922554434b927d645ace936b4475c40c"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/sdlimage-webp-ownership.patch",
+      "sha256": "3d7b12c0cedc822a58bd4d014c83ff26801e7676c119f99399edd62fd6068b06"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/sdlimage-xcf-doublefree.patch",
+      "sha256": "1632e77ac73e130b6bc3b2bd867ae15e19742794559b5d7cbb546890d2c7aaee"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/sdlimage-xcf-empty-string.patch",
+      "sha256": "53fc026dafcaeec6391210379746d648c0a4f1703e0a9643e3ec46600d995010"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/sdlimage-xcf-rle-write.patch",
+      "sha256": "abc2b61b4a99d95912e29004867ef879b47d48b387ee2f7b1ac70997210af7c5"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/sdlttf-font-name.patch",
+      "sha256": "f50cbc4f3652d8a9e90140a426eaa853a06be848830ca7433e2bb476dfa75bc0"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/sdlttf-surface-add.patch",
+      "sha256": "b2fc22f3eabc16bcf7e9cfbb240f1b2b88150a3aa1c400d32006931422a763bc"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/simdjson-unpadded.patch",
+      "sha256": "fe7e587c70694ca73ea3a1e56cc1cea13f2906bfcab1a5b867ecc0daf8a94786"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/snapshot-receipts.json",
+      "sha256": "6d6aac6a45b220584742004c6282e5d11b953b3f6957e01883bcb0adf109e772"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/uri-ipv6-end-read.patch",
+      "sha256": "26248288b4f10ce97eac94cca7637efc69a972269060323e5573fc7b8be95810"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/uri-owner-oom.patch",
+      "sha256": "749152e5d24856c52f1e99015582c4bccaf5dd3df85d78563de01ea0e1f290f7"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/uri-query-ampersand.patch",
+      "sha256": "28880d25be8e806d4539b41ed60ae83f3c99e2b8f6c21b140a50b11862b0ec72"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/uri-query-malloc-size.patch",
+      "sha256": "46a4abaee1b1602b7c14086501e790ea7d5f33d04a51b4037ce0963efd93493d"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/wabt-annotation.patch",
+      "sha256": "942fd63192efecdcbd587e7911ed29547ffc8e5af04f24e602f33b79c061f395"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/wabt-indent.patch",
+      "sha256": "2c38ca305a09243013b5b19dbc51ffe43d58a2aa9dfe06c34319c98456e79040"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/wabt-ref-resolution.patch",
+      "sha256": "28dd607fb19555bcd0d18e2c8c2e9442f86e95e1fdf6e1e2549eb7c65ef9b5a1"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/wabt-reloc.patch",
+      "sha256": "ab9ffe7ab9227679422167ac2743dfb52fc73afda24b0086c52d18c40ab18ee3"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/wabt-reverse-map.patch",
+      "sha256": "c35d5e6aad7369577305cc4be2b49bfe73784406fab508a6ac5bdb42408d23dd"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/sources/wabt-section-size.patch",
+      "sha256": "32b823d97cdbdf6a98019ecc57dbd9796d75ea2264312603558365b4e60c580c"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/upstream-history-candidates.json",
+      "sha256": "f3ddfb8863c39981e9059c8bd8cd87099457f93509061cd9e9cff4e39eb9df78"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/wabt-additional-review.txt",
+      "sha256": "6809ff9567f1b1e31977cb19f9c0f0d17b53e39ceb0f4700bf27654cce8a2f58"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/final-report.md",
+      "sha256": "bfe9d7b31bb380d39f618af7ca93e0ee1d1eeb65950157b7db0cac03c7d3b06f"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/final-results.json",
+      "sha256": "d1d7147c97aef01b6bbaf9a7561dae46450f74dc43e3423b442751d63437b484"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/implementation-lock.json",
+      "sha256": "7bf3ba9b6585c366eedb93cb92787351fe2a24aebd7b82d36544d87d1e887479"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/rules/vulsdetector-semgrep-rules-v2.yaml",
+      "sha256": "48b3decfb696eca97b7510ef556ad012d22a3653eb72cf7d9d4ab0aea2458669"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/scripts/compiler_output_limits_test.cjs",
+      "sha256": "aa4e5c7b87920d2729c083f3c89534b2856e57cecb845eeeee18c7f2188c9d9a"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/scripts/compiler_source_mapping_test.cjs",
+      "sha256": "4abb6396aae099fcb938841d0114c6edb5e86f8032e9ad9452bda02d4bd16d64"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/scripts/evaluate_recall_coverage.cjs",
+      "sha256": "0d7a463976e6d8a5c899333f4e37689aa3161eefc31eef684d52dda403b6a63a"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/scripts/fixtures/rule-recall/memcpy_source_offset.c",
+      "sha256": "8fad782d9d0cc9cddc14ee78c3abd8e1f8d5b816a5a61eb9012bd807d8e780a1"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/scripts/fixtures/rule-recall/memcpy_source_offset.cpp",
+      "sha256": "eb5a223277cf3e9aed6beb5288e62995c7d8a9f1365f07d9888623d0a87132f1"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/scripts/project_configuration_coverage_test.cjs",
+      "sha256": "477a0b356ce579337d9a3ab4de62f178b2be816a37b7a54d987ceb37f1d195e3"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/scripts/recall_campaign_runner.cjs",
+      "sha256": "9e212a1e585c3d9d33fe48353e710b4712a173dc574a0dfde6c91af6de5afa34"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/scripts/recall_campaign_runner_test.cjs",
+      "sha256": "1df85630fc1bd40f7fc2f6a80bd9a189d6a36dfd175ac5dcba7bb25860c35e47"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/scripts/rule_source_offset_test.cjs",
+      "sha256": "1b3149f7718a0c966ecd27ee55b09986a456e178193c83e3c76382287a8895fd"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/src/compilerFacts.ts",
+      "sha256": "58debf6d1341bdf1c4cbd87fa879e9b5489e84c5ed373a19a857430de55b26cf"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/src/compilerStructure.ts",
+      "sha256": "f89cd4cd986dd483cfaabe1b5c84d2801aea48e9276ef43d9959539d23f169f1"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/src/recoveryCoordinator.ts",
+      "sha256": "1845603a2da5af59431e9f227ed309c03fd10035dec9620cd1db53e9daaffac5"
+    }
+  ],
+  "priorUnchangedInputsVerified": 36,
+  "priorCaseInputsVerified": 10,
+  "localGates": {
+    "scope": "Non-frozen accuracy-gate constituent suites plus changed-module and UI/export/repair contracts. Historical evaluation/evaluation:reviewed excluded to avoid rewriting frozen results; fresh named-arm project observations recorded separately.",
+    "results": [
+      {
+        "suite": "compiler_output_limits_test",
+        "exitCode": 0,
+        "durationMs": 19613
+      },
+      {
+        "suite": "compiler_facts_test",
+        "exitCode": 0,
+        "durationMs": 11638
+      },
+      {
+        "suite": "compiler_snapshot_test",
+        "exitCode": 0,
+        "durationMs": 15279
+      },
+      {
+        "suite": "structural_analysis_test",
+        "exitCode": 0,
+        "durationMs": 8037
+      },
+      {
+        "suite": "project_configuration_coverage_test",
+        "exitCode": 0,
+        "durationMs": 228
+      },
+      {
+        "suite": "recall_campaign_runner_test",
+        "exitCode": 0,
+        "durationMs": 2966
+      },
+      {
+        "suite": "rule_source_offset_test",
+        "exitCode": 0,
+        "durationMs": 10580
+      },
+      {
+        "suite": "rule_recall_regression_test",
+        "exitCode": 0,
+        "durationMs": 10856
+      },
+      {
+        "suite": "recall_evaluation_test",
+        "exitCode": 0,
+        "durationMs": 186
+      },
+      {
+        "suite": "recall_region_scope_test",
+        "exitCode": 0,
+        "durationMs": 167
+      },
+      {
+        "suite": "recovery_mapping_test",
+        "exitCode": 0,
+        "durationMs": 199
+      },
+      {
+        "suite": "recovery_coordinator_test",
+        "exitCode": 0,
+        "durationMs": 721
+      },
+      {
+        "suite": "recovery_process_budget_test",
+        "exitCode": 0,
+        "durationMs": 1759
+      },
+      {
+        "suite": "scan_pipeline_integration_test",
+        "exitCode": 0,
+        "durationMs": 357
+      },
+      {
+        "suite": "scan_snapshot_test",
+        "exitCode": 0,
+        "durationMs": 287
+      },
+      {
+        "suite": "coverage_ui_contract_test",
+        "exitCode": 0,
+        "durationMs": 266
+      },
+      {
+        "suite": "coverage_export_test",
+        "exitCode": 0,
+        "durationMs": 173
+      },
+      {
+        "suite": "finding_export_test",
+        "exitCode": 0,
+        "durationMs": 178
+      },
+      {
+        "suite": "g3_s4_host_test",
+        "exitCode": 0,
+        "durationMs": 523
+      },
+      {
+        "suite": "threat_coverage_host_test",
+        "exitCode": 0,
+        "durationMs": 824
+      },
+      {
+        "suite": "analysis_setup_host_test",
+        "exitCode": 0,
+        "durationMs": 1204
+      },
+      {
+        "suite": "setup_analysis_guidance_regression_test",
+        "exitCode": 0,
+        "durationMs": 192
+      },
+      {
+        "suite": "report_client_wiring_test",
+        "exitCode": 0,
+        "durationMs": 226
+      },
+      {
+        "suite": "report_overview_test",
+        "exitCode": 0,
+        "durationMs": 209
+      },
+      {
+        "suite": "report_worklist_test",
+        "exitCode": 0,
+        "durationMs": 209
+      },
+      {
+        "suite": "repair_snapshot_test",
+        "exitCode": 0,
+        "durationMs": 839
+      },
+      {
+        "suite": "repair_certification_test",
+        "exitCode": 0,
+        "durationMs": 124069
+      },
+      {
+        "suite": "cppcheck_repair_host_test",
+        "exitCode": 0,
+        "durationMs": 19847
+      },
+      {
+        "suite": "corpus_test",
+        "exitCode": 0,
+        "durationMs": 77697
+      },
+      {
+        "suite": "adjudication_test",
+        "exitCode": 0,
+        "durationMs": 237
+      },
+      {
+        "suite": "evidence_contract_test",
+        "exitCode": 0,
+        "durationMs": 309
+      },
+      {
+        "suite": "finding_clusters_test",
+        "exitCode": 0,
+        "durationMs": 180
+      },
+      {
+        "suite": "unresolved_ranking_test",
+        "exitCode": 0,
+        "durationMs": 197
+      },
+      {
+        "suite": "unresolved_ranking_integration_test",
+        "exitCode": 0,
+        "durationMs": 296
+      },
+      {
+        "suite": "dataset_audit_ladder_test",
+        "exitCode": 0,
+        "durationMs": 252
+      },
+      {
+        "suite": "diff_scope_test",
+        "exitCode": 0,
+        "durationMs": 816
+      },
+      {
+        "suite": "live_diagnostics_test",
+        "exitCode": 0,
+        "durationMs": 236
+      },
+      {
+        "suite": "report_panel_filter_test",
+        "exitCode": 0,
+        "durationMs": 206
+      },
+      {
+        "suite": "null_dereference_test",
+        "exitCode": 0,
+        "durationMs": 207
+      },
+      {
+        "suite": "format_arg_types_test",
+        "exitCode": 0,
+        "durationMs": 206
+      },
+      {
+        "suite": "allocation_arithmetic_test",
+        "exitCode": 0,
+        "durationMs": 259
+      },
+      {
+        "suite": "lemma_verifier_test",
+        "exitCode": 0,
+        "durationMs": 266
+      },
+      {
+        "suite": "bmc_test",
+        "exitCode": 0,
+        "durationMs": 5253
+      },
+      {
+        "suite": "witness_harness_test",
+        "exitCode": 0,
+        "durationMs": 16977
+      },
+      {
+        "suite": "witness_eligibility_test",
+        "exitCode": 0,
+        "durationMs": 217
+      },
+      {
+        "suite": "parse_error_surfacing_test",
+        "exitCode": 0,
+        "durationMs": 263
+      },
+      {
+        "suite": "cxx_keyword_rename_test",
+        "exitCode": 0,
+        "durationMs": 197
+      },
+      {
+        "suite": "preprocess_slice_test",
+        "exitCode": 0,
+        "durationMs": 238
+      },
+      {
+        "suite": "soundness_audit",
+        "exitCode": 0,
+        "durationMs": 1553
+      },
+      {
+        "suite": "compiler_source_mapping_test",
+        "exitCode": 0,
+        "durationMs": 1472
+      },
+      {
+        "suite": "explainer_contract_test",
+        "exitCode": 0,
+        "durationMs": 154
+      },
+      {
+        "suite": "explainer_repair_behavior_test",
+        "exitCode": 0,
+        "durationMs": 10410
+      },
+      {
+        "suite": "explainer_host_test",
+        "exitCode": 0,
+        "durationMs": 621
+      },
+      {
+        "suite": "explain_deadline_test",
+        "exitCode": 0,
+        "durationMs": 2862
+      },
+      {
+        "suite": "evidence_vocabulary_test",
+        "exitCode": 0,
+        "durationMs": 160
+      },
+      {
+        "suite": "dataset_audit_integrity_test",
+        "exitCode": 0,
+        "durationMs": 290
+      },
+      {
+        "suite": "semgrep_batch_test",
+        "exitCode": 0,
+        "durationMs": 239
+      },
+      {
+        "suite": "ranking_parity_test",
+        "exitCode": 0,
+        "durationMs": 296
+      },
+      {
+        "suite": "evaluate_unresolved_ranking_test",
+        "exitCode": 0,
+        "durationMs": 181
+      },
+      {
+        "suite": "report_action_bridge_test",
+        "exitCode": 0,
+        "durationMs": 192
+      },
+      {
+        "suite": "verify_release_candidate_test",
+        "exitCode": 0,
+        "durationMs": 213
+      },
+      {
+        "suite": "codeql_repair_test",
+        "exitCode": 0,
+        "durationMs": 2761
+      },
+      {
+        "suite": "codeql_repair_scheduling_test",
+        "exitCode": 0,
+        "durationMs": 151
+      },
+      {
+        "suite": "codeql_repair_host_test",
+        "exitCode": 0,
+        "durationMs": 343
+      },
+      {
+        "suite": "finding_assessment_test",
+        "exitCode": 0,
+        "durationMs": 218
+      },
+      {
+        "suite": "codeql_refresh_integration_test",
+        "exitCode": 0,
+        "durationMs": 372
+      },
+      {
+        "suite": "codeql_deep_analysis_production_test",
+        "exitCode": 0,
+        "durationMs": 464
+      },
+      {
+        "suite": "profile_middle_pipeline_test",
+        "exitCode": 0,
+        "durationMs": 153
+      },
+      {
+        "suite": "context_lookup_test",
+        "exitCode": 0,
+        "durationMs": 276
+      },
+      {
+        "suite": "context_lookup_pilot_test",
+        "exitCode": 0,
+        "durationMs": 2876
+      },
+      {
+        "suite": "middle_pipeline_comparison_test",
+        "exitCode": 0,
+        "durationMs": 234
+      },
+      {
+        "suite": "middle_pipeline_gaps_regression_test",
+        "exitCode": 0,
+        "durationMs": 331
+      },
+      {
+        "suite": "explainer_context_test",
+        "exitCode": 0,
+        "durationMs": 189
+      },
+      {
+        "suite": "function_context_test",
+        "exitCode": 0,
+        "durationMs": 193
+      },
+      {
+        "suite": "cache_and_verification_state_test",
+        "exitCode": 0,
+        "durationMs": 187
+      },
+      {
+        "suite": "codeql_repair_candidate_quality_test",
+        "exitCode": 0,
+        "durationMs": 466
+      },
+      {
+        "suite": "cppcheck_repair_test",
+        "exitCode": 0,
+        "durationMs": 261
+      },
+      {
+        "suite": "suggested_fix_preview_test",
+        "exitCode": 0,
+        "durationMs": 154
+      },
+      {
+        "suite": "report_finding_card_test",
+        "exitCode": 0,
+        "durationMs": 225
+      },
+      {
+        "suite": "report_view_model_test",
+        "exitCode": 0,
+        "durationMs": 198
+      },
+      {
+        "suite": "report_model_test",
+        "exitCode": 0,
+        "durationMs": 149
+      },
+      {
+        "suite": "report_state_test",
+        "exitCode": 0,
+        "durationMs": 152
+      },
+      {
+        "suite": "report_filter_test",
+        "exitCode": 0,
+        "durationMs": 173
+      },
+      {
+        "suite": "report_virtual_list_test",
+        "exitCode": 0,
+        "durationMs": 156
+      },
+      {
+        "suite": "report_responsive_layout_test",
+        "exitCode": 0,
+        "durationMs": 158
+      }
+    ]
+  },
+  "package": {
+    "file": "D:\\FYP\\task-evidence\\recall-coverage-v3\\remaining-s8\\vulsdetector-0.1.0-continuation.vsix",
+    "sha256": "26c8620ecb242c48975c0e7b99b54e4d7263a08878e481330597f6e96d0d349f",
+    "bytes": 499276,
+    "buildInfo": {
+      "name": "vulsdetector",
+      "version": "0.1.0",
+      "revision": "62a469defc33533c684870573a79c5f329686f58",
+      "isDirty": false,
+      "builtAt": "2026-10-05T21:14:29.221Z",
+      "rulesSha256": "48b3decfb696eca97b7510ef556ad012d22a3653eb72cf7d9d4ab0aea2458669",
+      "sourceSnapshotSha256": "6859e5c18fc82e2196d577a73e6a9dfd3720d442329fdf0a86301c3e73c965f6",
+      "sourceFileCount": 426,
+      "buildMode": "production"
+    },
+    "currentSourceSnapshotSha256": "6859e5c18fc82e2196d577a73e6a9dfd3720d442329fdf0a86301c3e73c965f6"
+  },
+  "artifacts": {
+    "report": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\final-report.md",
+    "finalStatus": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\final-results.json",
+    "nativeScreenStatus": "blocked-at-lock-screen",
+    "compilerMapping": "D:/FYP/task-evidence/recall-coverage-v3/remaining-compiler/uriparser-source-mapping.json",
+    "projectArms": "D:/FYP/task-evidence/recall-coverage-v3/remaining-s7/named-arms-final/summary.json",
+    "pairedSpeed": "D:\\FYP\\task-evidence\\recall-coverage-v3\\remaining-s8\\fast-stage-paired-benchmark.json"
+  },
+  "preservation": {
+    "originalProduct": {
+      "checked": 64,
+      "changed": []
+    },
+    "geminiClean": true,
+    "solClean": true,
+    "oldReportsAndPlansUnmodified": true,
+    "mainManifestUnmodified": true
+  },
+  "releaseDecision": "not-accepted",
+  "finalOutcomesOpened": false
+}

@@ -1,0 +1,164 @@
+\chapter{FYP-II Experiment Records}
+\label{app:records}
+Every quantitative result in Chapters~\ref{ch:approach}--\ref{ch:conclusions} can be traced to a file in the project repository. The paths below refer to revision \texttt{b1f3e869} of the \texttt{master} branch. Paths beginning with \texttt{extension/} are relative to \path{vulsdetector-extension/vulsdetector}; the others are relative to the repository root.
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.36\textwidth} >{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\caption{Source of each FYP-II result.} \label{tab:records} \\
+\toprule
+\textbf{Result} & \textbf{Record} \\
+\midrule
+\endfirsthead
+\multicolumn{2}{@{}l}{\small\emph{Table~\thetable\ (continued)}} \\
+\toprule
+\textbf{Result} & \textbf{Record} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{2}{r@{}}{\small\emph{Continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+Reviewed corpus, label tiers, abstention coding (RQ1) & \path{corpus/CORPUS.md}; \path{FINDINGS.md} Section 2 \\
+Fact recovery by the resolvers (RQ1) & \path{phase1/PHASE1.md} \\
+Retrieval ablation, 60.0\% to 83.6\% (RQ1) & \path{phase2/PHASE2.md}; \path{phase2/analysis.json} \\
+Held-out Juliet comparison (RQ2) & \path{extension/evaluation/panel-evaluation/JULIET_HELD_OUT_RESULT.md}; \path{juliet-heldout-comparison-v1.json} in the same directory \\
+Unseen-repository C and C++ scans (RQ2) & \path{extension/evaluation/results/external-repository-scan-unseen-c-v53-post12.md}; \path{external-repository-scan-unseen-cpp-v4.md} \\
+Parse recovery on the unseen C scans (RQ2) & \path{extension/evaluation/results/external-repository-scan-unseen-c-v46.json} and \path{-v48.json}; analysis in \path{PIPELINE_STATUS.md}, Sections 7 and 10.9 \\
+Blind reviews, mutation audit, regression gate, advisory probe (RQ2) & \path{FINDINGS.md} Sections 5, 6, 6.2 and 10, and ``Final measurements'' \\
+Dataset audits of the evidence judge (RQ3) & \path{extension/evaluation/results/*-audit-summary.json} \\
+LLM-judge comparison on 300 alerts (RQ3) & \path{extension/evaluation/results/*-llm-judge.json}; \path{comparison-table.md}; \path{extension/scripts/evaluate_llm_judge.cjs} \\
+Hand checks of candidate unsafe refutations (RQ3) & \path{PIPELINE_STATUS.md}; \path{extension/docs/RELATED_WORK_SOUND_ABSTENTION.md}; re-check by a project member: \path{docs/fyp2-report/self-check-llm-refutations.md} \\
+Paired grounded and ungrounded repairs (RQ4) & \path{phase3/PHASE3.md}; \path{phase3/analysis.json} \\
+IDE demonstration (RQ4) & \path{task-evidence/expanded-demo-2026-10-09/RESULTS.md} \\
+Repair gates and certificates (Chapter 3) & \path{extension/docs/FIX_VERIFICATION_CERTIFICATES.md}; \path{extension/src/core/patchVerifyCore.ts} \\
+CLI, CI workflow, MCP server and parity checks (Chapters 3--4) & \path{docs/VULSDETECTOR_INTEGRATION.md}, ``High-impact port, phase 3'', ``Phase 3 verification'' and ``Phase 3 review and merge''; \path{.github/workflows/vulsdetector-ci.yml} \\
+P-values and intervals (Chapter 4) & \path{docs/fyp2-report/analysis/report_stats.py} \\
+Charts in Figures 4.1 and 4.2 & \path{docs/fyp2-report/ThesisFigs/rq1-ablation.tex}, \path{rq3-judges.tex} (values from \path{report_stats.py}) \\
+Screenshots (Chapter 3) & \path{docs/fyp2-report/analysis/screenshot-capture/} (driver, capture script, settings); repair fixture from \path{task-evidence/recall-coverage-v3/ui-new-acceptance-sol-2026-10-06/} \\
+\end{longtable}
+}
+
+\chapter{FYP-I Prototype and Experimental Record}
+\label{app:prototype}
+This appendix keeps the parts of the FYP-I prototype that Chapter~\ref{ch:experiments} uses as its baseline: the design, the models, the rule pack and the measured results. The full IRIS reproduction trace, the data-flow diagrams and the model-training curves are in the FYP-I report.
+
+\section{Prototype Design}
+The prototype had a symbolic stage and a neural stage. Semgrep, with a custom rule pack, and CodeQL, with the \texttt{cpp-security-and-quality} suite, produced candidate findings. A fine-tuned classifier then labelled each finding's enclosing function as \emph{vulnerable} or \emph{clean}, and only confirmed findings reached a fine-tuned explainer, which returned a JSON report with the CWE, a source--propagator--sink taint flow and a fix suggestion. For 13 high-confidence CWE classes a Semgrep match skipped the classifier. Both models were served locally through Ollama.
+
+The classifier could therefore remove a finding from the report. FYP-II removed this filtering role (Chapter~\ref{ch:approach}), because the function supplied to the classifier often lacked the fact that would settle the alert.
+
+\section{Semgrep Rule Pack}
+Table~\ref{tab:semgrep_rules} gives the FYP-I rule pack, 33 rules across 14 CWE classes. The FYP-II rule bundle evaluated in Chapter~\ref{ch:experiments} is a later revision.
+
+\begin{table}[H]
+\centering
+\small
+\caption{FYP-I Semgrep rules by CWE class.}
+\label{tab:semgrep_rules}
+\begin{tabular}{llc}
+\toprule
+\textbf{CWE} & \textbf{Description} & \textbf{Rules} \\
+\midrule
+CWE-119 & Improper restriction of operations within bounds of memory & 3 \\
+CWE-120 & Buffer overflow (classic) & 4 \\
+CWE-121 & Stack-based buffer overflow & 1 \\
+CWE-122 & Heap-based buffer overflow & 2 \\
+CWE-125 & Out-of-bounds read & 2 \\
+CWE-134 & Uncontrolled format string & 2 \\
+CWE-190 & Integer overflow & 3 \\
+CWE-191 & Integer underflow & 2 \\
+CWE-22 & Path traversal & 2 \\
+CWE-415 & Double free & 2 \\
+CWE-416 & Use-after-free & 4 \\
+CWE-476 & Null pointer dereference & 3 \\
+CWE-78 & OS command injection & 1 \\
+CWE-787 & Out-of-bounds write & 2 \\
+\midrule
+\textbf{Total} & & \textbf{33} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Fine-Tuned Models}
+Both models were fine-tuned from \texttt{Qwen2.5-Coder-1.5B-Instruct} with QLoRA \cite{dettmers2023qlora} (Table~\ref{tab:training_hparams}). The classifier was trained on MegaVul \cite{ni2024megavul}, deduplicated and balanced 1:1 (35,694 / 4,460 / 4,464 train, validation and test functions; a 20,000-function subset was used for training). The explainer used the same base enriched with 4,901 NVD CVE descriptions and 31 CWE-specific taint-flow templates, trimmed to 3,072 tokens (7,230 / 880 / 897 samples).
+
+\begin{table}[H]
+\centering
+\small
+\caption{FYP-I model training hyperparameters.}
+\label{tab:training_hparams}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Hyperparameter} & \textbf{Classifier} & \textbf{Explainer} \\
+\midrule
+Base model & \multicolumn{2}{c}{Qwen2.5-Coder-1.5B-Instruct} \\
+Quantization & \multicolumn{2}{c}{4-bit NF4 (\texttt{bitsandbytes})} \\
+LoRA rank / $\alpha$ / dropout & 16 / 32 / 0.05 & 16 / 32 / 0.05 \\
+Optimizer, learning rate, schedule & AdamW, $3 \times 10^{-4}$, cosine & AdamW, $3 \times 10^{-4}$, cosine \\
+Sequence length & 2048 & 3072 \\
+Effective batch size & 16 & 16 \\
+Epochs & 3 & 2 \\
+Training samples & 20{,}000 & 7{,}230 \\
+GPU, wall-clock time & Kaggle T4, $\sim$8\,h & Kaggle T4, $\sim$9\,h \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{FYP-I classifier validation performance (best checkpoint, epoch 3).}
+\label{tab:classifier_results}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Model} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} \\
+\midrule
+vulsdetector-classifier (v1) & 77.50\% & 77.17\% & 74.74\% & 75.94\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The validation set was balanced, so these figures do not describe performance on the skewed alert populations of real scans. Two attempts to retrain on DiverseVul \cite{chen2023diversevul}, continued fine-tuning and training from scratch on MegaVul plus DiverseVul, reached lower accuracy (73\% and 70.5\%); about 75\% of DiverseVul entries carry a non-specific CWE label. The explainer produced parseable JSON for 40 of 42 findings in the batch evaluation; that measures format, not technical correctness.
+
+\section{IRIS Reproduction}
+The FYP-I base-paper reproduction ran IRIS \cite{li2024iris} on the CVE-2018-9159 path-traversal benchmark (\texttt{perwendel/spark} 2.7.1, CWE-22) with patched CodeQL 2.15.5 under WSL2. Table~\ref{tab:iris_repro} shows that both runs matched the numbers published for the corresponding models. In the Groq run, post-hoc filtering retained 25 of 30 true-positive paths and removed 65 of 95 false-positive paths. The reproduction covered one project and one weakness class.
+
+\begin{table}[H]
+\centering
+\small
+\caption{IRIS reproduction on CVE-2018-9159 against the published results.}
+\label{tab:iris_repro}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Configuration} & \textbf{Recall} & \textbf{Alerts} & \textbf{Paths} & \textbf{TP paths} & \textbf{Precision} & \textbf{F1} \\
+\midrule
+CodeQL (vanilla baseline) & 1 & 12 & 36 & 12 & 0.25 & 0.40 \\
+IRIS + Groq-hosted LLM (our run) & 1 & 10 & 32 & 20 & 0.60 & 0.75 \\
+IRIS + GPT-4 (paper) & 1 & 10 & 32 & 20 & 0.60 & 0.75 \\
+IRIS + Qwen2.5-32B (our run) & 0 & 6 & 9 & 0 & 0.00 & 0.00 \\
+IRIS + Qwen2.5-32B (paper) & 0 & 6 & 9 & 0 & 0.00 & 0.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Batch Evaluation of the Prototype}
+\label{sec:eval_harness}
+A PowerShell harness ran Semgrep, the classifier with its bypass list, and the explainer over 30 files: 14 synthetic files with one canonical instance per CWE class, 8 condensed CVE-derived files and 8 clean controls. CodeQL was exercised separately in the extension. Table~\ref{tab:eval_summary} gives the results. The missed synthetic class was CWE-134, and the false positive was a bounded copy whose length expression the rule flags conservatively. The FYP-I team wrote both the synthetic files and the rules, so these figures show that the pipeline worked, not how well it detects vulnerabilities in unseen code.
+
+\begin{table}[H]
+\centering
+\small
+\caption{FYP-I batch evaluation results.}
+\label{tab:eval_summary}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Metric} & \textbf{Result} & \textbf{Out of} \\
+\midrule
+Synthetic CWE coverage & 13 & 14 CWE classes \\
+CVE-derived detection & 4 & 8 CVE files \\
+False positives on clean files & 1 & 8 clean files \\
+Explainer JSON validity & 40 & 42 confirmed findings \\
+\bottomrule
+\end{tabular}
+\end{table}

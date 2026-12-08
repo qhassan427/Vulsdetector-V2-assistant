@@ -1,0 +1,1629 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-07-28T11:40:18.980Z",
+  "suite": "Juliet Test Suite for C/C++ 1.3",
+  "source": "https://github.com/arichardson/juliet-test-suite-c.git",
+  "commit": "f88433e3443648a17671398797a04ea1f8e1a274",
+  "baselineManifestSha256": "dd8a0222002bcaeb076d614e356a6450a9374891fd4a9575a42ffa4399127d0a",
+  "baselineLockFileSha256": "a604937fc1e51481eebab3de984847c449ff310650b36f770ec62990d8d45c62",
+  "groupingPolicy": "Directory plus filename with the final Juliet flow variant removed. A template group occurs in one split only.",
+  "exposurePolicy": {
+    "development": "Previously scanned baseline cases; implementation work may use labels and results.",
+    "validation": "Previously scanned baseline cases; use only for bounded model/rule selection.",
+    "frozenTest": "New template groups absent from the baseline manifest. Do not scan or inspect until implementation is locked."
+  },
+  "targetFamilies": [
+    "CWE121_Stack_Based_Buffer_Overflow",
+    "CWE122_Heap_Based_Buffer_Overflow",
+    "CWE126_Buffer_Overread",
+    "CWE190_Integer_Overflow",
+    "CWE191_Integer_Underflow",
+    "CWE415_Double_Free",
+    "CWE416_Use_After_Free"
+  ],
+  "splits": {
+    "development": [
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s02/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_declare_memcpy_10.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s02/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_declare_memcpy",
+        "sha256": "99fddb03ce2c1f7ec5f10caaac7a50cc12f628e700188b98cd09e241d628843a",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s03/CWE121_Stack_Based_Buffer_Overflow__CWE193_wchar_t_declare_memcpy_11.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s03/CWE121_Stack_Based_Buffer_Overflow__CWE193_wchar_t_declare_memcpy",
+        "sha256": "88ed5d0467dae1cdf3469f49e367cf2685753456c221b57498753b63b19ca056",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s03/CWE121_Stack_Based_Buffer_Overflow__CWE193_wchar_t_declare_memcpy_13.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s03/CWE121_Stack_Based_Buffer_Overflow__CWE193_wchar_t_declare_memcpy",
+        "sha256": "19c7decb24ba882f2ee9415791cf104019a46dc8ef052556630c4d58af5801f5",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s03/CWE121_Stack_Based_Buffer_Overflow__CWE805_char_alloca_loop_12.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s03/CWE121_Stack_Based_Buffer_Overflow__CWE805_char_alloca_loop",
+        "sha256": "a3f75d781a7c07ef1f326483bbbf08efbd66d5e98e4a152caab17bfd77757250",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s03/CWE121_Stack_Based_Buffer_Overflow__CWE805_char_alloca_ncpy_12.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s03/CWE121_Stack_Based_Buffer_Overflow__CWE805_char_alloca_ncpy",
+        "sha256": "8121e42fc840e9be848df967a756145fee3c0bfad1322c534be782228bb59d9d",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s03/CWE121_Stack_Based_Buffer_Overflow__CWE805_char_declare_memmove_08.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s03/CWE121_Stack_Based_Buffer_Overflow__CWE805_char_declare_memmove",
+        "sha256": "950b30711efffb7e777776e8fceaece188bfee1b1b78fec82dfcf09769dba592",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s04/CWE121_Stack_Based_Buffer_Overflow__CWE805_char_declare_snprintf_16.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s04/CWE121_Stack_Based_Buffer_Overflow__CWE805_char_declare_snprintf",
+        "sha256": "d5823d7cd3068fee987d56277766a74a6aefa0d2cbdffc5b7a6f46459bda36e0",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s04/CWE121_Stack_Based_Buffer_Overflow__CWE805_int64_t_alloca_memmove_04.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s04/CWE121_Stack_Based_Buffer_Overflow__CWE805_int64_t_alloca_memmove",
+        "sha256": "494f7466b078bc004aa17bc4ada1587a6b77de8959eddbd7ffa6f99f8d97d916",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s04/CWE121_Stack_Based_Buffer_Overflow__CWE805_int64_t_alloca_memmove_09.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s04/CWE121_Stack_Based_Buffer_Overflow__CWE805_int64_t_alloca_memmove",
+        "sha256": "742f46b421e65d215092ce592b39d211bb5d27b49d9bcf2e739fa0b4ee600a93",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s04/CWE121_Stack_Based_Buffer_Overflow__CWE805_int64_t_declare_loop_04.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s04/CWE121_Stack_Based_Buffer_Overflow__CWE805_int64_t_declare_loop",
+        "sha256": "d643b6ab8a8fd9996f9aacd873bb677138ad10d3f95e0e6ea7513e0d5bcf0437",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s05/CWE121_Stack_Based_Buffer_Overflow__CWE805_struct_declare_loop_10.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s05/CWE121_Stack_Based_Buffer_Overflow__CWE805_struct_declare_loop",
+        "sha256": "311e14194e3cd9ccd8c8dbe0a5e182f03afba41c499fde66b0178588271e10a5",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s05/CWE121_Stack_Based_Buffer_Overflow__CWE805_wchar_t_declare_loop_09.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s05/CWE121_Stack_Based_Buffer_Overflow__CWE805_wchar_t_declare_loop",
+        "sha256": "e4ecada023826c85ff057df82d5e0285ed6ccf512a817cddf3f90d31cba98b08",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s07/CWE121_Stack_Based_Buffer_Overflow__CWE806_char_declare_snprintf_11.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s07/CWE121_Stack_Based_Buffer_Overflow__CWE806_char_declare_snprintf",
+        "sha256": "8a51f9b103d5993f825a2e32ced277ff79ae232aaeee07579de7d4beb1f1e755",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s07/CWE121_Stack_Based_Buffer_Overflow__CWE806_char_declare_snprintf_16.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s07/CWE121_Stack_Based_Buffer_Overflow__CWE806_char_declare_snprintf",
+        "sha256": "b17a8bc4928918665a4a31d8127297fbfe2d94774a90f238d287efe41f92886e",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s07/CWE121_Stack_Based_Buffer_Overflow__CWE806_wchar_t_alloca_memmove_12.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s07/CWE121_Stack_Based_Buffer_Overflow__CWE806_wchar_t_alloca_memmove",
+        "sha256": "5ed54a8ff3d5b23bb7acf0f4604eab90a894a3cb78b6de81001ebfccc2e0fc13",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s07/CWE121_Stack_Based_Buffer_Overflow__CWE806_wchar_t_alloca_ncpy_10.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s07/CWE121_Stack_Based_Buffer_Overflow__CWE806_wchar_t_alloca_ncpy",
+        "sha256": "2e9c3321ed209b772f1574ea4ff65d86d63b63853d19f2c93e9432ac809099d8",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s08/CWE121_Stack_Based_Buffer_Overflow__dest_char_declare_cat_12.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s08/CWE121_Stack_Based_Buffer_Overflow__dest_char_declare_cat",
+        "sha256": "8aa4361273e91ac1166524938d0ab998f7bb4f131cbc0203b9622c8e85bca253",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s08/CWE121_Stack_Based_Buffer_Overflow__dest_wchar_t_alloca_cat_07.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s08/CWE121_Stack_Based_Buffer_Overflow__dest_wchar_t_alloca_cat",
+        "sha256": "142528a42af33a9bd1e8406c1fd8c05e1802044a79ef46af05f8c32ab55c8a7e",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s08/CWE121_Stack_Based_Buffer_Overflow__dest_wchar_t_declare_cpy_04.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s08/CWE121_Stack_Based_Buffer_Overflow__dest_wchar_t_declare_cpy",
+        "sha256": "2519faa3b39c02de98852cf1b62430ca436405e729cc5fe115a6ea8e27c91783",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s09/CWE121_Stack_Based_Buffer_Overflow__src_wchar_t_alloca_cat_04.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s09/CWE121_Stack_Based_Buffer_Overflow__src_wchar_t_alloca_cat",
+        "sha256": "3d84e21e5e8f6335cb40d809f5dfee83fba5b4a5c8c1021c2daa5d5b4c529cee",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s09/CWE121_Stack_Based_Buffer_Overflow__src_wchar_t_alloca_cpy_13.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s09/CWE121_Stack_Based_Buffer_Overflow__src_wchar_t_alloca_cpy",
+        "sha256": "059ccf7a87ad93b3068e9902285cb2220e429e636548006cd5bf5ae819b02035",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s01/CWE122_Heap_Based_Buffer_Overflow__char_type_overrun_memcpy_03.c",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s01/CWE122_Heap_Based_Buffer_Overflow__char_type_overrun_memcpy",
+        "sha256": "1a7d3416aa8573f00cd2893a6778afca51b5c0ac1d408bf3c815ce6168229804",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s01/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE193_char_memmove_14.cpp",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s01/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE193_char_memmove",
+        "sha256": "80403d4c83ff470470186519d3782866aaaa28d20712655a24ae6969d638e1b1",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s02/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE193_wchar_t_memcpy_01.cpp",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s02/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE193_wchar_t_memcpy",
+        "sha256": "773b896aa619a59ff86eb856ed2d760504ebdee70668d30b5c7e84b4ee476c85",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s02/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE193_wchar_t_memcpy_16.cpp",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s02/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE193_wchar_t_memcpy",
+        "sha256": "f3a1b0f19758f6bc6ddfaaa3e4702f8d189c7033c4f95273e9c51b108af7ab53",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s02/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE805_char_memmove_09.cpp",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s02/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE805_char_memmove",
+        "sha256": "240c1a61d0ce903858e29cfbf082312af1421148a0915d055597c9f65d3a4f76",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s02/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE805_char_snprintf_06.cpp",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s02/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE805_char_snprintf",
+        "sha256": "1bf5413fa848bb3ee1eb3faba0032b1627f570c3b7f26756c5cb54f0f91fcb1e",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s03/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE805_class_memcpy_17.cpp",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s03/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE805_class_memcpy",
+        "sha256": "dbc14d4fd0b582906f419438a0d9b0000b2a7fa9d544cb21df5fd06dabe7ba31",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s03/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE805_wchar_t_loop_09.cpp",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s03/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE805_wchar_t_loop",
+        "sha256": "f6d2719ca44e624b583719ffb58e6d590fdd8b3b94e323cbc0b3c6246f99e490",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s03/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE805_wchar_t_memmove_06.cpp",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s03/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE805_wchar_t_memmove",
+        "sha256": "d7bd99e4b363b0bb423866727898130e6b4227f8be70047f44378718b16de863",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s04/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE806_char_snprintf_06.cpp",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s04/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE806_char_snprintf",
+        "sha256": "95db8ec9e4114b30770aac7d6e1dbaa00c6959e09fbb188e07bba668c1ecdd95",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s04/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE806_wchar_t_loop_14.cpp",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s04/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE806_wchar_t_loop",
+        "sha256": "1ad68ec7fd5676580aa5b9eb2d395042a8f7125cbf04493fcbb0d6c32e129eba",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s06/CWE122_Heap_Based_Buffer_Overflow__c_CWE193_char_memcpy_07.c",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s06/CWE122_Heap_Based_Buffer_Overflow__c_CWE193_char_memcpy",
+        "sha256": "74e1bb75c4b2dd0847a56bbd58fc768655b4c8a9e644f4627c40ce0c8de28040",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s06/CWE122_Heap_Based_Buffer_Overflow__CWE131_memmove_14.c",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s06/CWE122_Heap_Based_Buffer_Overflow__CWE131_memmove",
+        "sha256": "f23d6c15d1cbfb847727549fc46eae2fd032d621fd423384cc439895bd9d5d02",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s07/CWE122_Heap_Based_Buffer_Overflow__c_CWE193_wchar_t_ncpy_22b.c",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s07/CWE122_Heap_Based_Buffer_Overflow__c_CWE193_wchar_t_ncpy",
+        "sha256": "34f403c04e9ebbada4f7a7833edf6008705e92fdc551ca334b98e5acf3367a09",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s07/CWE122_Heap_Based_Buffer_Overflow__c_CWE805_char_loop_11.c",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s07/CWE122_Heap_Based_Buffer_Overflow__c_CWE805_char_loop",
+        "sha256": "fe193467c4577188e200e072e6543303b9755fc6a942393bf63fcc4ef45a8b59",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s07/CWE122_Heap_Based_Buffer_Overflow__c_CWE805_char_loop_18.c",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s07/CWE122_Heap_Based_Buffer_Overflow__c_CWE805_char_loop",
+        "sha256": "a7641074b75811c29d39c6c6c033aaf6305cbf735833dfb47e85036ade9bb0ad",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s07/CWE122_Heap_Based_Buffer_Overflow__c_CWE805_char_ncpy_01.c",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s07/CWE122_Heap_Based_Buffer_Overflow__c_CWE805_char_ncpy",
+        "sha256": "6a1103ea9aa9b1a87af132db67f5a7a9615158ec812fb0481c80c89eb2fdef47",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s08/CWE122_Heap_Based_Buffer_Overflow__c_CWE805_char_snprintf_07.c",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s08/CWE122_Heap_Based_Buffer_Overflow__c_CWE805_char_snprintf",
+        "sha256": "bfae81c70ec1d1e0947279cc54c81f50de05abf8607a168d6a8a77cf5ee671af",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s08/CWE122_Heap_Based_Buffer_Overflow__c_CWE805_char_snprintf_11.c",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s08/CWE122_Heap_Based_Buffer_Overflow__c_CWE805_char_snprintf",
+        "sha256": "4b0377133601b791adcfebbfd50b6c32e87a61ef8a36b86453ab6b3bc26ef2f5",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s08/CWE122_Heap_Based_Buffer_Overflow__c_CWE805_struct_memmove_02.c",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s08/CWE122_Heap_Based_Buffer_Overflow__c_CWE805_struct_memmove",
+        "sha256": "28320d2c9c7f95b943ea5cbdc38ba001c00a6d39e99a7d4b01209294b4c94e79",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s08/CWE122_Heap_Based_Buffer_Overflow__c_CWE805_struct_memmove_09.c",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s08/CWE122_Heap_Based_Buffer_Overflow__c_CWE805_struct_memmove",
+        "sha256": "c29838aa2f8b838115359e8c3d57e368776c9b8528c09d6bc74e089b7e4a5c78",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s09/CWE122_Heap_Based_Buffer_Overflow__c_CWE806_char_memcpy_16.c",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s09/CWE122_Heap_Based_Buffer_Overflow__c_CWE806_char_memcpy",
+        "sha256": "93d59077c028d1eb43ba47c8db9f3a11837b66db3a1f99ffa91eeb473a115687",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s10/CWE122_Heap_Based_Buffer_Overflow__c_CWE806_wchar_t_snprintf_08.c",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s10/CWE122_Heap_Based_Buffer_Overflow__c_CWE806_wchar_t_snprintf",
+        "sha256": "e8aeff106e5fa1fc68a30991fb0917bf4aec6a1cad5d4b42e998571aaf65455c",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s10/CWE122_Heap_Based_Buffer_Overflow__c_src_char_cat_07.c",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s10/CWE122_Heap_Based_Buffer_Overflow__c_src_char_cat",
+        "sha256": "96bbc0591e40f42f42cb001cba397ce8a35069374329b8a0f845db872b77ceb4",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s10/CWE122_Heap_Based_Buffer_Overflow__c_src_wchar_t_cpy_04.c",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s10/CWE122_Heap_Based_Buffer_Overflow__c_src_wchar_t_cpy",
+        "sha256": "1baf49191bca5f28b4de6967be8ccf3d017131ae76a5f1384b431b9ecf9d6c3e",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s10/CWE122_Heap_Based_Buffer_Overflow__c_src_wchar_t_cpy_06.c",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s10/CWE122_Heap_Based_Buffer_Overflow__c_src_wchar_t_cpy",
+        "sha256": "f88b4ee875c8f2159f18e1f346b2fcec9a1b7f605e375ec4aecb2affc02c6b61",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s11/CWE122_Heap_Based_Buffer_Overflow__sizeof_struct_03.c",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s11/CWE122_Heap_Based_Buffer_Overflow__sizeof_struct",
+        "sha256": "f46d763059b1795a86a8ceebf3a197ad426836be6034ede52c253bfd47cba171",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_declare_memcpy_14.c",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_declare_memcpy",
+        "sha256": "ac87dd96510db3dd220af604a0b678e1d04290750965520b4579908b02b70151",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__CWE129_connect_socket_07.c",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__CWE129_connect_socket",
+        "sha256": "db7baa6c8850ae88bf35baaf84f501e489539f979a2d20bcd0725624340d961a",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__CWE129_connect_socket_11.c",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__CWE129_connect_socket",
+        "sha256": "ff00aa7e8556b0e33ed52beedea161938d73aed3125dd42b54eec09438a9818f",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__CWE129_large_07.c",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__CWE129_large",
+        "sha256": "e68d7c82a372f8fde7eec09ffbd6c55ab7b3a2ec2504e1599d6083df3f379745",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__CWE129_large_17.c",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__CWE129_large",
+        "sha256": "78a9ca62b69d9dd0f26c27e97233eedaf25625f1ac8763938f83f403c61844d2",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__CWE129_listen_socket_08.c",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__CWE129_listen_socket",
+        "sha256": "77ed933d641f23d7ef458fef8d2ec26a40d78b0e4eceadef59744e9dce5bb82a",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__CWE129_rand_22b.c",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__CWE129_rand",
+        "sha256": "c372bb0c240632533ba17e2937501ea64e39878ca9704411bf50540149223130",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__CWE170_char_memcpy_03.c",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__CWE170_char_memcpy",
+        "sha256": "7027a5d5fcda0d32bcd62f0212648d479f0b60ef0839d7b3583523f32ea04fca",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__CWE170_char_memcpy_05.c",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__CWE170_char_memcpy",
+        "sha256": "b7b849bcd77f35828b164b73e8e18dfd876ab7edb49032e923bfcc9c8dbf2b5c",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__CWE170_char_memcpy_08.c",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__CWE170_char_memcpy",
+        "sha256": "1bb458e94c09724c9d94b448a8310915acec2ea3d56d48aa4918d1f3e13f71ac",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__CWE170_char_memcpy_13.c",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__CWE170_char_memcpy",
+        "sha256": "58b025628db7f725f1f31c0a459fb14e7bd12779cd56991090fd023c06ac5db5",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__CWE170_char_strncpy_11.c",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__CWE170_char_strncpy",
+        "sha256": "a46685492fea0a82cab0cb0571d64da5b9cd243981059c19f94bcc56b2308440",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__CWE170_wchar_t_memcpy_06.c",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__CWE170_wchar_t_memcpy",
+        "sha256": "1ee0f468c256acfbd1a0e396ff604612f8c64be4dd914918fff62435b0428752",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__CWE170_wchar_t_memcpy_11.c",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__CWE170_wchar_t_memcpy",
+        "sha256": "c82a6408727046c91de941b471e69e60256202d5188559490f5c17c068a39282",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__CWE170_wchar_t_strncpy_18.c",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__CWE170_wchar_t_strncpy",
+        "sha256": "d8800423d6cbd10c727ce014675a594b7027aff7fc1d649e1dd90ac88ec0fc38",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_char_memcpy_05.c",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_char_memcpy",
+        "sha256": "bc37f8600fd8236aa73dd33083fe6128e2362d98bd320011943c25248781c618",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_wchar_t_memmove_13.c",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_wchar_t_memmove",
+        "sha256": "0bfb2cdb45abc52b7c32462bbf835a8ea79302b0f4a4302b50da4d2d64ac6e0f",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__new_char_memmove_22b.cpp",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__new_char_memmove",
+        "sha256": "e848e4f512393935d499f22bd9892e885c1d2e9fe094bb17d5f66541a6dc5ecf",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__new_wchar_t_loop_12.cpp",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__new_wchar_t_loop",
+        "sha256": "fc8e217ff340c349860f8acbc8e1651d14670d24f9250ace57c0d75d2607efa8",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_alloca_memcpy_07.c",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_alloca_memcpy",
+        "sha256": "6b770a6bd6b668f8b28a2df9eca0c778b46bab34a235e100f5c03273dc4ea773",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_declare_memcpy_06.c",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_declare_memcpy",
+        "sha256": "a80044bee81c0ee13b7239b102a33c4ce60e615b4c32542948ce122f55ac7ac8",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_declare_memmove_11.c",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_declare_memmove",
+        "sha256": "b7f17a550c4767cb8820ba979449fae23f8f032edf94f2fa1c43923902b0957a",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s01/CWE190_Integer_Overflow__char_fscanf_square_08.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s01/CWE190_Integer_Overflow__char_fscanf_square",
+        "sha256": "4b9c820d7bd63ad47f851a8fb8bd14351fc862fd143e4adcd187ff6abfa39fc6",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s01/CWE190_Integer_Overflow__char_max_square_14.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s01/CWE190_Integer_Overflow__char_max_square",
+        "sha256": "6a1c8db74ba1664954b212982d36c825d17923603721da9337005ea446debfab",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s01/CWE190_Integer_Overflow__char_rand_multiply_07.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s01/CWE190_Integer_Overflow__char_rand_multiply",
+        "sha256": "696927fe578c65b149e88124201e8ef8ee2bdba9d293d3476a3ce8c53681eb0d",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s01/CWE190_Integer_Overflow__int64_t_fscanf_add_16.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s01/CWE190_Integer_Overflow__int64_t_fscanf_add",
+        "sha256": "37fb382a4d806b76218b183b0fe3e31eb2059ee60c515dd52e179591490c8f9d",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s02/CWE190_Integer_Overflow__int_fgets_add_01.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s02/CWE190_Integer_Overflow__int_fgets_add",
+        "sha256": "1670ea33be573d5c9a9e6b451b397fcfb105b773db4d0cde5109ba6bfd58b020",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s02/CWE190_Integer_Overflow__int_fgets_add_04.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s02/CWE190_Integer_Overflow__int_fgets_add",
+        "sha256": "c9e83ccb8a49158ed28cf6778f92b4627d28439d1772c774431e690c86a4bade",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s03/CWE190_Integer_Overflow__int_fgets_square_09.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s03/CWE190_Integer_Overflow__int_fgets_square",
+        "sha256": "31e08f668319ed840ce019906c334c2577044eae7cec4d363dcb28fcea59ff3f",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s03/CWE190_Integer_Overflow__int_fscanf_add_11.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s03/CWE190_Integer_Overflow__int_fscanf_add",
+        "sha256": "9d689d943484d0a054f96b2834486b0202159aa249c6e4592588c71d0ad25170",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s03/CWE190_Integer_Overflow__int_max_square_09.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s03/CWE190_Integer_Overflow__int_max_square",
+        "sha256": "c445d2e9593d73823e1366be43fdfd5524aff917798b3fe84cdaf8f99863d2d8",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s04/CWE190_Integer_Overflow__int_rand_multiply_10.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s04/CWE190_Integer_Overflow__int_rand_multiply",
+        "sha256": "36a79e09a6d90ac8e34b5400f38b12f9b7d0ee161413f35b6b8896c61eb2f8a8",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s04/CWE190_Integer_Overflow__short_fscanf_add_22a.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s04/CWE190_Integer_Overflow__short_fscanf_add",
+        "sha256": "f435a76bc99c6483f466532c67b03a804df78ca2dcd7ae60a8762111c407114d",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s04/CWE190_Integer_Overflow__short_fscanf_square_11.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s04/CWE190_Integer_Overflow__short_fscanf_square",
+        "sha256": "2363eb9a12196e92b8b4a3ec3a1f7540ce15f774d8daf823866b2f8c3298e1ad",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s04/CWE190_Integer_Overflow__short_max_square_22b.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s04/CWE190_Integer_Overflow__short_max_square",
+        "sha256": "549f02f6db441482bf8cacefae9e471d99e632bd328dfe21aded3b4511ae27fe",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s04/CWE190_Integer_Overflow__short_rand_add_16.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s04/CWE190_Integer_Overflow__short_rand_add",
+        "sha256": "a3a8863533f160e0e12c7bc78bd09833eaaf3057836297a818b01b701cf31972",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s04/CWE190_Integer_Overflow__short_rand_multiply_16.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s04/CWE190_Integer_Overflow__short_rand_multiply",
+        "sha256": "3169656e2747e12c1c062d98fc6aa3fa8ee6202506295333a1e4cb51bcd9d318",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s05/CWE190_Integer_Overflow__unsigned_int_max_add_01.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s05/CWE190_Integer_Overflow__unsigned_int_max_add",
+        "sha256": "c31155fd99769da3415aeb47715c7be62211d8f468a95b61a5ea5ec442d3b672",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s05/CWE190_Integer_Overflow__unsigned_int_max_add_12.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s05/CWE190_Integer_Overflow__unsigned_int_max_add",
+        "sha256": "eddac89b18756ec9d0f53db4728ba7ae62a48f30582d6559b7b63c19701ba46f",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s05/CWE190_Integer_Overflow__unsigned_int_max_multiply_22a.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s05/CWE190_Integer_Overflow__unsigned_int_max_multiply",
+        "sha256": "4fd7abcdf10e06330429e59df11a942fd326980cd647f79a95c5815aa7ee665d",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s06/CWE190_Integer_Overflow__int_fgets_postinc_11.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s06/CWE190_Integer_Overflow__int_fgets_postinc",
+        "sha256": "60fd9e9c12a0c4ffc6ade3dfc8c3523d75e68ab04121d71bb1c835d3648dc917",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s06/CWE190_Integer_Overflow__unsigned_int_rand_postinc_22b.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s06/CWE190_Integer_Overflow__unsigned_int_rand_postinc",
+        "sha256": "b7e1d1aaf1f2d2284302d9e07610afb695a8a708d5742684dbba41b5c034de2f",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s07/CWE190_Integer_Overflow__char_rand_preinc_03.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s07/CWE190_Integer_Overflow__char_rand_preinc",
+        "sha256": "930d9a67773074e64339ff5c4a7ff8531666436763cc352d31207a085daecaf3",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s07/CWE190_Integer_Overflow__int64_t_fscanf_preinc_04.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s07/CWE190_Integer_Overflow__int64_t_fscanf_preinc",
+        "sha256": "94b290ad61a2fbcab17b6642367fdf6da518bcfdfc10bf5e399d737c18be7514",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s01/CWE191_Integer_Underflow__char_min_multiply_21.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s01/CWE191_Integer_Underflow__char_min_multiply",
+        "sha256": "c1f51ebb614f2d962dc037d8eb0cbd128881106bdc6bd7b053510a9e00c91b2e",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s01/CWE191_Integer_Underflow__char_min_sub_04.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s01/CWE191_Integer_Underflow__char_min_sub",
+        "sha256": "90d439d6e7e687b5a30ec22c4b503ceb4b55a98a2d92953ea9d87e2ba71f200c",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s01/CWE191_Integer_Underflow__char_min_sub_22b.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s01/CWE191_Integer_Underflow__char_min_sub",
+        "sha256": "45bd837f7545dd94fbba8575fd6ef9db0a7dae8788f40adcb24ad58be10baf77",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s01/CWE191_Integer_Underflow__int64_t_fscanf_sub_14.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s01/CWE191_Integer_Underflow__int64_t_fscanf_sub",
+        "sha256": "fbd1285508308eafbb5d72364fa429d2cfe40f67fb490a32d097cb953fff7c91",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s02/CWE191_Integer_Underflow__int_fscanf_sub_22b.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s02/CWE191_Integer_Underflow__int_fscanf_sub",
+        "sha256": "72c75ac1b41d9054417ed5dc63e07290deffb350088ae046f505f716e03db37f",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s02/CWE191_Integer_Underflow__int64_t_rand_sub_10.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s02/CWE191_Integer_Underflow__int64_t_rand_sub",
+        "sha256": "131253d2df1dc8e1bf1e13159a4052b3cde92f98fda22df1daeb330916b993f8",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s03/CWE191_Integer_Underflow__short_min_sub_12.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s03/CWE191_Integer_Underflow__short_min_sub",
+        "sha256": "d2d1d0e44ae6dc887cc735d679eb1ef88f6e143223518c4b2cb3ef98ac74a82b",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s03/CWE191_Integer_Underflow__short_min_sub_17.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s03/CWE191_Integer_Underflow__short_min_sub",
+        "sha256": "52890030a421f6e42e3d4e7653cc5fbe3af8b021c3f93a3f96996f9213d76e93",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s03/CWE191_Integer_Underflow__short_min_sub_21.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s03/CWE191_Integer_Underflow__short_min_sub",
+        "sha256": "5b14de499c6c3b78f2109e779902eae526b012de53859f649094cd65a19e202d",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s03/CWE191_Integer_Underflow__unsigned_int_fscanf_sub_06.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s03/CWE191_Integer_Underflow__unsigned_int_fscanf_sub",
+        "sha256": "ad921bfa457fb3f5f93b2a1b0e9651809d40934d49c9fba0b4a9d4e84164e9eb",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s04/CWE191_Integer_Underflow__char_min_postdec_13.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s04/CWE191_Integer_Underflow__char_min_postdec",
+        "sha256": "b8c2c0fb7bbd03b7813f778b1a7c2e21693a623098971a8e63fe16461c1cd9ec",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s04/CWE191_Integer_Underflow__char_rand_postdec_22a.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s04/CWE191_Integer_Underflow__char_rand_postdec",
+        "sha256": "00308ab13ab5f671eccf937ad8297cf5b06ea79b5eb65182a64cbc45d73befc8",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s04/CWE191_Integer_Underflow__int_connect_socket_postdec_08.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s04/CWE191_Integer_Underflow__int_connect_socket_postdec",
+        "sha256": "83ad8539aeac21f5f166f18a29399c5c5b7503d53f062af7fd9bbaa9b8cc2fad",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s04/CWE191_Integer_Underflow__int64_t_min_postdec_18.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s04/CWE191_Integer_Underflow__int64_t_min_postdec",
+        "sha256": "84be3302739afaeb4886a4e93952956cf49903a36c1e89be71bc66751d6907b0",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s04/CWE191_Integer_Underflow__short_fscanf_postdec_22b.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s04/CWE191_Integer_Underflow__short_fscanf_postdec",
+        "sha256": "bed196472ca55de63d2f1608cc7cfe6d90bb09bf45290c69b5efab7aab78a7c2",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s04/CWE191_Integer_Underflow__short_min_postdec_06.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s04/CWE191_Integer_Underflow__short_min_postdec",
+        "sha256": "9156c04f0e45bcddd58f6969faa8c7dbf94c5deaadb2ef1bdd5620686a64f162",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s05/CWE191_Integer_Underflow__char_fscanf_predec_17.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s05/CWE191_Integer_Underflow__char_fscanf_predec",
+        "sha256": "7ee69d79e8852810b99f93cb85c289e99d1872de0d7f937c0cf567df61b0b893",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s05/CWE191_Integer_Underflow__int64_t_min_predec_22a.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s05/CWE191_Integer_Underflow__int64_t_min_predec",
+        "sha256": "1b533954d508a126635677a7dd47bef26c7413f3afc02b93c1936b1ec5cc42db",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s05/CWE191_Integer_Underflow__short_fscanf_predec_22b.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s05/CWE191_Integer_Underflow__short_fscanf_predec",
+        "sha256": "96844b59b8c8d119005066d41f8b6029060d4640506a0d9908778771b2c9444d",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s05/CWE191_Integer_Underflow__short_min_predec_21.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s05/CWE191_Integer_Underflow__short_min_predec",
+        "sha256": "e33693ceda54e5b3a008ff12390d8775c3ff28d63b26ebc3c6372517f9019fd0",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s05/CWE191_Integer_Underflow__unsigned_int_fscanf_predec_12.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s05/CWE191_Integer_Underflow__unsigned_int_fscanf_predec",
+        "sha256": "67c0790ff77c07b5446e91081bd69bcf29413a31be2331749dd2d1ada953f660",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s05/CWE191_Integer_Underflow__unsigned_int_rand_predec_12.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s05/CWE191_Integer_Underflow__unsigned_int_rand_predec",
+        "sha256": "380a8f540e993ce2a0eeb857e6acc6dd75401a5ed4ef9fdbb7f4142601d6c5db",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s05/CWE191_Integer_Underflow__unsigned_int_rand_predec_21.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s05/CWE191_Integer_Underflow__unsigned_int_rand_predec",
+        "sha256": "3569995708013aa8f2b6725150b52df34fe080b9dca5be2f1440d38321113195",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__malloc_free_int_15.c",
+        "templateGroup": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__malloc_free_int",
+        "sha256": "ae2efabcfd2c23e253a623abf471b1ad0679250a53906107e6b5787ccaf3350c",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__malloc_free_struct_13.c",
+        "templateGroup": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__malloc_free_struct",
+        "sha256": "716d31ee42e34ef022f931c7fc8d3b27fb31f9709822735d10a4fb480b323902",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__malloc_free_struct_22a.c",
+        "templateGroup": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__malloc_free_struct",
+        "sha256": "8be793266f7c793bbb6d936c7fd1fd62aca372b2451e4abb91e38db263972617",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__malloc_free_struct_22b.c",
+        "templateGroup": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__malloc_free_struct",
+        "sha256": "e129753573e07743a9cdabcd049f22fa949c735ed27188850698fd9c72dc813c",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__malloc_free_wchar_t_09.c",
+        "templateGroup": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__malloc_free_wchar_t",
+        "sha256": "095c82325f82dea93ebfaf02e27de5f1a6e7b318a88c76575a0b792a344bc505",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__new_delete_array_char_09.cpp",
+        "templateGroup": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__new_delete_array_char",
+        "sha256": "a04aaabc9497dcb773a454bcfca66238c8670f344cd99e0a8fbf16d05b783576",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__new_delete_array_char_13.cpp",
+        "templateGroup": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__new_delete_array_char",
+        "sha256": "e6c090a3fed90857c099870aff7f061438eaa0d008cb6aea6dde225d4c8dda7b",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__new_delete_array_char_16.cpp",
+        "templateGroup": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__new_delete_array_char",
+        "sha256": "683725cfeeeff44cf53a881069a33082d127e975b6657e138fb41c64e561422f",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__new_delete_array_int_01.cpp",
+        "templateGroup": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__new_delete_array_int",
+        "sha256": "5c5033f37b6314b1da41fa7a27f70153aaf829c24e0c72720f386083dccd6271",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__new_delete_array_long_05.cpp",
+        "templateGroup": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__new_delete_array_long",
+        "sha256": "1905dd61a16703c3fe9d3bb5461efc674d4fecda909f0795d63b6cd1576ed665",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__new_delete_array_long_14.cpp",
+        "templateGroup": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__new_delete_array_long",
+        "sha256": "c7e07693c53e979a2d6df9482206b6035083bf45d7efac099311618fe07e34bc",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__new_delete_array_long_18.cpp",
+        "templateGroup": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__new_delete_array_long",
+        "sha256": "519c914c8804cac43960fae70957be21166a2f933200d4bd5c91f1706c046543",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_array_struct_09.cpp",
+        "templateGroup": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_array_struct",
+        "sha256": "f2e01423350fb3d2c9d8cca5d953a97d0d5aa9aee3905912aa8bafa6c6b07abe",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_array_wchar_t_13.cpp",
+        "templateGroup": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_array_wchar_t",
+        "sha256": "bd6dc82de33a5b24329e172006c313503ab740eb5d2f22af520002d4232bd583",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_array_wchar_t_15.cpp",
+        "templateGroup": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_array_wchar_t",
+        "sha256": "c74ba4de0bc7b0203d059159845f97839c3d83be0f9f562e5ea048252a8a371d",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_class_05.cpp",
+        "templateGroup": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_class",
+        "sha256": "25259d3c4070c4049bda2f3e9e774f9ff1551c97055f4de93c4700a2876d0454",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_class_09.cpp",
+        "templateGroup": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_class",
+        "sha256": "c74c13ded053e7ebf36f0e2176cd24155fae206954d0a5bc5befd6ed920996cd",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_class_11.cpp",
+        "templateGroup": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_class",
+        "sha256": "80ae48bfb6d3a10253c09de4f6b31cf415267f7ed693f45789d5d90e68666864",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_class_18.cpp",
+        "templateGroup": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_class",
+        "sha256": "327295bd04a17040e1c6ce09be4d128f08446d06261b6078150628198c5416e9",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_struct_02.cpp",
+        "templateGroup": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_struct",
+        "sha256": "c3d1485ce75a629874fa657489d058424a313950d747834b6a7916fbfb6e5e55",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_struct_05.cpp",
+        "templateGroup": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_struct",
+        "sha256": "052e4ddc533e9d5a8dfb360d5318dc0cd02e174eeeee6aad2b92a59e598d8ab4",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_struct_13.cpp",
+        "templateGroup": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_struct",
+        "sha256": "32c67dfbad51f4fb9455acd3d9c4aee4f20df6aff51a376540f9a171841cd65d",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_struct_17.cpp",
+        "templateGroup": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_struct",
+        "sha256": "d893c98c00cd69745964cff0a886262b91e2f79cf6b4b65f4cd2a1da0b04ecf5",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_wchar_t_15.cpp",
+        "templateGroup": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_wchar_t",
+        "sha256": "edb9b648e420f123fb290a3af257e2a8ad1a99c8cfe1d61e88d249cbb4d8afb0",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__malloc_free_char_12.c",
+        "templateGroup": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__malloc_free_char",
+        "sha256": "17f41b8a795901f25f8118ffe7bed0d520cbb00dad6b9afd3aa4e6e173033656",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__malloc_free_int64_t_03.c",
+        "templateGroup": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__malloc_free_int64_t",
+        "sha256": "19f3b59c7a3d32bed27bf2c93e7412296f079cad17ebdaaa0f0a074edf299f54",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__malloc_free_int64_t_06.c",
+        "templateGroup": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__malloc_free_int64_t",
+        "sha256": "fbc5382717b6e94c0f1a5a37983a23aa97adf92efe2b7dc87f894249c5452afb",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__malloc_free_int64_t_17.c",
+        "templateGroup": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__malloc_free_int64_t",
+        "sha256": "01a091c1d7bec778fcb956fb686575dd70ddd1b0619e8d201453a316478e02b4",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__malloc_free_long_02.c",
+        "templateGroup": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__malloc_free_long",
+        "sha256": "de656f4f84f060c879beaac32898ed84a60adcba476a087c8bf2c2f014674bf7",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__malloc_free_long_06.c",
+        "templateGroup": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__malloc_free_long",
+        "sha256": "17e3b721aaaa2d5d8f303358036f554db7a4d03f5d854a58726eec0104ebb476",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__malloc_free_struct_16.c",
+        "templateGroup": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__malloc_free_struct",
+        "sha256": "78952efab05078c2ad7daffa46d29a6fc9aa7f3d5a764f9c86891a808fb08b11",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__malloc_free_wchar_t_07.c",
+        "templateGroup": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__malloc_free_wchar_t",
+        "sha256": "6fd113dad47d3368273ca5e851cc8971b89741d64ecddb067b1f1f93f566695f",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_array_char_06.cpp",
+        "templateGroup": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_array_char",
+        "sha256": "7057a686b1e0c02c8f18faca4bbb94e4df13e50d33ed438991feb0ec0f14bbe1",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_array_char_09.cpp",
+        "templateGroup": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_array_char",
+        "sha256": "4c01e6af4732eedd1f05b9a683a092f6832121ea6b2831336a85ba062f5e513b",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_array_class_03.cpp",
+        "templateGroup": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_array_class",
+        "sha256": "3d82d48384bbb2eba4d02171c9208a54dc418f0a22b180b073854cd2a6f10eb7",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_array_class_14.cpp",
+        "templateGroup": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_array_class",
+        "sha256": "16a29add5af00dd21f05c1ade4e240e1c3d1ae35859c1d24f7a10eb0b4f02b0c",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_array_int_06.cpp",
+        "templateGroup": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_array_int",
+        "sha256": "a96c649fbe449e2dbdc659a4a1aa79c18928d94f7eacc801c4bf8db293be5135",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_array_int_17.cpp",
+        "templateGroup": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_array_int",
+        "sha256": "b9e0bcbd3b5da7431e8e7ff1fe742092916cc4c23b5d6eb5b0c11c5d57d9bdef",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_array_int64_t_07.cpp",
+        "templateGroup": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_array_int64_t",
+        "sha256": "504d98bc6f35f93088656fa91acaf4fa4e2b6df8bfd644cb4c02ae542e2a5522",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_class_01.cpp",
+        "templateGroup": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_class",
+        "sha256": "9b824a0ea70664126d57028961d64379396e621e0c725ef0d52d644f35af05f1",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_struct_06.cpp",
+        "templateGroup": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_struct",
+        "sha256": "f712e95e7d6f86878c9812a91a96022379e32cb89037d4150f4564a98d729d5c",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_struct_12.cpp",
+        "templateGroup": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_struct",
+        "sha256": "f586305a6edb03977d44692c8976b0da6e2434e33655c9b7f31ef3bb7c81ce9c",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_wchar_t_10.cpp",
+        "templateGroup": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_wchar_t",
+        "sha256": "6bb90cabe02fafabe75682210216c7a9e8f49375859fe8a4effd94a224744668",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_wchar_t_13.cpp",
+        "templateGroup": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_wchar_t",
+        "sha256": "31a78deace40db785c13aa31866794a8392480a232f0e748fb1a31fcf4561e60",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__return_freed_ptr_02.c",
+        "templateGroup": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__return_freed_ptr",
+        "sha256": "50f44fa0bf0b4981dab907090db9478d6f3a1edeeef3d831bd0086b7d72b15c1",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__return_freed_ptr_11.c",
+        "templateGroup": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__return_freed_ptr",
+        "sha256": "d3f6bc24b45aa89dfcecd2b07ce8ff104e841fc6378c36a2704c468e3968df26",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      }
+    ],
+    "validation": [
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s01/CWE121_Stack_Based_Buffer_Overflow__CWE129_fscanf_09.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s01/CWE121_Stack_Based_Buffer_Overflow__CWE129_fscanf",
+        "sha256": "af8accc8359e1731590b470c8f2e9cb7790d3682bc14c00877e3733418e8d32f",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s01/CWE121_Stack_Based_Buffer_Overflow__CWE129_large_09.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s01/CWE121_Stack_Based_Buffer_Overflow__CWE129_large",
+        "sha256": "fe81941696f55c94bdb35380bdbfddc93683b5ea525262facec454a081222a30",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s02/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_ncpy_03.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s02/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_ncpy",
+        "sha256": "7e679a6ed22abc1c3d748ab2b1620ab9a4ebeda8ebcd576724f3ee22995566fc",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s02/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_ncpy_17.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s02/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_ncpy",
+        "sha256": "19c8e1ffa3420d4bccc6d8f8c99f2203554a44c8ec25ef596fedce0f1bc7613f",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s05/CWE121_Stack_Based_Buffer_Overflow__CWE805_wchar_t_alloca_ncpy_18.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s05/CWE121_Stack_Based_Buffer_Overflow__CWE805_wchar_t_alloca_ncpy",
+        "sha256": "bb5dc6ac46df496eb3b460f9b99dff9a96abf7bd46075455f8147be09e3b0c67",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s05/CWE121_Stack_Based_Buffer_Overflow__CWE805_wchar_t_declare_ncpy_17.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s05/CWE121_Stack_Based_Buffer_Overflow__CWE805_wchar_t_declare_ncpy",
+        "sha256": "d89f984a598383f353e6d9a2235358170901c845636804fe6a1c490264d341c3",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s06/CWE121_Stack_Based_Buffer_Overflow__CWE806_char_alloca_memcpy_08.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s06/CWE121_Stack_Based_Buffer_Overflow__CWE806_char_alloca_memcpy",
+        "sha256": "b73bba02efcbebe2b5feab0b12f5d7eb0dbea96d82634eba5405eddd7aab759f",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s08/CWE121_Stack_Based_Buffer_Overflow__src_char_alloca_cat_14.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s08/CWE121_Stack_Based_Buffer_Overflow__src_char_alloca_cat",
+        "sha256": "7668a10ebe33096030c0c2de9aa1845d2b21965e601c948567e60c22bbcf9ef9",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s08/CWE121_Stack_Based_Buffer_Overflow__src_char_alloca_cpy_16.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s08/CWE121_Stack_Based_Buffer_Overflow__src_char_alloca_cpy",
+        "sha256": "adc823df9d02e4b2b2bf6bd7848959fc284d9b777f343f136ad323a197a5124b",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s04/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE806_char_loop_01.cpp",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s04/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE806_char_loop",
+        "sha256": "77120a7ed2bba8ef1020080331a19c1770a89a7860bb486e637b846b1ee68a7e",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s05/CWE122_Heap_Based_Buffer_Overflow__cpp_dest_wchar_t_cat_05.cpp",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s05/CWE122_Heap_Based_Buffer_Overflow__cpp_dest_wchar_t_cat",
+        "sha256": "706b4d7707e40ceb908ff07cfa0a4ebecc2ce8e6bad505f5417c1afc4bb40e2d",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s10/CWE122_Heap_Based_Buffer_Overflow__c_dest_char_cat_01.c",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s10/CWE122_Heap_Based_Buffer_Overflow__c_dest_char_cat",
+        "sha256": "a5bd55a8a892db0e46cf59291c9cdb318a4e9703ec29fcddbd809c3c64bedbec",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_alloca_memmove_03.c",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_alloca_memmove",
+        "sha256": "ad6b1701765db6b14bb1f30dd4f3016d8d8179f8ac103f452825449bb6758d4b",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__CWE170_char_loop_06.c",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__CWE170_char_loop",
+        "sha256": "4a4ff9bb2559bb938e7e567006a32b62729f32316e7219393361ee49ea577d30",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__new_wchar_t_memcpy_01.cpp",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__new_wchar_t_memcpy",
+        "sha256": "8477873aa1ba9e70bc009b5fffa501deb536534a78b50e0b32b977746071c616",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__new_wchar_t_memcpy_09.cpp",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__new_wchar_t_memcpy",
+        "sha256": "21d3cb7d19a6eca83fb35958faea3ab11fb7c533981759f9458867517e971f5f",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__new_wchar_t_memmove_05.cpp",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__new_wchar_t_memmove",
+        "sha256": "19c255c81b90a0dbf431c1d9b5801a0f4fb924c255b42ba4c05788ea06c0c140",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__new_wchar_t_memmove_10.cpp",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__new_wchar_t_memmove",
+        "sha256": "99092e44083e5adea70f283e4f3b4165fb52895dc55b9fe7a40eac9733bce26a",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__new_wchar_t_memmove_11.cpp",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__new_wchar_t_memmove",
+        "sha256": "63a45df6e276edc4bc5100938ef2860b5cc63bde3657d95f79c53e29c0bc6f39",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_alloca_loop_03.c",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s03/CWE126_Buffer_Overread__wchar_t_alloca_loop",
+        "sha256": "a664d1d86948b0910b56a5bbb4075a92d7fe2a968154b4a823a76d5fbc726a6b",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s02/CWE190_Integer_Overflow__int64_t_max_multiply_06.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s02/CWE190_Integer_Overflow__int64_t_max_multiply",
+        "sha256": "959dc4def0d3689549420aca91268161af05e2c216b1667e316b16a405aa0cdb",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s02/CWE190_Integer_Overflow__int64_t_rand_square_07.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s02/CWE190_Integer_Overflow__int64_t_rand_square",
+        "sha256": "a5455abcdea9c2333e2e571eb46da95c22058529d6446a05e31daf3dc47c4341",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s03/CWE190_Integer_Overflow__int_listen_socket_square_22a.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s03/CWE190_Integer_Overflow__int_listen_socket_square",
+        "sha256": "57fdf32e86716cac74c4310fd0174562d646225e0dbdc43663a2088be6964b7b",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s04/CWE190_Integer_Overflow__short_fscanf_multiply_21.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s04/CWE190_Integer_Overflow__short_fscanf_multiply",
+        "sha256": "45135d72ec36cb35ad6d0e305fc739c7a1daaff6c6415eaaa9b462b88e538394",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s06/CWE190_Integer_Overflow__char_rand_postinc_17.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s06/CWE190_Integer_Overflow__char_rand_postinc",
+        "sha256": "819cee54e567334b0b9d8ddcfe3ca08af489f56997cb49bcec5a6473d331f60b",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s06/CWE190_Integer_Overflow__int_listen_socket_postinc_22a.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s06/CWE190_Integer_Overflow__int_listen_socket_postinc",
+        "sha256": "133a9b8ed8bbad14cbb4b599c87ed5137bfbe21fc172f8078a07ad1d51ed46b9",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s06/CWE190_Integer_Overflow__int64_t_fscanf_postinc_18.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s06/CWE190_Integer_Overflow__int64_t_fscanf_postinc",
+        "sha256": "39211719e2041624ad501493423a6a2465fd39753b1f156cf8ac7257cbf0ced2",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s07/CWE190_Integer_Overflow__short_rand_preinc_16.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s07/CWE190_Integer_Overflow__short_rand_preinc",
+        "sha256": "4260f6488a07ed3753a66357f682d6db638c3615247c0ce42ff5fdda7969480d",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s01/CWE191_Integer_Underflow__char_fscanf_multiply_16.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s01/CWE191_Integer_Underflow__char_fscanf_multiply",
+        "sha256": "20a472d2358a2b09d9979a6eaa3f81bcae18582475b233915fa31ccabc7f105a",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s01/CWE191_Integer_Underflow__int64_t_rand_multiply_08.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s01/CWE191_Integer_Underflow__int64_t_rand_multiply",
+        "sha256": "83d2567144d04e72f49032d811b10429066900cc5a313db8384b8206db7796eb",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s02/CWE191_Integer_Underflow__int_fgets_multiply_15.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s02/CWE191_Integer_Underflow__int_fgets_multiply",
+        "sha256": "ef7962d62887812bdb84749939f0af9871f2fe9d6b742041c0f50be167f766c4",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s03/CWE191_Integer_Underflow__int_rand_sub_22b.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s03/CWE191_Integer_Underflow__int_rand_sub",
+        "sha256": "cb6588e5a9e2a6f1c02216ec6b15f9edcc5841fc36cdce8ca55e7dfac78ecf7b",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s03/CWE191_Integer_Underflow__short_rand_sub_12.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s03/CWE191_Integer_Underflow__short_rand_sub",
+        "sha256": "fae8284c285f02020a6151bbdd713a4d34c5c703f7cb8e455b79ea1b485d2fc5",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s04/CWE191_Integer_Underflow__int64_t_fscanf_postdec_22b.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s04/CWE191_Integer_Underflow__int64_t_fscanf_postdec",
+        "sha256": "5dd3e8f0596bb0eb88c338034726e26cc8178b64355982adad661cb5c88c0ef2",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s05/CWE191_Integer_Underflow__int_listen_socket_predec_09.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s05/CWE191_Integer_Underflow__int_listen_socket_predec",
+        "sha256": "89ac721fdca7c7b31a602de786e1219677e1a40b65bcbfb80ad1e0352dfa00b9",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__malloc_free_char_05.c",
+        "templateGroup": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__malloc_free_char",
+        "sha256": "2375d86ad5644aa70be2f7121efb039cda81d1fe8b97fb68a29888c5fe698102",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__malloc_free_char_14.c",
+        "templateGroup": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__malloc_free_char",
+        "sha256": "6e01910207f6716a3796afdfa9218c8e1ff17319fe5c439cb6afc035bf13433b",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__malloc_free_char_17.c",
+        "templateGroup": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__malloc_free_char",
+        "sha256": "254b56d925c4b9249ba6dcf877edc259733548a19f6e7d4f095c5e0cd79f190c",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__malloc_free_int64_t_12.c",
+        "templateGroup": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__malloc_free_int64_t",
+        "sha256": "106219a6817ccf42850673f8109b9997e48e568f0e6700d7e25518012ff564cd",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__malloc_free_int64_t_15.c",
+        "templateGroup": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__malloc_free_int64_t",
+        "sha256": "59af3958980334c3910bab1cf8c437ad0197787953b19c3310e5bc52fb1c2713",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__malloc_free_long_16.c",
+        "templateGroup": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__malloc_free_long",
+        "sha256": "be3a302940a20b64c8dc111431a35113325f0a5b6b9ab0a9fa61ad1642dcb7c8",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_array_struct_18.cpp",
+        "templateGroup": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_array_struct",
+        "sha256": "e49bbaca2c0a433268f4aeb2a326f8afef8a852d962defac606335b78acdc9fd",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_array_wchar_t_16.cpp",
+        "templateGroup": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_array_wchar_t",
+        "sha256": "e620b84b7507e3419ff3ed443056bc1d51a2300d66cb88cebb6e82da6a82aa41",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_int_11.cpp",
+        "templateGroup": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_int",
+        "sha256": "314797c737220674cd124e3099a3564c85947eab9bf1aa6111890c8d2e149848",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_int_16.cpp",
+        "templateGroup": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_int",
+        "sha256": "3d5600615c03e075a8ddf8ce8837dc9ad609d1dae9834cfc39375b8af4f709db",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_int64_t_01.cpp",
+        "templateGroup": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_int64_t",
+        "sha256": "c064bc29721f59dad540267ffa02c61edef40562c1cc0eb5492b3ac0d0621f81",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_int64_t_05.cpp",
+        "templateGroup": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_int64_t",
+        "sha256": "ed46a427428aa32e32e805df6fc7b06a1e148caeef4917c9048ea31260a1aae0",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_int64_t_16.cpp",
+        "templateGroup": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_int64_t",
+        "sha256": "580c4efe05cd24bb4e8f8d306800b3fb37554edd6d52e1a30e0c38246cb35681",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      },
+      {
+        "path": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_int64_t_17.cpp",
+        "templateGroup": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_int64_t",
+        "sha256": "8b6752b734540f9f42dc381936f8cd69721e42d07659134d4b3ed5dade773bd5",
+        "priorExposure": "Scanned in the pre-improvement 300-file baseline."
+      }
+    ],
+    "frozenTest": [
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s04/CWE121_Stack_Based_Buffer_Overflow__CWE805_int_declare_memcpy_04.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s04/CWE121_Stack_Based_Buffer_Overflow__CWE805_int_declare_memcpy",
+        "sha256": "c42bc5293bb4d9362494befb92ed24267725775f584551c5b37cc57517af5737",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s04/CWE121_Stack_Based_Buffer_Overflow__CWE805_int_declare_memcpy_16.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s04/CWE121_Stack_Based_Buffer_Overflow__CWE805_int_declare_memcpy",
+        "sha256": "a7a92d3289f38b4f3bc4f374415e1f8c649d7b86b21d468725ecd7ef2afebc71",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s06/CWE121_Stack_Based_Buffer_Overflow__CWE805_wchar_t_declare_snprintf_04.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s06/CWE121_Stack_Based_Buffer_Overflow__CWE805_wchar_t_declare_snprintf",
+        "sha256": "7dcd2076ef0d4ab4d28e83261039b60acf659080b729a93cd93c7df3a6a55468",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s06/CWE121_Stack_Based_Buffer_Overflow__CWE805_wchar_t_declare_snprintf_16.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s06/CWE121_Stack_Based_Buffer_Overflow__CWE805_wchar_t_declare_snprintf",
+        "sha256": "cc8a87a45f0cd17f2bd0bcee8f3154deda33322b974b438d6071d5b7f965e8a9",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s06/CWE121_Stack_Based_Buffer_Overflow__CWE806_char_alloca_loop_10.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s06/CWE121_Stack_Based_Buffer_Overflow__CWE806_char_alloca_loop",
+        "sha256": "7e3a138d93e0b851b4dded2e59ecb63bd13b275d9d52fcff4c9c34e94221c1e9",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s06/CWE121_Stack_Based_Buffer_Overflow__CWE806_char_alloca_loop_17.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s06/CWE121_Stack_Based_Buffer_Overflow__CWE806_char_alloca_loop",
+        "sha256": "8005ad1ba40b663c67e83e8e7b142a0dc2f01d4d88d0811b9b0d50682e826c31",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s08/CWE121_Stack_Based_Buffer_Overflow__dest_char_alloca_cat_05.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s08/CWE121_Stack_Based_Buffer_Overflow__dest_char_alloca_cat",
+        "sha256": "619b16825cb4a6c3282c108a65db4ccdf929e27eb4a884f2d4ee6b179b288e0f",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE121_Stack_Based_Buffer_Overflow/s08/CWE121_Stack_Based_Buffer_Overflow__dest_char_alloca_cat_10.c",
+        "templateGroup": "testcases/CWE121_Stack_Based_Buffer_Overflow/s08/CWE121_Stack_Based_Buffer_Overflow__dest_char_alloca_cat",
+        "sha256": "075b11cddf25c03a90bf081a390f510b7e38f02488a544d9c1e1a8054e60f7c4",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s04/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE806_char_ncpy_07.cpp",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s04/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE806_char_ncpy",
+        "sha256": "387fe8b9ae4032db6680e5bc5109b59c6e350d48555244bffe29564298587644",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s04/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE806_char_ncpy_22b.cpp",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s04/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE806_char_ncpy",
+        "sha256": "a645f3d343fd610e9b564cbc3554a246fca127a167806e461025fca231765ec2",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s04/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE806_wchar_t_memmove_06.cpp",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s04/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE806_wchar_t_memmove",
+        "sha256": "00fcf6fd569df7dc95393a2d0d99a521dbd1535d91c8c1ce6578edb21cfb1fbb",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s04/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE806_wchar_t_memmove_12.cpp",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s04/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE806_wchar_t_memmove",
+        "sha256": "fda9e24ae5b81cee18f12c21800d67a543d0527cfff48645c1b89ef408911a02",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s05/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE806_wchar_t_ncpy_08.cpp",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s05/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE806_wchar_t_ncpy",
+        "sha256": "cd033a3e4b4568151821870179e5db1f5f8ad5a4b619d5fcce0a9dc05dd57b44",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s05/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE806_wchar_t_ncpy_22b.cpp",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s05/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE806_wchar_t_ncpy",
+        "sha256": "919458465d09f4cc755b5852eb0b1288585bc1844cb1d43e62f85f93100c44bd",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s08/CWE122_Heap_Based_Buffer_Overflow__c_CWE805_int_loop_07.c",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s08/CWE122_Heap_Based_Buffer_Overflow__c_CWE805_int_loop",
+        "sha256": "8f9af076a53a88a0af9ffe60f19d028735640b41fe682bf504026b869ad94ae5",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE122_Heap_Based_Buffer_Overflow/s08/CWE122_Heap_Based_Buffer_Overflow__c_CWE805_int_loop_13.c",
+        "templateGroup": "testcases/CWE122_Heap_Based_Buffer_Overflow/s08/CWE122_Heap_Based_Buffer_Overflow__c_CWE805_int_loop",
+        "sha256": "56e25378de4c1d1edfaea1ab1227e7adc201ae91303f0806d16033f650bad9a6",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_alloca_loop_01.c",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_alloca_loop",
+        "sha256": "350fa5c28810776b643b846a771c76a14e64580e9c18ee93d3ab7214cf137fc0",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_alloca_loop_13.c",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_alloca_loop",
+        "sha256": "4fd19c6329079c52b4572f5376554563107e59cc1fa3677ad6a11dcc87f52155",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_declare_memmove_03.c",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_declare_memmove",
+        "sha256": "cecd155f57c0a57f63f06663f091ce5b926c8e7baac961d4cecafab7e3b69ab4",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_declare_memmove_04.c",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_declare_memmove",
+        "sha256": "987ef3f2aa5f70e428f920d2438b34ea066195f52d930f5d43f11f7ae64a1732",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_wchar_t_memcpy_10.c",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_wchar_t_memcpy",
+        "sha256": "c834553abdf8c3c44a22e3026f9b08521ff10ad73fe54dad3f0d5db047136b37",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_wchar_t_memcpy_12.c",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_wchar_t_memcpy",
+        "sha256": "b50f638af88e8a87ea6fbcef4976b9ee4f82f4763ba4455352e355f907ea76e6",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__new_char_loop_02.cpp",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__new_char_loop",
+        "sha256": "1c0e148d3a38fe143d7c9384b5e902b4f0b197dd5e16ccaf2fe2bb99970d5641",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__new_char_loop_07.cpp",
+        "templateGroup": "testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__new_char_loop",
+        "sha256": "91ec650f14d2a01a984d7ec7b6eb033d0b696d1caf8b8d7e579f657d438f4761",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s01/CWE190_Integer_Overflow__char_fscanf_add_14.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s01/CWE190_Integer_Overflow__char_fscanf_add",
+        "sha256": "d305a425e71f08f97a5599a6baa508f4761c1de86b57872e37e3e54ca4525e8a",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s01/CWE190_Integer_Overflow__char_fscanf_add_17.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s01/CWE190_Integer_Overflow__char_fscanf_add",
+        "sha256": "7e740c5c51a78feeb9f5bc1631f07a901d941fcab8c4a56e65e4ef53abc7026b",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s02/CWE190_Integer_Overflow__int_connect_socket_add_02.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s02/CWE190_Integer_Overflow__int_connect_socket_add",
+        "sha256": "50a727e0e9722c57faa0b15a5c104d3da1895e3b06a5252b7b619fac18ff61a1",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s02/CWE190_Integer_Overflow__int_connect_socket_add_06.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s02/CWE190_Integer_Overflow__int_connect_socket_add",
+        "sha256": "9aa0dc881963dc2a93e822949763cea6437ae8bc3b4f701bcf50ae7d6d23efa2",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s04/CWE190_Integer_Overflow__int_rand_add_03.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s04/CWE190_Integer_Overflow__int_rand_add",
+        "sha256": "b30a940f487de88b94000e0aa2b31786e02bd53d0d28cdb35742cf3630e9efb6",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s04/CWE190_Integer_Overflow__int_rand_add_10.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s04/CWE190_Integer_Overflow__int_rand_add",
+        "sha256": "187a07efccc676443104ae3263b44e805678f37abcfba295339e2abce27e6a82",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s07/CWE190_Integer_Overflow__char_fscanf_preinc_04.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s07/CWE190_Integer_Overflow__char_fscanf_preinc",
+        "sha256": "214c4cf22746485bb1fe4da0a329b47e9439bb64cf6e856fcdf5b158e7fdc0a4",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE190_Integer_Overflow/s07/CWE190_Integer_Overflow__char_fscanf_preinc_11.c",
+        "templateGroup": "testcases/CWE190_Integer_Overflow/s07/CWE190_Integer_Overflow__char_fscanf_preinc",
+        "sha256": "fa1ccf7c6607fcb4589174cec22c5c9d4d633022c270ca1197c2af2ab91c9325",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s01/CWE191_Integer_Underflow__char_fscanf_sub_06.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s01/CWE191_Integer_Underflow__char_fscanf_sub",
+        "sha256": "6aabebbae60d242fead42f5baae356955f0bdcf575620fe1c5153c0ffd90bcff",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s01/CWE191_Integer_Underflow__char_fscanf_sub_09.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s01/CWE191_Integer_Underflow__char_fscanf_sub",
+        "sha256": "bddcb21e2e5e8faec7232218b9cd9f4dee40b1b262411692bc78da8e622d7478",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s01/CWE191_Integer_Underflow__char_rand_sub_09.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s01/CWE191_Integer_Underflow__char_rand_sub",
+        "sha256": "d6c0b7897d8e776187d48c77e1a7d9bf0a00449521d022ef1495bf5c3c2b2f56",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s01/CWE191_Integer_Underflow__char_rand_sub_11.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s01/CWE191_Integer_Underflow__char_rand_sub",
+        "sha256": "1a955edbaccc208e2e6037fe651d5bc540c04177b308331a3809c18f7279c682",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s05/CWE191_Integer_Underflow__char_min_predec_06.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s05/CWE191_Integer_Underflow__char_min_predec",
+        "sha256": "0a47f6b03ce38acc4485809f369cc3d23a58808303c0d8aca0a6feaba3d2f293",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s05/CWE191_Integer_Underflow__char_min_predec_18.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s05/CWE191_Integer_Underflow__char_min_predec",
+        "sha256": "a72c8c635a889293118ec407485f453fa8d37083e226831a71d952928545bf3e",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s05/CWE191_Integer_Underflow__int_connect_socket_predec_15.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s05/CWE191_Integer_Underflow__int_connect_socket_predec",
+        "sha256": "8471ab0a4e99ede61e1c6fe1caea492a5bf411943ee5a4797f6f7ca4b932d7d4",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE191_Integer_Underflow/s05/CWE191_Integer_Underflow__int_connect_socket_predec_18.c",
+        "templateGroup": "testcases/CWE191_Integer_Underflow/s05/CWE191_Integer_Underflow__int_connect_socket_predec",
+        "sha256": "86df71d6a904b7cdb0f99c603dfc3ceaaa06b7f8ff984136e0b9f28e6b14a7c3",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__new_delete_array_class_06.cpp",
+        "templateGroup": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__new_delete_array_class",
+        "sha256": "15ee12ea7a202b9ba7bc4c52a93c1bff9698134941c37d2b33f9041dc5f9fd99",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__new_delete_array_class_17.cpp",
+        "templateGroup": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__new_delete_array_class",
+        "sha256": "5d8b528a341c1b2293bf589c2be7c8594c8b7e134cd94521c8d3924507325fc8",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_char_02.cpp",
+        "templateGroup": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_char",
+        "sha256": "24d6bc907af41f9a1a75de3b55faeda6ca0bc57e48a2e039f8e562e73dda2b88",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_char_11.cpp",
+        "templateGroup": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_char",
+        "sha256": "913607d13cde9cfd6ffdcf1d05a8b9dd8c62ff8ecaf8d223d04f210834a259be",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_int64_t_08.cpp",
+        "templateGroup": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_int64_t",
+        "sha256": "2a23b6c1377f84a0512f40c20cb2472e1dc1c257cf77103592e6a25fe7bcc370",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_int64_t_16.cpp",
+        "templateGroup": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_int64_t",
+        "sha256": "2c25cdbbfa7df0d27a168b4914531eedb7731a01b308c7239ab1171626c9b424",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_long_02.cpp",
+        "templateGroup": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_long",
+        "sha256": "9904c83920f3781d2e5557a21d6559d0ddc268a00afa435f433b52cf804434e3",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_long_05.cpp",
+        "templateGroup": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_long",
+        "sha256": "1ee173997b4cfa7397c04ae9a1cb27c42b65679e58274ee93ff24381f149bf71",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__malloc_free_int_12.c",
+        "templateGroup": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__malloc_free_int",
+        "sha256": "14c8461e787d34af88172753f66efef4b0b0885191c2ad935b8c038ee6c7a1d4",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__malloc_free_int_18.c",
+        "templateGroup": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__malloc_free_int",
+        "sha256": "3d5763134fef5fd8c40b12afadf1d075b31fe21e4e2008fb99b005f864bb96aa",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_array_long_01.cpp",
+        "templateGroup": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_array_long",
+        "sha256": "9ccf24ef38e710955e6eb9ace146aea7df6afb5beda085bc49a82e2c17591c2a",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_array_long_03.cpp",
+        "templateGroup": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_array_long",
+        "sha256": "921d605949d067a159df535ecfd81d5ae88ec47713e77f19677dc9943d4e319c",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_char_01.cpp",
+        "templateGroup": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_char",
+        "sha256": "79bb0d037221801681220bf7cc22faeb9a64753fe5c347e10442ee76f529643c",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_char_12.cpp",
+        "templateGroup": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_char",
+        "sha256": "5e4aed12ecd1027cd5167cd4a9b9a4cccea2ae053e6e8e40a13599a52b9ebfe7",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_long_01.cpp",
+        "templateGroup": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_long",
+        "sha256": "56aed67b5238c63b7cc1a3bae2de8c235bca8f8db74a644c4dbf243439dfadab",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      },
+      {
+        "path": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_long_02.cpp",
+        "templateGroup": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_long",
+        "sha256": "330793b73dd8904ab775b0681e534f12466d3eb0535e7e7ab86c3aa3e7622a0a",
+        "priorExposure": "Never scanned by VulsDetector in the pre-improvement baseline."
+      }
+    ]
+  },
+  "partitionSha256": "7adb42cc06b7d94b37bc921c64f9b06a714455fb6ecc8763e97e1fecea8eaf4e"
+}

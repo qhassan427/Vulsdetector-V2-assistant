@@ -1,0 +1,33 @@
+Running CodeQL refresh & commit guard integration tests...
+
+Test 1: computeStableFingerprint strictly rejects incomplete identity data
+  PASS: Rejects incomplete identity data without fallback.
+
+Test 2: Valid refresh snapshot matches and identifies current finding
+  PASS: Valid refresh snapshot verified.
+
+Test 3: Rescan with new generation ID rejects stale commit
+  PASS: Stale generation rejected.
+
+Test 4: Source modification during analysis rejects commit
+  PASS: Source modification rejected.
+
+Test 5: Header / dependency modification during analysis rejects commit
+  PASS: Dependency modification rejected.
+
+Test 6: Configuration change during analysis rejects commit
+  PASS: Configuration change rejected.
+
+Test 7: Finding removed from active findings collection rejects commit
+  PASS: Removed finding rejected.
+
+Test 8: Reordered findings finds current object by fingerprint
+  PASS: Reordered finding correctly resolved by fingerprint.
+
+Test 9: End-to-end assessFinding and applyAssessment application on current finding
+  PASS: Assessment cleanly applied only to target finding.
+
+Test 10: Workspace root identity mismatch rejected
+  PASS: Workspace identity mismatch rejected.
+
+All CodeQL refresh & commit guard integration tests PASSED.

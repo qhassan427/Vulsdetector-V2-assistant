@@ -1,0 +1,6 @@
+PASS source, version, header, rule, profile, tool and analysis changes invalidate evidence
+PASS dependency ordering and Windows path spelling do not cause false cache misses
+PASS cache refuses incomplete, stale and unknown-dependency entries
+PASS shared LRU bounds entries and bytes across result namespaces
+PASS older admission, close and dispose invalidate work without allowing new admission
+PASS concurrent requests share a bound and cancelled queued work never starts

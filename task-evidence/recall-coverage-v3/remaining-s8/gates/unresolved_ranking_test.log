@@ -1,0 +1,16 @@
+reasonRank buckets
+  ok   last-step reasons rank highest
+  ok   structural gaps rank middle
+  ok   no-pack reasons rank lowest
+  ok   empty reason is neutral, not lowest
+compareUnresolved ladder order
+  ok   decidable violation condition beats everything below it
+  ok   likely tier beats uncertain when no condition present
+  ok   likely_false_positive sinks below uncertain
+  ok   established facts break ties above reason and score
+  ok   priorityScore is only a late tiebreaker
+  ok   comparator is antisymmetric and stable on equal keys
+  ok   'bounded-safety-evidenced' does not boost rung 1
+  ok   'high' tier outranks 'likely'
+
+12 checks passed

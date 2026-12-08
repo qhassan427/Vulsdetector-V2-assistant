@@ -1,0 +1,9 @@
+Task 1: Cache and verification state explicit tests
+  ok   stripCachedMarker strips trailing cached markers cleanly
+  ok   markExplanationFromCache labels explanationSource as cache and strips certificate
+  ok   loading a cached explanation displays its provider and a visible Cached explanation label, but yields no certificate or apply
+  ok   a cached suggestion whose source or configuration changed requires fresh verification and never restores patchId
+  ok   fresh verification can certify cached explanation text without losing cache provenance
+  ok   running verification takes precedence over an old not-run warning
+
+6 passed

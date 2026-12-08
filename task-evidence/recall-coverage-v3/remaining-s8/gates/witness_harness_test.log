@@ -1,0 +1,20 @@
+fault classification
+  ok   only a crash counts as a fault
+
+harness generation
+  ok   the harness is inspectable and drives past the capacity
+
+witnessing (compiles and runs real code)
+  ok   an unbounded copy into a guarded buffer faults
+  ok   a declared destination is rewritten onto the guard page and faults
+  ok   a declared destination large enough for the input does not witness
+  ok   a destination with no declaration is unavailable, never witnessed
+  ok   a bounded copy does not witness anything
+
+abstentions
+  ok   a function that does not compile is unavailable, not safe
+  ok   a call to an unavailable dependency is unavailable
+  ok   a missing destination parameter abstains
+  ok   a missing capacity abstains
+
+all witness harness tests passed

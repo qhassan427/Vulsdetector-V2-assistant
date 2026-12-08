@@ -1,0 +1,181 @@
+Provider,File,ExpectedCWE,StartLine,EndLine,RuleId,CWE,Decision,Reason,Message
+semgrep,synthetic\cwe119_sprintf.cpp,CWE-119,8,8,D.FYP.cwe-119-sprintf-unsafe,CWE-119,confirmed,semgrep_raw,"CWE-119: sprintf() writes without bounds. Use snprintf() with explicit size limit.
+"
+semgrep,synthetic\cwe119_sprintf.cpp,CWE-119,14,14,D.FYP.cwe-119-sprintf-unsafe,CWE-119,confirmed,semgrep_raw,"CWE-119: sprintf() writes without bounds. Use snprintf() with explicit size limit.
+"
+ollama,synthetic\cwe119_sprintf.cpp,CWE-119,8,8,D.FYP.cwe-119-sprintf-unsafe,CWE-119,confirmed,deterministic_high_confidence,"CWE-119: sprintf() writes without bounds. Use snprintf() with explicit size limit.
+"
+ollama,synthetic\cwe119_sprintf.cpp,CWE-119,14,14,D.FYP.cwe-119-sprintf-unsafe,CWE-119,confirmed,deterministic_high_confidence,"CWE-119: sprintf() writes without bounds. Use snprintf() with explicit size limit.
+"
+semgrep,synthetic\cwe120_strcpy.cpp,CWE-120,7,7,D.FYP.cwe-120-strcpy-unsafe,CWE-120,confirmed,semgrep_raw,"CWE-120: Unsafe use of strcpy() --- no bounds checking. Use strncpy(), strlcpy(), or std::string instead.
+"
+ollama,synthetic\cwe120_strcpy.cpp,CWE-120,7,7,D.FYP.cwe-120-strcpy-unsafe,CWE-120,confirmed,deterministic_high_confidence,"CWE-120: Unsafe use of strcpy() --- no bounds checking. Use strncpy(), strlcpy(), or std::string instead.
+"
+semgrep,synthetic\cwe121_gets.cpp,CWE-121,9,9,D.FYP.cwe-121-alloca-unbounded,CWE-121,confirmed,semgrep_raw,"CWE-121: alloca() allocates on the stack with no bounds --- stack overflow risk with user-controlled size.
+"
+semgrep,synthetic\cwe121_gets.cpp,CWE-121,10,10,D.FYP.cwe-787-memset-overflow,CWE-787,confirmed,semgrep_raw,"CWE-787: memset() count is not bounded by sizeof(destination) --- out-of-bounds write.
+"
+ollama,synthetic\cwe121_gets.cpp,CWE-121,9,9,D.FYP.cwe-121-alloca-unbounded,CWE-121,confirmed,deterministic_high_confidence,"CWE-121: alloca() allocates on the stack with no bounds --- stack overflow risk with user-controlled size.
+"
+ollama,synthetic\cwe121_gets.cpp,CWE-121,10,10,D.FYP.cwe-787-memset-overflow,CWE-787,confirmed,deterministic_high_confidence,"CWE-787: memset() count is not bounded by sizeof(destination) --- out-of-bounds write.
+"
+semgrep,synthetic\cwe122_heap_overflow.cpp,CWE-122,8,8,D.FYP.cwe-119-memcpy-no-bounds,CWE-119,confirmed,semgrep_raw,"CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.
+"
+ollama,synthetic\cwe122_heap_overflow.cpp,CWE-122,8,8,D.FYP.cwe-119-memcpy-no-bounds,CWE-119,confirmed,ollama:vulnerable,"CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.
+"
+semgrep,synthetic\cwe125_oob_read.cpp,CWE-125,10,10,D.FYP.cwe-119-memcpy-no-bounds,CWE-119,confirmed,semgrep_raw,"CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.
+"
+ollama,synthetic\cwe125_oob_read.cpp,CWE-125,10,10,D.FYP.cwe-119-memcpy-no-bounds,CWE-119,confirmed,deterministic_high_confidence,"CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.
+"
+semgrep,synthetic\cwe134_format_string.cpp,CWE-134,5,5,D.FYP.cwe-134-printf-non-literal-format,CWE-134,confirmed,semgrep_raw,"CWE-134: Non-literal format string in printf-family function --- use printf(""%s"", input) for arbitrary strings.
+"
+semgrep,synthetic\cwe134_format_string.cpp,CWE-134,11,11,D.FYP.cwe-134-printf-non-literal-format,CWE-134,confirmed,semgrep_raw,"CWE-134: Non-literal format string in printf-family function --- use printf(""%s"", input) for arbitrary strings.
+"
+ollama,synthetic\cwe134_format_string.cpp,CWE-134,5,5,D.FYP.cwe-134-printf-non-literal-format,CWE-134,confirmed,deterministic_high_confidence,"CWE-134: Non-literal format string in printf-family function --- use printf(""%s"", input) for arbitrary strings.
+"
+ollama,synthetic\cwe134_format_string.cpp,CWE-134,11,11,D.FYP.cwe-134-printf-non-literal-format,CWE-134,confirmed,deterministic_high_confidence,"CWE-134: Non-literal format string in printf-family function --- use printf(""%s"", input) for arbitrary strings.
+"
+semgrep,synthetic\cwe190_int_overflow.cpp,CWE-190,14,14,D.FYP.cwe-190-malloc-multiplication,CWE-190,confirmed,semgrep_raw,"CWE-190: Multiplication in allocation size may overflow before being passed --- attacker can trigger undersized allocation.
+"
+semgrep,synthetic\cwe190_int_overflow.cpp,CWE-190,21,21,D.FYP.cwe-190-malloc-addition,CWE-190,confirmed,semgrep_raw,"CWE-190: Addition in allocation size may overflow --- particularly with attacker-controlled length values.
+"
+ollama,synthetic\cwe190_int_overflow.cpp,CWE-190,14,14,D.FYP.cwe-190-malloc-multiplication,CWE-190,confirmed,deterministic_high_confidence,"CWE-190: Multiplication in allocation size may overflow before being passed --- attacker can trigger undersized allocation.
+"
+ollama,synthetic\cwe190_int_overflow.cpp,CWE-190,21,21,D.FYP.cwe-190-malloc-addition,CWE-190,confirmed,ollama:vulnerable,"CWE-190: Addition in allocation size may overflow --- particularly with attacker-controlled length values.
+"
+semgrep,synthetic\cwe191_underflow.cpp,CWE-191,26,26,D.FYP.cwe-119-memcpy-no-bounds,CWE-119,confirmed,semgrep_raw,"CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.
+"
+semgrep,synthetic\cwe191_underflow.cpp,CWE-191,45,45,D.FYP.cwe-191-length-subtraction-as-size,CWE-191,confirmed,semgrep_raw,"CWE-191: Subtraction result used as size/length --- if subtrahend > minuend, unsigned underflow yields huge value passed to memory operation.
+"
+ollama,synthetic\cwe191_underflow.cpp,CWE-191,26,26,D.FYP.cwe-119-memcpy-no-bounds,CWE-119,confirmed,ollama:vulnerable,"CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.
+"
+ollama,synthetic\cwe191_underflow.cpp,CWE-191,45,45,D.FYP.cwe-191-length-subtraction-as-size,CWE-191,confirmed,deterministic_high_confidence,"CWE-191: Subtraction result used as size/length --- if subtrahend > minuend, unsigned underflow yields huge value passed to memory operation.
+"
+semgrep,synthetic\cwe22_path_traversal.cpp,CWE-22,8,8,D.FYP.cwe-22-fopen-non-literal-path,CWE-22,confirmed,semgrep_raw,"CWE-22: fopen() called with non-literal path. If path contains user input, validate against base directory and reject ""../"" sequences.
+"
+semgrep,synthetic\cwe22_path_traversal.cpp,CWE-22,18,18,D.FYP.cwe-22-fopen-non-literal-path,CWE-22,confirmed,semgrep_raw,"CWE-22: fopen() called with non-literal path. If path contains user input, validate against base directory and reject ""../"" sequences.
+"
+ollama,synthetic\cwe22_path_traversal.cpp,CWE-22,8,8,D.FYP.cwe-22-fopen-non-literal-path,CWE-22,filtered,ollama:clean,"CWE-22: fopen() called with non-literal path. If path contains user input, validate against base directory and reject ""../"" sequences.
+"
+ollama,synthetic\cwe22_path_traversal.cpp,CWE-22,18,18,D.FYP.cwe-22-fopen-non-literal-path,CWE-22,confirmed,ollama:vulnerable,"CWE-22: fopen() called with non-literal path. If path contains user input, validate against base directory and reject ""../"" sequences.
+"
+semgrep,synthetic\cwe415_double_free.cpp,CWE-415,8,8,D.FYP.cwe-190-malloc-addition,CWE-190,confirmed,semgrep_raw,"CWE-190: Addition in allocation size may overflow --- particularly with attacker-controlled length values.
+"
+semgrep,synthetic\cwe415_double_free.cpp,CWE-415,10,10,D.FYP.cwe-120-strcpy-unsafe,CWE-120,confirmed,semgrep_raw,"CWE-120: Unsafe use of strcpy() --- no bounds checking. Use strncpy(), strlcpy(), or std::string instead.
+"
+semgrep,synthetic\cwe415_double_free.cpp,CWE-415,12,15,D.FYP.cwe-415-double-free,CWE-415,confirmed,semgrep_raw,"CWE-415: Pointer freed twice without being set to NULL or reassigned in between --- double free.
+"
+semgrep,synthetic\cwe415_double_free.cpp,CWE-415,19,19,D.FYP.cwe-190-malloc-multiplication,CWE-190,confirmed,semgrep_raw,"CWE-190: Multiplication in allocation size may overflow before being passed --- attacker can trigger undersized allocation.
+"
+semgrep,synthetic\cwe415_double_free.cpp,CWE-415,22,23,D.FYP.cwe-415-double-free,CWE-415,confirmed,semgrep_raw,"CWE-415: Pointer freed twice without being set to NULL or reassigned in between --- double free.
+"
+ollama,synthetic\cwe415_double_free.cpp,CWE-415,8,8,D.FYP.cwe-190-malloc-addition,CWE-190,confirmed,ollama:vulnerable,"CWE-190: Addition in allocation size may overflow --- particularly with attacker-controlled length values.
+"
+ollama,synthetic\cwe415_double_free.cpp,CWE-415,10,10,D.FYP.cwe-120-strcpy-unsafe,CWE-120,confirmed,ollama:vulnerable,"CWE-120: Unsafe use of strcpy() --- no bounds checking. Use strncpy(), strlcpy(), or std::string instead.
+"
+ollama,synthetic\cwe415_double_free.cpp,CWE-415,12,15,D.FYP.cwe-415-double-free,CWE-415,confirmed,deterministic_high_confidence,"CWE-415: Pointer freed twice without being set to NULL or reassigned in between --- double free.
+"
+ollama,synthetic\cwe415_double_free.cpp,CWE-415,19,19,D.FYP.cwe-190-malloc-multiplication,CWE-190,confirmed,deterministic_high_confidence,"CWE-190: Multiplication in allocation size may overflow before being passed --- attacker can trigger undersized allocation.
+"
+ollama,synthetic\cwe415_double_free.cpp,CWE-415,22,23,D.FYP.cwe-415-double-free,CWE-415,confirmed,deterministic_high_confidence,"CWE-415: Pointer freed twice without being set to NULL or reassigned in between --- double free.
+"
+semgrep,synthetic\cwe416_uaf.cpp,CWE-416,13,15,D.FYP.cwe-416-use-after-free-member,CWE-416,confirmed,semgrep_raw,"CWE-416: Member access on pointer after free() --- use-after-free.
+"
+semgrep,synthetic\cwe416_uaf.cpp,CWE-416,24,26,D.FYP.cwe-476-malloc-no-null-check,CWE-476,confirmed,semgrep_raw,"CWE-476: malloc() result dereferenced via -> without NULL check.
+"
+semgrep,synthetic\cwe416_uaf.cpp,CWE-416,25,25,D.FYP.cwe-120-strcpy-unsafe,CWE-120,confirmed,semgrep_raw,"CWE-120: Unsafe use of strcpy() --- no bounds checking. Use strncpy(), strlcpy(), or std::string instead.
+"
+ollama,synthetic\cwe416_uaf.cpp,CWE-416,13,15,D.FYP.cwe-416-use-after-free-member,CWE-416,confirmed,deterministic_high_confidence,"CWE-416: Member access on pointer after free() --- use-after-free.
+"
+ollama,synthetic\cwe416_uaf.cpp,CWE-416,24,26,D.FYP.cwe-476-malloc-no-null-check,CWE-476,confirmed,deterministic_high_confidence,"CWE-476: malloc() result dereferenced via -> without NULL check.
+"
+ollama,synthetic\cwe416_uaf.cpp,CWE-416,25,25,D.FYP.cwe-120-strcpy-unsafe,CWE-120,filtered,ollama:clean,"CWE-120: Unsafe use of strcpy() --- no bounds checking. Use strncpy(), strlcpy(), or std::string instead.
+"
+semgrep,synthetic\cwe476_null_deref.cpp,CWE-476,15,16,D.FYP.cwe-476-malloc-no-null-check,CWE-476,confirmed,semgrep_raw,"CWE-476: malloc() result dereferenced via -> without NULL check.
+"
+semgrep,synthetic\cwe476_null_deref.cpp,CWE-476,17,17,D.FYP.cwe-120-strcpy-unsafe,CWE-120,confirmed,semgrep_raw,"CWE-120: Unsafe use of strcpy() --- no bounds checking. Use strncpy(), strlcpy(), or std::string instead.
+"
+semgrep,synthetic\cwe476_null_deref.cpp,CWE-476,22,23,D.FYP.cwe-122-malloc-no-check,CWE-122,confirmed,semgrep_raw,"CWE-122: malloc() return value not checked for NULL before dereference --- potential heap buffer overflow on write.
+"
+semgrep,synthetic\cwe476_null_deref.cpp,CWE-476,22,22,D.FYP.cwe-190-malloc-multiplication,CWE-190,confirmed,semgrep_raw,"CWE-190: Multiplication in allocation size may overflow before being passed --- attacker can trigger undersized allocation.
+"
+ollama,synthetic\cwe476_null_deref.cpp,CWE-476,15,16,D.FYP.cwe-476-malloc-no-null-check,CWE-476,confirmed,deterministic_high_confidence,"CWE-476: malloc() result dereferenced via -> without NULL check.
+"
+ollama,synthetic\cwe476_null_deref.cpp,CWE-476,17,17,D.FYP.cwe-120-strcpy-unsafe,CWE-120,confirmed,ollama:vulnerable,"CWE-120: Unsafe use of strcpy() --- no bounds checking. Use strncpy(), strlcpy(), or std::string instead.
+"
+ollama,synthetic\cwe476_null_deref.cpp,CWE-476,22,23,D.FYP.cwe-122-malloc-no-check,CWE-122,confirmed,ollama:vulnerable,"CWE-122: malloc() return value not checked for NULL before dereference --- potential heap buffer overflow on write.
+"
+ollama,synthetic\cwe476_null_deref.cpp,CWE-476,22,22,D.FYP.cwe-190-malloc-multiplication,CWE-190,confirmed,deterministic_high_confidence,"CWE-190: Multiplication in allocation size may overflow before being passed --- attacker can trigger undersized allocation.
+"
+semgrep,synthetic\cwe787_oob_write.cpp,CWE-787,8,8,D.FYP.cwe-787-memset-overflow,CWE-787,confirmed,semgrep_raw,"CWE-787: memset() count is not bounded by sizeof(destination) --- out-of-bounds write.
+"
+semgrep,synthetic\cwe787_oob_write.cpp,CWE-787,12,12,D.FYP.cwe-787-strncpy-no-null-term,CWE-787,confirmed,semgrep_raw,"CWE-787: strncpy() with size == sizeof(dst) does not null-terminate when src fills buffer. Reserve byte for '\0' or set dst[sizeof(dst)-1]=0 after.
+"
+ollama,synthetic\cwe787_oob_write.cpp,CWE-787,8,8,D.FYP.cwe-787-memset-overflow,CWE-787,confirmed,deterministic_high_confidence,"CWE-787: memset() count is not bounded by sizeof(destination) --- out-of-bounds write.
+"
+ollama,synthetic\cwe787_oob_write.cpp,CWE-787,12,12,D.FYP.cwe-787-strncpy-no-null-term,CWE-787,confirmed,deterministic_high_confidence,"CWE-787: strncpy() with size == sizeof(dst) does not null-terminate when src fills buffer. Reserve byte for '\0' or set dst[sizeof(dst)-1]=0 after.
+"
+semgrep,synthetic\cwe78_cmd_injection.cpp,CWE-78,9,9,D.FYP.cwe-78-system-non-literal,CWE-78,confirmed,semgrep_raw,"CWE-78: system() / exec() called with non-literal argument --- command injection risk.
+"
+semgrep,synthetic\cwe78_cmd_injection.cpp,CWE-78,14,14,D.FYP.cwe-119-sprintf-unsafe,CWE-119,confirmed,semgrep_raw,"CWE-119: sprintf() writes without bounds. Use snprintf() with explicit size limit.
+"
+semgrep,synthetic\cwe78_cmd_injection.cpp,CWE-78,15,15,D.FYP.cwe-78-system-non-literal,CWE-78,confirmed,semgrep_raw,"CWE-78: system() / exec() called with non-literal argument --- command injection risk.
+"
+ollama,synthetic\cwe78_cmd_injection.cpp,CWE-78,9,9,D.FYP.cwe-78-system-non-literal,CWE-78,confirmed,deterministic_high_confidence,"CWE-78: system() / exec() called with non-literal argument --- command injection risk.
+"
+ollama,synthetic\cwe78_cmd_injection.cpp,CWE-78,14,14,D.FYP.cwe-119-sprintf-unsafe,CWE-119,confirmed,deterministic_high_confidence,"CWE-119: sprintf() writes without bounds. Use snprintf() with explicit size limit.
+"
+ollama,synthetic\cwe78_cmd_injection.cpp,CWE-78,15,15,D.FYP.cwe-78-system-non-literal,CWE-78,confirmed,deterministic_high_confidence,"CWE-78: system() / exec() called with non-literal argument --- command injection risk.
+"
+semgrep,cve-samples\cve_2014_0160_heartbleed.cpp,CVE,24,24,D.FYP.cwe-190-malloc-addition,CWE-190,confirmed,semgrep_raw,"CWE-190: Addition in allocation size may overflow --- particularly with attacker-controlled length values.
+"
+semgrep,cve-samples\cve_2014_0160_heartbleed.cpp,CVE,28,28,D.FYP.cwe-119-memcpy-no-bounds,CWE-119,confirmed,semgrep_raw,"CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.
+"
+semgrep,cve-samples\cve_2014_0160_heartbleed.cpp,CVE,29,29,D.FYP.cwe-119-memcpy-no-bounds,CWE-119,confirmed,semgrep_raw,"CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.
+"
+ollama,cve-samples\cve_2014_0160_heartbleed.cpp,CVE,24,24,D.FYP.cwe-190-malloc-addition,CWE-190,confirmed,ollama:vulnerable,"CWE-190: Addition in allocation size may overflow --- particularly with attacker-controlled length values.
+"
+ollama,cve-samples\cve_2014_0160_heartbleed.cpp,CVE,28,28,D.FYP.cwe-119-memcpy-no-bounds,CWE-119,confirmed,ollama:vulnerable,"CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.
+"
+ollama,cve-samples\cve_2014_0160_heartbleed.cpp,CVE,29,29,D.FYP.cwe-119-memcpy-no-bounds,CWE-119,confirmed,ollama:vulnerable,"CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.
+"
+semgrep,cve-samples\cve_2017_9233_libexpat.cpp,CVE,29,29,D.FYP.cwe-787-unbounded-indexed-write-increment,CWE-787,confirmed,semgrep_raw,"CWE-787: Indexed write increments the index without an obvious destination bounds check.
+"
+ollama,cve-samples\cve_2017_9233_libexpat.cpp,CVE,29,29,D.FYP.cwe-787-unbounded-indexed-write-increment,CWE-787,confirmed,deterministic_high_confidence,"CWE-787: Indexed write increments the index without an obvious destination bounds check.
+"
+semgrep,cve-samples\cve_2018_9159_imagewriter.cpp,CVE,12,12,D.FYP.cwe-120-strcpy-unsafe,CWE-120,confirmed,semgrep_raw,"CWE-120: Unsafe use of strcpy() --- no bounds checking. Use strncpy(), strlcpy(), or std::string instead.
+"
+semgrep,cve-samples\cve_2018_9159_imagewriter.cpp,CVE,13,13,D.FYP.cwe-120-strcat-unsafe,CWE-120,confirmed,semgrep_raw,"CWE-120: Unsafe use of strcat() --- no bounds checking. Use strncat() or std::string append.
+"
+semgrep,cve-samples\cve_2018_9159_imagewriter.cpp,CVE,15,15,D.FYP.cwe-22-fopen-non-literal-path,CWE-22,confirmed,semgrep_raw,"CWE-22: fopen() called with non-literal path. If path contains user input, validate against base directory and reject ""../"" sequences.
+"
+ollama,cve-samples\cve_2018_9159_imagewriter.cpp,CVE,12,12,D.FYP.cwe-120-strcpy-unsafe,CWE-120,confirmed,deterministic_high_confidence,"CWE-120: Unsafe use of strcpy() --- no bounds checking. Use strncpy(), strlcpy(), or std::string instead.
+"
+ollama,cve-samples\cve_2018_9159_imagewriter.cpp,CVE,13,13,D.FYP.cwe-120-strcat-unsafe,CWE-120,confirmed,ollama:vulnerable,"CWE-120: Unsafe use of strcat() --- no bounds checking. Use strncat() or std::string append.
+"
+ollama,cve-samples\cve_2018_9159_imagewriter.cpp,CVE,15,15,D.FYP.cwe-22-fopen-non-literal-path,CWE-22,confirmed,ollama:vulnerable,"CWE-22: fopen() called with non-literal path. If path contains user input, validate against base directory and reject ""../"" sequences.
+"
+semgrep,cve-samples\cve_2019_11932_gif.cpp,CVE,32,33,D.FYP.cwe-415-double-cleanup-same-object,CWE-415,confirmed,semgrep_raw,"CWE-415: Same cleanup/release helper is called twice on the same object without clearing ownership.
+"
+ollama,cve-samples\cve_2019_11932_gif.cpp,CVE,32,33,D.FYP.cwe-415-double-cleanup-same-object,CWE-415,confirmed,deterministic_high_confidence,"CWE-415: Same cleanup/release helper is called twice on the same object without clearing ownership.
+"
+semgrep,cve-samples\cve_2021_3156_sudo.cpp,CVE,29,29,D.FYP.cwe-787-pointer-increment-write,CWE-787,confirmed,semgrep_raw,"CWE-787: Pointer-increment write can run past the destination buffer if the destination limit is not enforced.
+"
+semgrep,cve-samples\cve_2021_3156_sudo.cpp,CVE,31,31,D.FYP.cwe-787-pointer-increment-write,CWE-787,confirmed,semgrep_raw,"CWE-787: Pointer-increment write can run past the destination buffer if the destination limit is not enforced.
+"
+ollama,cve-samples\cve_2021_3156_sudo.cpp,CVE,29,29,D.FYP.cwe-787-pointer-increment-write,CWE-787,confirmed,deterministic_high_confidence,"CWE-787: Pointer-increment write can run past the destination buffer if the destination limit is not enforced.
+"
+ollama,cve-samples\cve_2021_3156_sudo.cpp,CVE,31,31,D.FYP.cwe-787-pointer-increment-write,CWE-787,confirmed,deterministic_high_confidence,"CWE-787: Pointer-increment write can run past the destination buffer if the destination limit is not enforced.
+"
+semgrep,cve-samples\cve_cmd_inject_admin.cpp,CVE,11,11,D.FYP.cwe-121-variable-length-stack-array,CWE-121,confirmed,semgrep_raw,"CWE-121: Stack array uses a non-constant size expression. Validate the size or use bounded heap allocation.
+"
+ollama,cve-samples\cve_cmd_inject_admin.cpp,CVE,11,11,D.FYP.cwe-121-variable-length-stack-array,CWE-121,confirmed,deterministic_high_confidence,"CWE-121: Stack array uses a non-constant size expression. Validate the size or use bounded heap allocation.
+"
+semgrep,cve-samples\cve_int_overflow_alloc.cpp,CVE,15,15,D.FYP.cwe-119-memcpy-no-bounds,CWE-119,confirmed,semgrep_raw,"CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.
+"
+ollama,cve-samples\cve_int_overflow_alloc.cpp,CVE,15,15,D.FYP.cwe-119-memcpy-no-bounds,CWE-119,confirmed,ollama:vulnerable,"CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.
+"
+semgrep,cve-samples\cve_uaf_parser.cpp,CVE,24,26,D.FYP.cwe-416-use-after-release-helper-member,CWE-416,confirmed,semgrep_raw,"CWE-416: Pointer passed to a release/free helper and then dereferenced through a member access.
+"
+ollama,cve-samples\cve_uaf_parser.cpp,CVE,24,26,D.FYP.cwe-416-use-after-release-helper-member,CWE-416,confirmed,deterministic_high_confidence,"CWE-416: Pointer passed to a release/free helper and then dereferenced through a member access.
+"

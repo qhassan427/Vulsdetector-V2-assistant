@@ -1,0 +1,50 @@
+{
+  "overlap": 20,
+  "agreements": 16,
+  "raw_agreement": 0.8,
+  "expected_agreement": 0.37,
+  "cohens_kappa": 0.6825396825396826,
+  "primary_counts": {
+    "true_positive": 7,
+    "uncertain": 10,
+    "false_positive": 3
+  },
+  "audit_counts": {
+    "true_positive": 8,
+    "uncertain": 8,
+    "false_positive": 4
+  },
+  "passes_raw_80_percent": true,
+  "passes_kappa_0_60": true,
+  "calibration_gate_passed": true,
+  "disagreements": [
+    {
+      "review_id": "eval-real-r1-023",
+      "primary": "uncertain",
+      "audit": "false_positive",
+      "primary_reason": "The cast positions a `char **` immediately after `CDatafile` inside a larger raw allocation, which can be an intentional trailing-storage layout. Whether that address has the required alignment and object lifetime depends on the absent definitions of `CDatafile` and `mem_alloc`. The packet therefore does not establish that this exact conversion is invalid.",
+      "audit_reason": "The allocation deliberately places a CDatafile object first and reserves additional bytes for Header.m_NumRawData pointer entries immediately afterward. pTmpDataFile + 1 denotes that reserved trailing region, and the cast assigns its start to the pointer-table member. The patch addresses unchecked allocation-size arithmetic, a different issue, while the packet establishes no invalidity in this placement cast itself."
+    },
+    {
+      "review_id": "eval-real-r1-026",
+      "primary": "uncertain",
+      "audit": "true_positive",
+      "primary_reason": "The decoded source length is `clen`, but the preliminary guard uses macro-defined domain and nonce offsets while the flagged read requires `NTLM_CHALLENGE_DOMAIN_STRING_OFFSET + sizeof(domain)` bytes. The packet omits the macro values, so the nonce check may or may not already imply enough space for the domain structure. That missing relationship prevents a decisive source-overread label.",
+      "audit_reason": "The initial length check only requires clen to reach NTLM_CHALLENGE_DOMAIN_STRING_OFFSET, not that a complete NTLMString remains there. The subsequent memcpy reads sizeof(domain) bytes from that offset before any stronger domain-range validation. Thus a truncated decoded challenge can cause the exact out-of-bounds source read reported."
+    },
+    {
+      "review_id": "eval-real-r1-029",
+      "primary": "uncertain",
+      "audit": "false_positive",
+      "primary_reason": "Converting an object pointer to `char *` is a defined way to perform byte-address calculations, but the validity of the subsequent offset depends on the raw allocation boundary and `CDatafile` layout. The contracts of `mem_alloc` and the relevant type definitions are absent. The packet therefore cannot establish that this exact old-style conversion is invalid rather than intentional trailing-storage arithmetic.",
+      "audit_reason": "The code reserves the CDatafile object, a pointer table, and the remaining data in one allocation. Converting the address just after the object to char * permits byte-wise offsetting past the reserved pointer table to locate the data region. The shown patch concerns integer validation in the allocation calculation, not an invalidity of this intentional byte-address cast."
+    },
+    {
+      "review_id": "eval-real-r1-033",
+      "primary": "false_positive",
+      "audit": "uncertain",
+      "primary_reason": "`tmp` has 255 bytes, and `len` is explicitly clamped to `sizeof(tmp) - 1`, at most 254, before the copy. The following write places the terminator at `tmp[len]`, still inside the array. These exact bounds contradict the reported destination overflow.",
+      "audit_reason": "The destination tmp is protected by a sizeof(tmp) clamp, but the alert alleges a source over-read. Deciding that claim requires the unavailable msgpack object contract that relates v->via.str.size to the readable storage at v->via.str.ptr. Without that source-capacity invariant, the exact CWE-125 claim cannot be confirmed or refuted."
+    }
+  ]
+}

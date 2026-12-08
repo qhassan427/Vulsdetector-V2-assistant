@@ -1,0 +1,232 @@
+{
+  "exportedAt": "2026-07-04T14:40:07.734Z",
+  "title": "VulsDetector Real Repo - cJSON",
+  "sourceRepository": {
+    "name": "cJSON",
+    "url": "https://github.com/DaveGamble/cJSON.git",
+    "commit": "fb16e5c",
+    "localPath": "D:/FYP/real-repos/cJSON"
+  },
+  "summary": {
+    "semgrepCount": 0,
+    "codeqlStatus": "6 raw findings",
+    "codeqlCount": 6,
+    "codeqlAdditionalCount": 6,
+    "classifierLabel": "Not run - no confirmed VulsDetector security candidates",
+    "explainerLabel": "Not run - no confirmed findings",
+    "scannedFiles": 99,
+    "scanTarget": "cJSON"
+  },
+  "dashboard": {
+    "statusCounts": [
+      {
+        "label": "filtered",
+        "count": 6
+      }
+    ],
+    "cweCounts": [
+      {
+        "label": "CWE-unknown",
+        "count": 6
+      }
+    ],
+    "engineCounts": [
+      {
+        "label": "codeql",
+        "count": 6
+      }
+    ],
+    "topFiles": [
+      {
+        "file": "cJSON_Utils.c",
+        "total": 3,
+        "confirmed": 0,
+        "filtered": 3
+      },
+      {
+        "file": "cJSON.c",
+        "total": 3,
+        "confirmed": 0,
+        "filtered": 3
+      }
+    ],
+    "codeqlOnlyFindings": [
+      {
+        "file": "cJSON_Utils.c",
+        "line": 139,
+        "cwe": "CWE-unknown",
+        "ruleId": "cpp/loop-variable-changed",
+        "status": "filtered"
+      },
+      {
+        "file": "cJSON_Utils.c",
+        "line": 385,
+        "cwe": "CWE-unknown",
+        "ruleId": "cpp/loop-variable-changed",
+        "status": "filtered"
+      },
+      {
+        "file": "cJSON_Utils.c",
+        "line": 1154,
+        "cwe": "CWE-unknown",
+        "ruleId": "cpp/long-switch",
+        "status": "filtered"
+      },
+      {
+        "file": "cJSON.c",
+        "line": 616,
+        "cwe": "CWE-unknown",
+        "ruleId": "cpp/equality-on-floats",
+        "status": "filtered"
+      },
+      {
+        "file": "cJSON.c",
+        "line": 1917,
+        "cwe": "CWE-unknown",
+        "ruleId": "cpp/fixme-comment",
+        "status": "filtered"
+      },
+      {
+        "file": "cJSON.c",
+        "line": 3102,
+        "cwe": "CWE-unknown",
+        "ruleId": "cpp/long-switch",
+        "status": "filtered"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "file": "cJSON_Utils.c",
+      "startLine": 139,
+      "endLine": 139,
+      "cwe": "CWE-unknown",
+      "engine": "codeql",
+      "ruleId": "cpp/loop-variable-changed",
+      "confidence": "",
+      "status": "filtered",
+      "explainedBy": "",
+      "message": "Loop counters should not be modified in the body of the [loop](1).",
+      "explanation": "",
+      "taintSource": "",
+      "taintPropagator": "",
+      "taintSink": "",
+      "fixSuggestion": "",
+      "fixReady": false,
+      "fixVerifierStatus": "",
+      "fixVerifierWarnings": "Filtered in baseline: CodeQL quality/maintainability result without a CWE security mapping.",
+      "fixSyntax": "",
+      "fixSyntaxMessage": ""
+    },
+    {
+      "file": "cJSON_Utils.c",
+      "startLine": 385,
+      "endLine": 385,
+      "cwe": "CWE-unknown",
+      "engine": "codeql",
+      "ruleId": "cpp/loop-variable-changed",
+      "confidence": "",
+      "status": "filtered",
+      "explainedBy": "",
+      "message": "Loop counters should not be modified in the body of the [loop](1).",
+      "explanation": "",
+      "taintSource": "",
+      "taintPropagator": "",
+      "taintSink": "",
+      "fixSuggestion": "",
+      "fixReady": false,
+      "fixVerifierStatus": "",
+      "fixVerifierWarnings": "Filtered in baseline: CodeQL quality/maintainability result without a CWE security mapping.",
+      "fixSyntax": "",
+      "fixSyntaxMessage": ""
+    },
+    {
+      "file": "cJSON_Utils.c",
+      "startLine": 1154,
+      "endLine": 1278,
+      "cwe": "CWE-unknown",
+      "engine": "codeql",
+      "ruleId": "cpp/long-switch",
+      "confidence": "",
+      "status": "filtered",
+      "explainedBy": "",
+      "message": "Switch has at least one case that is too long: [... << ... (44 lines)](1).\nSwitch has at least one case that is too long: [... << ... (60 lines)](2).",
+      "explanation": "",
+      "taintSource": "",
+      "taintPropagator": "",
+      "taintSink": "",
+      "fixSuggestion": "",
+      "fixReady": false,
+      "fixVerifierStatus": "",
+      "fixVerifierWarnings": "Filtered in baseline: CodeQL quality/maintainability result without a CWE security mapping.",
+      "fixSyntax": "",
+      "fixSyntaxMessage": ""
+    },
+    {
+      "file": "cJSON.c",
+      "startLine": 616,
+      "endLine": 616,
+      "cwe": "CWE-unknown",
+      "engine": "codeql",
+      "ruleId": "cpp/equality-on-floats",
+      "confidence": "",
+      "status": "filtered",
+      "explainedBy": "",
+      "message": "Equality checks on floating point values can yield unexpected results.",
+      "explanation": "",
+      "taintSource": "",
+      "taintPropagator": "",
+      "taintSink": "",
+      "fixSuggestion": "",
+      "fixReady": false,
+      "fixVerifierStatus": "",
+      "fixVerifierWarnings": "Filtered in baseline: CodeQL quality/maintainability result without a CWE security mapping.",
+      "fixSyntax": "",
+      "fixSyntaxMessage": ""
+    },
+    {
+      "file": "cJSON.c",
+      "startLine": 1917,
+      "endLine": 1917,
+      "cwe": "CWE-unknown",
+      "engine": "codeql",
+      "ruleId": "cpp/fixme-comment",
+      "confidence": "",
+      "status": "filtered",
+      "explainedBy": "",
+      "message": "FIXME comment: Can overflow here. Cannot be fixed without breaking the API",
+      "explanation": "",
+      "taintSource": "",
+      "taintPropagator": "",
+      "taintSink": "",
+      "fixSuggestion": "",
+      "fixReady": false,
+      "fixVerifierStatus": "",
+      "fixVerifierWarnings": "Filtered in baseline: CodeQL quality/maintainability result without a CWE security mapping.",
+      "fixSyntax": "",
+      "fixSyntaxMessage": ""
+    },
+    {
+      "file": "cJSON.c",
+      "startLine": 3102,
+      "endLine": 3194,
+      "cwe": "CWE-unknown",
+      "engine": "codeql",
+      "ruleId": "cpp/long-switch",
+      "confidence": "",
+      "status": "filtered",
+      "explainedBy": "",
+      "message": "Switch has at least one case that is too long: [... << ... (37 lines)](1).",
+      "explanation": "",
+      "taintSource": "",
+      "taintPropagator": "",
+      "taintSink": "",
+      "fixSuggestion": "",
+      "fixReady": false,
+      "fixVerifierStatus": "",
+      "fixVerifierWarnings": "Filtered in baseline: CodeQL quality/maintainability result without a CWE security mapping.",
+      "fixSyntax": "",
+      "fixSyntaxMessage": ""
+    }
+  ]
+}

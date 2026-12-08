@@ -1,0 +1,68 @@
+{
+  "selected": 60,
+  "input_records": 509,
+  "excluded_prior_record_ids": 0,
+  "excluded_groups": 35,
+  "require_complete_context": true,
+  "deduplicated_candidates": 509,
+  "exact_duplicates_removed": 0,
+  "engines": {
+    "semgrep": 36,
+    "cppcheck": 24
+  },
+  "sources": {
+    "real_patch": 60
+  },
+  "parse_warning": {
+    "false": 60
+  },
+  "rules": {
+    "semgrep:cwe-416-use-after-release-helper-member": 1,
+    "cppcheck:dangerousTypeCast": 5,
+    "cppcheck:invalidscanf": 1,
+    "semgrep:cwe-787-pointer-increment-write": 5,
+    "semgrep:cwe-787-unbounded-indexed-write-increment": 5,
+    "semgrep:cwe-119-memcpy-no-bounds": 5,
+    "cppcheck:invalidPrintfArgType_sint": 4,
+    "semgrep:cwe-125-memcpy-src-unbounded": 6,
+    "cppcheck:terminateStrncpy": 3,
+    "cppcheck:bufferAccessOutOfBounds": 1,
+    "semgrep:cwe-476-calloc-no-null-check": 1,
+    "cppcheck:legacyUninitvar": 1,
+    "cppcheck:nullPointerOutOfMemory": 3,
+    "cppcheck:nullPointerArithmeticOutOfMemory": 1,
+    "semgrep:cwe-121-alloca-unbounded": 1,
+    "semgrep:cwe-190-malloc-multiplication": 3,
+    "semgrep:cwe-787-memset-overflow": 2,
+    "cppcheck:nullPointerArithmeticRedundantCheck": 2,
+    "semgrep:cwe-120-strcpy-unsafe": 1,
+    "semgrep:cwe-120-strcat-unsafe": 1,
+    "cppcheck:oppositeInnerCondition": 1,
+    "cppcheck:uselessAssignmentPtrArg": 2,
+    "semgrep:cwe-476-malloc-no-null-check": 2,
+    "semgrep:cwe-22-fopen-non-literal-path": 1,
+    "semgrep:cwe-119-sprintf-unsafe": 1,
+    "semgrep:cwe-191-length-subtraction-as-size": 1
+  },
+  "cwes": {
+    "CWE-416": 1,
+    "CWE-398": 8,
+    "CWE-119": 7,
+    "CWE-787": 12,
+    "CWE-686": 4,
+    "CWE-125": 6,
+    "CWE-170": 3,
+    "CWE-788": 1,
+    "CWE-476": 6,
+    "CWE-457": 1,
+    "CWE-682": 3,
+    "CWE-121": 1,
+    "CWE-190": 3,
+    "CWE-120": 2,
+    "CWE-22": 1,
+    "CWE-191": 1
+  },
+  "groups": 43,
+  "max_per_rule": 6,
+  "max_per_group": 2
+}

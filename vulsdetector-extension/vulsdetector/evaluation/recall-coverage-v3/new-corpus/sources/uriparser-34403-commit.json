@@ -1,0 +1,101 @@
+{
+  "sha": "bb6b9b3f25fbafeb12dac68574d9f677b09880e3",
+  "node_id": "C_kwDOBvId6NoAKGJiNmI5YjNmMjVmYmFmZWIxMmRhYzY4NTc0ZDlmNjc3YjA5ODgwZTM",
+  "commit": {
+    "author": {
+      "name": "Sebastian Pipping",
+      "email": "sebastian@pipping.org",
+      "date": "2024-04-28T19:57:27Z"
+    },
+    "committer": {
+      "name": "Sebastian Pipping",
+      "email": "sebastian@pipping.org",
+      "date": "2024-04-28T20:38:27Z"
+    },
+    "message": "Protect against integer overflow in ComposeQueryMallocExMm\n\nRequires string input that is longer than INT_MAX / 6 - 1 to exploit.",
+    "tree": {
+      "sha": "c9c9acbbdd58a7e17ff4fa34e38761c836d83c84",
+      "url": "https://api.github.com/repos/uriparser/uriparser/git/trees/c9c9acbbdd58a7e17ff4fa34e38761c836d83c84"
+    },
+    "url": "https://api.github.com/repos/uriparser/uriparser/git/commits/bb6b9b3f25fbafeb12dac68574d9f677b09880e3",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/uriparser/uriparser/commits/bb6b9b3f25fbafeb12dac68574d9f677b09880e3",
+  "html_url": "https://github.com/uriparser/uriparser/commit/bb6b9b3f25fbafeb12dac68574d9f677b09880e3",
+  "comments_url": "https://api.github.com/repos/uriparser/uriparser/commits/bb6b9b3f25fbafeb12dac68574d9f677b09880e3/comments",
+  "author": {
+    "login": "hartwork",
+    "id": 1577132,
+    "node_id": "MDQ6VXNlcjE1NzcxMzI=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/1577132?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/hartwork",
+    "html_url": "https://github.com/hartwork",
+    "followers_url": "https://api.github.com/users/hartwork/followers",
+    "following_url": "https://api.github.com/users/hartwork/following{/other_user}",
+    "gists_url": "https://api.github.com/users/hartwork/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/hartwork/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/hartwork/subscriptions",
+    "organizations_url": "https://api.github.com/users/hartwork/orgs",
+    "repos_url": "https://api.github.com/users/hartwork/repos",
+    "events_url": "https://api.github.com/users/hartwork/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/hartwork/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "hartwork",
+    "id": 1577132,
+    "node_id": "MDQ6VXNlcjE1NzcxMzI=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/1577132?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/hartwork",
+    "html_url": "https://github.com/hartwork",
+    "followers_url": "https://api.github.com/users/hartwork/followers",
+    "following_url": "https://api.github.com/users/hartwork/following{/other_user}",
+    "gists_url": "https://api.github.com/users/hartwork/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/hartwork/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/hartwork/subscriptions",
+    "organizations_url": "https://api.github.com/users/hartwork/orgs",
+    "repos_url": "https://api.github.com/users/hartwork/repos",
+    "events_url": "https://api.github.com/users/hartwork/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/hartwork/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "a532d840260072ef6b13c39e3e391240ceacfb52",
+      "url": "https://api.github.com/repos/uriparser/uriparser/commits/a532d840260072ef6b13c39e3e391240ceacfb52",
+      "html_url": "https://github.com/uriparser/uriparser/commit/a532d840260072ef6b13c39e3e391240ceacfb52"
+    }
+  ],
+  "stats": {
+    "total": 5,
+    "additions": 4,
+    "deletions": 1
+  },
+  "files": [
+    {
+      "sha": "4885ff05ca436f2ed92ac31e5a5aad8b59157a26",
+      "filename": "src/UriQuery.c",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 1,
+      "changes": 5,
+      "blob_url": "https://github.com/uriparser/uriparser/blob/bb6b9b3f25fbafeb12dac68574d9f677b09880e3/src%2FUriQuery.c",
+      "raw_url": "https://github.com/uriparser/uriparser/raw/bb6b9b3f25fbafeb12dac68574d9f677b09880e3/src%2FUriQuery.c",
+      "contents_url": "https://api.github.com/repos/uriparser/uriparser/contents/src%2FUriQuery.c?ref=bb6b9b3f25fbafeb12dac68574d9f677b09880e3",
+      "patch": "@@ -177,10 +177,13 @@ int URI_FUNC(ComposeQueryMallocExMm)(URI_CHAR ** dest,\n \tif (res != URI_SUCCESS) {\n \t\treturn res;\n \t}\n+\tif (charsRequired == INT_MAX) {\n+\t    return URI_ERROR_MALLOC;\n+\t}\n \tcharsRequired++;\n \n \t/* Allocate space */\n-\tqueryString = memory->malloc(memory, charsRequired * sizeof(URI_CHAR));\n+\tqueryString = memory->calloc(memory, charsRequired, sizeof(URI_CHAR));\n \tif (queryString == NULL) {\n \t\treturn URI_ERROR_MALLOC;\n \t}"
+    }
+  ]
+}

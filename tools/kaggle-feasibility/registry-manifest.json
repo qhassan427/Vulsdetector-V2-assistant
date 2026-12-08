@@ -1,0 +1,64 @@
+{
+  "captured_at_utc": "2026-10-01T14:57:37.936741+00:00",
+  "components": [
+    {
+      "digest": "sha256:492b2922d38e553cabc2d319345644ed482874fbf5e5c9e4495cbf8e17b0cf5f",
+      "size": 215
+    },
+    {
+      "digest": "sha256:ac3714bfdddeca31351f2752bf1a63f266f4df87c0b68c895e44945ca704448e",
+      "size": 931146016
+    },
+    {
+      "digest": "sha256:f5f1dd8920d417aac2718b0bda3403da274301efdd6760b4f0f4b864ff2ad57d",
+      "size": 16810714464
+    },
+    {
+      "digest": "sha256:4c6a8e842ef0d8504549facfb03f1273a8d0022991519bc1888522cc1a5517d1",
+      "size": 11345
+    },
+    {
+      "digest": "sha256:448d29437397713495b408d51b4ccbc5ba95240a7583643efb2304921950b111",
+      "size": 92
+    }
+  ],
+  "expected_payload_bytes": 17741872132,
+  "manifest_digest": "sha256:25b843619e944cd0ae6069f94ff4e5e26a16e109ccbc0a66a0f05979ed70098e",
+  "metadata_only": true,
+  "payload_bytes": 17741872132,
+  "payload_size_matches_reported": true,
+  "reference": "library/qwen3.8:27b-q4_K_M",
+  "registry_manifest": {
+    "config": {
+      "digest": "sha256:492b2922d38e553cabc2d319345644ed482874fbf5e5c9e4495cbf8e17b0cf5f",
+      "mediaType": "application/vnd.docker.container.image.v1+json",
+      "size": 215
+    },
+    "layers": [
+      {
+        "digest": "sha256:ac3714bfdddeca31351f2752bf1a63f266f4df87c0b68c895e44945ca704448e",
+        "from": "mmproj-qwen3.8-27b-bf16.gguf",
+        "mediaType": "application/vnd.ollama.image.projector",
+        "size": 931146016
+      },
+      {
+        "digest": "sha256:f5f1dd8920d417aac2718b0bda3403da274301efdd6760b4f0f4b864ff2ad57d",
+        "mediaType": "application/vnd.ollama.image.model",
+        "size": 16810714464
+      },
+      {
+        "digest": "sha256:4c6a8e842ef0d8504549facfb03f1273a8d0022991519bc1888522cc1a5517d1",
+        "mediaType": "application/vnd.ollama.image.license",
+        "size": 11345
+      },
+      {
+        "digest": "sha256:448d29437397713495b408d51b4ccbc5ba95240a7583643efb2304921950b111",
+        "mediaType": "application/vnd.ollama.image.params",
+        "size": 92
+      }
+    ],
+    "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+    "schemaVersion": 2
+  },
+  "registry_url": "https://registry.ollama.ai/v2/library/qwen3.8/manifests/27b-q4_K_M"
+}

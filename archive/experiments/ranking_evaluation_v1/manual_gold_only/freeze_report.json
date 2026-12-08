@@ -1,0 +1,31 @@
+{
+  "status": "frozen",
+  "records": 22,
+  "labels": {
+    "true_positive": 2,
+    "false_positive": 20
+  },
+  "label_tiers": {
+    "gold_double_reviewed": 22
+  },
+  "engines": {
+    "cppcheck": 2,
+    "semgrep": 20
+  },
+  "source_kinds": {
+    "real_patch": 13,
+    "juliet": 9
+  },
+  "groups": 13,
+  "folds": {
+    "1": 3,
+    "0": 11,
+    "4": 2,
+    "3": 3,
+    "2": 3
+  },
+  "duplicate_record_ids_removed": 0,
+  "content_duplicates_removed": 0,
+  "conflicting_duplicates": 0,
+  "policy": "Only exact Juliet target-location positives and independently agreed manual labels are included. Uncertain, disputed, and single-reviewed records are excluded."
+}

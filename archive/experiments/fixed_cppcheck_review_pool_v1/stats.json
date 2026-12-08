@@ -1,0 +1,34 @@
+{
+  "raw_fixed_cppcheck_alerts": 97,
+  "eligible_unique_records": 73,
+  "repository_groups": 36,
+  "rules": {
+    "nullPointerOutOfResources": 2,
+    "dangerousTypeCast": 6,
+    "identicalInnerCondition": 2,
+    "va_list_usedBeforeStarted": 3,
+    "uselessAssignmentPtrArg": 1,
+    "shiftTooManyBitsSigned": 1,
+    "uninitvar": 10,
+    "memleak": 1,
+    "invalidPrintfArgType_sint": 4,
+    "nullPointerOutOfMemory": 18,
+    "nullPointer": 5,
+    "oppositeInnerCondition": 1,
+    "nullPointerArithmeticRedundantCheck": 2,
+    "nullPointerRedundantCheck": 2,
+    "resourceLeak": 2,
+    "deallocuse": 5,
+    "doubleFree": 1,
+    "unusedLabelSwitchConfiguration": 1,
+    "ignoredReturnValue": 1,
+    "nullPointerArithmeticOutOfMemory": 1,
+    "invalidTestForOverflow": 2,
+    "autoVariables": 1,
+    "legacyUninitvar": 1
+  },
+  "exclusion_counts": {
+    "exact_duplicate": 24
+  },
+  "label_policy": "All fixed-revision alerts require independent intrinsic review; persistence is not a label."
+}

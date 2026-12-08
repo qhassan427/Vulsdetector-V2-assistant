@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "scanId": "fixture-mixed",
+  "discovery": {
+    "roots": [
+      "/fixture"
+    ],
+    "includedFiles": [
+      "/fixture/a.c",
+      "/fixture/b.c",
+      "/fixture/c.c"
+    ],
+    "includePatterns": [
+      "**/*.{c,cpp,h}"
+    ],
+    "excludePatterns": [
+      "**/tests/**"
+    ],
+    "excludedFiles": [],
+    "discoveryComplete": true,
+    "issues": []
+  },
+  "availableEngines": [
+    "semgrep",
+    "cppcheck",
+    "codeql"
+  ],
+  "enabledEngines": [
+    "semgrep"
+  ],
+  "requestedConfigurationIds": [
+    "default"
+  ],
+  "outcomes": [
+    {
+      "file": "/fixture/a.c",
+      "engine": "semgrep",
+      "configurationId": "default",
+      "state": "complete",
+      "sourceMode": "raw",
+      "receipt": {
+        "id": "receipt-mixed-0",
+        "sourceUri": "/fixture/a.c",
+        "sourceSha256": "fixture-only",
+        "configurationId": "default",
+        "rulesSha256": "fixture-only",
+        "toolIdentity": "semgrep-1.168.0-fixture",
+        "dependencyState": "unknown"
+      },
+      "issues": [],
+      "findings": [],
+      "mapping": "exact"
+    },
+    {
+      "file": "/fixture/b.c",
+      "engine": "semgrep",
+      "configurationId": "default",
+      "state": "partial",
+      "sourceMode": "raw",
+      "receipt": {
+        "id": "receipt-mixed-1",
+        "sourceUri": "/fixture/b.c",
+        "sourceSha256": "fixture-only",
+        "configurationId": "default",
+        "rulesSha256": "fixture-only",
+        "toolIdentity": "semgrep-1.168.0-fixture",
+        "dependencyState": "unknown"
+      },
+      "issues": [
+        {
+          "code": "fixture-partial",
+          "file": "/fixture/b.c",
+          "message": "Analysis is partial."
+        }
+      ],
+      "findings": [],
+      "mapping": "exact"
+    },
+    {
+      "file": "/fixture/c.c",
+      "engine": "semgrep",
+      "configurationId": "default",
+      "state": "failed",
+      "sourceMode": "raw",
+      "receipt": {
+        "id": "receipt-mixed-2",
+        "sourceUri": "/fixture/c.c",
+        "sourceSha256": "fixture-only",
+        "configurationId": "default",
+        "rulesSha256": "fixture-only",
+        "toolIdentity": "semgrep-1.168.0-fixture",
+        "dependencyState": "unknown"
+      },
+      "issues": [
+        {
+          "code": "fixture-failed",
+          "file": "/fixture/c.c",
+          "message": "Analysis is failed."
+        }
+      ],
+      "findings": [],
+      "mapping": "exact"
+    }
+  ]
+}

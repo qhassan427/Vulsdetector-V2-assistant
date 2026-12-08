@@ -1,0 +1,524 @@
+{
+  "schemaVersion": 2,
+  "protocolVersion": "panel-heldout-provisional-v1.1",
+  "status": "PROVISIONAL_PRE_CALIBRATION",
+  "samplingSeed": 20261127,
+  "summaryCounts": {
+    "repositories": 8,
+    "plannedAlerts": 185,
+    "plannedRange": "150-200",
+    "realizedAlerts": 163,
+    "totalShortfall": 22,
+    "uniqueFamilyKeys": 163
+  },
+  "toolingAndInputHashes": {
+    "semgrepVersion": "1.168.0",
+    "cppcheckVersion": "Cppcheck 2.20.0",
+    "semgrepRulesPath": "rules/vulsdetector-semgrep-rules-v2.yaml",
+    "semgrepRulesSha256": "b35d32b75c851dfa12946aeac7fb00824c1fe0eafc9f20813d920d2f08d6b2be",
+    "studyProtocolJsonSha256": "6f7707431d32781374753aa02e90ffd30a19d619d19f41c2fa8a775afa2df96b",
+    "studyProtocolAddendumSha256": "c1f1789c914e787549984527744551bc74f5c35d2d2fb1dac1ae123b21276318",
+    "candidateInventoryJsonSha256": "b6e90a4f502be54c42248b1f02835ce3ed21f0aaf07baa70afb65761006a4e65",
+    "calibrationRubricSha256": "2bc56c6d262362d0cba76c3704507dea6fa003e2861a56692c47a3482c33584d"
+  },
+  "reproduciblePreparatoryCommands": [
+    "source scripts/codex/environment.sh",
+    "cd vulsdetector-extension/vulsdetector",
+    "node scripts/scan_panel_raw_candidates.cjs --clone-missing",
+    "npm run panel:heldout:prepare"
+  ],
+  "repositories": {
+    "libsdl-org/SDL_image": {
+      "batchId": "BATCH-01",
+      "batchDir": "batches/batch-01-SDL_image",
+      "repository": "libsdl-org/SDL_image",
+      "originUrl": "https://github.com/libsdl-org/SDL_image.git",
+      "pinnedRevision": "0ccb3db669b3a3b217fd01682b5c9924bc574fda",
+      "gitDescribe": "0ccb3db",
+      "language": "c",
+      "plannedQuota": 25,
+      "realizedSelected": 17,
+      "quotaShortfall": 8,
+      "shortfallReason": "8 short of 25 quota: 5 raw alerts in src/stb_image.h were unsupported CWEs; 54 supported alerts across 9 files collapsed via paired memcpy rules to 51 L1 sites and via Level-2 (file, enclosingFunction, propertyPack) deduplication to 17 unique families (repeated unrolled codec loops inside IMG_SaveAVIF_IO_libavif, AnimationEncoder_AddFrame, IMG_LoadLBM_IO, do_layer_surface, unescape_inplace, tjei_huff_expand).",
+      "rawDefensiveCounts": {
+        "rawTotal": 59,
+        "unsupportedCweExcluded": 5,
+        "protocolPathExcluded": 0,
+        "excludedFiles": [],
+        "scopedSupportedTotal": 54,
+        "level1UniqueSites": 51,
+        "level2UniqueFamilies": 17
+      },
+      "selectedBreakdown": {
+        "byPropertyPack": {
+          "extent-range": 16,
+          "allocation-arithmetic": 1
+        },
+        "byEngineCombination": {
+          "semgrep": 17
+        },
+        "uniqueSourceFiles": 9
+      },
+      "buildProvenance": {
+        "cmakeCompileCommandsGenerated": false,
+        "compileCommandsEntries": 0,
+        "buildLimitation": "CMake compile_commands.json unavailable in headless environment (missing SDL3 development SDK / SDL3_CONFIG); review against src/ headers & CMakeLists.txt. Note: src/tiny_jpeg.h contains 2 embedded public-domain JPEG encoder families shipped inside src/."
+      },
+      "inputHashes": {
+        "rawFindingsJsonSha256": "766cac8a7457c7acade8e100fa81d64ba117d21300f5b19c51c363d5f7edcece"
+      },
+      "crossSplitAndUpstreamAudit": {
+        "canonicalOriginUrl": "https://github.com/libsdl-org/SDL_image.git",
+        "pinnedRevision": "0ccb3db669b3a3b217fd01682b5c9924bc574fda",
+        "exactOverlap": {
+          "corpus": false,
+          "reviewed100": false,
+          "historicalIdentities405": false,
+          "calibrationPilot": false
+        },
+        "sameOrgOrSubstringNeighborsCheckedDistinct": [],
+        "hasGitmodules": true,
+        "gitmodulesExcludedByProtocol": true,
+        "calibrationSourceFileHashOverlap": 0,
+        "corpusLineSnippetOverlap": 0,
+        "reviewed100BasenameOverlap": []
+      }
+    },
+    "libsdl-org/SDL_ttf": {
+      "batchId": "BATCH-02",
+      "batchDir": "batches/batch-02-SDL_ttf",
+      "repository": "libsdl-org/SDL_ttf",
+      "originUrl": "https://github.com/libsdl-org/SDL_ttf.git",
+      "pinnedRevision": "4063008d4dd36fe1f23cab46249b45e21c901278",
+      "gitDescribe": "4063008",
+      "language": "c",
+      "plannedQuota": 25,
+      "realizedSelected": 13,
+      "quotaShortfall": 12,
+      "shortfallReason": "12 short of 25 quota: 59 supported Semgrep alerts (54 L1 sites) across 5 C files collapsed under strict Level-2 (file, enclosingFunction, propertyPack) deduplication to 13 unique families (dense unrolled draw routines in CreateDrawSequence across gl/gpu/renderer textengines, TTF_DrawRendererText, and Load_Glyph), plus 1 Cppcheck batch timeout.",
+      "rawDefensiveCounts": {
+        "rawTotal": 59,
+        "unsupportedCweExcluded": 0,
+        "protocolPathExcluded": 0,
+        "excludedFiles": [],
+        "scopedSupportedTotal": 59,
+        "level1UniqueSites": 54,
+        "level2UniqueFamilies": 13
+      },
+      "selectedBreakdown": {
+        "byPropertyPack": {
+          "extent-range": 10,
+          "pointer-lifetime": 3
+        },
+        "byEngineCombination": {
+          "semgrep": 13
+        },
+        "uniqueSourceFiles": 5
+      },
+      "buildProvenance": {
+        "cmakeCompileCommandsGenerated": false,
+        "compileCommandsEntries": 0,
+        "buildLimitation": "CMake compile_commands.json unavailable in headless environment (missing SDL3 development SDK); Cppcheck 2.20.0 timed out on 1 scan batch (45-60s limit) during raw discovery."
+      },
+      "inputHashes": {
+        "rawFindingsJsonSha256": "024d8fde4cc8f4d55c3a1e1bfd4d4ec2167dc78f02be1a138169b437fd9c2b97"
+      },
+      "crossSplitAndUpstreamAudit": {
+        "canonicalOriginUrl": "https://github.com/libsdl-org/SDL_ttf.git",
+        "pinnedRevision": "4063008d4dd36fe1f23cab46249b45e21c901278",
+        "exactOverlap": {
+          "corpus": false,
+          "reviewed100": false,
+          "historicalIdentities405": false,
+          "calibrationPilot": false
+        },
+        "sameOrgOrSubstringNeighborsCheckedDistinct": [],
+        "hasGitmodules": true,
+        "gitmodulesExcludedByProtocol": true,
+        "calibrationSourceFileHashOverlap": 0,
+        "corpusLineSnippetOverlap": 0,
+        "reviewed100BasenameOverlap": []
+      }
+    },
+    "recastnavigation/recastnavigation": {
+      "batchId": "BATCH-03",
+      "batchDir": "batches/batch-03-recastnavigation",
+      "repository": "recastnavigation/recastnavigation",
+      "originUrl": "https://github.com/recastnavigation/recastnavigation.git",
+      "pinnedRevision": "9f4ce64458dfae86e1239c525ddc219c4e9e06f1",
+      "gitDescribe": "9f4ce64",
+      "language": "cpp",
+      "plannedQuota": 25,
+      "realizedSelected": 25,
+      "quotaShortfall": 0,
+      "shortfallReason": null,
+      "rawDefensiveCounts": {
+        "rawTotal": 488,
+        "unsupportedCweExcluded": 8,
+        "protocolPathExcluded": 228,
+        "excludedFiles": [
+          "RecastDemo/Contrib/fastlz/fastlz.c",
+          "RecastDemo/Contrib/imgui/backends/imgui_impl_opengl2.cpp",
+          "RecastDemo/Contrib/imgui/backends/imgui_impl_opengl3.cpp",
+          "RecastDemo/Contrib/imgui/backends/imgui_impl_sdl2.cpp",
+          "RecastDemo/Contrib/imgui/backends/imgui_impl_sdlrenderer2.cpp",
+          "RecastDemo/Contrib/imgui/imgui_draw.cpp",
+          "RecastDemo/Contrib/imgui/imgui_tables.cpp",
+          "RecastDemo/Contrib/imgui/imgui_widgets.cpp",
+          "RecastDemo/Contrib/imgui/misc/fonts/binary_to_compressed_c.cpp",
+          "RecastDemo/Contrib/imgui/misc/freetype/imgui_freetype.cpp",
+          "RecastDemo/Contrib/implot/implot.cpp",
+          "RecastDemo/Contrib/implot/implot_internal.h",
+          "RecastDemo/Include/imguiHelpers.h",
+          "RecastDemo/Source/InputGeom.cpp",
+          "RecastDemo/Source/Sample.cpp",
+          "RecastDemo/Source/SampleInterfaces.cpp",
+          "RecastDemo/Source/Sample_SoloMesh.cpp",
+          "RecastDemo/Source/Sample_TempObstacles.cpp",
+          "RecastDemo/Source/Sample_TileMesh.cpp",
+          "RecastDemo/Source/TestCase.cpp",
+          "RecastDemo/Source/Tool_ConvexVolume.cpp",
+          "RecastDemo/Source/Tool_Crowd.cpp",
+          "RecastDemo/Source/Tool_NavMeshTester.cpp",
+          "Tests/Recast/Tests_Alloc.cpp"
+        ],
+        "scopedSupportedTotal": 252,
+        "level1UniqueSites": 214,
+        "level2UniqueFamilies": 82
+      },
+      "selectedBreakdown": {
+        "byPropertyPack": {
+          "extent-range": 25
+        },
+        "byEngineCombination": {
+          "semgrep": 25
+        },
+        "uniqueSourceFiles": 24
+      },
+      "buildProvenance": {
+        "cmakeCompileCommandsGenerated": true,
+        "compileCommandsEntries": 30,
+        "buildLimitation": "CMake compile_commands.json generated natively (30 translation-unit entries). Demo UI (RecastDemo/), Tests/, and Docs/ excluded by protocol."
+      },
+      "inputHashes": {
+        "rawFindingsJsonSha256": "c1723004d850082090f65f763eea311504e98b03521deac057b3db074f411157"
+      },
+      "crossSplitAndUpstreamAudit": {
+        "canonicalOriginUrl": "https://github.com/recastnavigation/recastnavigation.git",
+        "pinnedRevision": "9f4ce64458dfae86e1239c525ddc219c4e9e06f1",
+        "exactOverlap": {
+          "corpus": false,
+          "reviewed100": false,
+          "historicalIdentities405": false,
+          "calibrationPilot": false
+        },
+        "sameOrgOrSubstringNeighborsCheckedDistinct": [],
+        "hasGitmodules": false,
+        "gitmodulesExcludedByProtocol": false,
+        "calibrationSourceFileHashOverlap": 0,
+        "corpusLineSnippetOverlap": 0,
+        "reviewed100BasenameOverlap": []
+      }
+    },
+    "zeromq/czmq": {
+      "batchId": "BATCH-04",
+      "batchDir": "batches/batch-04-czmq",
+      "repository": "zeromq/czmq",
+      "originUrl": "https://github.com/zeromq/czmq.git",
+      "pinnedRevision": "549762f7d003ed881d0c528ce097d0115ca90c2f",
+      "gitDescribe": "549762f",
+      "language": "c_and_cpp",
+      "plannedQuota": 25,
+      "realizedSelected": 25,
+      "quotaShortfall": 0,
+      "shortfallReason": null,
+      "rawDefensiveCounts": {
+        "rawTotal": 335,
+        "unsupportedCweExcluded": 26,
+        "protocolPathExcluded": 0,
+        "excludedFiles": [],
+        "scopedSupportedTotal": 309,
+        "level1UniqueSites": 223,
+        "level2UniqueFamilies": 108
+      },
+      "selectedBreakdown": {
+        "byPropertyPack": {
+          "extent-range": 10,
+          "null-dereference": 6,
+          "allocation-arithmetic": 6,
+          "pointer-lifetime": 2,
+          "format-provenance": 1
+        },
+        "byEngineCombination": {
+          "semgrep": 25
+        },
+        "uniqueSourceFiles": 20
+      },
+      "buildProvenance": {
+        "cmakeCompileCommandsGenerated": false,
+        "compileCommandsEntries": 0,
+        "buildLimitation": "CMake compile_commands.json unavailable in headless environment (missing Findlibzmq dev package); Autotools/CMake configure headers omitted. Distinct from historical zeromq/libzmq corpus entry (separate high-level C binding repository)."
+      },
+      "inputHashes": {
+        "rawFindingsJsonSha256": "bdf596efe125f5e7b34c59c150d893fecfc156cd5f87ee7b65b3b25b98fa6f63"
+      },
+      "crossSplitAndUpstreamAudit": {
+        "canonicalOriginUrl": "https://github.com/zeromq/czmq.git",
+        "pinnedRevision": "549762f7d003ed881d0c528ce097d0115ca90c2f",
+        "exactOverlap": {
+          "corpus": false,
+          "reviewed100": false,
+          "historicalIdentities405": false,
+          "calibrationPilot": false
+        },
+        "sameOrgOrSubstringNeighborsCheckedDistinct": [
+          "zeromq/libzmq"
+        ],
+        "hasGitmodules": false,
+        "gitmodulesExcludedByProtocol": false,
+        "calibrationSourceFileHashOverlap": 0,
+        "corpusLineSnippetOverlap": 0,
+        "reviewed100BasenameOverlap": []
+      }
+    },
+    "yaml/libyaml": {
+      "batchId": "BATCH-05",
+      "batchDir": "batches/batch-05-libyaml",
+      "repository": "yaml/libyaml",
+      "originUrl": "https://github.com/yaml/libyaml.git",
+      "pinnedRevision": "1ebd83d894d4fc476a23977e85a2164c28aadf6b",
+      "gitDescribe": "0.2.7",
+      "language": "c",
+      "plannedQuota": 22,
+      "realizedSelected": 22,
+      "quotaShortfall": 0,
+      "shortfallReason": null,
+      "rawDefensiveCounts": {
+        "rawTotal": 93,
+        "unsupportedCweExcluded": 0,
+        "protocolPathExcluded": 0,
+        "excludedFiles": [],
+        "scopedSupportedTotal": 93,
+        "level1UniqueSites": 84,
+        "level2UniqueFamilies": 35
+      },
+      "selectedBreakdown": {
+        "byPropertyPack": {
+          "extent-range": 16,
+          "allocation-arithmetic": 5,
+          "format-provenance": 1
+        },
+        "byEngineCombination": {
+          "semgrep": 22
+        },
+        "uniqueSourceFiles": 7
+      },
+      "buildProvenance": {
+        "cmakeCompileCommandsGenerated": true,
+        "compileCommandsEntries": 22,
+        "buildLimitation": "CMake compile_commands.json generated natively (22 translation-unit entries). Macro wrapper YAML_DECLARE(...) normalized cleanly so distinct exported functions are not conflated."
+      },
+      "inputHashes": {
+        "rawFindingsJsonSha256": "8e62e95116cb7419566bd4c4f739ccb3375700d5420ee9ec47b95d75882aec3c"
+      },
+      "crossSplitAndUpstreamAudit": {
+        "canonicalOriginUrl": "https://github.com/yaml/libyaml.git",
+        "pinnedRevision": "1ebd83d894d4fc476a23977e85a2164c28aadf6b",
+        "exactOverlap": {
+          "corpus": false,
+          "reviewed100": false,
+          "historicalIdentities405": false,
+          "calibrationPilot": false
+        },
+        "sameOrgOrSubstringNeighborsCheckedDistinct": [],
+        "hasGitmodules": false,
+        "gitmodulesExcludedByProtocol": false,
+        "calibrationSourceFileHashOverlap": 0,
+        "corpusLineSnippetOverlap": 0,
+        "reviewed100BasenameOverlap": []
+      }
+    },
+    "jedisct1/libsodium": {
+      "batchId": "BATCH-06",
+      "batchDir": "batches/batch-06-libsodium",
+      "repository": "jedisct1/libsodium",
+      "originUrl": "https://github.com/jedisct1/libsodium.git",
+      "pinnedRevision": "8524e1f3129409416e66cb27c921d44fb70b4c87",
+      "gitDescribe": "8524e1f",
+      "language": "c",
+      "plannedQuota": 25,
+      "realizedSelected": 25,
+      "quotaShortfall": 0,
+      "shortfallReason": null,
+      "rawDefensiveCounts": {
+        "rawTotal": 580,
+        "unsupportedCweExcluded": 3,
+        "protocolPathExcluded": 3,
+        "excludedFiles": [
+          "builds/wasm32-freestanding/libc.c"
+        ],
+        "scopedSupportedTotal": 574,
+        "level1UniqueSites": 421,
+        "level2UniqueFamilies": 240
+      },
+      "selectedBreakdown": {
+        "byPropertyPack": {
+          "allocation-arithmetic": 6,
+          "extent-range": 18,
+          "pointer-lifetime": 1
+        },
+        "byEngineCombination": {
+          "semgrep": 24,
+          "cppcheck": 1
+        },
+        "uniqueSourceFiles": 25
+      },
+      "buildProvenance": {
+        "cmakeCompileCommandsGenerated": false,
+        "compileCommandsEntries": 0,
+        "buildLimitation": "Autotools C library (./configure not executed into compile_commands.json; inspect src/libsodium/include/sodium/private/common.h and config macros where platform branches appear). Distinct from historical jedisct1/pure-ftpd."
+      },
+      "inputHashes": {
+        "rawFindingsJsonSha256": "4485ac73919b849570843dbc3f3771f45833350e4273fde21777d39433b1128a"
+      },
+      "crossSplitAndUpstreamAudit": {
+        "canonicalOriginUrl": "https://github.com/jedisct1/libsodium.git",
+        "pinnedRevision": "8524e1f3129409416e66cb27c921d44fb70b4c87",
+        "exactOverlap": {
+          "corpus": false,
+          "reviewed100": false,
+          "historicalIdentities405": false,
+          "calibrationPilot": false
+        },
+        "sameOrgOrSubstringNeighborsCheckedDistinct": [
+          "jedisct1/pure-ftpd"
+        ],
+        "hasGitmodules": false,
+        "gitmodulesExcludedByProtocol": false,
+        "calibrationSourceFileHashOverlap": 0,
+        "corpusLineSnippetOverlap": 0,
+        "reviewed100BasenameOverlap": []
+      }
+    },
+    "kuba--/zip": {
+      "batchId": "BATCH-07",
+      "batchDir": "batches/batch-07-zip",
+      "repository": "kuba--/zip",
+      "originUrl": "https://github.com/kuba--/zip.git",
+      "pinnedRevision": "36eb729fc9d8674c9575fdc8a84972dcdb995bd7",
+      "gitDescribe": "36eb729",
+      "language": "c",
+      "plannedQuota": 20,
+      "realizedSelected": 20,
+      "quotaShortfall": 0,
+      "shortfallReason": null,
+      "rawDefensiveCounts": {
+        "rawTotal": 59,
+        "unsupportedCweExcluded": 2,
+        "protocolPathExcluded": 3,
+        "excludedFiles": [
+          "cmd/unzipcli.c",
+          "fuzz/fuzz_stream.c"
+        ],
+        "scopedSupportedTotal": 54,
+        "level1UniqueSites": 42,
+        "level2UniqueFamilies": 30
+      },
+      "selectedBreakdown": {
+        "byPropertyPack": {
+          "null-dereference": 4,
+          "allocation-arithmetic": 1,
+          "extent-range": 12,
+          "pointer-lifetime": 3
+        },
+        "byEngineCombination": {
+          "semgrep": 20
+        },
+        "uniqueSourceFiles": 1
+      },
+      "buildProvenance": {
+        "cmakeCompileCommandsGenerated": true,
+        "compileCommandsEntries": 13,
+        "buildLimitation": "CMake compile_commands.json generated natively (13 translation-unit entries); cmd/unzipcli.c and fuzz/fuzz_stream.c excluded by protocol. All 42 supported L1 sites reside inside single-file implementation src/zip.c (0 hits in src/miniz.h). Cppcheck timed out on 1 batch during screening."
+      },
+      "inputHashes": {
+        "rawFindingsJsonSha256": "1b07bd354ce325c13632e123d4759fc87fc1b0409bbe7e0bec527b25dc0adcb0"
+      },
+      "crossSplitAndUpstreamAudit": {
+        "canonicalOriginUrl": "https://github.com/kuba--/zip.git",
+        "pinnedRevision": "36eb729fc9d8674c9575fdc8a84972dcdb995bd7",
+        "exactOverlap": {
+          "corpus": false,
+          "reviewed100": false,
+          "historicalIdentities405": false,
+          "calibrationPilot": false
+        },
+        "sameOrgOrSubstringNeighborsCheckedDistinct": [
+          "gdraheim/zziplib"
+        ],
+        "hasGitmodules": false,
+        "gitmodulesExcludedByProtocol": false,
+        "calibrationSourceFileHashOverlap": 0,
+        "corpusLineSnippetOverlap": 0,
+        "reviewed100BasenameOverlap": []
+      }
+    },
+    "PJK/libcbor": {
+      "batchId": "BATCH-08",
+      "batchDir": "batches/batch-08-libcbor",
+      "repository": "PJK/libcbor",
+      "originUrl": "https://github.com/PJK/libcbor.git",
+      "pinnedRevision": "cf5bd4bd293ce730b9455fa9cd822166c3dc4599",
+      "gitDescribe": "v0.15.0",
+      "language": "c_and_cpp",
+      "plannedQuota": 18,
+      "realizedSelected": 16,
+      "quotaShortfall": 2,
+      "shortfallReason": "2 short of 18 quota: out of 38 raw hits, 4 were unsupported CWEs and 2 resided in excluded oss-fuzz/cbor_load_fuzzer.cc; the 32 scoped supported hits collapsed by paired memcpy rules to 18 L1 sites, and shared enclosing functions (cbor_copy_definite, cbor_array_push) reduced unique Level-2 families to 16.",
+      "rawDefensiveCounts": {
+        "rawTotal": 38,
+        "unsupportedCweExcluded": 4,
+        "protocolPathExcluded": 2,
+        "excludedFiles": [
+          "oss-fuzz/cbor_load_fuzzer.cc"
+        ],
+        "scopedSupportedTotal": 32,
+        "level1UniqueSites": 18,
+        "level2UniqueFamilies": 16
+      },
+      "selectedBreakdown": {
+        "byPropertyPack": {
+          "extent-range": 16
+        },
+        "byEngineCombination": {
+          "semgrep": 16
+        },
+        "uniqueSourceFiles": 8
+      },
+      "buildProvenance": {
+        "cmakeCompileCommandsGenerated": true,
+        "compileCommandsEntries": 29,
+        "buildLimitation": "CMake compile_commands.json generated natively (29 translation-unit entries); oss-fuzz/cbor_load_fuzzer.cc excluded by protocol."
+      },
+      "inputHashes": {
+        "rawFindingsJsonSha256": "5e6098385d7468e8fe7f8ccd908c81acac8fbb6b4f6f0cb5429feca79a4057ad"
+      },
+      "crossSplitAndUpstreamAudit": {
+        "canonicalOriginUrl": "https://github.com/PJK/libcbor.git",
+        "pinnedRevision": "cf5bd4bd293ce730b9455fa9cd822166c3dc4599",
+        "exactOverlap": {
+          "corpus": false,
+          "reviewed100": false,
+          "historicalIdentities405": false,
+          "calibrationPilot": false
+        },
+        "sameOrgOrSubstringNeighborsCheckedDistinct": [],
+        "hasGitmodules": true,
+        "gitmodulesExcludedByProtocol": true,
+        "calibrationSourceFileHashOverlap": 0,
+        "corpusLineSnippetOverlap": 0,
+        "reviewed100BasenameOverlap": []
+      }
+    }
+  }
+}

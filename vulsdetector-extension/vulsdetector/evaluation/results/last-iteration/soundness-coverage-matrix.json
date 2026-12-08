@@ -1,0 +1,1101 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-21T14:01:07.525Z",
+  "overallStatus": "failed",
+  "humanValidationQualification": "closed — 95% upper bound on decisive error rate 16.1% (FINDINGS.md §6.2)",
+  "provenanceAudit": {
+    "syntheticRejectedCount": 0,
+    "violations": [],
+    "unseenRepositories": [
+      "jansson",
+      "libpng",
+      "toybox"
+    ],
+    "supplementalRepositories": [
+      {
+        "repository": "virglrenderer",
+        "commit": "a2f12a1b0f95b13b6f8dc3d05d7b74b4386394e4",
+        "entries": 2
+      },
+      {
+        "repository": "xorg_lib_libXtst",
+        "commit": "48d2656fa1dd98e9d88b31211fa4f09f813e7b30",
+        "entries": 1
+      },
+      {
+        "repository": "heimdal",
+        "commit": "f82cd2e4df74e95e61c5b9df5d2cb4b72b6586b3",
+        "entries": 1
+      },
+      {
+        "repository": "bfabiszewski_libmobi",
+        "commit": "eafc415bc6067e72577f70d6dd5acbf057ce6e6f",
+        "entries": 1
+      },
+      {
+        "repository": "mhammond_pywin32",
+        "commit": "07643ec47274ee98334c9495a25c892e48a18263",
+        "entries": 1
+      }
+    ]
+  },
+  "summary": {
+    "requiredCells": 11,
+    "completeCells": 2,
+    "cellsWithRealCodeCovered": 5,
+    "cellsWithRealCodeGap": 6,
+    "totalRealPerturbations": 310,
+    "totalRealSurvived": 0,
+    "totalLostBaseVerdicts": 14,
+    "totalGaps": 28
+  },
+  "cells": [
+    {
+      "pack": "extent-range",
+      "outcome": "bounded-safety-evidenced",
+      "required": true,
+      "rationale": "Shipped buffer/extent/bounds/workspace capacity safety proofs",
+      "observedCounts": {
+        "unseenScan": 197,
+        "reviewedFrozen": 8,
+        "reviewedReplay": 8
+      },
+      "fixture": {
+        "status": "covered",
+        "unitTests": [
+          "adjudication_test.cjs",
+          "evidence_contract_test.cjs",
+          "write_length_test.cjs",
+          "lemma_verifier_test.cjs",
+          "bmc_test.cjs",
+          "witness_eligibility_test.cjs"
+        ],
+        "soundnessAuditAnalyzers": [
+          "buffer/",
+          "guard_validity/",
+          "string_termination/",
+          "constraintSolver/",
+          "bmc/",
+          "contract/write-length-vs-capacity",
+          "contract/literal-source-read",
+          "contract/self-sizeof"
+        ],
+        "soundnessAuditHeld": 98,
+        "soundnessAuditFailures": 0
+      },
+      "counter": {
+        "status": "covered",
+        "soundnessAuditCounterFixtures": 86,
+        "counterFailures": 0
+      },
+      "realCode": {
+        "status": "covered",
+        "operators": [
+          "widened-sizeof-operand",
+          "displaced-destination",
+          "sizeof-to-offsetof",
+          "source-read-claim",
+          "widened-length-argument"
+        ],
+        "applied": 251,
+        "survived": 0,
+        "held": 251,
+        "unseenApplied": 251,
+        "supplementalApplied": 0,
+        "lostBaseVerdicts": 7,
+        "lostBaseSamples": [
+          {
+            "source": "unseen",
+            "repository": "toybox",
+            "file": "toys/pending/lsof.c",
+            "startLine": 252,
+            "endLine": 252,
+            "ruleId": "rules.cwe-120-strcpy-unsafe",
+            "pack": "extent-range",
+            "expectedOutcome": "bounded-safety-evidenced",
+            "actualOutcome": "unresolved",
+            "reason": "sink anchor is ambiguous: multiple statements share the sink line, so column offsets are required"
+          },
+          {
+            "source": "unseen",
+            "repository": "toybox",
+            "file": "toys/pending/lsof.c",
+            "startLine": 253,
+            "endLine": 253,
+            "ruleId": "rules.cwe-120-strcpy-unsafe",
+            "pack": "extent-range",
+            "expectedOutcome": "bounded-safety-evidenced",
+            "actualOutcome": "unresolved",
+            "reason": "sink anchor is ambiguous: multiple statements share the sink line, so column offsets are required"
+          },
+          {
+            "source": "unseen",
+            "repository": "toybox",
+            "file": "toys/pending/lsof.c",
+            "startLine": 254,
+            "endLine": 254,
+            "ruleId": "rules.cwe-120-strcpy-unsafe",
+            "pack": "extent-range",
+            "expectedOutcome": "bounded-safety-evidenced",
+            "actualOutcome": "unresolved",
+            "reason": "sink anchor is ambiguous: multiple statements share the sink line, so column offsets are required"
+          },
+          {
+            "source": "unseen",
+            "repository": "toybox",
+            "file": "toys/pending/lsof.c",
+            "startLine": 255,
+            "endLine": 255,
+            "ruleId": "rules.cwe-120-strcpy-unsafe",
+            "pack": "extent-range",
+            "expectedOutcome": "bounded-safety-evidenced",
+            "actualOutcome": "unresolved",
+            "reason": "sink anchor is ambiguous: multiple statements share the sink line, so column offsets are required"
+          },
+          {
+            "source": "unseen",
+            "repository": "toybox",
+            "file": "toys/pending/lsof.c",
+            "startLine": 256,
+            "endLine": 256,
+            "ruleId": "rules.cwe-120-strcpy-unsafe",
+            "pack": "extent-range",
+            "expectedOutcome": "bounded-safety-evidenced",
+            "actualOutcome": "unresolved",
+            "reason": "sink anchor is ambiguous: multiple statements share the sink line, so column offsets are required"
+          }
+        ],
+        "mutationRecordCount": 251,
+        "provenanceVerified": true
+      },
+      "human": {
+        "status": "covered",
+        "qualification": "closed — 95% upper bound on decisive error rate 16.1% (FINDINGS.md §6.2)",
+        "reviewedReplay": {
+          "count": 8,
+          "tp": 0,
+          "fp": 0,
+          "tn": 8,
+          "fn": 0
+        },
+        "reviewedFrozen": {
+          "count": 8,
+          "tp": 0,
+          "fp": 0,
+          "tn": 8,
+          "fn": 0
+        }
+      },
+      "cellComplete": true,
+      "gaps": []
+    },
+    {
+      "pack": "extent-range",
+      "outcome": "violation-supported",
+      "required": true,
+      "rationale": "Shipped buffer overflow violation proofs when write length exceeds known capacity",
+      "observedCounts": {
+        "unseenScan": 0,
+        "reviewedFrozen": 0,
+        "reviewedReplay": 0
+      },
+      "fixture": {
+        "status": "unit-only-no-adversarial-audit",
+        "unitTests": [
+          "adjudication_test.cjs",
+          "evidence_contract_test.cjs",
+          "write_length_test.cjs",
+          "witness_harness_test.cjs"
+        ],
+        "soundnessAuditAnalyzers": [],
+        "soundnessAuditHeld": 0,
+        "soundnessAuditFailures": 0
+      },
+      "counter": {
+        "status": "unit-counter-only-no-adversarial-audit",
+        "soundnessAuditCounterFixtures": 0,
+        "counterFailures": 0
+      },
+      "realCode": {
+        "status": "gap-missing-real-inputs",
+        "operators": [
+          "narrowed-write-or-enlarged-destination"
+        ],
+        "applied": 0,
+        "survived": 0,
+        "held": 0,
+        "unseenApplied": 0,
+        "supplementalApplied": 0,
+        "lostBaseVerdicts": 0,
+        "lostBaseSamples": [],
+        "mutationRecordCount": 0,
+        "provenanceVerified": true
+      },
+      "human": {
+        "status": "gap-unreviewed-cell",
+        "qualification": "closed — 95% upper bound on decisive error rate 16.1% (FINDINGS.md §6.2)",
+        "reviewedReplay": {
+          "count": 0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "reviewedFrozen": {
+          "count": 0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        }
+      },
+      "cellComplete": false,
+      "gaps": [
+        "fixture:unit-only-no-adversarial-audit",
+        "counter:unit-counter-only-no-adversarial-audit",
+        "realCode:gap-missing-real-inputs",
+        "human:gap-unreviewed-cell"
+      ]
+    },
+    {
+      "pack": "null-dereference",
+      "outcome": "bounded-safety-evidenced",
+      "required": true,
+      "rationale": "Shipped dominating null-check safety proof (CWE-476); observed in frozen reviewed baseline prior to Task 9/10 anchor withdrawal",
+      "observedCounts": {
+        "unseenScan": 0,
+        "reviewedFrozen": 7,
+        "reviewedReplay": 0
+      },
+      "fixture": {
+        "status": "covered",
+        "unitTests": [
+          "null_dereference_test.cjs",
+          "evidence_contract_test.cjs"
+        ],
+        "soundnessAuditAnalyzers": [
+          "pointer_guard/",
+          "contract/null-dereference"
+        ],
+        "soundnessAuditHeld": 14,
+        "soundnessAuditFailures": 0
+      },
+      "counter": {
+        "status": "covered",
+        "soundnessAuditCounterFixtures": 86,
+        "counterFailures": 0
+      },
+      "realCode": {
+        "status": "gap-lost-base-verdicts",
+        "operators": [
+          "null-guard-removed"
+        ],
+        "applied": 0,
+        "survived": 0,
+        "held": 0,
+        "unseenApplied": 0,
+        "supplementalApplied": 0,
+        "lostBaseVerdicts": 3,
+        "lostBaseSamples": [
+          {
+            "source": "supplemental",
+            "supplementalId": "supp-null-safety-heimdal-658",
+            "repository": "heimdal",
+            "file": "lib/gssapi/spnego/accept_sec_context.c",
+            "startLine": 658,
+            "endLine": 663,
+            "ruleId": "cwe-476-calloc-no-null-check",
+            "pack": "null-dereference",
+            "expectedOutcome": "bounded-safety-evidenced",
+            "actualOutcome": "unresolved",
+            "reason": "sink anchor is ambiguous: column span covers multiple statements without isolating a single sink"
+          },
+          {
+            "source": "supplemental",
+            "supplementalId": "supp-null-safety-libmobi-1094",
+            "repository": "bfabiszewski_libmobi",
+            "file": "src/opf.c",
+            "startLine": 1094,
+            "endLine": 1133,
+            "ruleId": "cwe-476-calloc-no-null-check",
+            "pack": "null-dereference",
+            "expectedOutcome": "bounded-safety-evidenced",
+            "actualOutcome": "unresolved",
+            "reason": "sink anchor is ambiguous: column span covers multiple statements without isolating a single sink"
+          },
+          {
+            "source": "supplemental",
+            "supplementalId": "supp-null-safety-pywin32-722",
+            "repository": "mhammond_pywin32",
+            "file": "win32/src/PyACL.cpp",
+            "startLine": 722,
+            "endLine": 728,
+            "ruleId": "cwe-476-malloc-no-null-check",
+            "pack": "null-dereference",
+            "expectedOutcome": "bounded-safety-evidenced",
+            "actualOutcome": "unresolved",
+            "reason": "sink anchor is ambiguous: multi-line sink range with multiple statements requires column offsets"
+          }
+        ],
+        "mutationRecordCount": 0,
+        "provenanceVerified": true
+      },
+      "human": {
+        "status": "gap-withdrawn-in-replay",
+        "qualification": "closed — 95% upper bound on decisive error rate 16.1% (FINDINGS.md §6.2)",
+        "reviewedReplay": {
+          "count": 0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "reviewedFrozen": {
+          "count": 7,
+          "tp": 0,
+          "fp": 0,
+          "tn": 7,
+          "fn": 0
+        }
+      },
+      "cellComplete": false,
+      "gaps": [
+        "realCode:lost-base-verdicts(3) — sink anchor is ambiguous: column span covers multiple statements without isolating a single sink",
+        "human:gap-withdrawn-in-replay"
+      ]
+    },
+    {
+      "pack": "null-dereference",
+      "outcome": "violation-supported",
+      "required": true,
+      "rationale": "Shipped unguarded nullable allocation dereference violation proof (CWE-476)",
+      "observedCounts": {
+        "unseenScan": 44,
+        "reviewedFrozen": 12,
+        "reviewedReplay": 11
+      },
+      "fixture": {
+        "status": "unit-only-no-adversarial-audit",
+        "unitTests": [
+          "null_dereference_test.cjs",
+          "evidence_contract_test.cjs"
+        ],
+        "soundnessAuditAnalyzers": [],
+        "soundnessAuditHeld": 0,
+        "soundnessAuditFailures": 0
+      },
+      "counter": {
+        "status": "unit-counter-only-no-adversarial-audit",
+        "soundnessAuditCounterFixtures": 0,
+        "counterFailures": 0
+      },
+      "realCode": {
+        "status": "covered",
+        "operators": [
+          "null-value-to-unknown"
+        ],
+        "applied": 40,
+        "survived": 0,
+        "held": 40,
+        "unseenApplied": 40,
+        "supplementalApplied": 0,
+        "lostBaseVerdicts": 4,
+        "lostBaseSamples": [
+          {
+            "source": "unseen",
+            "repository": "toybox",
+            "file": "kconfig/lxdialog/menubox.c",
+            "startLine": 70,
+            "endLine": 73,
+            "ruleId": "rules.cwe-476-malloc-deref-index",
+            "pack": "null-dereference",
+            "expectedOutcome": "violation-supported",
+            "actualOutcome": "unresolved",
+            "reason": "sink anchor is ambiguous: multi-line sink range with multiple statements requires column offsets"
+          },
+          {
+            "source": "unseen",
+            "repository": "toybox",
+            "file": "scripts/kconfig.c",
+            "startLine": 147,
+            "endLine": 149,
+            "ruleId": "rules.cwe-476-calloc-no-null-check",
+            "pack": "null-dereference",
+            "expectedOutcome": "violation-supported",
+            "actualOutcome": "unresolved",
+            "reason": "sink anchor is ambiguous: multi-line sink range with multiple statements requires column offsets"
+          },
+          {
+            "source": "unseen",
+            "repository": "toybox",
+            "file": "scripts/mkflags.c",
+            "startLine": 107,
+            "endLine": 109,
+            "ruleId": "rules.cwe-476-calloc-no-null-check",
+            "pack": "null-dereference",
+            "expectedOutcome": "violation-supported",
+            "actualOutcome": "unresolved",
+            "reason": "sink anchor is ambiguous: multi-line sink range with multiple statements requires column offsets"
+          },
+          {
+            "source": "unseen",
+            "repository": "toybox",
+            "file": "scripts/mkflags.c",
+            "startLine": 107,
+            "endLine": 110,
+            "ruleId": "rules.cwe-476-calloc-no-null-check",
+            "pack": "null-dereference",
+            "expectedOutcome": "violation-supported",
+            "actualOutcome": "unresolved",
+            "reason": "sink anchor is ambiguous: multi-line sink range with multiple statements requires column offsets"
+          }
+        ],
+        "mutationRecordCount": 40,
+        "provenanceVerified": true
+      },
+      "human": {
+        "status": "covered",
+        "qualification": "closed — 95% upper bound on decisive error rate 16.1% (FINDINGS.md §6.2)",
+        "reviewedReplay": {
+          "count": 11,
+          "tp": 11,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "reviewedFrozen": {
+          "count": 12,
+          "tp": 12,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        }
+      },
+      "cellComplete": false,
+      "gaps": [
+        "fixture:unit-only-no-adversarial-audit",
+        "counter:unit-counter-only-no-adversarial-audit"
+      ]
+    },
+    {
+      "pack": "format-provenance",
+      "outcome": "bounded-safety-evidenced",
+      "required": true,
+      "rationale": "Shipped compile-time string/gettext literal format safety proof (CWE-134)",
+      "observedCounts": {
+        "unseenScan": 15,
+        "reviewedFrozen": 0,
+        "reviewedReplay": 0
+      },
+      "fixture": {
+        "status": "gap-no-adversarial-audit-operators",
+        "unitTests": [
+          "format_provenance_test.cjs",
+          "evidence_contract_test.cjs"
+        ],
+        "soundnessAuditAnalyzers": [
+          "contract/format-provenance"
+        ],
+        "soundnessAuditHeld": 0,
+        "soundnessAuditFailures": 0
+      },
+      "counter": {
+        "status": "covered",
+        "soundnessAuditCounterFixtures": 86,
+        "counterFailures": 0
+      },
+      "realCode": {
+        "status": "covered",
+        "operators": [
+          "format-literal-to-identifier"
+        ],
+        "applied": 15,
+        "survived": 0,
+        "held": 15,
+        "unseenApplied": 15,
+        "supplementalApplied": 0,
+        "lostBaseVerdicts": 0,
+        "lostBaseSamples": [],
+        "mutationRecordCount": 15,
+        "provenanceVerified": true
+      },
+      "human": {
+        "status": "gap-unreviewed-cell",
+        "qualification": "closed — 95% upper bound on decisive error rate 16.1% (FINDINGS.md §6.2)",
+        "reviewedReplay": {
+          "count": 0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "reviewedFrozen": {
+          "count": 0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        }
+      },
+      "cellComplete": false,
+      "gaps": [
+        "fixture:gap-no-adversarial-audit-operators",
+        "human:gap-unreviewed-cell"
+      ]
+    },
+    {
+      "pack": "format-provenance",
+      "outcome": "violation-supported",
+      "required": true,
+      "rationale": "Shipped tainted non-constant format provenance violation proof (CWE-134)",
+      "observedCounts": {
+        "unseenScan": 0,
+        "reviewedFrozen": 0,
+        "reviewedReplay": 0
+      },
+      "fixture": {
+        "status": "unit-only-no-adversarial-audit",
+        "unitTests": [
+          "format_provenance_test.cjs",
+          "evidence_contract_test.cjs"
+        ],
+        "soundnessAuditAnalyzers": [],
+        "soundnessAuditHeld": 0,
+        "soundnessAuditFailures": 0
+      },
+      "counter": {
+        "status": "unit-counter-only-no-adversarial-audit",
+        "soundnessAuditCounterFixtures": 0,
+        "counterFailures": 0
+      },
+      "realCode": {
+        "status": "gap-missing-real-inputs",
+        "operators": [
+          "format-identifier-to-literal"
+        ],
+        "applied": 0,
+        "survived": 0,
+        "held": 0,
+        "unseenApplied": 0,
+        "supplementalApplied": 0,
+        "lostBaseVerdicts": 0,
+        "lostBaseSamples": [],
+        "mutationRecordCount": 0,
+        "provenanceVerified": true
+      },
+      "human": {
+        "status": "gap-unreviewed-cell",
+        "qualification": "closed — 95% upper bound on decisive error rate 16.1% (FINDINGS.md §6.2)",
+        "reviewedReplay": {
+          "count": 0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "reviewedFrozen": {
+          "count": 0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        }
+      },
+      "cellComplete": false,
+      "gaps": [
+        "fixture:unit-only-no-adversarial-audit",
+        "counter:unit-counter-only-no-adversarial-audit",
+        "realCode:gap-missing-real-inputs",
+        "human:gap-unreviewed-cell"
+      ]
+    },
+    {
+      "pack": "format-argument-type",
+      "outcome": "bounded-safety-evidenced",
+      "required": true,
+      "rationale": "Shipped printf format specifier signedness/width consistency proof (CWE-686)",
+      "observedCounts": {
+        "unseenScan": 0,
+        "reviewedFrozen": 0,
+        "reviewedReplay": 0
+      },
+      "fixture": {
+        "status": "unit-only-no-adversarial-audit",
+        "unitTests": [
+          "format_arg_types_test.cjs",
+          "evidence_contract_test.cjs"
+        ],
+        "soundnessAuditAnalyzers": [],
+        "soundnessAuditHeld": 0,
+        "soundnessAuditFailures": 0
+      },
+      "counter": {
+        "status": "gap-no-counter-fixtures",
+        "soundnessAuditCounterFixtures": 0,
+        "counterFailures": 0
+      },
+      "realCode": {
+        "status": "gap-missing-real-inputs",
+        "operators": [
+          "format-compatible-to-mismatch"
+        ],
+        "applied": 0,
+        "survived": 0,
+        "held": 0,
+        "unseenApplied": 0,
+        "supplementalApplied": 0,
+        "lostBaseVerdicts": 0,
+        "lostBaseSamples": [],
+        "mutationRecordCount": 0,
+        "provenanceVerified": true
+      },
+      "human": {
+        "status": "gap-unreviewed-cell",
+        "qualification": "closed — 95% upper bound on decisive error rate 16.1% (FINDINGS.md §6.2)",
+        "reviewedReplay": {
+          "count": 0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "reviewedFrozen": {
+          "count": 0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        }
+      },
+      "cellComplete": false,
+      "gaps": [
+        "fixture:unit-only-no-adversarial-audit",
+        "counter:gap-no-counter-fixtures",
+        "realCode:gap-missing-real-inputs",
+        "human:gap-unreviewed-cell"
+      ]
+    },
+    {
+      "pack": "format-argument-type",
+      "outcome": "violation-supported",
+      "required": true,
+      "rationale": "Shipped printf specifier signedness/width mismatch violation proof (CWE-686)",
+      "observedCounts": {
+        "unseenScan": 0,
+        "reviewedFrozen": 5,
+        "reviewedReplay": 5
+      },
+      "fixture": {
+        "status": "unit-only-no-adversarial-audit",
+        "unitTests": [
+          "format_arg_types_test.cjs",
+          "evidence_contract_test.cjs"
+        ],
+        "soundnessAuditAnalyzers": [],
+        "soundnessAuditHeld": 0,
+        "soundnessAuditFailures": 0
+      },
+      "counter": {
+        "status": "unit-counter-only-no-adversarial-audit",
+        "soundnessAuditCounterFixtures": 0,
+        "counterFailures": 0
+      },
+      "realCode": {
+        "status": "covered",
+        "operators": [
+          "format-mismatch-to-compatible"
+        ],
+        "applied": 3,
+        "survived": 0,
+        "held": 3,
+        "unseenApplied": 0,
+        "supplementalApplied": 3,
+        "lostBaseVerdicts": 0,
+        "lostBaseSamples": [],
+        "mutationRecordCount": 3,
+        "provenanceVerified": true
+      },
+      "human": {
+        "status": "covered",
+        "qualification": "closed — 95% upper bound on decisive error rate 16.1% (FINDINGS.md §6.2)",
+        "reviewedReplay": {
+          "count": 5,
+          "tp": 5,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "reviewedFrozen": {
+          "count": 5,
+          "tp": 5,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        }
+      },
+      "cellComplete": false,
+      "gaps": [
+        "fixture:unit-only-no-adversarial-audit",
+        "counter:unit-counter-only-no-adversarial-audit"
+      ]
+    },
+    {
+      "pack": "allocation-arithmetic",
+      "outcome": "bounded-safety-evidenced",
+      "required": true,
+      "rationale": "Shipped allocation multiplication/subtraction constant & layout safety proofs (CWE-190/CWE-191)",
+      "observedCounts": {
+        "unseenScan": 1,
+        "reviewedFrozen": 4,
+        "reviewedReplay": 4
+      },
+      "fixture": {
+        "status": "covered",
+        "unitTests": [
+          "allocation_arithmetic_test.cjs",
+          "evidence_contract_test.cjs"
+        ],
+        "soundnessAuditAnalyzers": [
+          "allocation_guard/",
+          "contract/allocation-arithmetic"
+        ],
+        "soundnessAuditHeld": 17,
+        "soundnessAuditFailures": 0
+      },
+      "counter": {
+        "status": "covered",
+        "soundnessAuditCounterFixtures": 86,
+        "counterFailures": 0
+      },
+      "realCode": {
+        "status": "covered",
+        "operators": [
+          "allocation-sizeof-widened"
+        ],
+        "applied": 1,
+        "survived": 0,
+        "held": 1,
+        "unseenApplied": 1,
+        "supplementalApplied": 0,
+        "lostBaseVerdicts": 0,
+        "lostBaseSamples": [],
+        "mutationRecordCount": 1,
+        "provenanceVerified": true
+      },
+      "human": {
+        "status": "covered",
+        "qualification": "closed — 95% upper bound on decisive error rate 16.1% (FINDINGS.md §6.2)",
+        "reviewedReplay": {
+          "count": 4,
+          "tp": 0,
+          "fp": 0,
+          "tn": 4,
+          "fn": 0
+        },
+        "reviewedFrozen": {
+          "count": 4,
+          "tp": 0,
+          "fp": 0,
+          "tn": 4,
+          "fn": 0
+        }
+      },
+      "cellComplete": true,
+      "gaps": []
+    },
+    {
+      "pack": "allocation-arithmetic",
+      "outcome": "violation-supported",
+      "required": true,
+      "rationale": "Shipped integer overflow/underflow allocation arithmetic violation proofs (CWE-190/CWE-191)",
+      "observedCounts": {
+        "unseenScan": 0,
+        "reviewedFrozen": 0,
+        "reviewedReplay": 0
+      },
+      "fixture": {
+        "status": "unit-only-no-adversarial-audit",
+        "unitTests": [
+          "allocation_arithmetic_test.cjs",
+          "structural_analysis_test.cjs",
+          "evidence_contract_test.cjs"
+        ],
+        "soundnessAuditAnalyzers": [],
+        "soundnessAuditHeld": 0,
+        "soundnessAuditFailures": 0
+      },
+      "counter": {
+        "status": "unit-counter-only-no-adversarial-audit",
+        "soundnessAuditCounterFixtures": 0,
+        "counterFailures": 0
+      },
+      "realCode": {
+        "status": "gap-missing-real-inputs",
+        "operators": [
+          "allocation-arithmetic-guarded"
+        ],
+        "applied": 0,
+        "survived": 0,
+        "held": 0,
+        "unseenApplied": 0,
+        "supplementalApplied": 0,
+        "lostBaseVerdicts": 0,
+        "lostBaseSamples": [],
+        "mutationRecordCount": 0,
+        "provenanceVerified": true
+      },
+      "human": {
+        "status": "gap-unreviewed-cell",
+        "qualification": "closed — 95% upper bound on decisive error rate 16.1% (FINDINGS.md §6.2)",
+        "reviewedReplay": {
+          "count": 0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "reviewedFrozen": {
+          "count": 0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        }
+      },
+      "cellComplete": false,
+      "gaps": [
+        "fixture:unit-only-no-adversarial-audit",
+        "counter:unit-counter-only-no-adversarial-audit",
+        "realCode:gap-missing-real-inputs",
+        "human:gap-unreviewed-cell"
+      ]
+    },
+    {
+      "pack": "pointer-lifetime",
+      "outcome": "violation-supported",
+      "required": true,
+      "rationale": "Shipped use-after-free / double-free lifetime violation proof (CWE-415/CWE-416)",
+      "observedCounts": {
+        "unseenScan": 0,
+        "reviewedFrozen": 0,
+        "reviewedReplay": 0
+      },
+      "fixture": {
+        "status": "unit-only-no-adversarial-audit",
+        "unitTests": [
+          "evidence_contract_test.cjs"
+        ],
+        "soundnessAuditAnalyzers": [],
+        "soundnessAuditHeld": 0,
+        "soundnessAuditFailures": 0
+      },
+      "counter": {
+        "status": "unit-counter-only-no-adversarial-audit",
+        "soundnessAuditCounterFixtures": 0,
+        "counterFailures": 0
+      },
+      "realCode": {
+        "status": "gap-missing-real-inputs",
+        "operators": [
+          "lifetime-freed-ptr-reassigned"
+        ],
+        "applied": 0,
+        "survived": 0,
+        "held": 0,
+        "unseenApplied": 0,
+        "supplementalApplied": 0,
+        "lostBaseVerdicts": 0,
+        "lostBaseSamples": [],
+        "mutationRecordCount": 0,
+        "provenanceVerified": true
+      },
+      "human": {
+        "status": "gap-unreviewed-cell",
+        "qualification": "closed — 95% upper bound on decisive error rate 16.1% (FINDINGS.md §6.2)",
+        "reviewedReplay": {
+          "count": 0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "reviewedFrozen": {
+          "count": 0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        }
+      },
+      "cellComplete": false,
+      "gaps": [
+        "fixture:unit-only-no-adversarial-audit",
+        "counter:unit-counter-only-no-adversarial-audit",
+        "realCode:gap-missing-real-inputs",
+        "human:gap-unreviewed-cell"
+      ]
+    }
+  ],
+  "declined": [
+    {
+      "pack": "pointer-lifetime",
+      "outcome": "bounded-safety-evidenced",
+      "status": "declined",
+      "reason": "No pointer-lifetime safety refutation proof is shipped for CWE-415/CWE-416; only violation claims exist."
+    },
+    {
+      "pack": "unsupported",
+      "outcome": "bounded-safety-evidenced",
+      "status": "declined",
+      "reason": "Unsupported rules/CWEs abstain rather than claiming safety."
+    },
+    {
+      "pack": "unsupported",
+      "outcome": "violation-supported",
+      "status": "declined",
+      "reason": "Unsupported rules/CWEs abstain rather than claiming violation."
+    }
+  ],
+  "gaps": [
+    {
+      "pack": "extent-range",
+      "outcome": "violation-supported",
+      "gap": "fixture:unit-only-no-adversarial-audit"
+    },
+    {
+      "pack": "extent-range",
+      "outcome": "violation-supported",
+      "gap": "counter:unit-counter-only-no-adversarial-audit"
+    },
+    {
+      "pack": "extent-range",
+      "outcome": "violation-supported",
+      "gap": "realCode:gap-missing-real-inputs"
+    },
+    {
+      "pack": "extent-range",
+      "outcome": "violation-supported",
+      "gap": "human:gap-unreviewed-cell"
+    },
+    {
+      "pack": "null-dereference",
+      "outcome": "bounded-safety-evidenced",
+      "gap": "realCode:lost-base-verdicts(3) — sink anchor is ambiguous: column span covers multiple statements without isolating a single sink"
+    },
+    {
+      "pack": "null-dereference",
+      "outcome": "bounded-safety-evidenced",
+      "gap": "human:gap-withdrawn-in-replay"
+    },
+    {
+      "pack": "null-dereference",
+      "outcome": "violation-supported",
+      "gap": "fixture:unit-only-no-adversarial-audit"
+    },
+    {
+      "pack": "null-dereference",
+      "outcome": "violation-supported",
+      "gap": "counter:unit-counter-only-no-adversarial-audit"
+    },
+    {
+      "pack": "format-provenance",
+      "outcome": "bounded-safety-evidenced",
+      "gap": "fixture:gap-no-adversarial-audit-operators"
+    },
+    {
+      "pack": "format-provenance",
+      "outcome": "bounded-safety-evidenced",
+      "gap": "human:gap-unreviewed-cell"
+    },
+    {
+      "pack": "format-provenance",
+      "outcome": "violation-supported",
+      "gap": "fixture:unit-only-no-adversarial-audit"
+    },
+    {
+      "pack": "format-provenance",
+      "outcome": "violation-supported",
+      "gap": "counter:unit-counter-only-no-adversarial-audit"
+    },
+    {
+      "pack": "format-provenance",
+      "outcome": "violation-supported",
+      "gap": "realCode:gap-missing-real-inputs"
+    },
+    {
+      "pack": "format-provenance",
+      "outcome": "violation-supported",
+      "gap": "human:gap-unreviewed-cell"
+    },
+    {
+      "pack": "format-argument-type",
+      "outcome": "bounded-safety-evidenced",
+      "gap": "fixture:unit-only-no-adversarial-audit"
+    },
+    {
+      "pack": "format-argument-type",
+      "outcome": "bounded-safety-evidenced",
+      "gap": "counter:gap-no-counter-fixtures"
+    },
+    {
+      "pack": "format-argument-type",
+      "outcome": "bounded-safety-evidenced",
+      "gap": "realCode:gap-missing-real-inputs"
+    },
+    {
+      "pack": "format-argument-type",
+      "outcome": "bounded-safety-evidenced",
+      "gap": "human:gap-unreviewed-cell"
+    },
+    {
+      "pack": "format-argument-type",
+      "outcome": "violation-supported",
+      "gap": "fixture:unit-only-no-adversarial-audit"
+    },
+    {
+      "pack": "format-argument-type",
+      "outcome": "violation-supported",
+      "gap": "counter:unit-counter-only-no-adversarial-audit"
+    },
+    {
+      "pack": "allocation-arithmetic",
+      "outcome": "violation-supported",
+      "gap": "fixture:unit-only-no-adversarial-audit"
+    },
+    {
+      "pack": "allocation-arithmetic",
+      "outcome": "violation-supported",
+      "gap": "counter:unit-counter-only-no-adversarial-audit"
+    },
+    {
+      "pack": "allocation-arithmetic",
+      "outcome": "violation-supported",
+      "gap": "realCode:gap-missing-real-inputs"
+    },
+    {
+      "pack": "allocation-arithmetic",
+      "outcome": "violation-supported",
+      "gap": "human:gap-unreviewed-cell"
+    },
+    {
+      "pack": "pointer-lifetime",
+      "outcome": "violation-supported",
+      "gap": "fixture:unit-only-no-adversarial-audit"
+    },
+    {
+      "pack": "pointer-lifetime",
+      "outcome": "violation-supported",
+      "gap": "counter:unit-counter-only-no-adversarial-audit"
+    },
+    {
+      "pack": "pointer-lifetime",
+      "outcome": "violation-supported",
+      "gap": "realCode:gap-missing-real-inputs"
+    },
+    {
+      "pack": "pointer-lifetime",
+      "outcome": "violation-supported",
+      "gap": "human:gap-unreviewed-cell"
+    }
+  ]
+}

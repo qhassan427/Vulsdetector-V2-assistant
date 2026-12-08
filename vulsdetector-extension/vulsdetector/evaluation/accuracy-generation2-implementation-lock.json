@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "frozenAt": "2026-07-28T13:27:33.085Z",
+  "baselineLockSha256": "70764297bc651c7b1e3dea57e4a80909980d3294486670d5c5a733c30e23137e",
+  "policy": {
+    "developmentAndValidationOnlyBeforeLock": true,
+    "frozenTestOpened": false,
+    "alertsRemainVisible": true,
+    "candidateTargetMayNotBeForced": true,
+    "evidenceGate": "validation decisive coverage >= 15% and any measured decisive precision >= 90%"
+  },
+  "files": {
+    "src/adjudication.ts": "6888cbad6aff88cfd04a636672171cc769c35047531595fcdfd1f7581ba76b9e",
+    "src/evidenceContract.ts": "6c834d8a53c6fe563d344289b3c2814331f3f82a2ea3aacab4ae1ec061f6ae69",
+    "src/compilerFacts.ts": "18c07de75f16e16e49c6ca4569820a96080be9f9145b970c9a6e59168e4c989e",
+    "src/intervalAnalyzer.ts": "3dec577d3357fd854cd851af450755fb6c623dde3a20f04fc4fb6db326dd78bc",
+    "src/constraintSolver.ts": "77437f763ab404a4cb1ae5fdc0a6453a93fd94e65fffc5742e91270b61982be4",
+    "src/functionSummaries.ts": "122e49cba468aba859de9e7c9962818d53a90c7aa4afbf6d25639a704a117137",
+    "src/sanitizerConfirmation.ts": "40074e4462432115c0c8b0aecd0fd7fa7c123dc33cba0db45507b5054158101e",
+    "src/extension.ts": "15436f7cca4579721ba906c2ce19195193649ca998298ce7ff087ee5e015b31b",
+    "rules/vulsdetector-semgrep-rules-v2.yaml": "3abf78c9f94eeeb921c347cf1d5118317f84cc644be157bc322b7eabcd4cafb9",
+    "scripts/compiler_facts_test.cjs": "cc2233387a1806eb90ce03d667fb432db0bf7c6c16b8aae4f04bc11aff106540",
+    "scripts/constraint_solver_test.cjs": "889e046eaa2ae80a5a73255aed3181b860936d24cea6a8ccd6b9926be5265802",
+    "scripts/function_summaries_test.cjs": "ec291197bf6a9240433fcad8fc064d93531f6c0d3d10257eb9be9a7c875617d0",
+    "scripts/sanitizer_confirmation_test.cjs": "7ff5813614bdf170129ac900e3f5532dc4c69fd8632a224836bc499ff8687cf0",
+    "scripts/evaluate_juliet.cjs": "46dedb32346407ab6a901952cfc6695f8c87e2c57f7cbca5a9c7cf9c69734bca",
+    "scripts/evaluate_external_repositories.cjs": "e57d4b6dd9f6fef60263385dfdbd89b853230f79d7771a4cf45c4b32ae1ba135",
+    "evaluation/accuracy-generation2-baseline-lock.json": "c6752b032e42be506cb49c52b308094eafb5774674dc1bff154b34c9d326a2fb",
+    "evaluation/juliet-accuracy-partitions-v2.json": "d4215cb687d48c073e0629dc91d06c32f0dd1f8e3dc5de3624517725ddfda254",
+    "evaluation/results/juliet-v2-development.json": "04332c754dd19b08269c9b77b0ecd526500d01199fabc55e468c822e6d378177",
+    "evaluation/results/juliet-v2-validation.json": "f258cf318df56bd9385b34aa57976c26e937bcff8c99702d7c3ec60258f74de1"
+  },
+  "metrics": {
+    "development": {
+      "candidateDiscovery": {
+        "tp": 10,
+        "fp": 11,
+        "tn": 78,
+        "fn": 23,
+        "precision": 0.47619047619047616,
+        "recall": 0.30303030303030304,
+        "specificity": 0.8764044943820225,
+        "f1": 0.37037037037037035
+      },
+      "intervalDiscovery": {
+        "tp": 1,
+        "fp": 0,
+        "tn": 89,
+        "fn": 32,
+        "precision": 1,
+        "recall": 0.030303030303030304,
+        "specificity": 1,
+        "f1": 0.05882352941176471
+      },
+      "lifetimeDiscovery": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 89,
+        "fn": 33,
+        "precision": null,
+        "recall": 0,
+        "specificity": 1,
+        "f1": null
+      },
+      "decisiveEvidence": {
+        "evaluatedFindings": 21,
+        "decisiveFindings": 4,
+        "decisiveCoverage": 0.19047619047619047,
+        "violationSupported": 0,
+        "violationSupportedPrecision": null,
+        "safetyEvidenced": 4,
+        "safetyEvidencePrecision": 1,
+        "unresolved": 17,
+        "unavailable": 0
+      }
+    },
+    "validation": {
+      "candidateDiscovery": {
+        "tp": 0,
+        "fp": 8,
+        "tn": 49,
+        "fn": 21,
+        "precision": 0,
+        "recall": 0,
+        "specificity": 0.8596491228070176,
+        "f1": null
+      },
+      "intervalDiscovery": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 57,
+        "fn": 21,
+        "precision": null,
+        "recall": 0,
+        "specificity": 1,
+        "f1": null
+      },
+      "lifetimeDiscovery": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 57,
+        "fn": 21,
+        "precision": null,
+        "recall": 0,
+        "specificity": 1,
+        "f1": null
+      },
+      "decisiveEvidence": {
+        "evaluatedFindings": 8,
+        "decisiveFindings": 8,
+        "decisiveCoverage": 1,
+        "violationSupported": 0,
+        "violationSupportedPrecision": null,
+        "safetyEvidenced": 8,
+        "safetyEvidencePrecision": 1,
+        "unresolved": 0,
+        "unavailable": 0
+      }
+    },
+    "candidateTargets": {
+      "precision": 0.75,
+      "recall": 0.5,
+      "achieved": false,
+      "note": "The target is deliberately not a lock gate. A miss narrows the claim and may not be hidden by suppression, relabeling, or threshold changes."
+    }
+  },
+  "lockSha256": "8118d360e3beb89a801f733f7e47b75e86a440a0cf4654da7c23223d0328a82a"
+}

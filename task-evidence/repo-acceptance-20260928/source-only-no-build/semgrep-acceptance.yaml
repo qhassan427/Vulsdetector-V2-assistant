@@ -1,0 +1,6 @@
+rules:
+  - id: source-only-format-string
+    languages: [c]
+    severity: ERROR
+    message: untrusted format string
+    pattern: printf($FORMAT);

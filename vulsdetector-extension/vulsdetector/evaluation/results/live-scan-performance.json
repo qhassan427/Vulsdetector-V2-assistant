@@ -1,0 +1,54 @@
+{
+  "generatedAt": "2026-07-26T22:48:17.065Z",
+  "platform": "win32-x64",
+  "node": "v24.18.0",
+  "samplesPerTarget": 5,
+  "measurement": "fresh Semgrep process from invocation to parsed JSON output",
+  "results": [
+    {
+      "label": "small",
+      "file": "tests/corpus/format_string.cpp",
+      "bytes": 367,
+      "samples": [
+        2551.4,
+        2471.8,
+        2897,
+        2541,
+        2778.8
+      ],
+      "p50Ms": 2551.4,
+      "p95Ms": 2897,
+      "findings": 2
+    },
+    {
+      "label": "medium",
+      "file": "tests/corpus/path_traversal.cpp",
+      "bytes": 1342,
+      "samples": [
+        2584.8,
+        2827.1,
+        2775,
+        2726.8,
+        2620
+      ],
+      "p50Ms": 2726.8,
+      "p95Ms": 2827.1,
+      "findings": 5
+    },
+    {
+      "label": "largest-corpus-file",
+      "file": "tests/corpus/unsafe_memory_copy.cpp",
+      "bytes": 3469,
+      "samples": [
+        3021,
+        2497,
+        2486.9,
+        2635.3,
+        3081.6
+      ],
+      "p50Ms": 2635.3,
+      "p95Ms": 3081.6,
+      "findings": 33
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+constant folding
+  ok   the four arithmetic operators fold
+  ok   precedence and parentheses are respected
+  ok   literal suffixes and bases fold
+  ok   sizeof(char) is 1 and every other sizeof abstains
+  ok   a cast is skipped, not folded
+  ok   a variable operand abstains by name
+  ok   division by zero abstains rather than throwing
+  ok   intermediate products do not wrap
+  ok   the guaranteed range is what every conforming target represents
+
+allocation arithmetic
+  ok   malloc of a constant product cannot wrap
+  ok   a constant length subtraction cannot wrap
+  ok   calloc folds the product the standard requires it to perform
+  ok   a subtraction that goes negative is not called safe
+  ok   a value above the guaranteed range abstains
+  ok   a variable size abstains by name
+  ok   an abstention names its band
+  ok   a sink with no size computation abstains
+
+contract integration
+  ok   a foldable allocation reaches bounded-safety-evidenced
+  ok   the pack never claims a violation
+  ok   unbalanced structure does not withhold a fold of the reported statement
+  ok   an unlocatable sink does not withhold it either
+  ok   a sink the scanner did not supply is not treated as reported
+  ok   an unfoldable allocation stays unresolved with a named reason
+string literals and the declared data model
+  ok   sizeof a string literal folds without any data model
+  ok   layout-dependent sizeof abstains without a model and folds with one
+  ok   a fold that used the model says so
+  ok   the range check widens only under a declared model
+  ok   a model-dependent refutation records the assumption
+  ok   a fold needing no model carries no model assumption even when one is declared
+  ok   a sizeof operand is classified before it is refused as layout-dependent
+  ok   sizeof of an object folds from a resolved capacity, not from a layout
+  ok   an unresolved object operand abstains without blaming layout
+  ok   an aggregate type operand still abstains on layout
+  ok   a bare identifier the index knows as an object is not a type
+  ok   a declared type width is never shadowed by an object of that name
+
+all allocation arithmetic tests passed

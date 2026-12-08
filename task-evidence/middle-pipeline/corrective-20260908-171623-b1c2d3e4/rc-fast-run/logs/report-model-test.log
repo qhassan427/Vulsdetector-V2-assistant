@@ -1,0 +1,14 @@
+summariseCoverage
+  ok   no unanalyzed files means fully read
+  ok   counts total and partial separately
+
+facetOf
+  ok   a condition trumps any band
+  ok   bands map to facets, unbounded and out-of-scope collapse
+  ok   a missing band lands in nothing-established, never invisible
+
+analyzerPathRole
+  ok   first node is the source, last is the sink, middle nodes are steps
+  ok   a two-node path is source then sink, with no middle step
+
+7 passed

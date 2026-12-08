@@ -1,0 +1,55 @@
+{
+  "status": "complete",
+  "inputs": [
+    "D:\\FYP\\alert_dataset_real_patch_expansion_1000\\auto_labelled.jsonl",
+    "D:\\FYP\\alert_dataset_real_patch_expansion_1000\\needs_review.jsonl"
+  ],
+  "raw_records": 1540,
+  "normalized_unique_records": 1311,
+  "exact_duplicates_removed": 229,
+  "selected_records": 1123,
+  "requested_target": 1200,
+  "labels": {
+    "needs_review": 1107,
+    "true_positive": 16
+  },
+  "engines": {
+    "semgrep": 986,
+    "cppcheck": 137
+  },
+  "cwes": {
+    "CWE-122": 8,
+    "CWE-191": 13,
+    "CWE-571": 1,
+    "CWE-170": 6,
+    "CWE-190": 83,
+    "CWE-120": 64,
+    "CWE-415": 4,
+    "CWE-119": 211,
+    "CWE-416": 95,
+    "CWE-787": 200,
+    "CWE-686": 21,
+    "CWE-398": 58,
+    "CWE-121": 3,
+    "CWE-476": 117,
+    "CWE-457": 4,
+    "CWE-78": 2,
+    "CWE-125": 200,
+    "CWE-401": 3,
+    "CWE-22": 23,
+    "CWE-788": 3,
+    "CWE-682": 3,
+    "CWE-134": 1
+  },
+  "splits": {
+    "test": 169,
+    "train": 785,
+    "dev": 169
+  },
+  "groups": 117,
+  "review_queue": 1107,
+  "records_with_scanner_parse_warning": 286,
+  "leakage_policy": "Juliet comments and identifiers containing good/bad are removed from model_input; provenance is excluded from model input.",
+  "training_ready": false,
+  "next_gate": "Complete intrinsic review, double-review at least 20%, and measure agreement before training."
+}

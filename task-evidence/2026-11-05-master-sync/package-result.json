@@ -1,0 +1,35 @@
+[
+  {
+    "command": [
+      "cmd.exe",
+      "/d",
+      "/c",
+      "npm",
+      "run",
+      "package"
+    ],
+    "exitCode": 0
+  },
+  {
+    "command": [
+      "cmd.exe",
+      "/d",
+      "/c",
+      "npx",
+      "--no-install",
+      "vsce",
+      "package",
+      "--out",
+      "C:\\Users\\sfaiq\\.codex\\visualizations\\2026\\11\\05\\01a1acc2-9362-7b42-a457-17e13a40ee52\\vulsdetector-master.vsix"
+    ],
+    "exitCode": 0
+  },
+  {
+    "command": [
+      "node",
+      "scripts/vsix_smoke_test.cjs",
+      "C:\\Users\\sfaiq\\.codex\\visualizations\\2026\\11\\05\\01a1acc2-9362-7b42-a457-17e13a40ee52\\vulsdetector-master.vsix"
+    ],
+    "exitCode": 0
+  }
+]

@@ -1,0 +1,60 @@
+{
+  "input_records": 73,
+  "eligible_unused_records": 70,
+  "eligible_by_engine": {
+    "cppcheck": 70
+  },
+  "eligible_groups_by_engine": {
+    "semgrep": 0,
+    "cppcheck": 33
+  },
+  "excluded_record_ids_loaded": 166,
+  "excluded_content_fingerprints_loaded": 166,
+  "excluded_repository_groups_loaded": 43,
+  "exclusion_counts": {
+    "held_out_repository_group": 3
+  },
+  "selected": 35,
+  "selected_by_target": {
+    "semgrep_true_positive": 0,
+    "cppcheck_false_positive": 35
+  },
+  "selected_groups": 25,
+  "selected_groups_by_engine": {
+    "semgrep": 0,
+    "cppcheck": 25
+  },
+  "selected_rules": {
+    "cppcheck:uninitvar": 5,
+    "cppcheck:identicalInnerCondition": 1,
+    "cppcheck:nullPointerOutOfMemory": 5,
+    "cppcheck:autoVariables": 1,
+    "cppcheck:resourceLeak": 2,
+    "cppcheck:deallocuse": 2,
+    "cppcheck:ignoredReturnValue": 1,
+    "cppcheck:dangerousTypeCast": 5,
+    "cppcheck:memleak": 1,
+    "cppcheck:uselessAssignmentPtrArg": 1,
+    "cppcheck:invalidPrintfArgType_sint": 3,
+    "cppcheck:nullPointer": 1,
+    "cppcheck:shiftTooManyBitsSigned": 1,
+    "cppcheck:va_list_usedBeforeStarted": 2,
+    "cppcheck:unusedLabelSwitchConfiguration": 1,
+    "cppcheck:nullPointerArithmeticRedundantCheck": 1,
+    "cppcheck:legacyUninitvar": 1,
+    "cppcheck:nullPointerArithmeticOutOfMemory": 1
+  },
+  "selection_score_ranges": {
+    "cppcheck": {
+      "min": 51,
+      "max": 72
+    }
+  },
+  "safeguards": [
+    "held-out evaluation repository groups excluded",
+    "prior record IDs and content fingerprints excluded",
+    "selection scores present only in audit_manifest.jsonl",
+    "blind review fields contain no target or proxy label",
+    "two agreeing semantic reviews required before promotion"
+  ]
+}

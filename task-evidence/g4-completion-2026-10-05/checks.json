@@ -1,0 +1,21 @@
+[
+  {
+    "name": "setup-analysis",
+    "command": "rtk proxy npm run setup-analysis:test",
+    "exitCode": 0,
+    "log": "setup-analysis.log"
+  },
+  {
+    "name": "bundle-smoke",
+    "command": "rtk proxy npm run smoke",
+    "exitCode": 0,
+    "log": "bundle-smoke.log"
+  },
+  {
+    "name": "package-inventory",
+    "command": "rtk proxy npx --no-install vsce ls",
+    "exitCode": 0,
+    "log": "package-inventory.log",
+    "installedGuideIncluded": true
+  }
+]

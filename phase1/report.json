@@ -1,0 +1,85 @@
+{
+  "alerts_all_facts_recovered": 58,
+  "alerts_any_fact_recovered": 91,
+  "alerts_no_fact_recovered": 19,
+  "alerts_processed": 110,
+  "fact_instances_demanded": 174,
+  "fact_instances_recovered": 115,
+  "fact_recovery_rate": 0.6609,
+  "fact_recovery_rate_excluding_unanswerable": 0.6725,
+  "per_category": {
+    "callee_contract_unknown": {
+      "demanded": 50,
+      "rate": 0.88,
+      "recovered": 44
+    },
+    "caller_contract_unknown": {
+      "demanded": 17,
+      "rate": 0.8235,
+      "recovered": 14
+    },
+    "dst_capacity_unknown": {
+      "demanded": 50,
+      "rate": 0.4,
+      "recovered": 20
+    },
+    "macro_or_constant_unknown": {
+      "demanded": 32,
+      "rate": 0.875,
+      "recovered": 28
+    },
+    "platform_model_unknown": {
+      "demanded": 3,
+      "rate": 0.0,
+      "recovered": 0
+    },
+    "reachability_unknown": {
+      "demanded": 3,
+      "rate": 0.6667,
+      "recovered": 2
+    },
+    "src_extent_unknown": {
+      "demanded": 11,
+      "rate": 0.1818,
+      "recovered": 2
+    },
+    "struct_field_invariant_unknown": {
+      "demanded": 1,
+      "rate": 0.0,
+      "recovered": 0
+    },
+    "type_size_or_range_unknown": {
+      "demanded": 7,
+      "rate": 0.7143,
+      "recovered": 5
+    }
+  },
+  "per_engine": {
+    "cppcheck": {
+      "alerts": 24,
+      "all": 22,
+      "all_rate": 0.9167,
+      "any": 24
+    },
+    "semgrep": {
+      "alerts": 86,
+      "all": 36,
+      "all_rate": 0.4186,
+      "any": 67
+    }
+  },
+  "top_failure_reasons": {
+    "callee_contract_unknown: no non-stdlib callee definitions found": 6,
+    "caller_contract_unknown: no call sites in this repository": 3,
+    "dst_capacity_unknown: callers found but none pass a sized buffer": 5,
+    "dst_capacity_unknown: constant 'PATH_MAX' not defined in repository (system header)": 2,
+    "dst_capacity_unknown: declaration not found": 3,
+    "dst_capacity_unknown: flagged line unavailable in source dataset (MegaVul placeholder)": 2,
+    "dst_capacity_unknown: no array size on declaration": 16,
+    "dst_capacity_unknown: no base symbol": 2,
+    "macro_or_constant_unknown: no macro identifiers resolved": 4,
+    "platform_model_unknown: requires build configuration; not answerable by parsing (expected)": 3,
+    "src_extent_unknown: no array size on declaration": 7,
+    "type_size_or_range_unknown: declaration/type not found": 2
+  }
+}

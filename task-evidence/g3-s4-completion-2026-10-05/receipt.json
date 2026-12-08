@@ -1,0 +1,421 @@
+{
+  "task": "G3 + S4 implementation and host integration",
+  "completedAt": "2026-10-05T06:25:42.304Z",
+  "branch": "codex/recall-coverage-sol",
+  "implementationCommit": "b07be33ccf8f95fd15fc3d000fe2150ced4ddd9c",
+  "base": "6219ef09c4867fde75445b339f3bb472d6c61a9f",
+  "completedStages": [
+    "G3",
+    "S4"
+  ],
+  "checks": [
+    {
+      "name": "compile-tests",
+      "command": "rtk proxy npm run compile-tests",
+      "exitCode": 0,
+      "log": "logs/post-review-compile-tests.log"
+    },
+    {
+      "name": "compile",
+      "command": "rtk proxy npm run compile",
+      "exitCode": 0,
+      "log": "logs/post-review-compile.log"
+    },
+    {
+      "name": "recovery_mapping",
+      "command": "rtk proxy node scripts/recovery_mapping_test.cjs",
+      "exitCode": 0,
+      "log": "logs/post-review-recovery_mapping.log"
+    },
+    {
+      "name": "recovery_coordinator",
+      "command": "rtk proxy node scripts/recovery_coordinator_test.cjs",
+      "exitCode": 0,
+      "log": "logs/post-review-recovery_coordinator.log"
+    },
+    {
+      "name": "recovery_process_budget",
+      "command": "rtk proxy node scripts/recovery_process_budget_test.cjs",
+      "exitCode": 0,
+      "log": "logs/post-review-recovery_process_budget.log"
+    },
+    {
+      "name": "cxx_keyword_rename",
+      "command": "rtk proxy node scripts/cxx_keyword_rename_test.cjs",
+      "exitCode": 0,
+      "log": "logs/cxx_keyword_rename.log"
+    },
+    {
+      "name": "preprocess_slice",
+      "command": "rtk proxy node scripts/preprocess_slice_test.cjs",
+      "exitCode": 0,
+      "log": "logs/preprocess_slice.log"
+    },
+    {
+      "name": "parse_error_surfacing",
+      "command": "rtk proxy node scripts/parse_error_surfacing_test.cjs",
+      "exitCode": 0,
+      "log": "logs/parse_error_surfacing.log"
+    },
+    {
+      "name": "coverage_export",
+      "command": "rtk proxy node scripts/coverage_export_test.cjs",
+      "exitCode": 0,
+      "log": "logs/post-review-coverage_export.log"
+    },
+    {
+      "name": "finding_export",
+      "command": "rtk proxy node scripts/finding_export_test.cjs",
+      "exitCode": 0,
+      "log": "logs/finding_export.log"
+    },
+    {
+      "name": "coverage_presentation",
+      "command": "rtk proxy node scripts/coverage_presentation_test.cjs",
+      "exitCode": 0,
+      "log": "logs/coverage_presentation.log"
+    },
+    {
+      "name": "g3_s4_host",
+      "command": "rtk proxy node scripts/g3_s4_host_test.cjs",
+      "exitCode": 0,
+      "log": "logs/post-review-g3_s4_host.log"
+    },
+    {
+      "name": "threat_coverage_host",
+      "command": "rtk proxy node scripts/threat_coverage_host_test.cjs",
+      "exitCode": 0,
+      "log": "logs/post-review-threat_coverage_host.log"
+    },
+    {
+      "name": "scan_outcome",
+      "command": "rtk proxy node scripts/scan_outcome_test.cjs",
+      "exitCode": 0,
+      "log": "logs/post-review-scan_outcome.log"
+    },
+    {
+      "name": "source_discovery",
+      "command": "rtk proxy node scripts/source_discovery_test.cjs",
+      "exitCode": 0,
+      "log": "logs/source_discovery.log"
+    },
+    {
+      "name": "semgrep_outcome",
+      "command": "rtk proxy node scripts/semgrep_outcome_test.cjs",
+      "exitCode": 0,
+      "log": "logs/semgrep_outcome.log"
+    },
+    {
+      "name": "campaign_report",
+      "command": "rtk proxy node scripts/campaign_report_test.cjs",
+      "exitCode": 0,
+      "log": "logs/post-review-campaign_report.log"
+    },
+    {
+      "name": "campaign_host",
+      "command": "rtk proxy node scripts/campaign_host_test.cjs",
+      "exitCode": 0,
+      "log": "logs/post-review-campaign_host.log"
+    },
+    {
+      "name": "build_configuration",
+      "command": "rtk proxy node scripts/build_configuration_test.cjs",
+      "exitCode": 0,
+      "log": "logs/build_configuration.log"
+    },
+    {
+      "name": "analysis_settings",
+      "command": "rtk proxy node scripts/analysis_settings_test.cjs",
+      "exitCode": 0,
+      "log": "logs/analysis_settings.log"
+    },
+    {
+      "name": "setup_analysis_guidance",
+      "command": "rtk proxy node scripts/setup_analysis_guidance_test.cjs",
+      "exitCode": 0,
+      "log": "logs/setup_analysis_guidance.log"
+    },
+    {
+      "name": "setup_analysis_guidance_regression",
+      "command": "rtk proxy node scripts/setup_analysis_guidance_regression_test.cjs",
+      "exitCode": 0,
+      "log": "logs/setup_analysis_guidance_regression.log"
+    },
+    {
+      "name": "analysis_setup_host",
+      "command": "rtk proxy node scripts/analysis_setup_host_test.cjs",
+      "exitCode": 0,
+      "log": "logs/analysis_setup_host.log"
+    },
+    {
+      "name": "finding_identity",
+      "command": "rtk proxy node scripts/finding_identity_test.cjs",
+      "exitCode": 0,
+      "log": "logs/post-review-finding_identity.log"
+    },
+    {
+      "name": "report_view_model",
+      "command": "rtk proxy node scripts/report_view_model_test.cjs",
+      "exitCode": 0,
+      "log": "logs/post-review-report_view_model.log"
+    },
+    {
+      "name": "live_scan",
+      "command": "rtk proxy node scripts/live_scan_test.cjs",
+      "exitCode": 0,
+      "log": "logs/live_scan.log"
+    },
+    {
+      "name": "persistent_scan_manager",
+      "command": "rtk proxy node scripts/persistent_scan_manager_test.cjs",
+      "exitCode": 0,
+      "log": "logs/persistent_scan_manager.log"
+    },
+    {
+      "name": "semgrep_process_cleanup",
+      "command": "rtk proxy node scripts/semgrep_process_cleanup_test.cjs",
+      "exitCode": 0,
+      "log": "logs/semgrep_process_cleanup.log"
+    },
+    {
+      "name": "repair_certification",
+      "command": "rtk proxy node scripts/repair_certification_test.cjs",
+      "exitCode": 0,
+      "log": "logs/repair_certification.log"
+    },
+    {
+      "name": "codeql_repair",
+      "command": "rtk proxy node scripts/codeql_repair_test.cjs",
+      "exitCode": 0,
+      "log": "logs/codeql_repair.log"
+    },
+    {
+      "name": "codeql_repair_host",
+      "command": "rtk proxy node scripts/codeql_repair_host_test.cjs",
+      "exitCode": 0,
+      "log": "logs/codeql_repair_host.log"
+    },
+    {
+      "name": "bundle-smoke",
+      "command": "rtk proxy node scripts/smoke_test.cjs",
+      "exitCode": 0,
+      "log": "logs/post-review-bundle-smoke.log"
+    },
+    {
+      "name": "package-inventory",
+      "command": "rtk proxy npx --no-install vsce ls",
+      "exitCode": 0,
+      "log": "logs/post-review-package-inventory.log"
+    }
+  ],
+  "vscode": {
+    "command": "rtk proxy npx --no-install vscode-test",
+    "exitCode": 0,
+    "log": "logs/vscode-host.log"
+  },
+  "realCompilerPasses": [
+    {
+      "compiler": "gcc",
+      "version": "gcc.exe (Rev5, Built by MSYS2 project) 16.1.0",
+      "semgrepVersion": "1.168.0",
+      "status": "passed"
+    },
+    {
+      "compiler": "clang",
+      "version": "clang version 22.1.8 (https://github.com/msys2/MINGW-packages 6e4e79c2f86eeb534e324e583f2057dc9fd5ecab)",
+      "semgrepVersion": "1.168.0",
+      "status": "passed"
+    }
+  ],
+  "original": {
+    "checked": 64,
+    "changed": []
+  },
+  "candidateHead": "2864d21fe63af179e198d23356038c9493cdbd57",
+  "candidateCheckoutClean": true,
+  "priorReviewSha256": "6b0bd96fdc3c2fd21a3fce691ed8d18ca48f7c8ad7d6a48810acc1e93b28737c",
+  "preservedPlans": [
+    {
+      "file": "docs/superpowers/plans/2026-10-04-vulsdetector-recall-coverage-master.md",
+      "normalizedSha256": "fa5e60a00d96479af7a5922ea6712f037fd209ec9e5fbad7536974bf1128f95e"
+    },
+    {
+      "file": "docs/superpowers/plans/2026-10-04-vulsdetector-recall-coverage-sol.md",
+      "normalizedSha256": "c600ec77a499d0a355f827d06eee0ca9777720203805a958d8a5be82d22569a0"
+    },
+    {
+      "file": "docs/superpowers/plans/2026-10-04-vulsdetector-recall-coverage-gemini.md",
+      "normalizedSha256": "1f7eeeb8f882cb66771bd4cbcf155cb7efc8048e5329fb9172b0acbbc376650e"
+    }
+  ],
+  "s3Contract": {
+    "historicalReceiptPreserved": true,
+    "hashes": [
+      {
+        "file": "src/buildConfiguration.ts",
+        "sha256": "69015101392545f4b0eecf2742c8b95fe160fa3e349e424cbcd76fbd2f841ccb",
+        "actualSha256": "69015101392545f4b0eecf2742c8b95fe160fa3e349e424cbcd76fbd2f841ccb"
+      },
+      {
+        "file": "src/scanOutcome.ts",
+        "sha256": "0e0ae7ae6f20228a3027d3d3207e003eec6968d2236fc7c355f0294f88955bcc",
+        "actualSha256": "0e0ae7ae6f20228a3027d3d3207e003eec6968d2236fc7c355f0294f88955bcc"
+      },
+      {
+        "file": "src/sourceDiscovery.ts",
+        "sha256": "a8df2c3af50e8ab45bf1382e6797ddccca5d328d016206e3d848cf11dd669db3",
+        "actualSha256": "a8df2c3af50e8ab45bf1382e6797ddccca5d328d016206e3d848cf11dd669db3"
+      },
+      {
+        "file": "src/compilerFacts.ts",
+        "sha256": "92bc2e551619af0bee530224f81bd121b1523834c7fc47cb0bbab56f1aca614a",
+        "actualSha256": "92bc2e551619af0bee530224f81bd121b1523834c7fc47cb0bbab56f1aca614a"
+      },
+      {
+        "file": "src/parseRecovery.ts",
+        "sha256": "f6076fdbcaceb411fff5b12cd1761a34533efac5717c0e0479c6e88c5fb9c621",
+        "actualSha256": "741128ba6eea61a6e01789623f64a175276760126d23759117eaed890cd11ab3"
+      },
+      {
+        "file": "scripts/fixtures/build-config/setup_profiles.cjs",
+        "sha256": "30b8b7937fa57a29da9f452a7d9f22314eec069be54c80883803010e3534d7bd",
+        "actualSha256": "30b8b7937fa57a29da9f452a7d9f22314eec069be54c80883803010e3534d7bd"
+      }
+    ],
+    "unchangedIssueCodes": 27
+  },
+  "sourceManifest": [
+    {
+      "file": "vulsdetector-extension/vulsdetector/package.json",
+      "normalizedSha256": "915f76628f619bdca1f23416e32940e3dc85b591480e0ca9f4e4e1dcb8ffdafc"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/scripts/campaign_report_test.cjs",
+      "normalizedSha256": "eaf787a442d1e4c802f409303ed46cfaf58e77a9876420d944b6c8ab1a999a82"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/scripts/coverage_export_test.cjs",
+      "normalizedSha256": "e07bc164a5d4d500d8ac2d3f952c13c51db00a8487f98856ff6aae41fe4f2d03"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/scripts/cxx_keyword_rename_test.cjs",
+      "normalizedSha256": "0bdd122a482e24941358dca462212ee750643b614a22627727929ac654ea8e4f"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/scripts/fixtures/parse-recovery/conditional.c",
+      "normalizedSha256": "df7bb488b7f57aab0fa747851715d3b7ebbc65842354410e7c87457f1e932c9a"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/scripts/fixtures/parse-recovery/development.c",
+      "normalizedSha256": "3126674a23a27563d4333d9f3dbabdf285790845b0d4a519020ff899d85b1bb4"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/scripts/g3_s4_host_test.cjs",
+      "normalizedSha256": "83dd53826b733ed9672b7e3b3dc00fa4f19518221a423d615363ef4cb2114914"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/scripts/parse_error_surfacing_test.cjs",
+      "normalizedSha256": "56141c1a9c2890a4f90207ad95676699ad6fa0647ae830a6c68053521533ba9a"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/scripts/preprocess_slice_test.cjs",
+      "normalizedSha256": "92309d36380308761fcb69962016cf9296485815c06624e88bbe40a9e3b74f75"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/scripts/recovery_coordinator_test.cjs",
+      "normalizedSha256": "2671110909e207ec8fb6457d7b10a0442186feab76f335ebe6476019cf876cc4"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/scripts/recovery_mapping_test.cjs",
+      "normalizedSha256": "1d4d354791cb85f63ad7136a2555e653fb2b823099fd93c7e36fa5b725862ba1"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/scripts/recovery_process_budget_test.cjs",
+      "normalizedSha256": "11e916e2106ef72098f67e0ce52d3f3dcf75759c99d5bf300848ba97d7c535ba"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/scripts/recovery_semgrep_smoke.cjs",
+      "normalizedSha256": "d603a3a809e810ac40fea17581a0179f78f8ae755459e1e7340e4bf7542abb28"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/scripts/threat_coverage_host_test.cjs",
+      "normalizedSha256": "2dedafb0966a8346904eede59339966669252bcf59a77d670a412a50406aee0d"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/src/coverageExport.ts",
+      "normalizedSha256": "e4d9176cfd0ec632ee8fa5c9aff9e53c7e097cbc9aeaa1461da3d564ab9eff70"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/src/explanationText.ts",
+      "normalizedSha256": "b358761259ce0354f92386180898d4ca3eacb7b9385959073afa20088a45eb0d"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/src/extension.ts",
+      "normalizedSha256": "d8fc9f7c9ddb130b03451cdb055205522d0ba1a1e6b6c3f49344586f0177d6ca"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/src/findingExport.ts",
+      "normalizedSha256": "24339f9594189d11a0d3b47af71ae7c0be2e5ecf40097c6bfaec770adc2de35a"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/src/findingIdentity.ts",
+      "normalizedSha256": "eb18a87e23a6388e97b95a4d7b2253717da4b98b03ff4b7c52d15fdef24b8fd1"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/src/findingTypes.ts",
+      "normalizedSha256": "02742758dc4cb7acf44f57ff6cb63cdcae2b99c114bd103b9082c5dba16b9cf4"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/src/parseRecovery.ts",
+      "normalizedSha256": "741128ba6eea61a6e01789623f64a175276760126d23759117eaed890cd11ab3"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/src/recoveryCoordinator.ts",
+      "normalizedSha256": "e8d00c1e9a5d6d50c97ba9b29d902b9e7040adb68f518031529fbf20b5b88eb6"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/src/scanCampaign.ts",
+      "normalizedSha256": "320881b5cd24e219ffb091cdfbc891d690edd4bdf30b313af7a1d0a0fd059748"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/src/semgrepOutcome.ts",
+      "normalizedSha256": "176525f3e3e61ad185cb7e3bf6e68edbc9ebcc9b8575987f0ad2af105c7ad802"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/src/semgrepProcess.ts",
+      "normalizedSha256": "b53d9257dcad5bdd0e1b5200431432fec266e6fdfa6024df92214da60f861de4"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/src/semgrepRuleFiles.ts",
+      "normalizedSha256": "af6c97f3cd7e0b1a9517389a79c0bc36a723da9db472c2dfbe4fc6410bca0c44"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/src/test/persistentLiveSave.test.ts",
+      "normalizedSha256": "a11d9c0ce56e6c5a6f973c9a05ce883258bc90056fea2e906e74d4cd63b86388"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/src/test/reportScan.test.ts",
+      "normalizedSha256": "31ac716c856e4668aedd7d7f81f193826be44122dc3eb779a9e94d07d37ae3d0"
+    }
+  ],
+  "review": {
+    "reviewer": "g3_s4_final_review (Sol 6.1/high, read-only)",
+    "issuesFixed": [
+      "physical-line-splice identifier collision",
+      "late synchronous result completeness",
+      "expanded provider context"
+    ],
+    "reReviewed": false
+  },
+  "limits": [
+    "Development positive controls only; no measured recall improvement",
+    "G5 Luna screen acceptance remains pending",
+    "S5 dependency/snapshot/cache/repair freshness remains pending",
+    "Transitive dependency closure remains partial/unknown",
+    "Cooperative CPU deadline checks, no forced preemption of individual synchronous filesystem/regex operations",
+    "No merge into original checkout, installation, push or external publication"
+  ],
+  "completionNote": "D:/FYP/docs/2026-10-05-g3-s4-completion.md",
+  "completionCommit": "fc89dc05294311fb8e85555547ec63fe56e59e1c",
+  "solCheckoutClean": true
+}

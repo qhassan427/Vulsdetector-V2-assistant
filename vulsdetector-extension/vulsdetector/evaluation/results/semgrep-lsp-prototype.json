@@ -1,0 +1,66 @@
+{
+  "generatedAt": "2026-07-22T16:52:15.222Z",
+  "semgrepInterface": "lsp",
+  "initializeMs": 1805.4,
+  "readyMs": 1887.7,
+  "opened": {
+    "latencyMs": 207.4,
+    "diagnostics": 1,
+    "sample": {
+      "code": "cwe-134-printf-non-literal-format",
+      "message": "CWE-134: Non-literal format string in printf-family function --- use printf(\"%s\", input) for arbitrary strings.\n",
+      "range": {
+        "end": {
+          "character": 45,
+          "line": 1
+        },
+        "start": {
+          "character": 32,
+          "line": 1
+        }
+      },
+      "severity": 1,
+      "source": "Semgrep"
+    }
+  },
+  "safeChange": {
+    "latencyMs": 491.2,
+    "diagnostics": 0,
+    "sample": null
+  },
+  "vulnerableChange": {
+    "latencyMs": 442.9,
+    "diagnostics": 1,
+    "sample": {
+      "code": "cwe-134-printf-non-literal-format",
+      "message": "CWE-134: Non-literal format string in printf-family function --- use printf(\"%s\", input) for arbitrary strings.\n",
+      "range": {
+        "end": {
+          "character": 45,
+          "line": 1
+        },
+        "start": {
+          "character": 32,
+          "line": 1
+        }
+      },
+      "severity": 1,
+      "source": "Semgrep"
+    }
+  },
+  "cleanShutdown": true,
+  "observedDiagnostics": [
+    {
+      "uri": "file:///d%3A/FYP/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/lsp-prototype/live.cpp",
+      "count": 1
+    },
+    {
+      "uri": "file:///d%3A/FYP/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/lsp-prototype/live.cpp",
+      "count": 0
+    },
+    {
+      "uri": "file:///d%3A/FYP/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/lsp-prototype/live.cpp",
+      "count": 1
+    }
+  ]
+}

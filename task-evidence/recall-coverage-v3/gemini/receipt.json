@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "tasks": ["G2", "G4"],
+  "model": "Gemini 3.8 Flash (High)",
+  "base": {
+    "repository": "D:/FYP",
+    "frozenCommit": "998163d13544c75c08f63058536062aacb6f2b23",
+    "branch": "gemini/recall-coverage-g2-g4",
+    "contractHashesVerified": [
+      {
+        "file": "src/buildConfiguration.ts",
+        "sha256": "69015101392545f4b0eecf2742c8b95fe160fa3e349e424cbcd76fbd2f841ccb",
+        "status": "verified"
+      },
+      {
+        "file": "src/scanOutcome.ts",
+        "sha256": "0e0ae7ae6f20228a3027d3d3207e003eec6968d2236fc7c355f0294f88955bcc",
+        "status": "verified"
+      },
+      {
+        "file": "src/sourceDiscovery.ts",
+        "sha256": "a8df2c3af50e8ab45bf1382e6797ddccca5d328d016206e3d848cf11dd669db3",
+        "status": "verified"
+      },
+      {
+        "file": "src/compilerFacts.ts",
+        "sha256": "92bc2e551619af0bee530224f81bd121b1523834c7fc47cb0bbab56f1aca614a",
+        "status": "verified"
+      },
+      {
+        "file": "src/parseRecovery.ts",
+        "sha256": "f6076fdbcaceb411fff5b12cd1761a34533efac5717c0e0479c6e88c5fb9c621",
+        "status": "verified"
+      },
+      {
+        "file": "scripts/fixtures/build-config/setup_profiles.cjs",
+        "sha256": "30b8b7937fa57a29da9f452a7d9f22314eec069be54c80883803010e3534d7bd",
+        "status": "verified"
+      }
+    ]
+  },
+  "commits": {
+    "G2": {
+      "commit": "51ce4d7d2ebf9fa9ec12a7ecf9ef5ee2bab1a7bf",
+      "message": "feat: implement G2 pure analysis settings adapter and manifest configuration",
+      "files": [
+        "vulsdetector-extension/vulsdetector/package.json",
+        "vulsdetector-extension/vulsdetector/src/analysisSettings.ts",
+        "vulsdetector-extension/vulsdetector/scripts/analysis_settings_test.cjs"
+      ]
+    },
+    "G4": {
+      "commit": "7ec6f3bb016279b4f300fa6cb25408514d1f05a6",
+      "message": "feat: implement G4 setup analysis guidance adapter and documentation",
+      "files": [
+        "vulsdetector-extension/vulsdetector/src/setupAnalysisGuidance.ts",
+        "vulsdetector-extension/vulsdetector/scripts/setup_analysis_guidance_test.cjs",
+        "vulsdetector-extension/vulsdetector/docs/BUILD_AWARE_ANALYSIS.md",
+        "vulsdetector-extension/vulsdetector/README.md"
+      ]
+    }
+  },
+  "validation": [
+    {
+      "command": "rtk npm run compile-tests",
+      "exitCode": 0,
+      "summary": "TypeScript compilation clean with abstention guard ok"
+    },
+    {
+      "command": "rtk proxy node scripts/analysis_settings_test.cjs",
+      "exitCode": 0,
+      "summary": "8/8 test suites pass (defaults, valid overrides, empty arrays, boundary clamping, malformed types, timeout inconsistency clamping, independent roots, package.json manifest parity)"
+    },
+    {
+      "command": "rtk proxy node scripts/setup_analysis_guidance_test.cjs",
+      "exitCode": 0,
+      "summary": "6/6 test suites pass (27 frozen build issue codes, 3 settings issue codes, unknown future code fallback, input immutability with frozen objects, deduplication of duplicates, empty inputs)"
+    },
+    {
+      "command": "rtk proxy node scripts/coverage_presentation_test.cjs",
+      "exitCode": 0,
+      "summary": "12/12 presentation tests pass"
+    },
+    {
+      "command": "rtk proxy node scripts/report_overview_test.cjs",
+      "exitCode": 0,
+      "summary": "17/17 overview tests pass"
+    },
+    {
+      "command": "rtk proxy node scripts/report_finding_card_test.cjs",
+      "exitCode": 0,
+      "summary": "45/45 finding card tests pass"
+    },
+    {
+      "command": "rtk proxy node scripts/report_view_model_test.cjs",
+      "exitCode": 0,
+      "summary": "27/27 view model tests pass"
+    }
+  ],
+  "wiringRequests": {
+    "G2": "In host discovery/recovery orchestrator (e.g. src/extension.ts or scan controller), call readAnalysisSettings(vscode.workspace.getConfiguration('vulsdetector', resourceUri)) to obtain validated resource-scoped analysis settings (include/exclude patterns, admission limits, compilation database paths, configuration IDs, and parse recovery budgets).",
+    "G4": "In checkSetup command handler (src/extension.ts), call buildAnalysisSetupGuidance(resolvedProfiles, detectedIssues) to surface build-aware configuration guidance, limitations, and actionable remedies to the user alongside existing tool preflight checks."
+  },
+  "limitations": [
+    "Settings and setup guidance remain pending host integration by Sol in src/extension.ts.",
+    "Adapter unit tests verify pure data transformations; they do not verify live VS Code Settings UI or runtime command execution.",
+    "Build profiles and setup guidance do not guarantee improved scanner accuracy or full project coverage.",
+    "MSVC cl.exe execution is unverified on this machine.",
+    "Core invocations support preprocessing/syntax for GNU and Microsoft drivers, JSON AST only for Clang/clang-cl.",
+    "G3 (export) and G5 (acceptance) are deferred pending host integration."
+  ]
+}

@@ -1,0 +1,31 @@
+layer 1
+  ok   an undecided row shows its plain-language reason, not blank
+  ok   every unresolved row exposes its numeric risk without needs-review wording
+  ok   escapes a hostile undecided reason
+  ok   shows plain label, not the internal outcome string
+  ok   shows location and headline
+  ok   escapes a hostile headline
+layers 2 and 3
+  ok   layer 3 preserves the internal outcome verbatim
+  ok   layer 2 links evidence to its source line
+  ok   both layers are present so detail is at most two clicks away
+analyzer path
+  ok   renders the path as an ordered source-to-sink list with locations
+  ok   escapes a hostile node message and a hostile node path
+  ok   no analyzer-path section when the detail has none
+actions and explanations
+  ok   card layer 2/3 renders Explain & fix button by default
+  ok   card layer 2/3 renders explanation summary and error when explainer fails
+  ok   card layer 2/3 renders disabled apply button and reason when fix is unverified
+  ok   card layer 2/3 renders enabled apply and preview buttons with cert digest when verified
+  ok   card layer 2/3 renders Explain & fix button when explanation has prompt text but no remediation
+  ok   card layer 2/3 renders disabled Generating... button while explanation is in progress
+  ok   card-where renders as clickable preview target with file and line
+  ok   card layer 2/3 renders Open in editor button when no remediation exists
+  ok   card layer 2/3 renders condition question, verdict, and observed context
+  ok   card layer 2/3 renders deep CodeQL button when eligible
+  ok   card layer 2/3 renders deep CodeQL disabled button when running
+  ok   card layer 2/3 renders deep CodeQL disabled when not eligible
+  ok   renders path-loc as clickable preview target with file and line
+
+25 passed

@@ -1,0 +1,63 @@
+CMake Error at D:/FYP/task-evidence/recall-coverage-v3/priority-build-2026-10-06/tools/cmake-3.31.6-portable/cmake-3.31.6-windows-x86_64/share/cmake-3.31/Modules/CMakeTestCCompiler.cmake:67 (message):
+  The C compiler
+
+    "C:/msys64/ucrt64/bin/clang.exe"
+
+  is not able to compile a simple test program.
+
+  It fails with the following output:
+
+    Change Dir: 'D:/FYP/task-evidence/recall-coverage-v3/priority-build-2026-10-06/builds/6ca912cf16345af74cb97506a8ceadfa54e428f4/CMakeFiles/CMakeScratch/TryCompile-cy30pd'
+    
+    Run Build Command(s): D:/FYP/task-evidence/recall-coverage-v3/priority-build-2026-10-06/tools/cmake-3.31.6-portable/cmake-3.31.6-windows-x86_64/bin/cmake.exe -E env VERBOSE=1 C:/msys64/ucrt64/bin/mingw32-make.exe -f Makefile cmTC_b4702/fast
+    C:/msys64/ucrt64/bin/mingw32-make.exe  -f CMakeFiles\cmTC_b4702.dir\build.make CMakeFiles/cmTC_b4702.dir/build
+    mingw32-make[1]: Entering directory 'D:/FYP/task-evidence/recall-coverage-v3/priority-build-2026-10-06/builds/6ca912cf16345af74cb97506a8ceadfa54e428f4/CMakeFiles/CMakeScratch/TryCompile-cy30pd'
+    Building C object CMakeFiles/cmTC_b4702.dir/testCCompiler.c.obj
+    C:\msys64\ucrt64\bin\clang.exe   -m32  -MD -MT CMakeFiles/cmTC_b4702.dir/testCCompiler.c.obj -MF CMakeFiles\cmTC_b4702.dir\testCCompiler.c.obj.d -o CMakeFiles\cmTC_b4702.dir\testCCompiler.c.obj -c D:\FYP\task-evidence\recall-coverage-v3\priority-build-2026-10-06\builds\6ca912cf16345af74cb97506a8ceadfa54e428f4\CMakeFiles\CMakeScratch\TryCompile-cy30pd\testCCompiler.c
+    Linking C executable cmTC_b4702.exe
+    D:\FYP\task-evidence\recall-coverage-v3\priority-build-2026-10-06\tools\cmake-3.31.6-portable\cmake-3.31.6-windows-x86_64\bin\cmake.exe -E cmake_link_script CMakeFiles\cmTC_b4702.dir\link.txt --verbose=1
+    D:\FYP\task-evidence\recall-coverage-v3\priority-build-2026-10-06\tools\cmake-3.31.6-portable\cmake-3.31.6-windows-x86_64\bin\cmake.exe -E rm -f CMakeFiles\cmTC_b4702.dir/objects.a
+    C:\msys64\ucrt64\bin\ar.exe qc CMakeFiles\cmTC_b4702.dir/objects.a @CMakeFiles\cmTC_b4702.dir\objects1.rsp
+    C:\msys64\ucrt64\bin\clang.exe -m32  -Wl,--whole-archive CMakeFiles\cmTC_b4702.dir/objects.a -Wl,--no-whole-archive -o cmTC_b4702.exe -Wl,--out-implib,libcmTC_b4702.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles\cmTC_b4702.dir\linkLibs.rsp
+    C:/msys64/ucrt64/bin/ld: cannot find -lkernel32: No such file or directory
+    C:/msys64/ucrt64/bin/ld: cannot find -luser32: No such file or directory
+    C:/msys64/ucrt64/bin/ld: cannot find -lgdi32: No such file or directory
+    C:/msys64/ucrt64/bin/ld: cannot find -lwinspool: No such file or directory
+    C:/msys64/ucrt64/bin/ld: cannot find -lshell32: No such file or directory
+    C:/msys64/ucrt64/bin/ld: cannot find -lole32: No such file or directory
+    C:/msys64/ucrt64/bin/ld: cannot find -loleaut32: No such file or directory
+    C:/msys64/ucrt64/bin/ld: cannot find -luuid: No such file or directory
+    C:/msys64/ucrt64/bin/ld: cannot find -lcomdlg32: No such file or directory
+    C:/msys64/ucrt64/bin/ld: cannot find -ladvapi32: No such file or directory
+    C:/msys64/ucrt64/bin/ld: cannot find -lmingw32: No such file or directory
+    C:/msys64/ucrt64/bin/ld: cannot find -lgcc: No such file or directory
+    C:/msys64/ucrt64/bin/ld: cannot find -lgcc_eh: No such file or directory
+    C:/msys64/ucrt64/bin/ld: cannot find -lmoldname: No such file or directory
+    C:/msys64/ucrt64/bin/ld: cannot find -lmingwex: No such file or directory
+    C:/msys64/ucrt64/bin/ld: cannot find -lmsvcrt: No such file or directory
+    C:/msys64/ucrt64/bin/ld: cannot find -lpthread: No such file or directory
+    C:/msys64/ucrt64/bin/ld: cannot find -ladvapi32: No such file or directory
+    C:/msys64/ucrt64/bin/ld: cannot find -lshell32: No such file or directory
+    C:/msys64/ucrt64/bin/ld: cannot find -luser32: No such file or directory
+    C:/msys64/ucrt64/bin/ld: cannot find -lkernel32: No such file or directory
+    C:/msys64/ucrt64/bin/ld: cannot find -lmingw32: No such file or directory
+    C:/msys64/ucrt64/bin/ld: cannot find -lgcc: No such file or directory
+    C:/msys64/ucrt64/bin/ld: cannot find -lgcc_eh: No such file or directory
+    C:/msys64/ucrt64/bin/ld: cannot find -lmoldname: No such file or directory
+    C:/msys64/ucrt64/bin/ld: cannot find -lmingwex: No such file or directory
+    C:/msys64/ucrt64/bin/ld: cannot find -lmsvcrt: No such file or directory
+    C:/msys64/ucrt64/bin/ld: cannot find -lkernel32: No such file or directory
+    clang: error: linker command failed with exit code 1 (use -v to see invocation)
+    mingw32-make[1]: *** [CMakeFiles\cmTC_b4702.dir\build.make:104: cmTC_b4702.exe] Error 1
+    mingw32-make[1]: Leaving directory 'D:/FYP/task-evidence/recall-coverage-v3/priority-build-2026-10-06/builds/6ca912cf16345af74cb97506a8ceadfa54e428f4/CMakeFiles/CMakeScratch/TryCompile-cy30pd'
+    mingw32-make: *** [Makefile:133: cmTC_b4702/fast] Error 2
+    
+    
+
+  
+
+  CMake will not be able to correctly generate this project.
+Call Stack (most recent call first):
+  CMakeLists.txt:18 (project)
+
+

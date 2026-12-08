@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-06",
+  "verdict": "fail",
+  "nativeUI": true,
+  "controller": "Sol inline via @oai/sky",
+  "productRevision": "7c2ad142a83bcb92fad7ba42b2870be2baecdfcf",
+  "vsixSha256": "8cd88a268784f029cc61fe8b1febb22b23ffaa7431ee3bfdd462b2800a013349",
+  "report": "D:/FYP/docs/2026-10-06-ui-acceptance-sol.md",
+  "observations": 81,
+  "exportSummary": "export-summary.json",
+  "verifiedFindingCounts": {
+    "safe": 0,
+    "lifetimeLegacy": 2,
+    "lifetimeNew": 2,
+    "manyNew": 200,
+    "missingHeaderNew": 1,
+    "failedScannerNew": 0
+  },
+  "blockers": [
+    "legacy-engine-coverage-unrecorded",
+    "unknown-masks-known-failure",
+    "legacy-path-CodeQL-misattribution",
+    "new-overview-omits-structural",
+    "repeated-scans-grow-editor-groups",
+    "generic-missing-header-diagnostic"
+  ],
+  "minor": [
+    "duplicated-report-title"
+  ],
+  "notVerified": [
+    "native-cancellation",
+    "edit-save-race",
+    "multi-root",
+    "2001-source-admission",
+    "malformed-output",
+    "timeout",
+    "every-large-list-row",
+    "legacy-large-list",
+    "light-theme",
+    "full-repair-verification"
+  ],
+  "productModified": false,
+  "originalProtectedFiles": {
+    "checked": 64,
+    "changed": []
+  },
+  "scannerSettingRestored": true
+}

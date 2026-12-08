@@ -1,0 +1,23 @@
+{
+  "verdict": "viable for a manual label-quality pilot",
+  "checks": {
+    "has_positive_volume": true,
+    "has_multiple_positive_families": true,
+    "has_false_candidate_seed": true,
+    "cppcheck_runs_are_reliable": true
+  },
+  "counts": {
+    "target_positive": 32,
+    "false_positive_candidate": 9,
+    "unlabeled": 290,
+    "positive_cwe_families": 6,
+    "review_queue": 81
+  },
+  "recommendations": [
+    "Cppcheck contributes 14 target locations missed by Semgrep in this pilot; retain it in the quick analyzer layer.",
+    "Audit the generated review queue with full source context before treating any false-positive candidate as a negative label.",
+    "Use target matches as benchmark positives, while keeping intrinsic validity as a separate field.",
+    "Measure review agreement and alerts-per-hour before scaling beyond this pilot.",
+    "Do not train a new model until the audited labels beat the deterministic baseline data quality gate."
+  ]
+}

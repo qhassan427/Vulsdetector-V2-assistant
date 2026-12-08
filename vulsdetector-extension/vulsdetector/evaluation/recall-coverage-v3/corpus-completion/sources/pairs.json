@@ -1,0 +1,1154 @@
+{
+  "schemaVersion": 1,
+  "pairs": [
+    {
+      "pairId": "wabt-ref-resolution",
+      "project": "WebAssembly/wabt",
+      "split": "development",
+      "vulnerableRevision": "cd490a12d331a04478482bd71425970d9d936e45",
+      "fixRevision": "2902099f4f25ec6378281fc1e94b989e851571d6",
+      "upstreamFile": "src/wast-parser.cc",
+      "cwe": "CWE-416",
+      "cve": null,
+      "source": "https://github.com/WebAssembly/wabt/commit/2902099f4f25ec6378281fc1e94b989e851571d6",
+      "patchEvidence": "sources/wabt-ref-resolution.patch",
+      "patchSha256": "28dd607fb19555bcd0d18e2c8c2e9442f86e95e1fdf6e1e2549eb7c65ef9b5a1",
+      "reviewStatus": "author-proposed-independent-review-required",
+      "labelScope": "named-origin-defect-only",
+      "vulnerablePreconditions": "Failed module-field parse destroys objects whose member pointers remain queued for deferred resolution.",
+      "safeReasoning": "Save queue lengths before parse; erase failed-field resolutions so later traversal cannot dereference destroyed objects.",
+      "families": [
+        "lifetime aliases",
+        "struct members",
+        "multi-hop calls"
+      ],
+      "requiredConfiguration": "enable_function_references=true",
+      "variants": {
+        "vulnerable": {
+          "revision": "cd490a12d331a04478482bd71425970d9d936e45",
+          "file": "snapshots/wabt/cd490a12d331a04478482bd71425970d9d936e45/src/wast-parser.cc",
+          "sourceSha256": "1bee732297ea13be281c96aeee5b3acf50cedcc80eed72e9f3ae6d553a807cc5",
+          "gitBlobSha1": "78b05eebdb32adea679289f13d3451d48f3afcc5",
+          "bytes": 127178,
+          "lineCount": 4185
+        },
+        "safe": {
+          "revision": "2902099f4f25ec6378281fc1e94b989e851571d6",
+          "file": "snapshots/wabt/2902099f4f25ec6378281fc1e94b989e851571d6/src/wast-parser.cc",
+          "sourceSha256": "fdd17bd4babe0ae70ba3ba0e5922fa8f6943b33ceaed5a516060f30cd28f687a",
+          "gitBlobSha1": "9272de391b355f6dd56706292123ba5d5c023a9a",
+          "bytes": 128199,
+          "lineCount": 4210
+        }
+      }
+    },
+    {
+      "pairId": "wabt-indent",
+      "project": "WebAssembly/wabt",
+      "split": "development",
+      "vulnerableRevision": "f93b9215d74627b4e8ae8bf94e804438c6fff2d9",
+      "fixRevision": "33328a02b9d4ef3d5c008009795a7b621f03cad0",
+      "upstreamFile": "src/binary-reader-logging.cc",
+      "cwe": "CWE-125",
+      "cve": null,
+      "source": "https://github.com/WebAssembly/wabt/commit/33328a02b9d4ef3d5c008009795a7b621f03cad0",
+      "patchEvidence": "sources/wabt-indent.patch",
+      "patchSha256": "2c38ca305a09243013b5b19dbc51ffe43d58a2aa9dfe06c34319c98456e79040",
+      "reviewStatus": "author-proposed-independent-review-required",
+      "labelScope": "named-origin-defect-only",
+      "vulnerablePreconditions": "Repeated malformed custom sections with logging and error continuation grow indent beyond 142 bytes; the remainder call reads the entire original indent from a fixed buffer.",
+      "safeReasoning": "Remainder call reads residual i, bounded by the fixed indentation block after loop subtraction.",
+      "families": [
+        "same function",
+        "caller length",
+        "multi-hop calls"
+      ],
+      "requiredConfiguration": "logging=true;stop_on_first_error=false;fail_on_custom_section_error=false",
+      "variants": {
+        "vulnerable": {
+          "revision": "f93b9215d74627b4e8ae8bf94e804438c6fff2d9",
+          "file": "snapshots/wabt/f93b9215d74627b4e8ae8bf94e804438c6fff2d9/src/binary-reader-logging.cc",
+          "sourceSha256": "d4782b7cf4cbfeb49dae1a331dccdc0cda451c3ade8ba45b67fa6526d46b1596",
+          "gitBlobSha1": "2a7b5b58a372a3c6da1bde0c130e1c89939bdbe3",
+          "bytes": 39427,
+          "lineCount": 1036
+        },
+        "safe": {
+          "revision": "33328a02b9d4ef3d5c008009795a7b621f03cad0",
+          "file": "snapshots/wabt/33328a02b9d4ef3d5c008009795a7b621f03cad0/src/binary-reader-logging.cc",
+          "sourceSha256": "336473c0b6419244f9f5b0f44c1f7f018e788455a5e5d7dd860b95f318e1491f",
+          "gitBlobSha1": "0d8461099635e75dfce511fb84d24ece2a342724",
+          "bytes": 39421,
+          "lineCount": 1036
+        }
+      }
+    },
+    {
+      "pairId": "wabt-reverse-map",
+      "project": "WebAssembly/wabt",
+      "split": "development",
+      "vulnerableRevision": "33328a02b9d4ef3d5c008009795a7b621f03cad0",
+      "fixRevision": "2a8dc8be6575f75e51e41d7a3835ee0a4541d1f5",
+      "upstreamFile": "src/ir.cc",
+      "cwe": "CWE-787",
+      "cve": null,
+      "source": "https://github.com/WebAssembly/wabt/commit/2a8dc8be6575f75e51e41d7a3835ee0a4541d1f5",
+      "patchEvidence": "sources/wabt-reverse-map.patch",
+      "patchSha256": "c35d5e6aad7369577305cc4be2b49bfe73784406fab508a6ac5bdb42408d23dd",
+      "reviewStatus": "author-proposed-independent-review-required",
+      "labelScope": "named-origin-defect-only",
+      "vulnerablePreconditions": "Release build disables assert; invalid debug-name local index is stored in Binding and used beyond vector resized to num_types.",
+      "safeReasoning": "Only indices below output vector size reach assignment; invalid names are dropped.",
+      "families": [
+        "struct members",
+        "two-hop calls",
+        "macro branch"
+      ],
+      "requiredConfiguration": "NDEBUG=1;read_debug_names=true",
+      "variants": {
+        "vulnerable": {
+          "revision": "33328a02b9d4ef3d5c008009795a7b621f03cad0",
+          "file": "snapshots/wabt/33328a02b9d4ef3d5c008009795a7b621f03cad0/src/ir.cc",
+          "sourceSha256": "aa8ecead3ca85250e56311c308cdc9da0e2d12218ae580298327d72cb547e0ce",
+          "gitBlobSha1": "c6d2b0a2ef5d8c35b0c114229f56ad5723bd666f",
+          "bytes": 18958,
+          "lineCount": 763
+        },
+        "safe": {
+          "revision": "2a8dc8be6575f75e51e41d7a3835ee0a4541d1f5",
+          "file": "snapshots/wabt/2a8dc8be6575f75e51e41d7a3835ee0a4541d1f5/src/ir.cc",
+          "sourceSha256": "5f93d68c03c6775178880226f65c96b3c366b51cc608d5430b37ec9cec2af290",
+          "gitBlobSha1": "06af03eda64606da01f3bf6a0e1ce35c3e5a5ad3",
+          "bytes": 19215,
+          "lineCount": 768
+        }
+      }
+    },
+    {
+      "pairId": "wabt-reloc",
+      "project": "WebAssembly/wabt",
+      "split": "development",
+      "vulnerableRevision": "5d0a3a7b6a9ab1c846275db74d09855011fb5e36",
+      "fixRevision": "3baa26374aa356e766ce71bb4631918f5a87923b",
+      "upstreamFile": "src/binary-reader-objdump.cc",
+      "cwe": "CWE-125",
+      "cve": null,
+      "source": "https://github.com/WebAssembly/wabt/commit/3baa26374aa356e766ce71bb4631918f5a87923b",
+      "patchEvidence": "sources/wabt-reloc.patch",
+      "patchSha256": "ab9ffe7ab9227679422167ac2743dfb52fc73afda24b0086c52d18c40ab18ee3",
+      "reviewStatus": "author-proposed-independent-review-required",
+      "labelScope": "named-origin-defect-only",
+      "vulnerablePreconditions": "Details-mode OnRelocCount ignores base failure and continues with Invalid section enum, later indexing section_starts_ at size_t(-1).",
+      "safeReasoning": "CHECK_RESULT propagates base failure before subsequent relocation reads.",
+      "families": [
+        "macros",
+        "three-hop calls",
+        "struct members"
+      ],
+      "requiredConfiguration": "objdump_details=true",
+      "variants": {
+        "vulnerable": {
+          "revision": "5d0a3a7b6a9ab1c846275db74d09855011fb5e36",
+          "file": "snapshots/wabt/5d0a3a7b6a9ab1c846275db74d09855011fb5e36/src/binary-reader-objdump.cc",
+          "sourceSha256": "b0c10d3a1ad33c104ad29ffed99f679c218676c17530ea5adb1e62f75011ab98",
+          "gitBlobSha1": "b2ae3654409a12c369bc949ec842b0bdaec47cc2",
+          "bytes": 83533,
+          "lineCount": 2541
+        },
+        "safe": {
+          "revision": "3baa26374aa356e766ce71bb4631918f5a87923b",
+          "file": "snapshots/wabt/3baa26374aa356e766ce71bb4631918f5a87923b/src/binary-reader-objdump.cc",
+          "sourceSha256": "fe65a82c11467c4f7ac399d6675a7ddbe28689d79264b8f6a329049874464eab",
+          "gitBlobSha1": "6c7039abb53b8c2f62e8fd1db19beda4ec0af022",
+          "bytes": 83547,
+          "lineCount": 2541
+        }
+      }
+    },
+    {
+      "pairId": "wabt-annotation",
+      "project": "WebAssembly/wabt",
+      "split": "development",
+      "vulnerableRevision": "4421c6cf73592dc3dfde95d380df1697bc5f116b",
+      "fixRevision": "f42ead6ca363617f01dcf7d36a9008f35b872adb",
+      "upstreamFile": "src/wast-parser.cc",
+      "cwe": "CWE-190",
+      "cve": null,
+      "source": "https://github.com/WebAssembly/wabt/commit/f42ead6ca363617f01dcf7d36a9008f35b872adb",
+      "patchEvidence": "sources/wabt-annotation.patch",
+      "patchSha256": "942fd63192efecdcbd587e7911ed29547ffc8e5af04f24e602f33b79c061f395",
+      "reviewStatus": "author-proposed-independent-review-required",
+      "labelScope": "named-origin-defect-only",
+      "vulnerablePreconditions": "Custom annotation in function body has six-byte name; removing fourteen-byte metadata prefix underflows string_view length and stores invalid view consumed by writer hashing.",
+      "safeReasoning": "Non-metadata prefix is skipped without removing prefix; valid metadata keeps original path.",
+      "families": [
+        "arithmetic",
+        "lifetime alias",
+        "three-hop calls"
+      ],
+      "requiredConfiguration": "enable_annotations=true;enable_code_metadata=true",
+      "variants": {
+        "vulnerable": {
+          "revision": "4421c6cf73592dc3dfde95d380df1697bc5f116b",
+          "file": "snapshots/wabt/4421c6cf73592dc3dfde95d380df1697bc5f116b/src/wast-parser.cc",
+          "sourceSha256": "32db0cacffaab2090146496d6516b7659c06cad83e0f21e0a6e654b622db29d5",
+          "gitBlobSha1": "479ab1f49b84d4b6dd04862ca36399378cee61c3",
+          "bytes": 126206,
+          "lineCount": 4158
+        },
+        "safe": {
+          "revision": "f42ead6ca363617f01dcf7d36a9008f35b872adb",
+          "file": "snapshots/wabt/f42ead6ca363617f01dcf7d36a9008f35b872adb/src/wast-parser.cc",
+          "sourceSha256": "a93693feeafd44349733ab94a3ebf78d4b3c647d3e84b3aa3272ebab5dcda7b9",
+          "gitBlobSha1": "5720cae06693fa78835c7bfa7adcbb18a9067452",
+          "bytes": 126939,
+          "lineCount": 4182
+        }
+      }
+    },
+    {
+      "pairId": "wabt-section-size",
+      "project": "WebAssembly/wabt",
+      "split": "development",
+      "vulnerableRevision": "1298485498c1163e48ad11433b77a545f4b66067",
+      "fixRevision": "6ca912cf16345af74cb97506a8ceadfa54e428f4",
+      "upstreamFile": "src/binary-reader.cc",
+      "cwe": "CWE-190",
+      "cve": null,
+      "source": "https://github.com/WebAssembly/wabt/commit/6ca912cf16345af74cb97506a8ceadfa54e428f4",
+      "patchEvidence": "sources/wabt-section-size.patch",
+      "patchSha256": "32b823d97cdbdf6a98019ecc57dbd9796d75ea2264312603558365b4e60c580c",
+      "reviewStatus": "author-proposed-independent-review-required",
+      "labelScope": "named-origin-defect-only",
+      "vulnerablePreconditions": "On 32-bit size_t, hostile section/subsection lengths wrap offset+size and bypass addition-based checks.",
+      "safeReasoning": "Subtraction-based bounds checks reject size exceeding remaining input before constructing section end.",
+      "families": [
+        "arithmetic",
+        "macros",
+        "same function"
+      ],
+      "requiredConfiguration": "sizeof(size_t)=4",
+      "variants": {
+        "vulnerable": {
+          "revision": "1298485498c1163e48ad11433b77a545f4b66067",
+          "file": "snapshots/wabt/1298485498c1163e48ad11433b77a545f4b66067/src/binary-reader.cc",
+          "sourceSha256": "2cc965639944c979049117fa64e48801ef72f16623d98aa755f0f7fd0d83371f",
+          "gitBlobSha1": "d480c68721eefa862fe184e2685791b1720e59c3",
+          "bytes": 116011,
+          "lineCount": 3299
+        },
+        "safe": {
+          "revision": "6ca912cf16345af74cb97506a8ceadfa54e428f4",
+          "file": "snapshots/wabt/6ca912cf16345af74cb97506a8ceadfa54e428f4/src/binary-reader.cc",
+          "sourceSha256": "a72757faca4e9219faec50bbea08423f993053a6eba83bd5e1f346854cfd17a5",
+          "gitBlobSha1": "3119859e16c5486c197b281bf6117d0336767e29",
+          "bytes": 116184,
+          "lineCount": 3301
+        }
+      }
+    },
+    {
+      "pairId": "libical-parameter-ownership",
+      "project": "libical/libical",
+      "split": "validation",
+      "vulnerableRevision": "0790346e493c30a21a11c070ec87df0dd6654783",
+      "fixRevision": "0728c00ba2cd55c067b390b77ac7a98f87f15c18",
+      "upstreamFile": "src/libical/icalvalue.c",
+      "cwe": "CWE-415",
+      "cve": null,
+      "source": "https://github.com/libical/libical/commit/0728c00ba2cd55c067b390b77ac7a98f87f15c18",
+      "patchEvidence": "sources/libical-parameter-ownership.patch",
+      "patchSha256": "7a82387e9d224dc63c31f5f91bc3e9a07fa45d0ff8e92c630c4403e9ebbb144b",
+      "reviewStatus": "author-proposed-independent-review-required",
+      "labelScope": "named-origin-defect-only",
+      "vulnerablePreconditions": "Parse error parameter is transferred to error property then explicitly freed while property retains ownership; property destruction frees same parameter.",
+      "safeReasoning": "Transferred parameters are left owned by property; removal of premature free prevents duplicate destruction.",
+      "families": [
+        "lifetime alias",
+        "struct member",
+        "multi-hop calls"
+      ],
+      "requiredConfiguration": "libical_mime=true;error_output_nonnull=true",
+      "variants": {
+        "vulnerable": {
+          "revision": "0790346e493c30a21a11c070ec87df0dd6654783",
+          "file": "snapshots/libical/0790346e493c30a21a11c070ec87df0dd6654783/src/libical/icalvalue.c",
+          "sourceSha256": "29204ea53fd96c260a4422963754d182f522a26ef9b227d5213d3c77de031af0",
+          "gitBlobSha1": "a8107a83655d5c30f4ba4bb39aa0f2c7b4220475",
+          "bytes": 41806,
+          "lineCount": 1574
+        },
+        "safe": {
+          "revision": "0728c00ba2cd55c067b390b77ac7a98f87f15c18",
+          "file": "snapshots/libical/0728c00ba2cd55c067b390b77ac7a98f87f15c18/src/libical/icalvalue.c",
+          "sourceSha256": "e277e5c3ee1168c8120f19ab054380176e64218bc364b215e47e2a3f5005bfa9",
+          "gitBlobSha1": "5bbf8c8d62a5e8daa2c33ada96bc067b080e0c07",
+          "bytes": 41642,
+          "lineCount": 1570
+        }
+      }
+    },
+    {
+      "pairId": "libical-geo-capacity",
+      "project": "libical/libical",
+      "split": "validation",
+      "vulnerableRevision": "a8ef3de84cc5740978a49dcf7b8eeb2cd5fc6cb8",
+      "fixRevision": "d86a86dbcddba0414f0dea13c3357f1c38826cb2",
+      "upstreamFile": "src/libical/icalvalue.c",
+      "cwe": "CWE-787",
+      "cve": null,
+      "source": "https://github.com/libical/libical/commit/d86a86dbcddba0414f0dea13c3357f1c38826cb2",
+      "patchEvidence": "sources/libical-geo-capacity.patch",
+      "patchSha256": "a55a91f3323ec1c3c55e027762fae68ab6f0b5677952ae95456a195b855dc39e",
+      "reviewStatus": "author-proposed-independent-review-required",
+      "labelScope": "named-origin-defect-only",
+      "vulnerablePreconditions": "GEO number exceeds caller ICAL_GEO_LEN capacity but passes helper hardcoded 100 bound; leading whitespace also makes copy loop count end-from exceed number span.",
+      "safeReasoning": "Caller supplies ICAL_GEO_LEN; helper checks actual capacity and copies end-start.",
+      "families": [
+        "caller capacity",
+        "two-hop calls",
+        "conditional macro"
+      ],
+      "requiredConfiguration": "HAVE_GETNUMBERFORMAT=undefined;GEO_property=true",
+      "variants": {
+        "vulnerable": {
+          "revision": "a8ef3de84cc5740978a49dcf7b8eeb2cd5fc6cb8",
+          "file": "snapshots/libical/a8ef3de84cc5740978a49dcf7b8eeb2cd5fc6cb8/src/libical/icalvalue.c",
+          "sourceSha256": "ffc29861c62c74705f1dea9f1bb2ee00ac6e7488939842a601a63cda036fb6b3",
+          "gitBlobSha1": "c41a69a31914063a18ba716b577e68a2c01216a0",
+          "bytes": 41012,
+          "lineCount": 1552
+        },
+        "safe": {
+          "revision": "d86a86dbcddba0414f0dea13c3357f1c38826cb2",
+          "file": "snapshots/libical/d86a86dbcddba0414f0dea13c3357f1c38826cb2/src/libical/icalvalue.c",
+          "sourceSha256": "f91104f0e9d78121badba5ed08e7ce3f6ac36e0312609b3ef3322bde4d895546",
+          "gitBlobSha1": "84be221d8d4019bb3ac7f18e9a6a514b3dfe6395",
+          "bytes": 41062,
+          "lineCount": 1552
+        }
+      }
+    },
+    {
+      "pairId": "simdjson-unpadded",
+      "project": "simdjson/simdjson",
+      "split": "validation",
+      "vulnerableRevision": "d9fc0a7ca3888b3409e57ffd871711d3447e202a",
+      "fixRevision": "20b28712ffce8320237b75a587d35a2e89140577",
+      "upstreamFile": "src/generic/stage2/json_iterator.h",
+      "cwe": "CWE-125",
+      "cve": null,
+      "source": "https://github.com/simdjson/simdjson/commit/20b28712ffce8320237b75a587d35a2e89140577",
+      "patchEvidence": "sources/simdjson-unpadded.patch",
+      "patchSha256": "fe7e587c70694ca73ea3a1e56cc1cea13f2906bfcab1a5b867ecc0daf8a94786",
+      "reviewStatus": "author-proposed-independent-review-required",
+      "labelScope": "named-origin-defect-only",
+      "vulnerablePreconditions": "Exact-length unpadded truncated nested JSON advances to sentinel structural index len, then caller dereferences buf[len].",
+      "safeReasoning": "UNPADDED specialization returns static zero byte at idx>=len and parser reports tape error.",
+      "families": [
+        "templates",
+        "macro branch",
+        "two-hop calls"
+      ],
+      "requiredConfiguration": "parse_unpadded=true;owner_TU=src/simdjson.cpp",
+      "variants": {
+        "vulnerable": {
+          "revision": "d9fc0a7ca3888b3409e57ffd871711d3447e202a",
+          "file": "snapshots/simdjson/d9fc0a7ca3888b3409e57ffd871711d3447e202a/src/generic/stage2/json_iterator.h",
+          "sourceSha256": "5f4d70db7d495a0ce17eb1c884ba29291ecc017d99bc7b0de95e1725bc7657d4",
+          "gitBlobSha1": "32f087cb6014181131994e3207a6d33719d95568",
+          "bytes": 13250,
+          "lineCount": 354
+        },
+        "safe": {
+          "revision": "20b28712ffce8320237b75a587d35a2e89140577",
+          "file": "snapshots/simdjson/20b28712ffce8320237b75a587d35a2e89140577/src/generic/stage2/json_iterator.h",
+          "sourceSha256": "43669474fed3a3afd4557a4f6c39155823c664349cf9540a87de9fb3a4bb7517",
+          "gitBlobSha1": "ec816349d4bca4df6401033802338ecf8e48f838",
+          "bytes": 14185,
+          "lineCount": 374
+        }
+      }
+    },
+    {
+      "pairId": "sdlimage-png-size",
+      "project": "libsdl-org/SDL_image",
+      "split": "final",
+      "vulnerableRevision": "34382299ff7c8628300e2e7c95c7ee4ca5b26ea0",
+      "fixRevision": "60d78aa08c50177f52778b0d0323cd13024574c6",
+      "upstreamFile": "src/IMG_libpng.c",
+      "cwe": "CWE-190",
+      "cve": null,
+      "source": "https://github.com/libsdl-org/SDL_image/commit/60d78aa08c50177f52778b0d0323cd13024574c6",
+      "patchEvidence": "sources/sdlimage-png-size.patch",
+      "patchSha256": "9771efeff40d7aef2afcfe0256d2f0a9922554434b927d645ace936b4475c40c",
+      "reviewStatus": "author-proposed-independent-review-required",
+      "labelScope": "named-origin-defect-only",
+      "vulnerablePreconditions": "Hostile PNG chunk length near UINT32_MAX wraps chunk_size adding header and CRC, then storage is undersized for copied chunk.",
+      "safeReasoning": "Reject data_length larger than UINT32_MAX minus overhead before unsigned addition.",
+      "families": [
+        "arithmetic",
+        "struct member",
+        "same function"
+      ],
+      "requiredConfiguration": "LOAD_PNG=1;SDL_major=3;libpng=required",
+      "variants": {
+        "vulnerable": {
+          "revision": "34382299ff7c8628300e2e7c95c7ee4ca5b26ea0",
+          "file": "snapshots/SDL_image/34382299ff7c8628300e2e7c95c7ee4ca5b26ea0/src/IMG_libpng.c",
+          "sourceSha256": "55420e2d5ba0ffb9182325869c5b5691310dafb3d0c268b43fd36122381f2e57",
+          "gitBlobSha1": "08ac6a12fd92baec55156076299cfdbe271279cc",
+          "bytes": 89842,
+          "lineCount": 2324
+        },
+        "safe": {
+          "revision": "60d78aa08c50177f52778b0d0323cd13024574c6",
+          "file": "snapshots/SDL_image/60d78aa08c50177f52778b0d0323cd13024574c6/src/IMG_libpng.c",
+          "sourceSha256": "59c790fc35d523c5b04207c776bb1a1a31f5c8a4d90927821bf0ff97eab99511",
+          "gitBlobSha1": "7a5e710b3c4d92a0527bff56c5c4b2ee15bcdac7",
+          "bytes": 89958,
+          "lineCount": 2327
+        }
+      }
+    },
+    {
+      "pairId": "sdlimage-webp-ownership",
+      "project": "libsdl-org/SDL_image",
+      "split": "final",
+      "vulnerableRevision": "72763082c98ed023467fb92d1a4278fa75f7229b",
+      "fixRevision": "df0ff2f11e27582ad2d88a2ec95a9f5964c2b4c6",
+      "upstreamFile": "src/IMG_webp.c",
+      "cwe": "CWE-415",
+      "cve": null,
+      "source": "https://github.com/libsdl-org/SDL_image/commit/df0ff2f11e27582ad2d88a2ec95a9f5964c2b4c6",
+      "patchEvidence": "sources/sdlimage-webp-ownership.patch",
+      "patchSha256": "3d7b12c0cedc822a58bd4d014c83ff26801e7676c119f99399edd62fd6068b06",
+      "reviewStatus": "author-proposed-independent-review-required",
+      "labelScope": "named-origin-defect-only",
+      "vulnerablePreconditions": "Surface creation failure deletes demuxer directly then decoder close invokes destructor that deletes same owned demuxer.",
+      "safeReasoning": "Use centralized decoder close exclusively so demuxer is deleted once.",
+      "families": [
+        "lifetime alias",
+        "three-hop calls",
+        "struct members"
+      ],
+      "requiredConfiguration": "LOAD_WEBP=1;SDL_major=3;libwebp=required",
+      "variants": {
+        "vulnerable": {
+          "revision": "72763082c98ed023467fb92d1a4278fa75f7229b",
+          "file": "snapshots/SDL_image/72763082c98ed023467fb92d1a4278fa75f7229b/src/IMG_webp.c",
+          "sourceSha256": "353e2b14f1a62abb37e8d9897107d697fbedebaf43efc72247c5c8914234767a",
+          "gitBlobSha1": "5e3332408f9dbe8f6b5ed188e4379fad03283951",
+          "bytes": 40487,
+          "lineCount": 1152
+        },
+        "safe": {
+          "revision": "df0ff2f11e27582ad2d88a2ec95a9f5964c2b4c6",
+          "file": "snapshots/SDL_image/df0ff2f11e27582ad2d88a2ec95a9f5964c2b4c6/src/IMG_webp.c",
+          "sourceSha256": "ef7c4cebe03c6a926764649006f6cfc91c8e87220862ef4baac3f1f7453545f2",
+          "gitBlobSha1": "689ce9abdc277de70bff0fdd9fa8a9fbb2297bbf",
+          "bytes": 40435,
+          "lineCount": 1151
+        }
+      }
+    },
+    {
+      "pairId": "sdlimage-lbm-palette",
+      "project": "libsdl-org/SDL_image",
+      "split": "final",
+      "vulnerableRevision": "79751ddfbd4153c8f3c5dc54d34f98f11f6d7d7d",
+      "fixRevision": "cbd2e4c140fdcc1daa5deb468e307d00909da535",
+      "upstreamFile": "IMG_lbm.c",
+      "cwe": "CWE-787",
+      "cve": null,
+      "source": "https://github.com/libsdl-org/SDL_image/commit/cbd2e4c140fdcc1daa5deb468e307d00909da535",
+      "patchEvidence": "sources/sdlimage-lbm-palette.patch",
+      "patchSha256": "73eb96483d9886e9bcf8c0b720d88ffb3136deacaff7654914052f89307db18a",
+      "reviewStatus": "author-proposed-independent-review-required",
+      "labelScope": "named-origin-defect-only",
+      "vulnerablePreconditions": "Non-packed non-HAM paletted image with more than eight planes and not 24-bit causes color count to exceed 256 palette entries.",
+      "safeReasoning": "Reject invalid planes before palette writes; retain 24-bit and HAM exception paths.",
+      "families": [
+        "arithmetic",
+        "conditional branches",
+        "struct members"
+      ],
+      "requiredConfiguration": "LOAD_LBM=1;SDL_major=1",
+      "variants": {
+        "vulnerable": {
+          "revision": "79751ddfbd4153c8f3c5dc54d34f98f11f6d7d7d",
+          "file": "snapshots/SDL_image/79751ddfbd4153c8f3c5dc54d34f98f11f6d7d7d/IMG_lbm.c",
+          "sourceSha256": "6a06a6126fb5b385b8fc22ecdcaaa21d29d085f54b077c121dfccdb5e288c675",
+          "gitBlobSha1": "154adc36e9ada5c86e65385bd069e991948a03ef",
+          "bytes": 12774,
+          "lineCount": 504
+        },
+        "safe": {
+          "revision": "cbd2e4c140fdcc1daa5deb468e307d00909da535",
+          "file": "snapshots/SDL_image/cbd2e4c140fdcc1daa5deb468e307d00909da535/IMG_lbm.c",
+          "sourceSha256": "2bb8a0edd1c9e297e7c8612bc27fa1348c53fd9594298cec84677b5a9b3a5d1f",
+          "gitBlobSha1": "c64e9481e6aa0838b05d173060fab6563f542c82",
+          "bytes": 13061,
+          "lineCount": 511
+        }
+      }
+    },
+    {
+      "pairId": "sdlimage-xcf-rle-write",
+      "project": "libsdl-org/SDL_image",
+      "split": "final",
+      "vulnerableRevision": "e615cc8e3b70da5f10289935cde3d2c26adf3b55",
+      "fixRevision": "d85c6118e2cad9b4c24531a67bd900d64e19091f",
+      "upstreamFile": "IMG_xcf.c",
+      "cwe": "CWE-787",
+      "cve": null,
+      "source": "https://github.com/libsdl-org/SDL_image/commit/d85c6118e2cad9b4c24531a67bd900d64e19091f",
+      "patchEvidence": "sources/sdlimage-xcf-rle-write.patch",
+      "patchSha256": "abc2b61b4a99d95912e29004867ef879b47d48b387ee2f7b1ac70997210af7c5",
+      "reviewStatus": "author-proposed-independent-review-required",
+      "labelScope": "named-origin-defect-only",
+      "vulnerablePreconditions": "Oversized decoded run length increments interleaved destination d past allocated x*y*bpp data buffer. Upstream title says READ but changed sink writes *d.",
+      "safeReasoning": "Both literal and repeated-run writes check d<data_end before writing; allocation failure is handled. Only destination-write defect is scoped-safe, not source truncation.",
+      "families": [
+        "same function",
+        "arithmetic",
+        "struct members"
+      ],
+      "requiredConfiguration": "LOAD_XCF=1;SDL_major=1;valid_input_run_bytes=true",
+      "variants": {
+        "vulnerable": {
+          "revision": "e615cc8e3b70da5f10289935cde3d2c26adf3b55",
+          "file": "snapshots/SDL_image/e615cc8e3b70da5f10289935cde3d2c26adf3b55/IMG_xcf.c",
+          "sourceSha256": "ab33b3a5ca79b5c9c7bd099ebb2f0acdacff4be187d3354cdc63fa1baeaf06b1",
+          "gitBlobSha1": "d4a740feca1e3590d8c893d4229f648b73e88b6b",
+          "bytes": 23051,
+          "lineCount": 989
+        },
+        "safe": {
+          "revision": "d85c6118e2cad9b4c24531a67bd900d64e19091f",
+          "file": "snapshots/SDL_image/d85c6118e2cad9b4c24531a67bd900d64e19091f/IMG_xcf.c",
+          "sourceSha256": "afe1073a4239cf258f0c7c1a82ed3e7f7f8ec37a14f9d09f0e5990e1cbd524a8",
+          "gitBlobSha1": "0216ab948c30ab16155ae80bb62736b81c22d6a8",
+          "bytes": 23226,
+          "lineCount": 1000
+        }
+      }
+    },
+    {
+      "pairId": "sdlimage-xcf-empty-string",
+      "project": "libsdl-org/SDL_image",
+      "split": "final",
+      "vulnerableRevision": "20a4b7686bfeda6551c739f4a4f1feaf63979375",
+      "fixRevision": "bfaefe1bcdf8731c8e343b3bbcb15e2a445ea318",
+      "upstreamFile": "src/IMG_xcf.c",
+      "cwe": "CWE-787",
+      "cve": null,
+      "source": "https://github.com/libsdl-org/SDL_image/commit/bfaefe1bcdf8731c8e343b3bbcb15e2a445ea318",
+      "patchEvidence": "sources/sdlimage-xcf-empty-string.patch",
+      "patchSha256": "53fc026dafcaeec6391210379746d648c0a4f1703e0a9643e3ec46600d995010",
+      "reviewStatus": "author-proposed-independent-review-required",
+      "labelScope": "named-origin-defect-only",
+      "vulnerablePreconditions": "Declared string length zero passes read size checks and writes terminator at data[tmp-1] before zero-sized allocation.",
+      "safeReasoning": "Zero length gets one-byte allocation and data[0]=0 before early return.",
+      "families": [
+        "arithmetic",
+        "same function"
+      ],
+      "requiredConfiguration": "LOAD_XCF=1;SDL_major=3",
+      "variants": {
+        "vulnerable": {
+          "revision": "20a4b7686bfeda6551c739f4a4f1feaf63979375",
+          "file": "snapshots/SDL_image/20a4b7686bfeda6551c739f4a4f1feaf63979375/src/IMG_xcf.c",
+          "sourceSha256": "caffa610fd4fd80bf90170c8ecf5ca3321567b953d791cf6cb5c313278d653ed",
+          "gitBlobSha1": "a2db70dc1bf77180b959bdaee35a37e260ef94dc",
+          "bytes": 28762,
+          "lineCount": 1054
+        },
+        "safe": {
+          "revision": "bfaefe1bcdf8731c8e343b3bbcb15e2a445ea318",
+          "file": "snapshots/SDL_image/bfaefe1bcdf8731c8e343b3bbcb15e2a445ea318/src/IMG_xcf.c",
+          "sourceSha256": "66416dee7e961c3050ae2994f3865f9514023f66c74dc7d5ba1849774b1b6514",
+          "gitBlobSha1": "ae6a1150883f11c939d1047d23e299af28a5a6ee",
+          "bytes": 28931,
+          "lineCount": 1061
+        }
+      }
+    },
+    {
+      "pairId": "sdlimage-pcx-plane-read",
+      "project": "libsdl-org/SDL_image",
+      "split": "final",
+      "vulnerableRevision": "d0ea78d16f5db49e1c7a39f03621bd2162e5ef5f",
+      "fixRevision": "1bcd894bfe5a540c6eeeda964964c4d74e765384",
+      "upstreamFile": "IMG_pcx.c",
+      "cwe": "CWE-125",
+      "cve": null,
+      "source": "https://github.com/libsdl-org/SDL_image/commit/1bcd894bfe5a540c6eeeda964964c4d74e765384",
+      "patchEvidence": "sources/sdlimage-pcx-plane-read.patch",
+      "patchSha256": "a44b428069c00c25b7bee32dec8d637258a8a51bdab455d9d404c912724e214f",
+      "reviewStatus": "author-proposed-independent-review-required",
+      "labelScope": "named-origin-defect-only",
+      "vulnerablePreconditions": "24-bit PCX deinterlace consumes width bytes from each plane while total allocated scanline bpl is insufficient; destination-only guard misses source exhaustion.",
+      "safeReasoning": "Check innerSrc against buf+bpl as well as destination before dereference.",
+      "families": [
+        "same function",
+        "arithmetic",
+        "struct members"
+      ],
+      "requiredConfiguration": "LOAD_PCX=1;SDL_major=2;src_bits=24",
+      "variants": {
+        "vulnerable": {
+          "revision": "d0ea78d16f5db49e1c7a39f03621bd2162e5ef5f",
+          "file": "snapshots/SDL_image/d0ea78d16f5db49e1c7a39f03621bd2162e5ef5f/IMG_pcx.c",
+          "sourceSha256": "b3d7c07eb1fbbf8c7258c8d22ef1a1b3e175201af6829d3c242eb015d7b0ef5e",
+          "gitBlobSha1": "fd2e03944ce3120bcc4ca41c709559f088e102a7",
+          "bytes": 7604,
+          "lineCount": 301
+        },
+        "safe": {
+          "revision": "1bcd894bfe5a540c6eeeda964964c4d74e765384",
+          "file": "snapshots/SDL_image/1bcd894bfe5a540c6eeeda964964c4d74e765384/IMG_pcx.c",
+          "sourceSha256": "6f9e5aa527250efa14ddf096c99a863c2ab1c4270a69fe3855e9802b4f9deee4",
+          "gitBlobSha1": "c406eff6d3e1ef2cb5445adf7e1f0f10546ab4b5",
+          "bytes": 7675,
+          "lineCount": 303
+        }
+      }
+    },
+    {
+      "pairId": "sdlimage-gif-cycle",
+      "project": "libsdl-org/SDL_image",
+      "split": "final",
+      "vulnerableRevision": "5c6aabafd6a61bda554602eaa26e973274702ce3",
+      "fixRevision": "4c830d4862461b5d0b086289b251b850884cbd57",
+      "upstreamFile": "IMG_gif.c",
+      "cwe": "CWE-787",
+      "cve": null,
+      "source": "https://github.com/libsdl-org/SDL_image/commit/4c830d4862461b5d0b086289b251b850884cbd57",
+      "patchEvidence": "sources/sdlimage-gif-cycle.patch",
+      "patchSha256": "4720464c5486744369e4dbed77922239ce758c967da3dac4beaf9a7854b33a70",
+      "reviewStatus": "author-proposed-independent-review-required",
+      "labelScope": "named-origin-defect-only",
+      "vulnerablePreconditions": "Circular LWZ dictionary entry repeatedly pushes table[1][code] to static stack because logging circular error does not leave loop.",
+      "safeReasoning": "Return -3 immediately upon self-cycle so repeated stack writes stop. Only self-cycle root is scoped, not arbitrary dictionary corruption.",
+      "families": [
+        "same function",
+        "lifetime-static",
+        "conditional branches"
+      ],
+      "requiredConfiguration": "LOAD_GIF=1;SDL_major=2",
+      "variants": {
+        "vulnerable": {
+          "revision": "5c6aabafd6a61bda554602eaa26e973274702ce3",
+          "file": "snapshots/SDL_image/5c6aabafd6a61bda554602eaa26e973274702ce3/IMG_gif.c",
+          "sourceSha256": "bbe90c75d54971a38b9cd1762e218b614a7a550db7ba5d1208d929e8c40da52a",
+          "gitBlobSha1": "ac3d7abb19dd391e815957a679d83222d9ad6843",
+          "bytes": 16470,
+          "lineCount": 633
+        },
+        "safe": {
+          "revision": "4c830d4862461b5d0b086289b251b850884cbd57",
+          "file": "snapshots/SDL_image/4c830d4862461b5d0b086289b251b850884cbd57/IMG_gif.c",
+          "sourceSha256": "63c79b47f333b8e43624ee4a4d890b0b7e4e6a97d5bbe55a76bb1c5ed5e2e8a6",
+          "gitBlobSha1": "c731cf29e4b4624d64db845e760e23c61508b8a9",
+          "bytes": 16509,
+          "lineCount": 635
+        }
+      }
+    },
+    {
+      "pairId": "sdlimage-xcf-doublefree",
+      "project": "libsdl-org/SDL_image",
+      "split": "final",
+      "vulnerableRevision": "0ea4c21e45788e8f7682e5b45cb1600b6d8a6b61",
+      "fixRevision": "5c6aabafd6a61bda554602eaa26e973274702ce3",
+      "upstreamFile": "IMG_xcf.c",
+      "cwe": "CWE-415",
+      "cve": null,
+      "source": "https://github.com/libsdl-org/SDL_image/commit/5c6aabafd6a61bda554602eaa26e973274702ce3",
+      "patchEvidence": "sources/sdlimage-xcf-doublefree.patch",
+      "patchSha256": "1632e77ac73e130b6bc3b2bd867ae15e19742794559b5d7cbb546890d2c7aaee",
+      "reviewStatus": "author-proposed-independent-review-required",
+      "labelScope": "named-origin-defect-only",
+      "vulnerablePreconditions": "Unknown image type frees hierarchy->level_file_offsets directly then free_xcf_hierarchy frees that same member.",
+      "safeReasoning": "Leave nested owned member to centralized hierarchy destructor.",
+      "families": [
+        "lifetime alias",
+        "struct members",
+        "two-hop calls"
+      ],
+      "requiredConfiguration": "LOAD_XCF=1;SDL_major=2;unknown_image_type=true",
+      "variants": {
+        "vulnerable": {
+          "revision": "0ea4c21e45788e8f7682e5b45cb1600b6d8a6b61",
+          "file": "snapshots/SDL_image/0ea4c21e45788e8f7682e5b45cb1600b6d8a6b61/IMG_xcf.c",
+          "sourceSha256": "ad1e102b415667393edca41ae56fc779112d68a1f7f8e8b6be1f936937fa860a",
+          "gitBlobSha1": "f197a89eddfe422819f25ed63a6df2c6f26e88da",
+          "bytes": 21903,
+          "lineCount": 869
+        },
+        "safe": {
+          "revision": "5c6aabafd6a61bda554602eaa26e973274702ce3",
+          "file": "snapshots/SDL_image/5c6aabafd6a61bda554602eaa26e973274702ce3/IMG_xcf.c",
+          "sourceSha256": "c584d014fba2c8f197691669692c46cfb587b866f623963b4d4fc6495a66f3d0",
+          "gitBlobSha1": "45b003272d7da81cb2ddae7283b8eef7a2988a3b",
+          "bytes": 21766,
+          "lineCount": 866
+        }
+      }
+    },
+    {
+      "pairId": "sdlttf-surface-add",
+      "project": "libsdl-org/SDL_ttf",
+      "split": "final",
+      "vulnerableRevision": "09a2294338d7907ae955b07affdac229546f9cc9",
+      "fixRevision": "db1b41ab8bde6723c24b866e466cad78c2fa0448",
+      "upstreamFile": "SDL_ttf.c",
+      "cwe": "CWE-190",
+      "cve": null,
+      "source": "https://github.com/libsdl-org/SDL_ttf/commit/db1b41ab8bde6723c24b866e466cad78c2fa0448",
+      "patchEvidence": "sources/sdlttf-surface-add.patch",
+      "patchSha256": "b2fc22f3eabc16bcf7e9cfbb240f1b2b88150a3aa1c400d32006931422a763bc",
+      "reviewStatus": "author-proposed-independent-review-required",
+      "labelScope": "named-origin-defect-only",
+      "vulnerablePreconditions": "width+alignment is evaluated as signed int before assignment to Sint64; large positive width overflows resulting pitch despite later wide storage.",
+      "safeReasoning": "Cast operands before addition and multiply in Sint64; scoped only to int addition defect.",
+      "families": [
+        "arithmetic",
+        "macro branch",
+        "same function"
+      ],
+      "requiredConfiguration": "SDL_major=2;sizeof(int)=4",
+      "variants": {
+        "vulnerable": {
+          "revision": "09a2294338d7907ae955b07affdac229546f9cc9",
+          "file": "snapshots/SDL_ttf/09a2294338d7907ae955b07affdac229546f9cc9/SDL_ttf.c",
+          "sourceSha256": "97ea82adde68eb967a87c9868bbf292e3cee324f6c95d21aede806d29952c6db",
+          "gitBlobSha1": "1c19458fb8643cadd05db2993089b60ab28e820b",
+          "bytes": 136324,
+          "lineCount": 3874
+        },
+        "safe": {
+          "revision": "db1b41ab8bde6723c24b866e466cad78c2fa0448",
+          "file": "snapshots/SDL_ttf/db1b41ab8bde6723c24b866e466cad78c2fa0448/SDL_ttf.c",
+          "sourceSha256": "91957b895ff9e2f0207a21e0de0398422846198fff71e27830174848211ed96f",
+          "gitBlobSha1": "6a0956bf5d94a5f3c44c15f00bea28e87ec8065f",
+          "bytes": 136372,
+          "lineCount": 3874
+        }
+      }
+    },
+    {
+      "pairId": "sdlttf-font-name",
+      "project": "libsdl-org/SDL_ttf",
+      "split": "final",
+      "vulnerableRevision": "a3c9c332c6696171e7e70b9df4a38714e6477b06",
+      "fixRevision": "2d3aa186d31285924ec28558161926ead3da917d",
+      "upstreamFile": "showfont.c",
+      "cwe": "CWE-787",
+      "cve": null,
+      "source": "https://github.com/libsdl-org/SDL_ttf/commit/2d3aa186d31285924ec28558161926ead3da917d",
+      "patchEvidence": "sources/sdlttf-font-name.patch",
+      "patchSha256": "f50cbc4f3652d8a9e90140a426eaa853a06be848830ca7433e2bb476dfa75bc0",
+      "reviewStatus": "author-proposed-independent-review-required",
+      "labelScope": "named-origin-defect-only",
+      "vulnerablePreconditions": "Long command-line font filename is formatted with unbounded sprintf into fixed stack string.",
+      "safeReasoning": "SDL_snprintf limits destination by sizeof(string). Glyph-name formatting change is not counted as separate bug.",
+      "families": [
+        "same function",
+        "stack buffer",
+        "safe counterpart"
+      ],
+      "requiredConfiguration": "SDL_major=2;build_showfont=true",
+      "variants": {
+        "vulnerable": {
+          "revision": "a3c9c332c6696171e7e70b9df4a38714e6477b06",
+          "file": "snapshots/SDL_ttf/a3c9c332c6696171e7e70b9df4a38714e6477b06/showfont.c",
+          "sourceSha256": "368a09ffdd2f5338cecdb56c6fa56f2fb943e201cb66fd998061b921c2193da1",
+          "gitBlobSha1": "a2fcff9490622834fbf01de25ad23121714795de",
+          "bytes": 10336,
+          "lineCount": 342
+        },
+        "safe": {
+          "revision": "2d3aa186d31285924ec28558161926ead3da917d",
+          "file": "snapshots/SDL_ttf/2d3aa186d31285924ec28558161926ead3da917d/showfont.c",
+          "sourceSha256": "ae0257cbe513cc6b92abd4379b59992d23334a4e8f7997eeb61d86ab7d9c6031",
+          "gitBlobSha1": "80eededcba590f09a005914158f06687d26a6636",
+          "bytes": 10379,
+          "lineCount": 342
+        }
+      }
+    },
+    {
+      "pairId": "jemalloc-zero-vsnprintf",
+      "project": "jemalloc/jemalloc",
+      "split": "final",
+      "vulnerableRevision": "eab2b29736a3f499f7be1236950ed9aab57c4267",
+      "fixRevision": "c2d57040f0d281449febb9bb80287e63bfb271fe",
+      "upstreamFile": "src/malloc_io.c",
+      "cwe": "CWE-787",
+      "cve": null,
+      "source": "https://github.com/jemalloc/jemalloc/commit/c2d57040f0d281449febb9bb80287e63bfb271fe",
+      "patchEvidence": "sources/jemalloc-zero-vsnprintf.patch",
+      "patchSha256": "540d1a639bc6e8189e6332551a0f17312f6fcfd1597541f822c14fde808fc224",
+      "reviewStatus": "author-proposed-independent-review-required",
+      "labelScope": "named-origin-defect-only",
+      "vulnerablePreconditions": "Public wrapper with size=0 reaches output termination and str[size-1] writes before buffer with unsigned underflow.",
+      "safeReasoning": "Guard size!=0 on truncated terminator branch; zero-size invocation writes nothing.",
+      "families": [
+        "arithmetic",
+        "macro branch",
+        "same function"
+      ],
+      "requiredConfiguration": "jemalloc_config_generated=true;size=0",
+      "variants": {
+        "vulnerable": {
+          "revision": "eab2b29736a3f499f7be1236950ed9aab57c4267",
+          "file": "snapshots/jemalloc/eab2b29736a3f499f7be1236950ed9aab57c4267/src/malloc_io.c",
+          "sourceSha256": "f40eba61b443bf4f0173a5fbdd682ff4692daa1a778130a838fa0753266a3a71",
+          "gitBlobSha1": "779cdc05d34381554a2f77716c8ca965130d3dfc",
+          "bytes": 21620,
+          "lineCount": 846
+        },
+        "safe": {
+          "revision": "c2d57040f0d281449febb9bb80287e63bfb271fe",
+          "file": "snapshots/jemalloc/c2d57040f0d281449febb9bb80287e63bfb271fe/src/malloc_io.c",
+          "sourceSha256": "59a654ffc93efd598be38141db00b98deee01c59a05e361ec558d401b3b20d0d",
+          "gitBlobSha1": "9716c6682dad0decf69bbf76a11a944aa4be1287",
+          "bytes": 21635,
+          "lineCount": 846
+        }
+      }
+    },
+    {
+      "pairId": "uri-ipv6-end-read",
+      "project": "uriparser/uriparser",
+      "split": "development",
+      "vulnerableRevision": "499214c7f0b3935c6c14436e6aabb9e82990377d",
+      "fixRevision": "cef25028de5ff872c2e1f0a6c562eb3ea9ecbce4",
+      "upstreamFile": "src/UriParse.c",
+      "cwe": "CWE-125",
+      "cve": null,
+      "source": "https://github.com/uriparser/uriparser/commit/cef25028de5ff872c2e1f0a6c562eb3ea9ecbce4",
+      "patchEvidence": "sources/uri-ipv6-end-read.patch",
+      "patchSha256": "26248288b4f10ce97eac94cca7637efc69a972269060323e5573fc7b8be95810",
+      "reviewStatus": "author-proposed-independent-review-required",
+      "labelScope": "named-origin-defect-only",
+      "vulnerablePreconditions": "Exact-length nonterminated URI //[::44.1 reaches first==afterLast after consuming an IPv4 component; continued IPv6 parser dereferences beyond input.",
+      "safeReasoning": "New end check returns syntax error before the next dereference.",
+      "families": [
+        "macro branch",
+        "caller bounds",
+        "multi-hop calls"
+      ],
+      "requiredConfiguration": "URI_ENABLE_ANSI=1;URI_ENABLE_UNICODE=0;nonterminated_input=true",
+      "variants": {
+        "vulnerable": {
+          "revision": "499214c7f0b3935c6c14436e6aabb9e82990377d",
+          "file": "snapshots/uriparser/499214c7f0b3935c6c14436e6aabb9e82990377d/src/UriParse.c",
+          "sourceSha256": "e1d7ce62957a8174e3d287624139558da00e0164b19526ec1a7daca247b2a644",
+          "gitBlobSha1": "f4bdda9d55fb1cff6339d60ad2c58931124d1e38",
+          "bytes": 65241,
+          "lineCount": 2391
+        },
+        "safe": {
+          "revision": "cef25028de5ff872c2e1f0a6c562eb3ea9ecbce4",
+          "file": "snapshots/uriparser/cef25028de5ff872c2e1f0a6c562eb3ea9ecbce4/src/UriParse.c",
+          "sourceSha256": "343340e2bab272b47c28e614fe1b78e7047d6e4c3433f3ec73a731702e20830f",
+          "gitBlobSha1": "33ac89157dfe1850b2842647ddc8a4e45765a618",
+          "bytes": 65345,
+          "lineCount": 2396
+        }
+      }
+    },
+    {
+      "pairId": "uri-query-ampersand",
+      "project": "uriparser/uriparser",
+      "split": "development",
+      "vulnerableRevision": "f7230d6a0c1b12c9857cf8562a47e2f616713070",
+      "fixRevision": "864f5d4c127def386dd5cc926ad96934b297f04e",
+      "upstreamFile": "src/UriQuery.c",
+      "cwe": "CWE-787",
+      "cve": null,
+      "source": "https://github.com/uriparser/uriparser/commit/864f5d4c127def386dd5cc926ad96934b297f04e",
+      "patchEvidence": "sources/uri-query-ampersand.patch",
+      "patchSha256": "28880d25be8e806d4539b41ed60ae83f3c99e2b8f6c21b140a50b11862b0ec72",
+      "reviewStatus": "author-proposed-independent-review-required",
+      "labelScope": "named-origin-defect-only",
+      "vulnerablePreconditions": "First query item does not change ampersandLen for writing mode, so capacity check of second item misses the separator and permits a one-byte-short destination.",
+      "safeReasoning": "Set separator length after first item so later capacity checks include ampersand.",
+      "families": [
+        "macro branch",
+        "arithmetic",
+        "same function"
+      ],
+      "requiredConfiguration": "URI_ENABLE_ANSI=1;URI_ENABLE_UNICODE=0;second_query_item=true",
+      "variants": {
+        "vulnerable": {
+          "revision": "f7230d6a0c1b12c9857cf8562a47e2f616713070",
+          "file": "snapshots/uriparser/f7230d6a0c1b12c9857cf8562a47e2f616713070/src/UriQuery.c",
+          "sourceSha256": "dae33357543b2df479ee434a8e27f8d60c1fbe1e3cbdb5c26059ec9b3aef1f7d",
+          "gitBlobSha1": "5fd6b68ced301c4a079eefc07c2a1e0b66e2ec57",
+          "bytes": 12215,
+          "lineCount": 460
+        },
+        "safe": {
+          "revision": "864f5d4c127def386dd5cc926ad96934b297f04e",
+          "file": "snapshots/uriparser/864f5d4c127def386dd5cc926ad96934b297f04e/src/UriQuery.c",
+          "sourceSha256": "3f25e4f6652422d8473e7ec097d9159edbda1877ac3926fa6623564359935394",
+          "gitBlobSha1": "eb221576efd980e714cbc21ef4ce0c1230f9fc89",
+          "bytes": 12237,
+          "lineCount": 461
+        }
+      }
+    },
+    {
+      "pairId": "uri-owner-oom",
+      "project": "uriparser/uriparser",
+      "split": "development",
+      "vulnerableRevision": "c035376bab8098aa2bfc6d173fe3d456b5050c73",
+      "fixRevision": "07d5a0ccb462b754e245290c7404f127f2bab08a",
+      "upstreamFile": "src/UriNormalize.c",
+      "cwe": "CWE-416",
+      "cve": null,
+      "source": "https://github.com/uriparser/uriparser/commit/07d5a0ccb462b754e245290c7404f127f2bab08a",
+      "patchEvidence": "sources/uri-owner-oom.patch",
+      "patchSha256": "749152e5d24856c52f1e99015582c4bccaf5dd3df85d78563de01ea0e1f290f7",
+      "reviewStatus": "author-proposed-independent-review-required",
+      "labelScope": "named-origin-defect-only",
+      "vulnerablePreconditions": "Path ownership allocation failure starts cleanup with ranger->next!=walker, causing traversal/free beyond the intended prefix, particularly when walker is the first node.",
+      "safeReasoning": "Terminate cleanup when ranger==walker and free only successfully owned predecessor nodes.",
+      "families": [
+        "macro branch",
+        "lifetime aliases",
+        "struct members"
+      ],
+      "requiredConfiguration": "URI_ENABLE_ANSI=1;URI_ENABLE_UNICODE=0;allocation_failure=true",
+      "variants": {
+        "vulnerable": {
+          "revision": "c035376bab8098aa2bfc6d173fe3d456b5050c73",
+          "file": "snapshots/uriparser/c035376bab8098aa2bfc6d173fe3d456b5050c73/src/UriNormalize.c",
+          "sourceSha256": "bc12a18c31f51054a5bcdf195ffdbb64a580b5dbc9c6507166b7cefac639e284",
+          "gitBlobSha1": "dbbc23e673b705350bbd2062356e2a3c7e715c41",
+          "bytes": 21005,
+          "lineCount": 726
+        },
+        "safe": {
+          "revision": "07d5a0ccb462b754e245290c7404f127f2bab08a",
+          "file": "snapshots/uriparser/07d5a0ccb462b754e245290c7404f127f2bab08a/src/UriNormalize.c",
+          "sourceSha256": "e03793c48820e9949d264f7d242c636b79976c0e4292ed5051568672f422407a",
+          "gitBlobSha1": "49db9fff1a92aaf49f52dacafbea33ef3a13920e",
+          "bytes": 21062,
+          "lineCount": 728
+        }
+      }
+    },
+    {
+      "pairId": "uri-query-malloc-size",
+      "project": "uriparser/uriparser",
+      "split": "development",
+      "vulnerableRevision": "a532d840260072ef6b13c39e3e391240ceacfb52",
+      "fixRevision": "bb6b9b3f25fbafeb12dac68574d9f677b09880e3",
+      "upstreamFile": "src/UriQuery.c",
+      "cwe": "CWE-190",
+      "cve": null,
+      "source": "https://github.com/uriparser/uriparser/commit/bb6b9b3f25fbafeb12dac68574d9f677b09880e3",
+      "patchEvidence": "sources/uri-query-malloc-size.patch",
+      "patchSha256": "46a4abaee1b1602b7c14086501e790ea7d5f33d04a51b4037ce0963efd93493d",
+      "reviewStatus": "author-proposed-independent-review-required",
+      "labelScope": "named-origin-defect-only",
+      "vulnerablePreconditions": "Chars-required result INT_MAX is incremented in signed int and then used to allocate query output; large wide-character output also multiplies allocation size.",
+      "safeReasoning": "Reject INT_MAX before increment and use calloc count/element-size rather than unchecked multiplication.",
+      "families": [
+        "macro branch",
+        "arithmetic",
+        "two-hop calls"
+      ],
+      "requiredConfiguration": "URI_ENABLE_ANSI=1;URI_ENABLE_UNICODE=0;sizeof(int)=4",
+      "variants": {
+        "vulnerable": {
+          "revision": "a532d840260072ef6b13c39e3e391240ceacfb52",
+          "file": "snapshots/uriparser/a532d840260072ef6b13c39e3e391240ceacfb52/src/UriQuery.c",
+          "sourceSha256": "acfbf0c52d8ebbbe3fbc758074a923da6f668bcb393b61cd3f8b60e0fff80bf1",
+          "gitBlobSha1": "b2734bc2c8f2620c5d61cf40b0d8b7f582c8a378",
+          "bytes": 13522,
+          "lineCount": 501
+        },
+        "safe": {
+          "revision": "bb6b9b3f25fbafeb12dac68574d9f677b09880e3",
+          "file": "snapshots/uriparser/bb6b9b3f25fbafeb12dac68574d9f677b09880e3/src/UriQuery.c",
+          "sourceSha256": "b1a02bb911b196ba8e87fcbd3bb2648499b99a9f133f232835fcbb664185b05b",
+          "gitBlobSha1": "4885ff05ca436f2ed92ac31e5a5aad8b59157a26",
+          "bytes": 13587,
+          "lineCount": 504
+        }
+      }
+    },
+    {
+      "pairId": "minizip-hash-record-capacity",
+      "project": "zlib-ng/minizip-ng",
+      "split": "development",
+      "vulnerableRevision": "257e889579f74055ab545bc6b5a97b24b21560ec",
+      "fixRevision": "4eee41620260606c0bf612b73150a744c6759cf4",
+      "upstreamFile": "mz_zip_rw.c",
+      "cwe": "CWE-787",
+      "cve": null,
+      "source": "https://github.com/zlib-ng/minizip-ng/commit/4eee41620260606c0bf612b73150a744c6759cf4",
+      "patchEvidence": "sources/minizip-hash-record-capacity.patch",
+      "patchSha256": "e21a3ff329055634862a5439b058f33953ca24e8bd984bbb6119135f9d4ce5fc",
+      "reviewStatus": "author-proposed-independent-review-required",
+      "labelScope": "named-origin-defect-only",
+      "vulnerablePreconditions": "Two hash extra records poison caller digest_size; validated small cur_digest_size then causes digest_size bytes to copy into 256-byte stack buffer in entry-save verification.",
+      "safeReasoning": "Read cur_digest_size, whose bound against MZ_HASH_MAX_SIZE was checked.",
+      "families": [
+        "struct members",
+        "caller capacity",
+        "multi-hop calls"
+      ],
+      "requiredConfiguration": "MZ_ZIP_NO_ENCRYPTION=0;hash_extra_fields=true",
+      "variants": {
+        "vulnerable": {
+          "revision": "257e889579f74055ab545bc6b5a97b24b21560ec",
+          "file": "snapshots/minizip-ng/257e889579f74055ab545bc6b5a97b24b21560ec/mz_zip_rw.c",
+          "sourceSha256": "f86b8423f171a535b10de88c2605a3a9dcd21263db704a9ac6c3e34fcc00cdff",
+          "gitBlobSha1": "baed7303afdea27ec2ca64bfa4ddd266fa8ca3a7",
+          "bytes": 65254,
+          "lineCount": 2065
+        },
+        "safe": {
+          "revision": "4eee41620260606c0bf612b73150a744c6759cf4",
+          "file": "snapshots/minizip-ng/4eee41620260606c0bf612b73150a744c6759cf4/mz_zip_rw.c",
+          "sourceSha256": "7855bb6832a3385a79a47edc72f5fe37a65cc57c8f49a97474f34c33ba029465",
+          "gitBlobSha1": "2307dd5e57edb4f1ecd436c5ab196e8a0ea3c423",
+          "bytes": 65319,
+          "lineCount": 2065
+        }
+      }
+    },
+    {
+      "pairId": "minizip-iconv-scope",
+      "project": "zlib-ng/minizip-ng",
+      "split": "development",
+      "vulnerableRevision": "c665368d7f72edc5dffe97e9dc75a3213b72e22b",
+      "fixRevision": "4f46a3d79982d1120178619391189dc987e1c84d",
+      "upstreamFile": "mz_os_posix.c",
+      "cwe": "CWE-825",
+      "cve": null,
+      "source": "https://github.com/zlib-ng/minizip-ng/commit/4f46a3d79982d1120178619391189dc987e1c84d",
+      "patchEvidence": "sources/minizip-iconv-scope.patch",
+      "patchSha256": "621cd5f69f5544d1b6437a34a6374342ce4bf5b4f8b975d6485812fb0128edfd",
+      "reviewStatus": "author-proposed-independent-review-required",
+      "labelScope": "named-origin-defect-only",
+      "vulnerablePreconditions": "Non-UTF8 encoding branch stores pointer to block-local string_encoding then uses pointer in iconv_open after automatic object lifetime ends.",
+      "safeReasoning": "Move string_encoding to enclosing function scope so iconv_open reads live storage.",
+      "families": [
+        "conditional macro",
+        "lifetime aliases",
+        "same function"
+      ],
+      "requiredConfiguration": "HAVE_ICONV=1;platform=POSIX;encoding!=MZ_ENCODING_UTF8",
+      "variants": {
+        "vulnerable": {
+          "revision": "c665368d7f72edc5dffe97e9dc75a3213b72e22b",
+          "file": "snapshots/minizip-ng/c665368d7f72edc5dffe97e9dc75a3213b72e22b/mz_os_posix.c",
+          "sourceSha256": "712a0789e20fd6fc193733bd8d053883583fb4c16cc37d19e0ef17b3d738e5b0",
+          "gitBlobSha1": "3422fbfe3ed753094f505a1069999af6890eab66",
+          "bytes": 8948,
+          "lineCount": 368
+        },
+        "safe": {
+          "revision": "4f46a3d79982d1120178619391189dc987e1c84d",
+          "file": "snapshots/minizip-ng/4f46a3d79982d1120178619391189dc987e1c84d/mz_os_posix.c",
+          "sourceSha256": "f60d542cec4c5c25259876f87a97910964cd40cb4512b6aff503f02b9ea2efff",
+          "gitBlobSha1": "08b8299c227c8867fc865e253631e3c7a40db92e",
+          "bytes": 8940,
+          "lineCount": 368
+        }
+      }
+    },
+    {
+      "pairId": "minizip-encrypted-negative-size",
+      "project": "zlib-ng/minizip-ng",
+      "split": "development",
+      "vulnerableRevision": "86dd3e2b5628125dc6a7d17287187c0732d1bc70",
+      "fixRevision": "34dafc4bc1c13d43709d8f3700ffe807b5ee9bd2",
+      "upstreamFile": "mz_zip.c",
+      "cwe": "CWE-787",
+      "cve": null,
+      "source": "https://github.com/zlib-ng/minizip-ng/commit/34dafc4bc1c13d43709d8f3700ffe807b5ee9bd2",
+      "patchEvidence": "sources/minizip-encrypted-negative-size.patch",
+      "patchSha256": "14421cce623523c1c23b9f223da1acb11152aa704547344e31f425c42daa3651",
+      "reviewStatus": "author-proposed-independent-review-required",
+      "labelScope": "named-origin-defect-only",
+      "vulnerablePreconditions": "Encrypted ZIP declares compressed length smaller than encryption header/footer; negative max_total_in reaches decompression stream and permits negative-size memory copy.",
+      "safeReasoning": "Reject negative remaining length before opening compression stream and reject negative generic stream read sizes.",
+      "families": [
+        "struct members",
+        "arithmetic",
+        "three-hop calls"
+      ],
+      "requiredConfiguration": "AES_or_PKCRYPT=true;compressed_size<header_plus_footer",
+      "variants": {
+        "vulnerable": {
+          "revision": "86dd3e2b5628125dc6a7d17287187c0732d1bc70",
+          "file": "snapshots/minizip-ng/86dd3e2b5628125dc6a7d17287187c0732d1bc70/mz_zip.c",
+          "sourceSha256": "65a2355e80532887dc2f812458cd24350c256e3621802ccca7374e665dbc5383",
+          "gitBlobSha1": "4c7beb99a64c4f37319eee4138d99aeecb726a4b",
+          "bytes": 106279,
+          "lineCount": 2846
+        },
+        "safe": {
+          "revision": "34dafc4bc1c13d43709d8f3700ffe807b5ee9bd2",
+          "file": "snapshots/minizip-ng/34dafc4bc1c13d43709d8f3700ffe807b5ee9bd2/mz_zip.c",
+          "sourceSha256": "f9d4b9f2818505a4e835672dac96731bb883bbf546d307790b4dbc81b334b283",
+          "gitBlobSha1": "902d327cb230907d5a395c4a4eb49c373a976fc3",
+          "bytes": 106431,
+          "lineCount": 2851
+        }
+      }
+    },
+    {
+      "pairId": "pugixml-file-allocation-size",
+      "project": "zeux/pugixml",
+      "split": "development",
+      "vulnerableRevision": "05fc589176abfb84b0e25a2e3ef907395d11cec1",
+      "fixRevision": "8b863f56ade659933bc4bfd3a65e3a3a368c92ea",
+      "upstreamFile": "src/pugixml.cpp",
+      "cwe": "CWE-190",
+      "cve": null,
+      "source": "https://github.com/zeux/pugixml/commit/8b863f56ade659933bc4bfd3a65e3a3a368c92ea",
+      "patchEvidence": "sources/pugixml-file-allocation-size.patch",
+      "patchSha256": "a862416023c4f28b32ae007108a76606a6f70a5d81961ffa0ce66a72cfe98cec",
+      "reviewStatus": "author-proposed-independent-review-required",
+      "labelScope": "named-origin-defect-only",
+      "vulnerablePreconditions": "On 32-bit size_t a near-SIZE_MAX file size plus trailing character wraps allocation size before file data is read into that undersized allocation.",
+      "safeReasoning": "Reject file size when suffix addition would overflow before allocation/read. Scope excludes the independent wide-character conversion allocation.",
+      "families": [
+        "arithmetic",
+        "same function",
+        "safe counterpart"
+      ],
+      "requiredConfiguration": "sizeof(size_t)=4;PUGIXML_WCHAR_MODE=0;file_loading=true",
+      "variants": {
+        "vulnerable": {
+          "revision": "05fc589176abfb84b0e25a2e3ef907395d11cec1",
+          "file": "snapshots/pugixml/05fc589176abfb84b0e25a2e3ef907395d11cec1/src/pugixml.cpp",
+          "sourceSha256": "e75e2adbd6bbca48a9e38aa0fb3964fb5e872532addd01e2bd088f52d45b1235",
+          "gitBlobSha1": "1afc339db16a9e5877942c79928ba2478b56b248",
+          "bytes": 357784,
+          "lineCount": 13605
+        },
+        "safe": {
+          "revision": "8b863f56ade659933bc4bfd3a65e3a3a368c92ea",
+          "file": "snapshots/pugixml/8b863f56ade659933bc4bfd3a65e3a3a368c92ea/src/pugixml.cpp",
+          "sourceSha256": "ce9e127b5af6bdf7ff4ae2ec15b7e0e1bb225bf2a55e6fb345abe47a400e40e2",
+          "gitBlobSha1": "b8fb8a90fdc617ab96259debe6571812e472eb72",
+          "bytes": 358152,
+          "lineCount": 13609
+        }
+      }
+    }
+  ],
+  "scannerExecuted": false,
+  "approvedPairs": 0
+}

@@ -1,0 +1,26 @@
+
+dataset audit integrity tests
+  ok   valid JSON, results present, parse errors present
+  ok   process missing (spawn error / ENOENT)
+  ok   process timeout
+  ok   invalid JSON from scanner
+  ok   valid JSON with invalid schema (non-object or null)
+  ok   malformed scanner object: results is not an array
+  ok   malformed scanner object: results contains null or non-object findings
+  ok   malformed scanner object: results finding missing required keys
+  ok   malformed scanner object: results finding with non-integer, non-positive, or inverted line numbers
+  ok   malformed scanner object: results finding with whitespace or empty check_id or path
+  ok   process signal termination (SIGKILL) captured as scanner failure
+  ok   non-success exit containing parseable JSON is captured as scanner failure and accounted for in terminal states
+  ok   a clean unit with no findings is legitimate when scanner succeeds
+  ok   one finding with a missing unit mapping is explicitly failed and accounted for
+  ok   one contract computation throws: recorded as failure, not silently dropped
+  ok   one half of a pair is unavailable during pair selection
+  ok   one ranking/adjudication computation throws: recorded as failure, not silently dropped
+  ok   parseSemgrepErrors distinguishes total parse failure from partial warning
+  ok   incomplete scan failures with allowFailure=false throw descriptive exceptions
+  ok   all units valid, counts reconcile, primary report permitted
+  ok   interval analysis error on unreadable unit file is captured in scanner errors without crashing
+  ok   source reading failure during adjudicateCorpus is recorded in failures and invalidates metrics
+
+22 dataset audit integrity checks passed

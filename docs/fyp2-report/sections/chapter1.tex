@@ -1,0 +1,187 @@
+\chapter{Introduction}
+\label{sec:introduction}
+VulsDetector is a Visual Studio Code extension that helps developers review C/C++ static-analysis findings. The FYP-I prototype ran static analyzers and passed each alert to two fine-tuned language models: a classifier that decided whether the alert should be kept, and an explainer that described it. FYP-II changed who is allowed to decide. Every scanner finding now stays visible. A symbolic judge marks a finding as a violation or as safe only when it can cite the source facts that establish that verdict, and otherwise records the finding as unresolved together with the question that remains open. Language models still explain findings and propose repairs, but their output is advisory: it cannot hide a finding, and a proposed repair is applied only after independent checks pass. This chapter describes the problem that motivated this change and the requirements of the final system.
+
+\section{Background}
+Static application security testing (SAST) tools search source code for patterns associated with known weaknesses, such as an unchecked copy into a fixed-size buffer. They scale to large code bases and need no test inputs, which is why they are widely deployed. Their output, however, is a list of \emph{candidate} problems. A rule that flags a call to \texttt{memcpy} cannot by itself tell whether the copy fits the destination, because the size of the destination is often declared in another file, the length may be checked by the caller, and a macro may fix the bound at compile time. Developers therefore face many alerts that cannot be settled from the flagged line alone.
+
+Empirical studies show that both sides of this problem are serious for C. On real-world projects with known CVEs, state-of-the-art static C analyzers missed between 47\% and 80\% of the vulnerabilities, even though the same tools score well on synthetic benchmarks \cite{lipp2022sast}. At the same time, the alerts they do raise often require manual triage. In this project's own early evaluation on the Juliet test suite \cite{boland2012juliet}, the configured Semgrep \cite{semgrep} rules produced 46,540 alerts with an exact-location recall of 6.37\% (Appendix~\ref{app:records}).
+
+Large language models (LLMs) are now widely used to reduce this triage burden. Most published systems give the model the deciding role: it infers missing specifications \cite{li2024iris}, judges whether a path is feasible \cite{li2024llift}, or labels an alert as a true or false positive \cite{iranmanesh2025zerofalse}. This raises coverage, but it also allows an alert to be dismissed on the strength of a model's judgement alone. Evidence on realistic data suggests caution. On the leakage-controlled PrimeVul benchmark, a 7B code model that scored 68.26\% F1 on an earlier benchmark scored only 3.09\% F1 \cite{ding2025primevul}, and state-of-the-art models reached only 54.5\% balanced accuracy in a vulnerability reasoning study \cite{steenhoek2024err}. An incorrect dismissal of a real vulnerability is costly because the developer does not see it.
+
+The FYP-I prototype followed the same pattern: its classifier could filter an alert before the developer saw it. During FYP-II we studied why alerts were hard to decide. When reviewers assessed alerts from function-local snippets they abstained on about 60\% of them, and in each case they named the fact they were missing, most often a callee contract or the capacity of the destination buffer (Section~\ref{sec:rq1}). Many alerts were therefore not hard but \emph{under-determined}: the deciding fact was elsewhere in the repository. This observation shaped the FYP-II design. The system should retrieve such facts from source, decide only when the facts entitle a verdict, and say precisely what is missing when they do not.
+
+\section{Research Problem Statement}
+C/C++ static analyzers report more candidate weaknesses than developers can review, and many of these alerts cannot be settled from the flagged code alone because the deciding fact, such as a buffer capacity, a caller's guarantee or a macro value, is located elsewhere in the repository. Current approaches to alert triage typically let a learned model decide which alerts are real. These approaches report high coverage but offer no guarantee that a real vulnerability will not be dismissed, and their accuracy on realistic C/C++ code is low. Developers therefore lack a review tool that keeps every finding visible, explains a decision by citing the source facts that support it, separates findings that are established from those that remain uncertain, and allows automated repair without allowing an unchecked change into the code. This project addresses that gap for C/C++ in the IDE and measures how much a deliberately conservative judge can decide, how often it is wrong, and what that conservatism costs in comparison with a model-based judge.
+
+\section{Software Requirements Specification}
+This section specifies the requirements of the final FYP-II system. Table~\ref{tab:fyp1_req_status} first records how each FYP-I requirement was carried forward, so that changes in scope are explicit.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Status of the FYP-I requirements in the FYP-II system.}
+\label{tab:fyp1_req_status}
+\begin{tabular}{@{}p{.30\linewidth}p{.62\linewidth}@{}}
+\toprule
+FYP-I requirement & FYP-II status\\
+\midrule
+FR-1 Manual and save-triggered scans & Implemented: file and repository scan commands, and background scanning when a C/C++ file is saved.\\
+FR-2 Dual-engine analysis (Semgrep, CodeQL) & Extended: Cppcheck added and enabled by default; CodeQL enabled but confirmed before each scan; GCC analyzer available as an opt-in engine.\\
+FR-3 Classifier confirms or filters alerts & Removed by design: no model may hide a finding. Alerts are decided by the evidence judge or left unresolved (Chapter~\ref{ch:approach}).\\
+FR-4 Structured explanation & Retained, with a selectable local or remote provider.\\
+FR-5 Fix suggestions & Replaced by verified repair: a suggestion is applied only after the checks in FR-R2 pass.\\
+FR-6 Webview report & Extended: report panel, inline diagnostics and editor Quick Fix actions.\\
+NFR-1 Local-only inference & Changed: local inference remains the default, and a strict privacy mode blocks remote providers.\\
+NFR-4 Precision through the classifier & Replaced by SND-1 and SND-2 below: decisive verdicts must be supported by source evidence.\\
+NFR-5 Modularity & Implemented: scanning, evidence resolution and repair verification now live in a shared core separated from the VS Code host, which also serves the CLI and MCP server.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Functional Requirements}
+
+\textit{Module 1: Scanning}
+\begin{enumerate}
+    \item \textbf{FR-S1:} The system shall scan the active C/C++ file or an entire repository on command.
+    \item \textbf{FR-S2:} The system shall run Semgrep \cite{semgrep} and Cppcheck \cite{marjamaki2010cppcheck} by default, run CodeQL \cite{avgustinov2016ql} after the user confirms it for the scan, and run the GCC analyzer \cite{malcolm2020gcc} when the user enables it.
+    \item \textbf{FR-S3:} The system shall rescan a C/C++ file in the background when it is saved and publish the results as editor diagnostics, discarding results that belong to an older version of the file.
+    \item \textbf{FR-S4:} When one engine fails or skips a file, the system shall keep the findings of the other engines and record which analysis did not complete.
+\end{enumerate}
+
+\textit{Module 2: Findings management}
+\begin{enumerate}
+    \item \textbf{FR-F1:} The system shall assign each finding a stable identifier and mark it as new, changed or existing relative to the previous scan of the workspace.
+    \item \textbf{FR-F2:} The system shall group findings that refer to the same source location and condition while retaining the evidence of every contributing engine.
+    \item \textbf{FR-F3:} The system shall display every scanner finding in the report and in the editor, whatever the outcome of evidence assessment or AI triage.
+\end{enumerate}
+
+\textit{Module 3: Evidence judge}
+\begin{enumerate}
+    \item \textbf{FR-J1:} For findings in the supported property families (extent and range, allocation arithmetic, pointer lifetime, null dereference, format-string provenance and format-argument type), the system shall classify each finding as \emph{violation}, \emph{safety evidenced} or \emph{unresolved}.
+    \item \textbf{FR-J2:} A violation or safety verdict shall list the source facts it relies on, each with its file and line.
+    \item \textbf{FR-J3:} An unresolved finding shall record why no verdict was reached, including the specific fact that would settle it when one can be named.
+    \item \textbf{FR-J4:} The system shall resolve facts such as array capacities, macro values, structure fields and allocation sizes from the workspace source when they are not visible in the enclosing function.
+\end{enumerate}
+
+\textit{Module 4: AI assistance}
+\begin{enumerate}
+    \item \textbf{FR-A1:} On request, the system shall generate an explanation of a finding using the configured provider (Ollama, Groq, Gemini or automatic fallback).
+    \item \textbf{FR-A2:} When the user opts in, the system shall attach an AI triage opinion (supports, refutes or needs context) to a finding without hiding the finding or changing its evidence verdict.
+\end{enumerate}
+
+\textit{Module 5: Repair}
+\begin{enumerate}
+    \item \textbf{FR-R1:} On request, the system shall generate a candidate repair for a finding and apply it only to a temporary copy of the source.
+    \item \textbf{FR-R2:} Before a repair can be marked verified, the system shall check that the patched code parses, that the originating rule no longer fires, that no new finding appears, and that the relevant property holds; user-configured test or witness commands shall also pass.
+    \item \textbf{FR-R3:} After the developer approves a verified repair, the system shall revalidate it against the current source, apply it, check the saved file and roll back the change if that check fails.
+    \item \textbf{FR-R4:} A repair applied through a manual override shall be labelled unverified, shall carry no verification certificate, and shall record its manual status.
+\end{enumerate}
+
+\textit{Module 6: Reporting}
+\begin{enumerate}
+    \item \textbf{FR-P1:} The system shall present findings in a report panel that shows, for each finding, its engines, its evidence verdict, the supporting or missing facts, and the coverage of the scan.
+    \item \textbf{FR-P2:} The system shall offer editor Quick Fix actions for findings that have an explanation or repair available.
+\end{enumerate}
+
+\textit{Module 7: Interfaces beyond the editor}
+\begin{enumerate}
+    \item \textbf{FR-I1:} The system shall provide a command-line scan that writes JSON and SARIF \cite{oasis2020sarif} reports containing every finding, its abstention reason and the per-engine coverage, and whose exit code distinguishes a gating finding from incomplete coverage.
+    \item \textbf{FR-I2:} The system shall provide a CI workflow that scans the C/C++ files changed by a pull request and uploads the SARIF report.
+    \item \textbf{FR-I3:} The system shall provide an MCP server \cite{mcp2025spec}, rooted in one directory, with tools to scan a file or a diff, resolve a source fact and verify a proposed patch; the editor bridge to it shall be off by default and limited to trusted workspace folders.
+\end{enumerate}
+
+\subsection{Non-Functional Requirements}
+
+\textbf{Soundness:}
+\begin{itemize}
+    \item \textbf{SND-1:} The evidence judge shall produce zero unsafe refutations (a safety verdict on code that violates the property) on the project's regression gate, which comprises the mutation-audit cells, counter-example fixtures and real-finding perturbations recorded in the soundness audit. Any failure blocks a release.
+    \item \textbf{SND-2:} No model output shall be used as a fact in a violation or safety verdict.
+\end{itemize}
+
+\textbf{Reliability:}
+\begin{itemize}
+    \item \textbf{REL-1:} A failure of one analysis engine shall not remove findings already produced by another engine; the report shall name the failed analysis.
+    \item \textbf{REL-2:} A repair whose post-application check fails shall be rolled back automatically.
+\end{itemize}
+
+\textbf{Usability:}
+\begin{itemize}
+    \item \textbf{USE-1:} A file scan, a repository scan, an explanation and a repair shall each be available from a single command or report-panel action.
+    \item \textbf{USE-2:} Verified, unverified and manually overridden repairs shall be visually distinguishable in the report.
+\end{itemize}
+
+\textbf{Performance:}
+\begin{itemize}
+    \item \textbf{PER-1:} Save-triggered scanning shall coalesce saves made within 250\,ms of each other and shall skip files larger than 512\,KiB; both limits are configurable.
+    \item \textbf{PER-2:} The system shall log the elapsed time from a save to the publication of its diagnostics, so that interactive latency can be measured.
+\end{itemize}
+
+\textbf{Security and privacy:}
+\begin{itemize}
+    \item \textbf{SEC-1:} In strict privacy mode, the system shall send no source code to a remote provider and shall accept only a loopback address for the local model endpoint.
+    \item \textbf{SEC-2:} The system shall provide commands that store provider API keys in the editor's secret storage rather than in source files.
+\end{itemize}
+
+\section{Work Distribution}
+Table~\ref{tab:work_dist_fyp1} records the work distribution reported for FYP-I. Table~\ref{tab:work_dist_fyp2} records the completed FYP-II work.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Work distribution for FYP-I.}
+\label{tab:work_dist_fyp1}
+\begin{tabular}{@{}p{7.4cm}ccc@{}}
+\toprule
+\textbf{Task} & \textbf{Maham} & \textbf{Faiq} & \textbf{Hassan} \\
+\midrule
+Literature Review (Neuro-Symbolic, IRIS) & & \checkmark & \\
+Literature Review (LLM-based Detection) & \checkmark & & \\
+Literature Review (GNN \& Embeddings) & & & \checkmark \\
+IRIS pipeline reproduction (CVE-2018-9159) & & \checkmark & \\
+Dataset preprocessing (MegaVul, DiverseVul) & & \checkmark & \\
+NVD enrichment of explainer dataset & & \checkmark & \\
+Classifier model fine-tuning (QLoRA) & & \checkmark & \\
+Explainer model fine-tuning (QLoRA) & & \checkmark & \\
+Semgrep rule authoring (33 rules, 14 CWEs) & \checkmark & \checkmark & \\
+CodeQL integration in WSL & & \checkmark & \\
+VS Code extension (TypeScript) & & \checkmark & \checkmark \\
+Webview UI design & & & \checkmark \\
+Evaluation corpus construction (30 files) & \checkmark & & \checkmark \\
+Eval harness scripting (PowerShell) & & \checkmark & \\
+Mid-report and final report writing & \checkmark & \checkmark & \checkmark \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Work distribution for FYP-II.}
+\label{tab:work_dist_fyp2}
+\begin{tabular}{@{}p{7.4cm}ccc@{}}
+\toprule
+\textbf{Task} & \textbf{Maham} & \textbf{Faiq} & \textbf{Hassan} \\
+\midrule
+Repository scanning and analyzer integration & & \checkmark & \\
+Live editor diagnostics and scan scheduling & & \checkmark & \\
+Alert grouping and source tracking & & \checkmark & \\
+Source indexing and context retrieval & & \checkmark & \\
+Property checks and unresolved verdicts & & \checkmark & \\
+Findings dashboard and evidence display & & \checkmark & \\
+Repair suggestions and patch verification & & \checkmark & \\
+Shared analysis core extraction & & \checkmark & \\
+Command-line interface and CI workflow & & \checkmark & \\
+MCP server and VS Code bridge & & \checkmark & \\
+Cross-interface parity testing & & \checkmark & \\
+Context retrieval ablation study & & \checkmark & \\
+Held-out Juliet rule comparison & & \checkmark & \\
+Open-source scans and TinyKV evaluation & & \checkmark & \\
+Analysis of independent review outcomes & & \checkmark & \\
+Paired repair evaluation & & \checkmark & \\
+Windows IDE demonstration & & \checkmark & \\
+Final report preparation & \checkmark & & \\
+Checking figure and table numbering & \checkmark & & \\
+\bottomrule
+\end{tabular}
+\end{table}

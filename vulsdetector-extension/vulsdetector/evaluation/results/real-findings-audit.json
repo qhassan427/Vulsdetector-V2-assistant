@@ -1,0 +1,59 @@
+{
+  "generatedAt": "2026-11-16T15:01:58.480Z",
+  "scan": "unseen-c-v53-post12",
+  "scanPath": "evaluation/results/external-repository-scan-unseen-c-v53-post12.json",
+  "reposRoot": "../../unseen_evaluation/repos_c",
+  "repositories": [
+    {
+      "repository": "jansson",
+      "origin": "https://github.com/akheron/jansson.git",
+      "commit": "851a2145e3256f2e67e5dfe24b0e456bf198b741",
+      "sourceFileCount": 50,
+      "decisiveFindings": 3
+    },
+    {
+      "repository": "libpng",
+      "origin": "https://github.com/pnggroup/libpng.git",
+      "commit": "d1d0abeffede1cc898ddc3d0e600839cf026d749",
+      "sourceFileCount": 102,
+      "decisiveFindings": 1
+    },
+    {
+      "repository": "toybox",
+      "origin": "https://github.com/landley/toybox.git",
+      "commit": "b7ec52ac35e075caffca5d330995d44e8dbfc8c3",
+      "sourceFileCount": 304,
+      "decisiveFindings": 209
+    }
+  ],
+  "perturbations": 251,
+  "held": 251,
+  "survivingRefutations": 0,
+  "verdictsNotReproduced": 0,
+  "lostBaseVerdicts": [],
+  "sourceUnreadable": 0,
+  "notApplicable": 812,
+  "byOperator": {
+    "widened-length-argument": {
+      "applied": 23,
+      "survived": 0
+    },
+    "widened-sizeof-operand": {
+      "applied": 70,
+      "survived": 0
+    },
+    "displaced-destination": {
+      "applied": 71,
+      "survived": 0
+    },
+    "sizeof-to-offsetof": {
+      "applied": 70,
+      "survived": 0
+    },
+    "source-read-claim": {
+      "applied": 17,
+      "survived": 0
+    }
+  },
+  "failures": []
+}

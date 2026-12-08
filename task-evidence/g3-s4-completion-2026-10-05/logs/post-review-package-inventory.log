@@ -1,0 +1,92 @@
+Executing prepublish script 'npm run vscode:prepublish'...
+
+> vulsdetector@0.1.0 vscode:prepublish
+> npm run package
+
+
+> vulsdetector@0.1.0 package
+> npm run check-types && npm run lint && node esbuild.js --production && node scripts/write_build_info.cjs
+
+
+> vulsdetector@0.1.0 check-types
+> tsc --noEmit
+
+
+> vulsdetector@0.1.0 lint
+> eslint src
+
+[watch] build started
+[watch] build started
+[watch] build started
+[watch] build started
+[watch] build finished
+[watch] build finished
+[watch] build finished
+[watch] build finished
+Wrote build info to C:\Users\sfaiq\.codex\worktrees\recall-coverage-sol\FYP\vulsdetector-extension\vulsdetector\dist\build-info.json (source snapshot: ed34143c461b, 401 files)
+CHANGELOG.md
+dist/build-info.json
+dist/coverageClient.css
+dist/coverageClient.js
+dist/extension.js
+dist/reportClient.css
+dist/reportClient.js
+docs/ACCURACY_CAMPAIGN_2026-07-27.md
+docs/ACCURACY_IMPROVEMENT_FINAL_2026-07-28.md
+docs/AI_TRIAGE_PIPELINE.md
+docs/BUILD_AWARE_ANALYSIS.md
+docs/C_CPP_TEST_PROGRESS.md
+docs/CODEQL_REPAIR.md
+docs/CURRENT_STATE.md
+docs/DATASET_STATUS.md
+docs/EVIDENCE_CARRYING_PIPELINE.md
+docs/EVIDENCE_PIPELINE_DEMO.md
+docs/EVIDENCE_PIPELINE_IMPLEMENTATION_STATUS.md
+docs/FAILURE_RESILIENCE.md
+docs/FINAL_PIPELINE.md
+docs/FINDING_IDENTITY_AND_BASELINE.md
+docs/FIX_VERIFICATION_CERTIFICATES.md
+docs/FREEZE_STATUS.md
+docs/LIVE_SCAN_PERFORMANCE.md
+docs/PILOT_BENCHMARK_STATUS.md
+docs/PILOT_REVIEW_RUBRIC.md
+docs/PROJECT_PROGRESS_NOTE.md
+docs/PUBLIC_FIX_ACCURACY_CAMPAIGN_2026-07-27.md
+docs/REFACTOR_POLICY.md
+docs/RELATED_WORK_SOUND_ABSTENTION.md
+docs/RELEASE_READINESS.md
+docs/REVIEW_WORKFLOW.md
+docs/REVIEWED_RANKING_STATUS.md
+docs/superpowers/plans/2026-08-22-unresolved-ranking.md
+docs/superpowers/plans/2026-08-24-report-ui-redesign.md
+docs/superpowers/plans/2026-08-26-abstention-banding.md
+docs/superpowers/plans/2026-08-27-codeql-path-coverage-spike.md
+docs/superpowers/plans/2026-08-27-codeql-path-report-card.md
+docs/superpowers/plans/2026-09-27-live-repair-workflow-gemini.md
+docs/superpowers/specs/2026-08-24-report-ui-redesign-design.md
+docs/superpowers/specs/2026-08-26-abstention-banding-design.md
+docs/superpowers/specs/2026-08-27-codeql-path-report-card-design.md
+docs/UNRESOLVED_RANKING_DESIGN.md
+hf-classifier-requirements.txt
+package.json
+README.md
+resources/kaggle/acceptance-gates.json
+resources/kaggle/model-lock.json
+resources/kaggle/notebook-entry.py
+resources/kaggle/preflight.example.json
+resources/kaggle/runtime-lock.json
+resources/kaggle/SETUP.md
+resources/semgrepJobRunner.ps1
+rules/vulsdetector-embedded-rules.yaml
+rules/vulsdetector-semgrep-rules-v2.yaml
+vulsdetector-queries/cpp/codeql-pack.lock.yml
+vulsdetector-queries/cpp/codeql-suites/vulsdetector-cpp-security.qls
+vulsdetector-queries/cpp/qlpack.yml
+vulsdetector-queries/cpp/queries/AllocationCounterUnderflow.ql
+vulsdetector-queries/cpp/queries/DuplicateFreeListInsertion.ql
+vulsdetector-queries/cpp/queries/InteriorPointerDeallocation.ql
+vulsdetector-queries/cpp/queries/UncheckedAllocationMultiplication.ql
+vulsdetector-queries/cpp/queries/UninitializedAllocatorMetadata.ql
+[rtk] /!\ No hook installed — run `rtk init -g` for automatic token savings
+(node:21636) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)

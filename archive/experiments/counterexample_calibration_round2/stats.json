@@ -1,0 +1,78 @@
+{
+  "input_records": 1010,
+  "eligible_unused_records": 735,
+  "eligible_by_engine": {
+    "cppcheck": 43,
+    "semgrep": 692
+  },
+  "eligible_groups_by_engine": {
+    "semgrep": 113,
+    "cppcheck": 19
+  },
+  "excluded_record_ids_loaded": 101,
+  "excluded_content_fingerprints_loaded": 101,
+  "excluded_repository_groups_loaded": 43,
+  "exclusion_counts": {
+    "prior_content_fingerprint": 15,
+    "incomplete_context_or_parse_warning": 212,
+    "held_out_repository_group": 48
+  },
+  "selected": 65,
+  "selected_by_target": {
+    "semgrep_true_positive": 40,
+    "cppcheck_false_positive": 25
+  },
+  "selected_groups": 47,
+  "selected_groups_by_engine": {
+    "semgrep": 30,
+    "cppcheck": 19
+  },
+  "selected_rules": {
+    "cppcheck:deallocuse": 2,
+    "semgrep:cwe-119-sprintf-unsafe": 5,
+    "semgrep:cwe-125-memmove-unbounded": 4,
+    "semgrep:cwe-125-memcpy-src-unbounded": 5,
+    "semgrep:cwe-190-malloc-multiplication": 4,
+    "semgrep:cwe-120-strcpy-unsafe": 2,
+    "cppcheck:uninitvar": 2,
+    "semgrep:cwe-191-length-subtraction-as-size": 2,
+    "semgrep:cwe-476-malloc-no-null-check": 3,
+    "cppcheck:nullPointerOutOfMemory": 5,
+    "semgrep:cwe-476-calloc-no-null-check": 3,
+    "semgrep:cwe-119-memcpy-no-bounds": 5,
+    "semgrep:cwe-120-strcat-unsafe": 2,
+    "semgrep:cwe-787-memset-overflow": 3,
+    "cppcheck:invalidPrintfArgType_uint": 1,
+    "cppcheck:autoVariables": 1,
+    "cppcheck:shiftTooManyBitsSigned": 1,
+    "cppcheck:dangerousTypeCast": 2,
+    "cppcheck:invalidPrintfArgType_sint": 2,
+    "cppcheck:nullPointerOutOfResources": 1,
+    "cppcheck:unusedLabelSwitchConfiguration": 1,
+    "semgrep:cwe-190-malloc-addition": 2,
+    "cppcheck:resourceLeak": 1,
+    "cppcheck:uselessAssignmentPtrArg": 1,
+    "cppcheck:ignoredReturnValue": 1,
+    "cppcheck:nullPointerArithmeticRedundantCheck": 1,
+    "cppcheck:invalidscanf": 1,
+    "cppcheck:nullPointerArithmeticOutOfMemory": 1,
+    "cppcheck:nullPointer": 1
+  },
+  "selection_score_ranges": {
+    "semgrep": {
+      "min": 52,
+      "max": 68
+    },
+    "cppcheck": {
+      "min": 24,
+      "max": 45
+    }
+  },
+  "safeguards": [
+    "held-out evaluation repository groups excluded",
+    "prior record IDs and content fingerprints excluded",
+    "selection scores present only in audit_manifest.jsonl",
+    "blind review fields contain no target or proxy label",
+    "two agreeing semantic reviews required before promotion"
+  ]
+}

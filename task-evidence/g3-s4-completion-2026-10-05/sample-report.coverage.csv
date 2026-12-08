@@ -1,0 +1,5 @@
+rowKind,status,file,engine,configurationId,state,sourceMode,mapping,receiptId,issueCodes,issues,includedFiles,excludedFiles,analyzedFiles,completeFiles,partialFiles,failedFiles,skippedFiles,cancelledFiles,unknownFiles,discoveryComplete
+summary,incomplete,,,,,,,,fixture-partial;fixture-failed,"[{""file"":""/fixture/b.c"",""code"":""fixture-partial"",""message"":""Analysis is partial."",""engine"":""semgrep"",""configurationId"":""default""},{""file"":""/fixture/c.c"",""code"":""fixture-failed"",""message"":""Analysis is failed."",""engine"":""semgrep"",""configurationId"":""default""}]",3,0,2,1,1,1,0,0,0,true
+outcome,incomplete,/fixture/a.c,semgrep,default,complete,raw,exact,receipt-mixed-0,,[],,,,,,,,,,
+outcome,incomplete,/fixture/b.c,semgrep,default,partial,raw,exact,receipt-mixed-1,fixture-partial,"[{""code"":""fixture-partial"",""file"":""/fixture/b.c"",""message"":""Analysis is partial.""}]",,,,,,,,,,
+outcome,incomplete,/fixture/c.c,semgrep,default,failed,raw,exact,receipt-mixed-2,fixture-failed,"[{""code"":""fixture-failed"",""file"":""/fixture/c.c"",""message"":""Analysis is failed.""}]",,,,,,,,,,

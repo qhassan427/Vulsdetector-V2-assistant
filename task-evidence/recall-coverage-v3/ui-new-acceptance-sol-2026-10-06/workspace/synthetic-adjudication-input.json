@@ -1,0 +1,214 @@
+{
+  "synthetic": true,
+  "findings": [
+    {
+      "file": "D:\\FYP\\task-evidence\\recall-coverage-v3\\ui-new-acceptance-sol-2026-10-06\\workspace\\bugs\\lifetime.c",
+      "startLine": 2,
+      "endLine": 2,
+      "cwe": "CWE-416",
+      "ruleId": "synthetic-lifetime-0",
+      "engine": "vulsdetector-structural",
+      "message": "SYNTHETIC lifetime presentation case: violation-supported",
+      "code": "#include <stdlib.h>\nint bad(void) { int *p = malloc(sizeof(int)); free(p); return *p; }\n",
+      "findingCode": "return *p;",
+      "evidenceLedger": [
+        {
+          "source": "semantic",
+          "validator": "lifetime",
+          "effect": "supports",
+          "reason": "p is accessed after release."
+        }
+      ],
+      "evidenceContract": {
+        "version": 1,
+        "claim": {
+          "id": "vec-d0bbb1455a0a10df2b34",
+          "propertyPack": "pointer-lifetime",
+          "cwe": "CWE-416",
+          "property": "the affected pointer must not be used after release",
+          "sink": "return *p;",
+          "subject": "SYNTHETIC",
+          "range": {
+            "file": "D:\\FYP\\task-evidence\\recall-coverage-v3\\ui-new-acceptance-sol-2026-10-06\\workspace\\bugs\\lifetime.c",
+            "startLine": 2,
+            "endLine": 2,
+            "coordinateSpace": "file"
+          }
+        },
+        "outcome": "violation-supported",
+        "summary": "SYNTHETIC violation-supported contract fixture; not a scanner or recall result.",
+        "facts": [
+          {
+            "kind": "sink",
+            "statement": "return *p;",
+            "range": {
+              "file": "D:\\FYP\\task-evidence\\recall-coverage-v3\\ui-new-acceptance-sol-2026-10-06\\workspace\\bugs\\lifetime.c",
+              "startLine": 2,
+              "endLine": 2,
+              "coordinateSpace": "file"
+            },
+            "provenance": "structural"
+          }
+        ],
+        "assumptions": [
+          "SYNTHETIC presentation fixture only"
+        ],
+        "missingEvidence": [],
+        "abstentions": [
+          {
+            "band": "nothing-established",
+            "detail": "decisive pointer-lifetime facts for the reported sink"
+          }
+        ],
+        "coverage": {
+          "scope": "enclosing-function",
+          "completeForVerdict": false,
+          "analyzedLines": 3,
+          "unsupportedConstructs": []
+        },
+        "sourceSha256": "f70869eb6c1a8a5b64b08966b5cc23d4c56cc69023cda6e87e68eeb032c44901",
+        "evidenceSha256": "d353691370ed81d3323822a825bcade495a0e42fe95f244d8550d861cc8f57b4"
+      }
+    },
+    {
+      "file": "D:\\FYP\\task-evidence\\recall-coverage-v3\\ui-new-acceptance-sol-2026-10-06\\workspace\\bugs\\lifetime.c",
+      "startLine": 2,
+      "endLine": 2,
+      "cwe": "CWE-416",
+      "ruleId": "synthetic-lifetime-1",
+      "engine": "vulsdetector-structural",
+      "message": "SYNTHETIC lifetime presentation case: unresolved",
+      "code": "#include <stdlib.h>\nint bad(void) { int *p = malloc(sizeof(int)); free(p); return *p; }\n",
+      "findingCode": "return *p;",
+      "evidenceLedger": [
+        {
+          "source": "semantic",
+          "validator": "lifetime",
+          "effect": "inconclusive",
+          "reason": "Release operations for p occur in mutually exclusive control-flow branches."
+        }
+      ],
+      "evidenceContract": {
+        "version": 1,
+        "claim": {
+          "id": "vec-20afdc966a117c3aaca5",
+          "propertyPack": "pointer-lifetime",
+          "cwe": "CWE-416",
+          "property": "the affected pointer must not be used after release",
+          "sink": "return *p;",
+          "subject": "SYNTHETIC",
+          "range": {
+            "file": "D:\\FYP\\task-evidence\\recall-coverage-v3\\ui-new-acceptance-sol-2026-10-06\\workspace\\bugs\\lifetime.c",
+            "startLine": 2,
+            "endLine": 2,
+            "coordinateSpace": "file"
+          }
+        },
+        "outcome": "unresolved",
+        "summary": "SYNTHETIC unresolved contract fixture; not a scanner or recall result.",
+        "facts": [
+          {
+            "kind": "sink",
+            "statement": "return *p;",
+            "range": {
+              "file": "D:\\FYP\\task-evidence\\recall-coverage-v3\\ui-new-acceptance-sol-2026-10-06\\workspace\\bugs\\lifetime.c",
+              "startLine": 2,
+              "endLine": 2,
+              "coordinateSpace": "file"
+            },
+            "provenance": "structural"
+          }
+        ],
+        "assumptions": [
+          "SYNTHETIC presentation fixture only"
+        ],
+        "missingEvidence": [
+          "Usable pointer-lifetime fact is missing"
+        ],
+        "abstentions": [
+          {
+            "band": "nothing-established",
+            "detail": "decisive pointer-lifetime facts for the reported sink"
+          }
+        ],
+        "coverage": {
+          "scope": "enclosing-function",
+          "completeForVerdict": false,
+          "analyzedLines": 3,
+          "unsupportedConstructs": []
+        },
+        "sourceSha256": "f70869eb6c1a8a5b64b08966b5cc23d4c56cc69023cda6e87e68eeb032c44901",
+        "evidenceSha256": "0564aca250e20c4ae8c0b2c20fdf8eabf230dd86d7879f2239b04e84b666d89a"
+      }
+    },
+    {
+      "file": "D:\\FYP\\task-evidence\\recall-coverage-v3\\ui-new-acceptance-sol-2026-10-06\\workspace\\bugs\\lifetime.c",
+      "startLine": 2,
+      "endLine": 2,
+      "cwe": "CWE-416",
+      "ruleId": "synthetic-lifetime-2",
+      "engine": "vulsdetector-structural",
+      "message": "SYNTHETIC lifetime presentation case: bounded-safety-evidenced",
+      "code": "#include <stdlib.h>\nint bad(void) { int *p = malloc(sizeof(int)); free(p); return *p; }\n",
+      "findingCode": "return *p;",
+      "evidenceLedger": [
+        {
+          "source": "semantic",
+          "validator": "lifetime",
+          "effect": "refutes",
+          "reason": "p receives a fresh allocation before its later use and release."
+        }
+      ],
+      "evidenceContract": {
+        "version": 1,
+        "claim": {
+          "id": "vec-db36b30ff295e607b4c1",
+          "propertyPack": "pointer-lifetime",
+          "cwe": "CWE-416",
+          "property": "the affected pointer must not be used after release",
+          "sink": "return *p;",
+          "subject": "SYNTHETIC",
+          "range": {
+            "file": "D:\\FYP\\task-evidence\\recall-coverage-v3\\ui-new-acceptance-sol-2026-10-06\\workspace\\bugs\\lifetime.c",
+            "startLine": 2,
+            "endLine": 2,
+            "coordinateSpace": "file"
+          }
+        },
+        "outcome": "bounded-safety-evidenced",
+        "summary": "SYNTHETIC bounded-safety-evidenced contract fixture; not a scanner or recall result.",
+        "facts": [
+          {
+            "kind": "sink",
+            "statement": "return *p;",
+            "range": {
+              "file": "D:\\FYP\\task-evidence\\recall-coverage-v3\\ui-new-acceptance-sol-2026-10-06\\workspace\\bugs\\lifetime.c",
+              "startLine": 2,
+              "endLine": 2,
+              "coordinateSpace": "file"
+            },
+            "provenance": "structural"
+          }
+        ],
+        "assumptions": [
+          "SYNTHETIC presentation fixture only"
+        ],
+        "missingEvidence": [],
+        "abstentions": [
+          {
+            "band": "nothing-established",
+            "detail": "decisive pointer-lifetime facts for the reported sink"
+          }
+        ],
+        "coverage": {
+          "scope": "enclosing-function",
+          "completeForVerdict": false,
+          "analyzedLines": 3,
+          "unsupportedConstructs": []
+        },
+        "sourceSha256": "f70869eb6c1a8a5b64b08966b5cc23d4c56cc69023cda6e87e68eeb032c44901",
+        "evidenceSha256": "842d4cc546612186083da7b7c2ad432c7653146881cb28afabaacd65cd87d9d4"
+      }
+    }
+  ]
+}

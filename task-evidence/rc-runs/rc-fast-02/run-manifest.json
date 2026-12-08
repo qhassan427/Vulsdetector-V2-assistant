@@ -1,0 +1,281 @@
+{
+  "runId": "rc-fast-02",
+  "profile": "fast",
+  "status": "passed",
+  "startTime": "2026-09-06T13:31:52.123Z",
+  "endTime": "2026-09-06T13:32:11.684Z",
+  "durationMs": 19558,
+  "source": {
+    "cwd": "D:\\FYP\\vulsdetector-extension\\vulsdetector",
+    "revision": "013d9b287307d17b896d89f0b7ac07818ef56ebf",
+    "dirty": true,
+    "dirtyFingerprint": "3c3eea86afd5d3951b53639672a06aa957a8b8c6117df18ec22203e4e1e6be27",
+    "modifiedFiles": [
+      "M FINDINGS.md",
+      " M README.md",
+      " M vulsdetector-extension/vulsdetector/README.md",
+      " M vulsdetector-extension/vulsdetector/docs/EVIDENCE_PIPELINE_IMPLEMENTATION_STATUS.md",
+      " M vulsdetector-extension/vulsdetector/docs/RELEASE_READINESS.md",
+      " M vulsdetector-extension/vulsdetector/docs/UNRESOLVED_RANKING_DESIGN.md",
+      " M vulsdetector-extension/vulsdetector/evaluation/results/adjudication-results.json",
+      " M vulsdetector-extension/vulsdetector/evaluation/results/adjudication-results.md",
+      " M vulsdetector-extension/vulsdetector/evaluation/results/controlled-corpus-results.json",
+      " M vulsdetector-extension/vulsdetector/evaluation/results/controlled-corpus-results.md",
+      " M vulsdetector-extension/vulsdetector/evaluation/results/reviewed-alert-ranking.context-on.json",
+      " M vulsdetector-extension/vulsdetector/evaluation/results/reviewed-alert-ranking.json",
+      " M vulsdetector-extension/vulsdetector/evaluation/results/soundness-audit.json",
+      " M vulsdetector-extension/vulsdetector/package.json",
+      " M vulsdetector-extension/vulsdetector/scripts/corpus_test.cjs",
+      " M vulsdetector-extension/vulsdetector/scripts/evaluate_adjudication.cjs",
+      " M vulsdetector-extension/vulsdetector/scripts/evaluate_diversevul.cjs",
+      " M vulsdetector-extension/vulsdetector/scripts/evaluate_primevul.cjs",
+      " M vulsdetector-extension/vulsdetector/scripts/evaluate_reviewed_alerts.cjs",
+      " M vulsdetector-extension/vulsdetector/scripts/evaluate_secvuleval.cjs",
+      " M vulsdetector-extension/vulsdetector/scripts/evaluate_unresolved_ranking.cjs",
+      " M vulsdetector-extension/vulsdetector/scripts/evaluate_unresolved_ranking_test.cjs",
+      " M vulsdetector-extension/vulsdetector/scripts/evidence_vocabulary_test.cjs",
+      " M vulsdetector-extension/vulsdetector/scripts/integration_test.cjs",
+      " M vulsdetector-extension/vulsdetector/scripts/lib/datasetAudit.cjs",
+      " M vulsdetector-extension/vulsdetector/scripts/live_diagnostics_test.cjs",
+      " M vulsdetector-extension/vulsdetector/scripts/report_finding_card_test.cjs",
+      " M vulsdetector-extension/vulsdetector/scripts/report_worklist_test.cjs",
+      " M vulsdetector-extension/vulsdetector/scripts/soundness_audit.cjs",
+      " M vulsdetector-extension/vulsdetector/scripts/vsix_smoke_test.cjs",
+      " M vulsdetector-extension/vulsdetector/src/extension.ts",
+      " M vulsdetector-extension/vulsdetector/src/findingRanking.ts",
+      " M vulsdetector-extension/vulsdetector/src/liveDiagnostics.ts",
+      " M vulsdetector-extension/vulsdetector/src/report/client/findingCard.ts",
+      " M vulsdetector-extension/vulsdetector/src/report/client/main.ts",
+      " M vulsdetector-extension/vulsdetector/src/report/client/overview.ts",
+      " M vulsdetector-extension/vulsdetector/src/report/evidenceVocabulary.ts",
+      " M vulsdetector-extension/vulsdetector/src/report/host/reportPanel.ts",
+      " M vulsdetector-extension/vulsdetector/src/report/model.ts",
+      " M vulsdetector-extension/vulsdetector/src/report/reportViewModel.ts",
+      " M vulsdetector-extension/vulsdetector/src/test/persistentLiveSave.test.ts",
+      "?? SESSION_LOG_2026-08-23.md",
+      "?? VulsDetector-Meeting-Deck.html",
+      "?? VulsDetector-Supervisor-Briefing.html",
+      "?? docs/CURRENT_STATE.md",
+      "?? docs/GEMINI_IMPLEMENTATION_PLAN_2026-09-06.md",
+      "?? docs/GEMINI_START_HERE.md",
+      "?? docs/IMPLEMENTATION_PROGRESS_2026-09-06.md",
+      "?? docs/REPORT_PARITY.md",
+      "?? llm-council/",
+      "?? scratch_rvm_check.ts",
+      "?? task-evidence/",
+      "?? vulsdetector-extension/vulsdetector/docs/CURRENT_STATE.md",
+      "?? \"vulsdetector-extension/vulsdetector/evaluation/phase2-probe/SAMPLE - Copy.md\"",
+      "?? vulsdetector-extension/vulsdetector/scripts/dataset_audit_integrity_test.cjs",
+      "?? vulsdetector-extension/vulsdetector/scripts/lib/resultPaths.cjs",
+      "?? vulsdetector-extension/vulsdetector/scripts/ranking_parity_test.cjs",
+      "?? vulsdetector-extension/vulsdetector/scripts/report_action_bridge_test.cjs",
+      "?? vulsdetector-extension/vulsdetector/scripts/verify_release_candidate.cjs",
+      "?? vulsdetector-extension/vulsdetector/scripts/verify_release_candidate_test.cjs",
+      "?? vulsdetector-extension/vulsdetector/scripts/write_build_info.cjs"
+    ]
+  },
+  "tools": {
+    "node": "v24.18.0",
+    "npm": "11.16.0",
+    "git": "git version 2.54.0.windows.1",
+    "semgrep": "1.168.0",
+    "cppcheck": "Cppcheck 2.21.0"
+  },
+  "inputManifest": {
+    "package.json": {
+      "exists": true,
+      "sha256": "37cf48ddda90caaf549ad47b6a329ae95b6bc2537f0b955fa80be717203c98ea"
+    },
+    "rules/vulsdetector-semgrep-rules-v2.yaml": {
+      "exists": true,
+      "sha256": "56390a4c4ae7d0617a80f32684bf565510dbf9cbf49009b9d4a345e653c06aa4"
+    },
+    "evaluation/alert-benchmark.json": {
+      "exists": true,
+      "sha256": "8851c92171c2d03e8aa04e604059008673a5313c93d1c3c5c738a36e350b78a5"
+    },
+    "tests/corpus/lifetime_use_after_free.cpp": {
+      "exists": true,
+      "sha256": "f19346352a4de410e9eb45c583b211db31977e79c2c5d6e2adf03c9f9751aa6f"
+    },
+    "tests/corpus/command_injection.cpp": {
+      "exists": true,
+      "sha256": "c38ee4fb8f18f0017eadcc41b92a4b3731adaad6c635d6d0d94959b08be32f15"
+    },
+    "tests/corpus/out_of_bounds_index.cpp": {
+      "exists": true,
+      "sha256": "7cb7a7f84828dcd3d6c61eccf23675c1240153a276de3ec6874b66c3784d8553"
+    },
+    "tests/corpus/format_string.cpp": {
+      "exists": true,
+      "sha256": "680a61b19e41eb04db24e4578935c27aa7fba779d7e15a32a0e9869d44c3f0c6"
+    },
+    "tests/corpus/null_dereference.cpp": {
+      "exists": true,
+      "sha256": "1f6c59343257a4170985f7b09cbc9ae0c260b81582227779e9728785fb40a110"
+    }
+  },
+  "artifactsDir": "D:\\FYP\\task-evidence\\rc-runs\\rc-fast-02\\artifacts",
+  "logsDir": "D:\\FYP\\task-evidence\\rc-runs\\rc-fast-02\\logs",
+  "capabilities": {
+    "sanitizerDynamicExecution": "pending",
+    "codeqlFullScan": "skipped-by-profile-flag",
+    "installedExtensionVerification": "externally-unverified",
+    "visualVerification": "externally-unverified"
+  },
+  "commands": [
+    {
+      "id": "compile",
+      "command": "npm run compile",
+      "status": "passed",
+      "exitCode": 0,
+      "durationMs": 12354,
+      "logPath": "logs\\compile.log",
+      "skipReason": null
+    },
+    {
+      "id": "compile-tests",
+      "command": "npm run compile-tests",
+      "status": "passed",
+      "exitCode": 0,
+      "durationMs": 5416,
+      "logPath": "logs\\compile-tests.log",
+      "skipReason": null
+    },
+    {
+      "id": "live-diagnostics-test",
+      "command": "node scripts/live_diagnostics_test.cjs",
+      "status": "passed",
+      "exitCode": 0,
+      "durationMs": 129,
+      "logPath": "logs\\live-diagnostics-test.log",
+      "skipReason": null
+    },
+    {
+      "id": "evidence-vocabulary-test",
+      "command": "node scripts/evidence_vocabulary_test.cjs",
+      "status": "passed",
+      "exitCode": 0,
+      "durationMs": 91,
+      "logPath": "logs\\evidence-vocabulary-test.log",
+      "skipReason": null
+    },
+    {
+      "id": "dataset-audit-integrity-test",
+      "command": "node scripts/dataset_audit_integrity_test.cjs",
+      "status": "passed",
+      "exitCode": 0,
+      "durationMs": 141,
+      "logPath": "logs\\dataset-audit-integrity-test.log",
+      "skipReason": null
+    },
+    {
+      "id": "semgrep-batch-test",
+      "command": "node scripts/semgrep_batch_test.cjs",
+      "status": "passed",
+      "exitCode": 0,
+      "durationMs": 100,
+      "logPath": "logs\\semgrep-batch-test.log",
+      "skipReason": null
+    },
+    {
+      "id": "ranking-parity-test",
+      "command": "node scripts/ranking_parity_test.cjs",
+      "status": "passed",
+      "exitCode": 0,
+      "durationMs": 124,
+      "logPath": "logs\\ranking-parity-test.log",
+      "skipReason": null
+    },
+    {
+      "id": "evaluate-unresolved-ranking-test",
+      "command": "node scripts/evaluate_unresolved_ranking_test.cjs",
+      "status": "passed",
+      "exitCode": 0,
+      "durationMs": 102,
+      "logPath": "logs\\evaluate-unresolved-ranking-test.log",
+      "skipReason": null
+    },
+    {
+      "id": "report-action-bridge-test",
+      "command": "node scripts/report_action_bridge_test.cjs",
+      "status": "passed",
+      "exitCode": 0,
+      "durationMs": 116,
+      "logPath": "logs\\report-action-bridge-test.log",
+      "skipReason": null
+    },
+    {
+      "id": "verify-release-candidate-test",
+      "command": "node scripts/verify_release_candidate_test.cjs",
+      "status": "passed",
+      "exitCode": 0,
+      "durationMs": 108,
+      "logPath": "logs\\verify-release-candidate-test.log",
+      "skipReason": null
+    },
+    {
+      "id": "report-finding-card-test",
+      "command": "node scripts/report_finding_card_test.cjs",
+      "status": "passed",
+      "exitCode": 0,
+      "durationMs": 94,
+      "logPath": "logs\\report-finding-card-test.log",
+      "skipReason": null
+    },
+    {
+      "id": "report-overview-test",
+      "command": "node scripts/report_overview_test.cjs",
+      "status": "passed",
+      "exitCode": 0,
+      "durationMs": 129,
+      "logPath": "logs\\report-overview-test.log",
+      "skipReason": null
+    },
+    {
+      "id": "report-worklist-test",
+      "command": "node scripts/report_worklist_test.cjs",
+      "status": "passed",
+      "exitCode": 0,
+      "durationMs": 125,
+      "logPath": "logs\\report-worklist-test.log",
+      "skipReason": null
+    },
+    {
+      "id": "report-view-model-test",
+      "command": "node scripts/report_view_model_test.cjs",
+      "status": "passed",
+      "exitCode": 0,
+      "durationMs": 122,
+      "logPath": "logs\\report-view-model-test.log",
+      "skipReason": null
+    },
+    {
+      "id": "report-model-test",
+      "command": "node scripts/report_model_test.cjs",
+      "status": "passed",
+      "exitCode": 0,
+      "durationMs": 107,
+      "logPath": "logs\\report-model-test.log",
+      "skipReason": null
+    },
+    {
+      "id": "report-state-test",
+      "command": "node scripts/report_state_test.cjs",
+      "status": "passed",
+      "exitCode": 0,
+      "durationMs": 122,
+      "logPath": "logs\\report-state-test.log",
+      "skipReason": null
+    },
+    {
+      "id": "report-filter-test",
+      "command": "node scripts/report_filter_test.cjs",
+      "status": "passed",
+      "exitCode": 0,
+      "durationMs": 152,
+      "logPath": "logs\\report-filter-test.log",
+      "skipReason": null
+    }
+  ]
+}

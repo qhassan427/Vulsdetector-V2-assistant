@@ -1,0 +1,16 @@
+preprocessed slice + line map
+  ok   keeps only the regions attributed to the file itself
+  ok   a finding in an inlined header is never attributed to the user file
+  ok   the marker sets the counter and consumes no source line
+  ok   returning from a header resumes at the line the marker states
+  ok   a surviving directive is dropped but still advances the counter
+  ok   lineMap has exactly one entry per kept line
+  ok   matches a marker written with Windows backslashes
+  ok   does not match a different file whose name merely ends similarly
+  ok   content before any marker is not attributed to the file
+  ok   a finding on slice line N maps to lineMap[N-1]
+  ok   mapRecoveredLine is the identity when there is no map (rename path)
+  ok   mapRecoveredLine refuses unavailable attribution
+  ok   an empty or header-only preprocess yields nothing, not a bogus mapping
+
+all preprocessed slice tests passed

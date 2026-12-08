@@ -1,0 +1,17 @@
+rootBufferOf
+  ok   call-form copy sink -> destination base
+  ok   address-of and cast destinations reduce to the base
+  ok   pointer-increment assignment sink -> base pointer
+  ok   indexed assignment sinks -> base array
+  ok   an equality comparison is not an assignment
+  ok   a macro / unresolvable destination is undefined
+clusterFindings
+  ok   co-located alerts collapse into one cluster
+  ok   different functions do not merge
+  ok   the most severe tier and max score head the cluster
+  ok   clusters rank by severity, then score, then size
+  ok   distinct buffers, rules and cwes are aggregated
+  ok   member refs are carried into the cluster in finding order
+  ok   a finding with no function clusters under file scope, never dropped
+
+all finding-cluster tests passed (13 checks)

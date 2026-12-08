@@ -1,0 +1,3886 @@
+{
+ "scan": "unseen-c-v46",
+ "generatedAt": "2026-08-12T18:49:10.530Z",
+ "counts": {
+  "unresolved": 1294,
+  "stringShaped": 258,
+  "withCapacity": 74,
+  "p1GuardAnywhere": 14,
+  "p1GuardBeforeSink": 12,
+  "p3ExternalUnguarded": 9,
+  "accumulating": 29,
+  "sourceRead": 10
+ },
+ "p1": [
+  {
+   "at": "toybox kconfig/confdata.c:70",
+   "rule": "cwe-120-strcat-unsafe",
+   "fn": "conf_expand_value",
+   "fnLines": 24,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": true,
+   "guardsInFunction": [
+    "clamp-call"
+   ],
+   "guardsBefore": [
+    "clamp-call"
+   ],
+   "text": "strcat(res_value, sym_get_string_value(sym)); in = src; }"
+  },
+  {
+   "at": "toybox kconfig/confdata.c:73",
+   "rule": "cwe-120-strcat-unsafe",
+   "fn": "conf_expand_value",
+   "fnLines": 24,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": true,
+   "guardsInFunction": [
+    "clamp-call"
+   ],
+   "guardsBefore": [
+    "clamp-call"
+   ],
+   "text": "strcat(res_value, in); return res_value;"
+  },
+  {
+   "at": "toybox lib/hash.c:384",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "hash_by_name",
+   "fnLines": 84,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "subject-compare"
+   ],
+   "guardsBefore": [
+    "subject-compare"
+   ],
+   "external": {
+    "via": "read",
+    "hops": 1
+   },
+   "text": "result += sprintf(result, \"%016llx\", hash->state.i64[i]); else for (i=0; i<digestlen/4; i++) res"
+  },
+  {
+   "at": "toybox lib/hash.c:386",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "hash_by_name",
+   "fnLines": 84,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "subject-compare"
+   ],
+   "guardsBefore": [
+    "subject-compare"
+   ],
+   "external": {
+    "via": "read",
+    "hops": 1
+   },
+   "text": "result += sprintf(result, \"%08x\", !method ? bswap_32(hash->state.i32[i]) : hash->state.i32[i]); "
+  },
+  {
+   "at": "toybox lib/password.c:27",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "get_salt",
+   "fnLines": 38,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "subject-compare"
+   ],
+   "guardsBefore": [
+    "subject-compare"
+   ],
+   "text": "s = salt + (al[i].id ? sprintf(salt, \"$%c$\", '0'+al[i].id) : 0); // Read appropriate number of r"
+  },
+  {
+   "at": "toybox toys/net/httpd.c:63",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "mime",
+   "fnLines": 28,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "subject-compare"
+   ],
+   "guardsBefore": [
+    "subject-compare"
+   ],
+   "text": "strcpy(toybuf, types[i]+strlen(types[i])+1); break; }"
+  },
+  {
+   "at": "toybox toys/other/insmod.c:27",
+   "rule": "cwe-120-strcat-unsafe",
+   "fn": "insmod_main",
+   "fnLines": 28,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": true,
+   "guardsInFunction": [
+    "strlen-compare"
+   ],
+   "guardsBefore": [
+    "strlen-compare"
+   ],
+   "external": {
+    "via": "toys.optargs",
+    "hops": 0
+   },
+   "text": "strcat(toybuf, toys.optargs[i++]); strcat(toybuf, \" \"); }"
+  },
+  {
+   "at": "toybox toys/other/insmod.c:28",
+   "rule": "cwe-120-strcat-unsafe",
+   "fn": "insmod_main",
+   "fnLines": 28,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": true,
+   "guardsInFunction": [
+    "strlen-compare"
+   ],
+   "guardsBefore": [
+    "strlen-compare"
+   ],
+   "text": "strcat(toybuf, \" \"); }"
+  },
+  {
+   "at": "toybox toys/other/lsusb.c:495",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "list_pci",
+   "fnLines": 63,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "subject-compare"
+   ],
+   "guardsBefore": [
+    "subject-compare"
+   ],
+   "text": "sprintf(buf, \"%0*x\", 6-2*(ii||!FLAG(e)), cvd[ii]); if (!TT.n) printf(FLAG(m) ? \" \\\"%s\\\"\" : \": %s"
+  },
+  {
+   "at": "toybox toys/pending/groupadd.c:87",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "groupadd_main",
+   "fnLines": 53,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "strlen-compare"
+   ],
+   "guardsBefore": [
+    "strlen-compare"
+   ],
+   "external": {
+    "via": "toys.optargs",
+    "hops": 1
+   },
+   "text": "sprintf(toybuf, \"%s:x:%ld:\", s, TT.g); update_password(gfile, s, toybuf, 0); sprintf(toybuf, \"%s"
+  },
+  {
+   "at": "toybox toys/pending/groupadd.c:89",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "groupadd_main",
+   "fnLines": 53,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "strlen-compare"
+   ],
+   "guardsBefore": [
+    "strlen-compare"
+   ],
+   "external": {
+    "via": "toys.optargs",
+    "hops": 1
+   },
+   "text": "sprintf(toybuf, \"%s:!::\", s); update_password(gsfile, s, toybuf, 0); }"
+  },
+  {
+   "at": "toybox toys/pending/stty.c:442",
+   "rule": "cwe-120-strcat-unsafe",
+   "fn": "stty_main",
+   "fnLines": 141,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": true,
+   "guardsInFunction": [
+    "clamp-call"
+   ],
+   "guardsBefore": [
+    "clamp-call"
+   ],
+   "text": "strcat(vis, \"M-\"); ch -= 128; }"
+  }
+ ],
+ "p3": [
+  {
+   "at": "toybox kconfig/confdata.c:87",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "conf_get_default_confname",
+   "fnLines": 14,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "external": {
+    "via": "getenv",
+    "hops": 1
+   },
+   "text": "sprintf(fullname, \"%s/%s\", env, name); if (!stat(fullname, &buf)) return fullname;"
+  },
+  {
+   "at": "toybox kconfig/confdata.c:432",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "conf_write",
+   "fnLines": 176,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "external": {
+    "via": "basename",
+    "hops": 0
+   },
+   "text": "sprintf(newname, \"%s%s\", dirname, basename); env = getenv(\"KCONFIG_OVERWRITECONFIG\"); if (!env |"
+  },
+  {
+   "at": "toybox kconfig/confdata.c:559",
+   "rule": "cwe-120-strcat-unsafe",
+   "fn": "conf_write",
+   "fnLines": 176,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": true,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "external": {
+    "via": "basename",
+    "hops": 0
+   },
+   "text": "strcat(dirname, basename); strcat(dirname, \".old\"); rename(newname, dirname);"
+  },
+  {
+   "at": "toybox toys/other/blkid.c:186",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "do_blkid",
+   "fnLines": 118,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "external": {
+    "via": "readall",
+    "hops": 1
+   },
+   "text": "} else sprintf(buf, \"%.*s\", len, s); if (FLAG(L)) return flagshow(buf, name); show_tag(\"LABEL\", "
+  },
+  {
+   "at": "toybox toys/other/pmap.c:49",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "pmap_main",
+   "fnLines": 75,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "external": {
+    "via": "toys.optargs",
+    "hops": 2
+   },
+   "text": "sprintf(toybuf, \"/proc/%u/%smaps\", pid, \"s\"+!FLAG(x)); if (!(fp = fopen(toybuf, \"r\"))) { error_m"
+  },
+  {
+   "at": "toybox toys/other/pmap.c:69",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "pmap_main",
+   "fnLines": 75,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "external": {
+    "via": "readfile",
+    "hops": 1
+   },
+   "text": "strcpy(toybuf, name); name = toybuf; continue;"
+  },
+  {
+   "at": "toybox toys/pending/ip.c:1648",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "display_route_info",
+   "fnLines": 205,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "external": {
+    "via": "recv",
+    "hops": 3
+   },
+   "text": "sprintf(out,\"%s%s \", out,rtmtype_idx2str(msg->rtm_type)); if (attr[RTA_DST]) { inetval = (char *"
+  },
+  {
+   "at": "toybox toys/pending/mdev.c:235",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "file",
+   "fnLines": 242,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "external": {
+    "via": "getenv",
+    "hops": 1
+   },
+   "text": "sprintf(toybuf, \"/dev/%s\", device_name); if ((temp=getenv(\"ACTION\")) && !strcmp(temp, \"remove\"))"
+  },
+  {
+   "at": "toybox toys/pending/userdel.c:110",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "userdel_main",
+   "fnLines": 23,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "external": {
+    "via": "toys.optargs",
+    "hops": 1
+   },
+   "text": "sprintf(toybuf, \"/var/spool/mail/%s\",pwd->pw_name); arg[3] = toybuf; xexec(arg);"
+  }
+ ],
+ "rows": [
+  {
+   "at": "jansson src/strconv.c:26",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "get_decimal_point",
+   "fnLines": 4,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(buf, \"%#.0f\", 1.0); // \"1.\" in the current locale return buf[1]; }"
+  },
+  {
+   "at": "jansson src/strconv.c:161",
+   "rule": "cwe-787-pointer-increment-write",
+   "fn": "jsonp_dtostr",
+   "fnLines": 99,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "clamp-call"
+   ],
+   "guardsBefore": [
+    "clamp-call"
+   ],
+   "text": "*p++ = 'e'; exp_len = sprintf(p, \"%d\", exp); p += exp_len;"
+  },
+  {
+   "at": "jansson src/strconv.c:162",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "jsonp_dtostr",
+   "fnLines": 99,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "clamp-call"
+   ],
+   "guardsBefore": [
+    "clamp-call"
+   ],
+   "text": "exp_len = sprintf(p, \"%d\", exp); p += exp_len; }"
+  },
+  {
+   "at": "toybox kconfig/confdata.c:70",
+   "rule": "cwe-120-strcat-unsafe",
+   "fn": "conf_expand_value",
+   "fnLines": 24,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": true,
+   "guardsInFunction": [
+    "clamp-call"
+   ],
+   "guardsBefore": [
+    "clamp-call"
+   ],
+   "text": "strcat(res_value, sym_get_string_value(sym)); in = src; }"
+  },
+  {
+   "at": "toybox kconfig/confdata.c:73",
+   "rule": "cwe-120-strcat-unsafe",
+   "fn": "conf_expand_value",
+   "fnLines": 24,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": true,
+   "guardsInFunction": [
+    "clamp-call"
+   ],
+   "guardsBefore": [
+    "clamp-call"
+   ],
+   "text": "strcat(res_value, in); return res_value;"
+  },
+  {
+   "at": "toybox kconfig/confdata.c:87",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "conf_get_default_confname",
+   "fnLines": 14,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "external": {
+    "via": "getenv",
+    "hops": 1
+   },
+   "text": "sprintf(fullname, \"%s/%s\", env, name); if (!stat(fullname, &buf)) return fullname;"
+  },
+  {
+   "at": "toybox kconfig/confdata.c:261",
+   "rule": "cwe-125-memmove-unbounded",
+   "fn": "conf_read_simple",
+   "fnLines": 222,
+   "capacity": false,
+   "sourceRead": true,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "memmove(p2, p2 + 1, strlen(p2)); } if (!p2) {"
+  },
+  {
+   "at": "toybox kconfig/confdata.c:416",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "conf_write",
+   "fnLines": 176,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": true,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "strcpy(dirname, name); strcat(dirname, \"/\"); basename = conf_get_configname();"
+  },
+  {
+   "at": "toybox kconfig/confdata.c:417",
+   "rule": "cwe-120-strcat-unsafe",
+   "fn": "conf_write",
+   "fnLines": 176,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": true,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "strcat(dirname, \"/\"); basename = conf_get_configname(); } else if ((slash = strrchr(name, '/')))"
+  },
+  {
+   "at": "toybox kconfig/confdata.c:432",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "conf_write",
+   "fnLines": 176,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "external": {
+    "via": "basename",
+    "hops": 0
+   },
+   "text": "sprintf(newname, \"%s%s\", dirname, basename); env = getenv(\"KCONFIG_OVERWRITECONFIG\"); if (!env |"
+  },
+  {
+   "at": "toybox kconfig/confdata.c:435",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "conf_write",
+   "fnLines": 176,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(tmpname, \"%s.tmpconfig.%d\", dirname, (int)getpid()); out = fopen(tmpname, \"w\"); } else {"
+  },
+  {
+   "at": "toybox kconfig/confdata.c:559",
+   "rule": "cwe-120-strcat-unsafe",
+   "fn": "conf_write",
+   "fnLines": 176,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": true,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "external": {
+    "via": "basename",
+    "hops": 0
+   },
+   "text": "strcat(dirname, basename); strcat(dirname, \".old\"); rename(newname, dirname);"
+  },
+  {
+   "at": "toybox kconfig/confdata.c:560",
+   "rule": "cwe-120-strcat-unsafe",
+   "fn": "conf_write",
+   "fnLines": 176,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": true,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "strcat(dirname, \".old\"); rename(newname, dirname); if (rename(tmpname, newname))"
+  },
+  {
+   "at": "toybox kconfig/confdata.c:648",
+   "rule": "cwe-787-pointer-increment-write",
+   "fn": "conf_split_config",
+   "fnLines": 111,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "*d++ = (c == '_') ? '/' : c; } strcpy(d, \".h\");"
+  },
+  {
+   "at": "toybox kconfig/confdata.c:650",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "conf_split_config",
+   "fnLines": 111,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "strcpy(d, \".h\"); /* Assume directory path already exists. */"
+  },
+  {
+   "at": "toybox kconfig/lxdialog/inputbox.c:55",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "dialog_inputbox",
+   "fnLines": 194,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "strcpy(instr, init); do_resize:"
+  },
+  {
+   "at": "toybox kconfig/lxdialog/util.c:320",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "print_autowrap",
+   "fnLines": 57,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "strcpy(tempstr, prompt); prompt_len = strlen(tempstr);"
+  },
+  {
+   "at": "toybox kconfig/mconf.c:876",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "main",
+   "fnLines": 58,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(menu_backtitle, _(PROJECT_NAME\" v%s Configuration\"), sym_get_string_value(sym));"
+  },
+  {
+   "at": "toybox kconfig/mconf.c:876",
+   "rule": "cwe-134-printf-non-literal-format",
+   "fn": "main",
+   "fnLines": 58,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(menu_backtitle, _(PROJECT_NAME\" v%s Configuration\"), sym_get_string_value(sym));"
+  },
+  {
+   "at": "toybox kconfig/symbol.c:614",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "sym_set_string_value",
+   "fnLines": 47,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "strcpy(val, newval); free((void *)oldval); sym_clear_all_valid();"
+  },
+  {
+   "at": "toybox kconfig/util.c:60",
+   "rule": "vulsdetector-separated-allocation-multiplication",
+   "fn": "str_new",
+   "fnLines": 7,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "gs.s = malloc(sizeof(char) * 64); gs.len = 16; strcpy(gs.s, \"\\0\");"
+  },
+  {
+   "at": "toybox kconfig/util.c:92",
+   "rule": "cwe-120-strcat-unsafe",
+   "fn": "str_append",
+   "fnLines": 8,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": true,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "strcat(gs->s, s); }"
+  },
+  {
+   "at": "toybox lib/args.c:459",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "get_optflags",
+   "fnLines": 152,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "ss += sprintf(ss, \" %.*s\"+(al2==al), lo->len, lo->str); } else lo = (void *)al->arg; llist_trave"
+  },
+  {
+   "at": "toybox lib/args.c:459",
+   "rule": "cwe-134-printf-non-literal-format",
+   "fn": "get_optflags",
+   "fnLines": 152,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "ss += sprintf(ss, \" %.*s\"+(al2==al), lo->len, lo->str); } else lo = (void *)al->arg; llist_trave"
+  },
+  {
+   "at": "toybox lib/commas.c:76",
+   "rule": "cwe-125-memmove-unbounded",
+   "fn": "comma_scan",
+   "fnLines": 19,
+   "capacity": false,
+   "sourceRead": true,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "if (optlist) memmove(s, optlist, strlen(optlist)+1); else *s = 0; }"
+  },
+  {
+   "at": "toybox lib/commas.c:113",
+   "rule": "cwe-125-memmove-unbounded",
+   "fn": "comma_remove",
+   "fnLines": 16,
+   "capacity": false,
+   "sourceRead": true,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "if (optlist) memmove(s, optlist, strlen(optlist)+1); else *s = 0; }"
+  },
+  {
+   "at": "toybox lib/dirtree.c:59",
+   "rule": "cwe-119-memcpy-no-bounds",
+   "fn": "dirtree_add_node",
+   "fnLines": 49,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "else memcpy(&dt->st, &st, sizeof(struct stat)); if (name) strcpy(dt->name, name); else *dt->name"
+  },
+  {
+   "at": "toybox lib/dirtree.c:59",
+   "rule": "cwe-125-memcpy-src-unbounded",
+   "fn": "dirtree_add_node",
+   "fnLines": 49,
+   "capacity": false,
+   "sourceRead": true,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "else memcpy(&dt->st, &st, sizeof(struct stat)); if (name) strcpy(dt->name, name); else *dt->name"
+  },
+  {
+   "at": "toybox lib/dirtree.c:60",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "dirtree_add_node",
+   "fnLines": 49,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "if (name) strcpy(dt->name, name); else *dt->name = 0, dt->st.st_mode = S_IFDIR; if (linklen) dt-"
+  },
+  {
+   "at": "toybox lib/dirtree.c:93",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "dirtree_path",
+   "fnLines": 20,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "return strcpy(xmalloc(strlen(node->name)+ll+1), node->name); for (nn = node; nn; nn = nn->parent"
+  },
+  {
+   "at": "toybox lib/hash.c:384",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "hash_by_name",
+   "fnLines": 84,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "subject-compare"
+   ],
+   "guardsBefore": [
+    "subject-compare"
+   ],
+   "external": {
+    "via": "read",
+    "hops": 1
+   },
+   "text": "result += sprintf(result, \"%016llx\", hash->state.i64[i]); else for (i=0; i<digestlen/4; i++) res"
+  },
+  {
+   "at": "toybox lib/hash.c:386",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "hash_by_name",
+   "fnLines": 84,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "subject-compare"
+   ],
+   "guardsBefore": [
+    "subject-compare"
+   ],
+   "external": {
+    "via": "read",
+    "hops": 1
+   },
+   "text": "result += sprintf(result, \"%08x\", !method ? bswap_32(hash->state.i32[i]) : hash->state.i32[i]); "
+  },
+  {
+   "at": "toybox lib/lib.c:268",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "find_in_path",
+   "fnLines": 38,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "if (!len) sprintf(rnext->str, \"%s/%s\", cwd, filename); else { memcpy(res = rnext->str, path, len"
+  },
+  {
+   "at": "toybox lib/lib.c:272",
+   "rule": "cwe-787-pointer-increment-write",
+   "fn": "find_in_path",
+   "fnLines": 38,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "*(res++) = '/'; strcpy(res, filename); }"
+  },
+  {
+   "at": "toybox lib/lib.c:273",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "find_in_path",
+   "fnLines": 38,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "strcpy(res, filename); }"
+  },
+  {
+   "at": "toybox lib/lib.c:1173",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "names_to_pid",
+   "fnLines": 62,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(cmd = libbuf+16, \"/proc/%u/cmdline\", u); len = sizeof(libbuf)-17; if (!(cmd = readfileat"
+  },
+  {
+   "at": "toybox lib/lib.c:1206",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "human_readable_long",
+   "fnLines": 35,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "if (CFG_TOYBOX_DEBUG && unit>8) return sprintf(buf, \"%.*s\", dgt, \"TILT\"); len = sprintf(buf, \"%l"
+  },
+  {
+   "at": "toybox lib/lib.c:1208",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "human_readable_long",
+   "fnLines": 35,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "len = sprintf(buf, \"%llu\", num); if (!(style & HR_NODOT) && unit && len == 1) { // Redo rounding"
+  },
+  {
+   "at": "toybox lib/lib.c:1215",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "human_readable_long",
+   "fnLines": 35,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "len = sprintf(buf, \"%llu.%llu\", num, snap); } if (style & HR_SPACE) buf[len++] = ' ';"
+  },
+  {
+   "at": "toybox lib/lib.c:1264",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "show_uuid",
+   "fnLines": 9,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "subject-compare"
+   ],
+   "guardsBefore": [],
+   "text": "for (i=0; i<16; i++) out+=sprintf(out, \"-%02x\"+!(0x550&(1<<i)), uuid[i]); *out = 0;"
+  },
+  {
+   "at": "toybox lib/lib.c:1264",
+   "rule": "cwe-134-printf-non-literal-format",
+   "fn": "show_uuid",
+   "fnLines": 9,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "subject-compare"
+   ],
+   "guardsBefore": [],
+   "text": "for (i=0; i<16; i++) out+=sprintf(out, \"-%02x\"+!(0x550&(1<<i)), uuid[i]); *out = 0;"
+  },
+  {
+   "at": "toybox lib/lib.c:1459",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "format_iso_time",
+   "fnLines": 9,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "s += sprintf(s, \".%09ld \", ts->tv_nsec); s += strftime(s, len-strlen(buf), \"%z\", localtime(&(ts-"
+  },
+  {
+   "at": "toybox lib/net.c:189",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "escape_url",
+   "fnLines": 18,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "if (j) ss += sprintf(ss, \"%%%02x\", str[i]); else count++; } else if (j) *ss++ = str[i];"
+  },
+  {
+   "at": "toybox lib/password.c:27",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "get_salt",
+   "fnLines": 38,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "subject-compare"
+   ],
+   "guardsBefore": [
+    "subject-compare"
+   ],
+   "text": "s = salt + (al[i].id ? sprintf(salt, \"$%c$\", '0'+al[i].id) : 0); // Read appropriate number of r"
+  },
+  {
+   "at": "toybox lib/portability.h:339",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "confstr",
+   "fnLines": 0,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "static inline void confstr(int a, char *b, int c) {strcpy(b, a ? \"POSIXLY_CORRECT=1\" : \"/bin:/us"
+  },
+  {
+   "at": "toybox lib/xwrap.c:19",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "xstrncpy",
+   "fnLines": 4,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "strlen-compare"
+   ],
+   "guardsBefore": [
+    "strlen-compare"
+   ],
+   "text": "strcpy(dest, src); }"
+  },
+  {
+   "at": "toybox lib/xwrap.c:28",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "xstrncat",
+   "fnLines": 7,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "strlen-compare"
+   ],
+   "guardsBefore": [
+    "strlen-compare"
+   ],
+   "text": "strcpy(dest+len, src); }"
+  },
+  {
+   "at": "toybox lib/xwrap.c:688",
+   "rule": "cwe-787-unbounded-indexed-write-increment",
+   "fn": "xabspath",
+   "fnLines": 117,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "subject-compare"
+   ],
+   "guardsBefore": [],
+   "external": {
+    "via": "getenv",
+    "hops": 3
+   },
+   "text": "if (try>1) str[try++] = '/'; try = stpcpy(str+try, todo->str) - str; free(llist_pop(&todo));"
+  },
+  {
+   "at": "toybox lib/xwrap.c:840",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "xpidfile",
+   "fnLines": 29,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(pidfile, \"/var/run/%s.pid\", name); // Try three times to open the sucker. for (i=0; i<3;"
+  },
+  {
+   "at": "toybox lib/xwrap.c:1087",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "if",
+   "fnLines": 12,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(tz = libbuf, \"UTC%c%02u:%02u:%02u\", \"+-\"[sign=='+'], uu[0], uu[1], uu[2]); p += nn;"
+  },
+  {
+   "at": "toybox main.c:191",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "check_help",
+   "fnLines": 26,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(toybuf, \" (is not GNU %s 9.0)\", toys.which->name); xprintf(\"toybox %s%s\\n\", toybox_versi"
+  },
+  {
+   "at": "toybox scripts/kconfig.c:120",
+   "rule": "cwe-122-realloc-overwrite",
+   "fn": "read_Config",
+   "fnLines": 89,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "help = realloc(help, jj+strlen(s)+2); if (jj) help[jj++]='\\n'; strcpy(help+jj, s);"
+  },
+  {
+   "at": "toybox scripts/kconfig.c:120",
+   "rule": "cwe-190-malloc-addition",
+   "fn": "read_Config",
+   "fnLines": 89,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "help = realloc(help, jj+strlen(s)+2); if (jj) help[jj++]='\\n'; strcpy(help+jj, s);"
+  },
+  {
+   "at": "toybox scripts/kconfig.c:121",
+   "rule": "cwe-787-unbounded-indexed-write-increment",
+   "fn": "read_Config",
+   "fnLines": 89,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "if (jj) help[jj++]='\\n'; strcpy(help+jj, s);"
+  },
+  {
+   "at": "toybox scripts/kconfig.c:122",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "read_Config",
+   "fnLines": 89,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "strcpy(help+jj, s); continue;"
+  },
+  {
+   "at": "toybox scripts/mkflags.c:220",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "main",
+   "fnLines": 102,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "if (127 < (unsigned char)*s) sprintf(s, \"X%02X\", 127&*s); } printf(\"#undef FLAG_%s\\n\", s);"
+  },
+  {
+   "at": "toybox scripts/mkflags.c:227",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "main",
+   "fnLines": 102,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(out, \"#ifdef FOR_%s\\n#define CLEANUP_%s\\n#ifndef TT\\n#define TT this.%s\\n#endif\\n\", comm"
+  },
+  {
+   "at": "toybox scripts/mkflags.c:243",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "main",
+   "fnLines": 102,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "if (127 < (unsigned char)*s) sprintf(s, \"X%02X\", 127&*s); if (flist && flist->command && *aflist"
+  },
+  {
+   "at": "toybox scripts/mkflags.c:247",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "main",
+   "fnLines": 102,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "out += sprintf(out, \"#define FLAG_%s (%s<<%d)\\n\", s, enabled ? \"1LL\" : \"FORCED_FLAG\", bit++); af"
+  },
+  {
+   "at": "toybox toys/lsb/gzip.c:78",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "do_deflate",
+   "fnLines": 28,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(b = toybuf, \"w%d\", level); if (out_fd == 1) out_fd = xdup(out_fd); }"
+  },
+  {
+   "at": "toybox toys/lsb/mount.c:139",
+   "rule": "cwe-787-unbounded-indexed-write-increment",
+   "fn": "flag_opts",
+   "fnLines": 56,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "subject-compare"
+   ],
+   "guardsBefore": [
+    "subject-compare"
+   ],
+   "text": "if (i) (*more)[i++] = ','; strcpy(i+*more, new); }"
+  },
+  {
+   "at": "toybox toys/lsb/mount.c:140",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "flag_opts",
+   "fnLines": 56,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "subject-compare"
+   ],
+   "guardsBefore": [
+    "subject-compare"
+   ],
+   "text": "strcpy(i+*more, new); }"
+  },
+  {
+   "at": "toybox toys/lsb/mount.c:173",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "mount_filesystem",
+   "fnLines": 127,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "strlen-compare"
+   ],
+   "guardsBefore": [
+    "strlen-compare"
+   ],
+   "text": "strcpy(dev = toybuf, s); free(s); } else if (strstart(&dev, \"LABEL=\")) {"
+  },
+  {
+   "at": "toybox toys/lsb/mount.c:179",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "mount_filesystem",
+   "fnLines": 127,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "strlen-compare"
+   ],
+   "guardsBefore": [
+    "strlen-compare"
+   ],
+   "text": "strcpy(dev = toybuf, s); free(s); }"
+  },
+  {
+   "at": "toybox toys/lsb/seq.c:86",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "seq_main",
+   "fnLines": 57,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "external": {
+    "via": "toys.optargs",
+    "hops": 2
+   },
+   "text": "if (!FLAG(f)) sprintf(TT.f = fbuf, \"%%0%ld.%df\", len, TT.precision); TT.buflen = sizeof(toybuf)-"
+  },
+  {
+   "at": "toybox toys/lsb/seq.c:97",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "seq_main",
+   "fnLines": 57,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "subject-compare"
+   ],
+   "guardsBefore": [
+    "subject-compare"
+   ],
+   "external": {
+    "via": "toys.optargs",
+    "hops": 2
+   },
+   "text": "ss = flush_toybuf(ss+sprintf(ss, \"%ld\\n\", ii)); else if (inc<0) for (; ii>=len; ii += inc) ss = "
+  },
+  {
+   "at": "toybox toys/lsb/seq.c:99",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "seq_main",
+   "fnLines": 57,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "subject-compare"
+   ],
+   "guardsBefore": [
+    "subject-compare"
+   ],
+   "external": {
+    "via": "toys.optargs",
+    "hops": 2
+   },
+   "text": "ss = flush_toybuf(ss+sprintf(ss, \"%ld\\n\", ii)); if (ss != toybuf) xwrite(1, toybuf, ss-toybuf);"
+  },
+  {
+   "at": "toybox toys/lsb/seq.c:116",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "seq_main",
+   "fnLines": 57,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "external": {
+    "via": "toys.optargs",
+    "hops": 2
+   },
+   "text": "ss += sprintf(ss, TT.f, dd); } *ss++ = '\\n';"
+  },
+  {
+   "at": "toybox toys/lsb/seq.c:116",
+   "rule": "cwe-134-printf-non-literal-format",
+   "fn": "seq_main",
+   "fnLines": 57,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "external": {
+    "via": "toys.optargs",
+    "hops": 2
+   },
+   "text": "ss += sprintf(ss, TT.f, dd); } *ss++ = '\\n';"
+  },
+  {
+   "at": "toybox toys/net/host.c:88",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "host_main",
+   "fnLines": 128,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "external": {
+    "via": "toys.optargs",
+    "hops": 2
+   },
+   "text": "sprintf(name, \"%d.%d.%d.%d.in-addr.arpa\", p[3], p[2], p[1], p[0]); } else if (ai->ai_family == A"
+  },
+  {
+   "at": "toybox toys/net/host.c:92",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "host_main",
+   "fnLines": 128,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "j += sprintf(name+j, \"%x.%x.\", p[i]&15, p[i]>>4); strcpy(name+j, \"ip6.arpa\"); }"
+  },
+  {
+   "at": "toybox toys/net/host.c:93",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "host_main",
+   "fnLines": 128,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "strcpy(name+j, \"ip6.arpa\"); } if (!TT.t) TT.t = \"12\";"
+  },
+  {
+   "at": "toybox toys/net/host.c:167",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "if",
+   "fnLines": 3,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(t2, \"\\\"%.*s\\\"\", minof(pllen, t2len), p); } else if (type==6) { ss = p+xdn_expand(abuf, a"
+  },
+  {
+   "at": "toybox toys/net/host.c:181",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "host_main",
+   "fnLines": 128,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "clamp-call"
+   ],
+   "guardsBefore": [
+    "clamp-call"
+   ],
+   "external": {
+    "via": "toys.optargs",
+    "hops": 3
+   },
+   "text": "j = sprintf(t2, verbose ? \"%d \" : \"(pri=%d) by \", j); xdn_expand(abuf, abuf+alen, p+2, t2+j, t2l"
+  },
+  {
+   "at": "toybox toys/net/host.c:184",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "host_main",
+   "fnLines": 128,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "clamp-call"
+   ],
+   "guardsBefore": [
+    "clamp-call"
+   ],
+   "external": {
+    "via": "toys.optargs",
+    "hops": 2
+   },
+   "text": "j = sprintf(t2, \"%u %u %u \", (int)peek_be(p, 2), (int)peek_be(p+2, 2), (int)peek_be(p+4, 2)); xd"
+  },
+  {
+   "at": "toybox toys/net/httpd.c:63",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "mime",
+   "fnLines": 28,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "subject-compare"
+   ],
+   "guardsBefore": [
+    "subject-compare"
+   ],
+   "text": "strcpy(toybuf, types[i]+strlen(types[i])+1); break; }"
+  },
+  {
+   "at": "toybox toys/net/httpd.c:66",
+   "rule": "cwe-120-strcat-unsafe",
+   "fn": "mime",
+   "fnLines": 28,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": true,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "if (!strncmp(toybuf, \"text/\", 5)) strcat(toybuf, \"; charset=UTF-8\"); return toybuf;"
+  },
+  {
+   "at": "toybox toys/net/ifconfig.c:331",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "show_iface",
+   "fnLines": 69,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "strcpy(sl->str, name); sl->next = ifaces; ifaces = sl;"
+  },
+  {
+   "at": "toybox toys/net/ifconfig.c:465",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "ifconfig_main",
+   "fnLines": 185,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(toybuf, \"/sys/class/net/%s/address\", ifre.ifr_name); fd = xopen(toybuf, O_RDWR); xwrite("
+  },
+  {
+   "at": "toybox toys/net/netcat.c:76",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "usock",
+   "fnLines": 16,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "strlen-compare"
+   ],
+   "guardsBefore": [
+    "strlen-compare"
+   ],
+   "text": "strcpy(sockaddr.sun_path, name); sockaddr.sun_family = AF_UNIX;"
+  },
+  {
+   "at": "toybox toys/net/netcat.c:94",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "oflush",
+   "fnLines": 14,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "subject-compare"
+   ],
+   "guardsBefore": [
+    "subject-compare"
+   ],
+   "text": "s += sprintf(s, uu<TT.opos ? \" %02x\" : \" \", TT.obuf[uu]); if (TT.obuf[uu]-32u>95) TT.obuf[uu] = "
+  },
+  {
+   "at": "toybox toys/net/netstat.c:85",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "addr2str",
+   "fnLines": 52,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "strcpy(buf, pres); } else { struct addrinfo hints, *result, *rp;"
+  },
+  {
+   "at": "toybox toys/net/netstat.c:125",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "addr2str",
+   "fnLines": 52,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "if (se) sprintf(buf+pos, \":%s\", se->s_name); else sprintf(buf+pos, port ? \":%u\" : \":*\", port); }"
+  },
+  {
+   "at": "toybox toys/net/netstat.c:126",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "addr2str",
+   "fnLines": 52,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "else sprintf(buf+pos, port ? \":%u\" : \":*\", port); }"
+  },
+  {
+   "at": "toybox toys/net/netstat.c:181",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "show_ip",
+   "fnLines": 68,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "} else if (strstart(&s, \"raw\")) sprintf(ss_state = buf, \"%u\", state); printf(\"%-6s%6d%7d %*.*s %"
+  },
+  {
+   "at": "toybox toys/net/netstat.c:186",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "show_ip",
+   "fnLines": 68,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "if (FLAG(n)) sprintf(s = toybuf, \"%d\", uid); else s = getusername(uid); printf(\" %-10s %-11ld\", "
+  },
+  {
+   "at": "toybox toys/net/netstat.c:226",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "show_unix_sockets",
+   "fnLines": 42,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(toybuf, \"[ %s]\", flags ? \"ACC \" : \"\"); printf(\"unix %-6ld %-11s %-10s %-13s %-8lu \", ref"
+  },
+  {
+   "at": "toybox toys/net/netstat.c:257",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "scan_pids",
+   "fnLines": 30,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(s, \"%d/fd\", pid); if (-1==(dirfd = openat(dirtree_parentfd(node), s, O_RDONLY))) return "
+  },
+  {
+   "at": "toybox toys/net/netstat.c:267",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "while",
+   "fnLines": 10,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(s, \"%d/%s\", pid, getbasename(toybuf)); add_num_cache(&TT.inodes, ll, s, strlen(s)+1); }"
+  },
+  {
+   "at": "toybox toys/net/sntp.c:172",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "sntp_main",
+   "fnLines": 160,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "strcpy(buf+12, \"LOCL\"); pktime[6+3] = pktime[5]; // send back reference time they sent us // eve"
+  },
+  {
+   "at": "toybox toys/net/wget.c:286",
+   "rule": "cwe-125-memmove-unbounded",
+   "fn": "if",
+   "fnLines": 22,
+   "capacity": false,
+   "sourceRead": true,
+   "accumulating": false,
+   "guardsInFunction": [
+    "subject-compare"
+   ],
+   "guardsBefore": [],
+   "external": {
+    "via": "toys.optargs",
+    "hops": 1
+   },
+   "text": "if (ss[ii]=='/') memmove(ss, ss+ii, strlen(ss+ii)); break; }"
+  },
+  {
+   "at": "toybox toys/other/acpi.c:111",
+   "rule": "cwe-22-open-non-literal-path",
+   "fn": "cool_callback",
+   "fnLines": 26,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": true,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "if (0<=(dfd = open((cpath = dirtree_path(tree, &dfd)), O_RDONLY))) { strcat(cpath, \"/type\"); if "
+  },
+  {
+   "at": "toybox toys/other/acpi.c:112",
+   "rule": "cwe-120-strcat-unsafe",
+   "fn": "cool_callback",
+   "fnLines": 26,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": true,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "strcat(cpath, \"/type\"); if (readfile(cpath, toybuf, 256) && !errno) { chomp(toybuf);"
+  },
+  {
+   "at": "toybox toys/other/ascii.c:49",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "codepoint",
+   "fnLines": 11,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "if (n>1) for (i = 0; i<n; i++) s += sprintf(s, \" : %#02x\"+2*!!i, *ss++); } else s = memcpy(s, (w"
+  },
+  {
+   "at": "toybox toys/other/ascii.c:49",
+   "rule": "cwe-134-printf-non-literal-format",
+   "fn": "codepoint",
+   "fnLines": 11,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "if (n>1) for (i = 0; i<n; i++) s += sprintf(s, \" : %#02x\"+2*!!i, *ss++); } else s = memcpy(s, (w"
+  },
+  {
+   "at": "toybox toys/other/ascii.c:78",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "ascii_main",
+   "fnLines": 15,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "subject-compare"
+   ],
+   "guardsBefore": [
+    "subject-compare"
+   ],
+   "text": "s += sprintf(s, \"% *d %02X \", 3+(x>5), i, i); if (i<32 || i==127) s += sprintf(s, \"%.3s\", (i<32)"
+  },
+  {
+   "at": "toybox toys/other/ascii.c:79",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "ascii_main",
+   "fnLines": 15,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "subject-compare"
+   ],
+   "guardsBefore": [],
+   "text": "if (i<32 || i==127) s += sprintf(s, \"%.3s\", (i<32) ? low+3*i : \"DEL\"); else *s++ = i; } else s +"
+  },
+  {
+   "at": "toybox toys/other/ascii.c:80",
+   "rule": "cwe-787-pointer-increment-write",
+   "fn": "ascii_main",
+   "fnLines": 15,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "subject-compare"
+   ],
+   "guardsBefore": [
+    "subject-compare"
+   ],
+   "text": "else *s++ = i; } else s += sprintf(s, \"Dec Hex%*c\", 1+2*(x<2)+(x>4), ' '); *s++ = (x>6) ? '\\n' :"
+  },
+  {
+   "at": "toybox toys/other/ascii.c:81",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "ascii_main",
+   "fnLines": 15,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "subject-compare"
+   ],
+   "guardsBefore": [
+    "subject-compare"
+   ],
+   "text": "} else s += sprintf(s, \"Dec Hex%*c\", 1+2*(x<2)+(x>4), ' '); *s++ = (x>6) ? '\\n' : ' '; }"
+  },
+  {
+   "at": "toybox toys/other/blkid.c:186",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "do_blkid",
+   "fnLines": 118,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "external": {
+    "via": "readall",
+    "hops": 1
+   },
+   "text": "} else sprintf(buf, \"%.*s\", len, s); if (FLAG(L)) return flagshow(buf, name); show_tag(\"LABEL\", "
+  },
+  {
+   "at": "toybox toys/other/blkid.c:199",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "do_blkid",
+   "fnLines": 118,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "subject-compare"
+   ],
+   "guardsBefore": [],
+   "external": {
+    "via": "readall",
+    "hops": 2
+   },
+   "text": "for (j = 7; j >= 0; --j) s += sprintf(s, \"%02X\", toybuf[uoff+j]); } else if (!strcmp(type, \"vfat"
+  },
+  {
+   "at": "toybox toys/other/blkid.c:201",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "do_blkid",
+   "fnLines": 118,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "external": {
+    "via": "readall",
+    "hops": 2
+   },
+   "text": "s += sprintf(s, \"%02X%02X-%02X%02X\", toybuf[uoff+3], toybuf[uoff+2], toybuf[uoff+1], toybuf[uoff"
+  },
+  {
+   "at": "toybox toys/other/blkid.c:212",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "do_blkid",
+   "fnLines": 118,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "subject-compare"
+   ],
+   "guardsBefore": [
+    "subject-compare"
+   ],
+   "external": {
+    "via": "readall",
+    "hops": 2
+   },
+   "text": "s += sprintf(s, \"-%02x\"+!(0x550 & (1<<j)), toybuf[uoff+j]); }"
+  },
+  {
+   "at": "toybox toys/other/blkid.c:212",
+   "rule": "cwe-134-printf-non-literal-format",
+   "fn": "do_blkid",
+   "fnLines": 118,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "subject-compare"
+   ],
+   "guardsBefore": [
+    "subject-compare"
+   ],
+   "external": {
+    "via": "readall",
+    "hops": 2
+   },
+   "text": "s += sprintf(s, \"-%02x\"+!(0x550 & (1<<j)), toybuf[uoff+j]); }"
+  },
+  {
+   "at": "toybox toys/other/count.c:47",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "display",
+   "fnLines": 25,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(toybuf+1024, \", %sb, %sb/s, %um%02us\", toybuf+256, toybuf+512, seconds/60, seconds%60); "
+  },
+  {
+   "at": "toybox toys/other/free.c:35",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "convert",
+   "fnLines": 10,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "else sprintf(s, \"%llu\",ll>>TT.bits); TT.buf += strlen(TT.buf)+1;"
+  },
+  {
+   "at": "toybox toys/other/gpiod.c:72",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "open_chip",
+   "fnLines": 4,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(toybuf, isdigit(*chip) ? \"/dev/gpiochip%s\" : \"/dev/%s\", chip); return xopen(toybuf, O_RD"
+  },
+  {
+   "at": "toybox toys/other/gpiod.c:112",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "foreach_chip",
+   "fnLines": 19,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(toybuf, \"/dev/%s\", sorted[i]->data); cb(toybuf); }"
+  },
+  {
+   "at": "toybox toys/other/gpiod.c:182",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "gpioinfo_fd",
+   "fnLines": 27,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "if (*line.name) sprintf(toybuf, \"\\\"%s\\\"\", line.name); else strcpy(toybuf, \"unnamed\"); if (*line."
+  },
+  {
+   "at": "toybox toys/other/gpiod.c:184",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "gpioinfo_fd",
+   "fnLines": 27,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "if (*line.consumer) sprintf(toybuf+64, \"\\\"%s\\\"\", line.consumer); else strcpy(toybuf+64, \"unused\""
+  },
+  {
+   "at": "toybox toys/other/help.c:68",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "help_main",
+   "fnLines": 48,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(toybuf, \"Toybox %s command help\", toybox_version); xprintf(\"<html>\\n<title>%s</title>\\n<"
+  },
+  {
+   "at": "toybox toys/other/help.c:81",
+   "rule": "cwe-119-memcpy-no-bounds",
+   "fn": "if",
+   "fnLines": 4,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "memcpy(toybuf+3, toy_list[i].name, strlen(toy_list[i].name)); printf(\"\\n%s\\n\\n\", toybuf); }"
+  },
+  {
+   "at": "toybox toys/other/help.c:81",
+   "rule": "cwe-125-memcpy-src-unbounded",
+   "fn": "if",
+   "fnLines": 4,
+   "capacity": true,
+   "sourceRead": true,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "memcpy(toybuf+3, toy_list[i].name, strlen(toy_list[i].name)); printf(\"\\n%s\\n\\n\", toybuf); }"
+  },
+  {
+   "at": "toybox toys/other/hexedit.c:55",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "prompt",
+   "fnLines": 24,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "strcpy(TT.input, initial_value); while (1) { printf(\"\\e[%dH\\e[K\\e[1m%s: \\e[0m%s\\e[?25h\", TT.rows"
+  },
+  {
+   "at": "toybox toys/other/i2ctools.c:167",
+   "rule": "cwe-120-strcat-unsafe",
+   "fn": "i2cdetect_dash_l",
+   "fnLines": 22,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": true,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "strcat(fname, suffix); xreadfile(fname, toybuf, sizeof(toybuf)); free(fname);"
+  },
+  {
+   "at": "toybox toys/other/insmod.c:27",
+   "rule": "cwe-120-strcat-unsafe",
+   "fn": "insmod_main",
+   "fnLines": 28,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": true,
+   "guardsInFunction": [
+    "strlen-compare"
+   ],
+   "guardsBefore": [
+    "strlen-compare"
+   ],
+   "external": {
+    "via": "toys.optargs",
+    "hops": 0
+   },
+   "text": "strcat(toybuf, toys.optargs[i++]); strcat(toybuf, \" \"); }"
+  },
+  {
+   "at": "toybox toys/other/insmod.c:28",
+   "rule": "cwe-120-strcat-unsafe",
+   "fn": "insmod_main",
+   "fnLines": 28,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": true,
+   "guardsInFunction": [
+    "strlen-compare"
+   ],
+   "guardsBefore": [
+    "strlen-compare"
+   ],
+   "text": "strcat(toybuf, \" \"); }"
+  },
+  {
+   "at": "toybox toys/other/losetup.c:70",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "loopback_setup",
+   "fnLines": 93,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(device = toybuf, \"%s/loop%d\", TT.dir, i); } close(cfd);"
+  },
+  {
+   "at": "toybox toys/other/lsusb.c:86",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "scan_uevent",
+   "fnLines": 31,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(ss, \"%s/uevent\", new->name); if (!readfileat(dirtree_parentfd(new), ss, ss, &flen)) retu"
+  },
+  {
+   "at": "toybox toys/other/lsusb.c:142",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "parse_dev_ids",
+   "fnLines": 50,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(toybuf, \"%s.gz\", name); if ((sl = find_in_path(path, toybuf)) || (sl = find_in_path(path"
+  },
+  {
+   "at": "toybox toys/other/lsusb.c:166",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "parse_dev_ids",
+   "fnLines": 50,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "external": {
+    "via": "xgetline",
+    "hops": 1
+   },
+   "text": "strcpy(new->name, ss); if (!ids || *s!='\\t') { new->next = ids;"
+  },
+  {
+   "at": "toybox toys/other/lsusb.c:364",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "create_device",
+   "fnLines": 19,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "clamp-call"
+   ],
+   "guardsBefore": [],
+   "text": "strcpy(dev->name, node->name); // Parse device path to get busnum, devnum, portnum"
+  },
+  {
+   "at": "toybox toys/other/lsusb.c:478",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "list_pci",
+   "fnLines": 63,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(ss, \"%s/revision\", new->name); if (readfileat(dirtree_parentfd(new), ss, ss, &len)) { st"
+  },
+  {
+   "at": "toybox toys/other/lsusb.c:495",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "list_pci",
+   "fnLines": 63,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "subject-compare"
+   ],
+   "guardsBefore": [
+    "subject-compare"
+   ],
+   "text": "sprintf(buf, \"%0*x\", 6-2*(ii||!FLAG(e)), cvd[ii]); if (!TT.n) printf(FLAG(m) ? \" \\\"%s\\\"\" : \": %s"
+  },
+  {
+   "at": "toybox toys/other/mkpasswd.c:55",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "mkpasswd_main",
+   "fnLines": 50,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "strcpy(mirv, TT.S); }"
+  },
+  {
+   "at": "toybox toys/other/modinfo.c:67",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "modinfo_file",
+   "fnLines": 35,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "int slen = sprintf(toybuf, \"%c%s=\", 0, field); while (p && p < end) {"
+  },
+  {
+   "at": "toybox toys/other/nsenter.c:145",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "unshare_main",
+   "fnLines": 57,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "strlen-compare"
+   ],
+   "guardsBefore": [
+    "strlen-compare"
+   ],
+   "text": "sprintf(filename = toybuf, \"/proc/%ld/ns/%s\", TT.t, nsnames); }"
+  },
+  {
+   "at": "toybox toys/other/oneit.c:85",
+   "rule": "cwe-125-memmove-unbounded",
+   "fn": "oneit_main",
+   "fnLines": 70,
+   "capacity": true,
+   "sourceRead": true,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "memmove(toybuf+5, TT.c, strlen(TT.c)); TT.c = toybuf; }"
+  },
+  {
+   "at": "toybox toys/other/pmap.c:49",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "pmap_main",
+   "fnLines": 75,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "external": {
+    "via": "toys.optargs",
+    "hops": 2
+   },
+   "text": "sprintf(toybuf, \"/proc/%u/%smaps\", pid, \"s\"+!FLAG(x)); if (!(fp = fopen(toybuf, \"r\"))) { error_m"
+  },
+  {
+   "at": "toybox toys/other/pmap.c:69",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "pmap_main",
+   "fnLines": 75,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "external": {
+    "via": "readfile",
+    "hops": 1
+   },
+   "text": "strcpy(toybuf, name); name = toybuf; continue;"
+  },
+  {
+   "at": "toybox toys/other/readelf.c:295",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "show_symbols",
+   "fnLines": 45,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "else sprintf(ndx = buf, \"%d\", st_shndx); // TODO: look up and show any symbol versions with @ or"
+  },
+  {
+   "at": "toybox toys/other/stat.c:58",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "out",
+   "fnLines": 4,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(toybuf, \"%.*sll%c\", TT.patlen, TT.pattern, c); printf(toybuf, val); }"
+  },
+  {
+   "at": "toybox toys/other/stat.c:65",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "strout",
+   "fnLines": 4,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(toybuf, \"%.*ss\", TT.patlen, TT.pattern); printf(toybuf, val); }"
+  },
+  {
+   "at": "toybox toys/other/ts.c:47",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "ts_main",
+   "fnLines": 18,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "if (FLAG(m)) sprintf(mm, \".%03lld\", diff%1000); tt = diff/1000; tm = rel ? gmtime(&tt) : localti"
+  },
+  {
+   "at": "toybox toys/other/watch.c:77",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "watch_main",
+   "fnLines": 120,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "subject-compare"
+   ],
+   "guardsBefore": [],
+   "external": {
+    "via": "read",
+    "hops": 1
+   },
+   "text": "len = sprintf(toybuf, \"Every %u.%0*us:\", TT.n/1000, len, i)+1; cmdlen = len; for (i = 0; toys.op"
+  },
+  {
+   "at": "toybox toys/other/watch.c:82",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "watch_main",
+   "fnLines": 120,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "subject-compare"
+   ],
+   "guardsBefore": [],
+   "external": {
+    "via": "toys.optargs",
+    "hops": 0
+   },
+   "text": "for (i = 0; toys.optargs[i]; i++) ss += sprintf(ss, \" %s\",toys.optargs[i]); cmdlen = ss-cmd;"
+  },
+  {
+   "at": "toybox toys/other/yes.c:32",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "yes_main",
+   "fnLines": 27,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "subject-compare"
+   ],
+   "guardsBefore": [
+    "subject-compare"
+   ],
+   "external": {
+    "via": "toys.optargs",
+    "hops": 0
+   },
+   "text": "ss += sprintf(ss, \" %s\"+!i, toys.optargs[i]); *ss++ = '\\n'; }"
+  },
+  {
+   "at": "toybox toys/other/yes.c:32",
+   "rule": "cwe-134-printf-non-literal-format",
+   "fn": "yes_main",
+   "fnLines": 27,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "subject-compare"
+   ],
+   "guardsBefore": [
+    "subject-compare"
+   ],
+   "external": {
+    "via": "toys.optargs",
+    "hops": 0
+   },
+   "text": "ss += sprintf(ss, \" %s\"+!i, toys.optargs[i]); *ss++ = '\\n'; }"
+  },
+  {
+   "at": "toybox toys/pending/arp.c:182",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "ip_to_host",
+   "fnLines": 13,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "strcpy(toybuf, hbuf); return 0; }"
+  },
+  {
+   "at": "toybox toys/pending/awk.c:806",
+   "rule": "cwe-120-strcat-unsafe",
+   "fn": "find_keyword_or_builtin",
+   "fnLines": 12,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": true,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "strcat(s, TT.scs->tokstr); strcat(s, \" \"); p = strstr(table, s);"
+  },
+  {
+   "at": "toybox toys/pending/awk.c:807",
+   "rule": "cwe-120-strcat-unsafe",
+   "fn": "find_keyword_or_builtin",
+   "fnLines": 12,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": true,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "strcat(s, \" \"); p = strstr(table, s); if (!p) return 0;"
+  },
+  {
+   "at": "toybox toys/pending/awk.c:818",
+   "rule": "cwe-120-strcat-unsafe",
+   "fn": "find_token",
+   "fnLines": 10,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": true,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "strcat(s, TT.scs->tokstr); strcat(s, \" \"); p = strstr(ops, s);"
+  },
+  {
+   "at": "toybox toys/pending/awk.c:819",
+   "rule": "cwe-120-strcat-unsafe",
+   "fn": "find_token",
+   "fnLines": 10,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": true,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "strcat(s, \" \"); p = strstr(ops, s); if (!p) return 0;"
+  },
+  {
+   "at": "toybox toys/pending/awk.c:1527",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "function_call",
+   "fnLines": 47,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "strcpy(builtin_name, TT.tokstr); } else if (ISTOK(tkfunc)) { // user function funcnum = find_fun"
+  },
+  {
+   "at": "toybox toys/pending/awk.c:2687",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "rx_fs_prep",
+   "fnLines": 9,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "strlen-compare"
+   ],
+   "guardsBefore": [
+    "strlen-compare"
+   ],
+   "text": "strcpy(TT.fs_last, fs); regfree(&TT.rx_last); xregcomp(&TT.rx_last, fmt_one_char_fs(fs), REG_EXT"
+  },
+  {
+   "at": "toybox toys/pending/awk.c:3177",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "varprint",
+   "fnLines": 90,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "pfmt = strcpy(TT.pbuf, fmt); if (pfmt[nnc] != 'l') { strcpy(pfmt+nnc+1, \"l_\");"
+  },
+  {
+   "at": "toybox toys/pending/awk.c:3179",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "varprint",
+   "fnLines": 90,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "strcpy(pfmt+nnc+1, \"l_\"); pfmt[nnc+2] = fmtc; }"
+  },
+  {
+   "at": "toybox toys/pending/bc.c:1044",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "bc_vec_concat",
+   "fnLines": 9,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "strcpy(v->v+v->len-1, str); v->len += len; }"
+  },
+  {
+   "at": "toybox toys/pending/bootchartd.c:151",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "start_logging",
+   "fnLines": 28,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(TT.timestamp, \"%ld.%02d\\n\", (long) ts.tv_sec, (int) (ts.tv_nsec/10000000)); dump_data_in"
+  },
+  {
+   "at": "toybox toys/pending/dhcp.c:902",
+   "rule": "cwe-787-pointer-increment-write",
+   "fn": "dhcpc_addfdnname",
+   "fnLines": 11,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "*optptr++ = 0x1; //flags optptr += 2; // two blank bytes strcpy((char*)optptr, hname); // name"
+  },
+  {
+   "at": "toybox toys/pending/dhcp.c:904",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "dhcpc_addfdnname",
+   "fnLines": 11,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "strcpy((char*)optptr, hname); // name return optptr + size;"
+  },
+  {
+   "at": "toybox toys/pending/dhcp.c:1125",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "dhcpc_parseoptions",
+   "fnLines": 121,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "dest += sprintf(dest, \"%s \", inet_ntoa((struct in_addr){peek(options, 4)})); options += 4; optle"
+  },
+  {
+   "at": "toybox toys/pending/dhcp.c:1156",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "dhcpc_parseoptions",
+   "fnLines": 121,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "dest += sprintf(dest, \"%s%u.%u.%u.%u\", pfx, ((uint8_t*) &nip)[0], ((uint8_t*) &nip)[1], ((uint8_"
+  },
+  {
+   "at": "toybox toys/pending/dhcp.c:1159",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "dhcpc_parseoptions",
+   "fnLines": 121,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "subject-compare"
+   ],
+   "guardsBefore": [
+    "subject-compare"
+   ],
+   "text": "dest += sprintf(dest, \"/%u \", mask); dest += sprintf(dest, \"%u.%u.%u.%u\", options[0], options[1]"
+  },
+  {
+   "at": "toybox toys/pending/dhcp.c:1160",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "dhcpc_parseoptions",
+   "fnLines": 121,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "dest += sprintf(dest, \"%u.%u.%u.%u\", options[0], options[1], options[2], options[3]); options +="
+  },
+  {
+   "at": "toybox toys/pending/fdisk.c:545",
+   "rule": "cwe-119-memcpy-no-bounds",
+   "fn": "read_input",
+   "fnLines": 15,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "external": {
+    "via": "fgets",
+    "hops": 1
+   },
+   "text": "if (outp) memcpy(outp, p, strlen(p) + 1); //1 for nul return *p; }"
+  },
+  {
+   "at": "toybox toys/pending/fdisk.c:545",
+   "rule": "cwe-125-memcpy-src-unbounded",
+   "fn": "read_input",
+   "fnLines": 15,
+   "capacity": false,
+   "sourceRead": true,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "external": {
+    "via": "fgets",
+    "hops": 1
+   },
+   "text": "if (outp) memcpy(outp, p, strlen(p) + 1); //1 for nul return *p; }"
+  },
+  {
+   "at": "toybox toys/pending/fdisk.c:1454",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "read_and_print_parts",
+   "fnLines": 21,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(device,\"/dev/%s\",name); if (disk_proper(device)) { if (read_mbr(device, 0)) continue;"
+  },
+  {
+   "at": "toybox toys/pending/git.c:262",
+   "rule": "cwe-119-memcpy-no-bounds",
+   "fn": "set_object",
+   "fnLines": 52,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "memcpy(c, p, strlen(p)+1); memcpy(c+strlen(p)+1, o, count+1); h = SHA1(c, strlen(p)+count+1, h);"
+  },
+  {
+   "at": "toybox toys/pending/git.c:262",
+   "rule": "cwe-125-memcpy-src-unbounded",
+   "fn": "set_object",
+   "fnLines": 52,
+   "capacity": false,
+   "sourceRead": true,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "memcpy(c, p, strlen(p)+1); memcpy(c+strlen(p)+1, o, count+1); h = SHA1(c, strlen(p)+count+1, h);"
+  },
+  {
+   "at": "toybox toys/pending/git.c:540",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "gitfetch",
+   "fnLines": 62,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "strcpy(h,&h[4]); h[40] = 0; printf(\"Master HEAD hash: %s\\n\",h);"
+  },
+  {
+   "at": "toybox toys/pending/groupadd.c:63",
+   "rule": "cwe-787-pointer-increment-write",
+   "fn": "groupadd_main",
+   "fnLines": 53,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "strlen-compare"
+   ],
+   "guardsBefore": [],
+   "external": {
+    "via": "toys.optargs",
+    "hops": 0
+   },
+   "text": "if (i) *s++ = ','; if (!grp->gr_mem[i]) { strcpy(s, toys.optargs[1]);"
+  },
+  {
+   "at": "toybox toys/pending/groupadd.c:65",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "groupadd_main",
+   "fnLines": 53,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "strlen-compare"
+   ],
+   "guardsBefore": [],
+   "external": {
+    "via": "toys.optargs",
+    "hops": 0
+   },
+   "text": "strcpy(s, toys.optargs[1]); break; }"
+  },
+  {
+   "at": "toybox toys/pending/groupadd.c:87",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "groupadd_main",
+   "fnLines": 53,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "strlen-compare"
+   ],
+   "guardsBefore": [
+    "strlen-compare"
+   ],
+   "external": {
+    "via": "toys.optargs",
+    "hops": 1
+   },
+   "text": "sprintf(toybuf, \"%s:x:%ld:\", s, TT.g); update_password(gfile, s, toybuf, 0); sprintf(toybuf, \"%s"
+  },
+  {
+   "at": "toybox toys/pending/groupadd.c:89",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "groupadd_main",
+   "fnLines": 53,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "strlen-compare"
+   ],
+   "guardsBefore": [
+    "strlen-compare"
+   ],
+   "external": {
+    "via": "toys.optargs",
+    "hops": 1
+   },
+   "text": "sprintf(toybuf, \"%s:!::\", s); update_password(gsfile, s, toybuf, 0); }"
+  },
+  {
+   "at": "toybox toys/pending/groupdel.c:43",
+   "rule": "cwe-787-pointer-increment-write",
+   "fn": "groupdel_main",
+   "fnLines": 38,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "external": {
+    "via": "toys.optargs",
+    "hops": 1
+   },
+   "text": "if (i) *(s++) = ','; s = stpcpy(s, grp->gr_mem[i]); }"
+  },
+  {
+   "at": "toybox toys/pending/ip.c:867",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "print_link_output",
+   "fnLines": 59,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(toybuf,\"%s@%s\", link->iface, iface); } if (link->flags & IFF_POINTOPOINT) peer = \"peer\";"
+  },
+  {
+   "at": "toybox toys/pending/ip.c:1078",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "print_addrinfo",
+   "fnLines": 100,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(scope, \" scope %s \", namefromRPDB(ifa->ifa_scope, RPDB_rtscopes)); if (ifa->ifa_family ="
+  },
+  {
+   "at": "toybox toys/pending/ip.c:1080",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "print_addrinfo",
+   "fnLines": 100,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "if (ifa->ifa_family == AF_INET) strcpy(family, \" inet \"); else if (ifa->ifa_family == AF_INET6) "
+  },
+  {
+   "at": "toybox toys/pending/ip.c:1081",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "print_addrinfo",
+   "fnLines": 100,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "else if (ifa->ifa_family == AF_INET6) strcpy(family, \" inet6 \"); else sprintf(family, \" family %"
+  },
+  {
+   "at": "toybox toys/pending/ip.c:1082",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "print_addrinfo",
+   "fnLines": 100,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "else sprintf(family, \" family %d\", ifa->ifa_family); if (rta_tb[IFA_LOCAL]) {"
+  },
+  {
+   "at": "toybox toys/pending/ip.c:1088",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "print_addrinfo",
+   "fnLines": 100,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": true,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(family+strlen(family), lbuf, strlen(lbuf)); if (!rta_tb[IFA_ADDRESS] || !memcmp(RTA_DATA"
+  },
+  {
+   "at": "toybox toys/pending/ip.c:1088",
+   "rule": "cwe-134-printf-non-literal-format",
+   "fn": "print_addrinfo",
+   "fnLines": 100,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": true,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(family+strlen(family), lbuf, strlen(lbuf)); if (!rta_tb[IFA_ADDRESS] || !memcmp(RTA_DATA"
+  },
+  {
+   "at": "toybox toys/pending/ip.c:1091",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "print_addrinfo",
+   "fnLines": 100,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": true,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(family+strlen(family), \"/%d \", ifa->ifa_prefixlen); else { if (!inet_ntop(ifa->ifa_famil"
+  },
+  {
+   "at": "toybox toys/pending/ip.c:1095",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "print_addrinfo",
+   "fnLines": 100,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(peer, \" peer %s/%d \", lbuf_ifa, ifa->ifa_prefixlen); } }"
+  },
+  {
+   "at": "toybox toys/pending/ip.c:1105",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "print_addrinfo",
+   "fnLines": 100,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(brd, \" brd %s\", lbuf); }else brd = \"\";"
+  },
+  {
+   "at": "toybox toys/pending/ip.c:1111",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "print_addrinfo",
+   "fnLines": 100,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(any, \" any %s\", lbuf); }"
+  },
+  {
+   "at": "toybox toys/pending/ip.c:1571",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "print_rta_metrics",
+   "fnLines": 57,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "subject-compare"
+   ],
+   "guardsBefore": [
+    "subject-compare"
+   ],
+   "text": "sprintf(out, \"%s%s \", out, mx_names[i]); else sprintf(out, \"%smetric %d \", out, i);"
+  },
+  {
+   "at": "toybox toys/pending/ip.c:1573",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "print_rta_metrics",
+   "fnLines": 57,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "subject-compare"
+   ],
+   "guardsBefore": [
+    "subject-compare"
+   ],
+   "text": "sprintf(out, \"%smetric %d \", out, i); if (mxlock & (1<<i))"
+  },
+  {
+   "at": "toybox toys/pending/ip.c:1576",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "print_rta_metrics",
+   "fnLines": 57,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(out, \"%slock \", out); switch (i) {"
+  },
+  {
+   "at": "toybox toys/pending/ip.c:1588",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "print_rta_metrics",
+   "fnLines": 57,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "subject-compare"
+   ],
+   "guardsBefore": [
+    "subject-compare"
+   ],
+   "text": "sprintf(out, \"%s%gs \", out, val / 1e3); else sprintf(out, \"%s%ums \", out, val);"
+  },
+  {
+   "at": "toybox toys/pending/ip.c:1590",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "print_rta_metrics",
+   "fnLines": 57,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "subject-compare"
+   ],
+   "guardsBefore": [
+    "subject-compare"
+   ],
+   "text": "sprintf(out, \"%s%ums \", out, val); break;"
+  },
+  {
+   "at": "toybox toys/pending/ip.c:1594",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "print_rta_metrics",
+   "fnLines": 57,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "subject-compare"
+   ],
+   "guardsBefore": [
+    "subject-compare"
+   ],
+   "text": "sprintf(out, \"%scongestion %s \", out, (const char*)RTA_DATA(mxrta[i])); break;"
+  },
+  {
+   "at": "toybox toys/pending/ip.c:1598",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "print_rta_metrics",
+   "fnLines": 57,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "subject-compare"
+   ],
+   "guardsBefore": [
+    "subject-compare"
+   ],
+   "text": "sprintf(out, \"%s%u \", out, val); break; }"
+  },
+  {
+   "at": "toybox toys/pending/ip.c:1648",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "display_route_info",
+   "fnLines": 205,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "external": {
+    "via": "recv",
+    "hops": 3
+   },
+   "text": "sprintf(out,\"%s%s \", out,rtmtype_idx2str(msg->rtm_type)); if (attr[RTA_DST]) { inetval = (char *"
+  },
+  {
+   "at": "toybox toys/pending/ip.c:1658",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "display_route_info",
+   "fnLines": 205,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(out,\"%s%s\",out,inetval); } if (msg->rtm_dst_len) sprintf(out,\"%s/%d \", out,msg->rtm_dst_"
+  },
+  {
+   "at": "toybox toys/pending/ip.c:1660",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "display_route_info",
+   "fnLines": 205,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "external": {
+    "via": "recv",
+    "hops": 3
+   },
+   "text": "if (msg->rtm_dst_len) sprintf(out,\"%s/%d \", out,msg->rtm_dst_len); else sprintf(out,\"%s%s\",out,\""
+  },
+  {
+   "at": "toybox toys/pending/ip.c:1661",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "display_route_info",
+   "fnLines": 205,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "else sprintf(out,\"%s%s\",out,\"default \"); if (attr[RTA_SRC]) {"
+  },
+  {
+   "at": "toybox toys/pending/ip.c:1672",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "display_route_info",
+   "fnLines": 205,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(out, \"%s from %s\", out, inetval); } if (msg->rtm_src_len) sprintf(out, \"%s/%d \", out, ms"
+  },
+  {
+   "at": "toybox toys/pending/ip.c:1674",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "display_route_info",
+   "fnLines": 205,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "external": {
+    "via": "recv",
+    "hops": 3
+   },
+   "text": "if (msg->rtm_src_len) sprintf(out, \"%s/%d \", out, msg->rtm_src_len); if (attr[RTA_GATEWAY]) {"
+  },
+  {
+   "at": "toybox toys/pending/ip.c:1679",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "display_route_info",
+   "fnLines": 205,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(out, \"%s via %s \", out, inetval); } if (gfilter.rvia.family) {"
+  },
+  {
+   "at": "toybox toys/pending/ip.c:1693",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "display_route_info",
+   "fnLines": 205,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(out, \"%s dev %s \", out, if_indextoname(*(int*)RTA_DATA(attr[RTA_OIF]), toybuf)); }"
+  },
+  {
+   "at": "toybox toys/pending/ip.c:1700",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "display_route_info",
+   "fnLines": 205,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(out, \"%s src %s \", out, inetval); } if (attr[RTA_PRIORITY])"
+  },
+  {
+   "at": "toybox toys/pending/ip.c:1703",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "display_route_info",
+   "fnLines": 205,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(out, \"%s metric %d \", out, *(uint32_t*)RTA_DATA(attr[RTA_PRIORITY])); if (msg->rtm_famil"
+  },
+  {
+   "at": "toybox toys/pending/ip.c:1708",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "display_route_info",
+   "fnLines": 205,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "if (msg->rtm_flags & RTM_F_CLONED) sprintf(out, \"%s%s cache \", out, (!TT.singleline ? \"\\n\" : \" \""
+  },
+  {
+   "at": "toybox toys/pending/ip.c:1723",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "display_route_info",
+   "fnLines": 205,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(out, \"%s expires %dsec\", out, ci->rta_expires /hz); } if (ci && ci->rta_error) sprintf(o"
+  },
+  {
+   "at": "toybox toys/pending/ip.c:1725",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "display_route_info",
+   "fnLines": 205,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "if (ci && ci->rta_error) sprintf(out, \"%s error %d\", out, ci->rta_error); } else if (ci && ci->r"
+  },
+  {
+   "at": "toybox toys/pending/ip.c:1728",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "display_route_info",
+   "fnLines": 205,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(out, \"%s error %d\", out, ci->rta_error); } if (attr[RTA_IIF] && !gfilter.idev)"
+  },
+  {
+   "at": "toybox toys/pending/ip.c:1731",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "display_route_info",
+   "fnLines": 205,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(out, \"%s iif %s\", out, if_indextoname(*(int*)RTA_DATA(attr[RTA_IIF]), toybuf));"
+  },
+  {
+   "at": "toybox toys/pending/last.c:134",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "last_main",
+   "fnLines": 109,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "strcpy(ut.ut_line, \"system boot\"); free_list(); printf(\"%-8.8s %-12.12s %-*.*s %-16.16s %-7.7s %"
+  },
+  {
+   "at": "toybox toys/pending/lsof.c:130",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "add_socket",
+   "fnLines": 8,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "strcpy(fi->type, type); return fi; }"
+  },
+  {
+   "at": "toybox toys/pending/lsof.c:234",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "find_socket",
+   "fnLines": 28,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "strcpy(fi->type, s->type); return 1; }"
+  },
+  {
+   "at": "toybox toys/pending/lsof.c:294",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "new_file_info",
+   "fnLines": 14,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "strcpy(fi->fd, fd); strcpy(fi->type, \"unknown\"); fi->rw = fi->locks = ' ';"
+  },
+  {
+   "at": "toybox toys/pending/man.c:134",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "zopen",
+   "fnLines": 12,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(toybuf, \"%czcat\"+2*(suf[1]=='g'), suf[1]); xpopen_both((char *[]){toybuf, s, 0}, fds); c"
+  },
+  {
+   "at": "toybox toys/pending/man.c:134",
+   "rule": "cwe-134-printf-non-literal-format",
+   "fn": "zopen",
+   "fnLines": 12,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(toybuf, \"%czcat\"+2*(suf[1]=='g'), suf[1]); xpopen_both((char *[]){toybuf, s, 0}, fds); c"
+  },
+  {
+   "at": "toybox toys/pending/man.c:157",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "tryfile",
+   "fnLines": 13,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "subject-compare"
+   ],
+   "guardsBefore": [
+    "subject-compare"
+   ],
+   "text": "while ((fd == -1) && *suf) strcpy(s + len - dotnum, *suf++), fd = zopen(s); // Recheck suf in zo"
+  },
+  {
+   "at": "toybox toys/pending/mdev.c:226",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "file",
+   "fnLines": 242,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "strlen-compare"
+   ],
+   "guardsBefore": [],
+   "external": {
+    "via": "getenv",
+    "hops": 2
+   },
+   "text": "sprintf(toybuf, \"/dev/%s\", custom_name); if(custom_name[strlen(custom_name) - 1] == '/') { DIR *"
+  },
+  {
+   "at": "toybox toys/pending/mdev.c:235",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "file",
+   "fnLines": 242,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "external": {
+    "via": "getenv",
+    "hops": 1
+   },
+   "text": "sprintf(toybuf, \"/dev/%s\", device_name); if ((temp=getenv(\"ACTION\")) && !strcmp(temp, \"remove\"))"
+  },
+  {
+   "at": "toybox toys/pending/mdev.c:250",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "file",
+   "fnLines": 242,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "external": {
+    "via": "getenv",
+    "hops": 1
+   },
+   "text": "sprintf(symlink_name, \"/dev/%s\", device_name); if(symlink(toybuf, symlink_name)){ free(symlink_n"
+  },
+  {
+   "at": "toybox toys/pending/mdev.c:275",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "callback",
+   "fnLines": 21,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "strcpy(dev+len, \"/dev\"); if (!access(dev, R_OK)) make_device(dev); free(dev);"
+  },
+  {
+   "at": "toybox toys/pending/modprobe.c:79",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "add_opts",
+   "fnLines": 10,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(opts + optlen, \" %s\", toadd); } return opts;"
+  },
+  {
+   "at": "toybox toys/pending/modprobe.c:391",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "add_cmdopt",
+   "fnLines": 17,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "external": {
+    "via": "argv",
+    "hops": 1
+   },
+   "text": "lopt += sprintf(opt + lopt, fmt, (int) (val - var), var, val); } return opt;"
+  },
+  {
+   "at": "toybox toys/pending/modprobe.c:391",
+   "rule": "cwe-134-printf-non-literal-format",
+   "fn": "add_cmdopt",
+   "fnLines": 17,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "external": {
+    "via": "argv",
+    "hops": 1
+   },
+   "text": "lopt += sprintf(opt + lopt, fmt, (int) (val - var), var, val); } return opt;"
+  },
+  {
+   "at": "toybox toys/pending/route.c:154",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "display_routes",
+   "fnLines": 135,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "strcpy(dest, FLAG(n) ? \"0.0.0.0\" : \"default\"); strcpy(gate, FLAG(n) ? \"*\" : \"0.0.0.0\"); strcpy(n"
+  },
+  {
+   "at": "toybox toys/pending/route.c:155",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "display_routes",
+   "fnLines": 135,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "strcpy(gate, FLAG(n) ? \"*\" : \"0.0.0.0\"); strcpy(netmask, \"0.0.0.0\"); } else {"
+  },
+  {
+   "at": "toybox toys/pending/route.c:156",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "display_routes",
+   "fnLines": 135,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "strcpy(netmask, \"0.0.0.0\"); } else { strcpy(dest, \"::\");"
+  },
+  {
+   "at": "toybox toys/pending/route.c:158",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "display_routes",
+   "fnLines": 135,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "strcpy(dest, \"::\"); strcpy(gate, \"::\"); }"
+  },
+  {
+   "at": "toybox toys/pending/route.c:159",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "display_routes",
+   "fnLines": 135,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "strcpy(gate, \"::\"); }"
+  },
+  {
+   "at": "toybox toys/pending/route.c:179",
+   "rule": "cwe-120-strcat-unsafe",
+   "fn": "display_routes",
+   "fnLines": 135,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": true,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "strcat(flags, \"G\"); break;"
+  },
+  {
+   "at": "toybox toys/pending/route.c:213",
+   "rule": "cwe-120-strcat-unsafe",
+   "fn": "display_routes",
+   "fnLines": 135,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": true,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "if (route_netmask == 32) strcat(flags, \"H\"); if (route_protocol == RTPROT_REDIRECT) strcat(flags"
+  },
+  {
+   "at": "toybox toys/pending/route.c:214",
+   "rule": "cwe-120-strcat-unsafe",
+   "fn": "display_routes",
+   "fnLines": 135,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": true,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "if (route_protocol == RTPROT_REDIRECT) strcat(flags, \"D\"); if (f == AF_INET) {"
+  },
+  {
+   "at": "toybox toys/pending/strace.c:574",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "print_enter",
+   "fnLines": 128,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(name = toybuf, \"SYS_%ld\", TT.syscall); TT.fmt = \"pppppp\"; break;"
+  },
+  {
+   "at": "toybox toys/pending/stty.c:439",
+   "rule": "cwe-120-strcat-unsafe",
+   "fn": "stty_main",
+   "fnLines": 141,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": true,
+   "guardsInFunction": [
+    "clamp-call"
+   ],
+   "guardsBefore": [
+    "clamp-call"
+   ],
+   "text": "else if (ch == _POSIX_VDISABLE) strcat(vis, \"<undef>\"); else { if (ch > 0x7f) {"
+  },
+  {
+   "at": "toybox toys/pending/stty.c:442",
+   "rule": "cwe-120-strcat-unsafe",
+   "fn": "stty_main",
+   "fnLines": 141,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": true,
+   "guardsInFunction": [
+    "clamp-call"
+   ],
+   "guardsBefore": [
+    "clamp-call"
+   ],
+   "text": "strcat(vis, \"M-\"); ch -= 128; }"
+  },
+  {
+   "at": "toybox toys/pending/stty.c:445",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "stty_main",
+   "fnLines": 141,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": true,
+   "guardsInFunction": [
+    "clamp-call"
+   ],
+   "guardsBefore": [
+    "clamp-call"
+   ],
+   "text": "if (ch < ' ') sprintf(vis+strlen(vis), \"^%c\", (ch+'@')); else if (ch == 0x7f) strcat(vis, \"^?\");"
+  },
+  {
+   "at": "toybox toys/pending/stty.c:446",
+   "rule": "cwe-120-strcat-unsafe",
+   "fn": "stty_main",
+   "fnLines": 141,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": true,
+   "guardsInFunction": [
+    "clamp-call"
+   ],
+   "guardsBefore": [
+    "clamp-call"
+   ],
+   "text": "else if (ch == 0x7f) strcat(vis, \"^?\"); else sprintf(vis+strlen(vis), \"%c\", ch); }"
+  },
+  {
+   "at": "toybox toys/pending/stty.c:447",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "stty_main",
+   "fnLines": 141,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": true,
+   "guardsInFunction": [
+    "clamp-call",
+    "subject-compare"
+   ],
+   "guardsBefore": [
+    "clamp-call",
+    "subject-compare"
+   ],
+   "text": "else sprintf(vis+strlen(vis), \"%c\", ch); } out(\"%s = %s;\", chars[i].name, vis);"
+  },
+  {
+   "at": "toybox toys/pending/syslogd.c:293",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "write_rotate",
+   "fnLines": 33,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(new_file, \"%s.%d\", tf->filename, i); if (!i) break; sprintf(old_file, \"%s.%d\", tf->filen"
+  },
+  {
+   "at": "toybox toys/pending/syslogd.c:295",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "write_rotate",
+   "fnLines": 33,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(old_file, \"%s.%d\", tf->filename, --i); rename(old_file, new_file); }"
+  },
+  {
+   "at": "toybox toys/pending/syslogd.c:345",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "logmsg",
+   "fnLines": 56,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "if (toys.optflags & FLAG_K) len = sprintf(toybuf, \"<%d> %s\", pri, msg); else { char facbuf[12], "
+  },
+  {
+   "at": "toybox toys/pending/syslogd.c:354",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "logmsg",
+   "fnLines": 56,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "if (toys.optflags & FLAG_S) len = sprintf(toybuf, \"%s %s\", ts, msg); else len = sprintf(toybuf, "
+  },
+  {
+   "at": "toybox toys/pending/syslogd.c:355",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "logmsg",
+   "fnLines": 56,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "else len = sprintf(toybuf, \"%s %s %s.%s %s\", ts, p, facstr, lvlstr, msg); } if (lvl >= TT.log_pr"
+  },
+  {
+   "at": "toybox toys/pending/syslogd.c:441",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "syslogd_main",
+   "fnLines": 151,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "strcpy(tsd->sdu.sun_path, tsd->path); tsd->sd = socket(AF_UNIX, SOCK_DGRAM, 0); if (tsd->sd < 0)"
+  },
+  {
+   "at": "toybox toys/pending/tftp.c:100",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "mkpkt_request",
+   "fnLines": 7,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "strlen-compare"
+   ],
+   "guardsBefore": [
+    "strlen-compare"
+   ],
+   "text": "return sprintf((char*) &buffer[2], \"%s%c%s\", path, 0, (mode ? \"octet\" : \"netascii\")) + 3; }"
+  },
+  {
+   "at": "toybox toys/pending/tftp.c:127",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "mkpkt_err",
+   "fnLines": 8,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "strcpy((char*) &buffer[4], errormsg); return strlen(errormsg) + 5; }"
+  },
+  {
+   "at": "toybox toys/pending/tftpd.c:82",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "send_errpkt",
+   "fnLines": 8,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "strlen-compare"
+   ],
+   "guardsBefore": [],
+   "text": "strcpy(g_errpkt + 4, errmsg); if (sendto(TT.sfd, g_errpkt, strlen(errmsg)+5, 0, dstaddr, socklen"
+  },
+  {
+   "at": "toybox toys/pending/tftpd.c:134",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "do_action",
+   "fnLines": 147,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "clamp-call"
+   ],
+   "guardsBefore": [],
+   "text": "strcpy(ptr, \"blksize\"); ptr += strlen(\"blksize\") + 1; ptr += snprintf(ptr, 6, \"%d\", blksize) + 1"
+  },
+  {
+   "at": "toybox toys/pending/tftpd.c:143",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "do_action",
+   "fnLines": 147,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "clamp-call"
+   ],
+   "guardsBefore": [
+    "clamp-call"
+   ],
+   "text": "strcpy(ptr, \"tsize\"); ptr += strlen(\"tsize\") + 1; ptr += sprintf(ptr, \"%lu\", (unsigned long)sb.s"
+  },
+  {
+   "at": "toybox toys/pending/tftpd.c:145",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "do_action",
+   "fnLines": 147,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "clamp-call"
+   ],
+   "guardsBefore": [
+    "clamp-call"
+   ],
+   "text": "ptr += sprintf(ptr, \"%lu\", (unsigned long)sb.st_size)+1; } goto SEND_PKT;"
+  },
+  {
+   "at": "toybox toys/pending/userdel.c:54",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "update_groupfiles",
+   "fnLines": 64,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(toybuf, \"%s:\",username); if (strncmp(line, toybuf, ulen+1)) { char *n, *p = strrchr(line"
+  },
+  {
+   "at": "toybox toys/pending/userdel.c:110",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "userdel_main",
+   "fnLines": 23,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "external": {
+    "via": "toys.optargs",
+    "hops": 1
+   },
+   "text": "sprintf(toybuf, \"/var/spool/mail/%s\",pwd->pw_name); arg[3] = toybuf; xexec(arg);"
+  },
+  {
+   "at": "toybox toys/pending/vi.c:627",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "write_file",
+   "fnLines": 35,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(toybuf, \"%s.swp\", filename); if ((fd = open(toybuf, O_WRONLY | O_CREAT | O_TRUNC, st.st_"
+  },
+  {
+   "at": "toybox toys/pending/vi.c:1646",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "draw_page",
+   "fnLines": 140,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": true,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "if (TT.cur_col != cx_scr) sprintf(toybuf+strlen(toybuf),\"-%d\", cx_scr+1); } printf(\"\\e[%u;%uH%s\\"
+  },
+  {
+   "at": "toybox toys/pending/vi.c:1854",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "vi_main",
+   "fnLines": 215,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "strcpy(TT.il->data+TT.il->len, utf8_code); TT.il->len += utf8_dec_p; utf8_dec_p = 0;"
+  },
+  {
+   "at": "toybox toys/posix/cal.c:55",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "calstrings",
+   "fnLines": 35,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "buf += sprintf(buf, \"%*s%*s \", len, temp, 20-len, \"\")+1; buf += sprintf(buf, \"Su Mo Tu We Th Fr "
+  },
+  {
+   "at": "toybox toys/posix/cal.c:56",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "calstrings",
+   "fnLines": 35,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "buf += sprintf(buf, \"Su Mo Tu We Th Fr Sa \")+1; // What day of the week does this month start on"
+  },
+  {
+   "at": "toybox toys/posix/cal.c:76",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "calstrings",
+   "fnLines": 35,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "buf += sprintf(buf, pat, mday); } buf++;"
+  },
+  {
+   "at": "toybox toys/posix/chmod.c:68",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "do_chmod",
+   "fnLines": 30,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(toybuf, \"changed from %04o (%s) to\", old, ss+(*ss=='-')); else if (FLAG(v)) strcpy(toybu"
+  },
+  {
+   "at": "toybox toys/posix/cpio.c:78",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "x8u",
+   "fnLines": 15,
+   "capacity": true,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(pattern, \"%%%dX%%n\", inpos); sscanf(hex, pattern, &val, &outpos); if (inpos != outpos) e"
+  },
+  {
+   "at": "toybox toys/posix/date.c:121",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "puts_time",
+   "fnLines": 38,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(out, \"%09u\", TT.nano); out[n] = 0; } else if (*s == 'z') {"
+  },
+  {
+   "at": "toybox toys/posix/date.c:125",
+   "rule": "cwe-125-memmove-unbounded",
+   "fn": "puts_time",
+   "fnLines": 38,
+   "capacity": false,
+   "sourceRead": true,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "memmove(out+4, out+3, strlen(out+3)+1); out[3] = ':'; }"
+  },
+  {
+   "at": "toybox toys/posix/df.c:119",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "show_mt",
+   "fnLines": 58,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [
+    "subject-compare"
+   ],
+   "guardsBefore": [
+    "subject-compare"
+   ],
+   "text": "else sprintf(dsuapm[i+1], \"%llu\", suap[i]); dsuapm[i+2] = strchr(dsuapm[i+1], 0)+1; }"
+  },
+  {
+   "at": "toybox toys/posix/df.c:128",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "show_mt",
+   "fnLines": 58,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(dsuapm[4], \"%llu%%\", suap[3]); } dsuapm[5] = mt->dir;"
+  },
+  {
+   "at": "toybox toys/posix/file.c:480",
+   "rule": "cwe-120-strcpy-unsafe",
+   "fn": "do_regular_file",
+   "fnLines": 291,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "strcpy(s, \" script\"); // Distinguish ASCII text, UTF-8 text, or data"
+  },
+  {
+   "at": "toybox toys/posix/file.c:524",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "file_main",
+   "fnLines": 49,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "sprintf(what = toybuf, \"%s special (%u/%u)\", S_ISBLK(sb.st_mode) ? \"block\" : \"character\", dev_ma"
+  },
+  {
+   "at": "toybox toys/posix/file.c:543",
+   "rule": "cwe-119-sprintf-unsafe",
+   "fn": "if",
+   "fnLines": 6,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "external": {
+    "via": "xreadlink",
+    "hops": 1
+   },
+   "text": "sprintf(what = toybuf, \"%ssymbolic link to %s\", stat(name, &sb) ? \"broken \" : \"\", lnk); free(lnk"
+  },
+  {
+   "at": "toybox lib/dirtree.c:59",
+   "rule": "legacyUninitvar",
+   "fn": "dirtree_add_node",
+   "fnLines": 49,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "else memcpy(&dt->st, &st, sizeof(struct stat)); if (name) strcpy(dt->name, name); else *dt->name"
+  },
+  {
+   "at": "toybox scripts/mkflags.c:247",
+   "rule": "invalidPrintfArgType_sint",
+   "fn": "main",
+   "fnLines": 102,
+   "capacity": false,
+   "sourceRead": false,
+   "accumulating": false,
+   "guardsInFunction": [],
+   "guardsBefore": [],
+   "text": "out += sprintf(out, \"#define FLAG_%s (%s<<%d)\\n\", s, enabled ? \"1LL\" : \"FORCED_FLAG\", bit++); af"
+  }
+ ]
+}

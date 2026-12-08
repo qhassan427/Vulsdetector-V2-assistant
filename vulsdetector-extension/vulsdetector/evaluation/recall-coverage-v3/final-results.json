@@ -1,0 +1,456 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-06",
+  "status": "not-accepted",
+  "finalSplitStatus": "not-run-minimums-unmet",
+  "finalOutcomesOpened": false,
+  "nativeScreenStatus": "blocked-at-Windows-lock-screen-no-report-checks-passed",
+  "freshCorpus": {
+    "additionalProposedPairs": 20,
+    "additionalAcceptanceAdmittedPairs": 0,
+    "previousExploratoryPairs": 5,
+    "requiredPairs": {
+      "development": 40,
+      "validation": 20,
+      "final": 40
+    }
+  },
+  "finalMetrics": {
+    "originRecallGainPercentagePoints": null,
+    "safeCaseFalseAlarmRate": null,
+    "totalUnparsedReduction": null,
+    "fullProductFastP95Ratio": null
+  },
+  "exploratory": {
+    "projectCampaign": {
+      "raw-rule-change": {
+        "vulnerableCases": 5,
+        "safeCases": 5,
+        "baselineOriginHits": 0,
+        "candidateOriginHits": 0,
+        "baselineOriginRecall": 0,
+        "candidateOriginRecall": 0,
+        "originRecallDeltaPercentagePoints": 0,
+        "baselineFalseAlarmRate": 0,
+        "candidateFalseAlarmRate": 0,
+        "projects": [
+          {
+            "project": "uriparser/uriparser",
+            "vulnerableCases": 2,
+            "safeCases": 2,
+            "baselineOriginHits": 0,
+            "candidateOriginHits": 0
+          },
+          {
+            "project": "zeux/pugixml",
+            "vulnerableCases": 1,
+            "safeCases": 1,
+            "baselineOriginHits": 0,
+            "candidateOriginHits": 0
+          },
+          {
+            "project": "zlib-ng/minizip-ng",
+            "vulnerableCases": 2,
+            "safeCases": 2,
+            "baselineOriginHits": 0,
+            "candidateOriginHits": 0
+          }
+        ]
+      },
+      "recovery-only": {
+        "vulnerableCases": 5,
+        "safeCases": 5,
+        "baselineOriginHits": 0,
+        "candidateOriginHits": 0,
+        "baselineOriginRecall": 0,
+        "candidateOriginRecall": 0,
+        "originRecallDeltaPercentagePoints": 0,
+        "baselineFalseAlarmRate": 0,
+        "candidateFalseAlarmRate": 0,
+        "projects": [
+          {
+            "project": "uriparser/uriparser",
+            "vulnerableCases": 2,
+            "safeCases": 2,
+            "baselineOriginHits": 0,
+            "candidateOriginHits": 0
+          },
+          {
+            "project": "zeux/pugixml",
+            "vulnerableCases": 1,
+            "safeCases": 1,
+            "baselineOriginHits": 0,
+            "candidateOriginHits": 0
+          },
+          {
+            "project": "zlib-ng/minizip-ng",
+            "vulnerableCases": 2,
+            "safeCases": 2,
+            "baselineOriginHits": 0,
+            "candidateOriginHits": 0
+          }
+        ]
+      },
+      "structural-only": {
+        "vulnerableCases": 5,
+        "safeCases": 5,
+        "baselineOriginHits": 0,
+        "candidateOriginHits": 0,
+        "baselineOriginRecall": 0,
+        "candidateOriginRecall": 0,
+        "originRecallDeltaPercentagePoints": 0,
+        "baselineFalseAlarmRate": 0,
+        "candidateFalseAlarmRate": 0,
+        "projects": [
+          {
+            "project": "uriparser/uriparser",
+            "vulnerableCases": 2,
+            "safeCases": 2,
+            "baselineOriginHits": 0,
+            "candidateOriginHits": 0
+          },
+          {
+            "project": "zeux/pugixml",
+            "vulnerableCases": 1,
+            "safeCases": 1,
+            "baselineOriginHits": 0,
+            "candidateOriginHits": 0
+          },
+          {
+            "project": "zlib-ng/minizip-ng",
+            "vulnerableCases": 2,
+            "safeCases": 2,
+            "baselineOriginHits": 0,
+            "candidateOriginHits": 0
+          }
+        ]
+      },
+      "candidate-recovery": {
+        "vulnerableCases": 5,
+        "safeCases": 5,
+        "baselineOriginHits": 0,
+        "candidateOriginHits": 0,
+        "baselineOriginRecall": 0,
+        "candidateOriginRecall": 0,
+        "originRecallDeltaPercentagePoints": 0,
+        "baselineFalseAlarmRate": 0,
+        "candidateFalseAlarmRate": 0,
+        "projects": [
+          {
+            "project": "uriparser/uriparser",
+            "vulnerableCases": 2,
+            "safeCases": 2,
+            "baselineOriginHits": 0,
+            "candidateOriginHits": 0
+          },
+          {
+            "project": "zeux/pugixml",
+            "vulnerableCases": 1,
+            "safeCases": 1,
+            "baselineOriginHits": 0,
+            "candidateOriginHits": 0
+          },
+          {
+            "project": "zlib-ng/minizip-ng",
+            "vulnerableCases": 2,
+            "safeCases": 2,
+            "baselineOriginHits": 0,
+            "candidateOriginHits": 0
+          }
+        ]
+      },
+      "combined": {
+        "vulnerableCases": 5,
+        "safeCases": 5,
+        "baselineOriginHits": 0,
+        "candidateOriginHits": 0,
+        "baselineOriginRecall": 0,
+        "candidateOriginRecall": 0,
+        "originRecallDeltaPercentagePoints": 0,
+        "baselineFalseAlarmRate": 0,
+        "candidateFalseAlarmRate": 0,
+        "projects": [
+          {
+            "project": "uriparser/uriparser",
+            "vulnerableCases": 2,
+            "safeCases": 2,
+            "baselineOriginHits": 0,
+            "candidateOriginHits": 0
+          },
+          {
+            "project": "zeux/pugixml",
+            "vulnerableCases": 1,
+            "safeCases": 1,
+            "baselineOriginHits": 0,
+            "candidateOriginHits": 0
+          },
+          {
+            "project": "zlib-ng/minizip-ng",
+            "vulnerableCases": 2,
+            "safeCases": 2,
+            "baselineOriginHits": 0,
+            "candidateOriginHits": 0
+          }
+        ]
+      }
+    },
+    "supplemental": {
+      "baseline": {
+        "version": "1.168.0",
+        "durationMs": 10774,
+        "unsafeOriginHits": 1,
+        "unsafeTotal": 4,
+        "safeRegionsFlagged": 1,
+        "safeTotal": 5,
+        "cases": [
+          {
+            "name": "direct_source_overread",
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\scripts\\fixtures\\rule-recall\\memcpy_source_extent.c",
+            "line": 2,
+            "label": "vulnerable",
+            "findings": []
+          },
+          {
+            "name": "direct_source_safe",
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\scripts\\fixtures\\rule-recall\\memcpy_source_extent.c",
+            "line": 3,
+            "label": "safe",
+            "findings": []
+          },
+          {
+            "name": "equal_source_safe",
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\scripts\\fixtures\\rule-recall\\memcpy_source_extent.c",
+            "line": 4,
+            "label": "safe",
+            "findings": []
+          },
+          {
+            "name": "source_size_safe",
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\scripts\\fixtures\\rule-recall\\memcpy_source_extent.c",
+            "line": 5,
+            "label": "safe",
+            "findings": []
+          },
+          {
+            "name": "reverse_declaration_overread",
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\scripts\\fixtures\\rule-recall\\memcpy_source_extent.c",
+            "line": 6,
+            "label": "vulnerable",
+            "findings": []
+          },
+          {
+            "name": "shadow_safe",
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\scripts\\fixtures\\rule-recall\\memcpy_source_extent.c",
+            "line": 10,
+            "label": "safe",
+            "findings": []
+          },
+          {
+            "name": "offset_unknown",
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\scripts\\fixtures\\rule-recall\\memcpy_source_extent.c",
+            "line": 11,
+            "label": "vulnerable",
+            "findings": []
+          },
+          {
+            "name": "qualified_source_overread",
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\scripts\\fixtures\\rule-recall\\memcpy_source_extent.cpp",
+            "line": 2,
+            "label": "vulnerable",
+            "findings": [
+              {
+                "ruleId": "D.FYP.task-evidence.recall-coverage-v3.remaining-s7.supplemental.cwe-125-memcpy-src-unbounded",
+                "line": 2,
+                "endLine": 2
+              }
+            ]
+          },
+          {
+            "name": "qualified_source_safe",
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\scripts\\fixtures\\rule-recall\\memcpy_source_extent.cpp",
+            "line": 3,
+            "label": "safe",
+            "findings": [
+              {
+                "ruleId": "D.FYP.task-evidence.recall-coverage-v3.remaining-s7.supplemental.cwe-125-memcpy-src-unbounded",
+                "line": 3,
+                "endLine": 3
+              }
+            ]
+          }
+        ]
+      },
+      "candidate": {
+        "version": "1.168.0",
+        "durationMs": 11005,
+        "unsafeOriginHits": 4,
+        "unsafeTotal": 4,
+        "safeRegionsFlagged": 1,
+        "safeTotal": 5,
+        "cases": [
+          {
+            "name": "direct_source_overread",
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\scripts\\fixtures\\rule-recall\\memcpy_source_extent.c",
+            "line": 2,
+            "label": "vulnerable",
+            "findings": [
+              {
+                "ruleId": "rules.cwe-125-memcpy-source-capacity",
+                "line": 2,
+                "endLine": 2
+              }
+            ]
+          },
+          {
+            "name": "direct_source_safe",
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\scripts\\fixtures\\rule-recall\\memcpy_source_extent.c",
+            "line": 3,
+            "label": "safe",
+            "findings": []
+          },
+          {
+            "name": "equal_source_safe",
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\scripts\\fixtures\\rule-recall\\memcpy_source_extent.c",
+            "line": 4,
+            "label": "safe",
+            "findings": []
+          },
+          {
+            "name": "source_size_safe",
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\scripts\\fixtures\\rule-recall\\memcpy_source_extent.c",
+            "line": 5,
+            "label": "safe",
+            "findings": []
+          },
+          {
+            "name": "reverse_declaration_overread",
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\scripts\\fixtures\\rule-recall\\memcpy_source_extent.c",
+            "line": 6,
+            "label": "vulnerable",
+            "findings": [
+              {
+                "ruleId": "rules.cwe-125-memcpy-source-capacity",
+                "line": 6,
+                "endLine": 6
+              }
+            ]
+          },
+          {
+            "name": "shadow_safe",
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\scripts\\fixtures\\rule-recall\\memcpy_source_extent.c",
+            "line": 10,
+            "label": "safe",
+            "findings": []
+          },
+          {
+            "name": "offset_unknown",
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\scripts\\fixtures\\rule-recall\\memcpy_source_extent.c",
+            "line": 11,
+            "label": "vulnerable",
+            "findings": [
+              {
+                "ruleId": "rules.cwe-125-memcpy-source-offset-capacity",
+                "line": 11,
+                "endLine": 11
+              }
+            ]
+          },
+          {
+            "name": "qualified_source_overread",
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\scripts\\fixtures\\rule-recall\\memcpy_source_extent.cpp",
+            "line": 2,
+            "label": "vulnerable",
+            "findings": [
+              {
+                "ruleId": "rules.cwe-125-memcpy-source-capacity",
+                "line": 2,
+                "endLine": 2
+              },
+              {
+                "ruleId": "rules.cwe-125-memcpy-src-unbounded",
+                "line": 2,
+                "endLine": 2
+              }
+            ]
+          },
+          {
+            "name": "qualified_source_safe",
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\scripts\\fixtures\\rule-recall\\memcpy_source_extent.cpp",
+            "line": 3,
+            "label": "safe",
+            "findings": [
+              {
+                "ruleId": "rules.cwe-125-memcpy-src-unbounded",
+                "line": 3,
+                "endLine": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "fastStage": {
+      "cold": {
+        "baseline": {
+          "n": 20,
+          "p50Ms": 12261.016599999974,
+          "p95Ms": 14329.995800000004
+        },
+        "candidate": {
+          "n": 20,
+          "p50Ms": 12319.346499999985,
+          "p95Ms": 14236.795799999993
+        },
+        "p95Ratio": 0.9934961599918953
+      },
+      "warm": {
+        "baseline": {
+          "n": 20,
+          "p50Ms": 0.47629999998025596,
+          "p95Ms": 1.8079999999608845
+        },
+        "candidate": {
+          "n": 20,
+          "p50Ms": 0.4239999999990687,
+          "p95Ms": 1.0811000000685453
+        },
+        "p95Ratio": 0.5979535398738577
+      }
+    }
+  },
+  "localGates": {
+    "passed": 85,
+    "failed": 0
+  },
+  "releaseBlockers": [
+    "Fresh independent split minimums and complete reviewed build contexts are missing.",
+    "Real VS Code report/Problems/export acceptance remains blocked by the locked desktop.",
+    "No frozen final-split run or archived full-product performance comparison has been completed."
+  ],
+  "limitations": [
+    "The supplemental rule-family result does not establish general project recall.",
+    "The fast benchmark clears product result caches, not operating-system caches; it measures one raw Semgrep TU with old/new rules, not full product/UI latency.",
+    "Earlier stage measurements bind their own runtime hashes; final local gates bind the current source."
+  ],
+  "controlledCorpus": {
+    "expectations": {
+      "cases": 114,
+      "passed": 114,
+      "failed": 0
+    },
+    "scannerMetrics": {
+      "total": 108,
+      "vulnerableTP": 59,
+      "safeTN": 36,
+      "scannerFP": 11,
+      "scannerFN": 2
+    }
+  },
+  "soundnessAudit": {
+    "held": 137,
+    "soundnessFailures": 0,
+    "recallRegressions": 0,
+    "notApplicable": 1117,
+    "baseRegressions": 0
+  }
+}

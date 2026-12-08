@@ -1,0 +1,721 @@
+{
+  "schemaVersion": 1,
+  "benchmarkId": "public-fix-pairs-2026-v1",
+  "frozenAt": "2026-07-27T07:08:00.631Z",
+  "sourceManifestSha256": "650f4be19244c4fa52447c19bdcad3985a5a61449d53ef7b9843f7f5576a0774",
+  "caseCount": 20,
+  "filePairCount": 22,
+  "cases": [
+    {
+      "id": "assimp-cve-2025-3158",
+      "project": "assimp",
+      "cve": "CVE-2025-3158",
+      "cwe": "CWE-122",
+      "family": "heap-buffer-overflow",
+      "fixCommit": "357b5baabbd0af01cbe712c6506ee1d06d2da8de",
+      "vulnerableCommit": "269987085fbeef43af877f5eab8945a872ded650",
+      "files": [
+        {
+          "path": "code/AssetLib/LWO/LWOAnimation.cpp",
+          "vulnerableSha256": "8ddd1eb8754bb83f9df864fdaf6945b7dc46f66e3c704559d896480b79422130",
+          "patchedSha256": "dd8ba7b03e846bdfb594e622011baf5e762aea3385c0f61acd59c150d571ff0f",
+          "patchSha256": "81e9d345db88575ebce4288cf9699bac17b2f6e75f3af30498e62d7bbd010c3d",
+          "changedRanges": [
+            {
+              "vulnerableStart": 215,
+              "vulnerableLines": 1,
+              "patchedStart": 215,
+              "patchedLines": 1
+            }
+          ]
+        }
+      ],
+      "split": "development",
+      "repository": "https://github.com/assimp/assimp.git"
+    },
+    {
+      "id": "assimp-cve-2025-2750",
+      "project": "assimp",
+      "cve": "CVE-2025-2750",
+      "cwe": "CWE-787",
+      "family": "out-of-bounds-write",
+      "fixCommit": "269987085fbeef43af877f5eab8945a872ded650",
+      "vulnerableCommit": "5be336779d81b1d71b290bc004eb5d1593c328c5",
+      "files": [
+        {
+          "path": "code/AssetLib/CSM/CSMLoader.cpp",
+          "vulnerableSha256": "4023a665d4de8a9e90196ea3231d34d24331f7e2493461351717774b5c841354",
+          "patchedSha256": "7d37c0b3d27cbebe80314784ed3911d88278671592639927a349fa5ef692c564",
+          "patchSha256": "c107295ccd8cee04fa284609ca68e575c1907bc3c236124cddba6f9473c2ab92",
+          "changedRanges": [
+            {
+              "vulnerableStart": 178,
+              "vulnerableLines": 0,
+              "patchedStart": 179,
+              "patchedLines": 1
+            },
+            {
+              "vulnerableStart": 181,
+              "vulnerableLines": 0,
+              "patchedStart": 183,
+              "patchedLines": 7
+            },
+            {
+              "vulnerableStart": 205,
+              "vulnerableLines": 1,
+              "patchedStart": 213,
+              "patchedLines": 1
+            }
+          ]
+        }
+      ],
+      "split": "development",
+      "repository": "https://github.com/assimp/assimp.git"
+    },
+    {
+      "id": "assimp-cve-2025-2757",
+      "project": "assimp",
+      "cve": "CVE-2025-2757",
+      "cwe": "CWE-122",
+      "family": "heap-buffer-overflow",
+      "fixCommit": "5be336779d81b1d71b290bc004eb5d1593c328c5",
+      "vulnerableCommit": "177797c77b027a6de080fb3bacbd8822617e11d8",
+      "files": [
+        {
+          "path": "code/AssetLib/MD5/MD5Parser.cpp",
+          "vulnerableSha256": "b005e77436d97e6a265eef3c3cca5b595cafe3f072d32d5766d559e93f0fea0d",
+          "patchedSha256": "0a0d55f6eff1a3d218fda7aa5046284848ee20ffda4a0b6dfbf4e635cccc4aa3",
+          "patchSha256": "f08992775e8073cbb16a33c83457f76b4f784a81516bcca2ce755e1d1d98e401",
+          "changedRanges": [
+            {
+              "vulnerableStart": 279,
+              "vulnerableLines": 0,
+              "patchedStart": 280,
+              "patchedLines": 2
+            },
+            {
+              "vulnerableStart": 301,
+              "vulnerableLines": 0,
+              "patchedStart": 304,
+              "patchedLines": 2
+            }
+          ]
+        }
+      ],
+      "split": "development",
+      "repository": "https://github.com/assimp/assimp.git"
+    },
+    {
+      "id": "assimp-cve-2025-2751",
+      "project": "assimp",
+      "cve": "CVE-2025-2751",
+      "cwe": "CWE-125",
+      "family": "out-of-bounds-read",
+      "fixCommit": "177797c77b027a6de080fb3bacbd8822617e11d8",
+      "vulnerableCommit": "c1d6226c068734de277e7dc5eeb5e735753dfde4",
+      "files": [
+        {
+          "path": "code/AssetLib/CSM/CSMLoader.cpp",
+          "vulnerableSha256": "98d934240ff839494fc9cdc80e7a55ab751779738f960058beba2a4bcc5b9c50",
+          "patchedSha256": "4023a665d4de8a9e90196ea3231d34d24331f7e2493461351717774b5c841354",
+          "patchSha256": "281c1e67fa310870da290f52c3c98dfa6053705120d98f3bf339c224d299a5e6",
+          "changedRanges": [
+            {
+              "vulnerableStart": 274,
+              "vulnerableLines": 1,
+              "patchedStart": 274,
+              "patchedLines": 7
+            }
+          ]
+        }
+      ],
+      "split": "development",
+      "repository": "https://github.com/assimp/assimp.git"
+    },
+    {
+      "id": "assimp-cve-2025-3196",
+      "project": "assimp",
+      "cve": "CVE-2025-3196",
+      "cwe": "CWE-125",
+      "family": "out-of-bounds-read",
+      "fixCommit": "7eb6b0c3dbc2ee59b58c98f43e5ac438cc7f6883",
+      "vulnerableCommit": "7b38feb8a7423dcb9304470322875b38ac5d7883",
+      "files": [
+        {
+          "path": "code/AssetLib/MD2/MD2Loader.cpp",
+          "vulnerableSha256": "89d9f1b4091b975248dd109e01ef55cbc90afc5a5e77df462a3684dee83823e5",
+          "patchedSha256": "d43d427834d37c57d9f279bde6abfaa0b3e1eca2f830d3f3c4d3269ac9e59b08",
+          "patchSha256": "cbfe66c9caf372a23192b70a0c937b0d134918d2dd898066f2a3a202d82ffb8a",
+          "changedRanges": [
+            {
+              "vulnerableStart": 322,
+              "vulnerableLines": 1,
+              "patchedStart": 322,
+              "patchedLines": 5
+            },
+            {
+              "vulnerableStart": 325,
+              "vulnerableLines": 2,
+              "patchedStart": 329,
+              "patchedLines": 1
+            },
+            {
+              "vulnerableStart": 331,
+              "vulnerableLines": 0,
+              "patchedStart": 335,
+              "patchedLines": 3
+            }
+          ]
+        }
+      ],
+      "split": "development",
+      "repository": "https://github.com/assimp/assimp.git"
+    },
+    {
+      "id": "curl-cve-2023-38545",
+      "project": "curl",
+      "cve": "CVE-2023-38545",
+      "cwe": "CWE-122",
+      "family": "heap-buffer-overflow",
+      "advisory": "https://curl.se/docs/CVE-2023-38545.html",
+      "fixCommit": "fb4415d8aee6c1045be932a34fe6107c2f5ed147",
+      "vulnerableCommit": "09e25b9d94f4106eac8ca3a43b221bdc66f405e4",
+      "files": [
+        {
+          "path": "lib/socks.c",
+          "vulnerableSha256": "d6581154231c00d566ec24a748e65652f579c35def8e8935b9542908a02fe6dc",
+          "patchedSha256": "e260baf31fb32b438a4b5fbdcd2037bc64bfc5f94dad473a14e61ca56946d48e",
+          "patchSha256": "b3681775345071588a80e92d5caf4980111742887e1ee51128afce8e748c97b1",
+          "changedRanges": [
+            {
+              "vulnerableStart": 590,
+              "vulnerableLines": 3,
+              "patchedStart": 590,
+              "patchedLines": 3
+            },
+            {
+              "vulnerableStart": 906,
+              "vulnerableLines": 1,
+              "patchedStart": 906,
+              "patchedLines": 1
+            }
+          ]
+        }
+      ],
+      "split": "development",
+      "repository": "https://github.com/curl/curl.git"
+    },
+    {
+      "id": "curl-cve-2017-7407",
+      "project": "curl",
+      "cve": "CVE-2017-7407",
+      "cwe": "CWE-126",
+      "family": "out-of-bounds-read",
+      "advisory": "https://curl.se/docs/CVE-2017-7407.html",
+      "fixCommit": "8e65877870c1fac920b65219adec720df810aab9",
+      "vulnerableCommit": "d14563454a5eaedafd1e8a2967ee3df46015edf4",
+      "files": [
+        {
+          "path": "src/tool_writeout.c",
+          "vulnerableSha256": "d17086b49b1b4e8a7d1f7f5a2559ca440deda186e1b85286d0e294bef554ab54",
+          "patchedSha256": "84fa4409c0fa7064a1c210390f2c434ee818920e6b0afdc0bea8102649a84235",
+          "patchSha256": "a7d391a011ef3848cac3490bfdd80497b11b94834378b754dfbe9145f4765dfb",
+          "changedRanges": [
+            {
+              "vulnerableStart": 8,
+              "vulnerableLines": 1,
+              "patchedStart": 8,
+              "patchedLines": 1
+            },
+            {
+              "vulnerableStart": 344,
+              "vulnerableLines": 1,
+              "patchedStart": 344,
+              "patchedLines": 1
+            }
+          ]
+        }
+      ],
+      "split": "development",
+      "repository": "https://github.com/curl/curl.git"
+    },
+    {
+      "id": "curl-cve-2025-9086",
+      "project": "curl",
+      "cve": "CVE-2025-9086",
+      "cwe": "CWE-125",
+      "family": "out-of-bounds-read",
+      "advisory": "https://curl.se/docs/CVE-2025-9086.html",
+      "fixCommit": "c6ae07c6a541e0e96d0040afb62b45dd37711300",
+      "vulnerableCommit": "f6f62933e917b8b5c9a9394907ce4b69600214b4",
+      "files": [
+        {
+          "path": "lib/cookie.c",
+          "vulnerableSha256": "1836f72df40c5b2ab914b8cbe4303f4763484b05926b8772851594b537577e9d",
+          "patchedSha256": "988a5971b49bdf7cdc2fc884ff9cd474f1eb6a05d93a80f64bf1c212badc40fe",
+          "patchSha256": "efd45560cf30179bf13c30952a299a969f5d2a19d55c04f9e1cff8b4d1e68946",
+          "changedRanges": [
+            {
+              "vulnerableStart": 299,
+              "vulnerableLines": 1,
+              "patchedStart": 299,
+              "patchedLines": 1
+            },
+            {
+              "vulnerableStart": 301,
+              "vulnerableLines": 1,
+              "patchedStart": 301,
+              "patchedLines": 1
+            },
+            {
+              "vulnerableStart": 968,
+              "vulnerableLines": 1,
+              "patchedStart": 968,
+              "patchedLines": 1
+            },
+            {
+              "vulnerableStart": 977,
+              "vulnerableLines": 2,
+              "patchedStart": 977,
+              "patchedLines": 3
+            }
+          ]
+        }
+      ],
+      "split": "development",
+      "repository": "https://github.com/curl/curl.git"
+    },
+    {
+      "id": "curl-cve-2026-3805",
+      "project": "curl",
+      "cve": "CVE-2026-3805",
+      "cwe": "CWE-416",
+      "family": "use-after-free",
+      "advisory": "https://curl.se/docs/CVE-2026-3805.html",
+      "fixCommit": "e090be9f73a7a71459ef678c7cc4b1f75e3ea883",
+      "vulnerableCommit": "22b0cbe65f6738bdf002f0331895aba52ae0633e",
+      "files": [
+        {
+          "path": "lib/smb.c",
+          "vulnerableSha256": "75dc53aa9090bf90c76bf9480edc07dc82154aa87b7b4dc0534e4886df228e9c",
+          "patchedSha256": "2dec6556d62db482067309bec722907e0d003925701971b49c8b1cd1e8a6985e",
+          "patchSha256": "0d5f1a8ac4d53a287eb6e35f180516898c8f0bd6547be0a084d5ef663158da82",
+          "changedRanges": [
+            {
+              "vulnerableStart": 379,
+              "vulnerableLines": 3,
+              "patchedStart": 379,
+              "patchedLines": 1
+            },
+            {
+              "vulnerableStart": 402,
+              "vulnerableLines": 1,
+              "patchedStart": 400,
+              "patchedLines": 1
+            },
+            {
+              "vulnerableStart": 410,
+              "vulnerableLines": 0,
+              "patchedStart": 409,
+              "patchedLines": 1
+            },
+            {
+              "vulnerableStart": 431,
+              "vulnerableLines": 5,
+              "patchedStart": 430,
+              "patchedLines": 3
+            },
+            {
+              "vulnerableStart": 436,
+              "vulnerableLines": 0,
+              "patchedStart": 434,
+              "patchedLines": 5
+            }
+          ]
+        }
+      ],
+      "split": "development",
+      "repository": "https://github.com/curl/curl.git"
+    },
+    {
+      "id": "curl-cve-2018-14618",
+      "project": "curl",
+      "cve": "CVE-2018-14618",
+      "cwe": "CWE-131",
+      "family": "incorrect-buffer-size",
+      "advisory": "https://curl.se/docs/CVE-2018-14618.html",
+      "fixCommit": "57d299a499155d4b327e341c6024e293b0418243",
+      "vulnerableCommit": "19ebc282172ff204648f350c6e716197d5b4d221",
+      "files": [
+        {
+          "path": "lib/curl_ntlm_core.c",
+          "vulnerableSha256": "5b246b7637c36eedcaf5a51efd7dd63b59b1fccfe37de792be5de2ff73ffe454",
+          "patchedSha256": "c05ca0d9ab909066dcb3d655799267504d11d49cc120e765567e48beb8354366",
+          "patchSha256": "de889fb260748b5f58409220cff994b5b88eb462cb149481b0b309c68b430efd",
+          "changedRanges": [
+            {
+              "vulnerableStart": 560,
+              "vulnerableLines": 1,
+              "patchedStart": 560,
+              "patchedLines": 1
+            },
+            {
+              "vulnerableStart": 561,
+              "vulnerableLines": 0,
+              "patchedStart": 562,
+              "patchedLines": 3
+            }
+          ]
+        }
+      ],
+      "split": "development",
+      "repository": "https://github.com/curl/curl.git"
+    },
+    {
+      "id": "expat-cve-2024-45490",
+      "project": "libexpat",
+      "cve": "CVE-2024-45490",
+      "cwe": "CWE-190",
+      "family": "integer-size-error",
+      "fixCommit": "5c1a31642e243f4870c0bd1f2afc7597976521bf",
+      "vulnerableCommit": "ed4090af841ebd8a7b2e367280407d74e748a7dd",
+      "files": [
+        {
+          "path": "expat/lib/xmlparse.c",
+          "vulnerableSha256": "02be7f7dcf6888dd21efac87477f10735deec542f907c3097bb57581bf726aa5",
+          "patchedSha256": "0ec5952ae9b1180772fa01027f68f15e10049ed9028a4fb3e275fc4810b5c723",
+          "patchSha256": "e0c31fcf8b23825bd148700713b87028189382f5fbb8bd8c295037f6d4066171",
+          "changedRanges": [
+            {
+              "vulnerableStart": 2040,
+              "vulnerableLines": 0,
+              "patchedStart": 2041,
+              "patchedLines": 6
+            }
+          ]
+        }
+      ],
+      "split": "development",
+      "repository": "https://github.com/libexpat/libexpat.git"
+    },
+    {
+      "id": "expat-cve-2024-45491",
+      "project": "libexpat",
+      "cve": "CVE-2024-45491",
+      "cwe": "CWE-190",
+      "family": "integer-size-error",
+      "fixCommit": "8e439a9947e9dc80a395c0c7456545d8d9d9e421",
+      "vulnerableCommit": "ed4090af841ebd8a7b2e367280407d74e748a7dd",
+      "files": [
+        {
+          "path": "expat/lib/xmlparse.c",
+          "vulnerableSha256": "02be7f7dcf6888dd21efac87477f10735deec542f907c3097bb57581bf726aa5",
+          "patchedSha256": "ecf92d97477918d5b1b8dee2a156733bafeb2f498df2925b70eba4da9c19f86e",
+          "patchSha256": "2cd9e9f57660bd2d70a194b48ccdbd7125847b90b9316a3129df2219ab6fedb7",
+          "changedRanges": [
+            {
+              "vulnerableStart": 7018,
+              "vulnerableLines": 0,
+              "patchedStart": 7019,
+              "patchedLines": 10
+            }
+          ]
+        }
+      ],
+      "split": "development",
+      "repository": "https://github.com/libexpat/libexpat.git"
+    },
+    {
+      "id": "expat-cve-2024-45492",
+      "project": "libexpat",
+      "cve": "CVE-2024-45492",
+      "cwe": "CWE-190",
+      "family": "integer-size-error",
+      "fixCommit": "9bf0f2c16ee86f644dd1432507edff94c08dc232",
+      "vulnerableCommit": "ed4090af841ebd8a7b2e367280407d74e748a7dd",
+      "files": [
+        {
+          "path": "expat/lib/xmlparse.c",
+          "vulnerableSha256": "02be7f7dcf6888dd21efac87477f10735deec542f907c3097bb57581bf726aa5",
+          "patchedSha256": "08e4e1834bcc788e101fade52fe87b0305f361697c467ce139de86a5481ac3b2",
+          "patchSha256": "4d3d9f07c404096376a39763c31b46c3fb97c9e0f8b05628eefa9f510ac4cdc6",
+          "changedRanges": [
+            {
+              "vulnerableStart": 7560,
+              "vulnerableLines": 0,
+              "patchedStart": 7561,
+              "patchedLines": 9
+            }
+          ]
+        }
+      ],
+      "split": "development",
+      "repository": "https://github.com/libexpat/libexpat.git"
+    },
+    {
+      "id": "libsndfile-cve-2019-3832",
+      "project": "libsndfile",
+      "cve": "CVE-2019-3832",
+      "cwe": "CWE-125",
+      "family": "out-of-bounds-read",
+      "fixCommit": "6d7ce94c020cc720a6b28719d1a7879181790008",
+      "vulnerableCommit": "7c5da26b703753ec4ec598d95893a36a8639eece",
+      "files": [
+        {
+          "path": "src/wav.c",
+          "vulnerableSha256": "b319dd404058e28d01a4dc16e2e8085407c77919464fd3a308bd50411e991a27",
+          "patchedSha256": "8c9d6677c63d8edfb73ea2b026c37098156c19de46c9f9c42907339ab95f0fc2",
+          "patchSha256": "e619a7dcd92a7b1d2a8cfb6ebd7ba7cd06d3646447b784aa3083dcdd59ab50e5",
+          "changedRanges": [
+            {
+              "vulnerableStart": 1149,
+              "vulnerableLines": 2,
+              "patchedStart": 1149,
+              "patchedLines": 4
+            }
+          ]
+        }
+      ],
+      "split": "validation",
+      "repository": "https://github.com/libsndfile/libsndfile.git"
+    },
+    {
+      "id": "libsndfile-cve-2018-19758",
+      "project": "libsndfile",
+      "cve": "CVE-2018-19758",
+      "cwe": "CWE-125",
+      "family": "out-of-bounds-read",
+      "fixCommit": "42132c543358cee9f7c3e9e9b15bb6c1063a608e",
+      "vulnerableCommit": "8ddc442d539ca775d80cdbc7af17a718634a743f",
+      "files": [
+        {
+          "path": "src/wav.c",
+          "vulnerableSha256": "3d40c45c19b9339593f1994e085b87634330fb92237686472b0fa86f7d2344d1",
+          "patchedSha256": "b319dd404058e28d01a4dc16e2e8085407c77919464fd3a308bd50411e991a27",
+          "patchSha256": "28483a3c44bf3cc7829c3175e701fa1e8d108f64f6242a135d6bc17547806c8f",
+          "changedRanges": [
+            {
+              "vulnerableStart": 2,
+              "vulnerableLines": 1,
+              "patchedStart": 2,
+              "patchedLines": 1
+            },
+            {
+              "vulnerableStart": 1148,
+              "vulnerableLines": 0,
+              "patchedStart": 1149,
+              "patchedLines": 2
+            },
+            {
+              "vulnerableStart": 1415,
+              "vulnerableLines": 1,
+              "patchedStart": 1417,
+              "patchedLines": 1
+            }
+          ]
+        }
+      ],
+      "split": "validation",
+      "repository": "https://github.com/libsndfile/libsndfile.git"
+    },
+    {
+      "id": "libsndfile-cve-2018-19661-19662",
+      "project": "libsndfile",
+      "cve": "CVE-2018-19661,CVE-2018-19662",
+      "cwe": "CWE-787",
+      "family": "buffer-overflow",
+      "fixCommit": "8ddc442d539ca775d80cdbc7af17a718634a743f",
+      "vulnerableCommit": "ba8a7577c6ac7a72c297980341c53ada1908e916",
+      "files": [
+        {
+          "path": "src/alaw.c",
+          "vulnerableSha256": "f8187ab46c885582e749ede844cefa36291ac19934736b31e284b9f6ef568231",
+          "patchedSha256": "d77499038a0af505ca2ead126fd180914a8d3ccf04a2dd2be371a099d489b525",
+          "patchSha256": "da85bf0c820c01f8012a0bccf4faafd188030539911200a29ff99d742b17e727",
+          "changedRanges": [
+            {
+              "vulnerableStart": 21,
+              "vulnerableLines": 0,
+              "patchedStart": 22,
+              "patchedLines": 1
+            },
+            {
+              "vulnerableStart": 329,
+              "vulnerableLines": 1,
+              "patchedStart": 330,
+              "patchedLines": 3
+            },
+            {
+              "vulnerableStart": 349,
+              "vulnerableLines": 1,
+              "patchedStart": 352,
+              "patchedLines": 3
+            }
+          ]
+        },
+        {
+          "path": "src/ulaw.c",
+          "vulnerableSha256": "2e8832ae342ad8421770330a3f7b9cca54843b31025fff21f81d7b71321c9faa",
+          "patchedSha256": "5cc3a9e36ee0cb1363440377f0cf019d2a3131b9fff26d875a5d9e01f648c03a",
+          "patchSha256": "b2545c2fccebd992cb78e27657086d8be60e891c8c85af98c816bb939aca7b54",
+          "changedRanges": [
+            {
+              "vulnerableStart": 21,
+              "vulnerableLines": 0,
+              "patchedStart": 22,
+              "patchedLines": 1
+            },
+            {
+              "vulnerableStart": 830,
+              "vulnerableLines": 1,
+              "patchedStart": 831,
+              "patchedLines": 3
+            },
+            {
+              "vulnerableStart": 850,
+              "vulnerableLines": 1,
+              "patchedStart": 853,
+              "patchedLines": 3
+            }
+          ]
+        }
+      ],
+      "split": "validation",
+      "repository": "https://github.com/libsndfile/libsndfile.git"
+    },
+    {
+      "id": "libsndfile-ima-adpcm-integer-overflow",
+      "project": "libsndfile",
+      "cve": null,
+      "cwe": "CWE-190",
+      "family": "integer-size-error",
+      "fixCommit": "9a829113c88a51e57c1e46473e90609e4b7df151",
+      "vulnerableCommit": "49704025956f03751d3436a0bb42287cd7f434b6",
+      "files": [
+        {
+          "path": "src/ima_adpcm.c",
+          "vulnerableSha256": "dee6d75468d156e7402812a66cfcb45ff9c46ad524b052dd81e6c1072b2447f8",
+          "patchedSha256": "0a447121731460a92f1d9c6bb9cfcd368eeb2d8066a275393f6aa7e376da3954",
+          "patchSha256": "171038471b7533704fff0292e0ab65e82d2c223f6e989647cbd53b69671e4296",
+          "changedRanges": [
+            {
+              "vulnerableStart": 190,
+              "vulnerableLines": 1,
+              "patchedStart": 190,
+              "patchedLines": 1
+            },
+            {
+              "vulnerableStart": 241,
+              "vulnerableLines": 1,
+              "patchedStart": 241,
+              "patchedLines": 1
+            },
+            {
+              "vulnerableStart": 394,
+              "vulnerableLines": 1,
+              "patchedStart": 394,
+              "patchedLines": 1
+            }
+          ]
+        }
+      ],
+      "split": "validation",
+      "repository": "https://github.com/libsndfile/libsndfile.git"
+    },
+    {
+      "id": "libsndfile-rf64-integer-overflow",
+      "project": "libsndfile",
+      "cve": null,
+      "cwe": "CWE-190",
+      "family": "integer-size-error",
+      "fixCommit": "49704025956f03751d3436a0bb42287cd7f434b6",
+      "vulnerableCommit": "09f8f8d5544d98a5a2d28504c02314a2a816ac37",
+      "files": [
+        {
+          "path": "src/rf64.c",
+          "vulnerableSha256": "f37ff4e675f3020b0995f3d4b124c1b8a8843714f8d59c7d21d85851d2eb9cc5",
+          "patchedSha256": "9d0a6278d637df0941a24c30393329b3e3bfb23135c1153713900f03f4872e88",
+          "patchSha256": "d1890e5835835f0b8a7e520c5a2ade24685dc30b1ef1a8fa55f56ede296da041",
+          "changedRanges": [
+            {
+              "vulnerableStart": 245,
+              "vulnerableLines": 1,
+              "patchedStart": 245,
+              "patchedLines": 1
+            }
+          ]
+        }
+      ],
+      "split": "validation",
+      "repository": "https://github.com/libsndfile/libsndfile.git"
+    },
+    {
+      "id": "libsndfile-pcm-integer-overflow",
+      "project": "libsndfile",
+      "cve": null,
+      "cwe": "CWE-190",
+      "family": "integer-size-error",
+      "fixCommit": "09f8f8d5544d98a5a2d28504c02314a2a816ac37",
+      "vulnerableCommit": "3fb27a2c93a11dd3321b0b13140d89ebb39060cb",
+      "files": [
+        {
+          "path": "src/pcm.c",
+          "vulnerableSha256": "0162be3fc3935de9da5d83955a416e9187eccb13c210e9bdaa6a1cdabbeab511",
+          "patchedSha256": "71872e1674bbd54aa6e6ccb5e40cdba87de0cde89ce201dd0b50e310f12b150c",
+          "patchSha256": "885892bd3dca2a43e05ec1ee6ed4b5c663ae4c42c5387e3bca4c75c763e16900",
+          "changedRanges": [
+            {
+              "vulnerableStart": 130,
+              "vulnerableLines": 1,
+              "patchedStart": 130,
+              "patchedLines": 1
+            }
+          ]
+        }
+      ],
+      "split": "validation",
+      "repository": "https://github.com/libsndfile/libsndfile.git"
+    },
+    {
+      "id": "libsndfile-mat4-mat5-integer-overflow",
+      "project": "libsndfile",
+      "cve": null,
+      "cwe": "CWE-190",
+      "family": "integer-size-error",
+      "fixCommit": "39f2a4ffe5ab77d1cadc2057c2db046a9a3d5d65",
+      "vulnerableCommit": "5d5319300587e3d4a146332a2f48674ceb8a0257",
+      "files": [
+        {
+          "path": "src/mat4.c",
+          "vulnerableSha256": "7b0817ed5ab940a22d7fac5c233128704890eb407a061f92fbc34ff5e9a3d20d",
+          "patchedSha256": "03f34960e38f23cead3d2fd50a625e9d2645b5d24e00d77171f8a720afa6d753",
+          "patchSha256": "171fe66752bdf878d915dba4512d23b03f6dc4809cfed7296244c26104b3ac98",
+          "changedRanges": [
+            {
+              "vulnerableStart": 107,
+              "vulnerableLines": 1,
+              "patchedStart": 107,
+              "patchedLines": 1
+            }
+          ]
+        },
+        {
+          "path": "src/mat5.c",
+          "vulnerableSha256": "d4091915832c775eb80ebcbee3ae33620b0fe1201bbae97576fedffd8f24dd93",
+          "patchedSha256": "99873749866738ca787d69678f45aba14220526757bb79b84ad13fa6bc9d3cc4",
+          "patchSha256": "53d19aafc9c78977448a592d0c0d010b4edcb2a33eb795b61afdeac470ae7ac1",
+          "changedRanges": [
+            {
+              "vulnerableStart": 117,
+              "vulnerableLines": 1,
+              "patchedStart": 117,
+              "patchedLines": 1
+            }
+          ]
+        }
+      ],
+      "split": "validation",
+      "repository": "https://github.com/libsndfile/libsndfile.git"
+    }
+  ]
+}

@@ -1,0 +1,298 @@
+{
+  "project": "WebAssembly/wabt",
+  "remote": "https://github.com/WebAssembly/wabt.git",
+  "head": "b835f1ce49e5803c597a0548099456d6be1d3d11",
+  "commitsInspected": 2807,
+  "items": [
+    {
+      "project": "WebAssembly/wabt",
+      "revision": "974221b1ef82f6393d004e5da6116f2ad3e44005",
+      "parents": [
+        "4e145b34f8ebe2ae8931af3f36d85601960d0e46"
+      ],
+      "title": "Reject delegate depth overflow in TypeChecker::OnDelegate (#2841)",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/WebAssembly/wabt/commit/974221b1ef82f6393d004e5da6116f2ad3e44005"
+    },
+    {
+      "project": "WebAssembly/wabt",
+      "revision": "09cf917f1673a6e586c46fdada4ce4284aabea22",
+      "parents": [
+        "afa2acc1cd6e102222dbd220bb23aea28bb45e62"
+      ],
+      "title": "[interp] Fix out-of-bounds read tracing call_ref and return_call_ref (#2819)",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/WebAssembly/wabt/commit/09cf917f1673a6e586c46fdada4ce4284aabea22"
+    },
+    {
+      "project": "WebAssembly/wabt",
+      "revision": "fcc8847f8dcadea7857f8a2b0e1972c3e5a33187",
+      "parents": [
+        "82932289683fe07c448e2eb11e1ae60b2d4135b8"
+      ],
+      "title": "[binary-reader] Fix out-of-bounds read on invalid name sub-section (#2801)",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/WebAssembly/wabt/commit/fcc8847f8dcadea7857f8a2b0e1972c3e5a33187"
+    },
+    {
+      "project": "WebAssembly/wabt",
+      "revision": "2902099f4f25ec6378281fc1e94b989e851571d6",
+      "parents": [
+        "cd490a12d331a04478482bd71425970d9d936e45"
+      ],
+      "title": "Fix use-after-free resolving reference type names in wast-parser (#2805)",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/WebAssembly/wabt/commit/2902099f4f25ec6378281fc1e94b989e851571d6"
+    },
+    {
+      "project": "WebAssembly/wabt",
+      "revision": "f8e541312b30acf0d36fbf23b36d71a017a371b9",
+      "parents": [
+        "0ef5bd9a261407d4469a849e7ff41f34c889c45e"
+      ],
+      "title": "Fix out-of-bounds read when tracing global.set and table ops (#2802)",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/WebAssembly/wabt/commit/f8e541312b30acf0d36fbf23b36d71a017a371b9"
+    },
+    {
+      "project": "WebAssembly/wabt",
+      "revision": "11602da5423eb9c7517311ed01917ea231594170",
+      "parents": [
+        "f794a59d915d608bbeab5a85823a7482bf12aac8"
+      ],
+      "title": "Fix out-of-bounds type stack read after rethrow in c-writer (#2798)",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/WebAssembly/wabt/commit/11602da5423eb9c7517311ed01917ea231594170"
+    },
+    {
+      "project": "WebAssembly/wabt",
+      "revision": "f794a59d915d608bbeab5a85823a7482bf12aac8",
+      "parents": [
+        "2a8dc8be6575f75e51e41d7a3835ee0a4541d1f5"
+      ],
+      "title": "Avoid out-of-bounds imports read in wasm_instance_new (#2797)",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/WebAssembly/wabt/commit/f794a59d915d608bbeab5a85823a7482bf12aac8"
+    },
+    {
+      "project": "WebAssembly/wabt",
+      "revision": "2a8dc8be6575f75e51e41d7a3835ee0a4541d1f5",
+      "parents": [
+        "33328a02b9d4ef3d5c008009795a7b621f03cad0"
+      ],
+      "title": "Fix out-of-bounds write in MakeTypeBindingReverseMapping (#2796)",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/WebAssembly/wabt/commit/2a8dc8be6575f75e51e41d7a3835ee0a4541d1f5"
+    },
+    {
+      "project": "WebAssembly/wabt",
+      "revision": "33328a02b9d4ef3d5c008009795a7b621f03cad0",
+      "parents": [
+        "f93b9215d74627b4e8ae8bf94e804438c6fff2d9"
+      ],
+      "title": "Fix out-of-bounds read in BinaryReaderLogging::WriteIndent (#2795)",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/WebAssembly/wabt/commit/33328a02b9d4ef3d5c008009795a7b621f03cad0"
+    },
+    {
+      "project": "WebAssembly/wabt",
+      "revision": "fb047130174be8ffad5718182ac83c2f5dcb45be",
+      "parents": [
+        "814c8e326ef778a4d1b51610dbf69e25e3db3701"
+      ],
+      "title": "Check memory64 addr+offset overflow in wasm2c store/atomic/simd ops (#2790)",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/WebAssembly/wabt/commit/fb047130174be8ffad5718182ac83c2f5dcb45be"
+    },
+    {
+      "project": "WebAssembly/wabt",
+      "revision": "bf48b8c5ae364b195281398a33a11cdd7fad23d0",
+      "parents": [
+        "e62f23cc829c9c846d0b6985e80c5fb22930a331"
+      ],
+      "title": "wasm2c: guard wasm_rt_allocate_memory size overflow and alloc failure",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/WebAssembly/wabt/commit/bf48b8c5ae364b195281398a33a11cdd7fad23d0"
+    },
+    {
+      "project": "WebAssembly/wabt",
+      "revision": "1c7bca930694427af1f3076010a1cbc9297b1030",
+      "parents": [
+        "d75ec31583006d9385d942545e49f76bbc2d2fc1"
+      ],
+      "title": "wasm2c: (Security) fix runtime overflows when running Wasm modules with memory64",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/WebAssembly/wabt/commit/1c7bca930694427af1f3076010a1cbc9297b1030"
+    },
+    {
+      "project": "WebAssembly/wabt",
+      "revision": "3baa26374aa356e766ce71bb4631918f5a87923b",
+      "parents": [
+        "5d0a3a7b6a9ab1c846275db74d09855011fb5e36"
+      ],
+      "title": "Avoid out-of-bounds section_starts_ read on invalid reloc index (#2777)",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/WebAssembly/wabt/commit/3baa26374aa356e766ce71bb4631918f5a87923b"
+    },
+    {
+      "project": "WebAssembly/wabt",
+      "revision": "f42ead6ca363617f01dcf7d36a9008f35b872adb",
+      "parents": [
+        "4421c6cf73592dc3dfde95d380df1697bc5f116b"
+      ],
+      "title": "Avoid string_view underflow in ParseCodeMetadataAnnotation (#2761)",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/WebAssembly/wabt/commit/f42ead6ca363617f01dcf7d36a9008f35b872adb"
+    },
+    {
+      "project": "WebAssembly/wabt",
+      "revision": "435b7da6260124d7ab65724f21fcc47512a7f915",
+      "parents": [
+        "2d84a9980efe4bc107f2504c912d5c6ced7192c9"
+      ],
+      "title": "[wasm2c] Avoid size_t overflow in wasm_rt_grow table reallocation (#2756)",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/WebAssembly/wabt/commit/435b7da6260124d7ab65724f21fcc47512a7f915"
+    },
+    {
+      "project": "WebAssembly/wabt",
+      "revision": "2d84a9980efe4bc107f2504c912d5c6ced7192c9",
+      "parents": [
+        "9bbc21ef33932532fbee97025eecb5b5a6fa4d7f"
+      ],
+      "title": "Use unsigned shift in GetAlignment to avoid signed overflow (#2755)",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/WebAssembly/wabt/commit/2d84a9980efe4bc107f2504c912d5c6ced7192c9"
+    },
+    {
+      "project": "WebAssembly/wabt",
+      "revision": "9bbc21ef33932532fbee97025eecb5b5a6fa4d7f",
+      "parents": [
+        "03a00a1334e6121fb0cce4fccbd6bb109b68acaa"
+      ],
+      "title": "[wasi-interp] Fix integer overflow in wasi getMemPtr size calculation (#2752)",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/WebAssembly/wabt/commit/9bbc21ef33932532fbee97025eecb5b5a6fa4d7f"
+    },
+    {
+      "project": "WebAssembly/wabt",
+      "revision": "6ca912cf16345af74cb97506a8ceadfa54e428f4",
+      "parents": [
+        "1298485498c1163e48ad11433b77a545f4b66067"
+      ],
+      "title": "Fix integer overflow in section and subsection size checks (#2694)",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/WebAssembly/wabt/commit/6ca912cf16345af74cb97506a8ceadfa54e428f4"
+    },
+    {
+      "project": "WebAssembly/wabt",
+      "revision": "6367a02e9fddefb62dcb1a1a61af3d067c93ae9a",
+      "parents": [
+        "8ad63cc00617690f9552b794cef220d26cc46f80"
+      ],
+      "title": "decompiler.cc: fix vector oob when if has empty then (#2334)",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/WebAssembly/wabt/commit/6367a02e9fddefb62dcb1a1a61af3d067c93ae9a"
+    },
+    {
+      "project": "WebAssembly/wabt",
+      "revision": "6ec144e688cc76b6bf234fbc9c7ed7cee4a5c0c3",
+      "parents": [
+        "1d0a6334cb1e9536c60df46840bc90dd6ad19a30"
+      ],
+      "title": "BinaryReaderIR: limit nesting depth to avoid stack overflow (#2169)",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/WebAssembly/wabt/commit/6ec144e688cc76b6bf234fbc9c7ed7cee4a5c0c3"
+    },
+    {
+      "project": "WebAssembly/wabt",
+      "revision": "713becedfe45e7b7a993d7efb6fd2994f064b234",
+      "parents": [
+        "40f6a8a9354f335f9bbe05b1962172873c2913f0"
+      ],
+      "title": "Fix integer overflow in objdump name tracking (#1524)",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/WebAssembly/wabt/commit/713becedfe45e7b7a993d7efb6fd2994f064b234"
+    },
+    {
+      "project": "WebAssembly/wabt",
+      "revision": "5c48f3bdd5ab8b7c27d4959840407ce09a31f0cf",
+      "parents": [
+        "5e16bf1c7ef1d2bed53db4e5a03771d2d5a12f04"
+      ],
+      "title": "Fix address overflow bug in wasm2c (#1401)",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/WebAssembly/wabt/commit/5c48f3bdd5ab8b7c27d4959840407ce09a31f0cf"
+    },
+    {
+      "project": "WebAssembly/wabt",
+      "revision": "637e1fdb143aa180d57d87c09e604cb345d11020",
+      "parents": [
+        "d23c99d036ab31f7de21bc4a90b651c4cfd4a356"
+      ],
+      "title": "Fix integer overflow w/ too many locals (#862)",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/WebAssembly/wabt/commit/637e1fdb143aa180d57d87c09e604cb345d11020"
+    },
+    {
+      "project": "WebAssembly/wabt",
+      "revision": "15c4a0021cfcd8561779dfde07ff9e380bc12b7b",
+      "parents": [
+        "18f7772c47f0720fbaa38a01e6892826705ec26f"
+      ],
+      "title": "Fix potential use-after-free in WastLexer (#626)",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/WebAssembly/wabt/commit/15c4a0021cfcd8561779dfde07ff9e380bc12b7b"
+    },
+    {
+      "project": "WebAssembly/wabt",
+      "revision": "f9e1967acfaf7a92178411e3699e9b5d8b0ee745",
+      "parents": [
+        "8cadb37b685c538cb4f8701d4224d5f2925053c0"
+      ],
+      "title": "fix asan-found out-of-bound read in interpreter",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/WebAssembly/wabt/commit/f9e1967acfaf7a92178411e3699e9b5d8b0ee745"
+    },
+    {
+      "project": "WebAssembly/wabt",
+      "revision": "37fec0c5bc9cca5306796eca801651bd9fc9701f",
+      "parents": [
+        "2fbfc7efe57fa33ec9ab8d340e8c1f7073dcf6e1"
+      ],
+      "title": "fix div_s ops, they need to trap on overflow",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/WebAssembly/wabt/commit/37fec0c5bc9cca5306796eca801651bd9fc9701f"
+    },
+    {
+      "project": "WebAssembly/wabt",
+      "revision": "3e071bf7cdd59b38643b150ed00aa61d545b6c3c",
+      "parents": [
+        "c90060cf18262fcc3e6a5e5c34e28954bf55a322"
+      ],
+      "title": "fix memory access oob bug",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/WebAssembly/wabt/commit/3e071bf7cdd59b38643b150ed00aa61d545b6c3c"
+    },
+    {
+      "project": "WebAssembly/wabt",
+      "revision": "f22485474182e734ac963234daf81ed63d5c7891",
+      "parents": [
+        "74767ab12b4908359dcdebe887efadbee1d0f114"
+      ],
+      "title": "update v8-native; fixes unreachable and mem OOB",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/WebAssembly/wabt/commit/f22485474182e734ac963234daf81ed63d5c7891"
+    },
+    {
+      "project": "WebAssembly/wabt",
+      "revision": "c662ac456521f235e940753cdbbe82ee669a3034",
+      "parents": [
+        "3ea0f5c75bb29c9d4d0d2790015806d73b9fd114"
+      ],
+      "title": "fix dumb use-after-free bug",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/WebAssembly/wabt/commit/c662ac456521f235e940753cdbbe82ee669a3034"
+    }
+  ]
+}

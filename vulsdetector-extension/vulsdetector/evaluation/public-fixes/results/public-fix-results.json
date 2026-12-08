@@ -1,0 +1,2426 @@
+{
+  "generatedAt": "2026-07-27T07:32:53.394Z",
+  "benchmarkId": "public-fix-pairs-2026-v1",
+  "frozenSourceManifestSha256": "650f4be19244c4fa52447c19bdcad3985a5a61449d53ef7b9843f7f5576a0774",
+  "threshold": 0.71,
+  "scanScope": "Enclosing functions touched by each upstream fix",
+  "policy": "Scanner recall, parser failures, and ranking of scanner-detected alerts are reported separately. Validation outcomes are not tuning inputs. No alerts are hidden.",
+  "development": {
+    "filePairs": 13,
+    "scannerDetected": 8,
+    "scannerMissed": 5,
+    "scannerRecall": 0.6153846153846154,
+    "semgrepParseErrorsVulnerable": 8,
+    "patchedAlertPersistence": 7,
+    "detectedRankedAboveThreshold": 3,
+    "detectedRankedAboveThresholdRate": 0.375,
+    "detectedAllUncertain": 2
+  },
+  "validation": {
+    "filePairs": 9,
+    "scannerDetected": 0,
+    "scannerMissed": 9,
+    "scannerRecall": 0,
+    "semgrepParseErrorsVulnerable": 4,
+    "patchedAlertPersistence": 0,
+    "detectedRankedAboveThreshold": 0,
+    "detectedRankedAboveThresholdRate": null,
+    "detectedAllUncertain": 0
+  },
+  "byProject": {
+    "assimp": {
+      "filePairs": 5,
+      "scannerDetected": 4,
+      "scannerMissed": 1,
+      "scannerRecall": 0.8,
+      "semgrepParseErrorsVulnerable": 3,
+      "patchedAlertPersistence": 4,
+      "detectedRankedAboveThreshold": 0,
+      "detectedRankedAboveThresholdRate": 0,
+      "detectedAllUncertain": 2
+    },
+    "curl": {
+      "filePairs": 5,
+      "scannerDetected": 2,
+      "scannerMissed": 3,
+      "scannerRecall": 0.4,
+      "semgrepParseErrorsVulnerable": 2,
+      "patchedAlertPersistence": 2,
+      "detectedRankedAboveThreshold": 1,
+      "detectedRankedAboveThresholdRate": 0.5,
+      "detectedAllUncertain": 0
+    },
+    "libexpat": {
+      "filePairs": 3,
+      "scannerDetected": 2,
+      "scannerMissed": 1,
+      "scannerRecall": 0.6666666666666666,
+      "semgrepParseErrorsVulnerable": 3,
+      "patchedAlertPersistence": 1,
+      "detectedRankedAboveThreshold": 2,
+      "detectedRankedAboveThresholdRate": 1,
+      "detectedAllUncertain": 0
+    },
+    "libsndfile": {
+      "filePairs": 9,
+      "scannerDetected": 0,
+      "scannerMissed": 9,
+      "scannerRecall": 0,
+      "semgrepParseErrorsVulnerable": 4,
+      "patchedAlertPersistence": 0,
+      "detectedRankedAboveThreshold": 0,
+      "detectedRankedAboveThresholdRate": null,
+      "detectedAllUncertain": 0
+    }
+  },
+  "byFamily": {
+    "heap-buffer-overflow": {
+      "filePairs": 3,
+      "scannerDetected": 2,
+      "scannerMissed": 1,
+      "scannerRecall": 0.6666666666666666,
+      "semgrepParseErrorsVulnerable": 1,
+      "patchedAlertPersistence": 2,
+      "detectedRankedAboveThreshold": 0,
+      "detectedRankedAboveThresholdRate": 0,
+      "detectedAllUncertain": 1
+    },
+    "out-of-bounds-write": {
+      "filePairs": 1,
+      "scannerDetected": 1,
+      "scannerMissed": 0,
+      "scannerRecall": 1,
+      "semgrepParseErrorsVulnerable": 1,
+      "patchedAlertPersistence": 1,
+      "detectedRankedAboveThreshold": 0,
+      "detectedRankedAboveThresholdRate": 0,
+      "detectedAllUncertain": 0
+    },
+    "out-of-bounds-read": {
+      "filePairs": 6,
+      "scannerDetected": 2,
+      "scannerMissed": 4,
+      "scannerRecall": 0.3333333333333333,
+      "semgrepParseErrorsVulnerable": 4,
+      "patchedAlertPersistence": 2,
+      "detectedRankedAboveThreshold": 0,
+      "detectedRankedAboveThresholdRate": 0,
+      "detectedAllUncertain": 1
+    },
+    "use-after-free": {
+      "filePairs": 1,
+      "scannerDetected": 0,
+      "scannerMissed": 1,
+      "scannerRecall": 0,
+      "semgrepParseErrorsVulnerable": 0,
+      "patchedAlertPersistence": 0,
+      "detectedRankedAboveThreshold": 0,
+      "detectedRankedAboveThresholdRate": null,
+      "detectedAllUncertain": 0
+    },
+    "incorrect-buffer-size": {
+      "filePairs": 1,
+      "scannerDetected": 1,
+      "scannerMissed": 0,
+      "scannerRecall": 1,
+      "semgrepParseErrorsVulnerable": 0,
+      "patchedAlertPersistence": 1,
+      "detectedRankedAboveThreshold": 1,
+      "detectedRankedAboveThresholdRate": 1,
+      "detectedAllUncertain": 0
+    },
+    "integer-size-error": {
+      "filePairs": 8,
+      "scannerDetected": 2,
+      "scannerMissed": 6,
+      "scannerRecall": 0.25,
+      "semgrepParseErrorsVulnerable": 4,
+      "patchedAlertPersistence": 1,
+      "detectedRankedAboveThreshold": 2,
+      "detectedRankedAboveThresholdRate": 1,
+      "detectedAllUncertain": 0
+    },
+    "buffer-overflow": {
+      "filePairs": 2,
+      "scannerDetected": 0,
+      "scannerMissed": 2,
+      "scannerRecall": 0,
+      "semgrepParseErrorsVulnerable": 2,
+      "patchedAlertPersistence": 0,
+      "detectedRankedAboveThreshold": 0,
+      "detectedRankedAboveThresholdRate": null,
+      "detectedAllUncertain": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "assimp-cve-2025-3158",
+      "project": "assimp",
+      "split": "development",
+      "cve": "CVE-2025-3158",
+      "expectedCwe": "CWE-122",
+      "family": "heap-buffer-overflow",
+      "file": "code/AssetLib/LWO/LWOAnimation.cpp",
+      "semgrepParseErrorVulnerable": false,
+      "semgrepParseErrorPatched": false,
+      "scannerDetectedVulnerable": false,
+      "scannerAlertPersistsAfterPatch": false,
+      "vulnerableFindings": [],
+      "patchedFindings": []
+    },
+    {
+      "id": "assimp-cve-2025-2750",
+      "project": "assimp",
+      "split": "development",
+      "cve": "CVE-2025-2750",
+      "expectedCwe": "CWE-787",
+      "family": "out-of-bounds-write",
+      "file": "code/AssetLib/CSM/CSMLoader.cpp",
+      "semgrepParseErrorVulnerable": true,
+      "semgrepParseErrorPatched": true,
+      "scannerDetectedVulnerable": true,
+      "scannerAlertPersistsAfterPatch": true,
+      "vulnerableFindings": [
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/assimp-cve-2025-2750__code_assetlib_csm_csmloader.cpp",
+          "ruleId": "cwe-787-pointer-increment-write",
+          "cwe": "CWE-787",
+          "startLine": 56,
+          "endLine": 56,
+          "message": "CWE-787: Pointer-increment write can run past the destination buffer if the destination limit is not enforced.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/assimp-cve-2025-2750__code_assetlib_csm_csmloader.cpp",
+          "ruleId": "cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "startLine": 70,
+          "endLine": 70,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.",
+          "score": 0.7024,
+          "tier": "likely",
+          "aboveThreshold": false,
+          "verdict": "supports",
+          "rationale": [
+            "copy length is derived from a different object than the destination",
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/assimp-cve-2025-2750__code_assetlib_csm_csmloader.cpp",
+          "ruleId": "cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "startLine": 70,
+          "endLine": 70,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.",
+          "score": 0.7024,
+          "tier": "likely",
+          "aboveThreshold": false,
+          "verdict": "supports",
+          "rationale": [
+            "copy length is derived from a different object than the destination",
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/assimp-cve-2025-2750__code_assetlib_csm_csmloader.cpp",
+          "ruleId": "cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "startLine": 106,
+          "endLine": 106,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.",
+          "score": 0.7024,
+          "tier": "likely",
+          "aboveThreshold": false,
+          "verdict": "supports",
+          "rationale": [
+            "copy length is derived from a different object than the destination",
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/assimp-cve-2025-2750__code_assetlib_csm_csmloader.cpp",
+          "ruleId": "cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "startLine": 106,
+          "endLine": 106,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.",
+          "score": 0.7024,
+          "tier": "likely",
+          "aboveThreshold": false,
+          "verdict": "supports",
+          "rationale": [
+            "copy length is derived from a different object than the destination",
+            "External-input evidence: input-like identifier."
+          ]
+        }
+      ],
+      "patchedFindings": [
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/assimp-cve-2025-2750__code_assetlib_csm_csmloader.cpp",
+          "ruleId": "cwe-787-pointer-increment-write",
+          "cwe": "CWE-787",
+          "startLine": 56,
+          "endLine": 56,
+          "message": "CWE-787: Pointer-increment write can run past the destination buffer if the destination limit is not enforced.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/assimp-cve-2025-2750__code_assetlib_csm_csmloader.cpp",
+          "ruleId": "cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "startLine": 70,
+          "endLine": 70,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.",
+          "score": 0.7024,
+          "tier": "likely",
+          "aboveThreshold": false,
+          "verdict": "supports",
+          "rationale": [
+            "copy length is derived from a different object than the destination",
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/assimp-cve-2025-2750__code_assetlib_csm_csmloader.cpp",
+          "ruleId": "cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "startLine": 70,
+          "endLine": 70,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.",
+          "score": 0.7024,
+          "tier": "likely",
+          "aboveThreshold": false,
+          "verdict": "supports",
+          "rationale": [
+            "copy length is derived from a different object than the destination",
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/assimp-cve-2025-2750__code_assetlib_csm_csmloader.cpp",
+          "ruleId": "cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "startLine": 114,
+          "endLine": 114,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.",
+          "score": 0.7024,
+          "tier": "likely",
+          "aboveThreshold": false,
+          "verdict": "supports",
+          "rationale": [
+            "copy length is derived from a different object than the destination",
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/assimp-cve-2025-2750__code_assetlib_csm_csmloader.cpp",
+          "ruleId": "cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "startLine": 114,
+          "endLine": 114,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.",
+          "score": 0.7024,
+          "tier": "likely",
+          "aboveThreshold": false,
+          "verdict": "supports",
+          "rationale": [
+            "copy length is derived from a different object than the destination",
+            "External-input evidence: input-like identifier."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "assimp-cve-2025-2757",
+      "project": "assimp",
+      "split": "development",
+      "cve": "CVE-2025-2757",
+      "expectedCwe": "CWE-122",
+      "family": "heap-buffer-overflow",
+      "file": "code/AssetLib/MD5/MD5Parser.cpp",
+      "semgrepParseErrorVulnerable": false,
+      "semgrepParseErrorPatched": false,
+      "scannerDetectedVulnerable": true,
+      "scannerAlertPersistsAfterPatch": true,
+      "vulnerableFindings": [
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/assimp-cve-2025-2757__code_assetlib_md5_md5parser.cpp",
+          "ruleId": "cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "startLine": 17,
+          "endLine": 17,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.",
+          "score": 0.35,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "Available evidence is insufficient for a confident decision."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/assimp-cve-2025-2757__code_assetlib_md5_md5parser.cpp",
+          "ruleId": "cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "startLine": 17,
+          "endLine": 17,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.",
+          "score": 0.35,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "Available evidence is insufficient for a confident decision."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/assimp-cve-2025-2757__code_assetlib_md5_md5parser.cpp",
+          "ruleId": "cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "startLine": 38,
+          "endLine": 38,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.",
+          "score": 0.35,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "Available evidence is insufficient for a confident decision."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/assimp-cve-2025-2757__code_assetlib_md5_md5parser.cpp",
+          "ruleId": "cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "startLine": 38,
+          "endLine": 38,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.",
+          "score": 0.35,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "Available evidence is insufficient for a confident decision."
+          ]
+        }
+      ],
+      "patchedFindings": [
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/assimp-cve-2025-2757__code_assetlib_md5_md5parser.cpp",
+          "ruleId": "cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "startLine": 19,
+          "endLine": 19,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.",
+          "score": 0.35,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "Available evidence is insufficient for a confident decision."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/assimp-cve-2025-2757__code_assetlib_md5_md5parser.cpp",
+          "ruleId": "cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "startLine": 19,
+          "endLine": 19,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.",
+          "score": 0.35,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "Available evidence is insufficient for a confident decision."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/assimp-cve-2025-2757__code_assetlib_md5_md5parser.cpp",
+          "ruleId": "cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "startLine": 42,
+          "endLine": 42,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.",
+          "score": 0.35,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "Available evidence is insufficient for a confident decision."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/assimp-cve-2025-2757__code_assetlib_md5_md5parser.cpp",
+          "ruleId": "cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "startLine": 42,
+          "endLine": 42,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.",
+          "score": 0.35,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "Available evidence is insufficient for a confident decision."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "assimp-cve-2025-2751",
+      "project": "assimp",
+      "split": "development",
+      "cve": "CVE-2025-2751",
+      "expectedCwe": "CWE-125",
+      "family": "out-of-bounds-read",
+      "file": "code/AssetLib/CSM/CSMLoader.cpp",
+      "semgrepParseErrorVulnerable": true,
+      "semgrepParseErrorPatched": true,
+      "scannerDetectedVulnerable": true,
+      "scannerAlertPersistsAfterPatch": true,
+      "vulnerableFindings": [
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/assimp-cve-2025-2751__code_assetlib_csm_csmloader.cpp",
+          "ruleId": "cwe-787-pointer-increment-write",
+          "cwe": "CWE-787",
+          "startLine": 56,
+          "endLine": 56,
+          "message": "CWE-787: Pointer-increment write can run past the destination buffer if the destination limit is not enforced.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/assimp-cve-2025-2751__code_assetlib_csm_csmloader.cpp",
+          "ruleId": "cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "startLine": 70,
+          "endLine": 70,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.",
+          "score": 0.7024,
+          "tier": "likely",
+          "aboveThreshold": false,
+          "verdict": "supports",
+          "rationale": [
+            "copy length is derived from a different object than the destination",
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/assimp-cve-2025-2751__code_assetlib_csm_csmloader.cpp",
+          "ruleId": "cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "startLine": 70,
+          "endLine": 70,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.",
+          "score": 0.7024,
+          "tier": "likely",
+          "aboveThreshold": false,
+          "verdict": "supports",
+          "rationale": [
+            "copy length is derived from a different object than the destination",
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/assimp-cve-2025-2751__code_assetlib_csm_csmloader.cpp",
+          "ruleId": "cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "startLine": 106,
+          "endLine": 106,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.",
+          "score": 0.7024,
+          "tier": "likely",
+          "aboveThreshold": false,
+          "verdict": "supports",
+          "rationale": [
+            "copy length is derived from a different object than the destination",
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/assimp-cve-2025-2751__code_assetlib_csm_csmloader.cpp",
+          "ruleId": "cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "startLine": 106,
+          "endLine": 106,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.",
+          "score": 0.7024,
+          "tier": "likely",
+          "aboveThreshold": false,
+          "verdict": "supports",
+          "rationale": [
+            "copy length is derived from a different object than the destination",
+            "External-input evidence: input-like identifier."
+          ]
+        }
+      ],
+      "patchedFindings": [
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/assimp-cve-2025-2751__code_assetlib_csm_csmloader.cpp",
+          "ruleId": "cwe-787-pointer-increment-write",
+          "cwe": "CWE-787",
+          "startLine": 56,
+          "endLine": 56,
+          "message": "CWE-787: Pointer-increment write can run past the destination buffer if the destination limit is not enforced.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/assimp-cve-2025-2751__code_assetlib_csm_csmloader.cpp",
+          "ruleId": "cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "startLine": 70,
+          "endLine": 70,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.",
+          "score": 0.7024,
+          "tier": "likely",
+          "aboveThreshold": false,
+          "verdict": "supports",
+          "rationale": [
+            "copy length is derived from a different object than the destination",
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/assimp-cve-2025-2751__code_assetlib_csm_csmloader.cpp",
+          "ruleId": "cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "startLine": 70,
+          "endLine": 70,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.",
+          "score": 0.7024,
+          "tier": "likely",
+          "aboveThreshold": false,
+          "verdict": "supports",
+          "rationale": [
+            "copy length is derived from a different object than the destination",
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/assimp-cve-2025-2751__code_assetlib_csm_csmloader.cpp",
+          "ruleId": "cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "startLine": 106,
+          "endLine": 106,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.",
+          "score": 0.7024,
+          "tier": "likely",
+          "aboveThreshold": false,
+          "verdict": "supports",
+          "rationale": [
+            "copy length is derived from a different object than the destination",
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/assimp-cve-2025-2751__code_assetlib_csm_csmloader.cpp",
+          "ruleId": "cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "startLine": 106,
+          "endLine": 106,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.",
+          "score": 0.7024,
+          "tier": "likely",
+          "aboveThreshold": false,
+          "verdict": "supports",
+          "rationale": [
+            "copy length is derived from a different object than the destination",
+            "External-input evidence: input-like identifier."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "assimp-cve-2025-3196",
+      "project": "assimp",
+      "split": "development",
+      "cve": "CVE-2025-3196",
+      "expectedCwe": "CWE-125",
+      "family": "out-of-bounds-read",
+      "file": "code/AssetLib/MD2/MD2Loader.cpp",
+      "semgrepParseErrorVulnerable": true,
+      "semgrepParseErrorPatched": true,
+      "scannerDetectedVulnerable": true,
+      "scannerAlertPersistsAfterPatch": true,
+      "vulnerableFindings": [
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/assimp-cve-2025-3196__code_assetlib_md2_md2loader.cpp",
+          "ruleId": "cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "startLine": 132,
+          "endLine": 132,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.",
+          "score": 0.35,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "Available evidence is insufficient for a confident decision."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/assimp-cve-2025-3196__code_assetlib_md2_md2loader.cpp",
+          "ruleId": "cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "startLine": 132,
+          "endLine": 132,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.",
+          "score": 0.35,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "Available evidence is insufficient for a confident decision."
+          ]
+        }
+      ],
+      "patchedFindings": [
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/assimp-cve-2025-3196__code_assetlib_md2_md2loader.cpp",
+          "ruleId": "cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "startLine": 135,
+          "endLine": 135,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.",
+          "score": 0.35,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "Available evidence is insufficient for a confident decision."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/assimp-cve-2025-3196__code_assetlib_md2_md2loader.cpp",
+          "ruleId": "cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "startLine": 135,
+          "endLine": 135,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.",
+          "score": 0.35,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "Available evidence is insufficient for a confident decision."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "curl-cve-2023-38545",
+      "project": "curl",
+      "split": "development",
+      "cve": "CVE-2023-38545",
+      "expectedCwe": "CWE-122",
+      "family": "heap-buffer-overflow",
+      "file": "lib/socks.c",
+      "semgrepParseErrorVulnerable": true,
+      "semgrepParseErrorPatched": true,
+      "scannerDetectedVulnerable": true,
+      "scannerAlertPersistsAfterPatch": true,
+      "vulnerableFindings": [
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-787-unbounded-indexed-write-increment",
+          "cwe": "CWE-787",
+          "startLine": 61,
+          "endLine": 61,
+          "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-787-unbounded-indexed-write-increment",
+          "cwe": "CWE-787",
+          "startLine": 63,
+          "endLine": 63,
+          "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-787-unbounded-indexed-write-increment",
+          "cwe": "CWE-787",
+          "startLine": 65,
+          "endLine": 65,
+          "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-787-unbounded-indexed-write-increment",
+          "cwe": "CWE-787",
+          "startLine": 67,
+          "endLine": 67,
+          "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-787-unbounded-indexed-write-increment",
+          "cwe": "CWE-787",
+          "startLine": 176,
+          "endLine": 176,
+          "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-787-unbounded-indexed-write-increment",
+          "cwe": "CWE-787",
+          "startLine": 177,
+          "endLine": 177,
+          "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "startLine": 184,
+          "endLine": 184,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "startLine": 184,
+          "endLine": 184,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-787-unbounded-indexed-write-increment",
+          "cwe": "CWE-787",
+          "startLine": 187,
+          "endLine": 187,
+          "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "startLine": 194,
+          "endLine": 194,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "startLine": 194,
+          "endLine": 194,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-787-unbounded-indexed-write-increment",
+          "cwe": "CWE-787",
+          "startLine": 288,
+          "endLine": 288,
+          "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-787-unbounded-indexed-write-increment",
+          "cwe": "CWE-787",
+          "startLine": 289,
+          "endLine": 289,
+          "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-787-unbounded-indexed-write-increment",
+          "cwe": "CWE-787",
+          "startLine": 290,
+          "endLine": 290,
+          "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-787-unbounded-indexed-write-increment",
+          "cwe": "CWE-787",
+          "startLine": 294,
+          "endLine": 294,
+          "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-787-unbounded-indexed-write-increment",
+          "cwe": "CWE-787",
+          "startLine": 298,
+          "endLine": 298,
+          "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-787-unbounded-indexed-write-increment",
+          "cwe": "CWE-787",
+          "startLine": 308,
+          "endLine": 308,
+          "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-787-unbounded-indexed-write-increment",
+          "cwe": "CWE-787",
+          "startLine": 312,
+          "endLine": 313,
+          "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-787-unbounded-indexed-write-increment",
+          "cwe": "CWE-787",
+          "startLine": 332,
+          "endLine": 332,
+          "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-787-unbounded-indexed-write-increment",
+          "cwe": "CWE-787",
+          "startLine": 333,
+          "endLine": 333,
+          "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-787-unbounded-indexed-write-increment",
+          "cwe": "CWE-787",
+          "startLine": 334,
+          "endLine": 334,
+          "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-787-unbounded-indexed-write-increment",
+          "cwe": "CWE-787",
+          "startLine": 346,
+          "endLine": 346,
+          "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "startLine": 347,
+          "endLine": 347,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.",
+          "score": 0.7024,
+          "tier": "likely",
+          "aboveThreshold": false,
+          "verdict": "supports",
+          "rationale": [
+            "copy length is derived from a different object than the destination",
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-787-unbounded-indexed-write-increment",
+          "cwe": "CWE-787",
+          "startLine": 353,
+          "endLine": 353,
+          "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "startLine": 354,
+          "endLine": 354,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.",
+          "score": 0.7024,
+          "tier": "likely",
+          "aboveThreshold": false,
+          "verdict": "supports",
+          "rationale": [
+            "copy length is derived from a different object than the destination",
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-787-unbounded-indexed-write-increment",
+          "cwe": "CWE-787",
+          "startLine": 358,
+          "endLine": 358,
+          "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-787-unbounded-indexed-write-increment",
+          "cwe": "CWE-787",
+          "startLine": 359,
+          "endLine": 359,
+          "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "startLine": 360,
+          "endLine": 360,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "startLine": 360,
+          "endLine": 360,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-787-unbounded-indexed-write-increment",
+          "cwe": "CWE-787",
+          "startLine": 371,
+          "endLine": 371,
+          "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-787-unbounded-indexed-write-increment",
+          "cwe": "CWE-787",
+          "startLine": 373,
+          "endLine": 373,
+          "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        }
+      ],
+      "patchedFindings": [
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-787-unbounded-indexed-write-increment",
+          "cwe": "CWE-787",
+          "startLine": 61,
+          "endLine": 61,
+          "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-787-unbounded-indexed-write-increment",
+          "cwe": "CWE-787",
+          "startLine": 63,
+          "endLine": 63,
+          "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-787-unbounded-indexed-write-increment",
+          "cwe": "CWE-787",
+          "startLine": 65,
+          "endLine": 65,
+          "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-787-unbounded-indexed-write-increment",
+          "cwe": "CWE-787",
+          "startLine": 67,
+          "endLine": 67,
+          "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-787-unbounded-indexed-write-increment",
+          "cwe": "CWE-787",
+          "startLine": 176,
+          "endLine": 176,
+          "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-787-unbounded-indexed-write-increment",
+          "cwe": "CWE-787",
+          "startLine": 177,
+          "endLine": 177,
+          "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "startLine": 184,
+          "endLine": 184,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "startLine": 184,
+          "endLine": 184,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-787-unbounded-indexed-write-increment",
+          "cwe": "CWE-787",
+          "startLine": 187,
+          "endLine": 187,
+          "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "startLine": 194,
+          "endLine": 194,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "startLine": 194,
+          "endLine": 194,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-787-unbounded-indexed-write-increment",
+          "cwe": "CWE-787",
+          "startLine": 288,
+          "endLine": 288,
+          "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-787-unbounded-indexed-write-increment",
+          "cwe": "CWE-787",
+          "startLine": 289,
+          "endLine": 289,
+          "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-787-unbounded-indexed-write-increment",
+          "cwe": "CWE-787",
+          "startLine": 290,
+          "endLine": 290,
+          "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-787-unbounded-indexed-write-increment",
+          "cwe": "CWE-787",
+          "startLine": 294,
+          "endLine": 294,
+          "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-787-unbounded-indexed-write-increment",
+          "cwe": "CWE-787",
+          "startLine": 298,
+          "endLine": 298,
+          "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-787-unbounded-indexed-write-increment",
+          "cwe": "CWE-787",
+          "startLine": 308,
+          "endLine": 308,
+          "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-787-unbounded-indexed-write-increment",
+          "cwe": "CWE-787",
+          "startLine": 312,
+          "endLine": 313,
+          "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-787-unbounded-indexed-write-increment",
+          "cwe": "CWE-787",
+          "startLine": 332,
+          "endLine": 332,
+          "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-787-unbounded-indexed-write-increment",
+          "cwe": "CWE-787",
+          "startLine": 333,
+          "endLine": 333,
+          "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-787-unbounded-indexed-write-increment",
+          "cwe": "CWE-787",
+          "startLine": 334,
+          "endLine": 334,
+          "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-787-unbounded-indexed-write-increment",
+          "cwe": "CWE-787",
+          "startLine": 346,
+          "endLine": 346,
+          "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "startLine": 347,
+          "endLine": 347,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.",
+          "score": 0.7024,
+          "tier": "likely",
+          "aboveThreshold": false,
+          "verdict": "supports",
+          "rationale": [
+            "copy length is derived from a different object than the destination",
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-787-unbounded-indexed-write-increment",
+          "cwe": "CWE-787",
+          "startLine": 353,
+          "endLine": 353,
+          "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "startLine": 354,
+          "endLine": 354,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.",
+          "score": 0.7024,
+          "tier": "likely",
+          "aboveThreshold": false,
+          "verdict": "supports",
+          "rationale": [
+            "copy length is derived from a different object than the destination",
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-787-unbounded-indexed-write-increment",
+          "cwe": "CWE-787",
+          "startLine": 358,
+          "endLine": 358,
+          "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-787-unbounded-indexed-write-increment",
+          "cwe": "CWE-787",
+          "startLine": 359,
+          "endLine": 359,
+          "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "startLine": 360,
+          "endLine": 360,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "startLine": 360,
+          "endLine": 360,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-787-unbounded-indexed-write-increment",
+          "cwe": "CWE-787",
+          "startLine": 371,
+          "endLine": 371,
+          "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/curl-cve-2023-38545__lib_socks.c",
+          "ruleId": "cwe-787-unbounded-indexed-write-increment",
+          "cwe": "CWE-787",
+          "startLine": 373,
+          "endLine": 373,
+          "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.",
+          "score": 0.4,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "External-input evidence: input-like identifier."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "curl-cve-2017-7407",
+      "project": "curl",
+      "split": "development",
+      "cve": "CVE-2017-7407",
+      "expectedCwe": "CWE-126",
+      "family": "out-of-bounds-read",
+      "file": "src/tool_writeout.c",
+      "semgrepParseErrorVulnerable": true,
+      "semgrepParseErrorPatched": true,
+      "scannerDetectedVulnerable": false,
+      "scannerAlertPersistsAfterPatch": false,
+      "vulnerableFindings": [],
+      "patchedFindings": []
+    },
+    {
+      "id": "curl-cve-2025-9086",
+      "project": "curl",
+      "split": "development",
+      "cve": "CVE-2025-9086",
+      "expectedCwe": "CWE-125",
+      "family": "out-of-bounds-read",
+      "file": "lib/cookie.c",
+      "semgrepParseErrorVulnerable": false,
+      "semgrepParseErrorPatched": false,
+      "scannerDetectedVulnerable": false,
+      "scannerAlertPersistsAfterPatch": false,
+      "vulnerableFindings": [],
+      "patchedFindings": []
+    },
+    {
+      "id": "curl-cve-2026-3805",
+      "project": "curl",
+      "split": "development",
+      "cve": "CVE-2026-3805",
+      "expectedCwe": "CWE-416",
+      "family": "use-after-free",
+      "file": "lib/smb.c",
+      "semgrepParseErrorVulnerable": false,
+      "semgrepParseErrorPatched": false,
+      "scannerDetectedVulnerable": false,
+      "scannerAlertPersistsAfterPatch": false,
+      "vulnerableFindings": [],
+      "patchedFindings": []
+    },
+    {
+      "id": "curl-cve-2018-14618",
+      "project": "curl",
+      "split": "development",
+      "cve": "CVE-2018-14618",
+      "expectedCwe": "CWE-131",
+      "family": "incorrect-buffer-size",
+      "file": "lib/curl_ntlm_core.c",
+      "semgrepParseErrorVulnerable": false,
+      "semgrepParseErrorPatched": false,
+      "scannerDetectedVulnerable": true,
+      "scannerAlertPersistsAfterPatch": true,
+      "vulnerableFindings": [
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/curl-cve-2018-14618__lib_curl_ntlm_core.c",
+          "ruleId": "vulsdetector-separated-allocation-multiplication",
+          "cwe": "CWE-190",
+          "startLine": 6,
+          "endLine": 6,
+          "message": "CWE-190: Separated multiplication used for allocation size without apparent bounds checking.",
+          "score": 0.7196,
+          "tier": "likely",
+          "aboveThreshold": true,
+          "verdict": "supports",
+          "rationale": [
+            "allocation multiplies len by 2 without a preceding maximum-division overflow guard"
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/curl-cve-2018-14618__lib_curl_ntlm_core.c",
+          "ruleId": "vulsdetector-separated-allocation-multiplication",
+          "cwe": "CWE-190",
+          "startLine": 6,
+          "endLine": 6,
+          "message": "CWE-190: Separated multiplication used for allocation size without apparent bounds checking.",
+          "score": 0.7196,
+          "tier": "likely",
+          "aboveThreshold": true,
+          "verdict": "supports",
+          "rationale": [
+            "allocation multiplies len by 2 without a preceding maximum-division overflow guard"
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/curl-cve-2018-14618__lib_curl_ntlm_core.c",
+          "ruleId": "cwe-190-malloc-multiplication",
+          "cwe": "CWE-190",
+          "startLine": 6,
+          "endLine": 6,
+          "message": "CWE-190: Multiplication in allocation size may overflow before being passed --- attacker can trigger undersized allocation.",
+          "score": 0.7196,
+          "tier": "likely",
+          "aboveThreshold": true,
+          "verdict": "supports",
+          "rationale": [
+            "allocation multiplies len by 2 without a preceding maximum-division overflow guard"
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/curl-cve-2018-14618__lib_curl_ntlm_core.c",
+          "ruleId": "vulsdetector-separated-allocation-multiplication",
+          "cwe": "CWE-190",
+          "startLine": 6,
+          "endLine": 6,
+          "message": "CWE-190: Separated multiplication used for allocation size without apparent bounds checking.",
+          "score": 0.7196,
+          "tier": "likely",
+          "aboveThreshold": true,
+          "verdict": "supports",
+          "rationale": [
+            "allocation multiplies len by 2 without a preceding maximum-division overflow guard"
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/curl-cve-2018-14618__lib_curl_ntlm_core.c",
+          "ruleId": "cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "startLine": 37,
+          "endLine": 37,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.",
+          "score": 0.35,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "Available evidence is insufficient for a confident decision."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/curl-cve-2018-14618__lib_curl_ntlm_core.c",
+          "ruleId": "cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "startLine": 37,
+          "endLine": 37,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.",
+          "score": 0.35,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "Available evidence is insufficient for a confident decision."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/curl-cve-2018-14618__lib_curl_ntlm_core.c",
+          "ruleId": "cwe-787-memset-overflow",
+          "cwe": "CWE-787",
+          "startLine": 66,
+          "endLine": 66,
+          "message": "CWE-787: memset() count is not bounded by sizeof(destination) --- out-of-bounds write.",
+          "score": 0.35,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "Available evidence is insufficient for a confident decision."
+          ]
+        }
+      ],
+      "patchedFindings": [
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/curl-cve-2018-14618__lib_curl_ntlm_core.c",
+          "ruleId": "cwe-119-memcpy-no-bounds",
+          "cwe": "CWE-119",
+          "startLine": 40,
+          "endLine": 40,
+          "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.",
+          "score": 0.35,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "Available evidence is insufficient for a confident decision."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/curl-cve-2018-14618__lib_curl_ntlm_core.c",
+          "ruleId": "cwe-125-memcpy-src-unbounded",
+          "cwe": "CWE-125",
+          "startLine": 40,
+          "endLine": 40,
+          "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.",
+          "score": 0.35,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "Available evidence is insufficient for a confident decision."
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/curl-cve-2018-14618__lib_curl_ntlm_core.c",
+          "ruleId": "cwe-787-memset-overflow",
+          "cwe": "CWE-787",
+          "startLine": 69,
+          "endLine": 69,
+          "message": "CWE-787: memset() count is not bounded by sizeof(destination) --- out-of-bounds write.",
+          "score": 0.35,
+          "tier": "uncertain",
+          "aboveThreshold": false,
+          "verdict": "inconclusive",
+          "rationale": [
+            "Available evidence is insufficient for a confident decision."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expat-cve-2024-45490",
+      "project": "libexpat",
+      "split": "development",
+      "cve": "CVE-2024-45490",
+      "expectedCwe": "CWE-190",
+      "family": "integer-size-error",
+      "file": "expat/lib/xmlparse.c",
+      "semgrepParseErrorVulnerable": true,
+      "semgrepParseErrorPatched": true,
+      "scannerDetectedVulnerable": false,
+      "scannerAlertPersistsAfterPatch": false,
+      "vulnerableFindings": [],
+      "patchedFindings": []
+    },
+    {
+      "id": "expat-cve-2024-45491",
+      "project": "libexpat",
+      "split": "development",
+      "cve": "CVE-2024-45491",
+      "expectedCwe": "CWE-190",
+      "family": "integer-size-error",
+      "file": "expat/lib/xmlparse.c",
+      "semgrepParseErrorVulnerable": true,
+      "semgrepParseErrorPatched": true,
+      "scannerDetectedVulnerable": true,
+      "scannerAlertPersistsAfterPatch": false,
+      "vulnerableFindings": [
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/expat-cve-2024-45491__expat_lib_xmlparse.c",
+          "ruleId": "cwe-190-wrapper-allocation-multiplication",
+          "cwe": "CWE-190",
+          "startLine": 76,
+          "endLine": 76,
+          "message": "CWE-190: Multiplication in a project allocation wrapper may overflow before allocation.",
+          "score": 0.7196,
+          "tier": "likely",
+          "aboveThreshold": true,
+          "verdict": "supports",
+          "rationale": [
+            "allocation multiplies nDefaultAtts by sizeof(DEFAULT_ATTRIBUTE) without a preceding maximum-division overflow guard"
+          ]
+        }
+      ],
+      "patchedFindings": []
+    },
+    {
+      "id": "expat-cve-2024-45492",
+      "project": "libexpat",
+      "split": "development",
+      "cve": "CVE-2024-45492",
+      "expectedCwe": "CWE-190",
+      "family": "integer-size-error",
+      "file": "expat/lib/xmlparse.c",
+      "semgrepParseErrorVulnerable": true,
+      "semgrepParseErrorPatched": true,
+      "scannerDetectedVulnerable": true,
+      "scannerAlertPersistsAfterPatch": true,
+      "vulnerableFindings": [
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/expat-cve-2024-45492__expat_lib_xmlparse.c",
+          "ruleId": "vulsdetector-separated-allocation-multiplication",
+          "cwe": "CWE-190",
+          "startLine": 8,
+          "endLine": 8,
+          "message": "CWE-190: Separated multiplication used for allocation size without apparent bounds checking.",
+          "score": 0.7196,
+          "tier": "likely",
+          "aboveThreshold": true,
+          "verdict": "supports",
+          "rationale": [
+            "allocation multiplies m_groupSize by sizeof(int) without a preceding maximum-division overflow guard"
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/expat-cve-2024-45492__expat_lib_xmlparse.c",
+          "ruleId": "vulsdetector-separated-allocation-multiplication",
+          "cwe": "CWE-190",
+          "startLine": 8,
+          "endLine": 8,
+          "message": "CWE-190: Separated multiplication used for allocation size without apparent bounds checking.",
+          "score": 0.7196,
+          "tier": "likely",
+          "aboveThreshold": true,
+          "verdict": "supports",
+          "rationale": [
+            "allocation multiplies m_groupSize by sizeof(int) without a preceding maximum-division overflow guard"
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/expat-cve-2024-45492__expat_lib_xmlparse.c",
+          "ruleId": "cwe-190-wrapper-allocation-multiplication",
+          "cwe": "CWE-190",
+          "startLine": 8,
+          "endLine": 8,
+          "message": "CWE-190: Multiplication in a project allocation wrapper may overflow before allocation.",
+          "score": 0.7196,
+          "tier": "likely",
+          "aboveThreshold": true,
+          "verdict": "supports",
+          "rationale": [
+            "allocation multiplies m_groupSize by sizeof(int) without a preceding maximum-division overflow guard"
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/expat-cve-2024-45492__expat_lib_xmlparse.c",
+          "ruleId": "vulsdetector-separated-allocation-multiplication",
+          "cwe": "CWE-190",
+          "startLine": 8,
+          "endLine": 8,
+          "message": "CWE-190: Separated multiplication used for allocation size without apparent bounds checking.",
+          "score": 0.7196,
+          "tier": "likely",
+          "aboveThreshold": true,
+          "verdict": "supports",
+          "rationale": [
+            "allocation multiplies m_groupSize by sizeof(int) without a preceding maximum-division overflow guard"
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/expat-cve-2024-45492__expat_lib_xmlparse.c",
+          "ruleId": "cwe-190-wrapper-allocation-multiplication",
+          "cwe": "CWE-190",
+          "startLine": 31,
+          "endLine": 32,
+          "message": "CWE-190: Multiplication in a project allocation wrapper may overflow before allocation.",
+          "score": 0.7196,
+          "tier": "likely",
+          "aboveThreshold": true,
+          "verdict": "supports",
+          "rationale": [
+            "allocation multiplies m_groupSize by sizeof(int) without a preceding maximum-division overflow guard"
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/expat-cve-2024-45492__expat_lib_xmlparse.c",
+          "ruleId": "vulsdetector-separated-allocation-multiplication",
+          "cwe": "CWE-190",
+          "startLine": 37,
+          "endLine": 38,
+          "message": "CWE-190: Separated multiplication used for allocation size without apparent bounds checking.",
+          "score": 0.7196,
+          "tier": "likely",
+          "aboveThreshold": true,
+          "verdict": "supports",
+          "rationale": [
+            "allocation multiplies m_groupSize by sizeof(int) without a preceding maximum-division overflow guard"
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/expat-cve-2024-45492__expat_lib_xmlparse.c",
+          "ruleId": "vulsdetector-separated-allocation-multiplication",
+          "cwe": "CWE-190",
+          "startLine": 37,
+          "endLine": 38,
+          "message": "CWE-190: Separated multiplication used for allocation size without apparent bounds checking.",
+          "score": 0.7196,
+          "tier": "likely",
+          "aboveThreshold": true,
+          "verdict": "supports",
+          "rationale": [
+            "allocation multiplies m_groupSize by sizeof(int) without a preceding maximum-division overflow guard"
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/expat-cve-2024-45492__expat_lib_xmlparse.c",
+          "ruleId": "cwe-190-wrapper-allocation-multiplication",
+          "cwe": "CWE-190",
+          "startLine": 37,
+          "endLine": 38,
+          "message": "CWE-190: Multiplication in a project allocation wrapper may overflow before allocation.",
+          "score": 0.7196,
+          "tier": "likely",
+          "aboveThreshold": true,
+          "verdict": "supports",
+          "rationale": [
+            "allocation multiplies m_groupSize by sizeof(int) without a preceding maximum-division overflow guard"
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/vulnerable/expat-cve-2024-45492__expat_lib_xmlparse.c",
+          "ruleId": "vulsdetector-separated-allocation-multiplication",
+          "cwe": "CWE-190",
+          "startLine": 37,
+          "endLine": 38,
+          "message": "CWE-190: Separated multiplication used for allocation size without apparent bounds checking.",
+          "score": 0.7196,
+          "tier": "likely",
+          "aboveThreshold": true,
+          "verdict": "supports",
+          "rationale": [
+            "allocation multiplies m_groupSize by sizeof(int) without a preceding maximum-division overflow guard"
+          ]
+        }
+      ],
+      "patchedFindings": [
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/expat-cve-2024-45492__expat_lib_xmlparse.c",
+          "ruleId": "cwe-190-wrapper-allocation-multiplication",
+          "cwe": "CWE-190",
+          "startLine": 40,
+          "endLine": 41,
+          "message": "CWE-190: Multiplication in a project allocation wrapper may overflow before allocation.",
+          "score": 0.7196,
+          "tier": "likely",
+          "aboveThreshold": true,
+          "verdict": "supports",
+          "rationale": [
+            "allocation multiplies m_groupSize by sizeof(int) without a preceding maximum-division overflow guard"
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/expat-cve-2024-45492__expat_lib_xmlparse.c",
+          "ruleId": "vulsdetector-separated-allocation-multiplication",
+          "cwe": "CWE-190",
+          "startLine": 46,
+          "endLine": 47,
+          "message": "CWE-190: Separated multiplication used for allocation size without apparent bounds checking.",
+          "score": 0.7196,
+          "tier": "likely",
+          "aboveThreshold": true,
+          "verdict": "supports",
+          "rationale": [
+            "allocation multiplies m_groupSize by sizeof(int) without a preceding maximum-division overflow guard"
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/expat-cve-2024-45492__expat_lib_xmlparse.c",
+          "ruleId": "vulsdetector-separated-allocation-multiplication",
+          "cwe": "CWE-190",
+          "startLine": 46,
+          "endLine": 47,
+          "message": "CWE-190: Separated multiplication used for allocation size without apparent bounds checking.",
+          "score": 0.7196,
+          "tier": "likely",
+          "aboveThreshold": true,
+          "verdict": "supports",
+          "rationale": [
+            "allocation multiplies m_groupSize by sizeof(int) without a preceding maximum-division overflow guard"
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/expat-cve-2024-45492__expat_lib_xmlparse.c",
+          "ruleId": "cwe-190-wrapper-allocation-multiplication",
+          "cwe": "CWE-190",
+          "startLine": 46,
+          "endLine": 47,
+          "message": "CWE-190: Multiplication in a project allocation wrapper may overflow before allocation.",
+          "score": 0.7196,
+          "tier": "likely",
+          "aboveThreshold": true,
+          "verdict": "supports",
+          "rationale": [
+            "allocation multiplies m_groupSize by sizeof(int) without a preceding maximum-division overflow guard"
+          ]
+        },
+        {
+          "engine": "semgrep",
+          "file": "d:/fyp/vulsdetector-extension/vulsdetector/.vulsdetector-tmp/public-fix-benchmark/patched/expat-cve-2024-45492__expat_lib_xmlparse.c",
+          "ruleId": "vulsdetector-separated-allocation-multiplication",
+          "cwe": "CWE-190",
+          "startLine": 46,
+          "endLine": 47,
+          "message": "CWE-190: Separated multiplication used for allocation size without apparent bounds checking.",
+          "score": 0.7196,
+          "tier": "likely",
+          "aboveThreshold": true,
+          "verdict": "supports",
+          "rationale": [
+            "allocation multiplies m_groupSize by sizeof(int) without a preceding maximum-division overflow guard"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "libsndfile-cve-2019-3832",
+      "project": "libsndfile",
+      "split": "validation",
+      "cve": "CVE-2019-3832",
+      "expectedCwe": "CWE-125",
+      "family": "out-of-bounds-read",
+      "file": "src/wav.c",
+      "semgrepParseErrorVulnerable": false,
+      "semgrepParseErrorPatched": false,
+      "scannerDetectedVulnerable": false,
+      "scannerAlertPersistsAfterPatch": false,
+      "vulnerableFindings": [],
+      "patchedFindings": []
+    },
+    {
+      "id": "libsndfile-cve-2018-19758",
+      "project": "libsndfile",
+      "split": "validation",
+      "cve": "CVE-2018-19758",
+      "expectedCwe": "CWE-125",
+      "family": "out-of-bounds-read",
+      "file": "src/wav.c",
+      "semgrepParseErrorVulnerable": true,
+      "semgrepParseErrorPatched": true,
+      "scannerDetectedVulnerable": false,
+      "scannerAlertPersistsAfterPatch": false,
+      "vulnerableFindings": [],
+      "patchedFindings": []
+    },
+    {
+      "id": "libsndfile-cve-2018-19661-19662",
+      "project": "libsndfile",
+      "split": "validation",
+      "cve": "CVE-2018-19661,CVE-2018-19662",
+      "expectedCwe": "CWE-787",
+      "family": "buffer-overflow",
+      "file": "src/alaw.c",
+      "semgrepParseErrorVulnerable": true,
+      "semgrepParseErrorPatched": true,
+      "scannerDetectedVulnerable": false,
+      "scannerAlertPersistsAfterPatch": false,
+      "vulnerableFindings": [],
+      "patchedFindings": []
+    },
+    {
+      "id": "libsndfile-cve-2018-19661-19662",
+      "project": "libsndfile",
+      "split": "validation",
+      "cve": "CVE-2018-19661,CVE-2018-19662",
+      "expectedCwe": "CWE-787",
+      "family": "buffer-overflow",
+      "file": "src/ulaw.c",
+      "semgrepParseErrorVulnerable": true,
+      "semgrepParseErrorPatched": true,
+      "scannerDetectedVulnerable": false,
+      "scannerAlertPersistsAfterPatch": false,
+      "vulnerableFindings": [],
+      "patchedFindings": []
+    },
+    {
+      "id": "libsndfile-ima-adpcm-integer-overflow",
+      "project": "libsndfile",
+      "split": "validation",
+      "cve": null,
+      "expectedCwe": "CWE-190",
+      "family": "integer-size-error",
+      "file": "src/ima_adpcm.c",
+      "semgrepParseErrorVulnerable": false,
+      "semgrepParseErrorPatched": false,
+      "scannerDetectedVulnerable": false,
+      "scannerAlertPersistsAfterPatch": false,
+      "vulnerableFindings": [],
+      "patchedFindings": []
+    },
+    {
+      "id": "libsndfile-rf64-integer-overflow",
+      "project": "libsndfile",
+      "split": "validation",
+      "cve": null,
+      "expectedCwe": "CWE-190",
+      "family": "integer-size-error",
+      "file": "src/rf64.c",
+      "semgrepParseErrorVulnerable": true,
+      "semgrepParseErrorPatched": true,
+      "scannerDetectedVulnerable": false,
+      "scannerAlertPersistsAfterPatch": false,
+      "vulnerableFindings": [],
+      "patchedFindings": []
+    },
+    {
+      "id": "libsndfile-pcm-integer-overflow",
+      "project": "libsndfile",
+      "split": "validation",
+      "cve": null,
+      "expectedCwe": "CWE-190",
+      "family": "integer-size-error",
+      "file": "src/pcm.c",
+      "semgrepParseErrorVulnerable": false,
+      "semgrepParseErrorPatched": false,
+      "scannerDetectedVulnerable": false,
+      "scannerAlertPersistsAfterPatch": false,
+      "vulnerableFindings": [],
+      "patchedFindings": []
+    },
+    {
+      "id": "libsndfile-mat4-mat5-integer-overflow",
+      "project": "libsndfile",
+      "split": "validation",
+      "cve": null,
+      "expectedCwe": "CWE-190",
+      "family": "integer-size-error",
+      "file": "src/mat4.c",
+      "semgrepParseErrorVulnerable": false,
+      "semgrepParseErrorPatched": false,
+      "scannerDetectedVulnerable": false,
+      "scannerAlertPersistsAfterPatch": false,
+      "vulnerableFindings": [],
+      "patchedFindings": []
+    },
+    {
+      "id": "libsndfile-mat4-mat5-integer-overflow",
+      "project": "libsndfile",
+      "split": "validation",
+      "cve": null,
+      "expectedCwe": "CWE-190",
+      "family": "integer-size-error",
+      "file": "src/mat5.c",
+      "semgrepParseErrorVulnerable": false,
+      "semgrepParseErrorPatched": false,
+      "scannerDetectedVulnerable": false,
+      "scannerAlertPersistsAfterPatch": false,
+      "vulnerableFindings": [],
+      "patchedFindings": []
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "benchmarkId": "public-fix-pairs-2026-v1",
+  "description": "Pre-fix/post-fix source pairs selected from public upstream security fixes before VulsDetector scanning.",
+  "selectionPolicy": {
+    "labels": "The first parent is vulnerable and the fix revision is patched only for the originating defect.",
+    "noRankerSelection": true,
+    "sealedPilotDataExcluded": true
+  },
+  "projects": {
+    "assimp": {"repository": "https://github.com/assimp/assimp.git", "localDirectory": "assimp", "split": "development"},
+    "curl": {"repository": "https://github.com/curl/curl.git", "localDirectory": "curl", "split": "development"},
+    "libexpat": {"repository": "https://github.com/libexpat/libexpat.git", "localDirectory": "libexpat", "split": "development"},
+    "libsndfile": {"repository": "https://github.com/libsndfile/libsndfile.git", "localDirectory": "libsndfile", "split": "validation"}
+  },
+  "cases": [
+    {"id":"assimp-cve-2025-3158","project":"assimp","cve":"CVE-2025-3158","cwe":"CWE-122","family":"heap-buffer-overflow","fixCommit":"357b5baabbd0af01cbe712c6506ee1d06d2da8de","vulnerableCommit":"269987085fbeef43af877f5eab8945a872ded650","files":["code/AssetLib/LWO/LWOAnimation.cpp"]},
+    {"id":"assimp-cve-2025-2750","project":"assimp","cve":"CVE-2025-2750","cwe":"CWE-787","family":"out-of-bounds-write","fixCommit":"269987085fbeef43af877f5eab8945a872ded650","vulnerableCommit":"5be336779d81b1d71b290bc004eb5d1593c328c5","files":["code/AssetLib/CSM/CSMLoader.cpp"]},
+    {"id":"assimp-cve-2025-2757","project":"assimp","cve":"CVE-2025-2757","cwe":"CWE-122","family":"heap-buffer-overflow","fixCommit":"5be336779d81b1d71b290bc004eb5d1593c328c5","vulnerableCommit":"177797c77b027a6de080fb3bacbd8822617e11d8","files":["code/AssetLib/MD5/MD5Parser.cpp"]},
+    {"id":"assimp-cve-2025-2751","project":"assimp","cve":"CVE-2025-2751","cwe":"CWE-125","family":"out-of-bounds-read","fixCommit":"177797c77b027a6de080fb3bacbd8822617e11d8","vulnerableCommit":"c1d6226c068734de277e7dc5eeb5e735753dfde4","files":["code/AssetLib/CSM/CSMLoader.cpp"]},
+    {"id":"assimp-cve-2025-3196","project":"assimp","cve":"CVE-2025-3196","cwe":"CWE-125","family":"out-of-bounds-read","fixCommit":"7eb6b0c3dbc2ee59b58c98f43e5ac438cc7f6883","vulnerableCommit":"7b38feb8a7423dcb9304470322875b38ac5d7883","files":["code/AssetLib/MD2/MD2Loader.cpp"]},
+    {"id":"curl-cve-2023-38545","project":"curl","cve":"CVE-2023-38545","cwe":"CWE-122","family":"heap-buffer-overflow","advisory":"https://curl.se/docs/CVE-2023-38545.html","fixCommit":"fb4415d8aee6c1045be932a34fe6107c2f5ed147","vulnerableCommit":"09e25b9d94f4106eac8ca3a43b221bdc66f405e4","files":["lib/socks.c"]},
+    {"id":"curl-cve-2017-7407","project":"curl","cve":"CVE-2017-7407","cwe":"CWE-126","family":"out-of-bounds-read","advisory":"https://curl.se/docs/CVE-2017-7407.html","fixCommit":"8e65877870c1fac920b65219adec720df810aab9","vulnerableCommit":"d14563454a5eaedafd1e8a2967ee3df46015edf4","files":["src/tool_writeout.c"]},
+    {"id":"curl-cve-2025-9086","project":"curl","cve":"CVE-2025-9086","cwe":"CWE-125","family":"out-of-bounds-read","advisory":"https://curl.se/docs/CVE-2025-9086.html","fixCommit":"c6ae07c6a541e0e96d0040afb62b45dd37711300","vulnerableCommit":"f6f62933e917b8b5c9a9394907ce4b69600214b4","files":["lib/cookie.c"]},
+    {"id":"curl-cve-2026-3805","project":"curl","cve":"CVE-2026-3805","cwe":"CWE-416","family":"use-after-free","advisory":"https://curl.se/docs/CVE-2026-3805.html","fixCommit":"e090be9f73a7a71459ef678c7cc4b1f75e3ea883","vulnerableCommit":"22b0cbe65f6738bdf002f0331895aba52ae0633e","files":["lib/smb.c"]},
+    {"id":"curl-cve-2018-14618","project":"curl","cve":"CVE-2018-14618","cwe":"CWE-131","family":"incorrect-buffer-size","advisory":"https://curl.se/docs/CVE-2018-14618.html","fixCommit":"57d299a499155d4b327e341c6024e293b0418243","vulnerableCommit":"19ebc282172ff204648f350c6e716197d5b4d221","files":["lib/curl_ntlm_core.c"]},
+    {"id":"expat-cve-2024-45490","project":"libexpat","cve":"CVE-2024-45490","cwe":"CWE-190","family":"integer-size-error","fixCommit":"5c1a31642e243f4870c0bd1f2afc7597976521bf","vulnerableCommit":"ed4090af841ebd8a7b2e367280407d74e748a7dd","files":["expat/lib/xmlparse.c"]},
+    {"id":"expat-cve-2024-45491","project":"libexpat","cve":"CVE-2024-45491","cwe":"CWE-190","family":"integer-size-error","fixCommit":"8e439a9947e9dc80a395c0c7456545d8d9d9e421","vulnerableCommit":"ed4090af841ebd8a7b2e367280407d74e748a7dd","files":["expat/lib/xmlparse.c"]},
+    {"id":"expat-cve-2024-45492","project":"libexpat","cve":"CVE-2024-45492","cwe":"CWE-190","family":"integer-size-error","fixCommit":"9bf0f2c16ee86f644dd1432507edff94c08dc232","vulnerableCommit":"ed4090af841ebd8a7b2e367280407d74e748a7dd","files":["expat/lib/xmlparse.c"]},
+    {"id":"libsndfile-cve-2019-3832","project":"libsndfile","cve":"CVE-2019-3832","cwe":"CWE-125","family":"out-of-bounds-read","fixCommit":"6d7ce94c020cc720a6b28719d1a7879181790008","vulnerableCommit":"7c5da26b703753ec4ec598d95893a36a8639eece","files":["src/wav.c"]},
+    {"id":"libsndfile-cve-2018-19758","project":"libsndfile","cve":"CVE-2018-19758","cwe":"CWE-125","family":"out-of-bounds-read","fixCommit":"42132c543358cee9f7c3e9e9b15bb6c1063a608e","vulnerableCommit":"8ddc442d539ca775d80cdbc7af17a718634a743f","files":["src/wav.c"]},
+    {"id":"libsndfile-cve-2018-19661-19662","project":"libsndfile","cve":"CVE-2018-19661,CVE-2018-19662","cwe":"CWE-787","family":"buffer-overflow","fixCommit":"8ddc442d539ca775d80cdbc7af17a718634a743f","vulnerableCommit":"ba8a7577c6ac7a72c297980341c53ada1908e916","files":["src/alaw.c","src/ulaw.c"]},
+    {"id":"libsndfile-ima-adpcm-integer-overflow","project":"libsndfile","cve":null,"cwe":"CWE-190","family":"integer-size-error","fixCommit":"9a829113c88a51e57c1e46473e90609e4b7df151","vulnerableCommit":"49704025956f03751d3436a0bb42287cd7f434b6","files":["src/ima_adpcm.c"]},
+    {"id":"libsndfile-rf64-integer-overflow","project":"libsndfile","cve":null,"cwe":"CWE-190","family":"integer-size-error","fixCommit":"49704025956f03751d3436a0bb42287cd7f434b6","vulnerableCommit":"09f8f8d5544d98a5a2d28504c02314a2a816ac37","files":["src/rf64.c"]},
+    {"id":"libsndfile-pcm-integer-overflow","project":"libsndfile","cve":null,"cwe":"CWE-190","family":"integer-size-error","fixCommit":"09f8f8d5544d98a5a2d28504c02314a2a816ac37","vulnerableCommit":"3fb27a2c93a11dd3321b0b13140d89ebb39060cb","files":["src/pcm.c"]},
+    {"id":"libsndfile-mat4-mat5-integer-overflow","project":"libsndfile","cve":null,"cwe":"CWE-190","family":"integer-size-error","fixCommit":"39f2a4ffe5ab77d1cadc2057c2db046a9a3d5d65","vulnerableCommit":"5d5319300587e3d4a146332a2f48674ceb8a0257","files":["src/mat4.c","src/mat5.c"]}
+  ]
+}

@@ -1,0 +1,31 @@
+# Report Parity Inventory: Legacy Panel vs. Rebuilt Panel
+
+Date: 2026-09-06
+Revision: 013d9b287307d17b896d89f0b7ac07818ef56ebf (Branch: `gemini/release-coherence`)
+
+## Status Summary
+
+The rebuilt report panel (`useNewReportPanel`) is implemented as an experimental alternative to the default legacy panel. The default setting remains `useNewReportPanel: false` while representative dark/high-contrast theme coverage is outstanding. Automated parity is supplemented by an isolated VS Code desktop run covering installation, activation, a real scan, Default Light Modern rendering, narrow overview/worklist/detail layout, and keyboard facet traversal.
+
+## Capability Comparison Matrix
+
+| Capability | Required for Default | Legacy Panel Behavior | Rebuilt Panel Behavior | Missing / Divergent Behavior | Automated Test | Status / Evidence |
+|---|---|---|---|---|---|---|
+| **1. File & repo scan results, totals, engine/error status** | Yes | Header counts for Semgrep, Cppcheck, CodeQL; overall totals and scan error banners. | `renderOverview` renders summary banner, tool status, file coverage, and total finding counts. | None. Both present scanner totals and unanalyzed file warnings. | `report_overview_test.cjs` | Passed |
+| **2. All outcome classes reachable (refuted, unavailable)** | Yes | Filter buttons and sections for each evidence outcome. | One unified worklist ranked by risk. Evidence outcomes remain visible on cards, while unresolved alerts are labelled `Ranked by risk`; refuted and unavailable findings remain reachable. | None. Every finding is present in the unified list. | `report_filter_test.cjs`, `report_model_test.cjs`, `report_overview_test.cjs` | Passed |
+| **3. Facets, cluster membership, collapsed counts** | Yes | Ad-hoc clustering and collapsed categories. | Structured facets (`question`, `not-read`, `nothing-established`, `collapsed`) and `gapGroups` with explicit counts. | Rebuilt panel provides strictly more granular grouping. | `report_worklist_test.cjs`, `report_view_model_test.cjs` | Passed |
+| **4. Search/filter/My changes state & accessible reset** | Yes | Keyword search and "My changes" checkbox. | `TriageFilter` state management, `inChangedLines` filtering via `changedScope`. | Reset button resets query in state. Rebuilt panel uses virtualized worklist. | `report_filter_test.cjs`, `report_state_test.cjs` | Passed |
+| **5. Source navigation & evidence/detail expansion** | Yes | Expandable accordion cards; clicks open source file in VS Code editor. | Layer 1 summary -> click expand requests Layer 2/3 details -> rendered in-place. Source path and line clickable. | Live editor navigation in new panel routes through host protocol. | `report_finding_card_test.cjs`, `report_virtual_list_test.cjs` | Passed |
+| **6. Export of all findings with technical outcomes** | Yes | Top export button invokes `vulsdetector.exportReport` writing markdown/JSON bundle. | Top export button routes via `report/action: export` to host `exportReport()` callback. | Headless protocol tested; UI button wired. | `report_action_bridge_test.cjs` | Passed |
+| **7. Explain selected finding; provider failure displayed honestly** | Yes | "Explain" button triggers LLM explainer; progress spinner; displays errors if provider fails. | "Explain & fix" button sends `report/action: explain`; host updates model with explanation or explicit `explainerError`. | Rebuilt panel updates model immutably via `postUpdatedModel`. | `report_action_bridge_test.cjs` | Passed |
+| **8. Inspect repair, verification status, apply, success/rollback** | Yes | Shows suggested patch, syntax/scanner/property verification status, Apply button with rollback confirmation. | Layer 2/3 displays explanation summary, patch remediation code, and verified check status. Apply button calls host apply. | Visual diff presentation is simpler in rebuilt panel; relies on editor preview for multi-line diffs. | `report_action_bridge_test.cjs` | Passed |
+| **9. Stale/missing certificate blocks application** | Yes | Apply button disabled unless verification certificate digest is present and valid; host rejects invalid cert. | Host validates certificate and patch candidate before applying; client disables button when `!canApply`. | Host-side verification invariant shared across both panels. | `integration_test.cjs`, `report_action_bridge_test.cjs` | Passed |
+| **10. CodeQL escalation / path presentation** | Yes | Renders multi-step data flow path (source -> transit -> sink) with line links. | `AnalyzerPathStep` rendered in `renderCardLayers23` with step roles (`source`, `step`, `sink`) and locations. | Identical path step presentation. | `report_finding_card_test.cjs`, `report_model_test.cjs` | Passed |
+| **11. Model updates after async work & hide/reshow** | Yes | Preserves webview state or partial DOM replacement. | `postUpdatedModel` pushes new model; weak map retains latest model on tab hide/reshow. | Second `report/ready` after hide/reshow verified to return latest model. | `report_panel_host_test.cjs`, `report_action_bridge_test.cjs` | Passed |
+| **12. Keyboard navigation, focus visibility, readable narrow layout** | Yes | Responsive CSS with VS Code CSS variables. | Strict CSP compliant; pure semantic HTML; responsive layout adapting to narrow sidebar/panel widths. | Default Light Modern and narrow layout verified in VS Code desktop; representative dark/high-contrast themes remain unverified. | `report_bundle_test.cjs`, `report_responsive_layout_test.cjs`, installed desktop run | Partially verified |
+| **13. Existing chat, PoC, sanitizer-confirmation** | Legacy Supported | Chat input and PoC buttons in legacy card. | Retained on legacy panel. Rebuilt panel focuses on core explain/verify/apply workflow. | Non-core exploratory tools (chat, PoC generator) remain available via legacy panel. | N/A (documented scope boundary) | Retained in legacy panel |
+
+## Decision on Default Panel
+
+- **Default configuration**: `vulsdetector.useNewReportPanel: false` (unchanged).
+- **Rationale**: Automated action flow tests confirm the host-client bridge, and a live Electron run now confirms light-theme rendering, narrow layout, evidence expansion, and keyboard facet traversal. Representative dark/high-contrast themes are still outstanding, so `useNewReportPanel` remains default-off.

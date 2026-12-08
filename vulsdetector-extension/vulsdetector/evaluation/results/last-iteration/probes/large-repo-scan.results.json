@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "probeId": "large-repo-scan-micropython-v1-24-1",
+  "status": "failed",
+  "decisionAction": null,
+  "phase": "measurement",
+  "startedAt": "2026-11-21T15:37:53.119Z",
+  "finishedAt": "2026-11-21T15:46:27.779Z",
+  "elapsedMs": 514660,
+  "declaration": {
+    "path": "vulsdetector-extension/vulsdetector/evaluation/probes/large-repo-scan.declaration.json",
+    "sha256": "bf66d8e7a0cc3d64969d450b59075031fc9b4ab7680376c455f00f4121b450e6",
+    "gitCommit": "285f9bccbeb0b1f932e24246f381508bc0f83e2b",
+    "gitBlob": "c84d3258b89f22aa713c783043c479542a1554ab",
+    "populationDefinition": {
+      "description": "Full external unreviewed C/C++ repository checkout exceeding 2,000 eligible source files discovered via shipped sourceDiscovery rules without test-tree stripping",
+      "minEligibleSources": 2001
+    },
+    "exclusions": [
+      "Shipped sourceDiscovery exclusions only (VCS directories, node_modules, build outputs, non-C/C++ files)"
+    ],
+    "proofPrerequisites": [
+      "Declaration committed cleanly to git HEAD prior to executing the probe",
+      "Target revision SHA and eligible source count (> 2,000) frozen before scanner execution",
+      "Default 250-file evaluator cap preserved when --max-files is omitted; explicit --max-files=10000 supplied only for this declared large probe",
+      "Discovered, admitted, scanned, skipped, errored files, scanner versions, elapsed wall time, and memory with units & scope recorded"
+    ],
+    "threshold": {
+      "metric": "scannedFiles",
+      "operator": ">=",
+      "value": 2001
+    },
+    "onClear": {
+      "action": "ship",
+      "description": "Large-repository explicit path scanned >2,000 eligible sources with zero unscanned files and complete timing/memory provenance"
+    },
+    "onDecline": {
+      "action": "decline",
+      "description": "Measurement finished cleanly but fewer than 2,001 sources were scanned; do not claim >2,000-file readiness"
+    }
+  },
+  "frozen": {
+    "frozenAt": "2026-11-21T15:37:56.791Z",
+    "declarationSha256": "bf66d8e7a0cc3d64969d450b59075031fc9b4ab7680376c455f00f4121b450e6",
+    "declarationGitCommit": "285f9bccbeb0b1f932e24246f381508bc0f83e2b",
+    "declarationGitBlob": "c84d3258b89f22aa713c783043c479542a1554ab",
+    "targetRevision": {
+      "repository": "micropython/micropython",
+      "origin": "https://github.com/micropython/micropython.git",
+      "tag": "v1.24.1",
+      "commit": "ecfdd5d6f9be971852003c2049600dc7b3e2a838"
+    },
+    "settings": {
+      "maxFiles": 10000,
+      "batchSize": 250,
+      "cppcheckJobs": 2,
+      "semgrep": true,
+      "cppcheck": true,
+      "contextResolution": true
+    },
+    "eligibleSourceCount": 2052
+  },
+  "selectionEvidence": {
+    "schemaVersion": 1,
+    "evaluatedAt": "2026-11-21T15:37:56.790Z",
+    "probeId": "large-repo-scan-micropython-v1-24-1",
+    "minEligibleSources": 2001,
+    "allowClone": false,
+    "candidatesEvaluated": [
+      {
+        "repository": "micropython/micropython",
+        "origin": "https://github.com/micropython/micropython.git",
+        "tag": "v1.24.1",
+        "expectedCommit": "ecfdd5d6f9be971852003c2049600dc7b3e2a838",
+        "checkoutDir": "/home/antigravity/i221581/Vulsdetector-V2/.vulsdetector-tmp/large-eval/micropython",
+        "actualCommit": "ecfdd5d6f9be971852003c2049600dc7b3e2a838",
+        "discoveredFiles": 2052,
+        "eligibleFiles": 2052,
+        "excludedFiles": 0,
+        "excludedDirectories": 7,
+        "discoveryComplete": true,
+        "qualifies": true,
+        "reason": "pinned commit ecfdd5d6f9be971852003c2049600dc7b3e2a838 verified with 2052 eligible sources (>= 2001)"
+      }
+    ],
+    "selectedRepository": "micropython/micropython",
+    "selectedCheckoutDir": "/home/antigravity/i221581/Vulsdetector-V2/.vulsdetector-tmp/large-eval/micropython",
+    "reason": "pinned commit ecfdd5d6f9be971852003c2049600dc7b3e2a838 verified with 2052 eligible sources (>= 2001)"
+  },
+  "measurement": {
+    "failedScanReceiptPath": ".codex-cloud-evidence/results/large-repo-scan.failed-attempt.json",
+    "targetManifestPath": ".codex-cloud-evidence/results/large-repo-scan.target-manifest.json",
+    "repository": "micropython",
+    "commit": "ecfdd5d6f9be971852003c2049600dc7b3e2a838",
+    "failureReason": "Scan timed out during semgrep batch after exceeding --scan-timeout-ms=510000",
+    "errorCode": "SCAN_TIMEOUT",
+    "discoveredFiles": 2052,
+    "eligibleFiles": 2052,
+    "excludedFiles": 0,
+    "admittedFiles": 2052,
+    "deferredFiles": 0,
+    "scannedFiles": 0,
+    "skippedFiles": 0,
+    "erroredFiles": 0,
+    "unscannedFiles": 2052,
+    "progress": {
+      "stage": "semgrep-batches",
+      "semgrepBatchesCompleted": 7,
+      "semgrepBatchesTotal": 9,
+      "semgrepScannedFiles": 1750,
+      "cppcheckBatchesCompleted": 0,
+      "cppcheckBatchesTotal": 0,
+      "cppcheckScannedFiles": 0
+    },
+    "tools": {
+      "node": "v24.22.3",
+      "semgrep": "1.168.0",
+      "cppcheck": "Cppcheck 2.20.0",
+      "interval": "vulsdetector integer interval analyzer",
+      "lifetime": "vulsdetector interprocedural lifetime summaries"
+    },
+    "wallClockMs": 510762,
+    "maxRssBytes": 184737792,
+    "memoryUnits": "bytes",
+    "memoryScope": "parent Node.js process peak RSS (process.resourceUsage().maxRSS * 1024 on Linux) plus child scanner trees peak RSS (POSIX RUSAGE_CHILDREN ru_maxrss * 1024 per batch via wait4)",
+    "memory": {
+      "units": "bytes",
+      "scope": "parent Node.js process peak RSS (process.resourceUsage().maxRSS * 1024 on Linux) plus child scanner trees peak RSS (POSIX RUSAGE_CHILDREN ru_maxrss * 1024 per batch via wait4)",
+      "parentMaxRssBytes": 81928192,
+      "parentCurrentRssBytes": 81928192,
+      "parentHeapTotalBytes": 23953408,
+      "parentHeapUsedBytes": 17755528,
+      "childScannerPeakRssBytes": 184737792,
+      "childPeakByEngine": {
+        "semgrepBytes": 184737792,
+        "cppcheckBytes": null
+      },
+      "maxRssBytes": 184737792
+    }
+  },
+  "thresholdEvaluation": null,
+  "error": {
+    "message": "Evaluator failed with exit code 1",
+    "code": 1,
+    "stack": "Error: Evaluator failed with exit code 1\n    at measureFn (/home/antigravity/i221581/Vulsdetector-V2/vulsdetector-extension/vulsdetector/scripts/run_large_repo_probe.cjs:114:19)\n    at runProbe (/home/antigravity/i221581/Vulsdetector-V2/vulsdetector-extension/vulsdetector/scripts/lib/probeRecord.cjs:375:28)\n    at async /home/antigravity/i221581/Vulsdetector-V2/vulsdetector-extension/vulsdetector/scripts/run_large_repo_probe.cjs:212:34"
+  }
+}

@@ -1,0 +1,8 @@
+rules:
+  - id: custom-copy-lead
+    languages: [c]
+    pattern: memcpy($DST, $SRC, $N)
+    message: Custom syntactic lead
+    severity: WARNING
+    metadata:
+      cwe: CWE-125

@@ -1,0 +1,16 @@
+Coverage presentation tests (G1)
+  ok   one file containing 200 alerts still counts as 1 file, not 0 and not 200
+  ok   one file complete empty displays "No findings from the selected checks. This does not prove the project is free of bugs."
+  ok   failed empty scan displays incomplete, not clean or proof of no bugs
+  ok   absent campaign displays "Analysis coverage is unknown for this report."
+  ok   mixed fixture yields included 3, analyzed 2, complete 1, partial 1, failed 1, scopedComplete false
+  ok   multiple engines and configurations do not multiply file count
+  ok   disabled CodeQL appears disabled, not failed or clean
+  ok   truncated discovery discloses limit without inventing remaining file count
+  ok   keyboard disclosure has button with aria-expanded, aria-controls, region, and visible focus styling
+  ok   issues render first 50 initially with Show more for batches of 50 and total known count
+  ok   properly escapes hostile HTML paths, Unicode filenames, and long diagnostics without truncation
+  ok   partial scan with retained findings displays partial and preserves findings count
+
+All 12 presentation tests completed.
+[rtk] /!\ No hook installed — run `rtk init -g` for automatic token savings

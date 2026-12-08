@@ -1,0 +1,4217 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-08-13T13:54:10.574Z",
+  "startedAt": "2026-08-13T13:54:06.045Z",
+  "manifest": "evaluation/juliet-accuracy-partitions.json",
+  "manifestSha256": "7adb42cc06b7d94b37bc921c64f9b06a714455fb6ecc8763e97e1fecea8eaf4e",
+  "suiteCommit": "f88433e3443648a17671398797a04ea1f8e1a274",
+  "policy": {
+    "lane": "frozen synthetic benchmark; not training data during this run",
+    "candidateDiscovery": "Exact NIST manifest FLAW-line detection for bad opportunities and function-level alerting for good opportunities.",
+    "evidence": "Evidence outcomes evaluated only for scanner-produced compatible findings.",
+    "limitation": "Juliet is synthetic and may not represent macro-heavy, project-aware production code."
+  },
+  "tools": {
+    "semgrep": "1.168.0",
+    "cppcheck": "Cppcheck 2.21.0"
+  },
+  "summary": {
+    "selectedFiles": 56,
+    "labeledFunctions": 204,
+    "combined": {
+      "tp": 13,
+      "fp": 15,
+      "tn": 133,
+      "fn": 43,
+      "precision": 0.4642857142857143,
+      "recall": 0.23214285714285715,
+      "specificity": 0.8986486486486487,
+      "f1": 0.30952380952380953
+    },
+    "semgrep": {
+      "tp": 5,
+      "fp": 15,
+      "tn": 133,
+      "fn": 51,
+      "precision": 0.25,
+      "recall": 0.08928571428571429,
+      "specificity": 0.8986486486486487,
+      "f1": 0.13157894736842105
+    },
+    "cppcheck": {
+      "tp": 4,
+      "fp": 0,
+      "tn": 148,
+      "fn": 52,
+      "precision": 1,
+      "recall": 0.07142857142857142,
+      "specificity": 1,
+      "f1": 0.13333333333333333
+    },
+    "interval": {
+      "tp": 4,
+      "fp": 0,
+      "tn": 148,
+      "fn": 52,
+      "precision": 1,
+      "recall": 0.07142857142857142,
+      "specificity": 1,
+      "f1": 0.13333333333333333
+    },
+    "lifetime": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 148,
+      "fn": 56,
+      "precision": null,
+      "recall": 0,
+      "specificity": 1,
+      "f1": null
+    },
+    "bufferSummary": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 148,
+      "fn": 56,
+      "precision": null,
+      "recall": 0,
+      "specificity": 1,
+      "f1": null
+    },
+    "rawFindings": {
+      "semgrep": 281,
+      "cppcheck": 24,
+      "interval": 4,
+      "lifetime": 0,
+      "bufferSummary": 0
+    },
+    "rawFindingDistribution": [
+      {
+        "engine": "semgrep",
+        "cwe": "CWE-787",
+        "ruleId": "rules.cwe-787-memset-overflow",
+        "count": 73
+      },
+      {
+        "engine": "semgrep",
+        "cwe": "CWE-190",
+        "ruleId": "rules.vulsdetector-separated-allocation-multiplication",
+        "count": 66
+      },
+      {
+        "engine": "semgrep",
+        "cwe": "CWE-191",
+        "ruleId": "rules.cwe-191-length-subtraction-as-size",
+        "count": 62
+      },
+      {
+        "engine": "semgrep",
+        "cwe": "CWE-787",
+        "ruleId": "rules.cwe-787-direct-indexed-write",
+        "count": 27
+      },
+      {
+        "engine": "semgrep",
+        "cwe": "CWE-190",
+        "ruleId": "rules.cwe-190-malloc-multiplication",
+        "count": 22
+      },
+      {
+        "engine": "semgrep",
+        "cwe": "CWE-476",
+        "ruleId": "rules.cwe-476-malloc-deref-index",
+        "count": 13
+      },
+      {
+        "engine": "semgrep",
+        "cwe": "CWE-125",
+        "ruleId": "rules.cwe-125-memmove-unbounded",
+        "count": 11
+      },
+      {
+        "engine": "semgrep",
+        "cwe": "CWE-120",
+        "ruleId": "rules.cwe-120-strcat-unsafe",
+        "count": 6
+      },
+      {
+        "engine": "cppcheck",
+        "cwe": "CWE-457",
+        "ruleId": "uninitvar",
+        "count": 6
+      },
+      {
+        "engine": "cppcheck",
+        "cwe": "CWE-476",
+        "ruleId": "nullPointer",
+        "count": 6
+      },
+      {
+        "engine": "cppcheck",
+        "cwe": "CWE-415",
+        "ruleId": "doubleFree",
+        "count": 6
+      },
+      {
+        "engine": "cppcheck",
+        "cwe": "CWE-416",
+        "ruleId": "deallocuse",
+        "count": 4
+      },
+      {
+        "engine": "vulsdetector-interval",
+        "cwe": "CWE-190",
+        "ruleId": "vulsdetector-interval-overflow",
+        "count": 4
+      },
+      {
+        "engine": "cppcheck",
+        "cwe": "CWE-788",
+        "ruleId": "arrayIndexOutOfBounds",
+        "count": 2
+      },
+      {
+        "engine": "semgrep",
+        "cwe": "CWE-416",
+        "ruleId": "rules.cpp-indexed-use-after-free",
+        "count": 1
+      }
+    ],
+    "scannerErrors": {
+      "semgrep": 0,
+      "cppcheck": 0
+    },
+    "evidence": {
+      "evaluatedFindings": 31,
+      "decisiveFindings": 10,
+      "decisiveCoverage": 0.3225806451612903,
+      "violationSupported": 4,
+      "violationSupportedPrecision": 1,
+      "safetyEvidenced": 6,
+      "safetyEvidencePrecision": 1,
+      "unresolved": 21,
+      "unavailable": 0
+    }
+  },
+  "byFamily": [
+    {
+      "family": "CWE121_Stack_Based_Buffer_Overflow",
+      "opportunities": 21,
+      "combined": {
+        "tp": 2,
+        "fp": 7,
+        "tn": 6,
+        "fn": 6,
+        "precision": 0.2222222222222222,
+        "recall": 0.25,
+        "specificity": 0.46153846153846156,
+        "f1": 0.23529411764705882
+      },
+      "semgrep": {
+        "tp": 2,
+        "fp": 7,
+        "tn": 6,
+        "fn": 6,
+        "precision": 0.2222222222222222,
+        "recall": 0.25,
+        "specificity": 0.46153846153846156,
+        "f1": 0.23529411764705882
+      },
+      "cppcheck": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 13,
+        "fn": 8,
+        "precision": null,
+        "recall": 0,
+        "specificity": 1,
+        "f1": null
+      },
+      "interval": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 13,
+        "fn": 8,
+        "precision": null,
+        "recall": 0,
+        "specificity": 1,
+        "f1": null
+      },
+      "lifetime": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 13,
+        "fn": 8,
+        "precision": null,
+        "recall": 0,
+        "specificity": 1,
+        "f1": null
+      },
+      "bufferSummary": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 13,
+        "fn": 8,
+        "precision": null,
+        "recall": 0,
+        "specificity": 1,
+        "f1": null
+      }
+    },
+    {
+      "family": "CWE122_Heap_Based_Buffer_Overflow",
+      "opportunities": 23,
+      "combined": {
+        "tp": 0,
+        "fp": 4,
+        "tn": 11,
+        "fn": 8,
+        "precision": 0,
+        "recall": 0,
+        "specificity": 0.7333333333333333,
+        "f1": null
+      },
+      "semgrep": {
+        "tp": 0,
+        "fp": 4,
+        "tn": 11,
+        "fn": 8,
+        "precision": 0,
+        "recall": 0,
+        "specificity": 0.7333333333333333,
+        "f1": null
+      },
+      "cppcheck": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 15,
+        "fn": 8,
+        "precision": null,
+        "recall": 0,
+        "specificity": 1,
+        "f1": null
+      },
+      "interval": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 15,
+        "fn": 8,
+        "precision": null,
+        "recall": 0,
+        "specificity": 1,
+        "f1": null
+      },
+      "lifetime": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 15,
+        "fn": 8,
+        "precision": null,
+        "recall": 0,
+        "specificity": 1,
+        "f1": null
+      },
+      "bufferSummary": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 15,
+        "fn": 8,
+        "precision": null,
+        "recall": 0,
+        "specificity": 1,
+        "f1": null
+      }
+    },
+    {
+      "family": "CWE126_Buffer_Overread",
+      "opportunities": 22,
+      "combined": {
+        "tp": 2,
+        "fp": 4,
+        "tn": 10,
+        "fn": 6,
+        "precision": 0.3333333333333333,
+        "recall": 0.25,
+        "specificity": 0.7142857142857143,
+        "f1": 0.28571428571428575
+      },
+      "semgrep": {
+        "tp": 2,
+        "fp": 4,
+        "tn": 10,
+        "fn": 6,
+        "precision": 0.3333333333333333,
+        "recall": 0.25,
+        "specificity": 0.7142857142857143,
+        "f1": 0.28571428571428575
+      },
+      "cppcheck": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 14,
+        "fn": 8,
+        "precision": null,
+        "recall": 0,
+        "specificity": 1,
+        "f1": null
+      },
+      "interval": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 14,
+        "fn": 8,
+        "precision": null,
+        "recall": 0,
+        "specificity": 1,
+        "f1": null
+      },
+      "lifetime": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 14,
+        "fn": 8,
+        "precision": null,
+        "recall": 0,
+        "specificity": 1,
+        "f1": null
+      },
+      "bufferSummary": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 14,
+        "fn": 8,
+        "precision": null,
+        "recall": 0,
+        "specificity": 1,
+        "f1": null
+      }
+    },
+    {
+      "family": "CWE190_Integer_Overflow",
+      "opportunities": 38,
+      "combined": {
+        "tp": 4,
+        "fp": 0,
+        "tn": 30,
+        "fn": 4,
+        "precision": 1,
+        "recall": 0.5,
+        "specificity": 1,
+        "f1": 0.6666666666666666
+      },
+      "semgrep": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 30,
+        "fn": 8,
+        "precision": null,
+        "recall": 0,
+        "specificity": 1,
+        "f1": null
+      },
+      "cppcheck": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 30,
+        "fn": 8,
+        "precision": null,
+        "recall": 0,
+        "specificity": 1,
+        "f1": null
+      },
+      "interval": {
+        "tp": 4,
+        "fp": 0,
+        "tn": 30,
+        "fn": 4,
+        "precision": 1,
+        "recall": 0.5,
+        "specificity": 1,
+        "f1": 0.6666666666666666
+      },
+      "lifetime": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 30,
+        "fn": 8,
+        "precision": null,
+        "recall": 0,
+        "specificity": 1,
+        "f1": null
+      },
+      "bufferSummary": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 30,
+        "fn": 8,
+        "precision": null,
+        "recall": 0,
+        "specificity": 1,
+        "f1": null
+      }
+    },
+    {
+      "family": "CWE191_Integer_Underflow",
+      "opportunities": 36,
+      "combined": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 28,
+        "fn": 8,
+        "precision": null,
+        "recall": 0,
+        "specificity": 1,
+        "f1": null
+      },
+      "semgrep": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 28,
+        "fn": 8,
+        "precision": null,
+        "recall": 0,
+        "specificity": 1,
+        "f1": null
+      },
+      "cppcheck": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 28,
+        "fn": 8,
+        "precision": null,
+        "recall": 0,
+        "specificity": 1,
+        "f1": null
+      },
+      "interval": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 28,
+        "fn": 8,
+        "precision": null,
+        "recall": 0,
+        "specificity": 1,
+        "f1": null
+      },
+      "lifetime": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 28,
+        "fn": 8,
+        "precision": null,
+        "recall": 0,
+        "specificity": 1,
+        "f1": null
+      },
+      "bufferSummary": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 28,
+        "fn": 8,
+        "precision": null,
+        "recall": 0,
+        "specificity": 1,
+        "f1": null
+      }
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "opportunities": 36,
+      "combined": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 28,
+        "fn": 8,
+        "precision": null,
+        "recall": 0,
+        "specificity": 1,
+        "f1": null
+      },
+      "semgrep": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 28,
+        "fn": 8,
+        "precision": null,
+        "recall": 0,
+        "specificity": 1,
+        "f1": null
+      },
+      "cppcheck": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 28,
+        "fn": 8,
+        "precision": null,
+        "recall": 0,
+        "specificity": 1,
+        "f1": null
+      },
+      "interval": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 28,
+        "fn": 8,
+        "precision": null,
+        "recall": 0,
+        "specificity": 1,
+        "f1": null
+      },
+      "lifetime": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 28,
+        "fn": 8,
+        "precision": null,
+        "recall": 0,
+        "specificity": 1,
+        "f1": null
+      },
+      "bufferSummary": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 28,
+        "fn": 8,
+        "precision": null,
+        "recall": 0,
+        "specificity": 1,
+        "f1": null
+      }
+    },
+    {
+      "family": "CWE416_Use_After_Free",
+      "opportunities": 28,
+      "combined": {
+        "tp": 5,
+        "fp": 0,
+        "tn": 20,
+        "fn": 3,
+        "precision": 1,
+        "recall": 0.625,
+        "specificity": 1,
+        "f1": 0.7692307692307693
+      },
+      "semgrep": {
+        "tp": 1,
+        "fp": 0,
+        "tn": 20,
+        "fn": 7,
+        "precision": 1,
+        "recall": 0.125,
+        "specificity": 1,
+        "f1": 0.2222222222222222
+      },
+      "cppcheck": {
+        "tp": 4,
+        "fp": 0,
+        "tn": 20,
+        "fn": 4,
+        "precision": 1,
+        "recall": 0.5,
+        "specificity": 1,
+        "f1": 0.6666666666666666
+      },
+      "interval": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 20,
+        "fn": 8,
+        "precision": null,
+        "recall": 0,
+        "specificity": 1,
+        "f1": null
+      },
+      "lifetime": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 20,
+        "fn": 8,
+        "precision": null,
+        "recall": 0,
+        "specificity": 1,
+        "f1": null
+      },
+      "bufferSummary": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 20,
+        "fn": 8,
+        "precision": null,
+        "recall": 0,
+        "specificity": 1,
+        "f1": null
+      }
+    }
+  ],
+  "rows": [
+    {
+      "family": "CWE121_Stack_Based_Buffer_Overflow",
+      "file": "testcases/CWE121_Stack_Based_Buffer_Overflow/s04/CWE121_Stack_Based_Buffer_Overflow__CWE805_int_declare_memcpy_04.c",
+      "function": "CWE121_Stack_Based_Buffer_Overflow__CWE805_int_declare_memcpy_04_bad",
+      "label": "bad",
+      "flawLine": 42,
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE121_Stack_Based_Buffer_Overflow",
+      "file": "testcases/CWE121_Stack_Based_Buffer_Overflow/s04/CWE121_Stack_Based_Buffer_Overflow__CWE805_int_declare_memcpy_04.c",
+      "function": "goodG2B1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE121_Stack_Based_Buffer_Overflow",
+      "file": "testcases/CWE121_Stack_Based_Buffer_Overflow/s04/CWE121_Stack_Based_Buffer_Overflow__CWE805_int_declare_memcpy_04.c",
+      "function": "goodG2B2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE121_Stack_Based_Buffer_Overflow",
+      "file": "testcases/CWE121_Stack_Based_Buffer_Overflow/s04/CWE121_Stack_Based_Buffer_Overflow__CWE805_int_declare_memcpy_16.c",
+      "function": "CWE121_Stack_Based_Buffer_Overflow__CWE805_int_declare_memcpy_16_bad",
+      "label": "bad",
+      "flawLine": 36,
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE121_Stack_Based_Buffer_Overflow",
+      "file": "testcases/CWE121_Stack_Based_Buffer_Overflow/s04/CWE121_Stack_Based_Buffer_Overflow__CWE805_int_declare_memcpy_16.c",
+      "function": "goodG2B",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE121_Stack_Based_Buffer_Overflow",
+      "file": "testcases/CWE121_Stack_Based_Buffer_Overflow/s06/CWE121_Stack_Based_Buffer_Overflow__CWE805_wchar_t_declare_snprintf_04.c",
+      "function": "CWE121_Stack_Based_Buffer_Overflow__CWE805_wchar_t_declare_snprintf_04_bad",
+      "label": "bad",
+      "flawLine": 53,
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE121_Stack_Based_Buffer_Overflow",
+      "file": "testcases/CWE121_Stack_Based_Buffer_Overflow/s06/CWE121_Stack_Based_Buffer_Overflow__CWE805_wchar_t_declare_snprintf_04.c",
+      "function": "goodG2B1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE121_Stack_Based_Buffer_Overflow",
+      "file": "testcases/CWE121_Stack_Based_Buffer_Overflow/s06/CWE121_Stack_Based_Buffer_Overflow__CWE805_wchar_t_declare_snprintf_04.c",
+      "function": "goodG2B2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE121_Stack_Based_Buffer_Overflow",
+      "file": "testcases/CWE121_Stack_Based_Buffer_Overflow/s06/CWE121_Stack_Based_Buffer_Overflow__CWE805_wchar_t_declare_snprintf_16.c",
+      "function": "CWE121_Stack_Based_Buffer_Overflow__CWE805_wchar_t_declare_snprintf_16_bad",
+      "label": "bad",
+      "flawLine": 47,
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE121_Stack_Based_Buffer_Overflow",
+      "file": "testcases/CWE121_Stack_Based_Buffer_Overflow/s06/CWE121_Stack_Based_Buffer_Overflow__CWE805_wchar_t_declare_snprintf_16.c",
+      "function": "goodG2B",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE121_Stack_Based_Buffer_Overflow",
+      "file": "testcases/CWE121_Stack_Based_Buffer_Overflow/s06/CWE121_Stack_Based_Buffer_Overflow__CWE806_char_alloca_loop_10.c",
+      "function": "CWE121_Stack_Based_Buffer_Overflow__CWE806_char_alloca_loop_10_bad",
+      "label": "bad",
+      "flawLine": 41,
+      "detected": true,
+      "byEngine": {
+        "semgrep": true,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 1
+    },
+    {
+      "family": "CWE121_Stack_Based_Buffer_Overflow",
+      "file": "testcases/CWE121_Stack_Based_Buffer_Overflow/s06/CWE121_Stack_Based_Buffer_Overflow__CWE806_char_alloca_loop_10.c",
+      "function": "goodG2B1",
+      "label": "good",
+      "detected": true,
+      "byEngine": {
+        "semgrep": true,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 2
+    },
+    {
+      "family": "CWE121_Stack_Based_Buffer_Overflow",
+      "file": "testcases/CWE121_Stack_Based_Buffer_Overflow/s06/CWE121_Stack_Based_Buffer_Overflow__CWE806_char_alloca_loop_10.c",
+      "function": "goodG2B2",
+      "label": "good",
+      "detected": true,
+      "byEngine": {
+        "semgrep": true,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 2
+    },
+    {
+      "family": "CWE121_Stack_Based_Buffer_Overflow",
+      "file": "testcases/CWE121_Stack_Based_Buffer_Overflow/s06/CWE121_Stack_Based_Buffer_Overflow__CWE806_char_alloca_loop_17.c",
+      "function": "CWE121_Stack_Based_Buffer_Overflow__CWE806_char_alloca_loop_17_bad",
+      "label": "bad",
+      "flawLine": 42,
+      "detected": true,
+      "byEngine": {
+        "semgrep": true,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 1
+    },
+    {
+      "family": "CWE121_Stack_Based_Buffer_Overflow",
+      "file": "testcases/CWE121_Stack_Based_Buffer_Overflow/s06/CWE121_Stack_Based_Buffer_Overflow__CWE806_char_alloca_loop_17.c",
+      "function": "goodG2B",
+      "label": "good",
+      "detected": true,
+      "byEngine": {
+        "semgrep": true,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 2
+    },
+    {
+      "family": "CWE121_Stack_Based_Buffer_Overflow",
+      "file": "testcases/CWE121_Stack_Based_Buffer_Overflow/s08/CWE121_Stack_Based_Buffer_Overflow__dest_char_alloca_cat_05.c",
+      "function": "CWE121_Stack_Based_Buffer_Overflow__dest_char_alloca_cat_05_bad",
+      "label": "bad",
+      "flawLine": 47,
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE121_Stack_Based_Buffer_Overflow",
+      "file": "testcases/CWE121_Stack_Based_Buffer_Overflow/s08/CWE121_Stack_Based_Buffer_Overflow__dest_char_alloca_cat_05.c",
+      "function": "goodG2B1",
+      "label": "good",
+      "detected": true,
+      "byEngine": {
+        "semgrep": true,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 1
+    },
+    {
+      "family": "CWE121_Stack_Based_Buffer_Overflow",
+      "file": "testcases/CWE121_Stack_Based_Buffer_Overflow/s08/CWE121_Stack_Based_Buffer_Overflow__dest_char_alloca_cat_05.c",
+      "function": "goodG2B2",
+      "label": "good",
+      "detected": true,
+      "byEngine": {
+        "semgrep": true,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 1
+    },
+    {
+      "family": "CWE121_Stack_Based_Buffer_Overflow",
+      "file": "testcases/CWE121_Stack_Based_Buffer_Overflow/s08/CWE121_Stack_Based_Buffer_Overflow__dest_char_alloca_cat_10.c",
+      "function": "CWE121_Stack_Based_Buffer_Overflow__dest_char_alloca_cat_10_bad",
+      "label": "bad",
+      "flawLine": 40,
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE121_Stack_Based_Buffer_Overflow",
+      "file": "testcases/CWE121_Stack_Based_Buffer_Overflow/s08/CWE121_Stack_Based_Buffer_Overflow__dest_char_alloca_cat_10.c",
+      "function": "goodG2B1",
+      "label": "good",
+      "detected": true,
+      "byEngine": {
+        "semgrep": true,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 1
+    },
+    {
+      "family": "CWE121_Stack_Based_Buffer_Overflow",
+      "file": "testcases/CWE121_Stack_Based_Buffer_Overflow/s08/CWE121_Stack_Based_Buffer_Overflow__dest_char_alloca_cat_10.c",
+      "function": "goodG2B2",
+      "label": "good",
+      "detected": true,
+      "byEngine": {
+        "semgrep": true,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 1
+    },
+    {
+      "family": "CWE122_Heap_Based_Buffer_Overflow",
+      "file": "testcases/CWE122_Heap_Based_Buffer_Overflow/s04/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE806_char_ncpy_07.cpp",
+      "function": "bad",
+      "label": "bad",
+      "flawLine": 44,
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE122_Heap_Based_Buffer_Overflow",
+      "file": "testcases/CWE122_Heap_Based_Buffer_Overflow/s04/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE806_char_ncpy_07.cpp",
+      "function": "goodG2B1",
+      "label": "good",
+      "detected": true,
+      "byEngine": {
+        "semgrep": true,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 1
+    },
+    {
+      "family": "CWE122_Heap_Based_Buffer_Overflow",
+      "file": "testcases/CWE122_Heap_Based_Buffer_Overflow/s04/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE806_char_ncpy_07.cpp",
+      "function": "goodG2B2",
+      "label": "good",
+      "detected": true,
+      "byEngine": {
+        "semgrep": true,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 1
+    },
+    {
+      "family": "CWE122_Heap_Based_Buffer_Overflow",
+      "file": "testcases/CWE122_Heap_Based_Buffer_Overflow/s04/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE806_char_ncpy_22b.cpp",
+      "function": "badSource",
+      "label": "bad",
+      "flawLine": 39,
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE122_Heap_Based_Buffer_Overflow",
+      "file": "testcases/CWE122_Heap_Based_Buffer_Overflow/s04/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE806_char_ncpy_22b.cpp",
+      "function": "goodG2B1Source",
+      "label": "good",
+      "detected": true,
+      "byEngine": {
+        "semgrep": true,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 1
+    },
+    {
+      "family": "CWE122_Heap_Based_Buffer_Overflow",
+      "file": "testcases/CWE122_Heap_Based_Buffer_Overflow/s04/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE806_char_ncpy_22b.cpp",
+      "function": "goodG2B2Source",
+      "label": "good",
+      "detected": true,
+      "byEngine": {
+        "semgrep": true,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 1
+    },
+    {
+      "family": "CWE122_Heap_Based_Buffer_Overflow",
+      "file": "testcases/CWE122_Heap_Based_Buffer_Overflow/s04/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE806_wchar_t_memmove_06.cpp",
+      "function": "bad",
+      "label": "bad",
+      "flawLine": 44,
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE122_Heap_Based_Buffer_Overflow",
+      "file": "testcases/CWE122_Heap_Based_Buffer_Overflow/s04/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE806_wchar_t_memmove_06.cpp",
+      "function": "goodG2B1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE122_Heap_Based_Buffer_Overflow",
+      "file": "testcases/CWE122_Heap_Based_Buffer_Overflow/s04/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE806_wchar_t_memmove_06.cpp",
+      "function": "goodG2B2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE122_Heap_Based_Buffer_Overflow",
+      "file": "testcases/CWE122_Heap_Based_Buffer_Overflow/s04/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE806_wchar_t_memmove_12.cpp",
+      "function": "bad",
+      "label": "bad",
+      "flawLine": 45,
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE122_Heap_Based_Buffer_Overflow",
+      "file": "testcases/CWE122_Heap_Based_Buffer_Overflow/s04/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE806_wchar_t_memmove_12.cpp",
+      "function": "goodG2B",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE122_Heap_Based_Buffer_Overflow",
+      "file": "testcases/CWE122_Heap_Based_Buffer_Overflow/s05/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE806_wchar_t_ncpy_08.cpp",
+      "function": "bad",
+      "label": "bad",
+      "flawLine": 52,
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE122_Heap_Based_Buffer_Overflow",
+      "file": "testcases/CWE122_Heap_Based_Buffer_Overflow/s05/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE806_wchar_t_ncpy_08.cpp",
+      "function": "goodG2B1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE122_Heap_Based_Buffer_Overflow",
+      "file": "testcases/CWE122_Heap_Based_Buffer_Overflow/s05/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE806_wchar_t_ncpy_08.cpp",
+      "function": "goodG2B2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE122_Heap_Based_Buffer_Overflow",
+      "file": "testcases/CWE122_Heap_Based_Buffer_Overflow/s05/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE806_wchar_t_ncpy_22b.cpp",
+      "function": "badSource",
+      "label": "bad",
+      "flawLine": 39,
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE122_Heap_Based_Buffer_Overflow",
+      "file": "testcases/CWE122_Heap_Based_Buffer_Overflow/s05/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE806_wchar_t_ncpy_22b.cpp",
+      "function": "goodG2B1Source",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE122_Heap_Based_Buffer_Overflow",
+      "file": "testcases/CWE122_Heap_Based_Buffer_Overflow/s05/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE806_wchar_t_ncpy_22b.cpp",
+      "function": "goodG2B2Source",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE122_Heap_Based_Buffer_Overflow",
+      "file": "testcases/CWE122_Heap_Based_Buffer_Overflow/s08/CWE122_Heap_Based_Buffer_Overflow__c_CWE805_int_loop_07.c",
+      "function": "CWE122_Heap_Based_Buffer_Overflow__c_CWE805_int_loop_07_bad",
+      "label": "bad",
+      "flawLine": 44,
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE122_Heap_Based_Buffer_Overflow",
+      "file": "testcases/CWE122_Heap_Based_Buffer_Overflow/s08/CWE122_Heap_Based_Buffer_Overflow__c_CWE805_int_loop_07.c",
+      "function": "goodG2B1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE122_Heap_Based_Buffer_Overflow",
+      "file": "testcases/CWE122_Heap_Based_Buffer_Overflow/s08/CWE122_Heap_Based_Buffer_Overflow__c_CWE805_int_loop_07.c",
+      "function": "goodG2B2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE122_Heap_Based_Buffer_Overflow",
+      "file": "testcases/CWE122_Heap_Based_Buffer_Overflow/s08/CWE122_Heap_Based_Buffer_Overflow__c_CWE805_int_loop_13.c",
+      "function": "CWE122_Heap_Based_Buffer_Overflow__c_CWE805_int_loop_13_bad",
+      "label": "bad",
+      "flawLine": 38,
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE122_Heap_Based_Buffer_Overflow",
+      "file": "testcases/CWE122_Heap_Based_Buffer_Overflow/s08/CWE122_Heap_Based_Buffer_Overflow__c_CWE805_int_loop_13.c",
+      "function": "goodG2B1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE122_Heap_Based_Buffer_Overflow",
+      "file": "testcases/CWE122_Heap_Based_Buffer_Overflow/s08/CWE122_Heap_Based_Buffer_Overflow__c_CWE805_int_loop_13.c",
+      "function": "goodG2B2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE126_Buffer_Overread",
+      "file": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_alloca_loop_01.c",
+      "function": "CWE126_Buffer_Overread__char_alloca_loop_01_bad",
+      "label": "bad",
+      "flawLine": 44,
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE126_Buffer_Overread",
+      "file": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_alloca_loop_01.c",
+      "function": "goodG2B",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE126_Buffer_Overread",
+      "file": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_alloca_loop_13.c",
+      "function": "CWE126_Buffer_Overread__char_alloca_loop_13_bad",
+      "label": "bad",
+      "flawLine": 47,
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE126_Buffer_Overread",
+      "file": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_alloca_loop_13.c",
+      "function": "goodG2B1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE126_Buffer_Overread",
+      "file": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_alloca_loop_13.c",
+      "function": "goodG2B2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE126_Buffer_Overread",
+      "file": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_declare_memmove_03.c",
+      "function": "CWE126_Buffer_Overread__char_declare_memmove_03_bad",
+      "label": "bad",
+      "flawLine": 43,
+      "detected": true,
+      "byEngine": {
+        "semgrep": true,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 1
+    },
+    {
+      "family": "CWE126_Buffer_Overread",
+      "file": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_declare_memmove_03.c",
+      "function": "goodG2B1",
+      "label": "good",
+      "detected": true,
+      "byEngine": {
+        "semgrep": true,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 1
+    },
+    {
+      "family": "CWE126_Buffer_Overread",
+      "file": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_declare_memmove_03.c",
+      "function": "goodG2B2",
+      "label": "good",
+      "detected": true,
+      "byEngine": {
+        "semgrep": true,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 1
+    },
+    {
+      "family": "CWE126_Buffer_Overread",
+      "file": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_declare_memmove_04.c",
+      "function": "CWE126_Buffer_Overread__char_declare_memmove_04_bad",
+      "label": "bad",
+      "flawLine": 50,
+      "detected": true,
+      "byEngine": {
+        "semgrep": true,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 1
+    },
+    {
+      "family": "CWE126_Buffer_Overread",
+      "file": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_declare_memmove_04.c",
+      "function": "goodG2B1",
+      "label": "good",
+      "detected": true,
+      "byEngine": {
+        "semgrep": true,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 1
+    },
+    {
+      "family": "CWE126_Buffer_Overread",
+      "file": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_declare_memmove_04.c",
+      "function": "goodG2B2",
+      "label": "good",
+      "detected": true,
+      "byEngine": {
+        "semgrep": true,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 1
+    },
+    {
+      "family": "CWE126_Buffer_Overread",
+      "file": "testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_wchar_t_memcpy_10.c",
+      "function": "CWE126_Buffer_Overread__malloc_wchar_t_memcpy_10_bad",
+      "label": "bad",
+      "flawLine": 41,
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE126_Buffer_Overread",
+      "file": "testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_wchar_t_memcpy_10.c",
+      "function": "goodG2B1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE126_Buffer_Overread",
+      "file": "testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_wchar_t_memcpy_10.c",
+      "function": "goodG2B2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE126_Buffer_Overread",
+      "file": "testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_wchar_t_memcpy_12.c",
+      "function": "CWE126_Buffer_Overread__malloc_wchar_t_memcpy_12_bad",
+      "label": "bad",
+      "flawLine": 49,
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE126_Buffer_Overread",
+      "file": "testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__malloc_wchar_t_memcpy_12.c",
+      "function": "goodG2B",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE126_Buffer_Overread",
+      "file": "testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__new_char_loop_02.cpp",
+      "function": "bad",
+      "label": "bad",
+      "flawLine": 47,
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE126_Buffer_Overread",
+      "file": "testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__new_char_loop_02.cpp",
+      "function": "goodG2B1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE126_Buffer_Overread",
+      "file": "testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__new_char_loop_02.cpp",
+      "function": "goodG2B2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE126_Buffer_Overread",
+      "file": "testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__new_char_loop_07.cpp",
+      "function": "bad",
+      "label": "bad",
+      "flawLine": 52,
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE126_Buffer_Overread",
+      "file": "testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__new_char_loop_07.cpp",
+      "function": "goodG2B1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE126_Buffer_Overread",
+      "file": "testcases/CWE126_Buffer_Overread/s02/CWE126_Buffer_Overread__new_char_loop_07.cpp",
+      "function": "goodG2B2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE190_Integer_Overflow",
+      "file": "testcases/CWE190_Integer_Overflow/s01/CWE190_Integer_Overflow__char_fscanf_add_14.c",
+      "function": "CWE190_Integer_Overflow__char_fscanf_add_14_bad",
+      "label": "bad",
+      "flawLine": 35,
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE190_Integer_Overflow",
+      "file": "testcases/CWE190_Integer_Overflow/s01/CWE190_Integer_Overflow__char_fscanf_add_14.c",
+      "function": "goodB2G1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE190_Integer_Overflow",
+      "file": "testcases/CWE190_Integer_Overflow/s01/CWE190_Integer_Overflow__char_fscanf_add_14.c",
+      "function": "goodB2G2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE190_Integer_Overflow",
+      "file": "testcases/CWE190_Integer_Overflow/s01/CWE190_Integer_Overflow__char_fscanf_add_14.c",
+      "function": "goodG2B1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE190_Integer_Overflow",
+      "file": "testcases/CWE190_Integer_Overflow/s01/CWE190_Integer_Overflow__char_fscanf_add_14.c",
+      "function": "goodG2B2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE190_Integer_Overflow",
+      "file": "testcases/CWE190_Integer_Overflow/s01/CWE190_Integer_Overflow__char_fscanf_add_17.c",
+      "function": "CWE190_Integer_Overflow__char_fscanf_add_17_bad",
+      "label": "bad",
+      "flawLine": 36,
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE190_Integer_Overflow",
+      "file": "testcases/CWE190_Integer_Overflow/s01/CWE190_Integer_Overflow__char_fscanf_add_17.c",
+      "function": "goodB2G",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE190_Integer_Overflow",
+      "file": "testcases/CWE190_Integer_Overflow/s01/CWE190_Integer_Overflow__char_fscanf_add_17.c",
+      "function": "goodG2B",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE190_Integer_Overflow",
+      "file": "testcases/CWE190_Integer_Overflow/s02/CWE190_Integer_Overflow__int_connect_socket_add_02.c",
+      "function": "CWE190_Integer_Overflow__int_connect_socket_add_02_bad",
+      "label": "bad",
+      "flawLine": 112,
+      "detected": true,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": true,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 1
+    },
+    {
+      "family": "CWE190_Integer_Overflow",
+      "file": "testcases/CWE190_Integer_Overflow/s02/CWE190_Integer_Overflow__int_connect_socket_add_02.c",
+      "function": "goodB2G1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE190_Integer_Overflow",
+      "file": "testcases/CWE190_Integer_Overflow/s02/CWE190_Integer_Overflow__int_connect_socket_add_02.c",
+      "function": "goodB2G2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE190_Integer_Overflow",
+      "file": "testcases/CWE190_Integer_Overflow/s02/CWE190_Integer_Overflow__int_connect_socket_add_02.c",
+      "function": "goodG2B1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE190_Integer_Overflow",
+      "file": "testcases/CWE190_Integer_Overflow/s02/CWE190_Integer_Overflow__int_connect_socket_add_02.c",
+      "function": "goodG2B2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE190_Integer_Overflow",
+      "file": "testcases/CWE190_Integer_Overflow/s02/CWE190_Integer_Overflow__int_connect_socket_add_06.c",
+      "function": "CWE190_Integer_Overflow__int_connect_socket_add_06_bad",
+      "label": "bad",
+      "flawLine": 117,
+      "detected": true,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": true,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 1
+    },
+    {
+      "family": "CWE190_Integer_Overflow",
+      "file": "testcases/CWE190_Integer_Overflow/s02/CWE190_Integer_Overflow__int_connect_socket_add_06.c",
+      "function": "goodB2G1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE190_Integer_Overflow",
+      "file": "testcases/CWE190_Integer_Overflow/s02/CWE190_Integer_Overflow__int_connect_socket_add_06.c",
+      "function": "goodB2G2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE190_Integer_Overflow",
+      "file": "testcases/CWE190_Integer_Overflow/s02/CWE190_Integer_Overflow__int_connect_socket_add_06.c",
+      "function": "goodG2B1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE190_Integer_Overflow",
+      "file": "testcases/CWE190_Integer_Overflow/s02/CWE190_Integer_Overflow__int_connect_socket_add_06.c",
+      "function": "goodG2B2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE190_Integer_Overflow",
+      "file": "testcases/CWE190_Integer_Overflow/s04/CWE190_Integer_Overflow__int_rand_add_03.c",
+      "function": "CWE190_Integer_Overflow__int_rand_add_03_bad",
+      "label": "bad",
+      "flawLine": 36,
+      "detected": true,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": true,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 1
+    },
+    {
+      "family": "CWE190_Integer_Overflow",
+      "file": "testcases/CWE190_Integer_Overflow/s04/CWE190_Integer_Overflow__int_rand_add_03.c",
+      "function": "goodB2G1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE190_Integer_Overflow",
+      "file": "testcases/CWE190_Integer_Overflow/s04/CWE190_Integer_Overflow__int_rand_add_03.c",
+      "function": "goodB2G2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE190_Integer_Overflow",
+      "file": "testcases/CWE190_Integer_Overflow/s04/CWE190_Integer_Overflow__int_rand_add_03.c",
+      "function": "goodG2B1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE190_Integer_Overflow",
+      "file": "testcases/CWE190_Integer_Overflow/s04/CWE190_Integer_Overflow__int_rand_add_03.c",
+      "function": "goodG2B2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE190_Integer_Overflow",
+      "file": "testcases/CWE190_Integer_Overflow/s04/CWE190_Integer_Overflow__int_rand_add_10.c",
+      "function": "CWE190_Integer_Overflow__int_rand_add_10_bad",
+      "label": "bad",
+      "flawLine": 36,
+      "detected": true,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": true,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 1
+    },
+    {
+      "family": "CWE190_Integer_Overflow",
+      "file": "testcases/CWE190_Integer_Overflow/s04/CWE190_Integer_Overflow__int_rand_add_10.c",
+      "function": "goodB2G1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE190_Integer_Overflow",
+      "file": "testcases/CWE190_Integer_Overflow/s04/CWE190_Integer_Overflow__int_rand_add_10.c",
+      "function": "goodB2G2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE190_Integer_Overflow",
+      "file": "testcases/CWE190_Integer_Overflow/s04/CWE190_Integer_Overflow__int_rand_add_10.c",
+      "function": "goodG2B1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE190_Integer_Overflow",
+      "file": "testcases/CWE190_Integer_Overflow/s04/CWE190_Integer_Overflow__int_rand_add_10.c",
+      "function": "goodG2B2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE190_Integer_Overflow",
+      "file": "testcases/CWE190_Integer_Overflow/s07/CWE190_Integer_Overflow__char_fscanf_preinc_04.c",
+      "function": "CWE190_Integer_Overflow__char_fscanf_preinc_04_bad",
+      "label": "bad",
+      "flawLine": 41,
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE190_Integer_Overflow",
+      "file": "testcases/CWE190_Integer_Overflow/s07/CWE190_Integer_Overflow__char_fscanf_preinc_04.c",
+      "function": "goodB2G1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE190_Integer_Overflow",
+      "file": "testcases/CWE190_Integer_Overflow/s07/CWE190_Integer_Overflow__char_fscanf_preinc_04.c",
+      "function": "goodB2G2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE190_Integer_Overflow",
+      "file": "testcases/CWE190_Integer_Overflow/s07/CWE190_Integer_Overflow__char_fscanf_preinc_04.c",
+      "function": "goodG2B1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE190_Integer_Overflow",
+      "file": "testcases/CWE190_Integer_Overflow/s07/CWE190_Integer_Overflow__char_fscanf_preinc_04.c",
+      "function": "goodG2B2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE190_Integer_Overflow",
+      "file": "testcases/CWE190_Integer_Overflow/s07/CWE190_Integer_Overflow__char_fscanf_preinc_11.c",
+      "function": "CWE190_Integer_Overflow__char_fscanf_preinc_11_bad",
+      "label": "bad",
+      "flawLine": 35,
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE190_Integer_Overflow",
+      "file": "testcases/CWE190_Integer_Overflow/s07/CWE190_Integer_Overflow__char_fscanf_preinc_11.c",
+      "function": "goodB2G1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE190_Integer_Overflow",
+      "file": "testcases/CWE190_Integer_Overflow/s07/CWE190_Integer_Overflow__char_fscanf_preinc_11.c",
+      "function": "goodB2G2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE190_Integer_Overflow",
+      "file": "testcases/CWE190_Integer_Overflow/s07/CWE190_Integer_Overflow__char_fscanf_preinc_11.c",
+      "function": "goodG2B1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE190_Integer_Overflow",
+      "file": "testcases/CWE190_Integer_Overflow/s07/CWE190_Integer_Overflow__char_fscanf_preinc_11.c",
+      "function": "goodG2B2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE191_Integer_Underflow",
+      "file": "testcases/CWE191_Integer_Underflow/s01/CWE191_Integer_Underflow__char_fscanf_sub_06.c",
+      "function": "CWE191_Integer_Underflow__char_fscanf_sub_06_bad",
+      "label": "bad",
+      "flawLine": 40,
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE191_Integer_Underflow",
+      "file": "testcases/CWE191_Integer_Underflow/s01/CWE191_Integer_Underflow__char_fscanf_sub_06.c",
+      "function": "goodB2G1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE191_Integer_Underflow",
+      "file": "testcases/CWE191_Integer_Underflow/s01/CWE191_Integer_Underflow__char_fscanf_sub_06.c",
+      "function": "goodB2G2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE191_Integer_Underflow",
+      "file": "testcases/CWE191_Integer_Underflow/s01/CWE191_Integer_Underflow__char_fscanf_sub_06.c",
+      "function": "goodG2B1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE191_Integer_Underflow",
+      "file": "testcases/CWE191_Integer_Underflow/s01/CWE191_Integer_Underflow__char_fscanf_sub_06.c",
+      "function": "goodG2B2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE191_Integer_Underflow",
+      "file": "testcases/CWE191_Integer_Underflow/s01/CWE191_Integer_Underflow__char_fscanf_sub_09.c",
+      "function": "CWE191_Integer_Underflow__char_fscanf_sub_09_bad",
+      "label": "bad",
+      "flawLine": 35,
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE191_Integer_Underflow",
+      "file": "testcases/CWE191_Integer_Underflow/s01/CWE191_Integer_Underflow__char_fscanf_sub_09.c",
+      "function": "goodB2G1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE191_Integer_Underflow",
+      "file": "testcases/CWE191_Integer_Underflow/s01/CWE191_Integer_Underflow__char_fscanf_sub_09.c",
+      "function": "goodB2G2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE191_Integer_Underflow",
+      "file": "testcases/CWE191_Integer_Underflow/s01/CWE191_Integer_Underflow__char_fscanf_sub_09.c",
+      "function": "goodG2B1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE191_Integer_Underflow",
+      "file": "testcases/CWE191_Integer_Underflow/s01/CWE191_Integer_Underflow__char_fscanf_sub_09.c",
+      "function": "goodG2B2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE191_Integer_Underflow",
+      "file": "testcases/CWE191_Integer_Underflow/s01/CWE191_Integer_Underflow__char_rand_sub_09.c",
+      "function": "CWE191_Integer_Underflow__char_rand_sub_09_bad",
+      "label": "bad",
+      "flawLine": 35,
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE191_Integer_Underflow",
+      "file": "testcases/CWE191_Integer_Underflow/s01/CWE191_Integer_Underflow__char_rand_sub_09.c",
+      "function": "goodB2G1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE191_Integer_Underflow",
+      "file": "testcases/CWE191_Integer_Underflow/s01/CWE191_Integer_Underflow__char_rand_sub_09.c",
+      "function": "goodB2G2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE191_Integer_Underflow",
+      "file": "testcases/CWE191_Integer_Underflow/s01/CWE191_Integer_Underflow__char_rand_sub_09.c",
+      "function": "goodG2B1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE191_Integer_Underflow",
+      "file": "testcases/CWE191_Integer_Underflow/s01/CWE191_Integer_Underflow__char_rand_sub_09.c",
+      "function": "goodG2B2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE191_Integer_Underflow",
+      "file": "testcases/CWE191_Integer_Underflow/s01/CWE191_Integer_Underflow__char_rand_sub_11.c",
+      "function": "CWE191_Integer_Underflow__char_rand_sub_11_bad",
+      "label": "bad",
+      "flawLine": 35,
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE191_Integer_Underflow",
+      "file": "testcases/CWE191_Integer_Underflow/s01/CWE191_Integer_Underflow__char_rand_sub_11.c",
+      "function": "goodB2G1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE191_Integer_Underflow",
+      "file": "testcases/CWE191_Integer_Underflow/s01/CWE191_Integer_Underflow__char_rand_sub_11.c",
+      "function": "goodB2G2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE191_Integer_Underflow",
+      "file": "testcases/CWE191_Integer_Underflow/s01/CWE191_Integer_Underflow__char_rand_sub_11.c",
+      "function": "goodG2B1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE191_Integer_Underflow",
+      "file": "testcases/CWE191_Integer_Underflow/s01/CWE191_Integer_Underflow__char_rand_sub_11.c",
+      "function": "goodG2B2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE191_Integer_Underflow",
+      "file": "testcases/CWE191_Integer_Underflow/s05/CWE191_Integer_Underflow__char_min_predec_06.c",
+      "function": "CWE191_Integer_Underflow__char_min_predec_06_bad",
+      "label": "bad",
+      "flawLine": 40,
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE191_Integer_Underflow",
+      "file": "testcases/CWE191_Integer_Underflow/s05/CWE191_Integer_Underflow__char_min_predec_06.c",
+      "function": "goodB2G1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE191_Integer_Underflow",
+      "file": "testcases/CWE191_Integer_Underflow/s05/CWE191_Integer_Underflow__char_min_predec_06.c",
+      "function": "goodB2G2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE191_Integer_Underflow",
+      "file": "testcases/CWE191_Integer_Underflow/s05/CWE191_Integer_Underflow__char_min_predec_06.c",
+      "function": "goodG2B1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE191_Integer_Underflow",
+      "file": "testcases/CWE191_Integer_Underflow/s05/CWE191_Integer_Underflow__char_min_predec_06.c",
+      "function": "goodG2B2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE191_Integer_Underflow",
+      "file": "testcases/CWE191_Integer_Underflow/s05/CWE191_Integer_Underflow__char_min_predec_18.c",
+      "function": "CWE191_Integer_Underflow__char_min_predec_18_bad",
+      "label": "bad",
+      "flawLine": 34,
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE191_Integer_Underflow",
+      "file": "testcases/CWE191_Integer_Underflow/s05/CWE191_Integer_Underflow__char_min_predec_18.c",
+      "function": "goodB2G",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE191_Integer_Underflow",
+      "file": "testcases/CWE191_Integer_Underflow/s05/CWE191_Integer_Underflow__char_min_predec_18.c",
+      "function": "goodG2B",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE191_Integer_Underflow",
+      "file": "testcases/CWE191_Integer_Underflow/s05/CWE191_Integer_Underflow__int_connect_socket_predec_15.c",
+      "function": "CWE191_Integer_Underflow__int_connect_socket_predec_15_bad",
+      "label": "bad",
+      "flawLine": 119,
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE191_Integer_Underflow",
+      "file": "testcases/CWE191_Integer_Underflow/s05/CWE191_Integer_Underflow__int_connect_socket_predec_15.c",
+      "function": "goodB2G1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE191_Integer_Underflow",
+      "file": "testcases/CWE191_Integer_Underflow/s05/CWE191_Integer_Underflow__int_connect_socket_predec_15.c",
+      "function": "goodB2G2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE191_Integer_Underflow",
+      "file": "testcases/CWE191_Integer_Underflow/s05/CWE191_Integer_Underflow__int_connect_socket_predec_15.c",
+      "function": "goodG2B1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE191_Integer_Underflow",
+      "file": "testcases/CWE191_Integer_Underflow/s05/CWE191_Integer_Underflow__int_connect_socket_predec_15.c",
+      "function": "goodG2B2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE191_Integer_Underflow",
+      "file": "testcases/CWE191_Integer_Underflow/s05/CWE191_Integer_Underflow__int_connect_socket_predec_18.c",
+      "function": "CWE191_Integer_Underflow__int_connect_socket_predec_18_bad",
+      "label": "bad",
+      "flawLine": 111,
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE191_Integer_Underflow",
+      "file": "testcases/CWE191_Integer_Underflow/s05/CWE191_Integer_Underflow__int_connect_socket_predec_18.c",
+      "function": "goodB2G",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE191_Integer_Underflow",
+      "file": "testcases/CWE191_Integer_Underflow/s05/CWE191_Integer_Underflow__int_connect_socket_predec_18.c",
+      "function": "goodG2B",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__new_delete_array_class_06.cpp",
+      "function": "bad",
+      "label": "bad",
+      "flawLine": 41,
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__new_delete_array_class_06.cpp",
+      "function": "goodB2G1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__new_delete_array_class_06.cpp",
+      "function": "goodB2G2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__new_delete_array_class_06.cpp",
+      "function": "goodG2B1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__new_delete_array_class_06.cpp",
+      "function": "goodG2B2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__new_delete_array_class_17.cpp",
+      "function": "bad",
+      "label": "bad",
+      "flawLine": 36,
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__new_delete_array_class_17.cpp",
+      "function": "goodB2G",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__new_delete_array_class_17.cpp",
+      "function": "goodG2B",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_char_02.cpp",
+      "function": "bad",
+      "label": "bad",
+      "flawLine": 36,
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_char_02.cpp",
+      "function": "goodB2G1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_char_02.cpp",
+      "function": "goodB2G2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_char_02.cpp",
+      "function": "goodG2B1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_char_02.cpp",
+      "function": "goodG2B2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_char_11.cpp",
+      "function": "bad",
+      "label": "bad",
+      "flawLine": 35,
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_char_11.cpp",
+      "function": "goodB2G1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_char_11.cpp",
+      "function": "goodB2G2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_char_11.cpp",
+      "function": "goodG2B1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_char_11.cpp",
+      "function": "goodG2B2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_int64_t_08.cpp",
+      "function": "bad",
+      "label": "bad",
+      "flawLine": 49,
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_int64_t_08.cpp",
+      "function": "goodB2G1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_int64_t_08.cpp",
+      "function": "goodB2G2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_int64_t_08.cpp",
+      "function": "goodG2B1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_int64_t_08.cpp",
+      "function": "goodG2B2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_int64_t_16.cpp",
+      "function": "bad",
+      "label": "bad",
+      "flawLine": 41,
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_int64_t_16.cpp",
+      "function": "goodB2G",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_int64_t_16.cpp",
+      "function": "goodG2B",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_long_02.cpp",
+      "function": "bad",
+      "label": "bad",
+      "flawLine": 36,
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_long_02.cpp",
+      "function": "goodB2G1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_long_02.cpp",
+      "function": "goodB2G2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_long_02.cpp",
+      "function": "goodG2B1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_long_02.cpp",
+      "function": "goodG2B2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_long_05.cpp",
+      "function": "bad",
+      "label": "bad",
+      "flawLine": 42,
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_long_05.cpp",
+      "function": "goodB2G1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_long_05.cpp",
+      "function": "goodB2G2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_long_05.cpp",
+      "function": "goodG2B1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE415_Double_Free",
+      "file": "testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_long_05.cpp",
+      "function": "goodG2B2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE416_Use_After_Free",
+      "file": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__malloc_free_int_12.c",
+      "function": "CWE416_Use_After_Free__malloc_free_int_12_bad",
+      "label": "bad",
+      "flawLine": 59,
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE416_Use_After_Free",
+      "file": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__malloc_free_int_12.c",
+      "function": "goodB2G",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE416_Use_After_Free",
+      "file": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__malloc_free_int_12.c",
+      "function": "goodG2B",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE416_Use_After_Free",
+      "file": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__malloc_free_int_18.c",
+      "function": "CWE416_Use_After_Free__malloc_free_int_18_bad",
+      "label": "bad",
+      "flawLine": 45,
+      "detected": true,
+      "byEngine": {
+        "semgrep": true,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 1
+    },
+    {
+      "family": "CWE416_Use_After_Free",
+      "file": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__malloc_free_int_18.c",
+      "function": "goodB2G",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE416_Use_After_Free",
+      "file": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__malloc_free_int_18.c",
+      "function": "goodG2B",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE416_Use_After_Free",
+      "file": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_array_long_01.cpp",
+      "function": "bad",
+      "label": "bad",
+      "flawLine": 43,
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE416_Use_After_Free",
+      "file": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_array_long_01.cpp",
+      "function": "goodG2B",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE416_Use_After_Free",
+      "file": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_array_long_01.cpp",
+      "function": "goodB2G",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE416_Use_After_Free",
+      "file": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_array_long_03.cpp",
+      "function": "bad",
+      "label": "bad",
+      "flawLine": 48,
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE416_Use_After_Free",
+      "file": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_array_long_03.cpp",
+      "function": "goodB2G1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE416_Use_After_Free",
+      "file": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_array_long_03.cpp",
+      "function": "goodB2G2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE416_Use_After_Free",
+      "file": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_array_long_03.cpp",
+      "function": "goodG2B1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE416_Use_After_Free",
+      "file": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_array_long_03.cpp",
+      "function": "goodG2B2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE416_Use_After_Free",
+      "file": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_char_01.cpp",
+      "function": "bad",
+      "label": "bad",
+      "flawLine": 37,
+      "detected": true,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": true,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 1
+    },
+    {
+      "family": "CWE416_Use_After_Free",
+      "file": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_char_01.cpp",
+      "function": "goodG2B",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE416_Use_After_Free",
+      "file": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_char_01.cpp",
+      "function": "goodB2G",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE416_Use_After_Free",
+      "file": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_char_12.cpp",
+      "function": "bad",
+      "label": "bad",
+      "flawLine": 47,
+      "detected": true,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": true,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 1
+    },
+    {
+      "family": "CWE416_Use_After_Free",
+      "file": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_char_12.cpp",
+      "function": "goodB2G",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE416_Use_After_Free",
+      "file": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_char_12.cpp",
+      "function": "goodG2B",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE416_Use_After_Free",
+      "file": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_long_01.cpp",
+      "function": "bad",
+      "label": "bad",
+      "flawLine": 37,
+      "detected": true,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": true,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 1
+    },
+    {
+      "family": "CWE416_Use_After_Free",
+      "file": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_long_01.cpp",
+      "function": "goodG2B",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE416_Use_After_Free",
+      "file": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_long_01.cpp",
+      "function": "goodB2G",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE416_Use_After_Free",
+      "file": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_long_02.cpp",
+      "function": "bad",
+      "label": "bad",
+      "flawLine": 42,
+      "detected": true,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": true,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 1
+    },
+    {
+      "family": "CWE416_Use_After_Free",
+      "file": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_long_02.cpp",
+      "function": "goodB2G1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE416_Use_After_Free",
+      "file": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_long_02.cpp",
+      "function": "goodB2G2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE416_Use_After_Free",
+      "file": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_long_02.cpp",
+      "function": "goodG2B1",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    },
+    {
+      "family": "CWE416_Use_After_Free",
+      "file": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_long_02.cpp",
+      "function": "goodG2B2",
+      "label": "good",
+      "detected": false,
+      "byEngine": {
+        "semgrep": false,
+        "cppcheck": false,
+        "interval": false,
+        "lifetime": false,
+        "bufferSummary": false
+      },
+      "findingCount": 0
+    }
+  ],
+  "evidenceRows": [
+    {
+      "family": "CWE121_Stack_Based_Buffer_Overflow",
+      "file": "testcases/CWE121_Stack_Based_Buffer_Overflow/s06/CWE121_Stack_Based_Buffer_Overflow__CWE806_char_alloca_loop_10.c",
+      "function": "CWE121_Stack_Based_Buffer_Overflow__CWE806_char_alloca_loop_10_bad",
+      "label": "bad",
+      "flawLine": 41,
+      "engine": "semgrep",
+      "ruleId": "rules.cwe-787-direct-indexed-write",
+      "cwe": "CWE-787",
+      "line": 41,
+      "priorityTier": "likely",
+      "evidenceOutcome": "unresolved",
+      "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+      "evidenceSha256": "7772096f68c46315bec88b79a116790c4b33d030f9e326b9152dbd6652682418"
+    },
+    {
+      "family": "CWE121_Stack_Based_Buffer_Overflow",
+      "file": "testcases/CWE121_Stack_Based_Buffer_Overflow/s06/CWE121_Stack_Based_Buffer_Overflow__CWE806_char_alloca_loop_10.c",
+      "function": "goodG2B1",
+      "label": "good",
+      "engine": "semgrep",
+      "ruleId": "rules.cwe-787-memset-overflow",
+      "cwe": "CWE-787",
+      "line": 66,
+      "priorityTier": "uncertain",
+      "evidenceOutcome": "unresolved",
+      "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+      "evidenceSha256": "8ae8501fbc3b5b8a4a4357b44378e01d1f49c57ed5b7919696689dada36232d5"
+    },
+    {
+      "family": "CWE121_Stack_Based_Buffer_Overflow",
+      "file": "testcases/CWE121_Stack_Based_Buffer_Overflow/s06/CWE121_Stack_Based_Buffer_Overflow__CWE806_char_alloca_loop_10.c",
+      "function": "goodG2B1",
+      "label": "good",
+      "engine": "semgrep",
+      "ruleId": "rules.cwe-787-direct-indexed-write",
+      "cwe": "CWE-787",
+      "line": 76,
+      "priorityTier": "likely",
+      "evidenceOutcome": "unresolved",
+      "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+      "evidenceSha256": "1a8228285fc2a98508d6b88bbaf92e48933496f81a5dcfe47e3745f61bb8fbf1"
+    },
+    {
+      "family": "CWE121_Stack_Based_Buffer_Overflow",
+      "file": "testcases/CWE121_Stack_Based_Buffer_Overflow/s06/CWE121_Stack_Based_Buffer_Overflow__CWE806_char_alloca_loop_10.c",
+      "function": "goodG2B2",
+      "label": "good",
+      "engine": "semgrep",
+      "ruleId": "rules.cwe-787-memset-overflow",
+      "cwe": "CWE-787",
+      "line": 92,
+      "priorityTier": "uncertain",
+      "evidenceOutcome": "unresolved",
+      "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+      "evidenceSha256": "36ca1bbfd418b97fefab752eb6776643ede25417622dac9315e474860012f10d"
+    },
+    {
+      "family": "CWE121_Stack_Based_Buffer_Overflow",
+      "file": "testcases/CWE121_Stack_Based_Buffer_Overflow/s06/CWE121_Stack_Based_Buffer_Overflow__CWE806_char_alloca_loop_10.c",
+      "function": "goodG2B2",
+      "label": "good",
+      "engine": "semgrep",
+      "ruleId": "rules.cwe-787-direct-indexed-write",
+      "cwe": "CWE-787",
+      "line": 102,
+      "priorityTier": "likely",
+      "evidenceOutcome": "unresolved",
+      "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+      "evidenceSha256": "4dfae9871612f7e00df1211d83ae556ee9f04f738f1b1d45fc54cf482c9458f0"
+    },
+    {
+      "family": "CWE121_Stack_Based_Buffer_Overflow",
+      "file": "testcases/CWE121_Stack_Based_Buffer_Overflow/s06/CWE121_Stack_Based_Buffer_Overflow__CWE806_char_alloca_loop_17.c",
+      "function": "CWE121_Stack_Based_Buffer_Overflow__CWE806_char_alloca_loop_17_bad",
+      "label": "bad",
+      "flawLine": 42,
+      "engine": "semgrep",
+      "ruleId": "rules.cwe-787-direct-indexed-write",
+      "cwe": "CWE-787",
+      "line": 42,
+      "priorityTier": "likely",
+      "evidenceOutcome": "unresolved",
+      "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+      "evidenceSha256": "db4cf3484980d118c8606a96c8da78eb4739bf7ef81bf31dcda1e2d3ad2bcbe3"
+    },
+    {
+      "family": "CWE121_Stack_Based_Buffer_Overflow",
+      "file": "testcases/CWE121_Stack_Based_Buffer_Overflow/s06/CWE121_Stack_Based_Buffer_Overflow__CWE806_char_alloca_loop_17.c",
+      "function": "goodG2B",
+      "label": "good",
+      "engine": "semgrep",
+      "ruleId": "rules.cwe-787-memset-overflow",
+      "cwe": "CWE-787",
+      "line": 63,
+      "priorityTier": "uncertain",
+      "evidenceOutcome": "unresolved",
+      "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+      "evidenceSha256": "c0f0d06c59140e3690ab926b82f283e63b53d8c7118be0ccced3fe769092a3ba"
+    },
+    {
+      "family": "CWE121_Stack_Based_Buffer_Overflow",
+      "file": "testcases/CWE121_Stack_Based_Buffer_Overflow/s06/CWE121_Stack_Based_Buffer_Overflow__CWE806_char_alloca_loop_17.c",
+      "function": "goodG2B",
+      "label": "good",
+      "engine": "semgrep",
+      "ruleId": "rules.cwe-787-direct-indexed-write",
+      "cwe": "CWE-787",
+      "line": 73,
+      "priorityTier": "likely",
+      "evidenceOutcome": "unresolved",
+      "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+      "evidenceSha256": "864b8d89a05f6e917ebfed92e7c9f2acffe9d1fafdc0e685ee7e1ed97ec8f3d3"
+    },
+    {
+      "family": "CWE121_Stack_Based_Buffer_Overflow",
+      "file": "testcases/CWE121_Stack_Based_Buffer_Overflow/s08/CWE121_Stack_Based_Buffer_Overflow__dest_char_alloca_cat_05.c",
+      "function": "goodG2B1",
+      "label": "good",
+      "engine": "semgrep",
+      "ruleId": "rules.cwe-787-memset-overflow",
+      "cwe": "CWE-787",
+      "line": 75,
+      "priorityTier": "likely_false_positive",
+      "evidenceOutcome": "bounded-safety-evidenced",
+      "evidenceSummary": "the complete length interval fits the destination writable extent",
+      "evidenceSha256": "98054850ff9e430df9e41f5c32f36c74a03a42f2d239bdf5f16e6a1a149fd8ba"
+    },
+    {
+      "family": "CWE121_Stack_Based_Buffer_Overflow",
+      "file": "testcases/CWE121_Stack_Based_Buffer_Overflow/s08/CWE121_Stack_Based_Buffer_Overflow__dest_char_alloca_cat_05.c",
+      "function": "goodG2B2",
+      "label": "good",
+      "engine": "semgrep",
+      "ruleId": "rules.cwe-787-memset-overflow",
+      "cwe": "CWE-787",
+      "line": 97,
+      "priorityTier": "likely_false_positive",
+      "evidenceOutcome": "bounded-safety-evidenced",
+      "evidenceSummary": "the complete length interval fits the destination writable extent",
+      "evidenceSha256": "1c02ddb9e0f30293a8995684a96c8bb82464726c46e618c8bec1744fe08e3d1a"
+    },
+    {
+      "family": "CWE121_Stack_Based_Buffer_Overflow",
+      "file": "testcases/CWE121_Stack_Based_Buffer_Overflow/s08/CWE121_Stack_Based_Buffer_Overflow__dest_char_alloca_cat_10.c",
+      "function": "goodG2B1",
+      "label": "good",
+      "engine": "semgrep",
+      "ruleId": "rules.cwe-787-memset-overflow",
+      "cwe": "CWE-787",
+      "line": 68,
+      "priorityTier": "likely_false_positive",
+      "evidenceOutcome": "bounded-safety-evidenced",
+      "evidenceSummary": "the complete length interval fits the destination writable extent",
+      "evidenceSha256": "7de1685aab2c503a84022495eb4515751f70625fa6bb5a44dc8c4e8211edd2ca"
+    },
+    {
+      "family": "CWE121_Stack_Based_Buffer_Overflow",
+      "file": "testcases/CWE121_Stack_Based_Buffer_Overflow/s08/CWE121_Stack_Based_Buffer_Overflow__dest_char_alloca_cat_10.c",
+      "function": "goodG2B2",
+      "label": "good",
+      "engine": "semgrep",
+      "ruleId": "rules.cwe-787-memset-overflow",
+      "cwe": "CWE-787",
+      "line": 90,
+      "priorityTier": "likely_false_positive",
+      "evidenceOutcome": "bounded-safety-evidenced",
+      "evidenceSummary": "the complete length interval fits the destination writable extent",
+      "evidenceSha256": "ec9979cf12d5c1ea26656de82a51dd0ca70ee7965cd50b8b587d7889bed0b412"
+    },
+    {
+      "family": "CWE122_Heap_Based_Buffer_Overflow",
+      "file": "testcases/CWE122_Heap_Based_Buffer_Overflow/s04/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE806_char_ncpy_07.cpp",
+      "function": "goodG2B1",
+      "label": "good",
+      "engine": "semgrep",
+      "ruleId": "rules.cwe-787-memset-overflow",
+      "cwe": "CWE-787",
+      "line": 68,
+      "priorityTier": "likely_false_positive",
+      "evidenceOutcome": "bounded-safety-evidenced",
+      "evidenceSummary": "constant memset length fits within the proven destination byte capacity",
+      "evidenceSha256": "0806e7c30dd25760bf93a080d546a5f06ff3806e65c7a0ea6491e988bac915d2"
+    },
+    {
+      "family": "CWE122_Heap_Based_Buffer_Overflow",
+      "file": "testcases/CWE122_Heap_Based_Buffer_Overflow/s04/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE806_char_ncpy_07.cpp",
+      "function": "goodG2B2",
+      "label": "good",
+      "engine": "semgrep",
+      "ruleId": "rules.cwe-787-memset-overflow",
+      "cwe": "CWE-787",
+      "line": 89,
+      "priorityTier": "likely_false_positive",
+      "evidenceOutcome": "bounded-safety-evidenced",
+      "evidenceSummary": "constant memset length fits within the proven destination byte capacity",
+      "evidenceSha256": "4d25f01ddb3bd687ee40ce83ecbc8e19f4524f0ea74be930426836808fd75e90"
+    },
+    {
+      "family": "CWE122_Heap_Based_Buffer_Overflow",
+      "file": "testcases/CWE122_Heap_Based_Buffer_Overflow/s04/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE806_char_ncpy_22b.cpp",
+      "function": "goodG2B1Source",
+      "label": "good",
+      "engine": "semgrep",
+      "ruleId": "rules.cwe-787-memset-overflow",
+      "cwe": "CWE-787",
+      "line": 61,
+      "priorityTier": "uncertain",
+      "evidenceOutcome": "unresolved",
+      "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+      "evidenceSha256": "465fce829b3ba3b707b83fc5af234155484addee0eba63aae8307852b4e00859"
+    },
+    {
+      "family": "CWE122_Heap_Based_Buffer_Overflow",
+      "file": "testcases/CWE122_Heap_Based_Buffer_Overflow/s04/CWE122_Heap_Based_Buffer_Overflow__cpp_CWE806_char_ncpy_22b.cpp",
+      "function": "goodG2B2Source",
+      "label": "good",
+      "engine": "semgrep",
+      "ruleId": "rules.cwe-787-memset-overflow",
+      "cwe": "CWE-787",
+      "line": 73,
+      "priorityTier": "uncertain",
+      "evidenceOutcome": "unresolved",
+      "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+      "evidenceSha256": "2df1ed121f07064426abaca6bcc69b731be1f236d28de2591383853a2168fb9d"
+    },
+    {
+      "family": "CWE126_Buffer_Overread",
+      "file": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_declare_memmove_03.c",
+      "function": "CWE126_Buffer_Overread__char_declare_memmove_03_bad",
+      "label": "bad",
+      "flawLine": 43,
+      "engine": "semgrep",
+      "ruleId": "rules.cwe-125-memmove-unbounded",
+      "cwe": "CWE-125",
+      "line": 43,
+      "priorityTier": "likely",
+      "evidenceOutcome": "unresolved",
+      "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+      "evidenceSha256": "2b319ef7347706e200892c73b65bd5e1e5e6e684fe63ff9f1e133c769af46e3a"
+    },
+    {
+      "family": "CWE126_Buffer_Overread",
+      "file": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_declare_memmove_03.c",
+      "function": "goodG2B1",
+      "label": "good",
+      "engine": "semgrep",
+      "ruleId": "rules.cwe-125-memmove-unbounded",
+      "cwe": "CWE-125",
+      "line": 79,
+      "priorityTier": "likely",
+      "evidenceOutcome": "unresolved",
+      "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+      "evidenceSha256": "d9423075015ec2d8c99a450726a5bfb9417fa48e933e732a1d7aa06fba3fbc2c"
+    },
+    {
+      "family": "CWE126_Buffer_Overread",
+      "file": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_declare_memmove_03.c",
+      "function": "goodG2B2",
+      "label": "good",
+      "engine": "semgrep",
+      "ruleId": "rules.cwe-125-memmove-unbounded",
+      "cwe": "CWE-125",
+      "line": 106,
+      "priorityTier": "likely",
+      "evidenceOutcome": "unresolved",
+      "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+      "evidenceSha256": "afc4a76c398c30032f4e69bc21d291a72f2281064494db59be2686aa62f4f91f"
+    },
+    {
+      "family": "CWE126_Buffer_Overread",
+      "file": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_declare_memmove_04.c",
+      "function": "CWE126_Buffer_Overread__char_declare_memmove_04_bad",
+      "label": "bad",
+      "flawLine": 50,
+      "engine": "semgrep",
+      "ruleId": "rules.cwe-125-memmove-unbounded",
+      "cwe": "CWE-125",
+      "line": 50,
+      "priorityTier": "likely",
+      "evidenceOutcome": "unresolved",
+      "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+      "evidenceSha256": "f6df75c211e0b9b02ec62d423d64662194ed27937db85bf3c7163aecb7a83e77"
+    },
+    {
+      "family": "CWE126_Buffer_Overread",
+      "file": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_declare_memmove_04.c",
+      "function": "goodG2B1",
+      "label": "good",
+      "engine": "semgrep",
+      "ruleId": "rules.cwe-125-memmove-unbounded",
+      "cwe": "CWE-125",
+      "line": 86,
+      "priorityTier": "likely",
+      "evidenceOutcome": "unresolved",
+      "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+      "evidenceSha256": "d2ad00e6c8fc5d21f28016eb490512a57a6ee9f0495c5d300fffcfb9516e2e59"
+    },
+    {
+      "family": "CWE126_Buffer_Overread",
+      "file": "testcases/CWE126_Buffer_Overread/s01/CWE126_Buffer_Overread__char_declare_memmove_04.c",
+      "function": "goodG2B2",
+      "label": "good",
+      "engine": "semgrep",
+      "ruleId": "rules.cwe-125-memmove-unbounded",
+      "cwe": "CWE-125",
+      "line": 113,
+      "priorityTier": "likely",
+      "evidenceOutcome": "unresolved",
+      "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+      "evidenceSha256": "ff0c45bfeb173f4a116f255fdaa218f2baf71fc1fc6faf963777cb568635217a"
+    },
+    {
+      "family": "CWE190_Integer_Overflow",
+      "file": "testcases/CWE190_Integer_Overflow/s02/CWE190_Integer_Overflow__int_connect_socket_add_02.c",
+      "function": "CWE190_Integer_Overflow__int_connect_socket_add_02_bad",
+      "label": "bad",
+      "flawLine": 112,
+      "engine": "vulsdetector-interval",
+      "ruleId": "vulsdetector-interval-overflow",
+      "cwe": "CWE-190",
+      "line": 112,
+      "priorityTier": "uncertain",
+      "evidenceOutcome": "violation-supported",
+      "evidenceSummary": "Range proof: data + 1 can exceed the destination type maximum.",
+      "evidenceSha256": "389724c91747f80f6e3b6633be51bf19ed150d1613b90479aac085b045abe0d7"
+    },
+    {
+      "family": "CWE190_Integer_Overflow",
+      "file": "testcases/CWE190_Integer_Overflow/s02/CWE190_Integer_Overflow__int_connect_socket_add_06.c",
+      "function": "CWE190_Integer_Overflow__int_connect_socket_add_06_bad",
+      "label": "bad",
+      "flawLine": 117,
+      "engine": "vulsdetector-interval",
+      "ruleId": "vulsdetector-interval-overflow",
+      "cwe": "CWE-190",
+      "line": 117,
+      "priorityTier": "uncertain",
+      "evidenceOutcome": "violation-supported",
+      "evidenceSummary": "Range proof: data + 1 can exceed the destination type maximum.",
+      "evidenceSha256": "b86763aa45a10072614cd140ca0e9a1ff255b3e538e87fd37b4fc87c1ffb44be"
+    },
+    {
+      "family": "CWE190_Integer_Overflow",
+      "file": "testcases/CWE190_Integer_Overflow/s04/CWE190_Integer_Overflow__int_rand_add_03.c",
+      "function": "CWE190_Integer_Overflow__int_rand_add_03_bad",
+      "label": "bad",
+      "flawLine": 36,
+      "engine": "vulsdetector-interval",
+      "ruleId": "vulsdetector-interval-overflow",
+      "cwe": "CWE-190",
+      "line": 36,
+      "priorityTier": "uncertain",
+      "evidenceOutcome": "violation-supported",
+      "evidenceSummary": "Range proof: data + 1 can exceed the destination type maximum.",
+      "evidenceSha256": "8acecbf88e1afc4eecafb7feffe19e73d2305bb8ebb8dc7889aa48527af89374"
+    },
+    {
+      "family": "CWE190_Integer_Overflow",
+      "file": "testcases/CWE190_Integer_Overflow/s04/CWE190_Integer_Overflow__int_rand_add_10.c",
+      "function": "CWE190_Integer_Overflow__int_rand_add_10_bad",
+      "label": "bad",
+      "flawLine": 36,
+      "engine": "vulsdetector-interval",
+      "ruleId": "vulsdetector-interval-overflow",
+      "cwe": "CWE-190",
+      "line": 36,
+      "priorityTier": "uncertain",
+      "evidenceOutcome": "violation-supported",
+      "evidenceSummary": "Range proof: data + 1 can exceed the destination type maximum.",
+      "evidenceSha256": "4e7c5ea11b3d442738c2ca1072c7bb64e0c1510fa3c85bf11e788d0d5c524a5a"
+    },
+    {
+      "family": "CWE416_Use_After_Free",
+      "file": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__malloc_free_int_18.c",
+      "function": "CWE416_Use_After_Free__malloc_free_int_18_bad",
+      "label": "bad",
+      "flawLine": 45,
+      "engine": "semgrep",
+      "ruleId": "rules.cpp-indexed-use-after-free",
+      "cwe": "CWE-416",
+      "line": 45,
+      "priorityTier": "likely",
+      "evidenceOutcome": "unresolved",
+      "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+      "evidenceSha256": "6083053493df34eb5209648d7013053c7a9c1e97d795656c49ede9bde5d44ab5"
+    },
+    {
+      "family": "CWE416_Use_After_Free",
+      "file": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_char_01.cpp",
+      "function": "bad",
+      "label": "bad",
+      "flawLine": 37,
+      "engine": "cppcheck",
+      "ruleId": "deallocuse",
+      "cwe": "CWE-416",
+      "line": 37,
+      "priorityTier": "likely",
+      "evidenceOutcome": "unresolved",
+      "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+      "evidenceSha256": "137d2ba98d4d2e2abd4eed99978a0b485dfb9a8fcde154b731686e8c1a62df90"
+    },
+    {
+      "family": "CWE416_Use_After_Free",
+      "file": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_char_12.cpp",
+      "function": "bad",
+      "label": "bad",
+      "flawLine": 47,
+      "engine": "cppcheck",
+      "ruleId": "deallocuse",
+      "cwe": "CWE-416",
+      "line": 47,
+      "priorityTier": "uncertain",
+      "evidenceOutcome": "unresolved",
+      "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+      "evidenceSha256": "493c9b21881038d20289e9a4057955f670a7fdd50fe7793aaf0f2f8e369b7a06"
+    },
+    {
+      "family": "CWE416_Use_After_Free",
+      "file": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_long_01.cpp",
+      "function": "bad",
+      "label": "bad",
+      "flawLine": 37,
+      "engine": "cppcheck",
+      "ruleId": "deallocuse",
+      "cwe": "CWE-416",
+      "line": 37,
+      "priorityTier": "likely",
+      "evidenceOutcome": "unresolved",
+      "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+      "evidenceSha256": "6c238c3ba21f343677820ca6c1ddbb22fa24b9be76cd1f8a669cb2e40e7723fd"
+    },
+    {
+      "family": "CWE416_Use_After_Free",
+      "file": "testcases/CWE416_Use_After_Free/CWE416_Use_After_Free__new_delete_long_02.cpp",
+      "function": "bad",
+      "label": "bad",
+      "flawLine": 42,
+      "engine": "cppcheck",
+      "ruleId": "deallocuse",
+      "cwe": "CWE-416",
+      "line": 42,
+      "priorityTier": "likely",
+      "evidenceOutcome": "unresolved",
+      "evidenceSummary": "Available evidence does not resolve the vulnerability property.",
+      "evidenceSha256": "644f893a5cbb1d68a1282eb22eeaac2f64b7eb9dca5900205c54ade410d84a14"
+    }
+  ],
+  "scannerErrorDetails": {
+    "semgrep": [],
+    "cppcheck": []
+  }
+}

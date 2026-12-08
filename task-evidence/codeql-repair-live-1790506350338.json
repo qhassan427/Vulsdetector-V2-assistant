@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "message": "Fresh CMake builds and CodeQL analyses reproduced then removed the originating alert; no unmatched findings were introduced across the selected query suite.",
+  "proof": {
+    "workspaceRoot": "D:\\FYP\\vulsdetector-supervisor-demo",
+    "projectSha256": "fd39acac036fac75439fcefe28c305cac96bab66d054b3d8fb9cb97df4590a36",
+    "sourceSha256": "01fb834e20c6cb7af2df613aa7a9d273f1af6a35b0dbaca0ffc31b36ef8c0021",
+    "patchedSourceSha256": "e929e761016e89d1e6967b603f39fc8df03f477d27b781f27ae37842b5d2e3eb",
+    "queryRoots": [
+      "D:\\FYP\\codeql\\qlpacks\\codeql\\cpp-queries\\1.6.4",
+      "D:\\FYP\\codeql\\qlpacks\\codeql\\cpp-queries\\1.6.4\\.codeql\\libraries\\codeql\\controlflow\\2.0.35",
+      "D:\\FYP\\codeql\\qlpacks\\codeql\\cpp-queries\\1.6.4\\.codeql\\libraries\\codeql\\cpp-all\\10.2.0",
+      "D:\\FYP\\codeql\\qlpacks\\codeql\\cpp-queries\\1.6.4\\.codeql\\libraries\\codeql\\dataflow\\2.1.7",
+      "D:\\FYP\\codeql\\qlpacks\\codeql\\cpp-queries\\1.6.4\\.codeql\\libraries\\codeql\\mad\\1.0.51",
+      "D:\\FYP\\codeql\\qlpacks\\codeql\\cpp-queries\\1.6.4\\.codeql\\libraries\\codeql\\quantum\\0.0.29",
+      "D:\\FYP\\codeql\\qlpacks\\codeql\\cpp-queries\\1.6.4\\.codeql\\libraries\\codeql\\rangeanalysis\\1.0.51",
+      "D:\\FYP\\codeql\\qlpacks\\codeql\\cpp-queries\\1.6.4\\.codeql\\libraries\\codeql\\ssa\\2.0.27",
+      "D:\\FYP\\codeql\\qlpacks\\codeql\\cpp-queries\\1.6.4\\.codeql\\libraries\\codeql\\suite-helpers\\1.0.51",
+      "D:\\FYP\\codeql\\qlpacks\\codeql\\cpp-queries\\1.6.4\\.codeql\\libraries\\codeql\\tutorial\\1.0.51",
+      "D:\\FYP\\codeql\\qlpacks\\codeql\\cpp-queries\\1.6.4\\.codeql\\libraries\\codeql\\typeflow\\1.0.51",
+      "D:\\FYP\\codeql\\qlpacks\\codeql\\cpp-queries\\1.6.4\\.codeql\\libraries\\codeql\\typetracking\\2.0.35",
+      "D:\\FYP\\codeql\\qlpacks\\codeql\\cpp-queries\\1.6.4\\.codeql\\libraries\\codeql\\util\\2.0.38",
+      "D:\\FYP\\codeql\\qlpacks\\codeql\\cpp-queries\\1.6.4\\.codeql\\libraries\\codeql\\xml\\1.0.51"
+    ],
+    "queriesSha256": "8a7cc50fc41eccef1be4bf1b124b4d0593301978fad298a74e5d65a0b22c562c",
+    "queries": [
+      "D:\\FYP\\codeql\\qlpacks\\codeql\\cpp-queries\\1.6.4\\Critical\\UseAfterFree.ql",
+      "D:\\FYP\\codeql\\qlpacks\\codeql\\cpp-queries\\1.6.4\\Critical\\DoubleFree.ql"
+    ],
+    "codeqlVersion": "2.25.6",
+    "baselineSarifSha256": "0ea17549e1c7c23b128cd114e9be035f78819f5e39551b41cb718ff27b5d19de",
+    "patchedSarifSha256": "f5fa1915268b97031fc948457ab1ad96f5eca01f9f03a8512fc0a6c1458987a9"
+  },
+  "durationMs": 82632
+}

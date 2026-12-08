@@ -1,0 +1,10 @@
+--- Production-Path Tests: deepAnalyzeFindingOnDemand ---
+  ok   Ineligible finding returns not-requested without throwing
+  ok   Source modification during discovery rejects before CodeQL runs
+  ok   Unchanged successful run commits cleanly and updates active finding
+  ok   Same-generation dependency modification during analysis strictly rejects commit
+  ok   Scan generation change during analysis rejects commit without mutation
+  ok   Active finding removal during analysis rejects commit without mutation
+  ok   Database failure routes mutation through resolver without mutating stale reference
+
+Results: 7 passed, 0 failed.

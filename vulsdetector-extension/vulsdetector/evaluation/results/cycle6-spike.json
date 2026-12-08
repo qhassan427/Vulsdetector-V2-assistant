@@ -1,0 +1,1119 @@
+{
+  "A_pillar3": {
+    "total": 167,
+    "noFunction": 4,
+    "notStatic": 69,
+    "addressTaken": 15,
+    "noCallSites": 0,
+    "tooManyCallers": 1,
+    "survivors": [
+      {
+        "repo": "toybox",
+        "file": "lib/deflate.c",
+        "line": 115,
+        "fn": "bitbuf_flush",
+        "callers": 3,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "lib/deflate.c",
+        "line": 146,
+        "fn": "inflate_out",
+        "callers": 2,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "lib/deflate.c",
+        "line": 146,
+        "fn": "inflate_out",
+        "callers": 2,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/lsb/gzip.c",
+        "line": 78,
+        "fn": "do_deflate",
+        "callers": 1,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/lsb/mount.c",
+        "line": 173,
+        "fn": "mount_filesystem",
+        "callers": 2,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/lsb/mount.c",
+        "line": 179,
+        "fn": "mount_filesystem",
+        "callers": 2,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/net/netstat.c",
+        "line": 125,
+        "fn": "addr2str",
+        "callers": 2,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/net/netstat.c",
+        "line": 126,
+        "fn": "addr2str",
+        "callers": 2,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/other/losetup.c",
+        "line": 70,
+        "fn": "loopback_setup",
+        "callers": 3,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/other/losetup.c",
+        "line": 89,
+        "fn": "loopback_setup",
+        "callers": 3,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/other/lsusb.c",
+        "line": 86,
+        "fn": "scan_uevent",
+        "callers": 3,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/other/readelf.c",
+        "line": 295,
+        "fn": "show_symbols",
+        "callers": 2,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/awk.c",
+        "line": 3179,
+        "fn": "varprint",
+        "callers": 2,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/bc.c",
+        "line": 1023,
+        "fn": "bc_vec_pushAt",
+        "callers": 1,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/bc.c",
+        "line": 1339,
+        "fn": "bc_num_extend",
+        "callers": 10,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/bc.c",
+        "line": 1363,
+        "fn": "bc_num_split",
+        "callers": 2,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/bc.c",
+        "line": 1363,
+        "fn": "bc_num_split",
+        "callers": 2,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/bc.c",
+        "line": 1364,
+        "fn": "bc_num_split",
+        "callers": 2,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/bc.c",
+        "line": 1364,
+        "fn": "bc_num_split",
+        "callers": 2,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/bc.c",
+        "line": 1569,
+        "fn": "bc_num_k",
+        "callers": 1,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/bc.c",
+        "line": 1889,
+        "fn": "bc_num_binary",
+        "callers": 6,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/bc.c",
+        "line": 1889,
+        "fn": "bc_num_binary",
+        "callers": 6,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/bc.c",
+        "line": 1897,
+        "fn": "bc_num_binary",
+        "callers": 6,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/bc.c",
+        "line": 1897,
+        "fn": "bc_num_binary",
+        "callers": 6,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/brctl.c",
+        "line": 55,
+        "fn": "get_ports",
+        "callers": 2,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/dhcp.c",
+        "line": 927,
+        "fn": "dhcpc_addreqoptions",
+        "callers": 2,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/dhcp.c",
+        "line": 927,
+        "fn": "dhcpc_addreqoptions",
+        "callers": 2,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/dhcp.c",
+        "line": 1125,
+        "fn": "dhcpc_parseoptions",
+        "callers": 1,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/dhcp.c",
+        "line": 1156,
+        "fn": "dhcpc_parseoptions",
+        "callers": 1,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/dhcp.c",
+        "line": 1159,
+        "fn": "dhcpc_parseoptions",
+        "callers": 1,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/dhcp.c",
+        "line": 1160,
+        "fn": "dhcpc_parseoptions",
+        "callers": 1,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/dhcp6.c",
+        "line": 197,
+        "fn": "fill_clientID",
+        "callers": 1,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/dhcp6.c",
+        "line": 197,
+        "fn": "fill_clientID",
+        "callers": 1,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/dhcp6.c",
+        "line": 201,
+        "fn": "fill_clientID",
+        "callers": 1,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/dhcp6.c",
+        "line": 201,
+        "fn": "fill_clientID",
+        "callers": 1,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/dhcp6.c",
+        "line": 235,
+        "fn": "fill_iaid",
+        "callers": 1,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/dhcp6.c",
+        "line": 235,
+        "fn": "fill_iaid",
+        "callers": 1,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/dhcpd.c",
+        "line": 381,
+        "fn": "get_interface",
+        "callers": 6,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/dhcpd.c",
+        "line": 381,
+        "fn": "get_interface",
+        "callers": 6,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/dhcpd.c",
+        "line": 1030,
+        "fn": "set_optval6",
+        "callers": 10,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/dhcpd.c",
+        "line": 1030,
+        "fn": "set_optval6",
+        "callers": 10,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/dhcpd.c",
+        "line": 1096,
+        "fn": "get_optval6",
+        "callers": 7,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/dhcpd.c",
+        "line": 1096,
+        "fn": "get_optval6",
+        "callers": 7,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/dhcpd.c",
+        "line": 1116,
+        "fn": "get_reqparam",
+        "callers": 1,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/dhcpd.c",
+        "line": 1116,
+        "fn": "get_reqparam",
+        "callers": 1,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/fdisk.c",
+        "line": 248,
+        "fn": "read_ebr",
+        "callers": 1,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/fdisk.c",
+        "line": 1242,
+        "fn": "fix_order",
+        "callers": 1,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/fdisk.c",
+        "line": 1242,
+        "fn": "fix_order",
+        "callers": 1,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/fdisk.c",
+        "line": 1243,
+        "fn": "fix_order",
+        "callers": 1,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/fdisk.c",
+        "line": 1243,
+        "fn": "fix_order",
+        "callers": 1,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/fdisk.c",
+        "line": 1454,
+        "fn": "read_and_print_parts",
+        "callers": 1,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/ip.c",
+        "line": 1095,
+        "fn": "print_addrinfo",
+        "callers": 1,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/ip.c",
+        "line": 1571,
+        "fn": "print_rta_metrics",
+        "callers": 1,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/ip.c",
+        "line": 1573,
+        "fn": "print_rta_metrics",
+        "callers": 1,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/ip.c",
+        "line": 1576,
+        "fn": "print_rta_metrics",
+        "callers": 1,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/ip.c",
+        "line": 1588,
+        "fn": "print_rta_metrics",
+        "callers": 1,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/ip.c",
+        "line": 1590,
+        "fn": "print_rta_metrics",
+        "callers": 1,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/ip.c",
+        "line": 1594,
+        "fn": "print_rta_metrics",
+        "callers": 1,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/ip.c",
+        "line": 1598,
+        "fn": "print_rta_metrics",
+        "callers": 1,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/modprobe.c",
+        "line": 79,
+        "fn": "add_opts",
+        "callers": 2,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/modprobe.c",
+        "line": 391,
+        "fn": "add_cmdopt",
+        "callers": 1,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/strace.c",
+        "line": 179,
+        "fn": "ptrace_struct",
+        "callers": 10,
+        "bounded": true
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/strace.c",
+        "line": 179,
+        "fn": "ptrace_struct",
+        "callers": 10,
+        "bounded": true
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/strace.c",
+        "line": 574,
+        "fn": "print_enter",
+        "callers": 1,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/telnetd.c",
+        "line": 238,
+        "fn": "handle_iacs",
+        "callers": 1,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/telnetd.c",
+        "line": 238,
+        "fn": "handle_iacs",
+        "callers": 1,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/telnetd.c",
+        "line": 239,
+        "fn": "handle_iacs",
+        "callers": 1,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/telnetd.c",
+        "line": 239,
+        "fn": "handle_iacs",
+        "callers": 1,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/tftpd.c",
+        "line": 82,
+        "fn": "send_errpkt",
+        "callers": 8,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/tftpd.c",
+        "line": 134,
+        "fn": "do_action",
+        "callers": 1,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/tftpd.c",
+        "line": 143,
+        "fn": "do_action",
+        "callers": 1,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/tftpd.c",
+        "line": 145,
+        "fn": "do_action",
+        "callers": 1,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/traceroute.c",
+        "line": 419,
+        "fn": "do_trace",
+        "callers": 1,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/pending/traceroute.c",
+        "line": 430,
+        "fn": "do_trace",
+        "callers": 1,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/posix/date.c",
+        "line": 121,
+        "fn": "puts_time",
+        "callers": 1,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/posix/date.c",
+        "line": 125,
+        "fn": "puts_time",
+        "callers": 1,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/posix/file.c",
+        "line": 214,
+        "fn": "do_regular_file",
+        "callers": 1,
+        "bounded": false
+      },
+      {
+        "repo": "toybox",
+        "file": "toys/posix/file.c",
+        "line": 480,
+        "fn": "do_regular_file",
+        "callers": 1,
+        "bounded": false
+      }
+    ],
+    "callerBounded": 2
+  },
+  "B_pillar1": {
+    "total": 18,
+    "fieldExtent": 3,
+    "pointeeWidth": 1,
+    "trueAggregate": 10,
+    "aggregateInWorkspace": 6,
+    "aggregateSystem": 4,
+    "unparseable": 4,
+    "detail": [
+      {
+        "repo": "toybox",
+        "operand": "",
+        "cls": "unparseable"
+      },
+      {
+        "repo": "toybox",
+        "operand": "",
+        "cls": "unparseable"
+      },
+      {
+        "repo": "toybox",
+        "operand": "struct deflate",
+        "cls": "aggregate-in-workspace"
+      },
+      {
+        "repo": "toybox",
+        "operand": "struct dirtree",
+        "cls": "aggregate-in-workspace"
+      },
+      {
+        "repo": "toybox",
+        "operand": "*rot",
+        "cls": "pointee-width"
+      },
+      {
+        "repo": "toybox",
+        "operand": "options_list",
+        "cls": "aggregate-system-header"
+      },
+      {
+        "repo": "toybox",
+        "operand": "dhcpc_state_t",
+        "cls": "aggregate-in-workspace"
+      },
+      {
+        "repo": "toybox",
+        "operand": "transactionid",
+        "cls": "aggregate-system-header"
+      },
+      {
+        "repo": "toybox",
+        "operand": "transactionid",
+        "cls": "aggregate-system-header"
+      },
+      {
+        "repo": "toybox",
+        "operand": "struct linkdata",
+        "cls": "aggregate-in-workspace"
+      },
+      {
+        "repo": "toybox",
+        "operand": "struct linkdata",
+        "cls": "aggregate-in-workspace"
+      },
+      {
+        "repo": "toybox",
+        "operand": "pi.cmd",
+        "cls": "field-extent"
+      },
+      {
+        "repo": "toybox",
+        "operand": "pi.cmd",
+        "cls": "field-extent"
+      },
+      {
+        "repo": "toybox",
+        "operand": "",
+        "cls": "unparseable"
+      },
+      {
+        "repo": "toybox",
+        "operand": "v",
+        "cls": "aggregate-in-workspace"
+      },
+      {
+        "repo": "toybox",
+        "operand": "",
+        "cls": "unparseable"
+      },
+      {
+        "repo": "toybox",
+        "operand": "s->temp.buf",
+        "cls": "field-extent"
+      },
+      {
+        "repo": "toybox",
+        "operand": "struct timespec",
+        "cls": "aggregate-system-header"
+      }
+    ]
+  },
+  "C_undefinedTypes": {
+    "total": 71,
+    "definedInRepo": 33,
+    "notInRepo": 38,
+    "types": {
+      "pair_t (in repo)": 2,
+      "memory_infop (in repo)": 1,
+      "png_struct (in repo)": 1,
+      "ifreq (system)": 1,
+      "sockaddr_in (system)": 2,
+      "sockaddr_un (system)": 2,
+      "in_addr (system)": 4,
+      "sockaddr_ll (system)": 9,
+      "dhcp_raw_t (in repo)": 5,
+      "lzma_state (system)": 12,
+      "dhcpc_result_t (in repo)": 2,
+      "char (system)": 2,
+      "DHCP_DATA (in repo)": 2,
+      "ipv6_mreq (system)": 2,
+      "dhcp6_raw_t (in repo)": 6,
+      "server_state_t (in repo)": 14,
+      "utmp (system)": 1,
+      "termios (system)": 1,
+      "iovec (system)": 2
+    }
+  },
+  "D_disagreement": {
+    "total": 39,
+    "sameFileCandidate": 32,
+    "sameFileUnique": 25,
+    "noSameFile": 7,
+    "detail": [
+      {
+        "repo": "libpng",
+        "sym": "display",
+        "workspaceCount": 13,
+        "sameFile": 7,
+        "extents": [
+          "(pointer/scalar)"
+        ]
+      },
+      {
+        "repo": "libpng",
+        "sym": "display",
+        "workspaceCount": 13,
+        "sameFile": 7,
+        "extents": [
+          "(pointer/scalar)"
+        ]
+      },
+      {
+        "repo": "libpng",
+        "sym": "buf",
+        "workspaceCount": 47,
+        "sameFile": 23,
+        "extents": [
+          "[8]",
+          "[4]",
+          "[13]",
+          "[3]",
+          "[1]",
+          "[32]",
+          "[6]",
+          "[24]",
+          "[9]",
+          "[10]",
+          "[64]",
+          "[7]",
+          "[26]"
+        ]
+      },
+      {
+        "repo": "libpng",
+        "sym": "buf",
+        "workspaceCount": 47,
+        "sameFile": 23,
+        "extents": [
+          "[8]",
+          "[4]",
+          "[13]",
+          "[3]",
+          "[1]",
+          "[32]",
+          "[6]",
+          "[24]",
+          "[9]",
+          "[10]",
+          "[64]",
+          "[7]",
+          "[26]"
+        ]
+      },
+      {
+        "repo": "libpng",
+        "sym": "buf",
+        "workspaceCount": 47,
+        "sameFile": 23,
+        "extents": [
+          "[8]",
+          "[4]",
+          "[13]",
+          "[3]",
+          "[1]",
+          "[32]",
+          "[6]",
+          "[24]",
+          "[9]",
+          "[10]",
+          "[64]",
+          "[7]",
+          "[26]"
+        ]
+      },
+      {
+        "repo": "libpng",
+        "sym": "buf",
+        "workspaceCount": 47,
+        "sameFile": 23,
+        "extents": [
+          "[8]",
+          "[4]",
+          "[13]",
+          "[3]",
+          "[1]",
+          "[32]",
+          "[6]",
+          "[24]",
+          "[9]",
+          "[10]",
+          "[64]",
+          "[7]",
+          "[26]"
+        ]
+      },
+      {
+        "repo": "toybox",
+        "sym": "s",
+        "workspaceCount": 6,
+        "sameFile": 4,
+        "extents": [
+          "(pointer/scalar)"
+        ]
+      },
+      {
+        "repo": "toybox",
+        "sym": "s",
+        "workspaceCount": 6,
+        "sameFile": 4,
+        "extents": [
+          "(pointer/scalar)"
+        ]
+      },
+      {
+        "repo": "toybox",
+        "sym": "res",
+        "workspaceCount": 31,
+        "sameFile": 1,
+        "extents": [
+          "(pointer/scalar)"
+        ]
+      },
+      {
+        "repo": "toybox",
+        "sym": "line",
+        "workspaceCount": 2,
+        "sameFile": 1,
+        "extents": [
+          "(pointer/scalar)"
+        ]
+      },
+      {
+        "repo": "toybox",
+        "sym": "s",
+        "workspaceCount": 6,
+        "sameFile": 2,
+        "extents": [
+          "(pointer/scalar)"
+        ]
+      },
+      {
+        "repo": "toybox",
+        "sym": "s",
+        "workspaceCount": 6,
+        "sameFile": 2,
+        "extents": [
+          "(pointer/scalar)"
+        ]
+      },
+      {
+        "repo": "toybox",
+        "sym": "name",
+        "workspaceCount": 34,
+        "sameFile": 1,
+        "extents": [
+          "(pointer/scalar)"
+        ]
+      },
+      {
+        "repo": "toybox",
+        "sym": "name",
+        "workspaceCount": 34,
+        "sameFile": 1,
+        "extents": [
+          "(pointer/scalar)"
+        ]
+      },
+      {
+        "repo": "toybox",
+        "sym": "name",
+        "workspaceCount": 34,
+        "sameFile": 1,
+        "extents": [
+          "(pointer/scalar)"
+        ]
+      },
+      {
+        "repo": "toybox",
+        "sym": "addr",
+        "workspaceCount": 4,
+        "sameFile": 1,
+        "extents": [
+          "(pointer/scalar)"
+        ]
+      },
+      {
+        "repo": "toybox",
+        "sym": "addr",
+        "workspaceCount": 4,
+        "sameFile": 1,
+        "extents": [
+          "(pointer/scalar)"
+        ]
+      },
+      {
+        "repo": "toybox",
+        "sym": "s",
+        "workspaceCount": 6,
+        "sameFile": 2,
+        "extents": [
+          "(pointer/scalar)"
+        ]
+      },
+      {
+        "repo": "toybox",
+        "sym": "buf",
+        "workspaceCount": 2,
+        "sameFile": 2,
+        "extents": [
+          "[128]",
+          "(pointer/scalar)"
+        ]
+      },
+      {
+        "repo": "toybox",
+        "sym": "s",
+        "workspaceCount": 6,
+        "sameFile": 3,
+        "extents": [
+          "(pointer/scalar)"
+        ]
+      },
+      {
+        "repo": "toybox",
+        "sym": "s",
+        "workspaceCount": 6,
+        "sameFile": 3,
+        "extents": [
+          "(pointer/scalar)"
+        ]
+      },
+      {
+        "repo": "toybox",
+        "sym": "s",
+        "workspaceCount": 6,
+        "sameFile": 3,
+        "extents": [
+          "(pointer/scalar)"
+        ]
+      },
+      {
+        "repo": "toybox",
+        "sym": "s",
+        "workspaceCount": 6,
+        "sameFile": 2,
+        "extents": [
+          "(pointer/scalar)"
+        ]
+      },
+      {
+        "repo": "toybox",
+        "sym": "t",
+        "workspaceCount": 7,
+        "sameFile": 1,
+        "extents": [
+          "(pointer/scalar)"
+        ]
+      },
+      {
+        "repo": "toybox",
+        "sym": "t",
+        "workspaceCount": 7,
+        "sameFile": 1,
+        "extents": [
+          "(pointer/scalar)"
+        ]
+      },
+      {
+        "repo": "toybox",
+        "sym": "req",
+        "workspaceCount": 17,
+        "sameFile": 5,
+        "extents": [
+          "(pointer/scalar)"
+        ]
+      },
+      {
+        "repo": "toybox",
+        "sym": "req",
+        "workspaceCount": 17,
+        "sameFile": 5,
+        "extents": [
+          "(pointer/scalar)"
+        ]
+      },
+      {
+        "repo": "toybox",
+        "sym": "req",
+        "workspaceCount": 17,
+        "sameFile": 5,
+        "extents": [
+          "(pointer/scalar)"
+        ]
+      },
+      {
+        "repo": "toybox",
+        "sym": "s",
+        "workspaceCount": 6,
+        "sameFile": 1,
+        "extents": [
+          "(pointer/scalar)"
+        ]
+      },
+      {
+        "repo": "toybox",
+        "sym": "dest",
+        "workspaceCount": 14,
+        "sameFile": 1,
+        "extents": [
+          "(pointer/scalar)"
+        ]
+      },
+      {
+        "repo": "toybox",
+        "sym": "dsuapm",
+        "workspaceCount": 2,
+        "sameFile": 2,
+        "extents": [
+          "[]",
+          "[6]"
+        ]
+      },
+      {
+        "repo": "toybox",
+        "sym": "dsuapm",
+        "workspaceCount": 2,
+        "sameFile": 2,
+        "extents": [
+          "[]",
+          "[6]"
+        ]
+      }
+    ]
+  },
+  "E_controlFlow": {
+    "total": 148,
+    "goto": 87,
+    "switchCase": 6,
+    "preproc": 42,
+    "other": 55,
+    "onlyBlocker": 6
+  }
+}

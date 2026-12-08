@@ -1,0 +1,27 @@
+buildReportModel
+  ok   carries the opaque scan generation into the client model
+  ok   counts rows by status
+  ok   carries coverage through
+  ok   row ids are unique and stable across two builds
+  ok   condition-carrying unbounded alert lands in the question facet
+  ok   an undecided row carries a plain-language reason, never blank
+  ok   a condition-carrying row explains the pending question, not its leftover band
+  ok   a collapsed-facet row keeps its specific band wording, not the merged door gloss
+  ok   a proved row carries no undecided reason
+  ok   gap groups key on detail+subject so different subjects land in separate groups
+  ok   gap groups merge alerts sharing band+detail+subject into one group
+  ok   row facet picks the most-reviewable of its own multiple abstentions, not index 0
+  ok   no-band undecided rows still get a facet
+buildDetailModel
+  ok   technical layer preserves the raw outcome verbatim
+analyzer path
+  ok   buildDetailModel surfaces the path with source/step/sink roles
+  ok   a single-node dataFlow is not a path
+  ok   a finding with no dataFlow has no analyzer path
+  ok   dataFlow changes no row, count, or facet in the report model (display-only)
+  ok   buildDetailModel maps ExplainerOutput explanation and fix_suggestion to summary and remediation
+  ok   buildDetailModel populates condition from evidenceContract
+  ok   buildDetailModel populates deepAnalyze for eligible unresolved findings
+  ok   buildDetailModel marks deepAnalyze not eligible for proved or unsupported CWE findings
+
+22 passed

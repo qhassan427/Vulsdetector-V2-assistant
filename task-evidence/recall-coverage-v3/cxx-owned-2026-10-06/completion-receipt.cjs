@@ -1,0 +1,17 @@
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict');
+const root='C:/Users/sfaiq/.codex/worktrees/recall-coverage-sol/FYP',product=root+'/vulsdetector-extension/vulsdetector';
+const hash=b=>crypto.createHash('sha256').update(b).digest('hex'),pin=f=>hash(fs.readFileSync(f));
+const build=require(product+'/dist/build-info.json');assert.equal(build.revision,'3f6542b1015c1d5ec8ebf79d7287d5fa78614643');assert.equal(build.isDirty,false);
+const snapshot=require(product+'/scripts/lib/sourceSnapshot.cjs').computeSourceSnapshot({extensionRoot:product});assert.equal(snapshot.sourceTreeSha256,build.sourceSnapshotSha256);assert.equal(snapshot.fileCount,build.sourceFileCount);assert.equal(snapshot.isDirty,false);
+const files=['docs/2026-10-06-filtered-cxx-implementation.md','vulsdetector-extension/vulsdetector/package.json','vulsdetector-extension/vulsdetector/scripts/compiler_filtered_ast_test.cjs','vulsdetector-extension/vulsdetector/src/compilerFacts.ts','vulsdetector-extension/vulsdetector/src/compilerStructure.ts','vulsdetector-extension/vulsdetector/src/filteredCompilerAst.ts','vulsdetector-extension/vulsdetector/src/structuralAnalysis.ts'];
+assert.equal(pin(root+'/'+files[0]),pin('D:/FYP/'+files[0]));
+const probe=require('./product-results.json');for(const m of probe.modulePins)assert.equal(pin(m.file),m.sha256);
+const audit=require('./soundness-audit.json');assert.equal(audit.summary.soundnessFailures,0);assert.equal(audit.summary.baseRegressions,0);assert.equal(audit.summary.recallRegressions,0);
+const pkg=JSON.parse(fs.readFileSync(product+'/package.json','utf8'));assert.equal(pkg.contributes.configuration.properties['vulsdetector.useNewReportPanel'].default,false);
+const log=fs.readFileSync(path.join(__dirname,'vsix-smoke.log'));const smoke=log.subarray(0,2).equals(Buffer.from([255,254]))?log.toString('utf16le'):log.toString('utf8');assert(smoke.includes('VSIX smoke validation passed:'));
+const receipt={status:'implemented-bounded-step-not-final-acceptance',revision:build.revision,sourceSnapshotSha256:build.sourceSnapshotSha256,sourceFiles:build.sourceFileCount,
+ committedFiles:files.map(f=>({file:f,sha256:pin(root+'/'+f)})),vsix:{file:path.join(__dirname,'vulsdetector-0.1.0-filtered-cxx.vsix'),sha256:pin(path.join(__dirname,'vulsdetector-0.1.0-filtered-cxx.vsix')),smokePassed:true},
+ parentReviewSha256:pin(path.join(__dirname,'parent-review-v2.json')),collectorVerifiedPartial:6,collectorIncomplete:4,mappedBodies:668,currentStructuralEligibleFreeBodies:12,
+ suitesPassed:['compiler-filtered-ast','compiler-source-mapping','compiler-facts','compiler-snapshot','structural-analysis','compiler-output-limits','scan-snapshot','function-summaries','workspace-context','constraint-solver','g3-s4-host','controlled-corpus','adjudication','evidence-contract','soundness-audit'],soundness:audit.summary,
+ originalProductFilesPreserved:64,geminiCheckoutPreserved:true,priorReportsAndFrozenEvaluationPreserved:true,nativeUiVerified:false,scannerRecallRemeasured:false,finalOutcomesOpened:false};
+fs.writeFileSync(path.join(__dirname,'completion-receipt.json'),JSON.stringify(receipt,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify({revision:receipt.revision,sourceSnapshotSha256:receipt.sourceSnapshotSha256,vsixSha256:receipt.vsix.sha256,suites:receipt.suitesPassed.length,status:receipt.status}));

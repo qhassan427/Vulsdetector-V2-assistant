@@ -1,0 +1,123 @@
+{
+  "generated_at": "2026-07-26T13:55:54.244496+00:00",
+  "scope": "Independent libwebsockets validation review; sealed test excluded.",
+  "records": 10,
+  "agreements": 9,
+  "reviewer_disagreements": 1,
+  "adjudicated_disagreements": 1,
+  "unresolved_disagreements": 0,
+  "raw_agreement": 0.9,
+  "cohens_kappa": 0.75,
+  "primary_distribution": {
+    "true_positive": 2,
+    "false_positive": 7,
+    "uncertain": 1
+  },
+  "secondary_distribution": {
+    "true_positive": 2,
+    "false_positive": 8
+  },
+  "labels_frozen": true,
+  "rows": [
+    {
+      "anonymous_review_id": "LIBWEBSOCKETS-001-2ceab3308c07eb37",
+      "primary_decision": "true_positive",
+      "secondary_decision": "true_positive",
+      "agrees": true,
+      "primary_rationale": "On the final loop iteration n=11, byte_idx is 15 and data[byte_idx + 2] accesses data[17], one element beyond the 17-byte array.",
+      "secondary_rationale": "data is declared as uint8_t data[17]. When loop index n = 11, byte_idx = (11 * 11) / 8 = 15, causing data[byte_idx + 2] to access index 17, which is past the valid array index bounds 0..16.",
+      "status": "agreed",
+      "final_decision": "true_positive"
+    },
+    {
+      "anonymous_review_id": "LIBWEBSOCKETS-002-c268faa426f07b03",
+      "primary_decision": "false_positive",
+      "secondary_decision": "false_positive",
+      "agrees": true,
+      "primary_rationale": "lssFile is explicitly constructed with a destination path and implements file output to that caller-selected path. The reviewed API establishes no confined-base security boundary that the open violates.",
+      "secondary_rationale": "lssFile::write opens path.c_str(), where path is configured in the constructor from user-supplied parameters to specify the target file path for a file transaction; passing non-literal path parameters to a file stream object is intended file I/O behavior.",
+      "status": "agreed",
+      "final_decision": "false_positive"
+    },
+    {
+      "anonymous_review_id": "LIBWEBSOCKETS-003-f5d55d4e29c3ac98",
+      "primary_decision": "false_positive",
+      "secondary_decision": "false_positive",
+      "agrees": true,
+      "primary_rationale": "The indexed writes use fixed MCUFO header-layout constants, not an unconstrained runtime index. The rule message does not describe the matched operation.",
+      "secondary_rationale": "hdr is a global uint8_t array defined with size RELFONT_HDR_LEN (64 bytes). MCUFO_MAGIC is enum constant 0, so hdr[MCUFO_MAGIC] through hdr[MCUFO_MAGIC + 3] access indices 0..3, which are strictly within the 64-byte array bounds.",
+      "status": "agreed",
+      "final_decision": "false_positive"
+    },
+    {
+      "anonymous_review_id": "LIBWEBSOCKETS-004-d780356327dc017e",
+      "primary_decision": "false_positive",
+      "secondary_decision": "false_positive",
+      "agrees": true,
+      "primary_rationale": "The encoder command intentionally writes its generated font to the output filename selected by the command-line user. There is no server-side untrusted path crossing an allowed-base boundary.",
+      "secondary_rationale": "n1 is a string variable parameter containing the output font filename in an offline build-tool CLI encoder; opening non-literal output filenames specified via function parameters is intended utility program functionality.",
+      "status": "agreed",
+      "final_decision": "false_positive"
+    },
+    {
+      "anonymous_review_id": "LIBWEBSOCKETS-005-608639fbca90bbd9",
+      "primary_decision": "false_positive",
+      "secondary_decision": "false_positive",
+      "agrees": true,
+      "primary_rationale": "lwsac_use is called with ensure=lb->len and guarantees that many bytes at the returned address; the subsequent memcpy writes exactly lb->len bytes after checking allocation success.",
+      "secondary_rationale": "lwsac_use(&ac, lb->len, lb->len) dynamically allocates a buffer block p of size at least lb->len bytes. The subsequent memcpy(p, lb->buf, lb->len) copies exactly lb->len bytes into the newly allocated space, guaranteeing destination buffer capacity.",
+      "status": "agreed",
+      "final_decision": "false_positive"
+    },
+    {
+      "anonymous_review_id": "LIBWEBSOCKETS-006-64cc2d4ee6e9e417",
+      "primary_decision": "false_positive",
+      "secondary_decision": "false_positive",
+      "agrees": true,
+      "primary_rationale": "hit is a required mount-selection result passed into the redirect helper, and callers invoke the helper only on the selected mount path. The helper contract requires a non-null hit.",
+      "secondary_rationale": "In server.c:2171, lws_http_redirect_hit is called only after checking if (!hit) in line 2131, which returns early. hit is guaranteed non-null for all calls to lws_http_redirect_hit, so dereferencing hit on line 1720 cannot cause a NULL pointer dereference.",
+      "status": "agreed",
+      "final_decision": "false_positive"
+    },
+    {
+      "anonymous_review_id": "LIBWEBSOCKETS-007-4dbb7bd5c3c2fa18",
+      "primary_decision": "true_positive",
+      "secondary_decision": "true_positive",
+      "agrees": true,
+      "primary_rationale": "After frag is allocated and linked, failure to open the backing file or initialize the hash returns immediately without unlinking or freeing frag; the open-failure path therefore leaks it.",
+      "secondary_rationale": "When frag is allocated with calloc and added to vhd->fragments, if open fails on line 353 or lws_genhash_init fails on line 354, verb_rsp_handler immediately returns -1 without freeing frag or removing it from vhd->fragments, causing a memory leak of frag.",
+      "status": "agreed",
+      "final_decision": "true_positive"
+    },
+    {
+      "anonymous_review_id": "LIBWEBSOCKETS-008-681109f08a38fe06",
+      "primary_decision": "false_positive",
+      "secondary_decision": "false_positive",
+      "agrees": true,
+      "primary_rationale": "lssbuf_t pairs buf with its valid byte length, and append copies exactly lb->len bytes. No evidence shows the source object is shorter than its recorded length.",
+      "secondary_rationale": "lb is a pointer to an lssbuf_t structure where lb->buf is a pointer to a buffer of length lb->len (as established by lssAc::get). memcpy(p, lb->buf, lb->len) reads lb->len bytes from lb->buf, matching its valid source buffer size.",
+      "status": "agreed",
+      "final_decision": "false_positive"
+    },
+    {
+      "anonymous_review_id": "LIBWEBSOCKETS-009-0aba1ea71a7a0bb8",
+      "primary_decision": "false_positive",
+      "secondary_decision": "false_positive",
+      "agrees": true,
+      "primary_rationale": "load_dat is a command-line encoder helper whose purpose is to read the source filename selected by its user. This is intended local file access rather than path traversal across a confinement boundary.",
+      "secondary_rationale": "load_dat accepts a file path string src passed as a command-line argument or configuration parameter to open a font .dat file via std::ifstream. Opening non-literal path parameters for file loading is standard utility behavior, not a path traversal vulnerability.",
+      "status": "agreed",
+      "final_decision": "false_positive"
+    },
+    {
+      "anonymous_review_id": "LIBWEBSOCKETS-010-c70462eb31687e5d",
+      "primary_decision": "uncertain",
+      "secondary_decision": "false_positive",
+      "agrees": false,
+      "primary_rationale": "Both size doubling and pointer-table byte multiplication lack explicit SIZE_MAX guards, but reaching a wrapping size may be prevented in practice by earlier allocation failure. Feasible reachability was not established from the reviewed function.",
+      "secondary_rationale": "num_entries is of type size_t. Multiplying sizeof(void*) * num_entries where num_entries grows incrementally from 1 via size * 2 for directory entries cannot overflow size_t capacity in practice before encountering OS directory limits or system memory allocation failure.",
+      "status": "third_reviewer_adjudication",
+      "final_decision": "false_positive"
+    }
+  ]
+}

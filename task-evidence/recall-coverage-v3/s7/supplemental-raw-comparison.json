@@ -1,0 +1,192 @@
+{
+  "scope": "reviewed supplemental rule-family cases only, exact CWE125 original copy lines; excludes parameter/type controls with unresolved target truth; offset case is vulnerable and remains a raw-rule miss",
+  "arms": {
+    "baseline": {
+      "version": "1.168.0",
+      "durationMs": 6184,
+      "unsafeOriginHits": 1,
+      "unsafeTotal": 4,
+      "safeRegionsFlagged": 1,
+      "safeTotal": 5,
+      "cases": [
+        {
+          "name": "direct_source_overread",
+          "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\scripts\\fixtures\\rule-recall\\memcpy_source_extent.c",
+          "line": 2,
+          "label": "vulnerable",
+          "findings": []
+        },
+        {
+          "name": "direct_source_safe",
+          "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\scripts\\fixtures\\rule-recall\\memcpy_source_extent.c",
+          "line": 3,
+          "label": "safe",
+          "findings": []
+        },
+        {
+          "name": "equal_source_safe",
+          "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\scripts\\fixtures\\rule-recall\\memcpy_source_extent.c",
+          "line": 4,
+          "label": "safe",
+          "findings": []
+        },
+        {
+          "name": "source_size_safe",
+          "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\scripts\\fixtures\\rule-recall\\memcpy_source_extent.c",
+          "line": 5,
+          "label": "safe",
+          "findings": []
+        },
+        {
+          "name": "reverse_declaration_overread",
+          "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\scripts\\fixtures\\rule-recall\\memcpy_source_extent.c",
+          "line": 6,
+          "label": "vulnerable",
+          "findings": []
+        },
+        {
+          "name": "shadow_safe",
+          "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\scripts\\fixtures\\rule-recall\\memcpy_source_extent.c",
+          "line": 10,
+          "label": "safe",
+          "findings": []
+        },
+        {
+          "name": "offset_unknown",
+          "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\scripts\\fixtures\\rule-recall\\memcpy_source_extent.c",
+          "line": 11,
+          "label": "vulnerable",
+          "findings": []
+        },
+        {
+          "name": "qualified_source_overread",
+          "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\scripts\\fixtures\\rule-recall\\memcpy_source_extent.cpp",
+          "line": 2,
+          "label": "vulnerable",
+          "findings": [
+            {
+              "ruleId": "D.FYP.task-evidence.recall-coverage-v3.s7.cwe-125-memcpy-src-unbounded",
+              "line": 2,
+              "endLine": 2
+            }
+          ]
+        },
+        {
+          "name": "qualified_source_safe",
+          "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\scripts\\fixtures\\rule-recall\\memcpy_source_extent.cpp",
+          "line": 3,
+          "label": "safe",
+          "findings": [
+            {
+              "ruleId": "D.FYP.task-evidence.recall-coverage-v3.s7.cwe-125-memcpy-src-unbounded",
+              "line": 3,
+              "endLine": 3
+            }
+          ]
+        }
+      ]
+    },
+    "candidate": {
+      "version": "1.168.0",
+      "durationMs": 7193,
+      "unsafeOriginHits": 3,
+      "unsafeTotal": 4,
+      "safeRegionsFlagged": 1,
+      "safeTotal": 5,
+      "cases": [
+        {
+          "name": "direct_source_overread",
+          "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\scripts\\fixtures\\rule-recall\\memcpy_source_extent.c",
+          "line": 2,
+          "label": "vulnerable",
+          "findings": [
+            {
+              "ruleId": "rules.cwe-125-memcpy-source-capacity",
+              "line": 2,
+              "endLine": 2
+            }
+          ]
+        },
+        {
+          "name": "direct_source_safe",
+          "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\scripts\\fixtures\\rule-recall\\memcpy_source_extent.c",
+          "line": 3,
+          "label": "safe",
+          "findings": []
+        },
+        {
+          "name": "equal_source_safe",
+          "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\scripts\\fixtures\\rule-recall\\memcpy_source_extent.c",
+          "line": 4,
+          "label": "safe",
+          "findings": []
+        },
+        {
+          "name": "source_size_safe",
+          "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\scripts\\fixtures\\rule-recall\\memcpy_source_extent.c",
+          "line": 5,
+          "label": "safe",
+          "findings": []
+        },
+        {
+          "name": "reverse_declaration_overread",
+          "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\scripts\\fixtures\\rule-recall\\memcpy_source_extent.c",
+          "line": 6,
+          "label": "vulnerable",
+          "findings": [
+            {
+              "ruleId": "rules.cwe-125-memcpy-source-capacity",
+              "line": 6,
+              "endLine": 6
+            }
+          ]
+        },
+        {
+          "name": "shadow_safe",
+          "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\scripts\\fixtures\\rule-recall\\memcpy_source_extent.c",
+          "line": 10,
+          "label": "safe",
+          "findings": []
+        },
+        {
+          "name": "offset_unknown",
+          "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\scripts\\fixtures\\rule-recall\\memcpy_source_extent.c",
+          "line": 11,
+          "label": "vulnerable",
+          "findings": []
+        },
+        {
+          "name": "qualified_source_overread",
+          "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\scripts\\fixtures\\rule-recall\\memcpy_source_extent.cpp",
+          "line": 2,
+          "label": "vulnerable",
+          "findings": [
+            {
+              "ruleId": "rules.cwe-125-memcpy-source-capacity",
+              "line": 2,
+              "endLine": 2
+            },
+            {
+              "ruleId": "rules.cwe-125-memcpy-src-unbounded",
+              "line": 2,
+              "endLine": 2
+            }
+          ]
+        },
+        {
+          "name": "qualified_source_safe",
+          "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\scripts\\fixtures\\rule-recall\\memcpy_source_extent.cpp",
+          "line": 3,
+          "label": "safe",
+          "findings": [
+            {
+              "ruleId": "rules.cwe-125-memcpy-src-unbounded",
+              "line": 3,
+              "endLine": 3
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

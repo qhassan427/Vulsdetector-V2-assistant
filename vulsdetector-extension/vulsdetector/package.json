@@ -1,0 +1,1139 @@
+{
+  "name": "vulsdetector",
+  "displayName": "VulsDetector",
+  "description": "C++ Vulnerability Detection - Semgrep + CodeQL + Local LLM",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onMcpCollection:vulsdetector.mcp",
+    "onCommand:vulsdetector.configureEngine",
+    "onCommand:vulsdetector.openFindingFromTree",
+    "onCommand:vulsdetector.openFullReport",
+    "onCommand:vulsdetector.refreshEngineHealth",
+    "onCommand:vulsdetector.toggleFindingsGrouping",
+    "onLanguage:c",
+    "onLanguage:cpp",
+    "onCommand:vulsdetector.scanFile",
+    "onCommand:vulsdetector.scanRepository",
+    "onCommand:vulsdetector.clearScanCache",
+    "onCommand:vulsdetector.reviewCalibrationBatch",
+    "onCommand:vulsdetector.generateCalibrationAgreement",
+    "onCommand:vulsdetector.explainDiagnosticFinding",
+    "onCommand:vulsdetector.rebuildCodeQLDb",
+    "onCommand:vulsdetector.setGroqApiKey",
+    "onCommand:vulsdetector.setGeminiApiKey",
+    "onCommand:vulsdetector.checkOllamaStatus",
+    "onCommand:vulsdetector.checkSetup",
+    "onCommand:vulsdetector.setTeamTriage",
+    "onCommand:vulsdetector.createSecurityIssueDraft",
+    "onCommand:vulsdetector.installPreCommitHook",
+    "onCommand:vulsdetector.generateCustomRule",
+    "onCommand:vulsdetector.generateThreatModel",
+    "onCommand:vulsdetector.openAssistant"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "mcpServerDefinitionProviders": [
+      {
+        "id": "vulsdetector.mcp",
+        "label": "VulsDetector"
+      }
+    ],
+    "commands": [
+      {
+        "command": "vulsdetector.showProofTrail",
+        "title": "VulsDetector: Show Finding Proof Trail"
+      },
+      {
+        "command": "vulsdetector.openAssistant",
+        "title": "VulsDetector: Assistant (Ask for Help)"
+      },
+      {
+        "command": "vulsdetector.nextProofTrailStep",
+        "title": "VulsDetector: Next Proof Trail Step"
+      },
+      {
+        "command": "vulsdetector.prevProofTrailStep",
+        "title": "VulsDetector: Previous Proof Trail Step"
+      },
+      {
+        "command": "vulsdetector.clearProofTrail",
+        "title": "VulsDetector: Clear Proof Trail"
+      },
+      {
+        "command": "vulsdetector.openFullReport",
+        "title": "VulsDetector: Open Full Report",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "vulsdetector.toggleFindingsGrouping",
+        "title": "VulsDetector: Toggle Findings Grouping",
+        "icon": "$(list-tree)"
+      },
+      {
+        "command": "vulsdetector.refreshEngineHealth",
+        "title": "VulsDetector: Refresh Engine Health",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "vulsdetector.configureEngine",
+        "title": "VulsDetector: Configure Engine"
+      },
+      {
+        "command": "vulsdetector.openFindingFromTree",
+        "title": "VulsDetector: Open Finding"
+      },
+      {
+        "command": "vulsdetector.applyPreviewedFix",
+        "title": "VulsDetector: Apply Previewed Fix…",
+        "icon": "$(check)"
+      },
+      {
+        "command": "vulsdetector.setupKaggle",
+        "title": "VulsDetector: Set Up Kaggle Inference"
+      },
+      {
+        "command": "vulsdetector.connectKaggleSession",
+        "title": "VulsDetector: Connect to Running Kaggle Session"
+      },
+      {
+        "command": "vulsdetector.setOllamaInferenceToken",
+        "title": "VulsDetector: Set Kaggle Inference Token"
+      },
+      {
+        "command": "vulsdetector.saveKaggleNotebook",
+        "title": "VulsDetector: Save Kaggle Notebook Without Running"
+      },
+      {
+        "command": "vulsdetector.startKaggleTestSession",
+        "title": "VulsDetector: Start Kaggle Test Session"
+      },
+      {
+        "command": "vulsdetector.enableKaggleAutomation",
+        "title": "VulsDetector: Enable Kaggle Automatic Inference"
+      },
+      {
+        "command": "vulsdetector.stopKaggleSession",
+        "title": "VulsDetector: Stop Kaggle Session"
+      },
+      {
+        "command": "vulsdetector.scanFile",
+        "title": "VulsDetector: Scan File"
+      },
+      {
+        "command": "vulsdetector.scanRepository",
+        "title": "VulsDetector: Scan Repository"
+      },
+      {
+        "command": "vulsdetector.clearScanCache",
+        "title": "VulsDetector: Clear Scan Cache"
+      },
+      {
+        "command": "vulsdetector.reviewCalibrationBatch",
+        "title": "VulsDetector: Review Blind Calibration Batch"
+      },
+      {
+        "command": "vulsdetector.generateCalibrationAgreement",
+        "title": "VulsDetector: Generate Calibration Agreement Report"
+      },
+      {
+        "command": "vulsdetector.rebuildCodeQLDb",
+        "title": "VulsDetector: Rebuild CodeQL Database"
+      },
+      {
+        "command": "vulsdetector.setGroqApiKey",
+        "title": "VulsDetector: Set Groq API Key"
+      },
+      {
+        "command": "vulsdetector.setGeminiApiKey",
+        "title": "VulsDetector: Set Gemini API Key"
+      },
+      {
+        "command": "vulsdetector.checkOllamaStatus",
+        "title": "VulsDetector: Check Local Ollama Status"
+      },
+      {
+        "command": "vulsdetector.checkSetup",
+        "title": "VulsDetector: Check Setup Health"
+      },
+      {
+        "command": "vulsdetector.setTeamTriage",
+        "title": "VulsDetector: Set Manual Triage Tag (Advisory)"
+      },
+      {
+        "command": "vulsdetector.createSecurityIssueDraft",
+        "title": "VulsDetector: Create Security Issue Draft"
+      },
+      {
+        "command": "vulsdetector.installPreCommitHook",
+        "title": "VulsDetector: Install Pre-Commit Hook (Secrets)"
+      },
+      {
+        "command": "vulsdetector.generateCustomRule",
+        "title": "VulsDetector: Generate Custom Semgrep Rule via AI"
+      },
+      {
+        "command": "vulsdetector.generateThreatModel",
+        "title": "VulsDetector: Generate Project Threat Model"
+      },
+      {
+        "command": "vulsdetector.runContextLookupPilot",
+        "title": "VulsDetector: Run Experimental Context-Lookup Pilot (Phase 3)"
+      }
+    ],
+    "configuration": {
+      "title": "VulsDetector",
+      "properties": {
+        "vulsdetector.analysis.includePatterns": {
+          "type": "array",
+          "default": [
+            "**/*.{c,cc,cpp,cxx,h,hh,hpp,hxx}"
+          ],
+          "scope": "resource",
+          "description": "Requested local source file patterns to include in analysis within the owning workspace root.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "vulsdetector.analysis.excludePatterns": {
+          "type": "array",
+          "default": [
+            "**/{.git,node_modules,dist,out,build,cmake-build*,.vscode,.vulsdetector-*,test,tests,docs,examples,contrib,vendor,third_party,external}/**",
+            "**/{test,tests,demo,example,examples,sample,samples}{,[-_]*}/**",
+            "**/*{test,tests}.cpp",
+            "**/{test,tests,demo,example,sample}{,[-_.]*}.{c,cc,cpp,cxx,h,hh,hpp,hxx}",
+            "**/*[-_.]{test,tests,demo,example,sample}{,[-_.]*}.{c,cc,cpp,cxx,h,hh,hpp,hxx}"
+          ],
+          "scope": "resource",
+          "description": "Explicit exclusion patterns applied within the owning workspace root. Excluded files are disclosed in report coverage.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "vulsdetector.analysis.enableScanCache": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "markdownDescription": "Reuse complete Semgrep outcomes for unchanged files when source, rules, scanner version, build profile, and recovery mode all match. Incomplete or partial outcomes are never cached and cached results keep their original receipt."
+        },
+        "vulsdetector.analysis.sourceAdmissionLimit": {
+          "type": "integer",
+          "default": 10000,
+          "minimum": 0,
+          "scope": "resource",
+          "description": "Maximum number of source files admitted for analysis within this workspace root (default: 10000). Set to 0 for no admission cap. Limited runs disclose deferred files."
+        },
+        "vulsdetector.localAnalysisMaxFiles": {
+          "type": "integer",
+          "default": 500,
+          "minimum": 0,
+          "scope": "resource",
+          "description": "Maximum number of files loaded for interprocedural local analyses per repository scan (default: 500). Existing finding-bearing files are prioritized first. Skipped files remain incomplete in coverage."
+        },
+        "vulsdetector.localAnalysisMaxTotalBytes": {
+          "type": "integer",
+          "default": 32000000,
+          "minimum": 0,
+          "scope": "resource",
+          "description": "Maximum aggregate UTF-8 source bytes loaded for interprocedural local analyses per repository scan (default: 32000000). Skipped files remain incomplete in coverage."
+        },
+        "vulsdetector.analysis.compileDatabasePaths": {
+          "type": "array",
+          "default": [],
+          "scope": "resource",
+          "description": "Explicit compilation database paths (e.g. compile_commands.json) relative to the owning workspace root.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "vulsdetector.analysis.configurationIds": {
+          "type": "array",
+          "default": [],
+          "scope": "resource",
+          "description": "Specific build configuration IDs to select. An empty list selects one stable, disclosed default configuration rather than all profiles.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "vulsdetector.parseRecovery.mode": {
+          "type": "string",
+          "default": "project",
+          "enum": [
+            "off",
+            "project",
+            "save"
+          ],
+          "enumDescriptions": [
+            "Disable heuristic parse recovery entirely.",
+            "Enable parse recovery on explicit project/file scan commands.",
+            "Opt-in parse recovery during save actions."
+          ],
+          "scope": "resource",
+          "description": "Parse recovery mode: 'off' to disable, 'project' for explicit scan commands, or 'save' for opt-in recovery on save."
+        },
+        "vulsdetector.parseRecovery.perFileTimeoutMs": {
+          "type": "integer",
+          "default": 30000,
+          "minimum": 1000,
+          "maximum": 120000,
+          "scope": "resource",
+          "description": "Maximum parse recovery execution timeout per file in milliseconds (1000 to 120000 ms)."
+        },
+        "vulsdetector.parseRecovery.totalTimeoutMs": {
+          "type": "integer",
+          "default": 120000,
+          "minimum": 1000,
+          "maximum": 600000,
+          "scope": "resource",
+          "description": "Total parse recovery budget per scan in milliseconds (1000 to 600000 ms)."
+        },
+        "vulsdetector.parseRecovery.concurrency": {
+          "type": "integer",
+          "default": 2,
+          "minimum": 1,
+          "maximum": 4,
+          "scope": "resource",
+          "description": "Maximum concurrent parse recovery workers (1 to 4)."
+        },
+        "vulsdetector.kaggleAutoStart": {
+          "type": "boolean",
+          "default": false,
+          "scope": "machine",
+          "description": "Start or reuse the remote Kaggle Ollama service. Enable through the acceptance-evidence command after feasibility gates pass."
+        },
+        "vulsdetector.kaggleStopOnExit": {
+          "type": "boolean",
+          "default": true,
+          "scope": "machine",
+          "description": "Request shutdown and confirm notebook completion when the extension exits. Watchdogs remain active if the client crashes."
+        },
+        "vulsdetector.kaggleKernelId": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Private Kaggle notebook ID: owner/kernel-slug."
+        },
+        "vulsdetector.kaggleModelDataset": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Optional private model cache dataset: owner/dataset-slug. Requires kaggleModelCachePath."
+        },
+        "vulsdetector.kaggleModelCacheNotebook": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Optional completed private preparation notebook whose outputs contain the pinned model: owner/kernel-slug. Use either this or kaggleModelDataset, with kaggleModelCachePath."
+        },
+        "vulsdetector.kaggleModelCachePath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Mounted Ollama model store inside /kaggle/input, including its models directory. Cached blobs are hash verified before reuse."
+        },
+        "vulsdetector.kaggleEndpoint": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Assigned ngrok HTTPS domain for Kaggle remote compute."
+        },
+        "vulsdetector.kaggleCommand": {
+          "type": "string",
+          "default": "kaggle",
+          "scope": "machine",
+          "description": "Kaggle CLI executable. Authenticate once using kaggle auth login."
+        },
+        "vulsdetector.kagglePreflightPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Path to the reviewed policy/account preflight JSON record."
+        },
+        "vulsdetector.kaggleAcceptancePath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Path to raw measured feasibility evidence. All frozen gates must pass before automatic GPU startup."
+        },
+        "vulsdetector.targetDataModel": {
+          "type": "string",
+          "default": "unknown",
+          "enum": [
+            "unknown",
+            "ILP32",
+            "LP64",
+            "LLP64"
+          ],
+          "enumDescriptions": [
+            "Assume nothing. Only widths the C standard fixes are used, and no verdict carries a platform assumption. This is the default.",
+            "32-bit int, long and pointer (32-bit Linux, most 32-bit embedded targets).",
+            "32-bit int, 64-bit long and pointer (64-bit Linux, macOS, the BSDs).",
+            "32-bit int and long, 64-bit pointer (64-bit Windows)."
+          ],
+          "description": "The data model of the target this code is built for. It is never inferred from the source. Declaring one lets the analysis decide sizeof(int), sizeof(long) and printf width mismatches; every verdict that uses it records 'assumes <model> data model' in its evidence contract, because such a verdict can differ on another target."
+        },
+        "vulsdetector.semgrepRulesPath": {
+          "type": "string",
+          "default": "",
+          "description": "Windows path to your Semgrep rules YAML file (e.g. D:\\fyp\\vulsdetector-semgrep-rules-v2.yaml)"
+        },
+        "vulsdetector.semgrepCommand": {
+          "type": "string",
+          "default": "semgrep",
+          "description": "Command or Windows path used to run Semgrep."
+        },
+        "vulsdetector.semgrepCommandArgs": {
+          "type": "array",
+          "default": [],
+          "description": "Arguments inserted before Semgrep scan options. This supports policy-compatible launchers such as Python module entry points.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "vulsdetector.enableCppcheck": {
+          "type": "boolean",
+          "default": true,
+          "description": "Run Cppcheck alongside Semgrep during file and repository scans. Cppcheck failures do not discard Semgrep findings."
+        },
+        "vulsdetector.cppcheckCommand": {
+          "type": "string",
+          "default": "cppcheck",
+          "description": "Command or absolute path used to run Cppcheck."
+        },
+        "vulsdetector.enableGccAnalyzer": {
+          "type": "boolean",
+          "default": false,
+          "description": "Opt in to GCC -fanalyzer as an additional engine (compiles each C/C++ translation unit with the selected build profile and reads SARIF from stderr; no artifacts are written). Requires a trusted workspace and a GCC driver. Coverage is reported as partial or unknown unless the build context is certified; results are never cached."
+        },
+        "vulsdetector.gccAnalyzerCommand": {
+          "type": "string",
+          "default": "gcc",
+          "description": "Command or absolute path of the GCC driver used for -fanalyzer when no compilation database entry selects one."
+        },
+        "vulsdetector.cppcheckSecurityOnly": {
+          "type": "boolean",
+          "default": true,
+          "description": "Keep only Cppcheck findings with CWE metadata in the VulsDetector security queue."
+        },
+        "vulsdetector.cppcheckExhaustiveRepoScan": {
+          "type": "boolean",
+          "default": false,
+          "scope": "resource",
+          "description": "Use Cppcheck exhaustive analysis for repository scans. This can take longer than normal analysis."
+        },
+        "vulsdetector.cppcheckIncludePaths": {
+          "type": "array",
+          "default": [],
+          "description": "Additional include directories passed to Cppcheck.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "vulsdetector.codeqlCommand": {
+          "type": "string",
+          "default": "codeql",
+          "description": "Command or absolute path used to run the CodeQL CLI."
+        },
+        "vulsdetector.cCompilerCommand": {
+          "type": "string",
+          "default": "gcc",
+          "description": "Command or Windows path used for C syntax checks and CodeQL database builds."
+        },
+        "vulsdetector.cppCompilerCommand": {
+          "type": "string",
+          "default": "g++",
+          "description": "Command or Windows path used for C++ syntax checks and CodeQL database builds."
+        },
+        "vulsdetector.repairCMakeCommand": {
+          "type": "string",
+          "default": "cmake",
+          "description": "CMake executable for isolated CodeQL repair verification. Requires a self-contained CMake project at the workspace root."
+        },
+        "vulsdetector.repairNinjaCommand": {
+          "type": "string",
+          "default": "ninja",
+          "description": "Ninja executable used to build isolated CodeQL repair projects."
+        },
+        "vulsdetector.codeQLRepairTimeoutMs": {
+          "type": "number",
+          "default": 1200000,
+          "minimum": 1000,
+          "maximum": 3600000,
+          "description": "Total time budget for baseline and patched CodeQL repair analysis. Failures or incomplete checks keep Apply disabled."
+        },
+        "vulsdetector.repairTestCommand": {
+          "type": "string",
+          "default": "",
+          "description": "Optional command replayed during repair verification. It must contain {patchedFile}; {workspaceRoot} and {sourceFile} are also available. A non-zero exit blocks certification."
+        },
+        "vulsdetector.repairWitnessCommand": {
+          "type": "string",
+          "default": "",
+          "description": "Optional counterexample or regression-witness command replayed during repair verification. It must contain {patchedFile}; a non-zero exit blocks certification."
+        },
+        "vulsdetector.repairReplayTimeoutMs": {
+          "type": "number",
+          "default": 120000,
+          "minimum": 1000,
+          "maximum": 600000,
+          "description": "Timeout in milliseconds for each configured repair test or witness replay."
+        },
+        "vulsdetector.codeqlDbPath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional Windows path to a pre-built CodeQL database. Leave empty to auto-build per-file (recommended)."
+        },
+        "vulsdetector.enableMcpBridge": {
+          "type": "boolean",
+          "default": false,
+          "scope": "application",
+          "description": "Expose VulsDetector MCP tools for trusted local workspace folders."
+        },
+        "vulsdetector.enableCodeQL": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable CodeQL engine (auto-builds database on first scan; ~30s overhead). Disable for Semgrep-only scans."
+        },
+        "vulsdetector.askBeforeCodeQL": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask before running CodeQL deep analysis during a scan. Recommended because CodeQL can be slow on single files."
+        },
+        "vulsdetector.enableRepoCodeQL": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable CodeQL during repository scans. VulsDetector can use a configured build command, build-codeql.ps1, CMake, Make, or an auto-generated loose-source compile script."
+        },
+        "vulsdetector.askBeforeRepoCodeQL": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask before building/analyzing a repository CodeQL database during repo scans."
+        },
+        "vulsdetector.repoCodeQLBuildCommand": {
+          "type": "string",
+          "default": "",
+          "description": "Build command used for repo-level CodeQL database creation. Leave empty to auto-detect common build systems or generate a simple source-file compile script."
+        },
+        "vulsdetector.repoCodeQLQuerySuite": {
+          "type": "string",
+          "default": "",
+          "description": "CodeQL query suite or query path used for repository CodeQL analysis. If set, this overrides the scan profile."
+        },
+        "vulsdetector.codeQLScanProfile": {
+          "type": "string",
+          "enum": [
+            "standard",
+            "deep",
+            "quality"
+          ],
+          "default": "standard",
+          "description": "CodeQL query profile. Deep mode adds experimental and VulsDetector custom security queries."
+        },
+        "vulsdetector.enableCustomCodeQLQueries": {
+          "type": "boolean",
+          "default": true,
+          "description": "Run VulsDetector's custom C/C++ security queries."
+        },
+        "vulsdetector.allocatorModels": {
+          "type": "array",
+          "default": [],
+          "description": "CodeQL custom allocator models.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "namespace": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "subtypes": {
+                "type": "boolean",
+                "default": false
+              },
+              "name": {
+                "type": "string"
+              },
+              "sizeArg": {
+                "type": "string",
+                "default": ""
+              },
+              "multArg": {
+                "type": "string",
+                "default": ""
+              },
+              "reallocPtrArg": {
+                "type": "string",
+                "default": ""
+              },
+              "requiresDealloc": {
+                "type": "boolean",
+                "default": true
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "vulsdetector.deallocatorModels": {
+          "type": "array",
+          "default": [],
+          "description": "CodeQL custom deallocator models.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "namespace": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "subtypes": {
+                "type": "boolean",
+                "default": false
+              },
+              "name": {
+                "type": "string"
+              },
+              "freedArg": {
+                "type": "string",
+                "default": "0"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "vulsdetector.ollamaUrl": {
+          "type": "string",
+          "default": "http://localhost:11434/api/chat",
+          "description": "Ollama API endpoint"
+        },
+        "vulsdetector.ollamaTimeoutMs": {
+          "type": "number",
+          "default": 300000,
+          "minimum": 1000,
+          "description": "Timeout in milliseconds for each Ollama explanation or remediation request. Local CPU inference may need more than 45 seconds."
+        },
+        "vulsdetector.explainerProvider": {
+          "type": "string",
+          "enum": [
+            "ollama",
+            "groq",
+            "gemini",
+            "auto"
+          ],
+          "default": "ollama",
+          "description": "LLM backend for vulnerability explanations."
+        },
+        "vulsdetector.groqApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Groq API key. Cloud mode sends selected source-code snippets to Groq."
+        },
+        "vulsdetector.groqExplainerModel": {
+          "type": "string",
+          "default": "openai/gpt-oss-120b",
+          "description": "Groq model used for explainer and repair-loop calls."
+        },
+        "vulsdetector.geminiApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Gemini API key. Prefer using VulsDetector: Set Gemini API Key so it is stored securely."
+        },
+        "vulsdetector.geminiExplainerModel": {
+          "type": "string",
+          "default": "gemini-3.1-flash-lite",
+          "description": "Gemini model used when Gemini is selected or Auto fallback reaches Gemini."
+        },
+        "vulsdetector.ollamaExplainerModel": {
+          "type": "string",
+          "default": "vulsdetector-explainer",
+          "description": "Ollama model used for explanation, custom-rule, and threat-model generation."
+        },
+        "vulsdetector.autoExplainCriticalAlerts": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically generate an explanation and verified fix only for alerts ranked high or proven by deterministic evidence. Other alerts remain manual."
+        },
+        "vulsdetector.enableAiTriage": {
+          "type": "boolean",
+          "default": false,
+          "description": "Opt in to asynchronous AI alert triage after scanner findings are displayed. Triage returns supports, refutes, or needs context; it never hides alerts or creates an applicable fix."
+        },
+        "vulsdetector.maxAiTriageAlerts": {
+          "type": "number",
+          "default": 10,
+          "minimum": 0,
+          "description": "Maximum highest-priority alerts sent for optional AI triage per scan (0 defaults up to vulsdetector.aiTriageHardCeiling)."
+        },
+        "vulsdetector.aiTriageHardCeiling": {
+          "type": "integer",
+          "default": 50,
+          "minimum": 1,
+          "maximum": 50,
+          "description": "Operational hard ceiling on AI triage alerts processed per scan. Lower values cap scans further; cannot exceed 50."
+        },
+        "vulsdetector.enableAiTriageContextEscalation": {
+          "type": "boolean",
+          "default": true,
+          "description": "Allow one bounded follow-up triage request when the first result identifies specific missing context. Only requested local evidence categories are retrieved."
+        },
+        "vulsdetector.enableFindingBaseline": {
+          "type": "boolean",
+          "default": true,
+          "description": "Compare stable finding fingerprints with the previous scan of this workspace and add new/changed/existing state as review-priority evidence. Baselines are stored in VS Code workspace state, not source files."
+        },
+        "vulsdetector.maxAutoCriticalExplanations": {
+          "type": "number",
+          "default": 3,
+          "minimum": 0,
+          "description": "Maximum critical alerts to explain automatically per scan (0 defaults up to vulsdetector.autoExplainHardCeiling)."
+        },
+        "vulsdetector.autoExplainHardCeiling": {
+          "type": "integer",
+          "default": 25,
+          "minimum": 1,
+          "maximum": 25,
+          "description": "Operational hard ceiling on automatic explanations processed per scan. Lower values cap scans further; cannot exceed 25."
+        },
+        "vulsdetector.useTemplateExplanationFallback": {
+          "type": "boolean",
+          "default": false,
+          "description": "Use a scanner-evidence fallback if the selected explainer fails or returns invalid JSON."
+        },
+        "vulsdetector.enableCache": {
+          "type": "boolean",
+          "default": true,
+          "description": "Cache LLM explanations in .vulsdetector-cache.json to save time and API costs."
+        },
+        "vulsdetector.rulesetSelection": {
+          "type": "string",
+          "enum": [
+            "default",
+            "embedded",
+            "custom"
+          ],
+          "default": "default",
+          "description": "Select the ruleset to use. Default uses vulsdetector-semgrep-rules-v2.yaml, embedded uses IoT/Embedded specific rules. Custom uses semgrepRulesPath."
+        },
+        "vulsdetector.enableLiveLinting": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable live linting in the background when you save a C/C++ file using Semgrep. CodeQL and LLM verification are skipped during live linting for performance."
+        },
+        "vulsdetector.liveLintMaxFileSizeKb": {
+          "type": "number",
+          "default": 512,
+          "minimum": 0,
+          "description": "Maximum file size in KiB for live save-time linting. Use 0 to disable the size cap."
+        },
+        "vulsdetector.liveLintDebounceMs": {
+          "type": "number",
+          "default": 250,
+          "minimum": 0,
+          "maximum": 5000,
+          "description": "Delay in milliseconds before starting save-time live linting. Rapid saves are coalesced and stale results are discarded."
+        },
+        "vulsdetector.enablePersistentLiveScanner": {
+          "type": "boolean",
+          "default": false,
+          "description": "Experimental: reuse a local Semgrep LSP worker for faster saved-file scans, with automatic fallback to the standard CLI scanner."
+        },
+        "vulsdetector.semgrepLspCommand": {
+          "type": "string",
+          "default": "semgrep",
+          "description": "Experimental Semgrep executable that supports the lsp subcommand. This is independent from semgrepCommand."
+        },
+        "vulsdetector.semgrepLspCommandArgs": {
+          "type": "array",
+          "default": [],
+          "description": "Arguments inserted before the Semgrep lsp subcommand.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "vulsdetector.enableInstantSecretLinting": {
+          "type": "boolean",
+          "default": true,
+          "description": "Detect likely hard-coded secrets in unsaved C/C++ editor text without launching external scanners."
+        },
+        "vulsdetector.instantLintDebounceMs": {
+          "type": "number",
+          "default": 400,
+          "minimum": 0,
+          "maximum": 5000,
+          "description": "Typing pause before in-memory instant secret diagnostics are refreshed."
+        },
+        "vulsdetector.privacyMode": {
+          "type": "boolean",
+          "default": false,
+          "description": "Strict Local-Only Privacy Mode. Blocks Groq and Gemini at their request boundaries, forces local providers, and requires the Ollama endpoint to use localhost, 127.0.0.1, or ::1."
+        },
+        "vulsdetector.enableContextResolution": {
+          "type": "boolean",
+          "default": true,
+          "description": "Resolve facts the enclosing function does not contain — such as a buffer capacity declared in another file or sized by a macro — from the workspace. Resolution only adds cited evidence; it never suppresses or hides an alert."
+        },
+        "vulsdetector.contextResolutionMaxFiles": {
+          "type": "number",
+          "default": 4000,
+          "minimum": 0,
+          "scope": "resource",
+          "description": "Maximum number of C/C++ files indexed for context resolution (0 for uncapped file count, still bounded by byte limits). Lower this if scanning a very large repository makes the first scan slow."
+        },
+        "vulsdetector.repoCodeQLAutoBuildMaxSources": {
+          "type": "number",
+          "default": 400,
+          "minimum": 0,
+          "scope": "resource",
+          "description": "Maximum compilable sources the auto CodeQL fallback build may compile. Above this, CodeQL is refused unless an explicit build command, compile_commands.json, CMakeLists.txt, or Makefile exists. 0 disables the auto fallback build entirely."
+        },
+        "vulsdetector.repoCodeQLBuildTimeoutMs": {
+          "type": "number",
+          "default": 600000,
+          "minimum": 1000,
+          "scope": "resource",
+          "description": "Timeout in milliseconds for the CodeQL database build command. A refused plan never starts this timer."
+        },
+        "vulsdetector.diagnostics.scope": {
+          "type": "string",
+          "enum": [
+            "all",
+            "changed"
+          ],
+          "default": "all",
+          "enumDescriptions": [
+            "Report every finding in the Problems panel.",
+            "Report findings on lines this working tree has changed. Proven violations are always reported, wherever they are."
+          ],
+          "markdownDescription": "Which findings reach the Problems panel. Industrial studies measure the same analyser at roughly a 70% fix rate when a warning lands on the code under review, against near zero on a batch dashboard ([Infer, CACM 2019](https://doi.org/10.1145/3338112); [Tricorder, CACM 2018](https://doi.org/10.1145/3188720)). `changed` narrows the panel to your own edits — but a finding with a *violation-supported* verdict is never hidden, because the setting exists to cut noise, not to hide proven bugs. Requires a git repository; with no diff available this behaves as `all`."
+        },
+        "vulsdetector.useNewReportPanel": {
+          "type": "boolean",
+          "default": false,
+          "description": "Use the rebuilt report panel. The previous panel remains available until parity is confirmed."
+        },
+        "vulsdetector.liveLint.evidence": {
+          "type": "string",
+          "enum": [
+            "annotate",
+            "filter",
+            "off"
+          ],
+          "default": "annotate",
+          "enumDescriptions": [
+            "Adjudicate on save and annotate findings with their evidence status; bounded-safety findings appear as informational diagnostics.",
+            "Adjudicate on save and hide alerts with bounded-safety evidence. This narrows the editor view; it does not prove an entire function or repository safe.",
+            "Publish raw scanner output without adjudication."
+          ],
+          "markdownDescription": "Controls how live diagnostics on save are adjudicated by the evidence-contract pipeline. When set to `annotate` (default), all findings remain visible and bounded-safety findings appear as informational diagnostics. When set to `filter`, findings with bounded-safety evidence are hidden in the editor (this narrows live diagnostics and does not prove the code safe). When set to `off`, raw scanner diagnostics are published without adjudication."
+        },
+        "vulsdetector.experimental.contextLookup.enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable experimental Phase 3 LLM-assisted context lookup pilot. Default is false (off)."
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "vulsdetector",
+          "title": "VulsDetector",
+          "icon": "resources/vulsdetector.svg"
+        }
+      ]
+    },
+    "views": {
+      "vulsdetector": [
+        {
+          "id": "vulsdetector.findingsTree",
+          "name": "Findings"
+        },
+        {
+          "id": "vulsdetector.engineHealthTree",
+          "name": "Engine & Tooling Health"
+        },
+        {
+          "id": "vulsdetector.assistant",
+          "name": "VulsDetector Assistant",
+          "type": "webview"
+        }
+      ]
+    },
+    "menus": {
+      "view/item/context": [
+        {
+          "command": "vulsdetector.setTeamTriage",
+          "when": "view == vulsdetector.findingsTree && viewItem == finding",
+          "group": "triage@1"
+        },
+        {
+          "command": "vulsdetector.createSecurityIssueDraft",
+          "when": "view == vulsdetector.findingsTree && viewItem == finding",
+          "group": "triage@2"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "vulsdetector.scanFile",
+          "when": "view == vulsdetector.findingsTree",
+          "group": "navigation@1"
+        },
+        {
+          "command": "vulsdetector.openFullReport",
+          "when": "view == vulsdetector.findingsTree",
+          "group": "navigation@4"
+        },
+        {
+          "command": "vulsdetector.toggleFindingsGrouping",
+          "when": "view == vulsdetector.findingsTree",
+          "group": "navigation@5"
+        },
+        {
+          "command": "vulsdetector.refreshEngineHealth",
+          "when": "view == vulsdetector.engineHealthTree",
+          "group": "navigation"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "vulsdetector.applyPreviewedFix",
+          "when": "resourceScheme == vulsdetector-suggested-fix",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "vulsdetector.scanFile",
+          "when": "resourceExtname == .cpp || resourceExtname == .cc || resourceExtname == .cxx || resourceExtname == .c || resourceExtname == .h || resourceExtname == .hpp || resourceExtname == .hh || resourceExtname == .hxx",
+          "group": "navigation"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "vulsdetector.scanRepository",
+          "when": "explorerResourceIsFolder",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "preview-apply:test": "npm run compile-tests && node scripts/suggested_fix_preview_test.cjs && node scripts/preview_apply_test.cjs && node scripts/preview_apply_ui_test.cjs && node scripts/preview_apply_host_test.cjs && node scripts/preview_document_lifecycle_test.cjs && node scripts/manual_apply_report_test.cjs",
+    "recovery:test": "npm run compile-tests && node scripts/recovery_mapping_test.cjs && node scripts/recovery_coordinator_test.cjs && node scripts/recovery_process_budget_test.cjs && node scripts/cxx_keyword_rename_test.cjs && node scripts/preprocess_slice_test.cjs && node scripts/parse_error_surfacing_test.cjs",
+    "recovery:integration": "npm run compile-tests && node scripts/recovery_semgrep_smoke.cjs && node scripts/evaluator_recovery_test.cjs && node scripts/evaluator_recovery_smoke.cjs",
+    "evaluator-recovery:test": "npm run compile-tests && node scripts/evaluator_recovery_test.cjs",
+    "coverage-export:test": "npm run compile-tests && node scripts/coverage_export_test.cjs && node scripts/finding_export_test.cjs && node scripts/g3_s4_host_test.cjs && node scripts/threat_coverage_host_test.cjs",
+    "setup-analysis:test": "npm run compile-tests && node scripts/analysis_settings_test.cjs && node scripts/setup_analysis_guidance_test.cjs && node scripts/setup_analysis_guidance_regression_test.cjs && node scripts/analysis_setup_host_test.cjs",
+    "source-discovery:test": "npm run compile-tests && node scripts/source_discovery_test.cjs",
+    "local-analysis-budget:test": "npm run compile-tests && node scripts/local_analysis_budget_test.cjs",
+    "codeql-build-plan:test": "npm run compile-tests && node scripts/codeql_build_plan_test.cjs",
+    "sarif-columns:test": "npm run compile-tests && node scripts/sarif_columns_test.cjs",
+    "sink-anchor:test": "npm run compile-tests && node scripts/sink_anchor_test.cjs",
+    "sink-anchor-entry-points:test": "npm run compile-tests && node scripts/sink_anchor_entry_points_test.cjs",
+    "vscode:prepublish": "npm run package",
+    "compile": "npm run check-types && npm run lint && node esbuild.js",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "npm run check-types && npm run lint && node esbuild.js --production && node scripts/write_build_info.cjs",
+    "package:vsix": "npm run package && npx vsce package",
+    "package:vsix:smoke": "node scripts/vsix_smoke_test.cjs",
+    "package:vsix:smoke:unit": "node scripts/vsix_smoke_test_unit.cjs",
+    "smoke": "npm run compile && node scripts/smoke_test.cjs",
+    "integration": "npm run compile && node scripts/integration_test.cjs",
+    "integration:fast": "npm run compile && node scripts/integration_test.cjs --skip-codeql",
+    "integration:cppcheck": "npm run compile && node scripts/integration_test.cjs --cppcheck-only",
+    "corpus:test": "npm run compile-tests && node scripts/corpus_test.cjs",
+    "rule-recall:test": "node scripts/rule_recall_regression_test.cjs && node scripts/rule_source_offset_test.cjs && node scripts/rule_strlen_last_read_test.cjs && node scripts/rule_malloc_guards_test.cjs && node scripts/rule_extent_allocation_leads_test.cjs && node scripts/embedded_rules_test.cjs",
+    "adjudication:test": "npm run compile-tests && node scripts/adjudication_test.cjs",
+    "evidence-contract:test": "npm run compile-tests && node scripts/evidence_contract_test.cjs",
+    "finding-clusters:test": "npm run compile-tests && node scripts/finding_clusters_test.cjs",
+    "evidence-vocabulary:test": "npm run compile-tests && node scripts/evidence_vocabulary_test.cjs",
+    "report-model:test": "npm run compile-tests && node scripts/report_model_test.cjs",
+    "report-view-model:test": "npm run compile-tests && node scripts/report_view_model_test.cjs",
+    "evaluation:primevul": "npm run compile-tests && node scripts/evaluate_primevul.cjs",
+    "evaluation:diversevul": "npm run compile-tests && node scripts/evaluate_diversevul.cjs",
+    "evaluation:secvuleval": "npm run compile-tests && node scripts/evaluate_secvuleval.cjs",
+    "evaluation:llm-judge": "npm run compile-tests && node scripts/evaluate_llm_judge.cjs",
+    "evaluation:juliet-scoring:test": "node scripts/juliet_scoring_test.cjs",
+    "compiler-facts:test": "npm run compile-tests && node scripts/compiler_facts_test.cjs",
+    "compiler-filtered:test": "npm run compile-tests && node scripts/compiler_filtered_ast_test.cjs",
+    "structural-ranges:test": "npm run compile-tests && node scripts/structural_numeric_test.cjs && node scripts/compiler_target_layout_test.cjs && node scripts/structural_range_loop_test.cjs && node scripts/structural_analysis_test.cjs",
+    "interval-analyzer:test": "npm run compile-tests && node scripts/interval_analyzer_test.cjs",
+    "function-summaries:test": "npm run compile-tests && node scripts/function_summaries_test.cjs",
+    "constraint-solver:test": "npm run compile-tests && node scripts/constraint_solver_test.cjs",
+    "macro-resolver:test": "npm run compile-tests && node scripts/macro_resolver_test.cjs",
+    "declaration-index:test": "npm run compile-tests && node scripts/declaration_index_test.cjs",
+    "format-provenance:test": "npm run compile-tests && node scripts/format_provenance_test.cjs",
+    "format-arg-types:test": "npm run compile-tests && node scripts/format_arg_types_test.cjs",
+    "allocation-arithmetic:test": "npm run compile-tests && node scripts/allocation_arithmetic_test.cjs",
+    "lemma-verifier:test": "npm run compile-tests && node scripts/lemma_verifier_test.cjs",
+    "bmc:test": "npm run compile-tests && node scripts/bmc_test.cjs",
+    "witness-harness:test": "npm run compile-tests && node scripts/witness_harness_test.cjs",
+    "allocation-capacity:test": "npm run compile-tests && node scripts/allocation_capacity_test.cjs",
+    "caller-capacity:test": "npm run compile-tests && node scripts/caller_capacity_test.cjs",
+    "write-length:test": "npm run compile-tests && node scripts/write_length_test.cjs",
+    "parse-errors:test": "npm run compile-tests && node scripts/parse_error_surfacing_test.cjs",
+    "cxx-rename:test": "node scripts/cxx_keyword_rename_test.cjs",
+    "preprocess-slice:test": "node scripts/preprocess_slice_test.cjs",
+    "null-dereference:test": "npm run compile-tests && node scripts/null_dereference_test.cjs",
+    "context-resolution:test": "npm run compile-tests && node scripts/context_resolution_test.cjs",
+    "workspace-context:test": "npm run compile-tests && node scripts/workspace_context_test.cjs",
+    "sanitizer-confirmation:test": "npm run compile-tests && node scripts/sanitizer_confirmation_test.cjs",
+    "codeql-query:test": "node scripts/codeql_query_test.cjs",
+    "codeql-failure:test": "npm run compile-tests && node scripts/codeql_failure_diagnostics_test.cjs",
+    "codeql-path-coverage:test": "node scripts/codeql_path_coverage_test.cjs",
+    "juliet-testcase-groups:test": "node scripts/juliet_testcase_groups_test.cjs",
+    "soundness:audit": "npm run compile-tests && node scripts/soundness_audit.cjs",
+    "soundness:real": "npm run compile-tests && node scripts/audit_real_findings.cjs ../../unseen_evaluation/repos_c --scan=unseen-c-v53-post12 --require-repos",
+    "soundness:real:supplemental": "npm run compile-tests && node scripts/audit_real_findings.cjs ../../unseen_evaluation/repos_c --scan=unseen-c-v53-post12 --supplemental=evaluation/real-code-audit-inputs.json --require-repos",
+    "audit-real-operators:test": "npm run compile-tests && node scripts/audit_real_operators_test.cjs",
+    "soundness-coverage-matrix:test": "npm run compile-tests && node scripts/soundness_coverage_matrix_test.cjs",
+    "soundness:matrix": "node scripts/soundness_coverage_matrix.cjs",
+    "probe-record:test": "npm run compile-tests && node scripts/probe_record_test.cjs",
+    "large-repo-scale:test": "npm run compile-tests && node scripts/large_repo_scale_test.cjs",
+    "audit-real-inputs:test": "npm run compile-tests && node scripts/audit_real_inputs_test.cjs",
+    "last-iteration:replay": "node scripts/last_iteration_replay.cjs",
+    "last-iteration:replay:test": "node scripts/last_iteration_replay_test.cjs",
+    "last-iteration:campaign": "node scripts/last_iteration_campaign.cjs",
+    "last-iteration:campaign:test": "node scripts/campaign_scan_receipt_test.cjs && node scripts/last_iteration_campaign_test.cjs",
+    "accuracy:gate": "npm run compile && npm run corpus:test && npm run adjudication:test && npm run evidence-contract:test && npm run finding-clusters:test && npm run unresolved-ranking:test && npm run unresolved-ranking-integration:test && npm run dataset-audit-ladder:test && npm run diff-scope:test && npm run live-diagnostics:test && npm run report-panel:test && npm run null-dereference:test && npm run format-arg-types:test && npm run allocation-arithmetic:test && npm run lemma-verifier:test && npm run bmc:test && npm run witness-harness:test && npm run witness-eligibility:test && npm run parse-errors:test && npm run cxx-rename:test && npm run preprocess-slice:test && npm run evaluation && npm run evaluation:reviewed && node scripts/soundness_audit.cjs",
+    "ranking:test": "npm run compile && node scripts/integration_test.cjs --ranking-only",
+    "unresolved-ranking:test": "npm run compile-tests && node scripts/unresolved_ranking_test.cjs",
+    "unresolved-ranking:eval-test": "npm run compile-tests && node scripts/evaluate_unresolved_ranking_test.cjs",
+    "unresolved-ranking-integration:test": "npm run compile && node scripts/unresolved_ranking_integration_test.cjs",
+    "dataset-audit-ladder:test": "npm run compile-tests && node scripts/dataset_audit_ladder_test.cjs",
+    "ai-triage:test": "npm run compile-tests && node scripts/ai_triage_test.cjs",
+    "live-scan:test": "npm run compile-tests && node scripts/live_scan_test.cjs",
+    "persistent-scan:test": "npm run compile-tests && node scripts/persistent_scan_manager_test.cjs",
+    "persistent-scan:failure": "npm run compile-tests && node scripts/semgrep_lsp_failure_test.cjs",
+    "persistent-scan:integration": "npm run compile-tests && node scripts/semgrep_lsp_worker_test.cjs",
+    "persistent-scan:multifile": "npm run compile-tests && node scripts/semgrep_lsp_multifile_test.cjs",
+    "live-scan:benchmark": "node scripts/live_scan_benchmark.cjs",
+    "live-scan:lsp-prototype": "node scripts/semgrep_lsp_prototype.cjs",
+    "dynamic:test": "node scripts/dynamic_test.cjs",
+    "evaluation": "npm run compile-tests && node scripts/evaluate_adjudication.cjs",
+    "evaluation:prepare-build-config": "node scripts/prepare_repo_build_config.cjs",
+    "evaluation:external-repos": "npm run compile-tests && node scripts/evaluate_external_repositories.cjs .vulsdetector-tmp/random-repo-evaluation",
+    "evaluation:juliet": "npm run compile-tests && node scripts/evaluate_juliet.cjs .vulsdetector-tmp/juliet-cpp-1.3",
+    "evaluation:juliet:development": "npm run compile-tests && node scripts/evaluate_juliet.cjs .vulsdetector-tmp/juliet-cpp-1.3 --partition=development",
+    "evaluation:juliet:validation": "npm run compile-tests && node scripts/evaluate_juliet.cjs .vulsdetector-tmp/juliet-cpp-1.3 --partition=validation",
+    "evaluation:juliet:frozen": "npm run compile-tests && node scripts/evaluate_juliet.cjs .vulsdetector-tmp/juliet-cpp-1.3 --partition=frozenTest --open-frozen",
+    "evaluation:juliet:v2:development": "npm run compile-tests && node scripts/evaluate_juliet.cjs .vulsdetector-tmp/juliet-cpp-1.3 --generation=2 --partition=development",
+    "evaluation:juliet:v2:validation": "npm run compile-tests && node scripts/evaluate_juliet.cjs .vulsdetector-tmp/juliet-cpp-1.3 --generation=2 --partition=validation",
+    "evaluation:juliet:v2:frozen": "npm run compile-tests && node scripts/evaluate_juliet.cjs .vulsdetector-tmp/juliet-cpp-1.3 --generation=2 --partition=frozenTest --open-frozen",
+    "accuracy-generation2:lock": "node scripts/freeze_accuracy_generation2_implementation.cjs --freeze",
+    "accuracy-generation2:verify-lock": "node scripts/freeze_accuracy_generation2_implementation.cjs",
+    "accuracy-generation2:finalize": "node scripts/finalize_accuracy_generation2.cjs",
+    "accuracy-improvement:lock": "node scripts/freeze_accuracy_improvement_implementation.cjs --freeze",
+    "accuracy-improvement:verify-lock": "node scripts/freeze_accuracy_improvement_implementation.cjs",
+    "review-batches": "node scripts/generate_review_batches.cjs",
+    "evaluation:reviewed": "npm run compile-tests && node scripts/evaluate_reviewed_alerts.cjs",
+    "evaluation:comparison": "node scripts/assemble_comparison.cjs",
+    "selftest": "npm run smoke && npm run integration",
+    "abstention:guard": "node scripts/abstention_guard.cjs",
+    "compile-tests": "tsc -p . --outDir out && node scripts/abstention_guard.cjs && node scripts/core_import_guard.cjs",
+    "explain-deadline:test": "npm run compile-tests && node scripts/explain_deadline_test.cjs && node scripts/explainer_host_test.cjs && node scripts/advisory_budget_test.cjs",
+    "kaggle:test": "npm run compile-tests && node scripts/kaggle_session_test.cjs && node scripts/kaggle_runtime_test.cjs && node scripts/kaggle_integration_test.cjs && node scripts/kaggle_manual_connection_test.cjs",
+    "explainer:test": "npm run compile-tests && node scripts/explainer_contract_test.cjs && node scripts/explainer_context_test.cjs && node scripts/explainer_host_test.cjs && node scripts/explainer_repair_behavior_test.cjs && node scripts/repair_certification_test.cjs && node scripts/explainer_grounding_test.cjs",
+    "advisory-budget:test": "npm run compile-tests && node scripts/advisory_budget_test.cjs",
+    "codeql-repair:test": "npm run compile-tests && node scripts/codeql_repair_test.cjs && node scripts/codeql_repair_host_test.cjs",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "report-provider:test": "npm run compile-tests && npm run compile && node scripts/report_provider_selection_test.cjs",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vscode-test",
+    "verify:refactor": "npm run compile-tests && npm run compile && node scripts/refactor/baseline_tests.mjs",
+    "golden:check": "node scripts/golden/check.cjs",
+    "pilot:setup": "python scripts/setup_pilot_benchmark.py clone",
+    "pilot:preflight": "python scripts/setup_pilot_benchmark.py preflight",
+    "pilot:scan": "python scripts/setup_pilot_benchmark.py scan",
+    "pilot:sample": "python scripts/setup_pilot_benchmark.py sample",
+    "pilot:blind": "python scripts/setup_pilot_benchmark.py blind",
+    "pilot:validate": "python scripts/validate_pilot_benchmark.py",
+    "pilot:review:prepare": "python scripts/prepare_pilot_review.py generate",
+    "pilot:review:validate": "python scripts/prepare_pilot_review.py validate",
+    "pilot:review:compare": "python scripts/compare_pilot_reviews.py",
+    "pilot:review:freeze": "python scripts/freeze_pilot_validation.py",
+    "pilot:ranking:evaluate": "npm run compile-tests && node scripts/evaluate_pilot_ranking.cjs",
+    "accuracy:expanded": "npm run compile-tests && node scripts/evaluate_expanded_accuracy.cjs",
+    "public-fixes:freeze": "node scripts/freeze_public_fix_benchmark.cjs",
+    "public-fixes:evaluate": "npm run compile-tests && node scripts/evaluate_public_fix_benchmark.cjs",
+    "public-fixes:project-aware": "npm run compile-tests && node scripts/evaluate_public_fix_project_aware.cjs",
+    "public-fixes:project-aware:dry-run": "npm run compile-tests && node scripts/evaluate_public_fix_project_aware.cjs --dry-run",
+    "public-fixes:project-aware:freeze": "node scripts/evaluate_public_fix_project_aware.cjs --freeze-implementation",
+    "public-fixes:project-aware:validation": "npm run compile-tests && node scripts/evaluate_public_fix_project_aware.cjs --validation",
+    "public-fixes:project-aware:summary": "node scripts/summarize_project_aware_accuracy.cjs",
+    "witness-eligibility:test": "npm run compile-tests && node scripts/witness_eligibility_test.cjs",
+    "diff-scope:test": "npm run compile-tests && node scripts/diff_scope_test.cjs",
+    "report-filter:test": "npm run compile-tests && node scripts/report_filter_test.cjs",
+    "report-panel:test": "node scripts/report_panel_filter_test.cjs",
+    "report-panel-selection:test": "npm run compile-tests && node scripts/report_panel_selection_test.cjs",
+    "report-state:test": "npm run compile-tests && node scripts/report_state_test.cjs",
+    "report-virtual-list:test": "npm run compile-tests && node scripts/report_virtual_list_test.cjs",
+    "report-bundle:test": "npm run compile && node scripts/report_bundle_test.cjs",
+    "report-client-wiring:test": "npm run compile && node scripts/report_client_wiring_test.cjs",
+    "report-overview:test": "npm run compile-tests && node scripts/report_overview_test.cjs",
+    "proof-trail:native-test": "npm test -- --grep \"Native cross-file proof trail\" --fail-zero",
+    "proof-trail:test": "npm run compile-tests && node scripts/proof_trail_test.cjs",
+    "report-finding-card:test": "npm run compile-tests && node scripts/report_finding_card_test.cjs",
+    "report-worklist:test": "npm run compile-tests && node scripts/report_worklist_test.cjs",
+    "report-panel-host:test": "npm run compile-tests && node scripts/report_panel_host_test.cjs",
+    "assistant:test": "npm run compile-tests && node scripts/assistant_test.cjs",
+    "live-diagnostics:test": "npm run compile-tests && node scripts/live_diagnostics_test.cjs",
+    "finding-assessment:test": "npm run compile-tests && node scripts/finding_assessment_test.cjs",
+    "codeql-refresh:test": "npm run compile-tests && node scripts/codeql_refresh_integration_test.cjs",
+    "codeql-deep-analysis:test": "npm run compile-tests && node scripts/codeql_deep_analysis_production_test.cjs",
+    "profile-middle-pipeline:test": "node scripts/profile_middle_pipeline_test.cjs",
+    "fact-resolver:test": "npm run compile-tests && node scripts/fact_resolver_test.cjs",
+    "context-lookup:test": "npm run compile-tests && node scripts/context_lookup_test.cjs",
+    "compare-middle-pipeline:test": "npm run compile-tests && node scripts/middle_pipeline_comparison_test.cjs",
+    "middle-pipeline-regression:test": "npm run compile-tests && node scripts/middle_pipeline_gaps_regression_test.cjs",
+    "context-lookup-budget:test": "npm run compile-tests && node scripts/context_lookup_budget_test.cjs",
+    "context-lookup-pilot:test": "npm run compile-tests && node scripts/context_lookup_pilot_test.cjs && node scripts/context_lookup_budget_test.cjs",
+    "ranking:approaches:compare": "npm run compile-tests && node scripts/evaluate_ranking_approaches.cjs",
+    "ranking:approaches:test": "npm run compile-tests && node scripts/ranking_approaches_evaluator_test.cjs",
+    "repo-scan-cancel:test": "npm run compile-tests && node scripts/repo_scan_cancel_host_test.cjs",
+    "panel:calibration:prepare": "npm run compile-tests && node scripts/prepare_panel_calibration_packet.cjs",
+    "panel:raw:scan": "node scripts/scan_panel_raw_candidates.cjs",
+    "panel:heldout:prepare": "npm run compile-tests && node scripts/prepare_panel_heldout_materials.cjs",
+    "panel:crosswalk": "node scripts/prepare_panel_comparator_crosswalk.cjs",
+    "panel:compare-versions": "node scripts/compare_panel_versions.cjs",
+    "panel:score": "npm run compile-tests && node scripts/score_panel_evaluation.cjs",
+    "panel:test": "npm run compile-tests && node scripts/panel_evaluation_test.cjs && node scripts/panel_scoring_cli_test.cjs && node scripts/panel_rehearsal_test.cjs",
+    "panel:published": "node scripts/score_published_benchmark.cjs",
+    "panel:published:test": "npm run compile-tests && node scripts/published_benchmark_test.cjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "@types/mocha": "^10.0.7",
+    "@types/node": "^20.19.39",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^8.3.0",
+    "@typescript-eslint/parser": "^8.3.0",
+    "@vscode/test-cli": "^0.0.10",
+    "@vscode/test-electron": "^2.4.1",
+    "esbuild": "^0.23.0",
+    "eslint": "^9.9.1",
+    "npm-run-all": "^4.1.5",
+    "playwright": "1.58.2",
+    "typescript": "^5.5.4",
+    "typescript-eslint": "^8.59.1",
+    "z3-solver": "^5.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vulsdetector/vulsdetector"
+  }
+}

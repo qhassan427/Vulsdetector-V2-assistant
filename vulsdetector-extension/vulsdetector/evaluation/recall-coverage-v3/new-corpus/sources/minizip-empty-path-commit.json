@@ -1,0 +1,101 @@
+{
+  "sha": "341760887456e78ed9b86b5b3008c3ddfbd96f97",
+  "node_id": "C_kwDOADFexNoAKDM0MTc2MDg4NzQ1NmU3OGVkOWI4NmI1YjMwMDhjM2RkZmJkOTZmOTc",
+  "commit": {
+    "author": {
+      "name": "pmqs",
+      "email": "pmqs@cpan.org",
+      "date": "2023-11-12T16:53:51Z"
+    },
+    "committer": {
+      "name": "Nathan Moinvaziri",
+      "email": "nathan@nathanm.com",
+      "date": "2023-11-13T17:38:50Z"
+    },
+    "message": "Check for zero length path in mz_path_has_slash\n\nFix for https://github.com/zlib-ng/minizip-ng/issues/739",
+    "tree": {
+      "sha": "e1c1d4ccd642be269bb4f0fa7a9ee640e9212c69",
+      "url": "https://api.github.com/repos/zlib-ng/minizip-ng/git/trees/e1c1d4ccd642be269bb4f0fa7a9ee640e9212c69"
+    },
+    "url": "https://api.github.com/repos/zlib-ng/minizip-ng/git/commits/341760887456e78ed9b86b5b3008c3ddfbd96f97",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/zlib-ng/minizip-ng/commits/341760887456e78ed9b86b5b3008c3ddfbd96f97",
+  "html_url": "https://github.com/zlib-ng/minizip-ng/commit/341760887456e78ed9b86b5b3008c3ddfbd96f97",
+  "comments_url": "https://api.github.com/repos/zlib-ng/minizip-ng/commits/341760887456e78ed9b86b5b3008c3ddfbd96f97/comments",
+  "author": {
+    "login": "pmqs",
+    "id": 2691108,
+    "node_id": "MDQ6VXNlcjI2OTExMDg=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/2691108?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/pmqs",
+    "html_url": "https://github.com/pmqs",
+    "followers_url": "https://api.github.com/users/pmqs/followers",
+    "following_url": "https://api.github.com/users/pmqs/following{/other_user}",
+    "gists_url": "https://api.github.com/users/pmqs/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/pmqs/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/pmqs/subscriptions",
+    "organizations_url": "https://api.github.com/users/pmqs/orgs",
+    "repos_url": "https://api.github.com/users/pmqs/repos",
+    "events_url": "https://api.github.com/users/pmqs/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/pmqs/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "nmoinvaz",
+    "id": 1364432,
+    "node_id": "MDQ6VXNlcjEzNjQ0MzI=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/1364432?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/nmoinvaz",
+    "html_url": "https://github.com/nmoinvaz",
+    "followers_url": "https://api.github.com/users/nmoinvaz/followers",
+    "following_url": "https://api.github.com/users/nmoinvaz/following{/other_user}",
+    "gists_url": "https://api.github.com/users/nmoinvaz/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/nmoinvaz/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/nmoinvaz/subscriptions",
+    "organizations_url": "https://api.github.com/users/nmoinvaz/orgs",
+    "repos_url": "https://api.github.com/users/nmoinvaz/repos",
+    "events_url": "https://api.github.com/users/nmoinvaz/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/nmoinvaz/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "42b6b8997c3e5bf27ff299d263ffa18f6f765522",
+      "url": "https://api.github.com/repos/zlib-ng/minizip-ng/commits/42b6b8997c3e5bf27ff299d263ffa18f6f765522",
+      "html_url": "https://github.com/zlib-ng/minizip-ng/commit/42b6b8997c3e5bf27ff299d263ffa18f6f765522"
+    }
+  ],
+  "stats": {
+    "total": 2,
+    "additions": 1,
+    "deletions": 1
+  },
+  "files": [
+    {
+      "sha": "57b1722fccd2d69720949791e1d21da615e70c84",
+      "filename": "mz_os.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/zlib-ng/minizip-ng/blob/341760887456e78ed9b86b5b3008c3ddfbd96f97/mz_os.c",
+      "raw_url": "https://github.com/zlib-ng/minizip-ng/raw/341760887456e78ed9b86b5b3008c3ddfbd96f97/mz_os.c",
+      "contents_url": "https://api.github.com/repos/zlib-ng/minizip-ng/contents/mz_os.c?ref=341760887456e78ed9b86b5b3008c3ddfbd96f97",
+      "patch": "@@ -68,7 +68,7 @@ int32_t mz_path_remove_slash(char *path) {\n \n int32_t mz_path_has_slash(const char *path) {\n     int32_t path_len = (int32_t)strlen(path);\n-    if (path[path_len - 1] != '\\\\' && path[path_len - 1] != '/')\n+    if (path_len > 0 && path[path_len - 1] != '\\\\' && path[path_len - 1] != '/')\n         return MZ_EXIST_ERROR;\n     return MZ_OK;\n }"
+    }
+  ]
+}

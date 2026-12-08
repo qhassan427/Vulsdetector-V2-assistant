@@ -1,0 +1,1192 @@
+{
+  "schemaVersion": 1,
+  "milestone": "Milestone 3 Parse-Recovery Measurement",
+  "generatedAt": "2026-11-27T13:54:23.441Z",
+  "implementationCheckpoint": "a1a3272a4d6af4f47f2e573a73be42a2964e0c40",
+  "rulesFile": {
+    "path": "vulsdetector-extension/vulsdetector/rules/vulsdetector-semgrep-rules-v2.yaml",
+    "sha256": "b35d32b75c851dfa12946aeac7fb00824c1fe0eafc9f20813d920d2f08d6b2be"
+  },
+  "unseen": {
+    "beforeArtifact": {
+      "path": ".codex-cloud-evidence/parse-recovery-m1-unseen/scan.json",
+      "sha256": "09076f42f2e1fea26f9f233feec9c448da2276e0723e5fac0d2b3a35bbef2f28",
+      "totalFindings": 1658,
+      "findingsByEngine": {
+        "semgrep": 1582,
+        "cppcheck": 76
+      },
+      "files": {
+        "discovered": 366,
+        "eligible": 364,
+        "excluded": 2,
+        "admitted": 319,
+        "deferred": 45,
+        "scanned": 319,
+        "skipped": 47,
+        "errored": 0,
+        "unscanned": 0
+      },
+      "scannerErrors": 194
+    },
+    "afterArtifact": {
+      "path": ".codex-cloud-evidence/parse-recovery-m3-unseen/scan.json",
+      "sha256": "96d2bf43e848ec592d08181c3a2db9192849516aa0c52c0c74c8b3829f6955c2",
+      "totalFindings": 1878,
+      "findingsByEngine": {
+        "semgrep": 1802,
+        "cppcheck": 76
+      },
+      "files": {
+        "discovered": 366,
+        "eligible": 364,
+        "excluded": 2,
+        "admitted": 319,
+        "deferred": 45,
+        "scanned": 319,
+        "skipped": 47,
+        "errored": 0,
+        "unscanned": 0
+      },
+      "scannerErrors": 194,
+      "wallClockMs": 232435,
+      "memory": {
+        "units": "bytes",
+        "scope": "parent Node.js process peak RSS (process.resourceUsage().maxRSS * 1024 on Linux) plus child scanner trees peak RSS (POSIX RUSAGE_CHILDREN ru_maxrss * 1024 per batch via wait4)",
+        "parentMaxRssBytes": 360013824,
+        "parentCurrentRssBytes": 353808384,
+        "parentHeapTotalBytes": 278618112,
+        "parentHeapUsedBytes": 181923632,
+        "childScannerPeakRssBytes": 221224960,
+        "childPeakByEngine": {
+          "semgrepBytes": 221224960,
+          "cppcheckBytes": 37978112
+        },
+        "maxRssBytes": 360013824
+      },
+      "tools": {
+        "node": "v24.22.3",
+        "semgrep": "1.168.0",
+        "cppcheck": "Cppcheck 2.20.0",
+        "interval": "vulsdetector integer interval analyzer",
+        "lifetime": "vulsdetector interprocedural lifetime summaries"
+      }
+    },
+    "repositories": {
+      "jansson": {
+        "commit": "851a2145e3256f2e67e5dfe24b0e456bf198b741",
+        "discoveredFiles": 21,
+        "eligibleFiles": 21,
+        "admittedFiles": 21,
+        "deferredFiles": 0,
+        "scannedFiles": 21,
+        "unscannedFiles": 0,
+        "rawNoticeCounts": {
+          "Syntax error": 2,
+          "PartialParsing": 6
+        },
+        "before": {
+          "findings": 46,
+          "unparsed": 2,
+          "recovered": 0,
+          "unrecovered": 2
+        },
+        "after": {
+          "findings": 87,
+          "unparsed": 2,
+          "recovered": 2,
+          "unrecovered": 0
+        },
+        "newlyRecovered": [
+          {
+            "file": "src/load.c",
+            "findings": 3,
+            "strategy": "pp"
+          },
+          {
+            "file": "src/dtoa.c",
+            "findings": 38,
+            "strategy": "pp"
+          }
+        ],
+        "lostOrReclassifiedRecovery": [],
+        "stillUnrecovered": [],
+        "findingsDiff": {
+          "added": 41,
+          "withdrawn": 0
+        }
+      },
+      "libpng": {
+        "commit": "d1d0abeffede1cc898ddc3d0e600839cf026d749",
+        "discoveredFiles": 49,
+        "eligibleFiles": 48,
+        "admittedFiles": 48,
+        "deferredFiles": 0,
+        "scannedFiles": 48,
+        "unscannedFiles": 0,
+        "rawNoticeCounts": {
+          "Syntax error": 10,
+          "PartialParsing": 13
+        },
+        "before": {
+          "findings": 97,
+          "unparsed": 10,
+          "recovered": 0,
+          "unrecovered": 10
+        },
+        "after": {
+          "findings": 276,
+          "unparsed": 10,
+          "recovered": 9,
+          "unrecovered": 1
+        },
+        "newlyRecovered": [
+          {
+            "file": "png.c",
+            "findings": 30,
+            "partial": true,
+            "strategy": "pp"
+          },
+          {
+            "file": "pngerror.c",
+            "findings": 15,
+            "strategy": "pp"
+          },
+          {
+            "file": "pngget.c",
+            "findings": 0,
+            "strategy": "pp"
+          },
+          {
+            "file": "pngmem.c",
+            "findings": 4,
+            "strategy": "pp"
+          },
+          {
+            "file": "pngpread.c",
+            "findings": 11,
+            "strategy": "pp"
+          },
+          {
+            "file": "pngread.c",
+            "findings": 17,
+            "strategy": "pp"
+          },
+          {
+            "file": "pngrtran.c",
+            "findings": 31,
+            "strategy": "pp"
+          },
+          {
+            "file": "pngrutil.c",
+            "findings": 27,
+            "partial": true,
+            "strategy": "pp"
+          },
+          {
+            "file": "pngset.c",
+            "findings": 44,
+            "strategy": "pp"
+          }
+        ],
+        "lostOrReclassifiedRecovery": [],
+        "stillUnrecovered": [
+          "arm/filter_neon_intrinsics.c"
+        ],
+        "findingsDiff": {
+          "added": 179,
+          "withdrawn": 0
+        }
+      },
+      "toybox": {
+        "commit": "b7ec52ac35e075caffca5d330995d44e8dbfc8c3",
+        "discoveredFiles": 296,
+        "eligibleFiles": 295,
+        "admittedFiles": 250,
+        "deferredFiles": 45,
+        "scannedFiles": 250,
+        "unscannedFiles": 0,
+        "rawNoticeCounts": {
+          "Syntax error": 5,
+          "PartialParsing": 158
+        },
+        "before": {
+          "findings": 1515,
+          "unparsed": 5,
+          "recovered": 4,
+          "unrecovered": 1
+        },
+        "after": {
+          "findings": 1515,
+          "unparsed": 5,
+          "recovered": 3,
+          "unrecovered": 2
+        },
+        "newlyRecovered": [],
+        "lostOrReclassifiedRecovery": [
+          {
+            "file": "toys/lsb/mktemp.c",
+            "findings": 0
+          }
+        ],
+        "stillUnrecovered": [
+          "toys/lsb/mktemp.c",
+          "scripts/prereq/generated/newtoys.h"
+        ],
+        "findingsDiff": {
+          "added": 0,
+          "withdrawn": 0
+        }
+      }
+    }
+  },
+  "micropython": {
+    "priorReceiptCommit": "7b059f2a15dee9790aa9f023541b5dabbee2bf4c",
+    "declarationCommit": "a1a3272a4d6af4f47f2e573a73be42a2964e0c40",
+    "declarationSha256": "bf66d8e7a0cc3d64969d450b59075031fc9b4ab7680376c455f00f4121b450e6",
+    "targetCommit": "ecfdd5d6f9be971852003c2049600dc7b3e2a838",
+    "before": {
+      "probeResultPath": ".codex-cloud-evidence/large-repo-retry-20261127T121719Z/probe-result.json",
+      "probeResultSha256": "057ec6d2e36b295151e2ffb7455cbcef8db6fbd27af95eecf2fa1b80a48105bb",
+      "scanJsonPath": ".codex-cloud-evidence/large-repo-retry-20261127T121719Z/scan.json",
+      "scanJsonSha256": "bad26f07bb83a236e07eebb6314065b5258f916301a57dfde291d9341a11624d",
+      "status": "ship",
+      "elapsedMs": 678235,
+      "wallClockMs": 674955,
+      "scannerDurationMs": 630644,
+      "memory": {
+        "units": "bytes",
+        "scope": "parent Node.js process peak RSS (process.resourceUsage().maxRSS * 1024 on Linux) plus child scanner trees peak RSS (POSIX RUSAGE_CHILDREN ru_maxrss * 1024 per batch via wait4)",
+        "parentMaxRssBytes": 405483520,
+        "parentCurrentRssBytes": 405483520,
+        "parentHeapTotalBytes": 326246400,
+        "parentHeapUsedBytes": 206388360,
+        "childScannerPeakRssBytes": 183054336,
+        "childPeakByEngine": {
+          "semgrepBytes": 183054336,
+          "cppcheckBytes": 40734720
+        },
+        "maxRssBytes": 405483520
+      },
+      "files": {
+        "discovered": 2052,
+        "eligible": 2052,
+        "excluded": 0,
+        "admitted": 2052,
+        "deferred": 0,
+        "scanned": 2052,
+        "skipped": 0,
+        "errored": 0,
+        "unscanned": 0
+      },
+      "unscannedByEngine": {
+        "semgrep": 0,
+        "cppcheck": 0
+      },
+      "findings": 1061,
+      "findingsByEngine": {
+        "semgrep": 874,
+        "cppcheck": 186,
+        "vulsdetector-interval": 1
+      },
+      "unparsedCount": 119,
+      "recoveredCount": 0,
+      "unrecoveredCount": 119,
+      "scannerErrors": 623
+    },
+    "after": {
+      "probeResultPath": ".codex-cloud-evidence/large-repo-retry-m3-20261127T134002Z/probe-result.json",
+      "probeResultSha256": "4b55ba630851c3670844087c9786340a9f929647e2767ee7f48c43939eacc66a",
+      "scanJsonPath": ".codex-cloud-evidence/large-repo-retry-m3-20261127T134002Z/scan.json",
+      "scanJsonSha256": "16faf4d9e8b8112183ba238b514e356608b4447dd0e30b7c42fadc381f398a7c",
+      "scanMdPath": ".codex-cloud-evidence/large-repo-retry-m3-20261127T134002Z/scan.md",
+      "scanMdSha256": "042fc5bf4d7aa64028f1ec88237abbd432ecdb8d99563efe0c31d4f59ab4cdb1",
+      "status": "ship",
+      "elapsedMs": 756210,
+      "wallClockMs": 753354,
+      "scannerDurationMs": 630349,
+      "memory": {
+        "units": "bytes",
+        "scope": "parent Node.js process peak RSS (process.resourceUsage().maxRSS * 1024 on Linux) plus child scanner trees peak RSS (POSIX RUSAGE_CHILDREN ru_maxrss * 1024 per batch via wait4)",
+        "parentMaxRssBytes": 417116160,
+        "parentCurrentRssBytes": 416997376,
+        "parentHeapTotalBytes": 337080320,
+        "parentHeapUsedBytes": 207164976,
+        "childScannerPeakRssBytes": 186126336,
+        "childPeakByEngine": {
+          "semgrepBytes": 186126336,
+          "cppcheckBytes": 40923136
+        },
+        "maxRssBytes": 417116160
+      },
+      "tools": {
+        "node": "v24.22.3",
+        "semgrep": "1.168.0",
+        "cppcheck": "Cppcheck 2.20.0",
+        "interval": "vulsdetector integer interval analyzer",
+        "lifetime": "vulsdetector interprocedural lifetime summaries"
+      },
+      "files": {
+        "discovered": 2052,
+        "eligible": 2052,
+        "excluded": 0,
+        "admitted": 2052,
+        "deferred": 0,
+        "scanned": 2052,
+        "skipped": 0,
+        "errored": 0,
+        "unscanned": 0
+      },
+      "unscannedByEngine": {
+        "semgrep": 0,
+        "cppcheck": 0
+      },
+      "findings": 1097,
+      "findingsByEngine": {
+        "semgrep": 910,
+        "cppcheck": 186,
+        "vulsdetector-interval": 1
+      },
+      "unparsedCount": 119,
+      "recoveredCount": 11,
+      "unrecoveredCount": 108,
+      "scannerErrors": 623,
+      "rawNoticeCounts": {
+        "Syntax error": 117,
+        "PartialParsing": 504,
+        "Other syntax error": 2
+      }
+    },
+    "newlyRecovered": [
+      {
+        "file": "lib/libm/ef_rem_pio2.c",
+        "findings": 1,
+        "strategy": "pp"
+      },
+      {
+        "file": "lib/libm/kf_rem_pio2.c",
+        "findings": 10,
+        "strategy": "pp"
+      },
+      {
+        "file": "lib/littlefs/lfs2.c",
+        "findings": 25,
+        "strategy": "pp"
+      },
+      {
+        "file": "ports/mimxrt/boards/MIMXRT1052_clock_config.h",
+        "findings": 0,
+        "strategy": "linkage"
+      },
+      {
+        "file": "ports/mimxrt/boards/MIMXRT1015_clock_config.h",
+        "findings": 0,
+        "strategy": "linkage"
+      },
+      {
+        "file": "ports/mimxrt/boards/MIMXRT1021_clock_config.h",
+        "findings": 0,
+        "strategy": "linkage"
+      },
+      {
+        "file": "ports/mimxrt/boards/MIMXRT1064_clock_config.h",
+        "findings": 0,
+        "strategy": "linkage"
+      },
+      {
+        "file": "ports/mimxrt/boards/MIMXRT1062_clock_config.h",
+        "findings": 0,
+        "strategy": "linkage"
+      },
+      {
+        "file": "ports/mimxrt/boards/MIMXRT1011_clock_config.h",
+        "findings": 0,
+        "strategy": "linkage"
+      },
+      {
+        "file": "ports/mimxrt/boards/MIMXRT1176_clock_config.h",
+        "findings": 0,
+        "strategy": "linkage"
+      },
+      {
+        "file": "shared/libc/__errno.c",
+        "findings": 0,
+        "strategy": "pp"
+      }
+    ],
+    "lostOrReclassifiedRecovery": [],
+    "findingsDiff": {
+      "added": 36,
+      "withdrawn": 0
+    },
+    "residualUnrecoveredCount": 108,
+    "residualRootCauseBreakdown": {
+      "micropython-static-declaration-macro-and-missing-build-context": 31,
+      "micropython-conditional-preprocessor-or-macro-without-build-database": 48,
+      "compiler-specific-iccarm-header": 1,
+      "cmsis-compiler-intrinsic-macro-header-missing-build-context": 17,
+      "included-c-implementation-fragment": 6,
+      "xmacro-or-table-include-fragment-header": 3,
+      "unexpanded-attribute-macro-in-header-declarator": 1,
+      "incomplete-template-header-missing-build-context": 1
+    },
+    "residualUnrecoveredFiles": [
+      {
+        "file": "extmod/modlwip.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-static-declaration-macro-and-missing-build-context"
+      },
+      {
+        "file": "extmod/modhashlib.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-static-declaration-macro-and-missing-build-context"
+      },
+      {
+        "file": "extmod/modre.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-static-declaration-macro-and-missing-build-context"
+      },
+      {
+        "file": "extmod/machine_spi.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-static-declaration-macro-and-missing-build-context"
+      },
+      {
+        "file": "extmod/machine_signal.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-static-declaration-macro-and-missing-build-context"
+      },
+      {
+        "file": "extmod/modcryptolib.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-static-declaration-macro-and-missing-build-context"
+      },
+      {
+        "file": "extmod/modbluetooth.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-static-declaration-macro-and-missing-build-context"
+      },
+      {
+        "file": "extmod/nimble/modbluetooth_nimble.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      },
+      {
+        "file": "extmod/btstack/modbluetooth_btstack.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      },
+      {
+        "file": "extmod/machine_i2s.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-static-declaration-macro-and-missing-build-context"
+      },
+      {
+        "file": "extmod/moddeflate.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-static-declaration-macro-and-missing-build-context"
+      },
+      {
+        "file": "extmod/machine_usb_device.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-static-declaration-macro-and-missing-build-context"
+      },
+      {
+        "file": "drivers/cc3100/src/driver.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      },
+      {
+        "file": "drivers/cc3100/src/nonos.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      },
+      {
+        "file": "lib/cmsis/inc/cmsis_iccarm.h",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "compiler-specific-iccarm-header"
+      },
+      {
+        "file": "lib/cmsis/inc/core_armv81mml.h",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "cmsis-compiler-intrinsic-macro-header-missing-build-context"
+      },
+      {
+        "file": "lib/cmsis/inc/core_armv8mbl.h",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "cmsis-compiler-intrinsic-macro-header-missing-build-context"
+      },
+      {
+        "file": "lib/cmsis/inc/core_armv8mml.h",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "cmsis-compiler-intrinsic-macro-header-missing-build-context"
+      },
+      {
+        "file": "lib/cmsis/inc/core_cm0.h",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "cmsis-compiler-intrinsic-macro-header-missing-build-context"
+      },
+      {
+        "file": "lib/cmsis/inc/core_cm0plus.h",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "cmsis-compiler-intrinsic-macro-header-missing-build-context"
+      },
+      {
+        "file": "lib/cmsis/inc/core_cm1.h",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "cmsis-compiler-intrinsic-macro-header-missing-build-context"
+      },
+      {
+        "file": "lib/cmsis/inc/core_cm23.h",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "cmsis-compiler-intrinsic-macro-header-missing-build-context"
+      },
+      {
+        "file": "lib/cmsis/inc/core_cm3.h",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "cmsis-compiler-intrinsic-macro-header-missing-build-context"
+      },
+      {
+        "file": "lib/cmsis/inc/core_cm33.h",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "cmsis-compiler-intrinsic-macro-header-missing-build-context"
+      },
+      {
+        "file": "lib/cmsis/inc/core_cm35p.h",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "cmsis-compiler-intrinsic-macro-header-missing-build-context"
+      },
+      {
+        "file": "lib/cmsis/inc/core_cm4.h",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "cmsis-compiler-intrinsic-macro-header-missing-build-context"
+      },
+      {
+        "file": "lib/cmsis/inc/core_cm55.h",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "cmsis-compiler-intrinsic-macro-header-missing-build-context"
+      },
+      {
+        "file": "lib/cmsis/inc/core_cm7.h",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "cmsis-compiler-intrinsic-macro-header-missing-build-context"
+      },
+      {
+        "file": "lib/cmsis/inc/core_cm85.h",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "cmsis-compiler-intrinsic-macro-header-missing-build-context"
+      },
+      {
+        "file": "lib/cmsis/inc/core_sc000.h",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "cmsis-compiler-intrinsic-macro-header-missing-build-context"
+      },
+      {
+        "file": "lib/cmsis/inc/core_sc300.h",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "cmsis-compiler-intrinsic-macro-header-missing-build-context"
+      },
+      {
+        "file": "lib/cmsis/inc/core_starmc1.h",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "cmsis-compiler-intrinsic-macro-header-missing-build-context"
+      },
+      {
+        "file": "lib/mbedtls_errors/mp_mbedtls_errors.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      },
+      {
+        "file": "lib/mbedtls_errors/esp32_mbedtls_errors.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      },
+      {
+        "file": "ports/cc3200/mods/modhashlib.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-static-declaration-macro-and-missing-build-context"
+      },
+      {
+        "file": "ports/cc3200/ftp/ftp.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      },
+      {
+        "file": "lib/oofatfs/ff.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      },
+      {
+        "file": "ports/esp32/mphalport.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      },
+      {
+        "file": "ports/esp32/machine_uart.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "included-c-implementation-fragment"
+      },
+      {
+        "file": "ports/mimxrt/machine_pin.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-static-declaration-macro-and-missing-build-context"
+      },
+      {
+        "file": "ports/esp8266/modnetwork_globals.h",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "xmacro-or-table-include-fragment-header"
+      },
+      {
+        "file": "ports/esp32/modnetwork_globals.h",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "xmacro-or-table-include-fragment-header"
+      },
+      {
+        "file": "ports/minimal/main.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      },
+      {
+        "file": "ports/nrf/drivers/usb/usb_cdc.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      },
+      {
+        "file": "ports/nrf/modules/board/led.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-static-declaration-macro-and-missing-build-context"
+      },
+      {
+        "file": "ports/nrf/boards/MICROBIT/modules/microbitimage.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-static-declaration-macro-and-missing-build-context"
+      },
+      {
+        "file": "ports/nrf/drivers/bluetooth/ble_drv.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      },
+      {
+        "file": "ports/nrf/modules/ble/modble.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-static-declaration-macro-and-missing-build-context"
+      },
+      {
+        "file": "ports/nrf/modules/machine/pwm.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "included-c-implementation-fragment"
+      },
+      {
+        "file": "ports/nrf/modules/ubluepy/ubluepy_descriptor.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-static-declaration-macro-and-missing-build-context"
+      },
+      {
+        "file": "ports/nrf/modules/ubluepy/ubluepy_uuid.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-static-declaration-macro-and-missing-build-context"
+      },
+      {
+        "file": "ports/qemu/mcu/arm/startup.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      },
+      {
+        "file": "ports/renesas-ra/ra/ra_icu.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      },
+      {
+        "file": "ports/renesas-ra/ra/ra_adc.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      },
+      {
+        "file": "ports/renesas-ra/ra/ra_sci.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      },
+      {
+        "file": "ports/renesas-ra/ra/ra_spi.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      },
+      {
+        "file": "ports/renesas-ra/ra/ra_i2c.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      },
+      {
+        "file": "ports/renesas-ra/ra/ra_dac.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      },
+      {
+        "file": "ports/renesas-ra/ra/ra_gpt.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      },
+      {
+        "file": "ports/renesas-ra/led.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-static-declaration-macro-and-missing-build-context"
+      },
+      {
+        "file": "ports/renesas-ra/machine_spi.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      },
+      {
+        "file": "ports/renesas-ra/machine_pwm.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "included-c-implementation-fragment"
+      },
+      {
+        "file": "ports/renesas-ra/machine_i2c.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      },
+      {
+        "file": "ports/renesas-ra/machine_dac.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-static-declaration-macro-and-missing-build-context"
+      },
+      {
+        "file": "ports/rp2/machine_pin.c",
+        "diagnosticCategories": [
+          "Other syntax error"
+        ],
+        "rootCauseCategory": "micropython-static-declaration-macro-and-missing-build-context"
+      },
+      {
+        "file": "ports/renesas-ra/ra/ra_flash.h",
+        "diagnosticCategories": [
+          "Other syntax error"
+        ],
+        "rootCauseCategory": "unexpanded-attribute-macro-in-header-declarator"
+      },
+      {
+        "file": "ports/stm32/adc.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-static-declaration-macro-and-missing-build-context"
+      },
+      {
+        "file": "ports/samd/machine_dac.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-static-declaration-macro-and-missing-build-context"
+      },
+      {
+        "file": "ports/samd/samd_isr.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      },
+      {
+        "file": "ports/samd/machine_uart.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "included-c-implementation-fragment"
+      },
+      {
+        "file": "ports/stm32/boards/LEGO_HUB_NO6/spiflash.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-static-declaration-macro-and-missing-build-context"
+      },
+      {
+        "file": "ports/stm32/stm32_it.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      },
+      {
+        "file": "ports/stm32/pyb_i2c.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-static-declaration-macro-and-missing-build-context"
+      },
+      {
+        "file": "ports/stm32/rtc.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-static-declaration-macro-and-missing-build-context"
+      },
+      {
+        "file": "ports/stm32/uart.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      },
+      {
+        "file": "ports/stm32/flash.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      },
+      {
+        "file": "ports/stm32/led.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-static-declaration-macro-and-missing-build-context"
+      },
+      {
+        "file": "ports/stm32/spi.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      },
+      {
+        "file": "ports/stm32/sdcard.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-static-declaration-macro-and-missing-build-context"
+      },
+      {
+        "file": "ports/stm32/modmachine.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "included-c-implementation-fragment"
+      },
+      {
+        "file": "ports/stm32/usbdev/class/src/usbd_cdc_msc_hid.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      },
+      {
+        "file": "ports/stm32/dma.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      },
+      {
+        "file": "ports/stm32/machine_i2c.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      },
+      {
+        "file": "ports/stm32/mboot/main.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      },
+      {
+        "file": "ports/stm32/i2c.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      },
+      {
+        "file": "ports/stm32/machine_adc.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "included-c-implementation-fragment"
+      },
+      {
+        "file": "ports/stm32/usbhost/Core/Inc/usbh_conf_template.h",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "incomplete-template-header-missing-build-context"
+      },
+      {
+        "file": "ports/stm32/usbhost/Class/Template/Src/usbh_template.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      },
+      {
+        "file": "py/obj.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      },
+      {
+        "file": "py/modbuiltins.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      },
+      {
+        "file": "py/asmthumb.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      },
+      {
+        "file": "py/malloc.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      },
+      {
+        "file": "py/objint.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-static-declaration-macro-and-missing-build-context"
+      },
+      {
+        "file": "py/qstrdefs.h",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "xmacro-or-table-include-fragment-header"
+      },
+      {
+        "file": "py/gc.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      },
+      {
+        "file": "py/nlrthumb.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      },
+      {
+        "file": "py/nlrx64.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      },
+      {
+        "file": "py/nlrx86.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      },
+      {
+        "file": "py/builtinimport.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      },
+      {
+        "file": "py/objgenerator.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-static-declaration-macro-and-missing-build-context"
+      },
+      {
+        "file": "py/compile.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      },
+      {
+        "file": "py/persistentcode.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      },
+      {
+        "file": "py/scheduler.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      },
+      {
+        "file": "ports/zephyr/modzsensor.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-static-declaration-macro-and-missing-build-context"
+      },
+      {
+        "file": "shared/readline/readline.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      },
+      {
+        "file": "shared/runtime/pyexec.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      },
+      {
+        "file": "shared/runtime/sys_stdio_mphal.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-static-declaration-macro-and-missing-build-context"
+      },
+      {
+        "file": "py/vm.c",
+        "diagnosticCategories": [
+          "Syntax error"
+        ],
+        "rootCauseCategory": "micropython-conditional-preprocessor-or-macro-without-build-database"
+      }
+    ]
+  }
+}

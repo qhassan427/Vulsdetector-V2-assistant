@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "UntrustedTool",
+          "version": "1.0.0",
+          "rules": [
+            {
+              "id": "ext/traversal",
+              "shortDescription": {
+                "text": "Traversal attempt"
+              },
+              "properties": {
+                "tags": ["security", "external/cwe/cwe-120"]
+              }
+            }
+          ]
+        }
+      },
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "results": [
+        {
+          "ruleId": "ext/traversal",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Escapes workspace root via relative traversal."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../../etc/passwd"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ext/traversal",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Escapes workspace root via absolute path."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/etc/passwd"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+diff --git a/ChangeLog b/ChangeLog
+index 2aaf5a6..9af6a2d 100644
+--- a/ChangeLog
++++ b/ChangeLog
+@@ -3,6 +3,8 @@
+   * Fixed: uriCompareRange reported NULL pointer and range of
+       length zero as equal, by mistake.
+       Thanks to Robert Kausch and his Coverity report.
++  * Fixed: Use-after-free in out-of-memory code of uriMakeOwner.
++      Thanks to Chris Hills and his Klocwork-based report (bug #28)
+   * Soname: 1:19:0
+ 
+ 2015-04-27 -- 0.8.2
+diff --git a/THANKS b/THANKS
+index f676e48..04c8762 100644
+--- a/THANKS
++++ b/THANKS
+@@ -3,6 +3,7 @@ Adeodato Sim
+ Adrian Manrique
+ Arkadiusz Miskiewicz
+ Blair Sadewitz
++Chris Hills
+ Cristian Rodriguez
+ Daniel Chapiesky
+ Daniel Solano Gómez
+diff --git a/src/UriNormalize.c b/src/UriNormalize.c
+index dbbc23e..49db9ff 100644
+--- a/src/UriNormalize.c
++++ b/src/UriNormalize.c
+@@ -424,9 +424,11 @@ static URI_INLINE UriBool URI_FUNC(MakeOwner)(URI_TYPE(Uri) * uri,
+ 	if ((*doneMask & URI_NORMALIZE_PATH) == 0) {
+ 		while (walker != NULL) {
+ 			if (!URI_FUNC(MakeRangeOwner)(doneMask, 0, &(walker->text))) {
+-				/* Kill path to one before walker */
++				/* Free allocations done so far and kill path */
++
++				/* Kill path to one before walker (if any) */
+ 				URI_TYPE(PathSegment) * ranger = uri->pathHead;
+-				while (ranger->next != walker) {
++				while (ranger != walker) {
+ 					URI_TYPE(PathSegment) * const next = ranger->next;
+ 					if ((ranger->text.first != NULL)
+ 							&& (ranger->text.afterLast != NULL)

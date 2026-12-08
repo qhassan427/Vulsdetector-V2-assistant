@@ -1,0 +1,334 @@
+\chapter{Proposed Approach}
+\label{ch:approach}
+A scanner can flag a write into a buffer from the expression at the write site. Deciding whether the write fits may require a capacity declared in another file or a length supplied by a caller. VulsDetector separates these two jobs. Scanners \emph{find} candidate weaknesses. A symbolic evidence judge \emph{decides} a finding only when it can cite the source facts that settle it, and it abstains otherwise. Language models explain findings and propose repairs, but their output never hides a finding and never counts as verification. This chapter describes the architecture, each module, the extension in use, the decision rule the judge applies, and the procedure that verifies a repair before it reaches the developer's file.
+
+The FYP-I prototype used fine-tuned models to classify and explain alerts. A negative classification could filter a finding, even when the function supplied to the classifier omitted the fact needed to judge it. FYP-II replaced that design. Every scanner finding remains available for inspection, and each assessment records what could be established from source and what could not. Appendix~\ref{app:prototype} documents the prototype.
+
+\section{Architecture and Review Workflow}
+\label{sec:final_workflow}
+Figure~\ref{fig:final_review_flow} shows the components and the path a finding takes. The VS Code extension is the interactive host: it supplies the workspace, open buffers, configuration and secret storage to a shared analysis core. A plain Node host serves the same core to a command-line tool for CI and to an MCP server (Section~\ref{sec:interfaces}). The core runs the scanners, normalizes and deduplicates their output, and passes each finding to the evidence judge. The judge returns a verdict with cited facts, which the presentation layer clusters and ranks for review. Explanation and repair are requested per finding. A repair reaches the file only through the verification gates and the developer's approval.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+    box/.style={draw, rounded corners=2pt, align=center, font=\small, minimum height=0.9cm, inner sep=3pt},
+    host/.style={box, fill=gray!12},
+    core/.style={box, fill=blue!6},
+    judge/.style={box, fill=green!8},
+    ai/.style={box, fill=orange!10, dashed},
+    arr/.style={->, >=stealth, thick}]
+  % host
+  \node[host, minimum width=13.5cm] (host) at (0,6.2) {Hosts: VS Code extension (diagnostics, report, repair) \quad|\quad CLI and CI \quad|\quad MCP server};
+  % job 1
+  \node[core, minimum width=3.3cm] (scan) at (-5.1,4.6) {Job 1: scanners\\ Semgrep, Cppcheck,\\ CodeQL (opt.), GCC (opt.)};
+  \node[core, minimum width=3.3cm] (norm) at (0,4.6) {Normalize, dedup,\\ corroborate engines};
+  \node[core, minimum width=3.3cm] (cov) at (5.1,4.6) {Coverage record\\ per engine and file};
+  % job 2
+  \node[judge, minimum width=3.3cm] (ctx) at (-5.1,2.6) {Context resolution\\ declarations, macros,\\ struct fields (1 hop)};
+  \node[judge, minimum width=3.3cm] (judge) at (0,2.6) {Job 2: evidence judge\\ six property packs};
+  \node[box, minimum width=3.3cm] (clus) at (5.1,2.6) {Cluster and rank\\ (file, function)};
+  % ai and repair
+  \node[ai, minimum width=3.3cm] (ai) at (-5.1,0.6) {Model assistance\\ explanation, advisory\\ triage, repair draft};
+  \node[core, minimum width=3.3cm] (verify) at (0,0.6) {Repair verification\\ gates + certificate};
+  \node[box, minimum width=3.3cm] (apply) at (5.1,0.6) {Approve, revalidate,\\ apply, re-check,\\ roll back on failure};
+  % arrows
+  \draw[arr] (host.south -| scan.north) -- (scan.north);
+  \draw[arr] (scan) -- (norm);
+  \draw[arr] (norm) -- (cov);
+  \draw[arr] (norm) -- (judge);
+  \draw[arr] (ctx) -- node[above, font=\scriptsize]{cited facts} (judge);
+  \draw[arr] (judge) -- node[above, font=\scriptsize]{verdict} (clus);
+  \draw[arr] (clus.north) -- (cov.south -| clus.north) ;
+  \draw[arr] (cov.north) -- (host.south -| cov.north);
+  \draw[arr] (ai) -- node[above, font=\scriptsize]{candidate} (verify);
+  \draw[arr] (judge) -- node[right, font=\scriptsize]{property} (verify);
+  \draw[arr] (verify) -- node[above, font=\scriptsize]{passed} (apply);
+\end{tikzpicture}
+\caption[VulsDetector architecture]{VulsDetector architecture. Solid boxes are deterministic components; the dashed box is advisory model output, which reaches the file only through the verification gates. Every normalized finding stays visible whatever the judge or the model concludes. Repair application is available only in the editor.}
+\label{fig:final_review_flow}
+\end{figure}
+
+The workflow has four properties that follow from the product invariants:
+\begin{enumerate}
+    \item A scanner finding is never removed by an assessment. Verdicts and model output change its rank and annotation only.
+    \item A verdict other than \emph{unresolved} or \emph{analysis-unavailable} must cite the facts it depends on, each with a source location.
+    \item A repair counts as verified only when the extension's own checks pass. A model's claim that a fix is correct is not evidence.
+    \item Incomplete scans and abstentions are reported as such. A successful process exit does not imply full coverage.
+\end{enumerate}
+
+\section{Modules}
+\subsection{Scanning and normalization}
+The developer can scan the active file or a whole repository. Semgrep runs a project rule bundle and Cppcheck runs by default. CodeQL is enabled by default but asks for confirmation before each file or repository scan, and builds its database automatically unless one is configured; the GCC static analyzer is opt-in. The engine runners return each engine's findings together with a per-file outcome, so the report can separate an engine that found nothing from one that failed. Findings are normalized to a common record (file, line, CWE, rule, engine, message), assigned stable identifiers, and deduplicated when several engines report the same location and condition. The merged record keeps every contributing engine, and corroboration by more than one engine is recorded as evidence in the judge's contract. CodeQL path results are attached when available.
+
+\subsection{Live diagnostics and inline fixes}
+During editing, a live scan coordinator runs a file-level scan on save, without CodeQL or model calls, with a 250\,ms debounce and skips files above a configurable size (512\,KiB by default). It discards a result if a newer edit has arrived, so an older scan cannot replace diagnostics for newer text. Findings are published as editor diagnostics, and a Quick Fix code action offers explanation and repair from the diagnostic. An optional finding baseline marks each finding as new, changed or existing relative to an earlier scan.
+
+\subsection{Evidence judge}
+\label{sec:judge}
+For each finding the judge first selects a \emph{property pack} from the CWE, rule and message. The six packs are extent-range (buffer writes and reads within bounds), allocation-arithmetic (size computations that cannot overflow or underflow), pointer-lifetime (use after free, double free), null-dereference, format-provenance (the format string is a constant) and format-argument-type (arguments match their conversions). Findings in other categories, such as command injection, path traversal, concurrency and cryptographic misuse, map to \emph{unsupported} and remain unresolved by design.
+
+The judge anchors the reported line to a sink statement in the enclosing function, extracts the relevant operands, and asks the context resolver for missing facts. Each fact carries a kind, a statement, a source range and a provenance (scanner, enclosing function, or resolved declaration). The judge then attempts a pack-specific proof. The result is an \emph{evidence contract}: the verdict, the cited facts, the stated assumptions, the coverage of the reasoning, and, when it abstains, a typed reason such as \emph{out-of-scope}, \emph{not-read}, \emph{no-static-bound} or \emph{nothing-established}. When a single unanswered question would decide an unresolved finding, the contract also records that premise and the verdict that would follow if it held, for example that a write is a violation if a runtime length exceeds a known capacity. The verdict stays \emph{unresolved}; the results view labels such findings as conditional. Section~\ref{sec:decision_model} states the decision rule, and Figure~\ref{fig:judge_flow} traces it.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+    box/.style={draw, rounded corners=2pt, align=center, font=\small, inner sep=3pt, minimum height=0.8cm},
+    q/.style={box, fill=gray!8, minimum width=4.9cm},
+    fstep/.style={box, fill=green!8, minimum width=4.9cm},
+    unres/.style={box, fill=gray!18, minimum width=6.1cm, font=\footnotesize},
+    viol/.style={box, fill=red!10, minimum width=3.6cm},
+    safe/.style={box, fill=green!14, minimum width=3.6cm},
+    arr/.style={->, >=stealth, thick},
+    lab/.style={font=\scriptsize, fill=white, inner sep=1pt}]
+  \node[box, minimum width=4.9cm] (a) at (0,0) {Normalized alert $a$};
+  \node[q] (q1) at (0,-1.25) {Enclosing function read?};
+  \node[q] (q2) at (0,-2.5) {Supported property pack?};
+  \node[q] (q3) at (0,-3.75) {Sink anchored in the source?};
+  \node[fstep] (f) at (0,-5.35) {Collect facts at the sink and resolve\\ declarations one step out\\ (each fact cites a location)};
+  \node[q] (q4) at (0,-6.95) {Do the cited facts prove the\\ access safe or unsafe?};
+  \node[q] (q5) at (0,-8.4) {An unsupported construct\\ reaches the sink?};
+  \node[viol] (v) at (-2.3,-10.0) {\textit{violation-supported}\\ {\footnotesize facts prove it unsafe}};
+  \node[safe] (s) at (2.3,-10.0) {\textit{bounded-safety-evidenced}\\ {\footnotesize facts prove it safe}};
+  \node[unres] (u1) at (6.75,-1.25) {\textit{analysis-unavailable} (not-read)};
+  \node[unres] (u2) at (6.75,-2.5) {\textit{unresolved} (out-of-scope)};
+  \node[unres] (u3) at (6.75,-3.75) {\textit{unresolved} (not-read)};
+  \node[unres] (u4) at (6.75,-6.95) {\textit{unresolved} (no-static-bound or\\ nothing-established; may record\\ the premise that would decide it)};
+  \node[unres] (u5) at (6.75,-8.4) {\textit{unresolved} (not-read: the construct is named)};
+  \draw[arr] (a) -- (q1);
+  \draw[arr] (q1) -- node[lab, right]{yes} (q2);
+  \draw[arr] (q2) -- node[lab, right]{yes} (q3);
+  \draw[arr] (q3) -- node[lab, right]{yes} (f);
+  \draw[arr] (f) -- (q4);
+  \draw[arr] (q4) -- node[lab, right]{yes} (q5);
+  \draw[arr] (q5.south) -- ++(0,-0.35) -| node[lab, pos=0.25, above]{no} (v.north);
+  \draw[arr] (q5.south) -- ++(0,-0.35) -| (s.north);
+  \foreach \i in {1,2,3,4} \draw[arr] (q\i) -- node[lab, above]{no} (u\i);
+  \draw[arr] (q5) -- node[lab, above]{yes} (u5);
+\end{tikzpicture}
+\caption[How the evidence judge decides one alert]{How the evidence judge decides one alert (Algorithm~\ref{alg:judge}). A decisive verdict needs a proof built only from cited facts, with no unsupported construct reaching the sink, and is published with those facts and its assumptions. Every other path abstains with a typed reason, and the finding stays in the report. The threshold rule for strong evidence items (Section~\ref{sec:decision_model}) is omitted for clarity.}
+\label{fig:judge_flow}
+\end{figure}
+
+\subsection{Context resolution}
+A function often shows the destination of a write while its capacity is declared elsewhere. The resolver looks one step outside the enclosing function. It indexes the workspace's declarations, resolves macros to their values, and resolves a struct field through the declared type of its base pointer rather than by name. A successful lookup returns the value with its source location. An unsuccessful lookup is recorded as a missing fact, which keeps the finding unresolved and tells the developer what would settle it. The resolver does not follow call chains across the program, and the report makes no whole-program claim.
+
+\subsection{Clustering and ranking}
+Real scans return many alerts that are one problem seen many times, for example every write through the same buffer in one loop. A presentation layer groups findings by (file, function), ranks clusters with the most actionable verdict first, and places findings with no resolved function in a file-scope cluster so none is dropped. Clustering changes no verdict. An earlier snapshot recorded in the clustering module found that about 1,614 unresolved alerts from the unseen-repository corpus collapse to about 580 clusters, a 2.8-fold reduction in review units (the later v53 scan in Chapter~\ref{ch:experiments} contains 1,605 unresolved findings).
+
+\subsection{Model assistance}
+Three functions use a language model: explaining a finding, proposing a repair, and an opt-in advisory triage that labels a finding as \emph{supports}, \emph{refutes} or \emph{needs context}. The provider can be a local or remote Ollama endpoint, Groq or Gemini. In strict privacy mode the remote providers are blocked and Ollama must use a loopback address. Provider keys are entered through commands that store them in the editor's secret storage. Model output is advisory throughout: triage annotates and reorders, but never hides a finding or changes the judge's verdict, and an explanation's claim that a fix is safe has no effect on verification.
+
+\subsection{Repair verification and application}
+A proposed repair is checked on a snapshot of the source before it is offered. The gates are listed in Algorithm~\ref{alg:repair}: compilation of the full translation unit, a replay of the originating scanner rule, a no-new-findings check with the complete active rule set, and a replay of the original property through the judge, with project test and witness commands where configured. When all gates pass, the extension issues a Version~2 verification certificate whose SHA-256 fields bind the source file, the replacement, the rules file, the alert identity and the compiler configuration. Each certificate also carries a label that states whether a configured witness replay passed; no certificate claims a solver proof. The certificate is checked again immediately before the edit, the saved file is re-checked, and a failed re-check restores the original text. Figure~\ref{fig:repair_flow} shows the whole path.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+    box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, inner sep=2pt, minimum height=1.15cm, text width=2.05cm},
+    gate/.style={box, fill=blue!6},
+    ai/.style={box, fill=orange!10, dashed},
+    app/.style={box, fill=gray!10},
+    rej/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, fill=gray!18, minimum height=0.7cm, minimum width=11.7cm},
+    good/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, fill=green!14, minimum height=0.9cm, text width=3.3cm},
+    bad/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, fill=red!8, minimum height=0.9cm, text width=4.3cm},
+    man/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, dashed, minimum height=0.9cm, text width=4.4cm},
+    arr/.style={->, >=stealth, thick},
+    lab/.style={font=\scriptsize, fill=white, inner sep=1pt}]
+  % row 1: gates on a snapshot
+  \node[ai]   (c)  at (0,0)    {Candidate repair from the model, on a snapshot};
+  \node[gate] (g1) at (2.4,0)  {$g_1$ compile the translation unit};
+  \node[gate] (g2) at (4.8,0)  {$g_2$ originating rule no longer reports};
+  \node[gate] (g3) at (7.2,0)  {$g_3$ no new findings (all rules)};
+  \node[gate] (g4) at (9.6,0)  {$g_4$ judge discharges the property};
+  \node[gate] (g5) at (12.0,0) {$g_5$ tests and witness (if set up)};
+  \node[rej] (r) at (7.2,1.55) {\textit{rejected}: the failing gates are reported and the file is not changed};
+  \foreach \a/\b in {c/g1,g1/g2,g2/g3,g3/g4,g4/g5} \draw[arr] (\a) -- (\b);
+  \foreach \g in {g1,g2,g3,g4,g5} \draw[arr] (\g.north) -- node[lab, right]{fail} (\g.north |- r.south);
+  % row 2: application, right to left
+  \node[gate] (k)  at (12.0,-2.0) {Version 2 certificate (SHA-256)};
+  \node[app]  (d)  at (9.6,-2.0)  {Developer approves};
+  \node[app]  (v)  at (7.2,-2.0)  {Certificate revalidated};
+  \node[app]  (e)  at (4.8,-2.0)  {Edit applied and saved};
+  \node[app]  (x)  at (2.4,-2.0)  {Saved file re-checked ($g_1$, $g_2$)};
+  \draw[arr] (g5) -- node[lab, right]{all pass} (k);
+  \foreach \a/\b in {k/d,d/v,v/e,e/x} \draw[arr] (\a) -- (\b);
+  % row 3: outcomes
+  \node[good] (ok) at (0.75,-3.85) {\textit{applied\_reverified}};
+  \node[bad]  (rb) at (5.5,-3.85)  {\textit{rolled\_back}: original restored\\ (\textit{rollback\_failed} if the\\ file was edited meanwhile)};
+  \node[man]  (m)  at (11.0,-3.85) {Manual override (modal): recorded as manually applied, unverified; no certificate};
+  \draw[arr] ([xshift=-5mm]x.south) -- node[lab, left]{pass} ([xshift=-5mm]x.south |- ok.north);
+  \draw[arr] ([xshift=4mm]x.south) |- node[lab, pos=0.25, left]{fail} (rb.west);
+\end{tikzpicture}
+\caption[Repair verification and application]{Repair verification and application (Algorithm~\ref{alg:repair}). The top row runs on a snapshot, so a rejected repair never touches the file. Only the extension's own gates lead to a certificate; the model's claim that its patch is correct is not one of them. A certificate that fails revalidation is also rejected. The manual override bypasses the gates but is labelled unverified and carries no certificate.}
+\label{fig:repair_flow}
+\end{figure}
+
+The developer can still apply an unverified change through an explicit modal confirmation. That path records the edit as ``manually applied, unverified'', issues no certificate, and clears any pending verified patch, so it cannot be mistaken for a verified repair.
+
+\subsection{Reporting}
+The results view shows clusters, verdicts, cited facts and engine coverage. Its toolbar filters findings by verdict (violation, unresolved, conditional, safe) and sorts them by priority, severity or file. A proof-trail view steps through the source locations behind a finding, from source and capacity facts through guards to the sink. Reports export to JSON, CSV and Markdown with the coverage record, and findings can be exported to and imported from SARIF. Verification certificates appear in the view and in the exports.
+
+\subsection{Shared core}
+The scan pipeline, engine runners, deduplication, fact resolution and repair verification live in a core that receives host services through an interface rather than calling the VS Code API directly. An import guard checks that nothing in the core depends on the editor. File and repository scans therefore share one orchestration path, and the same core runs under a plain Node host outside the editor. This is an implementation change; its effect on detection accuracy was not part of the experiments in Chapter~4.
+
+\subsection{Interfaces beyond the editor}
+\label{sec:interfaces}
+Two further interfaces use the shared core through the Node host. A scan-only command-line tool selects workspace files, runs the scanners and writes JSON and SARIF reports that keep every finding, the judge's abstentions, the analyzer provenance and the per-engine coverage. Each finding in the JSON report is linked to the coverage receipts of the analysis that produced it. The exit code separates a clean report, a gating finding, invalid input and incomplete coverage, so a CI job cannot mistake a partial scan for a complete one. On real projects without a compilation database the structural analysis is partial, so a gating run usually reports incomplete coverage; this is intended, because partial analysis is never presented as complete. A GitHub Actions workflow builds the tool with pinned scanner versions, scans the C and C++ files changed by a pull request in a read-only job, and uploads the SARIF report from a separate job that holds the code-scanning permission; the upload is skipped for pull requests from forks. The workflow does not gate on findings.
+
+An MCP server over standard input and output exposes four tools: scan a file, scan a diff, resolve a source fact, and verify a proposed patch independently. Each server is rooted in one directory; file inputs and symbolic-link targets must stay inside it, and tool calls cannot supply configuration or commands. The patch tool reports a patch as verified only when the shared core's repair verification issues a certificate, so a model client cannot obtain a verified result by assertion. In the editor, an MCP bridge is off by default and offers a server only for trusted local workspace folders. The command-line tool and the MCP server disable CodeQL by default and record that state in the coverage report. Neither applies repairs: application, with its approval and rollback, stays in the editor.
+
+\section{The Extension in Use}
+\label{sec:ui}
+Figures~\ref{fig:ui_repo}--\ref{fig:ui_mcp} show the current build (revision \texttt{b1f3e869}) on Windows. They were captured on 6 December 2026 by a scripted run in a clean VS Code profile, with the interface zoomed in so that the text stays legible in print. Figures~\ref{fig:ui_evidence}--\ref{fig:ui_applied} use the small C++ use-after-free fixture from the October acceptance tests, scanned with CodeQL enabled.
+
+Figure~\ref{fig:ui_repo} shows a repository scan of real C source: a snapshot of \texttt{kilo.c} from the \texttt{antirez/kilo} text editor, one of the corpus repositories. The header states that one file was analysed and 51 alerts were found, and that 14 Cppcheck diagnostics outside the security profile were filtered out. The panel reports the results as incomplete because some checks could not cover the whole file. The scanner breakdown gives each engine's finding count and coverage state (49 Semgrep and 2 Cppcheck findings, Semgrep partial, CodeQL disabled for this run), so a disabled or partial engine is visible rather than silent.
+
+\begin{figure}[!htbp]
+\centering
+\setlength{\fboxsep}{0pt}\fbox{\includegraphics[width=0.82\textwidth]{ThesisFigs/ui-repository-scan.png}}
+\caption[Repository scan report]{Repository scan report for \texttt{kilo.c} (cropped to the VulsDetector panel). The 51 alerts are counted at the top, incomplete coverage is reported, and each engine shows its finding count and coverage state.}
+\label{fig:ui_repo}
+\end{figure}
+
+Figure~\ref{fig:ui_evidence} shows the detail view of a CodeQL use-after-free alert. The evidence judge left it unresolved (``Code check unresolved''), and the view explains why the alert was raised and which engines and checks support it: CodeQL and VulsDetector's own memory-lifetime check both reported it. Further down, the same view shows the code at the location and the analyzer's two-step path, which it labels as context, not proof.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.60\textwidth]{ThesisFigs/ui-alert-evidence.png}
+\caption[Alert detail with supporting evidence]{Alert detail with supporting evidence for an unresolved use-after-free finding (dark theme, cropped to the VulsDetector panel). The rest of the view, below this crop, holds the code at the location and the analyzer path.}
+\label{fig:ui_evidence}
+\end{figure}
+
+Figure~\ref{fig:ui_certified} shows the end of the same view after a repair was requested. The explanation and the suggested fix came from a scripted test provider, so the screenshot makes no claim about model quality. The verification, however, was the extension's own. After the developer selected \emph{Verify fix with CodeQL}, it built the original and the patched project from fresh CMake builds in an isolated copy, ran CodeQL on both, and checked that the original build reproduced the alert, that the patched build no longer reported it, and that no new finding appeared. It then issued the certificate whose identifier is shown under ``Fix verification passed''. The panel also states that no Z3 proof or witness replay was recorded. The developer can apply the verified fix or preview the diff.
+
+\begin{figure}[!htbp]
+\centering
+\setlength{\fboxsep}{0pt}\fbox{\includegraphics[width=0.62\textwidth]{ThesisFigs/ui-repair-certified.png}}
+\caption[A verified repair ready to apply]{A verified repair ready to apply, with the certificate identifier and the \emph{Apply verified fix} and \emph{Preview diff} actions. The fix text came from a scripted test provider; the checks and certificate came from the extension.}
+\label{fig:ui_certified}
+\end{figure}
+
+Figure~\ref{fig:ui_applied} shows the result after approval: the saved file reads the value before deleting it, and the notification reports that the fix was applied and re-verified. The re-check runs on the saved file; had it failed, the extension would have restored the original text.
+
+\begin{figure}[!htbp]
+\centering
+\setlength{\fboxsep}{0pt}\fbox{\includegraphics[width=0.62\textwidth]{ThesisFigs/ui-repair-applied-editor.png}}\\[6pt]
+\fbox{\includegraphics[width=0.62\textwidth]{ThesisFigs/ui-repair-applied-note.png}}
+\caption[Repair applied and re-verified]{Repair applied and re-verified. Top: the editor with the patched function. Bottom: the notification ``Applied and reverified suggested fix for CWE-416'' (truncated by VS Code), which confirms the re-check of the saved file. Both are crops of the same screenshot.}
+\label{fig:ui_applied}
+\end{figure}
+
+Figure~\ref{fig:ui_trail} shows the proof-trail stepper on \texttt{kilo.c}. Each finding carries a code lens that opens its trail, and the trail lists the facts behind the finding in order, each tied to a source line. For the allocation on line 564 the steps are the extent (the allocation size depends on \texttt{tabs * 8}), the two missing guards (no overflow check before the multiplication or the allocation) and the sink, the \texttt{malloc} call itself. Selecting a step moves the editor to that line.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{ThesisFigs/ui-proof-trail.png}
+\caption[Proof-trail stepper]{Proof-trail stepper for an allocation-size alert in \texttt{kilo.c}: four steps from the size expression to the \texttt{malloc} sink, each linked to its source line. The code lens above line 564 opens the trail.}
+\label{fig:ui_trail}
+\end{figure}
+
+Figure~\ref{fig:ui_mcp} shows the MCP bridge. With \texttt{vulsdetector.enableMcpBridge} switched on in a trusted workspace, VS Code lists a \emph{VulsDetector} server for the open folder. The figure shows only that the server is registered; VS Code starts it on demand, and an interactive session with an agent through the bridge was not tested (Section~\ref{sec:parity}).
+
+\begin{figure}[!htbp]
+\centering
+\setlength{\fboxsep}{0pt}\fbox{\includegraphics[width=0.75\textwidth]{ThesisFigs/ui-mcp-bridge.png}}
+\caption[MCP bridge registered in VS Code]{The VulsDetector MCP server registered for the open workspace, as listed by VS Code's \emph{MCP: List Servers} command. It is listed as stopped until a client starts it.}
+\label{fig:ui_mcp}
+\end{figure}
+
+\FloatBarrier
+\section{Decision Model}
+\label{sec:decision_model}
+Let $a$ be a normalized alert with reported sink $s$, and let $\mathrm{Pack}(a)$ be the property pack chosen for it. For a supported pack, $\mathrm{Safe}(a)$ is the safety property that must hold at the sink. For a buffer write, handled by the extent-range pack, it is
+\begin{equation}
+\mathrm{Safe}(a) \;\equiv\; 0 \le \mathit{offset} \;\;\text{and}\;\; \mathit{offset} + \mathit{length} \le \mathit{capacity}
+\label{eq:extent}
+\end{equation}
+that is, the write starts inside the destination buffer and ends before its capacity. Let $C(a)$ be the source of the enclosing function and $F(a)$ the facts available to the judge, each with a source location $\mathrm{loc}(f)$. A proof $P$ uses a set of cited facts $F_P$ taken from $F(a)$ and a set of stated assumptions $A_P$. Let $U(P)$ be the unsupported constructs (for example unmodelled loops or calls) in the lines the proof reasons over that can reach the sink. The verdict is
+\begin{equation}
+V(a) =
+\begin{cases}
+\textit{analysis-unavailable} & \text{if } C(a) \text{ could not be read},\\[2pt]
+\textit{violation-supported} & \text{if proof } P \text{ shows } \mathrm{Safe}(a) \text{ fails, with } U(P) \text{ empty},\\[2pt]
+\textit{bounded-safety-evidenced} & \text{if proof } P \text{ shows } \mathrm{Safe}(a) \text{ holds, with } U(P) \text{ empty},\\[2pt]
+\textit{unresolved} & \text{otherwise.}
+\end{cases}
+\label{eq:verdict}
+\end{equation}
+In words: the judge calls a finding a violation only when the cited facts prove that the safety property fails, calls it safe only when they prove that it holds, and in both cases only when nothing the judge cannot model lies between those facts and the sink. Every other finding stays unresolved. The \emph{unresolved} case also covers an unsupported pack, an unverified sink anchor, and conflicting supporting and refuting evidence. Each decisive verdict is published with $F_P$, the locations $\mathrm{loc}(f)$ and $A_P$, so a reviewer can check the argument. The bounded-safety verdict is a claim relative to $A_P$, which always includes that reasoning is limited to the enclosing function and the resolved facts. It is not a whole-program proof. In the current source, a pack that has no direct proof can still decide from its strongest supporting or refuting evidence item, but only above a fixed strength threshold, with more than one fact, and with no unsupported construct reaching the sink.
+
+Over a set of alerts $X$, where the ground truth $g(a)$ of each alert is \textit{vulnerable} or \textit{safe}, the evaluation uses
+\begin{align}
+\mathrm{Cov}(X) &= \frac{\text{alerts in } X \text{ with a decisive verdict (violation or safety)}}{\text{alerts in } X},\\
+\mathrm{UR}(X) &= \text{alerts judged } \textit{bounded-safety-evidenced} \text{ that are } \textit{vulnerable},\\
+\mathrm{FV}(X) &= \text{alerts judged } \textit{violation-supported} \text{ that are } \textit{safe}.
+\end{align}
+$\mathrm{Cov}$ is decisive coverage, $\mathrm{UR}$ counts \emph{unsafe refutations} (a real defect declared safe) and $\mathrm{FV}$ counts false violations. The design treats $\mathrm{UR}$ as the costliest error, because a safety verdict lowers a finding's rank. It accepts low coverage in exchange for keeping $\mathrm{UR}$ near zero.
+
+\section{Algorithms}
+Algorithm~\ref{alg:judge} gives the judge's procedure for one alert, and Algorithm~\ref{alg:repair} gives the repair verification and application procedure.
+
+\begin{algorithm}[!htbp]
+\caption{Evidence judge for one alert}
+\label{alg:judge}
+\KwIn{normalized alert $a$; workspace index $W$}
+\KwOut{evidence contract $(V, F_P, A_P, \mathit{reasons})$}
+$C \leftarrow$ enclosing function of $a$\;
+\If{$C$ could not be read}{\Return{(\textit{analysis-unavailable}, none, none, \{not-read\})}}
+$\mathit{pack} \leftarrow$ \textsc{SelectPack}$(a.\mathit{cwe}, a.\mathit{rule}, a.\mathit{message})$\;
+\If{$\mathit{pack} = \textit{unsupported}$}{\Return{(\textit{unresolved}, none, none, \{out-of-scope\})}}
+$s \leftarrow$ \textsc{AnchorSink}$(a, C)$\;
+\If{$s$ not verified}{\Return{(\textit{unresolved}, none, none, \{not-read\})}}
+$F \leftarrow$ facts from $C$ at $s$, plus \textsc{Resolve}$(W, \text{operands of } s)$\tcp*{each with location}
+$P \leftarrow$ \textsc{Prove}$(\mathit{pack}, s, F)$\;
+\uIf{$P$ exists \textbf{and} $U(P)$ is empty}{\Return{($P.\mathit{outcome}$, $F_P$, $A_P$, none)}}
+\uElseIf{$P$ exists}{\Return{(\textit{unresolved}, none, none, \{not-read: constructs in $U(P)$\})}}
+\Else{\Return{(\textit{unresolved}, none, none, missing facts of $F$)}}
+\end{algorithm}
+
+\begin{algorithm}[!htbp]
+\caption{Repair verification and application}
+\label{alg:repair}
+\KwIn{alert $a$; source $S$; candidate replacement $r$}
+\KwOut{\textit{applied\_reverified}, \textit{rejected}, \textit{rolled\_back} or \textit{rollback\_failed}}
+\lIf{$S$ has unsaved project edits}{\Return{\textit{rejected}}}
+$S' \leftarrow$ apply $r$ to a snapshot of $S$\;
+$g_1 \leftarrow$ \textsc{Compile}$(S')$\tcp*{full translation unit}
+$g_2 \leftarrow$ originating rule of $a$ no longer reports at $r$\;
+$g_3 \leftarrow$ complete active rules report no new occurrence in $S'$\;
+$g_4 \leftarrow$ \textsc{Judge}$(a, S')$ proves $\mathrm{Safe}(a)$\;
+$g_5 \leftarrow$ configured test and witness commands pass (if any)\;
+\lIf{any of $g_1, \dots, g_5$ failed}{\Return{\textit{rejected} with the failing gates}}
+$\mathit{cert} \leftarrow$ \textsc{MintCertificate}$(\mathrm{SHA256}(S), r, \text{rules}, a, \text{compiler})$\tcp*{Version 2}
+wait for developer approval\;
+\lIf{\textsc{Validate}$(\mathit{cert})$ fails}{\Return{\textit{rejected}}}
+edit and save; $S^{*} \leftarrow$ saved text\;
+\lIf{\textsc{Compile}$(S^{*})$ \textbf{and} originating rule silent at $r$}{\Return{\textit{applied\_reverified}}}
+\eIf{current document $= S^{*}$}{restore $S$; \Return{\textit{rolled\_back}}}{\Return{\textit{rollback\_failed}}\tcp*{concurrent edit}}
+\end{algorithm}
+
+Two design choices in Algorithm~\ref{alg:repair} matter for the product invariants. Gate $g_4$ uses the same judge as Algorithm~\ref{alg:judge}, so a repair is checked against the property that raised the alert, not only against the scanner's pattern. Rollback restores the original text only when the document still equals the patched text, so VulsDetector never overwrites an edit the developer made in the meantime.
+
+\section{Designing the Repository Evidence Pipeline}
+The evaluation in Chapter~4 needed a research pipeline around the extension, to bind historical alerts to the exact code that was reviewed and to measure which facts a reviewer lacked. Its design decisions shaped the extension's resolver.
+
+\subsection{Binding an alert to the code under review}
+A source location is meaningful only for a particular version of a file. A line number from a vulnerable revision can refer to a different statement after a fix. For the retrieval experiments, we reconstructed the repositories at the recorded revisions and checked the enclosing function against the reviewed body. Across the selected cohort, 243 of 243 alerts could be matched to their source. This made it possible to compare tool-assisted review with review from a snippet while holding the underlying code constant.
+
+The corpus also records cases where source identity was ambiguous. Of 344 reviewed alert rows, 246 had one candidate source match, 68 had several candidates with the same body, and 30 referred to local Juliet cases. The research index covered 154 checkouts from 118 repositories. Those counts describe the material available for lookup. The number of independent labelled decisions is smaller because some alerts share a project, a function or a review history.
+
+\subsection{Resolving a field through its owner}
+One case in the Linux NFC code illustrates a design error that an accurate-looking answer can conceal. The field name \texttt{gb} occurred in 88 declarations across the indexed code. A lookup by name selected a field from an unrelated display driver. The resolver was changed to find the declared type of the base pointer first and then look up the field within that structure. In this case the relevant declaration was in \path{net/nfc/llcp.h}, where a macro gave a capacity of 48. The evidence returned to the reviewer could now identify both the owning type and the source of the value.
+
+This example explains why a fact must carry its origin. If a declaration is missing, the analyzer can record an unanswered question. An unrelated declaration is more dangerous: it supplies a plausible value that can turn an unresolved warning into an incorrect safety decision. Type-directed lookup accounted for seven of the 20 destination capacities recovered in the resolver study.
+
+\subsection{Separating coverage from verdicts}
+The extension records two different outcomes when scanning a project. At the engine level it records whether analysis ran and what files it covered. At the finding level it records whether the evidence establishes a violation, supports safety under the checked conditions, leaves a question unresolved, or is unavailable. A successful process exit alone cannot settle a finding. Similarly, a finding supplied by one engine remains worth inspecting if another engine failed on the same file. The exported coverage record keeps this distinction for anyone who reads the report outside the editor.
+
+\subsection{What a developer learns from an unresolved alert}
+Consider a write whose destination is passed as a pointer. A declaration can establish the element type, while the allocation site may establish the number of elements. A caller can supply a count without establishing that it stays within the allocation. These facts answer different questions. An assessment that recovers the count but lacks the capacity should identify the outstanding capacity question. Conversely, a known capacity alone cannot establish the safety of a write whose length is unknown.
+
+This distinction affects the interface. An unresolved alert can still tell the developer where the write occurs and what information would settle it. If an analyzer fails to process the file, the report also needs to communicate that coverage gap. In either case, the developer can inspect the original warning and the evidence from other tools.
+
+\subsection{Case study: reviewing a proposed bounds repair}
+In the Windows demonstration, an unchecked index produced an alert. The explanation identified the missing range check and a candidate repair introduced a guard. The originating scanner still reported the occurrence, so the extension blocked the repair. A separate guarded control also produced a scanner alert, but the model identified the guard and the four-element capacity and proposed no change. Together these cases illustrate why a visible warning, an explanation and a verified edit have distinct meanings in the workflow.

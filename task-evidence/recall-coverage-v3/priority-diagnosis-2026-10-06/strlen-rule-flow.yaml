@@ -1,0 +1,95 @@
+rules:
+  - id: cwe-125-strlen-minus-one-read
+    languages: [c, cpp]
+    mode: taint
+    message: |
+      CWE-125: Reading the final character using a strlen-derived length minus one may read before the buffer when the string is empty. Review the caller contract and a nonempty guard before this access.
+    severity: WARNING
+    options:
+      taint_unify_mvars: true
+    pattern-sources:
+      - exact: true
+        patterns:
+          - pattern-either:
+              - pattern: strlen($BUF)
+              - pattern: std::strlen($BUF)
+          - pattern-either:
+              - pattern-inside: |
+                  $RET $FUNC(..., const char *$BUF, ...) { ... }
+              - pattern-inside: |
+                  $RET $FUNC(..., char *$BUF, ...) { ... }
+    pattern-sinks:
+      - patterns:
+          - pattern: $BUF[$LEN - 1]
+          - pattern-not-inside: sizeof($BUF[$LEN - 1])
+          - pattern-not-inside: '&$BUF[$LEN - 1]'
+          - pattern-either:
+              - pattern: return $READ;
+              - pattern: $DEST = $READ
+              - pattern: $TYPE2 $DEST = $READ;
+              - pattern: if ($READ) { ... }
+              - pattern: while ($READ) { ... }
+              - pattern: $CALL(..., $READ, ...)
+          - metavariable-pattern:
+              metavariable: $READ
+              pattern: $BUF[$LEN - 1]
+          - focus-metavariable: $READ
+          - pattern-not-inside: |
+              if ($LEN > 0) { ... }
+          - pattern-not-inside: |
+              if ($LEN >= 1) { ... }
+          - pattern-not-inside: |
+              if ($LEN != 0) { ... }
+          - pattern-not-inside: |
+              if ($LEN) { ... }
+          - pattern-not-inside: |
+              while ($LEN > 0) { ... }
+          - pattern-not-inside: |
+              while ($LEN >= 1) { ... }
+          - pattern-not-inside: |
+              while ($LEN != 0) { ... }
+          - pattern-not-inside: |
+              while ($LEN) { ... }
+          - pattern-not-inside: |
+              for (...; $LEN > 0; ...) { ... }
+          - pattern-not-inside: |
+              for (...; $LEN >= 1; ...) { ... }
+          - pattern-not-inside: |
+              for (; $LEN > 0; ) { ... }
+          - pattern-not-inside: |
+              for (; $LEN >= 1; ) { ... }
+          - pattern-not-inside: |
+              if ($LEN == 0) return ...;
+              ...
+          - pattern-not-inside: |
+              if ($LEN <= 0) return ...;
+              ...
+          - pattern-not-inside: |
+              if (!$LEN) return ...;
+              ...
+          - pattern-not-inside: $LEN > 0 && ...
+          - pattern-not-inside: $LEN >= 1 && ...
+          - pattern-not-inside: $LEN != 0 && ...
+          - pattern-not-inside: $LEN && ...
+          - pattern-not-inside: $LEN == 0 || ...
+          - pattern-not-inside: $LEN <= 0 || ...
+          - pattern-not-inside: '!$LEN || ...'
+          - pattern-not-inside: |
+              $BUF = $NEW;
+              ...
+          - focus-metavariable: $LEN
+    # Treat recognized length mutations as outside this bounded rule's scope.
+    # Side effects occur in flow order, so later writes cannot erase an earlier read.
+    pattern-sanitizers:
+      - by-side-effect: true
+        exact: true
+        patterns:
+          - pattern-either:
+              - pattern: $LEN++
+              - pattern: ++$LEN
+              - pattern: $LEN += $NEW
+          - focus-metavariable: $LEN
+    metadata:
+      cwe: CWE-125
+      confidence: MEDIUM
+      category: oob-read

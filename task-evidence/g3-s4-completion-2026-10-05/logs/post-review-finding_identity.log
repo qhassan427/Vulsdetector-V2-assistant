@@ -1,0 +1,49 @@
+cweClusterFamily
+  ok   a bounds-write CWE joins the shared memory-bounds cluster
+  ok   a lowercase CWE is normalized before the set lookup
+  ok   a non-bounds CWE is returned unchanged (uppercased)
+
+normalizeFindingSource
+  ok   whitespace outside strings is stripped, comments are removed
+  ok   whitespace and escaped quotes inside a string literal survive
+  ok   undefined source normalizes to the empty string, not a throw
+
+findingFingerprint / clusterFingerprint / findingLineageKey
+  ok   two calls with identical inputs produce identical fingerprints (determinism)
+  ok   case and path-separator differences in the same absolute file fingerprint the same
+  ok   with findingCode present, a line-number shift alone does not change the fingerprint
+  ok   without findingCode, fingerprint falls back to the line range, so a shift DOES change it
+  ok   a different ruleId changes the fingerprint but not the cluster fingerprint
+  ok   two CWEs in the same bounds family cluster together even though findingFingerprint differs by nothing else
+  ok   lineageKey survives a body edit inside the same enclosing function
+
+findingBaselineRecord / classifyFindingBaseline
+  ok   no prior baseline records classify as new
+  ok   a matching clusterId classifies as existing
+  ok   a matching lineageKey but different clusterId classifies as changed
+  ok   neither clusterId nor lineageKey matching classifies as new, even with unrelated history present
+
+diagnosticFindingKey
+  ok   two different path separators for the same file produce the same key
+  ok   a different message produces a different key
+
+isEquivalentFinding
+  ok   exact same file and range in the same CWE family are equivalent
+  ok   overlapping ranges in the same CWE family are equivalent
+  ok   non-overlapping ranges with no path relation are not equivalent
+  ok   same range in a different file is not equivalent
+  ok   same exact range but a different CWE family is not equivalent
+  ok   a's data-flow path passing through b's range makes them equivalent even with disjoint ranges
+
+choosePreferredFinding
+  ok   an unknown-CWE existing finding defers to a candidate that has a known CWE
+  ok   between codeql and semgrep with both CWEs known, semgrep is preferred
+  ok   corroboratingEngines is unioned onto both inputs as a side effect
+  ok   when the losing side carries a longer data-flow path, that path is kept on the winner
+  ok   with no special-case triggered, the existing finding is kept unchanged
+
+dedup over a list with a known duplicate count (mirrors deduplicateFindings' shape)
+  ok   5 findings with 2 equivalent pairs reduce to 3 clusters
+
+all finding-identity tests passed
+[rtk] /!\ No hook installed — run `rtk init -g` for automatic token savings

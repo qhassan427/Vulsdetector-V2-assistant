@@ -1,0 +1,26 @@
+{
+  "results": [
+    {
+      "check_id": "rules.cwe-120-strcpy-unsafe",
+      "path": "scripts\\fixtures\\overflow.c",
+      "start": {
+        "line": 3,
+        "col": 5,
+        "offset": 58
+      },
+      "end": {
+        "line": 3,
+        "col": 36,
+        "offset": 89
+      },
+      "extra": {
+        "message": "CWE-120: Unsafe use of strcpy() --- no bounds checking. Use strncpy(), strlcpy(), or std::string instead.\n",
+        "metadata": {
+          "cwe": "CWE-120",
+          "confidence": "HIGH"
+        }
+      }
+    }
+  ],
+  "errors": []
+}

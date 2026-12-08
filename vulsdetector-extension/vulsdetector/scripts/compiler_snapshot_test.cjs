@@ -1,0 +1,23 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path');
+const {collectCompilerFacts}=require('../out/compilerFacts.js');
+const {analysisResultCache}=require('../out/scanSnapshot.js');
+const root=fs.mkdtempSync(path.join(os.tmpdir(),'vd-compiler-snapshot-'));
+const file=path.join(root,'a.c'),header=path.join(root,'a.h');
+const source='#include "a.h"\nchar bytes[SIZE];\n';
+fs.writeFileSync(file,source);fs.writeFileSync(header,'#define SIZE 4\n');
+const options={roots:[root],workspaceTrusted:true,explicitProfiles:[{id:'debug',compiler:'clang',cwd:root,arguments:['-std=c11'],language:'c'}],allowedCompilers:['clang']};
+(async()=>{
+ analysisResultCache.clear();fs.writeFileSync(file,'char disk[99];\n');
+ const first=await collectCompilerFacts(file,root,undefined,false,undefined,options,{source,rulesSha256:'rules-v1'});
+ assert.equal(first.status,'verified',first.diagnostics.join('\n'));
+ assert(first.arrays.some(fact=>fact.name==='bytes'&&fact.elementCount===4),'compiler must analyze the captured source, not newer disk text');
+ assert(!first.arrays.some(fact=>fact.name==='disk'));
+ assert.equal(first.arrays.find(fact=>fact.name==='bytes').line,2,'snapshot #line must retain original line numbers');
+ assert.equal(first.scanReceipt.dependencyState,'complete');assert(first.dependencyHashes.some(dep=>path.resolve(dep.file)===path.resolve(header)));
+ const oldStat=fs.statSync(header);fs.writeFileSync(header,'#define SIZE 8\n');fs.utimesSync(header,oldStat.atime,oldStat.mtime);
+ const second=await collectCompilerFacts(file,root,undefined,false,undefined,options,{source,rulesSha256:'rules-v1'});
+ assert(second.arrays.some(fact=>fact.name==='bytes'&&fact.elementCount===8),'same-sized header change must invalidate compiler evidence');
+ assert.notEqual(second.scanReceipt.dependencySha256,first.scanReceipt.dependencySha256);
+ assert.equal(fs.readFileSync(file,'utf8'),'char disk[99];\n');
+ console.log('Compiler snapshot: captured source, original lines, complete include closure and same-size header invalidation passed.');
+})().catch(error=>{console.error(error);process.exitCode=1;}).finally(()=>fs.rmSync(root,{recursive:true,force:true}));

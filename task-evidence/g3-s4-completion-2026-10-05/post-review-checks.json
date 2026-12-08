@@ -1,0 +1,92 @@
+[
+  {
+    "name": "compile-tests",
+    "command": "rtk proxy npm run compile-tests",
+    "exitCode": 0,
+    "log": "logs/post-review-compile-tests.log"
+  },
+  {
+    "name": "compile",
+    "command": "rtk proxy npm run compile",
+    "exitCode": 0,
+    "log": "logs/post-review-compile.log"
+  },
+  {
+    "name": "recovery_mapping",
+    "command": "rtk proxy node scripts/recovery_mapping_test.cjs",
+    "exitCode": 0,
+    "log": "logs/post-review-recovery_mapping.log"
+  },
+  {
+    "name": "recovery_coordinator",
+    "command": "rtk proxy node scripts/recovery_coordinator_test.cjs",
+    "exitCode": 0,
+    "log": "logs/post-review-recovery_coordinator.log"
+  },
+  {
+    "name": "recovery_process_budget",
+    "command": "rtk proxy node scripts/recovery_process_budget_test.cjs",
+    "exitCode": 0,
+    "log": "logs/post-review-recovery_process_budget.log"
+  },
+  {
+    "name": "campaign_report",
+    "command": "rtk proxy node scripts/campaign_report_test.cjs",
+    "exitCode": 0,
+    "log": "logs/post-review-campaign_report.log"
+  },
+  {
+    "name": "campaign_host",
+    "command": "rtk proxy node scripts/campaign_host_test.cjs",
+    "exitCode": 0,
+    "log": "logs/post-review-campaign_host.log"
+  },
+  {
+    "name": "scan_outcome",
+    "command": "rtk proxy node scripts/scan_outcome_test.cjs",
+    "exitCode": 0,
+    "log": "logs/post-review-scan_outcome.log"
+  },
+  {
+    "name": "coverage_export",
+    "command": "rtk proxy node scripts/coverage_export_test.cjs",
+    "exitCode": 0,
+    "log": "logs/post-review-coverage_export.log"
+  },
+  {
+    "name": "g3_s4_host",
+    "command": "rtk proxy node scripts/g3_s4_host_test.cjs",
+    "exitCode": 0,
+    "log": "logs/post-review-g3_s4_host.log"
+  },
+  {
+    "name": "threat_coverage_host",
+    "command": "rtk proxy node scripts/threat_coverage_host_test.cjs",
+    "exitCode": 0,
+    "log": "logs/post-review-threat_coverage_host.log"
+  },
+  {
+    "name": "report_view_model",
+    "command": "rtk proxy node scripts/report_view_model_test.cjs",
+    "exitCode": 0,
+    "log": "logs/post-review-report_view_model.log"
+  },
+  {
+    "name": "finding_identity",
+    "command": "rtk proxy node scripts/finding_identity_test.cjs",
+    "exitCode": 0,
+    "log": "logs/post-review-finding_identity.log"
+  },
+  {
+    "name": "bundle-smoke",
+    "command": "rtk proxy node scripts/smoke_test.cjs",
+    "exitCode": 0,
+    "log": "logs/post-review-bundle-smoke.log"
+  },
+  {
+    "name": "package-inventory",
+    "command": "rtk proxy npx --no-install vsce ls",
+    "exitCode": 0,
+    "log": "logs/post-review-package-inventory.log"
+  }
+]

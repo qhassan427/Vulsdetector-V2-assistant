@@ -1,0 +1,49 @@
+{
+  "selected": 20,
+  "input_records": 132,
+  "excluded_prior_record_ids": 40,
+  "require_complete_context": true,
+  "deduplicated_candidates": 132,
+  "exact_duplicates_removed": 0,
+  "engines": {
+    "cppcheck": 4,
+    "semgrep": 16
+  },
+  "sources": {
+    "real_patch": 14,
+    "juliet": 6
+  },
+  "parse_warning": {
+    "false": 20
+  },
+  "rules": {
+    "cppcheck:nullPointerOutOfResources": 1,
+    "cppcheck:allocaCalled": 1,
+    "semgrep:cwe-120-strcpy-unsafe": 1,
+    "semgrep:cwe-787-memset-overflow": 1,
+    "cppcheck:doubleFree": 1,
+    "semgrep:cwe-119-memcpy-no-bounds": 2,
+    "semgrep:cwe-120-strcat-unsafe": 1,
+    "cppcheck:uninitStructMember": 1,
+    "semgrep:cwe-125-memmove-unbounded": 2,
+    "semgrep:cwe-476-malloc-no-null-check": 2,
+    "semgrep:cwe-787-pointer-increment-write": 2,
+    "semgrep:cwe-125-memcpy-src-unbounded": 2,
+    "semgrep:cwe-119-sprintf-unsafe": 1,
+    "semgrep:cwe-476-calloc-no-null-check": 1,
+    "semgrep:cwe-787-unbounded-indexed-write-increment": 1
+  },
+  "cwes": {
+    "CWE-476": 4,
+    "CWE-unknown": 1,
+    "CWE-120": 2,
+    "CWE-787": 4,
+    "CWE-415": 1,
+    "CWE-119": 3,
+    "CWE-457": 1,
+    "CWE-125": 4
+  },
+  "groups": 20,
+  "max_per_rule": 2,
+  "max_per_group": 1
+}

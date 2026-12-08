@@ -1,0 +1,28 @@
+{
+  "timestamp": "2026-09-08T14:32:13.726Z",
+  "phase": "Phase 3 Mocked Synthetic End-to-End Test (Not Live Gemini Pilot)",
+  "executionMode": "mocked-synthetic",
+  "isMocked": true,
+  "isSynthetic": true,
+  "livePilotOccurred": false,
+  "stage": 1,
+  "maxAlerts": 3,
+  "model": "gemini-3.1-flash-lite (mocked-transport)",
+  "endpoint": "mock://internal/test-transport",
+  "experimentalSetting": "vulsdetector.experimental.contextLookup.enabled",
+  "notes": "Synthetic end-to-end mock test. No live Gemini Flash network calls occurred.",
+  "summary": {
+    "totalAlertsSelected": 3,
+    "logicalAlertsEvaluated": 3,
+    "actualHttpAttempts": 0,
+    "requestsSent": 3,
+    "cacheHits": 0,
+    "cacheMisses": 3,
+    "acceptedFacts": 2,
+    "rejectedProposals": 1,
+    "contractTransitions": 1,
+    "rateLimitedCount": 0,
+    "totalLatencyMs": 195,
+    "averageLatencyMs": 65
+  }
+}

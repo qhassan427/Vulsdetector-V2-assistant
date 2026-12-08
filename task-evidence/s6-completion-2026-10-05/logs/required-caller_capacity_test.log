@@ -1,0 +1,27 @@
+call graph
+  ok   call sites are indexed by argument position
+  ok   a definition is not indexed as a call to itself
+  ok   a parameter is located by name
+  ok   control keywords are not treated as calls
+
+parameter capacity
+  ok   the minimum capacity across callers is reported
+  ok   a static function with every caller resolved is closed world
+  ok   a non-static function is never closed world
+  ok   an unresolved caller breaks closed world but keeps the witness
+  ok   an assignment argument passes the assigned value, not the destination
+  ok   &buf and buf name the same object
+
+abstention
+  ok   a non-parameter abstains with a named reason
+  ok   a function with no indexed call site abstains
+  ok   callers whose arguments are all unknown abstain
+  ok   rebuilding replaces rather than accumulates
+
+end to end through the workspace context
+  ok   a caller-supplied buffer too small proves the violation
+  ok   a static callee with all callers known can prove safety
+  ok   a non-static callee cannot prove safety however large the known callers
+  ok   a caller-fallback reason keeps its own band, not the declaration-lookup band
+
+all caller capacity tests passed

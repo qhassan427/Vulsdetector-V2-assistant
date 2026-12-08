@@ -1,0 +1,388 @@
+{
+  "project": "libical/libical",
+  "remote": "https://github.com/libical/libical.git",
+  "head": "c89f0e29a13e07239d5106ba1d67ce1b370555f6",
+  "commitsInspected": 5128,
+  "items": [
+    {
+      "project": "libical/libical",
+      "revision": "5bfdcc74dcb8586490566555bf7fd8caccd032e6",
+      "parents": [
+        "ddc4827968b40fa16faa6c4d0b61fa49b9c7199b"
+      ],
+      "title": "test-malloc: Change order of arithmentic operations to avoid ubsan complaining about integer overflow (#1430)",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/libical/libical/commit/5bfdcc74dcb8586490566555bf7fd8caccd032e6"
+    },
+    {
+      "project": "libical/libical",
+      "revision": "ddc4827968b40fa16faa6c4d0b61fa49b9c7199b",
+      "parents": [
+        "c8c61f62b44d909d4ad54fb2c076c52d6d2fb00a"
+      ],
+      "title": "icaltimezone.c: Avoid ubsan overflow complaints.",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/libical/libical/commit/ddc4827968b40fa16faa6c4d0b61fa49b9c7199b"
+    },
+    {
+      "project": "libical/libical",
+      "revision": "48c9606bd7929a2d972de766a0597ef4de560966",
+      "parents": [
+        "c8c61f62b44d909d4ad54fb2c076c52d6d2fb00a"
+      ],
+      "title": "test-malloc: Change order of arithmentic operations to avoid ubsan complaining about integer overflow",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/libical/libical/commit/48c9606bd7929a2d972de766a0597ef4de560966"
+    },
+    {
+      "project": "libical/libical",
+      "revision": "21fc46e79596278367a7c7f6fea5afc52440f3b2",
+      "parents": [
+        "c2119c2a01c2401a8d31ed1ed7e3aa57b4faf6c7"
+      ],
+      "title": "Fix integer-overflow in icaltimezone_expand_vtimezone (#1425)",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/libical/libical/commit/21fc46e79596278367a7c7f6fea5afc52440f3b2"
+    },
+    {
+      "project": "libical/libical",
+      "revision": "c2119c2a01c2401a8d31ed1ed7e3aa57b4faf6c7",
+      "parents": [
+        "2d447a5fe8c0b2c406ad47d7a2e37406e53712bc"
+      ],
+      "title": "libical-glib: Fix possible xml-parser.c unsigned integer overflow (#1423)",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/libical/libical/commit/c2119c2a01c2401a8d31ed1ed7e3aa57b4faf6c7"
+    },
+    {
+      "project": "libical/libical",
+      "revision": "2d447a5fe8c0b2c406ad47d7a2e37406e53712bc",
+      "parents": [
+        "ef6e066ac3e2428878408fe9959522430e83ff21"
+      ],
+      "title": "Fix integer overflow in icaltimezone_adjust_change() (#1420)",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/libical/libical/commit/2d447a5fe8c0b2c406ad47d7a2e37406e53712bc"
+    },
+    {
+      "project": "libical/libical",
+      "revision": "e2932acc0ec708a3278dedbe851ad565af5f7f09",
+      "parents": [
+        "2775684e15e3c7d79c7c822c80bf86c5495d9c4a"
+      ],
+      "title": "test-malloc: Print error message in case of over- or underflow",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/libical/libical/commit/e2932acc0ec708a3278dedbe851ad565af5f7f09"
+    },
+    {
+      "project": "libical/libical",
+      "revision": "866186628dcfdd8e2c1082133a8c30b15b32fee8",
+      "parents": [
+        "db4d0c0418895c96859386b05f84db8c38c492ea"
+      ],
+      "title": "test-malloc: Print error message in case of over- or underflow",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/libical/libical/commit/866186628dcfdd8e2c1082133a8c30b15b32fee8"
+    },
+    {
+      "project": "libical/libical",
+      "revision": "e7b479b983ae6de2e9f0e38b23ec1fec1cfda0e7",
+      "parents": [
+        "b8038b00729040c83521de169a837f622405c676"
+      ],
+      "title": "vcardparser.c: fix handling dangling backslash at the end of value",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/libical/libical/commit/e7b479b983ae6de2e9f0e38b23ec1fec1cfda0e7"
+    },
+    {
+      "project": "libical/libical",
+      "revision": "dd1e83be53c23e19eb1024ba1cf1f47ca2aed2b6",
+      "parents": [
+        "72a8e49be2b73b90993434ce53cfc1e10cd26aca"
+      ],
+      "title": "icalrecur_test.c - fix potentially overflowing call to snprintf (#1085)",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/libical/libical/commit/dd1e83be53c23e19eb1024ba1cf1f47ca2aed2b6"
+    },
+    {
+      "project": "libical/libical",
+      "revision": "7ffc340a1fa789eaed82fce740e97888b9afbae1",
+      "parents": [
+        "defeb79d0afe4c68f0c9193123bc9be35bcb50bd"
+      ],
+      "title": "Fix use-after-free on icalreqstattype.debug",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/libical/libical/commit/7ffc340a1fa789eaed82fce740e97888b9afbae1"
+    },
+    {
+      "project": "libical/libical",
+      "revision": "16c0857ed66acc52aa312ded38cf6282ff8ed3cc",
+      "parents": [
+        "6c9000eb9d64d2842fe76a1d249f70818f5da244"
+      ],
+      "title": "mime_doublefree.c - new test for checking a double-free in icalmime",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/libical/libical/commit/16c0857ed66acc52aa312ded38cf6282ff8ed3cc"
+    },
+    {
+      "project": "libical/libical",
+      "revision": "0728c00ba2cd55c067b390b77ac7a98f87f15c18",
+      "parents": [
+        "0790346e493c30a21a11c070ec87df0dd6654783"
+      ],
+      "title": "Fix double-free. Don't free XLICERRORTYPE_VALUEPARSEERROR params",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/libical/libical/commit/0728c00ba2cd55c067b390b77ac7a98f87f15c18"
+    },
+    {
+      "project": "libical/libical",
+      "revision": "35780a95001a8e6a5f4dfabd309cf1efec41363c",
+      "parents": [
+        "e4878b1e07b2730b16045c6fc27645abff27bbe6"
+      ],
+      "title": "Add a fuzzer test for integer-overflow in pvl",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/libical/libical/commit/35780a95001a8e6a5f4dfabd309cf1efec41363c"
+    },
+    {
+      "project": "libical/libical",
+      "revision": "399a37f25dfa2623960484e190171fcd15ea1e11",
+      "parents": [
+        "2cd8e8e0515fbf3f184ad343797e556c2de0003d"
+      ],
+      "title": "src/libical/icalparser.c - skip a stringop-overflow warning",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/libical/libical/commit/399a37f25dfa2623960484e190171fcd15ea1e11"
+    },
+    {
+      "project": "libical/libical",
+      "revision": "23d495ad5ed9d23c1c932c48ddc7af8ad5299d59",
+      "parents": [
+        "732791527e50804beb9e22f6ad0e58f23ce3ca79"
+      ],
+      "title": "src/libical/icalparser.c - skip a stringop-overflow warning",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/libical/libical/commit/23d495ad5ed9d23c1c932c48ddc7af8ad5299d59"
+    },
+    {
+      "project": "libical/libical",
+      "revision": "eeccee80d0485bdd3951924b294a82e8bc39a5f8",
+      "parents": [
+        "d67034b31cebe0db3ca65342813336b123921a15"
+      ],
+      "title": "Revert \"src/libical/icalparser.c - fix a fuzz issue for integer overflow\"",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/libical/libical/commit/eeccee80d0485bdd3951924b294a82e8bc39a5f8"
+    },
+    {
+      "project": "libical/libical",
+      "revision": "ca3e2ad983771b90da259994b7a6d7de1fd1abdc",
+      "parents": [
+        "020c5a2a48f8ce4717968b1d2e2c728a92a77181"
+      ],
+      "title": "src/libical/icalparser.c - fix a fuzz issue for integer overflow",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/libical/libical/commit/ca3e2ad983771b90da259994b7a6d7de1fd1abdc"
+    },
+    {
+      "project": "libical/libical",
+      "revision": "d86a86dbcddba0414f0dea13c3357f1c38826cb2",
+      "parents": [
+        "a8ef3de84cc5740978a49dcf7b8eeb2cd5fc6cb8"
+      ],
+      "title": "Fix Stack-buffer-overflow in simple_str_to_doublestr",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/libical/libical/commit/d86a86dbcddba0414f0dea13c3357f1c38826cb2"
+    },
+    {
+      "project": "libical/libical",
+      "revision": "e947506ed1e5f3366cde413fe746a3a63f7a1efa",
+      "parents": [
+        "0f33ebaff96143b2ab9001f3841f1c51c8cc2814"
+      ],
+      "title": "icalenums.c - ensure we can't overflow request_status_map",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/libical/libical/commit/e947506ed1e5f3366cde413fe746a3a63f7a1efa"
+    },
+    {
+      "project": "libical/libical",
+      "revision": "85349c37ae7c1853c788b1105b47aff731e4f4a8",
+      "parents": [
+        "ba8e6db8a3d4bb2ea2d5889fa213106f0bb3a77d"
+      ],
+      "title": "icalrecur.c: clean up out-of-bounds checks at end of icalrecur_iterator_next()",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/libical/libical/commit/85349c37ae7c1853c788b1105b47aff731e4f4a8"
+    },
+    {
+      "project": "libical/libical",
+      "revision": "645068e8371c7e0b5f0f75c48cbf3e04ccca49ba",
+      "parents": [
+        "f6c64896988644a7c6d4d5060f6ab574c2a62fbf"
+      ],
+      "title": "Fix a use after free",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/libical/libical/commit/645068e8371c7e0b5f0f75c48cbf3e04ccca49ba"
+    },
+    {
+      "project": "libical/libical",
+      "revision": "584a7b4832551d75e4dcacc7cfece7ddd0fdc74c",
+      "parents": [
+        "21eddf9727ad7ae34013dad532c2480b9ac55c7c"
+      ],
+      "title": "Fix a use after free",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/libical/libical/commit/584a7b4832551d75e4dcacc7cfece7ddd0fdc74c"
+    },
+    {
+      "project": "libical/libical",
+      "revision": "bc05dbba79021b7373681cc982ddee04d1ba126e",
+      "parents": [
+        "7449676babdff92a2f2f6b04186413d6a89bfc63"
+      ],
+      "title": "src/test/timezones.c - Fix possible use-after-free in 'timezones' test also allow success if less then 2% failure",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/libical/libical/commit/bc05dbba79021b7373681cc982ddee04d1ba126e"
+    },
+    {
+      "project": "libical/libical",
+      "revision": "0ebf2d9a7183be94991c2681c6e3f009c64cf7cc",
+      "parents": [
+        "2620d83a2ef97c3623e6d61a6bba225077462012"
+      ],
+      "title": "icaltimezone.c - handle data-race and use-after-free in multithreaded initial patch by Milan, with some additional work by me.",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/libical/libical/commit/0ebf2d9a7183be94991c2681c6e3f009c64cf7cc"
+    },
+    {
+      "project": "libical/libical",
+      "revision": "6bcc779a17a2d286e4c3cb958ddf369cc01cb42c",
+      "parents": [
+        "0c52a6dd9f5a29360436a6002288dbe1cd48b3b3"
+      ],
+      "title": "icaltimezone.c - fix heap-use-after-free caused by fetch_lat_long_from_string() issue#262",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/libical/libical/commit/6bcc779a17a2d286e4c3cb958ddf369cc01cb42c"
+    },
+    {
+      "project": "libical/libical",
+      "revision": "05d3112ff585c30224c10c5512356027c3e74b95",
+      "parents": [
+        "464833f0119e7e0189cbffcd1ffc72019dce6c3e"
+      ],
+      "title": "libical/icalparser.c - try to avoid a Coverity use-after-free warning",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/libical/libical/commit/05d3112ff585c30224c10c5512356027c3e74b95"
+    },
+    {
+      "project": "libical/libical",
+      "revision": "c5fce88b0641ae113b4d53d8b04e5b74526e8e43",
+      "parents": [
+        "cd452ef6beb36b90f168d1d0619c0568ee1cd462"
+      ],
+      "title": "icalrecur.c: make days of year array a bitmask rather than a list of values so we don't overflow if there are duplicate days specified by RRULE",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/libical/libical/commit/c5fce88b0641ae113b4d53d8b04e5b74526e8e43"
+    },
+    {
+      "project": "libical/libical",
+      "revision": "51627ed7ba7f3c6777c72b24bb65b1b11e6b06d3",
+      "parents": [
+        "8d85f1825cb6a4f75ce4faa4754bb7bb06202976"
+      ],
+      "title": "Fix to avoid buffer overrun",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/libical/libical/commit/51627ed7ba7f3c6777c72b24bb65b1b11e6b06d3"
+    },
+    {
+      "project": "libical/libical",
+      "revision": "2b064325fc4a9f831cd9a3a735fc19dc32933164",
+      "parents": [
+        "844d091fd50bf34c556e0fc45cad50aebc8d7ff2"
+      ],
+      "title": "On other fix to avoid buffer overflow attack",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/libical/libical/commit/2b064325fc4a9f831cd9a3a735fc19dc32933164"
+    },
+    {
+      "project": "libical/libical",
+      "revision": "0a1f12cb73ab10e6a8333630bb0e03827ef1c4f3",
+      "parents": [
+        "f46c96bb73ab5054b267dbfdab1d5e4b8f46e321"
+      ],
+      "title": "Fix double free to avoid crash",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/libical/libical/commit/0a1f12cb73ab10e6a8333630bb0e03827ef1c4f3"
+    },
+    {
+      "project": "libical/libical",
+      "revision": "df8a68bc0db6aef347903bbf088f24c9140c71d4",
+      "parents": [
+        "d3b68d24bff80c9cbf4c5b2f52a702434cd65aa9"
+      ],
+      "title": "* Fix buffer underrun situation   -> fixes 647797; applied patch done by Hubert Figuiere",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/libical/libical/commit/df8a68bc0db6aef347903bbf088f24c9140c71d4"
+    },
+    {
+      "project": "libical/libical",
+      "revision": "e3c8fd9351cf41443355c11fb62c38ff3dbc4265",
+      "parents": [
+        "e7f0919c72694d3eea4151b06ffbb3829d0b229a"
+      ],
+      "title": "* fix possible printf buffer overflow; thanks to zx84 pointing this out.   -> fixes bug no. 1812543",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/libical/libical/commit/e3c8fd9351cf41443355c11fb62c38ff3dbc4265"
+    },
+    {
+      "project": "libical/libical",
+      "revision": "b18caa8432176a1c1ab3af3c3facebb2bbae3d1c",
+      "parents": [
+        "a0e26403d9b86a3a0047147fc8af09152e941860"
+      ],
+      "title": "* fix buffer overflow condition. Thanks to zx84 for submitting this patch.",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/libical/libical/commit/b18caa8432176a1c1ab3af3c3facebb2bbae3d1c"
+    },
+    {
+      "project": "libical/libical",
+      "revision": "8eeca79bdc1ef4eff79d1873ddd330d9266e2ac1",
+      "parents": [
+        "21cc34934b201352eac33c7f06ddfaf7c949e63c"
+      ],
+      "title": "Fix an off-by-one buffer overflow with a large hammer: working with plain strcpy/strcat is a pain, use snprintf instead.",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/libical/libical/commit/8eeca79bdc1ef4eff79d1873ddd330d9266e2ac1"
+    },
+    {
+      "project": "libical/libical",
+      "revision": "99344e6e8330501b242fe6686dea5149190d3b07",
+      "parents": [
+        "cf79bb812ef0ee062ccdec040e6d73c6783aa6fe"
+      ],
+      "title": "  Use snprintf() for extra paranoia, although we can be sure we never   overflow the buffer.",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/libical/libical/commit/99344e6e8330501b242fe6686dea5149190d3b07"
+    },
+    {
+      "project": "libical/libical",
+      "revision": "33577b597e513fe23751b20c64b402693c4aadad",
+      "parents": [
+        "5825a8fa9856ff226f3877fcbabfbf9e5d78d9d7"
+      ],
+      "title": "Fix possible buffer overflows. This comes from a code review of KDE.",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/libical/libical/commit/33577b597e513fe23751b20c64b402693c4aadad"
+    },
+    {
+      "project": "libical/libical",
+      "revision": "c1a1c580e200e527ce5a7ae29319116e2d94f0d7",
+      "parents": [
+        "88e5036629d2548a24be9fea597306f7af947a97"
+      ],
+      "title": "Fix a possible out of bounds access when using tm_mon as an index. I chose to have the call fail if you pass invalid values; this matches the rest of the library.",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/libical/libical/commit/c1a1c580e200e527ce5a7ae29319116e2d94f0d7"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+const fs=require('fs'),path=require('path'),crypto=require('crypto');
+const base='D:/FYP/docs/superpowers/plans/2026-10-04-vulsdetector-recall-coverage-';
+const docs=['master','sol','gemini'].map(s=>base+s+'.md');
+const missing=[],invalidLines=[],placeholders=[];
+const reports=docs.map(p=>{const s=fs.readFileSync(p,'utf8');for(const m of s.matchAll(/\]\((D:\/[^)]+)\)/g)){let target=m[1],line;const suffix=/:([0-9]+)$/.exec(target);if(suffix){line=Number(suffix[1]);target=target.slice(0,suffix.index);}if(!fs.existsSync(target))missing.push({document:p,target});else if(line&&line>fs.readFileSync(target,'utf8').split('\n').length)invalidLines.push({target,line});}for(const m of s.matchAll(/\b(TBD|TODO|FIXME)\b/g))placeholders.push({document:p,token:m[0]});return {path:p,sha256:crypto.createHash('sha256').update(s).digest('hex'),lines:s.split('\n').length,checkboxes:(s.match(/^- \[ \]/gm)||[]).length};});
+const result={date:'2026-10-04',files:reports,missingLinks:missing,invalidLineReferences:invalidLines,placeholders,solTaskCount:(fs.readFileSync(docs[1],'utf8').match(/^## S[1-8]:/gm)||[]).length,geminiTaskCount:(fs.readFileSync(docs[2],'utf8').match(/^## G[1-5]:/gm)||[]).length,productImplementationPerformed:false};
+fs.writeFileSync(path.join(__dirname,'plan-qa.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result,null,2));if(missing.length||invalidLines.length||placeholders.length||result.solTaskCount!==8||result.geminiTaskCount!==5)process.exitCode=1;

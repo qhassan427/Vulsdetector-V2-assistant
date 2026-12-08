@@ -1,0 +1,50 @@
+{
+  "overlap": 20,
+  "agreements": 16,
+  "raw_agreement": 0.8,
+  "expected_agreement": 0.355,
+  "cohens_kappa": 0.6899224806201552,
+  "primary_counts": {
+    "false_positive": 9,
+    "true_positive": 4,
+    "uncertain": 7
+  },
+  "audit_counts": {
+    "false_positive": 7,
+    "true_positive": 4,
+    "uncertain": 9
+  },
+  "passes_raw_80_percent": true,
+  "passes_kappa_0_60": true,
+  "calibration_gate_passed": true,
+  "disagreements": [
+    {
+      "review_id": "eval-real-r1-044",
+      "primary": "uncertain",
+      "audit": "true_positive",
+      "primary_reason": "The code overwrites the caller-supplied size with psession.size and consequently compares psession.size with itself, so the shown check cannot reject a short buffer. However, the packet does not supply the caller contract or the actual capacity of session_data, which the bounds rubric requires for a decisive label. The alert is therefore suspicious but not fully established from the evidence.",
+      "audit_reason": "The code overwrites the caller-provided `*session_data_size` with `psession.size` before checking whether the packed session fits. The subsequent comparison is therefore always false, so a non-NULL caller buffer smaller than `psession.size` reaches `memcpy` with an excessive count. This establishes the missing destination-capacity enforcement at the flagged copy."
+    },
+    {
+      "review_id": "eval-real-r1-046",
+      "primary": "false_positive",
+      "audit": "uncertain",
+      "primary_reason": "Incrementing p_data changes the local cursor used by every subsequent opj_write_bytes call, so it has a concrete effect within the function. The warning's observation that assigning a by-value pointer parameter does not update the caller is irrelevant because the code never attempts to return the cursor through p_data. The displayed increments are intentional traversal, not useless assignments.",
+      "audit_reason": "The context contains two identical `++p_data` statements: the first advances the pointer for the following write, while the second occurs after the final write and has no later use. The packet provides no diagnostic line number to distinguish which occurrence was reported. Because one occurrence is useful and the other is not, the exact claim cannot be assigned decisively."
+    },
+    {
+      "review_id": "eval-real-r1-054",
+      "primary": "false_positive",
+      "audit": "uncertain",
+      "primary_reason": "Immediately before the pointer-increment write, the code compares ptr against limit. If the table is full it calls the dedicated table-growth helper, with an assertion confirming the full-table state. The destination limit is therefore visibly enforced, so the analyzer's stated absence of a limit check is false absent evidence that the helper violates its contract.",
+      "audit_reason": "Before the incrementing write, the code detects `ptr >= limit` and calls `caml_realloc_ref_table`. Safety therefore depends on whether that helper always expands the table or terminates on failure before returning. Its contract is absent, so the post-call writable range cannot be established or refuted."
+    },
+    {
+      "review_id": "eval-real-r1-058",
+      "primary": "true_positive",
+      "audit": "uncertain",
+      "primary_reason": "buf is an exact 4096-byte local array, while optstr is a caller-provided string with no shown length bound. sprintf copies all of optstr plus the fixed suffix into that array without a size limit. This establishes that the write can exceed the destination capacity.",
+      "audit_reason": "`buf` has a known 4096-byte capacity, while the formatted output includes the entire caller-provided `optstr`. The packet supplies no caller contract bounding `optstr`, so arbitrary input could overflow the array but an enforced upstream limit could make it safe. That unavailable contract requires an uncertain label."
+    }
+  ]
+}

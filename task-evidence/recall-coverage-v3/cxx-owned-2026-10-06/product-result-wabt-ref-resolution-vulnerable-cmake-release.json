@@ -1,0 +1,197 @@
+{
+  "id": "wabt-ref-resolution-vulnerable-cmake-release",
+  "sourceFile": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\cd490a12d331a04478482bd71425970d9d936e45\\src\\wast-parser.cc",
+  "sourceSha256": "1bee732297ea13be281c96aeee5b3acf50cedcc80eed72e9f3ae6d553a807cc5",
+  "modulePins": [
+    {
+      "file": "C:/Users/sfaiq/.codex/worktrees/recall-coverage-sol/FYP/vulsdetector-extension/vulsdetector/out/buildConfiguration.js",
+      "sha256": "266c08b66157a5bba55f5f3854836184320de542cecda426052a4367da50c4c1"
+    },
+    {
+      "file": "C:/Users/sfaiq/.codex/worktrees/recall-coverage-sol/FYP/vulsdetector-extension/vulsdetector/out/compilerFacts.js",
+      "sha256": "f07d0c0e0696f1e78347113e1d4f007b08e326ca01fd8b3b5c892f704bee88dc"
+    },
+    {
+      "file": "C:/Users/sfaiq/.codex/worktrees/recall-coverage-sol/FYP/vulsdetector-extension/vulsdetector/out/compilerStructure.js",
+      "sha256": "e241e08aa44eb9f617028f40bde6c59047fe842c8f1c1144f819c87831e113d8"
+    },
+    {
+      "file": "C:/Users/sfaiq/.codex/worktrees/recall-coverage-sol/FYP/vulsdetector-extension/vulsdetector/out/filteredCompilerAst.js",
+      "sha256": "80e762340ab0787c0409a738d71449b8c6d3fba1ed8cc38989aaef8464cdc88e"
+    },
+    {
+      "file": "C:/Users/sfaiq/.codex/worktrees/recall-coverage-sol/FYP/vulsdetector-extension/vulsdetector/out/scanSnapshot.js",
+      "sha256": "a0997f4a12cfd6b5c6af5a32229ace6b2703d3b5eba9a2e63f6f4bdd6248c1ca"
+    },
+    {
+      "file": "C:/Users/sfaiq/.codex/worktrees/recall-coverage-sol/FYP/vulsdetector-extension/vulsdetector/out/scanOutcome.js",
+      "sha256": "628ba6e80886ea0aa42db211af265cd96b29fa7570d7438b7b347184d665ce9e"
+    },
+    {
+      "file": "C:/Users/sfaiq/.codex/worktrees/recall-coverage-sol/FYP/vulsdetector-extension/vulsdetector/out/explainDeadline.js",
+      "sha256": "de6281ffa9d9e909ea5a45c68b75eed67ea58aa3d4cbc52852b023a069ba3321"
+    },
+    {
+      "file": "C:/Users/sfaiq/.codex/worktrees/recall-coverage-sol/FYP/vulsdetector-extension/vulsdetector/resources/semgrepJobRunner.ps1",
+      "sha256": "cf7e9cef1143de899c0fe88aef472900fe48e267f35b054bdf3bb7fd89b96c59"
+    }
+  ],
+  "selectedProfile": {
+    "id": "wabt-ref-resolution-vulnerable-cmake-release",
+    "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\cd490a12d331a04478482bd71425970d9d936e45\\src\\wast-parser.cc",
+    "compiler": "C:\\msys64\\ucrt64\\bin\\clang++.exe",
+    "driver": "clang",
+    "cwd": "D:\\FYP\\task-evidence\\recall-coverage-v3\\priority-build-2026-10-06\\builds\\cd490a12d331a04478482bd71425970d9d936e45",
+    "analysisArgs": [
+      "-D_POSIX_C_SOURCE=200809L",
+      "-D__STDC_FORMAT_MACROS=1",
+      "-D__STDC_LIMIT_MACROS=1",
+      "-IC:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\cd490a12d331a04478482bd71425970d9d936e45\\include",
+      "-ID:\\FYP\\task-evidence\\recall-coverage-v3\\priority-build-2026-10-06\\builds\\cd490a12d331a04478482bd71425970d9d936e45\\include",
+      "-Wold-style-cast",
+      "-fno-exceptions",
+      "-O3",
+      "-DNDEBUG",
+      "-std=c++20",
+      "-Wall",
+      "-Wextra",
+      "-Wno-unused-parameter",
+      "-Wpointer-arith",
+      "-Wuninitialized",
+      "-Wimplicit-fallthrough"
+    ],
+    "origin": "explicit",
+    "dependencyState": "partial",
+    "dependencies": [
+      {
+        "file": "D:\\FYP\\task-evidence\\recall-coverage-v3\\priority-build-2026-10-06\\builds\\cd490a12d331a04478482bd71425970d9d936e45\\include\\wabt\\config.h",
+        "kind": "generated-header",
+        "sha256": "086f77dea6d88c632a46680e4f81a66c7b1b04f388e1df166858a32f360ec601"
+      }
+    ],
+    "dependencySha256": "0b617f54c572915c9a0f29bdac0bca591bcdab3c8800ebb21daa45722ba3d5c3",
+    "issues": [
+      {
+        "code": "dependency-closure-unknown",
+        "message": "Response and declared header hashes are recorded; transitive compiler include dependencies are not yet captured.",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\cd490a12d331a04478482bd71425970d9d936e45\\src\\wast-parser.cc"
+      }
+    ],
+    "selected": true,
+    "workspaceTrusted": true,
+    "language": "c++"
+  },
+  "preparedAstInvocation": {
+    "executable": "C:\\msys64\\ucrt64\\bin\\clang++.exe",
+    "args": [
+      "-D_POSIX_C_SOURCE=200809L",
+      "-D__STDC_FORMAT_MACROS=1",
+      "-D__STDC_LIMIT_MACROS=1",
+      "-IC:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\cd490a12d331a04478482bd71425970d9d936e45\\include",
+      "-ID:\\FYP\\task-evidence\\recall-coverage-v3\\priority-build-2026-10-06\\builds\\cd490a12d331a04478482bd71425970d9d936e45\\include",
+      "-Wold-style-cast",
+      "-fno-exceptions",
+      "-O3",
+      "-DNDEBUG",
+      "-std=c++20",
+      "-Wall",
+      "-Wextra",
+      "-Wno-unused-parameter",
+      "-Wpointer-arith",
+      "-Wuninitialized",
+      "-Wimplicit-fallthrough",
+      "-x",
+      "c++",
+      "-fsyntax-only",
+      "-Xclang",
+      "-ast-dump=json",
+      "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\cd490a12d331a04478482bd71425970d9d936e45\\src\\wast-parser.cc"
+    ],
+    "cwd": "D:\\FYP\\task-evidence\\recall-coverage-v3\\priority-build-2026-10-06\\builds\\cd490a12d331a04478482bd71425970d9d936e45",
+    "profileId": "wabt-ref-resolution-vulnerable-cmake-release"
+  },
+  "sourceNamespaceFilter": "wabt::",
+  "inputsBefore": {
+    "files": 282,
+    "sha256": "7a40df95ac369214ad236daedd104748bc1b440819438ef0e9b36752c3d1f642",
+    "verified": true
+  },
+  "inputsAfter": {
+    "files": 282,
+    "sha256": "7a40df95ac369214ad236daedd104748bc1b440819438ef0e9b36752c3d1f642",
+    "verified": true
+  },
+  "inputsUnchanged": true,
+  "status": "incomplete",
+  "frontend": "clang",
+  "provenance": "unavailable",
+  "diagnostics": [
+    "Compiler stdout exceeded the 67108864 byte limit"
+  ],
+  "analysisIssues": [
+    {
+      "code": "dependency-closure-unknown",
+      "message": "Response and declared header hashes are recorded; transitive compiler include dependencies are not yet captured.",
+      "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\cd490a12d331a04478482bd71425970d9d936e45\\src\\wast-parser.cc"
+    }
+  ],
+  "structuralCoverage": null,
+  "structuralDefinitionsSkipped": null,
+  "mapping": {
+    "counts": {
+      "function": 0,
+      "method": 0,
+      "constructor": 0,
+      "destructor": 0
+    },
+    "total": 0,
+    "nodes": 0,
+    "mappedNodes": 0,
+    "unmappedNodes": 0,
+    "exactSpanValidationPassed": true,
+    "failures": [],
+    "functions": []
+  },
+  "legacyFactCounts": {
+    "arrays": 0,
+    "recordLayouts": 0,
+    "declarations": 0,
+    "aliases": 0,
+    "calls": 0,
+    "casts": 0,
+    "guards": 0
+  },
+  "targetLayout": null,
+  "scanReceipt": {
+    "id": "5c5329e8-1f6f-4147-aba3-e50b8cc5a3bb",
+    "sourceUri": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\cd490a12d331a04478482bd71425970d9d936e45\\src\\wast-parser.cc",
+    "sourceSha256": "1bee732297ea13be281c96aeee5b3acf50cedcc80eed72e9f3ae6d553a807cc5",
+    "configurationId": "wabt-ref-resolution-vulnerable-cmake-release",
+    "rulesSha256": "62a9bbf5c4ce05d1ed3f076eac33cdd4d1beaad1e14eb6a38cab4204c7dfd267",
+    "toolIdentity": "C:\\msys64\\ucrt64\\bin\\clang++.exe@clang version 22.1.8 (https://github.com/msys2/MINGW-packages 6e4e79c2f86eeb534e324e583f2057dc9fd5ecab)\nTarget: x86_64-w64-windows-gnu\nThread model: posix\nInstalledDir: C:/msys64/ucrt64/bin",
+    "dependencyState": "complete",
+    "dependencySha256": "dfeed4e9e9a112b56959b2920f715b656b94fe8039998a4c03c671215d4d8262",
+    "profileSha256": "94dc88ad2671ae21da8132f2bef2f5b968c5a6b4d786d3343c0a6a91ccde4f22",
+    "analysisVersion": "cxx-owned-development-2026-10-06"
+  },
+  "dependenciesBefore": {
+    "state": "complete",
+    "count": 272,
+    "sha256": "95f988550a2c311a916b7b0a17a6b2ba77e949a9d8a7cbeac2f7552d9239b9c5",
+    "issues": []
+  },
+  "dependenciesAfter": {
+    "state": "complete",
+    "count": 272,
+    "sha256": "95f988550a2c311a916b7b0a17a6b2ba77e949a9d8a7cbeac2f7552d9239b9c5",
+    "issues": []
+  },
+  "dependenciesUnchanged": true,
+  "internalDependencies": {
+    "count": 272,
+    "sha256": "a57b334f72e75cbac9975cdee0c3e24ccf98d15a6422927c129a182dca00b4a7",
+    "matchesIndependentBefore": true
+  },
+  "factsElapsedMs": 5964.1836,
+  "totalElapsedMs": 7913.889300000001
+}

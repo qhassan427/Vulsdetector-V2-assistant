@@ -1,0 +1,76 @@
+{
+  "status": "implemented-bounded-step-not-final-acceptance",
+  "revision": "3f6542b1015c1d5ec8ebf79d7287d5fa78614643",
+  "sourceSnapshotSha256": "363242ebd443a38ac973cfd053421be0bbbdffb47dbfbaed8864f68a8d8efe66",
+  "sourceFiles": 429,
+  "committedFiles": [
+    {
+      "file": "docs/2026-10-06-filtered-cxx-implementation.md",
+      "sha256": "e5f4f25a651e4c1193667c481334e412ef21cf7776567bafb84438bd850b8e65"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/package.json",
+      "sha256": "7b7f54e27f04ddb8ea4887dec2a278b2a8eb50e87810f51cc27d8c61ce213649"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/scripts/compiler_filtered_ast_test.cjs",
+      "sha256": "d171864db487e1890b4b13c0a84938d951d8566561ac6a0bf94918cdbd70ab51"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/src/compilerFacts.ts",
+      "sha256": "023506e495d1eb67bf5ccaa1b7384dc7b044aa770f81def735de23f8b54f45db"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/src/compilerStructure.ts",
+      "sha256": "c18f9760ad39a670cf657468a1a220ac8f618d2f6a3769b49220694117fd243b"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/src/filteredCompilerAst.ts",
+      "sha256": "302a1b8ef8515fec2dc3f3807b400e57958df2009f797b65eeafc4c9983dadbe"
+    },
+    {
+      "file": "vulsdetector-extension/vulsdetector/src/structuralAnalysis.ts",
+      "sha256": "955a0d157e10288ae1ba8f77ed6dbebbf4ab2235dbe4062e486d63229b739137"
+    }
+  ],
+  "vsix": {
+    "file": "D:\\FYP\\task-evidence\\recall-coverage-v3\\cxx-owned-2026-10-06\\vulsdetector-0.1.0-filtered-cxx.vsix",
+    "sha256": "75edcd1bb71ab24c47c04d8cc5dd6bbcd6b3fa2bf504de7088d4c3c39f776557",
+    "smokePassed": true
+  },
+  "parentReviewSha256": "004e1787669168696e20b7df4b94cbff8a7e243399c19dfe94e6d08d32139e9b",
+  "collectorVerifiedPartial": 6,
+  "collectorIncomplete": 4,
+  "mappedBodies": 668,
+  "currentStructuralEligibleFreeBodies": 12,
+  "suitesPassed": [
+    "compiler-filtered-ast",
+    "compiler-source-mapping",
+    "compiler-facts",
+    "compiler-snapshot",
+    "structural-analysis",
+    "compiler-output-limits",
+    "scan-snapshot",
+    "function-summaries",
+    "workspace-context",
+    "constraint-solver",
+    "g3-s4-host",
+    "controlled-corpus",
+    "adjudication",
+    "evidence-contract",
+    "soundness-audit"
+  ],
+  "soundness": {
+    "held": 137,
+    "soundnessFailures": 0,
+    "recallRegressions": 0,
+    "notApplicable": 1117,
+    "baseRegressions": 0
+  },
+  "originalProductFilesPreserved": 64,
+  "geminiCheckoutPreserved": true,
+  "priorReportsAndFrozenEvaluationPreserved": true,
+  "nativeUiVerified": false,
+  "scannerRecallRemeasured": false,
+  "finalOutcomesOpened": false
+}

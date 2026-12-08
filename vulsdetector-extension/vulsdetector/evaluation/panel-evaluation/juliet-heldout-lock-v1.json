@@ -1,0 +1,51 @@
+{
+  "archiveSha256": "331b288f17ea95076d76e7bcc1d0e307f9e78241b16e744340213c8e2986919a",
+  "build": {
+    "compiledModules": 108,
+    "compiledSha256": "6babc51bb9761b51cf86c25a876b4ef6c779ba25b9d69dce41b5658d43a1de94",
+    "harness": {
+      "finetune_v2/freeze_panel_juliet.py": "4721a38ce244184e506a1652bd4d609122b41a4fdb249a89100408dace815058",
+      "finetune_v2/juliet_inventory.py": "33cb7fe82f8a00c782b8f690215f0f624d6dca5e5ed5b9a6770babdfd29ca141",
+      "finetune_v2/juliet_label_regions.py": "9cd2e643fd1f7d0bf24857437ef4bee06e9c182677c1571ff8e946f34e0b0295",
+      "finetune_v2/prepare_panel_juliet_development.py": "4f855c39580defa0546cbad55c60aceca7d55c7abd45d9fafb77e0a570c1dcd3",
+      "finetune_v2/run_panel_juliet_development.py": "36a0f071bc6b075ec290499a6bc57ba13a52eb1f577a97b7ae3ae6f523aae7fd",
+      "finetune_v2/run_panel_juliet_heldout.py": "4d0402739c61fb81c1829351999d16870f79c28a4ec81a5996e5e077d6e1ee1a",
+      "vulsdetector-extension/vulsdetector/scripts/lib/probeRecord.cjs": "49b8ff606c99a0808203e5f6279b83b1d58d55784e2205ac0a1db7657aeecd98",
+      "vulsdetector-extension/vulsdetector/scripts/score_panel_evaluation.cjs": "81c2cecef779f4f8063a3a467f65b5b13b863847dd74f9d46911812a50fa2380",
+      "vulsdetector-extension/vulsdetector/scripts/score_panel_juliet_development.cjs": "c59e80b0133bf2008875bad3daf9e04ca289f7f0e62f3da95f29101827120a7d",
+      "vulsdetector-extension/vulsdetector/scripts/score_published_benchmark.cjs": "622573e726bdec8a8f40b119829d3fad7a232038f2587b01521668251fa88ec4"
+    },
+    "node": "v24.18.0"
+  },
+  "cases": 120,
+  "cohortFileSha256": "bf30f9cc7c99abb36c291d52d3c5ec2725e16f5ba091a98f27c3d93c42bf22b7",
+  "cohortSha256": "be6b76dc01508c3a788773488def208c208c201881180dc2b2801ded9d7865d6",
+  "developmentReports": {
+    "candidate": "e5463fe794c9ea6390fc2ccbfc91443ca59a6c385c6bad42501fd5787a535b04",
+    "original": "f3299f7131c3516395f83af5f734353b1ae4a93aa7803799d4429cf8844db2d0"
+  },
+  "lockedAt": "2026-12-01T20:29:32.404214+00:00",
+  "originalRulesCommit": "244cb1e8108a863bba50965a1b36fddfa92f21f6",
+  "protocol": {
+    "coverageGate": "both scans complete with no unaccounted parse diagnostics",
+    "design": "paired rule-bundle comparison with identical source, labels, scanner settings and scorer",
+    "primaryMetric": "positive-region recall over all 120 published positive case regions",
+    "secondaryMetrics": [
+      "paired gains and losses",
+      "compatible alerts in safe spans",
+      "decisive coverage and precision",
+      "unsafe refutations",
+      "top-K true alert yield"
+    ]
+  },
+  "rules": {
+    "candidate": "78ef3dce1b2e81b50a404d401773c6ec2eb5efe0ca5d0857c2bf7401bdd371c2",
+    "original": "846953fe8822956f8b92a3c465f9e95a0fe8cba83e6202945ba35d3f25e87b05"
+  },
+  "scanners": {
+    "cppcheck": "Cppcheck 2.21.0",
+    "semgrep": "Semgrep 1.168.0"
+  },
+  "schemaVersion": 1,
+  "split": "heldOut"
+}

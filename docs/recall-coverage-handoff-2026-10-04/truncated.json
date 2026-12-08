@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "scanId": "fixture-truncated",
+  "discovery": {
+    "roots": [
+      "/fixture"
+    ],
+    "includedFiles": [
+      "/fixture/a.c"
+    ],
+    "includePatterns": [
+      "**/*.{c,cpp,h}"
+    ],
+    "excludePatterns": [
+      "**/tests/**"
+    ],
+    "excludedFiles": [],
+    "discoveryComplete": false,
+    "truncationLimit": 2000,
+    "issues": [
+      {
+        "code": "discovery-truncated",
+        "message": "Remaining file count is unknown."
+      }
+    ]
+  },
+  "availableEngines": [
+    "semgrep",
+    "cppcheck",
+    "codeql"
+  ],
+  "enabledEngines": [
+    "semgrep"
+  ],
+  "requestedConfigurationIds": [
+    "default"
+  ],
+  "outcomes": [
+    {
+      "file": "/fixture/a.c",
+      "engine": "semgrep",
+      "configurationId": "default",
+      "state": "complete",
+      "sourceMode": "raw",
+      "receipt": {
+        "id": "receipt-truncated-0",
+        "sourceUri": "/fixture/a.c",
+        "sourceSha256": "fixture-only",
+        "configurationId": "default",
+        "rulesSha256": "fixture-only",
+        "toolIdentity": "semgrep-1.168.0-fixture",
+        "dependencyState": "unknown"
+      },
+      "issues": [],
+      "findings": [],
+      "mapping": "exact"
+    }
+  ]
+}

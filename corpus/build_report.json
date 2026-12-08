@@ -1,0 +1,137 @@
+{
+  "alerts": 344,
+  "content_duplicate_groups": 6,
+  "content_duplicate_records": 12,
+  "cross_duplicate_label_conflicts": {},
+  "distinct_repos": 138,
+  "engines": {
+    "cppcheck": 123,
+    "semgrep": 221
+  },
+  "gate_status": {
+    "accepted": 244,
+    "caveat": 60,
+    "retracted": 40
+  },
+  "orphan_reviews": [],
+  "pairs_manifest_entries": 2452,
+  "provenance_resolution": {
+    "ambiguous": 68,
+    "exact": 246,
+    "juliet_local": 30
+  },
+  "review_events": 639,
+  "review_events_per_file": {
+    "alert_calibration_round1/codex_independent_audit.jsonl": 12,
+    "alert_calibration_round1/codex_reviews.jsonl": 40,
+    "alert_calibration_round2/codex_independent_audit.jsonl": 10,
+    "alert_calibration_round2/codex_reviews.jsonl": 20,
+    "alert_calibration_round2/silver_independent_audit.jsonl": 4,
+    "alert_calibration_round3/codex_independent_audit.jsonl": 14,
+    "alert_calibration_round3/codex_reviews.jsonl": 29,
+    "counterexample_calibration_round1/blind_audit.jsonl": 41,
+    "counterexample_calibration_round1/primary_reviews.jsonl": 41,
+    "counterexample_calibration_round2/blind_audit.jsonl": 65,
+    "counterexample_calibration_round2/primary_reviews.jsonl": 65,
+    "counterexample_calibration_round3/blind_audit.jsonl": 35,
+    "counterexample_calibration_round3/primary_reviews.jsonl": 35,
+    "real_patch_calibration_round1/codex_reviews.jsonl": 14,
+    "real_patch_calibration_round2/codex_audit.jsonl": 40,
+    "real_patch_calibration_round2/codex_reviews.jsonl": 40,
+    "real_patch_evaluation_round1/codex_audit.jsonl": 60,
+    "real_patch_evaluation_round1/codex_reviews.jsonl": 60,
+    "real_patch_evaluation_round1/codex_third_part1.jsonl": 6,
+    "real_patch_evaluation_round1/codex_third_part23.jsonl": 8
+  },
+  "review_id_collisions": [],
+  "reviews_recovered_via_review_id": 12,
+  "round_gates": {
+    "alert_calibration_round1": {
+      "cohens_kappa": 0.39999999999999986,
+      "gate_passed": false,
+      "overlap": 12,
+      "policy": "retracted",
+      "raw_agreement": 0.6666666666666666
+    },
+    "alert_calibration_round2": {
+      "cohens_kappa": 1.0,
+      "gate_passed": true,
+      "overlap": 10,
+      "policy": "accepted",
+      "raw_agreement": 1.0
+    },
+    "alert_calibration_round3": {
+      "cohens_kappa": 1.0,
+      "gate_passed": true,
+      "overlap": 14,
+      "policy": "accepted",
+      "raw_agreement": 1.0
+    },
+    "counterexample_calibration_round1": {
+      "cohens_kappa": 0.9630297565374211,
+      "gate_passed": true,
+      "overlap": 41,
+      "policy": "accepted",
+      "raw_agreement": 0.975609756097561
+    },
+    "counterexample_calibration_round2": {
+      "cohens_kappa": 0.7236002834868888,
+      "gate_passed": true,
+      "overlap": 65,
+      "policy": "accepted",
+      "raw_agreement": 0.8153846153846154
+    },
+    "counterexample_calibration_round3": {
+      "cohens_kappa": 0.7635135135135135,
+      "gate_passed": true,
+      "overlap": 35,
+      "policy": "accepted",
+      "raw_agreement": 0.8571428571428571
+    },
+    "real_patch_calibration_round1": {
+      "cohens_kappa": 1.0,
+      "gate_passed": true,
+      "overlap": 7,
+      "policy": "accepted",
+      "raw_agreement": 1.0
+    },
+    "real_patch_calibration_round2": {
+      "cohens_kappa": 0.6380090497737557,
+      "gate_passed": true,
+      "overlap": 40,
+      "policy": "accepted",
+      "raw_agreement": 0.8
+    },
+    "real_patch_evaluation_round1": {
+      "cohens_kappa": 0.6410256410256411,
+      "gate_passed": false,
+      "overlap": 60,
+      "policy": "caveat",
+      "raw_agreement": 0.7666666666666667
+    }
+  },
+  "round_policy": {
+    "alert_calibration_round1": {
+      "reason": "Reviewed under rubric v1. Raw agreement 66.7% and kappa 0.40, below the frozen 80%/0.60 gate. ROUND1_RESULT.md explicitly rejects all round-1 labels; the rubric was rewritten before round 2. Do not use.",
+      "status": "retracted"
+    },
+    "real_patch_evaluation_round1": {
+      "reason": "Raw agreement 76.7% is below the 80% gate, but kappa 0.641 clears 0.60 and no disagreement was true-positive versus false-positive. All decisive/uncertain boundary cases received a blind third vote. Usable as a conservative pilot, not as a final benchmark.",
+      "status": "caveat"
+    }
+  },
+  "tiers": {
+    "disputed": 4,
+    "gold_unanimous": 148,
+    "silver": 31,
+    "silver_contested": 36,
+    "uncertain": 125
+  },
+  "tiers_excluding_retracted": {
+    "disputed": 4,
+    "gold_unanimous": 142,
+    "silver": 7,
+    "silver_contested": 32,
+    "uncertain": 119
+  }
+}

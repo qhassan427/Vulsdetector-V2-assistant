@@ -1,0 +1,14 @@
+{
+  "gold_double_reviewed": 4,
+  "silver_single_reviewed": 4,
+  "uncertain": 12,
+  "disputed": 0,
+  "gold_labels": {
+    "true_positive": 1,
+    "false_positive": 3
+  },
+  "silver_labels": {
+    "false_positive": 4
+  },
+  "training_policy": "Gold is training/evaluation eligible after split checks. Silver may be used only with lower weight. Uncertain and disputed records are excluded from binary training."
+}

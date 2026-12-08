@@ -1,0 +1,199 @@
+{
+  "project": "jsoncpp",
+  "commit": "edc01ab10f52135ec80e3589b6b4e0a9c65b27fd",
+  "split": "expanded",
+  "eligible_candidates": 16,
+  "alerts_sampled": 10,
+  "alerts": [
+    {
+      "anonymous_review_id": "JSONCPP-001-236ff9f68a682226",
+      "project": "jsoncpp",
+      "commit": "edc01ab10f52135ec80e3589b6b4e0a9c65b27fd",
+      "engine": "cppcheck",
+      "engines": [
+        "cppcheck"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cppcheck/nullPointerOutOfMemory",
+      "cwe": "CWE-476",
+      "file": "src/lib_json/json_value.cpp",
+      "start_line": 128,
+      "end_line": 128,
+      "message": "If memory allocation fails, then there is a possible null pointer dereference: newString",
+      "code_slice": "  auto newString = static_cast<char*>(malloc(length + 1));\n  if (newString == nullptr) {\n    throwRuntimeError(\"in Json::Value::duplicateStringValue(): \"\n                      \"Failed to allocate string value buffer\");\n  }\n  memcpy(newString, value, length);\n  newString[length] = 0;\n  return newString;\n}\n\n/* Record the length as a prefix.",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "JSONCPP-002-35695b33f1224212",
+      "project": "jsoncpp",
+      "commit": "edc01ab10f52135ec80e3589b6b4e0a9c65b27fd",
+      "engine": "semgrep",
+      "engines": [
+        "semgrep"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cwe-476-malloc-deref-index",
+      "cwe": "CWE-476",
+      "file": "src/lib_json/json_value.cpp",
+      "start_line": 123,
+      "end_line": 129,
+      "message": "CWE-476: malloc() result dereferenced via array index [] without NULL check.\n",
+      "code_slice": "  // Avoid an integer overflow in the call to malloc below by limiting length\n  // to a sane value.\n  if (length >= static_cast<size_t>(Value::maxInt))\n    length = Value::maxInt - 1;\n\n  auto newString = static_cast<char*>(malloc(length + 1));\n  if (newString == nullptr) {\n    throwRuntimeError(\"in Json::Value::duplicateStringValue(): \"\n                      \"Failed to allocate string value buffer\");\n  }\n  memcpy(newString, value, length);",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "JSONCPP-003-99805881c69db655",
+      "project": "jsoncpp",
+      "commit": "edc01ab10f52135ec80e3589b6b4e0a9c65b27fd",
+      "engine": "semgrep",
+      "engines": [
+        "semgrep"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cwe-22-fopen-non-literal-path",
+      "cwe": "CWE-22",
+      "file": "src/jsontestrunner/main.cpp",
+      "start_line": 56,
+      "end_line": 56,
+      "message": "CWE-22: fopen() called with non-literal path. If path contains user input, validate against base directory and reject \"../\" sequences.\n",
+      "code_slice": "  }\n  return s;\n}\n\nstatic Json::String readInputTestFile(const char* path) {\n  FILE* file = fopen(path, \"rb\");\n  if (!file)\n    return \"\";\n  fseek(file, 0, SEEK_END);\n  auto const size = ftell(file);\n  auto const usize = static_cast<size_t>(size);",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "JSONCPP-004-f6b08d46d3113244",
+      "project": "jsoncpp",
+      "commit": "edc01ab10f52135ec80e3589b6b4e0a9c65b27fd",
+      "engine": "semgrep",
+      "engines": [
+        "semgrep"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cwe-787-memset-overflow",
+      "cwe": "CWE-787",
+      "file": "src/lib_json/json_value.cpp",
+      "start_line": 174,
+      "end_line": 174,
+      "message": "CWE-787: memset() count is not bounded by sizeof(destination) --- out-of-bounds write.\n",
+      "code_slice": "static inline void releasePrefixedStringValue(char* value) {\n  unsigned length = 0;\n  char const* valueDecoded;\n  decodePrefixedString(true, value, &length, &valueDecoded);\n  size_t const size = sizeof(unsigned) + length + 1U;\n  memset(value, 0, size);\n  free(value);\n}\nstatic inline void releaseStringValue(char* value, unsigned length) {\n  // length==0 => we allocated the strings memory\n  size_t size = (length == 0) ? strlen(value) : length;",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "JSONCPP-005-47f15e2dc5b7432d",
+      "project": "jsoncpp",
+      "commit": "edc01ab10f52135ec80e3589b6b4e0a9c65b27fd",
+      "engine": "semgrep",
+      "engines": [
+        "semgrep"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cwe-125-memcpy-src-unbounded",
+      "cwe": "CWE-125",
+      "file": "src/lib_json/json_value.cpp",
+      "start_line": 150,
+      "end_line": 150,
+      "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.\n",
+      "code_slice": "  if (newString == nullptr) {\n    throwRuntimeError(\"in Json::Value::duplicateAndPrefixStringValue(): \"\n                      \"Failed to allocate string value buffer\");\n  }\n  *reinterpret_cast<unsigned*>(newString) = length;\n  memcpy(newString + sizeof(unsigned), value, length);\n  newString[actualLength - 1U] =\n      0; // to avoid buffer over-run accidents by users later\n  return newString;\n}\ninline static void decodePrefixedString(bool isPrefixed, char const* prefixed,",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "JSONCPP-006-b98ba87c3a1c1503",
+      "project": "jsoncpp",
+      "commit": "edc01ab10f52135ec80e3589b6b4e0a9c65b27fd",
+      "engine": "semgrep",
+      "engines": [
+        "semgrep"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cwe-190-malloc-addition",
+      "cwe": "CWE-190",
+      "file": "src/lib_json/json_value.cpp",
+      "start_line": 123,
+      "end_line": 123,
+      "message": "CWE-190: Addition in allocation size may overflow --- particularly with attacker-controlled length values.\n",
+      "code_slice": "  // Avoid an integer overflow in the call to malloc below by limiting length\n  // to a sane value.\n  if (length >= static_cast<size_t>(Value::maxInt))\n    length = Value::maxInt - 1;\n\n  auto newString = static_cast<char*>(malloc(length + 1));\n  if (newString == nullptr) {\n    throwRuntimeError(\"in Json::Value::duplicateStringValue(): \"\n                      \"Failed to allocate string value buffer\");\n  }\n  memcpy(newString, value, length);",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "JSONCPP-007-21aefe3dcb055097",
+      "project": "jsoncpp",
+      "commit": "edc01ab10f52135ec80e3589b6b4e0a9c65b27fd",
+      "engine": "semgrep",
+      "engines": [
+        "semgrep"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cwe-476-malloc-deref-index",
+      "cwe": "CWE-476",
+      "file": "src/lib_json/json_value.cpp",
+      "start_line": 144,
+      "end_line": 152,
+      "message": "CWE-476: malloc() result dereferenced via array index [] without NULL check.\n",
+      "code_slice": "  JSON_ASSERT_MESSAGE(length <= static_cast<unsigned>(Value::maxInt) -\n                                    sizeof(unsigned) - 1U,\n                      \"in Json::Value::duplicateAndPrefixStringValue(): \"\n                      \"length too big for prefixing\");\n  size_t actualLength = sizeof(length) + length + 1;\n  auto newString = static_cast<char*>(malloc(actualLength));\n  if (newString == nullptr) {\n    throwRuntimeError(\"in Json::Value::duplicateAndPrefixStringValue(): \"\n                      \"Failed to allocate string value buffer\");\n  }\n  *reinterpret_cast<unsigned*>(newString) = length;",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "JSONCPP-008-83806ed23b549fa7",
+      "project": "jsoncpp",
+      "commit": "edc01ab10f52135ec80e3589b6b4e0a9c65b27fd",
+      "engine": "semgrep",
+      "engines": [
+        "semgrep"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cwe-787-memset-overflow",
+      "cwe": "CWE-787",
+      "file": "src/lib_json/json_value.cpp",
+      "start_line": 180,
+      "end_line": 180,
+      "message": "CWE-787: memset() count is not bounded by sizeof(destination) --- out-of-bounds write.\n",
+      "code_slice": "  free(value);\n}\nstatic inline void releaseStringValue(char* value, unsigned length) {\n  // length==0 => we allocated the strings memory\n  size_t size = (length == 0) ? strlen(value) : length;\n  memset(value, 0, size);\n  free(value);\n}\n#else  // !JSONCPP_USE_SECURE_MEMORY\nstatic inline void releasePrefixedStringValue(char* value) { free(value); }\nstatic inline void releaseStringValue(char* value, unsigned) { free(value); }",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "JSONCPP-009-1e7f9c017de61e89",
+      "project": "jsoncpp",
+      "commit": "edc01ab10f52135ec80e3589b6b4e0a9c65b27fd",
+      "engine": "semgrep",
+      "engines": [
+        "semgrep"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cwe-22-fopen-non-literal-path",
+      "cwe": "CWE-22",
+      "file": "src/jsontestrunner/main.cpp",
+      "start_line": 201,
+      "end_line": 201,
+      "message": "CWE-22: fopen() called with non-literal path. If path contains user input, validate against base directory and reject \"../\" sequences.\n",
+      "code_slice": "static int rewriteValueTree(const Json::String& rewritePath,\n                            const Json::Value& root,\n                            Options::writeFuncType write,\n                            Json::String* rewrite) {\n  *rewrite = write(root);\n  FILE* fout = fopen(rewritePath.c_str(), \"wt\");\n  if (!fout) {\n    std::cerr << \"Failed to create rewrite file: \" << rewritePath << std::endl;\n    return 2;\n  }\n  fprintf(fout, \"%s\\n\", rewrite->c_str());",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "JSONCPP-010-65515529d5bdc954",
+      "project": "jsoncpp",
+      "commit": "edc01ab10f52135ec80e3589b6b4e0a9c65b27fd",
+      "engine": "semgrep",
+      "engines": [
+        "semgrep"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cwe-119-memcpy-no-bounds",
+      "cwe": "CWE-119",
+      "file": "src/lib_json/json_value.cpp",
+      "start_line": 150,
+      "end_line": 150,
+      "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.\n",
+      "code_slice": "  if (newString == nullptr) {\n    throwRuntimeError(\"in Json::Value::duplicateAndPrefixStringValue(): \"\n                      \"Failed to allocate string value buffer\");\n  }\n  *reinterpret_cast<unsigned*>(newString) = length;\n  memcpy(newString + sizeof(unsigned), value, length);\n  newString[actualLength - 1U] =\n      0; // to avoid buffer over-run accidents by users later\n  return newString;\n}\ninline static void decodePrefixedString(bool isPrefixed, char const* prefixed,",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    }
+  ]
+}

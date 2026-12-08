@@ -1,0 +1,302 @@
+:root { --vd-border: var(--vscode-panel-border, rgba(128,128,128,.35)); --vd-muted: var(--vscode-descriptionForeground, #999); --vd-text: var(--vscode-foreground, #ccc); }
+.coverage-presentation {
+    border: 1px solid var(--vd-border);
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.coverage-presentation[data-status="complete"] {
+    border-color: rgba(78, 201, 176, 0.4);
+}
+
+.coverage-presentation[data-status="incomplete"] {
+    border-color: rgba(206, 145, 120, 0.5);
+}
+
+.coverage-presentation[data-status="unknown"] {
+    border-color: var(--vd-border);
+}
+
+.coverage-headline-banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.coverage-status-tag {
+    font-size: 0.75em;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 2px 6px;
+    border-radius: 3px;
+    background: var(--vd-border);
+    color: var(--vd-text);
+}
+
+.status-complete .coverage-status-tag {
+    background: #1e4620;
+    color: #4ec9b0;
+}
+
+.status-incomplete .coverage-status-tag {
+    background: #4a2800;
+    color: #ce9178;
+}
+
+.status-unknown .coverage-status-tag {
+    background: #333333;
+    color: var(--vd-muted);
+}
+
+.coverage-headline-text {
+    font-size: 1.05em;
+    font-weight: 600;
+}
+
+.coverage-summary-line {
+    margin: 4px 0 8px;
+    font-size: 0.95em;
+    color: var(--vd-text);
+}
+
+.coverage-empty-notice {
+    margin: 6px 0;
+    padding: 6px 10px;
+    background: rgba(78, 201, 176, 0.1);
+    border-left: 3px solid #4ec9b0;
+    border-radius: 2px;
+}
+
+.coverage-scope-notes {
+    margin: 6px 0;
+    font-size: 0.9em;
+    color: var(--vd-muted);
+}
+
+.coverage-scope-note {
+    margin: 2px 0;
+}
+
+.coverage-stats-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 8px 12px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+    margin: 10px 0;
+}
+
+.coverage-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 55px;
+}
+
+.coverage-stat .stat-label {
+    font-size: 0.75em;
+    text-transform: uppercase;
+    color: var(--vd-muted);
+}
+
+.coverage-stat .stat-val {
+    font-size: 1.15em;
+    font-weight: 700;
+}
+
+.stat-complete { color: #4ec9b0; }
+.stat-partial { color: #dcdcaa; }
+.stat-failed { color: #f14c4c; }
+.stat-skipped { color: var(--vd-muted); }
+.stat-cancelled { color: #ce9178; }
+.stat-unknown { color: var(--vd-muted); }
+.stat-excluded { color: var(--vd-muted); }
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.coverage-engine-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 0.88em;
+    color: var(--vd-muted);
+    margin: 8px 0;
+}
+
+.coverage-engine-row strong {
+    color: var(--vd-text);
+}
+
+.coverage-disclosure-section {
+    margin-top: 10px;
+    border-top: 1px solid var(--vd-border);
+    padding-top: 8px;
+}
+
+.coverage-disclosure-btn {
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--vd-border);
+    border-radius: 4px;
+    padding: 6px 12px;
+    color: var(--vd-text);
+    font-size: 0.9em;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.coverage-disclosure-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--vd-text);
+}
+
+.coverage-disclosure-btn:focus-visible,
+.coverage-show-more-btn:focus-visible {
+    outline: 2px solid var(--vscode-focusBorder, #007fd4);
+    outline-offset: 2px;
+}
+
+.coverage-disclosure-region {
+    margin-top: 10px;
+}
+
+.coverage-disclosure-region[hidden] {
+    display: none;
+}
+
+.coverage-issue-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88em;
+    margin-top: 8px;
+}
+
+.coverage-issue-table th {
+    text-align: left;
+    padding: 6px 8px;
+    background: rgba(0, 0, 0, 0.2);
+    border-bottom: 2px solid var(--vd-border);
+    color: var(--vd-muted);
+    font-size: 0.82em;
+    text-transform: uppercase;
+}
+
+.coverage-issue-table td {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--vd-border);
+    vertical-align: top;
+}
+
+.issue-file code {
+    color: #9cdcfe;
+    word-break: break-all;
+}
+
+.issue-code .code-badge {
+    display: inline-block;
+    padding: 2px 5px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.06);
+    font-size: 0.85em;
+    font-family: monospace;
+}
+
+.issue-code .engine-tag {
+    color: var(--vd-muted);
+    font-size: 0.85em;
+}
+
+.issue-message-wrap {
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    max-width: 650px;
+    line-height: 1.4;
+}
+
+.coverage-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+    padding-top: 6px;
+    font-size: 0.88em;
+}
+
+.coverage-pagination .pagination-info {
+    color: var(--vd-muted);
+}
+
+.coverage-show-more-btn {
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--vd-border);
+    border-radius: 3px;
+    padding: 4px 10px;
+    color: var(--vd-text);
+    font-size: 0.9em;
+}
+
+.coverage-show-more-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.coverage-no-issues {
+    color: var(--vd-muted);
+    font-size: 0.9em;
+    margin: 6px 0;
+}
+
+/* Analysis Provenance on Finding Card */
+.analysis-provenance {
+    margin: 6px 0 10px;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 0.88em;
+    background: rgba(255, 255, 255, 0.03);
+    border-left: 3px solid var(--vd-border);
+}
+
+.analysis-provenance.mode-raw {
+    border-left-color: #4ec9b0;
+}
+
+.analysis-provenance.mode-preprocessed,
+.analysis-provenance.mode-c-identifier-rewrite,
+.analysis-provenance.mode-compiler-ast,
+.analysis-provenance.mode-recovered {
+    border-left-color: #ce9178;
+}
+
+.provenance-badge {
+    font-weight: 600;
+    margin-right: 6px;
+}
+
+.provenance-config,
+.provenance-mapping {
+    color: var(--vd-muted);
+}
+
+.provenance-note {
+    margin: 4px 0 0;
+    color: var(--vd-muted);
+    font-size: 0.92em;
+    font-style: italic;
+}

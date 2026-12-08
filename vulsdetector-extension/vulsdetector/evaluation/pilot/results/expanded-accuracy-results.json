@@ -1,0 +1,547 @@
+{
+  "generatedAt": "2026-07-26T23:58:08.671Z",
+  "threshold": 0.71,
+  "policy": "Development and frozen validation reported separately; all scanner alerts remain visible.",
+  "development": {
+    "n": 20,
+    "tp": 2,
+    "fp": 0,
+    "tn": 18,
+    "fn": 0,
+    "precision": 1,
+    "recall": 1,
+    "f1": 1,
+    "abstentions": 10
+  },
+  "validation": {
+    "n": 10,
+    "tp": 0,
+    "fp": 1,
+    "tn": 9,
+    "fn": 0,
+    "precision": 0,
+    "recall": null,
+    "f1": null,
+    "abstentions": 8
+  },
+  "byProject": {
+    "leveldb": {
+      "n": 10,
+      "tp": 2,
+      "fp": 0,
+      "tn": 8,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "abstentions": 5
+    },
+    "arduinojson": {
+      "n": 10,
+      "tp": 0,
+      "fp": 0,
+      "tn": 10,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "abstentions": 5
+    },
+    "jsoncpp": {
+      "n": 10,
+      "tp": 0,
+      "fp": 1,
+      "tn": 9,
+      "fn": 0,
+      "precision": 0,
+      "recall": null,
+      "f1": null,
+      "abstentions": 8
+    }
+  },
+  "predictions": [
+    {
+      "id": "LEVELDB-001-4a90842c0b9fc078",
+      "role": "development",
+      "project": "leveldb",
+      "engine": "semgrep",
+      "cwe": "CWE-787",
+      "ruleId": "cwe-787-direct-indexed-write",
+      "label": "false_positive",
+      "score": 0.35,
+      "tier": "uncertain",
+      "predicted": "false_positive",
+      "abstains": true,
+      "rationale": [
+        "Available evidence is insufficient for a confident decision."
+      ]
+    },
+    {
+      "id": "LEVELDB-002-cd38935c901569a1",
+      "role": "development",
+      "project": "leveldb",
+      "engine": "semgrep",
+      "cwe": "CWE-787",
+      "ruleId": "cwe-787-pointer-increment-write",
+      "label": "false_positive",
+      "score": 0.35,
+      "tier": "uncertain",
+      "predicted": "false_positive",
+      "abstains": true,
+      "rationale": [
+        "Available evidence is insufficient for a confident decision."
+      ]
+    },
+    {
+      "id": "LEVELDB-003-6b2c569028e1e879",
+      "role": "development",
+      "project": "leveldb",
+      "engine": "semgrep",
+      "cwe": "CWE-787",
+      "ruleId": "cwe-787-pointer-increment-write",
+      "label": "false_positive",
+      "score": 0.35,
+      "tier": "uncertain",
+      "predicted": "false_positive",
+      "abstains": true,
+      "rationale": [
+        "Available evidence is insufficient for a confident decision."
+      ]
+    },
+    {
+      "id": "LEVELDB-004-7002f452477a4399",
+      "role": "development",
+      "project": "leveldb",
+      "engine": "cppcheck",
+      "cwe": "CWE-476",
+      "ruleId": "cppcheck/nullPointerOutOfMemory",
+      "label": "true_positive",
+      "score": 0.728,
+      "tier": "likely",
+      "predicted": "true_positive",
+      "abstains": false,
+      "rationale": [
+        "result is dereferenced after allocation without an intervening null check"
+      ]
+    },
+    {
+      "id": "LEVELDB-005-bf1ab020163a947c",
+      "role": "development",
+      "project": "leveldb",
+      "engine": "semgrep",
+      "cwe": "CWE-787",
+      "ruleId": "cwe-787-pointer-increment-write",
+      "label": "false_positive",
+      "score": 0.35,
+      "tier": "uncertain",
+      "predicted": "false_positive",
+      "abstains": true,
+      "rationale": [
+        "Available evidence is insufficient for a confident decision."
+      ]
+    },
+    {
+      "id": "LEVELDB-006-d7d198d0916f1b3c",
+      "role": "development",
+      "project": "leveldb",
+      "engine": "semgrep",
+      "cwe": "CWE-787",
+      "ruleId": "cwe-787-memset-overflow",
+      "label": "false_positive",
+      "score": 0,
+      "tier": "likely_false_positive",
+      "predicted": "false_positive",
+      "abstains": false,
+      "rationale": [
+        "memset extent exactly matches the new_length elements allocated for new_list"
+      ]
+    },
+    {
+      "id": "LEVELDB-007-f7da435cd352b959",
+      "role": "development",
+      "project": "leveldb",
+      "engine": "semgrep",
+      "cwe": "CWE-190",
+      "ruleId": "D.FYP.vulsdetector-extension.vulsdetector.rules.vulsdetector-separated-allocation-multiplication",
+      "label": "false_positive",
+      "score": 0,
+      "tier": "likely_false_positive",
+      "predicted": "false_positive",
+      "abstains": false,
+      "rationale": [
+        "allocation multiplication uses sizeof(char), whose value is exactly one"
+      ]
+    },
+    {
+      "id": "LEVELDB-008-b6dbdfc1bae87fcc",
+      "role": "development",
+      "project": "leveldb",
+      "engine": "cppcheck",
+      "cwe": "CWE-476",
+      "ruleId": "cppcheck/nullPointerOutOfMemory",
+      "label": "true_positive",
+      "score": 0.778,
+      "tier": "likely",
+      "predicted": "true_positive",
+      "abstains": false,
+      "rationale": [
+        "buffer is dereferenced after allocation without an intervening null check",
+        "External-input evidence: input-like identifier."
+      ]
+    },
+    {
+      "id": "LEVELDB-009-b25e4d1ef02d77c6",
+      "role": "development",
+      "project": "leveldb",
+      "engine": "semgrep",
+      "cwe": "CWE-190",
+      "ruleId": "D.FYP.vulsdetector-extension.vulsdetector.rules.vulsdetector-separated-allocation-multiplication",
+      "label": "false_positive",
+      "score": 0,
+      "tier": "likely_false_positive",
+      "predicted": "false_positive",
+      "abstains": false,
+      "rationale": [
+        "allocation multiplication uses sizeof(char), whose value is exactly one"
+      ]
+    },
+    {
+      "id": "LEVELDB-010-284c3fb0ed0b2bd4",
+      "role": "development",
+      "project": "leveldb",
+      "engine": "semgrep",
+      "cwe": "CWE-787",
+      "ruleId": "cwe-787-unbounded-indexed-write-increment",
+      "label": "false_positive",
+      "score": 0.35,
+      "tier": "uncertain",
+      "predicted": "false_positive",
+      "abstains": true,
+      "rationale": [
+        "Available evidence is insufficient for a confident decision."
+      ]
+    },
+    {
+      "id": "ARDUINOJSON-001-c6f5135f5df5f4c7",
+      "role": "development",
+      "project": "arduinojson",
+      "engine": "semgrep",
+      "cwe": "CWE-125",
+      "ruleId": "cwe-125-memcpy-src-unbounded",
+      "label": "false_positive",
+      "score": 0,
+      "tier": "likely_false_positive",
+      "predicted": "false_positive",
+      "abstains": false,
+      "rationale": [
+        "copy length len is bounded by both template capacity N - 1 and s.size()"
+      ]
+    },
+    {
+      "id": "ARDUINOJSON-002-3d15baa1a67966e2",
+      "role": "development",
+      "project": "arduinojson",
+      "engine": "semgrep",
+      "cwe": "CWE-787",
+      "ruleId": "cwe-787-unbounded-indexed-write-increment",
+      "label": "false_positive",
+      "score": 0.35,
+      "tier": "uncertain",
+      "predicted": "false_positive",
+      "abstains": true,
+      "rationale": [
+        "Available evidence is insufficient for a confident decision."
+      ]
+    },
+    {
+      "id": "ARDUINOJSON-003-4231a3fe65f26207",
+      "role": "development",
+      "project": "arduinojson",
+      "engine": "semgrep",
+      "cwe": "CWE-125",
+      "ruleId": "cwe-125-memcpy-src-unbounded",
+      "label": "false_positive",
+      "score": 0,
+      "tier": "likely_false_positive",
+      "predicted": "false_positive",
+      "abstains": false,
+      "rationale": [
+        "destination reserves src.size() plus headerSize header bytes before copying the payload after that header"
+      ]
+    },
+    {
+      "id": "ARDUINOJSON-004-d13d9ffb9f992c4b",
+      "role": "development",
+      "project": "arduinojson",
+      "engine": "semgrep",
+      "cwe": "CWE-787",
+      "ruleId": "cwe-787-unbounded-indexed-write-increment",
+      "label": "false_positive",
+      "score": 0.35,
+      "tier": "uncertain",
+      "predicted": "false_positive",
+      "abstains": true,
+      "rationale": [
+        "Available evidence is insufficient for a confident decision."
+      ]
+    },
+    {
+      "id": "ARDUINOJSON-005-75d5c77de98ecd40",
+      "role": "development",
+      "project": "arduinojson",
+      "engine": "semgrep",
+      "cwe": "CWE-787",
+      "ruleId": "cwe-787-pointer-increment-write",
+      "label": "false_positive",
+      "score": 0.4,
+      "tier": "uncertain",
+      "predicted": "false_positive",
+      "abstains": true,
+      "rationale": [
+        "External-input evidence: input-like identifier."
+      ]
+    },
+    {
+      "id": "ARDUINOJSON-006-5dfb51935619be6b",
+      "role": "development",
+      "project": "arduinojson",
+      "engine": "semgrep",
+      "cwe": "CWE-787",
+      "ruleId": "cwe-787-pointer-increment-write",
+      "label": "false_positive",
+      "score": 0.4,
+      "tier": "uncertain",
+      "predicted": "false_positive",
+      "abstains": true,
+      "rationale": [
+        "External-input evidence: input-like identifier."
+      ]
+    },
+    {
+      "id": "ARDUINOJSON-007-84cdc02a96334ec9",
+      "role": "development",
+      "project": "arduinojson",
+      "engine": "semgrep",
+      "cwe": "CWE-119",
+      "ruleId": "cwe-119-memcpy-no-bounds",
+      "label": "false_positive",
+      "score": 0,
+      "tier": "likely_false_positive",
+      "predicted": "false_positive",
+      "abstains": false,
+      "rationale": [
+        "destination reserves src.size() plus headerSize header bytes before copying the payload after that header"
+      ]
+    },
+    {
+      "id": "ARDUINOJSON-008-dc0db14b09992b07",
+      "role": "development",
+      "project": "arduinojson",
+      "engine": "semgrep",
+      "cwe": "CWE-125",
+      "ruleId": "cwe-125-memcpy-src-unbounded",
+      "label": "false_positive",
+      "score": 0.35,
+      "tier": "uncertain",
+      "predicted": "false_positive",
+      "abstains": true,
+      "rationale": [
+        "Available evidence is insufficient for a confident decision."
+      ]
+    },
+    {
+      "id": "ARDUINOJSON-009-af52c986e6f5f1b9",
+      "role": "development",
+      "project": "arduinojson",
+      "engine": "semgrep",
+      "cwe": "CWE-119",
+      "ruleId": "cwe-119-memcpy-no-bounds",
+      "label": "false_positive",
+      "score": 0.6524,
+      "tier": "likely",
+      "predicted": "false_positive",
+      "abstains": false,
+      "rationale": [
+        "copy length is derived from a different object than the destination"
+      ]
+    },
+    {
+      "id": "ARDUINOJSON-010-18170cd46e7b3d0a",
+      "role": "development",
+      "project": "arduinojson",
+      "engine": "semgrep",
+      "cwe": "CWE-119",
+      "ruleId": "cwe-119-memcpy-no-bounds",
+      "label": "false_positive",
+      "score": 0,
+      "tier": "likely_false_positive",
+      "predicted": "false_positive",
+      "abstains": false,
+      "rationale": [
+        "copy length len is bounded by both template capacity N - 1 and s.size()"
+      ]
+    },
+    {
+      "id": "JSONCPP-001-236ff9f68a682226",
+      "role": "validation",
+      "project": "jsoncpp",
+      "engine": "cppcheck",
+      "cwe": "CWE-476",
+      "ruleId": "cppcheck/nullPointerOutOfMemory",
+      "label": "false_positive",
+      "score": 0.778,
+      "tier": "likely",
+      "predicted": "true_positive",
+      "abstains": false,
+      "rationale": [
+        "newString is dereferenced after allocation without an intervening null check",
+        "External-input evidence: input-like identifier."
+      ]
+    },
+    {
+      "id": "JSONCPP-002-35695b33f1224212",
+      "role": "validation",
+      "project": "jsoncpp",
+      "engine": "semgrep",
+      "cwe": "CWE-476",
+      "ruleId": "cwe-476-malloc-deref-index",
+      "label": "false_positive",
+      "score": 0.4,
+      "tier": "uncertain",
+      "predicted": "false_positive",
+      "abstains": true,
+      "rationale": [
+        "External-input evidence: input-like identifier."
+      ]
+    },
+    {
+      "id": "JSONCPP-003-99805881c69db655",
+      "role": "validation",
+      "project": "jsoncpp",
+      "engine": "semgrep",
+      "cwe": "CWE-22",
+      "ruleId": "cwe-22-fopen-non-literal-path",
+      "label": "false_positive",
+      "score": 0.7024,
+      "tier": "likely",
+      "predicted": "false_positive",
+      "abstains": false,
+      "rationale": [
+        "externally influenced path reaches file access without evident canonical containment",
+        "External-input evidence: external input API, input-like identifier."
+      ]
+    },
+    {
+      "id": "JSONCPP-004-f6b08d46d3113244",
+      "role": "validation",
+      "project": "jsoncpp",
+      "engine": "semgrep",
+      "cwe": "CWE-787",
+      "ruleId": "cwe-787-memset-overflow",
+      "label": "false_positive",
+      "score": 0.35,
+      "tier": "uncertain",
+      "predicted": "false_positive",
+      "abstains": true,
+      "rationale": [
+        "Available evidence is insufficient for a confident decision."
+      ]
+    },
+    {
+      "id": "JSONCPP-005-47f15e2dc5b7432d",
+      "role": "validation",
+      "project": "jsoncpp",
+      "engine": "semgrep",
+      "cwe": "CWE-125",
+      "ruleId": "cwe-125-memcpy-src-unbounded",
+      "label": "false_positive",
+      "score": 0.4,
+      "tier": "uncertain",
+      "predicted": "false_positive",
+      "abstains": true,
+      "rationale": [
+        "External-input evidence: input-like identifier."
+      ]
+    },
+    {
+      "id": "JSONCPP-006-b98ba87c3a1c1503",
+      "role": "validation",
+      "project": "jsoncpp",
+      "engine": "semgrep",
+      "cwe": "CWE-190",
+      "ruleId": "cwe-190-malloc-addition",
+      "label": "false_positive",
+      "score": 0.4,
+      "tier": "uncertain",
+      "predicted": "false_positive",
+      "abstains": true,
+      "rationale": [
+        "External-input evidence: input-like identifier."
+      ]
+    },
+    {
+      "id": "JSONCPP-007-21aefe3dcb055097",
+      "role": "validation",
+      "project": "jsoncpp",
+      "engine": "semgrep",
+      "cwe": "CWE-476",
+      "ruleId": "cwe-476-malloc-deref-index",
+      "label": "false_positive",
+      "score": 0.4,
+      "tier": "uncertain",
+      "predicted": "false_positive",
+      "abstains": true,
+      "rationale": [
+        "External-input evidence: input-like identifier."
+      ]
+    },
+    {
+      "id": "JSONCPP-008-83806ed23b549fa7",
+      "role": "validation",
+      "project": "jsoncpp",
+      "engine": "semgrep",
+      "cwe": "CWE-787",
+      "ruleId": "cwe-787-memset-overflow",
+      "label": "false_positive",
+      "score": 0.35,
+      "tier": "uncertain",
+      "predicted": "false_positive",
+      "abstains": true,
+      "rationale": [
+        "Available evidence is insufficient for a confident decision."
+      ]
+    },
+    {
+      "id": "JSONCPP-009-1e7f9c017de61e89",
+      "role": "validation",
+      "project": "jsoncpp",
+      "engine": "semgrep",
+      "cwe": "CWE-22",
+      "ruleId": "cwe-22-fopen-non-literal-path",
+      "label": "false_positive",
+      "score": 0.35,
+      "tier": "uncertain",
+      "predicted": "false_positive",
+      "abstains": true,
+      "rationale": [
+        "Available evidence is insufficient for a confident decision."
+      ]
+    },
+    {
+      "id": "JSONCPP-010-65515529d5bdc954",
+      "role": "validation",
+      "project": "jsoncpp",
+      "engine": "semgrep",
+      "cwe": "CWE-119",
+      "ruleId": "cwe-119-memcpy-no-bounds",
+      "label": "false_positive",
+      "score": 0.4,
+      "tier": "uncertain",
+      "predicted": "false_positive",
+      "abstains": true,
+      "rationale": [
+        "External-input evidence: input-like identifier."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+[
+  {
+    "anonymous_review_id": "ASSIMP-001-6f72e31ee0c79acf",
+    "reviewer_decision": "false_positive",
+    "reviewer_confidence": "high",
+    "reviewer_rationale": "The deleted CalcTangentsProcess object is not dereferenced afterward. The same variable is assigned a newly allocated JoinVerticesProcess before the later Execute call.",
+    "evidence_checked": ["tools/assimp_view/code/Normals.cpp:117-136"]
+  },
+  {
+    "anonymous_review_id": "ASSIMP-002-df2b0e9b0c3a7fb0",
+    "reviewer_decision": "false_positive",
+    "reviewer_confidence": "high",
+    "reviewer_rationale": "The copy length is the fixed value 8 and the compile-time source array contains nine bytes including its terminator, so this operation cannot read past the source.",
+    "evidence_checked": ["code/AssetLib/AMF/AMFImporter_Postprocess.cpp:214-230"]
+  },
+  {
+    "anonymous_review_id": "ASSIMP-003-a558836335fde988",
+    "reviewer_decision": "true_positive",
+    "reviewer_confidence": "high",
+    "reviewer_rationale": "M3D_REALLOC is assigned directly back to out. On allocation failure the original allocation is lost before the null check and the function jumps to memerr.",
+    "evidence_checked": ["code/AssetLib/M3D/m3d.h:3569-3581"]
+  },
+  {
+    "anonymous_review_id": "ASSIMP-004-eeb74ad8ccd0e16a",
+    "reviewer_decision": "false_positive",
+    "reviewer_confidence": "high",
+    "reviewer_rationale": "mNumLights is set from mLights.size(), the destination is allocated for exactly that many pointers, and the source vector contains that same count.",
+    "evidence_checked": ["code/AssetLib/3DS/3DSConverter.cpp:794-809"]
+  },
+  {
+    "anonymous_review_id": "ASSIMP-005-9e56d047affe9485",
+    "reviewer_decision": "false_positive",
+    "reviewer_confidence": "high",
+    "reviewer_rationale": "StartEncoding reserves the encoded upper bound plus sizeof(buffer_offset_) before writing. EndEncoding shifts the completed bytes only by the encoded size-prefix length within that reserved storage.",
+    "evidence_checked": ["contrib/draco/src/draco/compression/entropy/rans_symbol_encoder.h:254-285"]
+  },
+  {
+    "anonymous_review_id": "ASSIMP-006-8479affffe1bde89",
+    "reviewer_decision": "false_positive",
+    "reviewer_confidence": "high",
+    "reviewer_rationale": "The reported line is a deleted C++ copy-assignment declaration. It contains no delete expression and cannot double-delete an object.",
+    "evidence_checked": ["contrib/googletest/googlemock/include/gmock/gmock-nice-strict.h:172-187"]
+  },
+  {
+    "anonymous_review_id": "ASSIMP-007-9211ad992198dea6",
+    "reviewer_decision": "false_positive",
+    "reviewer_confidence": "high",
+    "reviewer_rationale": "This is test-only code that intentionally opens a fixture path produced by GetTestFileFullPath. It is not a security boundary or an unrestricted production path sink.",
+    "evidence_checked": ["contrib/draco/src/draco/unity/draco_unity_plugin_test.cc:14-45"]
+  },
+  {
+    "anonymous_review_id": "ASSIMP-008-6967fcd8aa00144a",
+    "reviewer_decision": "false_positive",
+    "reviewer_confidence": "high",
+    "reviewer_rationale": "The format is assembled solely from compile-time integer-format macros and a literal conversion suffix; no runtime or attacker-controlled string becomes the format argument.",
+    "evidence_checked": ["include/assimp/Compiler/pstdint.h:833-859"]
+  },
+  {
+    "anonymous_review_id": "ASSIMP-009-27ed51065413828e",
+    "reviewer_decision": "false_positive",
+    "reviewer_confidence": "medium",
+    "reviewer_rationale": "ozstream is a general file-output API whose documented purpose is to open the caller-selected gzip filename. No sandbox or allowed-base security boundary is established at this API.",
+    "evidence_checked": ["contrib/zlib/contrib/iostream2/zstream.h:153-182"]
+  },
+  {
+    "anonymous_review_id": "ASSIMP-010-d6219739aea75a40",
+    "reviewer_decision": "false_positive",
+    "reviewer_confidence": "high",
+    "reviewer_rationale": "tidx starts at zero, is incremented only when writing arr4, and is reset whenever it reaches four. Therefore arr4 is accessed only at indices zero through three.",
+    "evidence_checked": ["code/AssetLib/AMF/AMFImporter.cpp:190-220"]
+  },
+  {
+    "anonymous_review_id": "LIBWEBSOCKETS-001-2ceab3308c07eb37",
+    "reviewer_decision": "true_positive",
+    "reviewer_confidence": "high",
+    "reviewer_rationale": "On the final loop iteration n=11, byte_idx is 15 and data[byte_idx + 2] accesses data[17], one element beyond the 17-byte array.",
+    "evidence_checked": ["lib/misc/mnemonic.c:54-87"]
+  },
+  {
+    "anonymous_review_id": "LIBWEBSOCKETS-002-c268faa426f07b03",
+    "reviewer_decision": "false_positive",
+    "reviewer_confidence": "medium",
+    "reviewer_rationale": "lssFile is explicitly constructed with a destination path and implements file output to that caller-selected path. The reviewed API establishes no confined-base security boundary that the open violates.",
+    "evidence_checked": ["lib/secure-streams/cpp/lssFile.cxx:90-123", "minimal-examples-lowlevel/secure-streams/minimal-secure-streams-cpp/main.cxx:80-95"]
+  },
+  {
+    "anonymous_review_id": "LIBWEBSOCKETS-003-f5d55d4e29c3ac98",
+    "reviewer_decision": "false_positive",
+    "reviewer_confidence": "high",
+    "reviewer_rationale": "The indexed writes use fixed MCUFO header-layout constants, not an unconstrained runtime index. The rule message does not describe the matched operation.",
+    "evidence_checked": ["contrib/mcufont/encoder/export_rlefont.cc:77-107"]
+  },
+  {
+    "anonymous_review_id": "LIBWEBSOCKETS-004-d780356327dc017e",
+    "reviewer_decision": "false_positive",
+    "reviewer_confidence": "high",
+    "reviewer_rationale": "The encoder command intentionally writes its generated font to the output filename selected by the command-line user. There is no server-side untrusted path crossing an allowed-base boundary.",
+    "evidence_checked": ["contrib/mcufont/encoder/export_rlefont.cc:77-100", "contrib/mcufont/encoder/main.cc:270-290"]
+  },
+  {
+    "anonymous_review_id": "LIBWEBSOCKETS-005-608639fbca90bbd9",
+    "reviewer_decision": "false_positive",
+    "reviewer_confidence": "high",
+    "reviewer_rationale": "lwsac_use is called with ensure=lb->len and guarantees that many bytes at the returned address; the subsequent memcpy writes exactly lb->len bytes after checking allocation success.",
+    "evidence_checked": ["lib/misc/lwsac/lwsac.cxx:72-80", "include/libwebsockets/lws-lwsac.h:85-104"]
+  },
+  {
+    "anonymous_review_id": "LIBWEBSOCKETS-006-64cc2d4ee6e9e417",
+    "reviewer_decision": "false_positive",
+    "reviewer_confidence": "medium",
+    "reviewer_rationale": "hit is a required mount-selection result passed into the redirect helper, and callers invoke the helper only on the selected mount path. The helper contract requires a non-null hit.",
+    "evidence_checked": ["lib/roles/http/server/server.c:1711-1745", "lib/roles/http/server/server.c:2150-2180", "lib/roles/http/server/server.c:2720-2745"]
+  },
+  {
+    "anonymous_review_id": "LIBWEBSOCKETS-007-4dbb7bd5c3c2fa18",
+    "reviewer_decision": "true_positive",
+    "reviewer_confidence": "high",
+    "reviewer_rationale": "After frag is allocated and linked, failure to open the backing file or initialize the hash returns immediately without unlinking or freeing frag; the open-failure path therefore leaks it.",
+    "evidence_checked": ["plugins/protocol_lws_dht_object_store/protocol_lws_dht_object_store.c:336-360"]
+  },
+  {
+    "anonymous_review_id": "LIBWEBSOCKETS-008-681109f08a38fe06",
+    "reviewer_decision": "false_positive",
+    "reviewer_confidence": "high",
+    "reviewer_rationale": "lssbuf_t pairs buf with its valid byte length, and append copies exactly lb->len bytes. No evidence shows the source object is shorter than its recorded length.",
+    "evidence_checked": ["lib/misc/lwsac/lwsac.cxx:59-80", "include/libwebsockets/lws-secure-streams.h"]
+  },
+  {
+    "anonymous_review_id": "LIBWEBSOCKETS-009-0aba1ea71a7a0bb8",
+    "reviewer_decision": "false_positive",
+    "reviewer_confidence": "high",
+    "reviewer_rationale": "load_dat is a command-line encoder helper whose purpose is to read the source filename selected by its user. This is intended local file access rather than path traversal across a confinement boundary.",
+    "evidence_checked": ["contrib/mcufont/encoder/main.cc:23-54", "contrib/mcufont/encoder/main.cc:85-100"]
+  },
+  {
+    "anonymous_review_id": "LIBWEBSOCKETS-010-c70462eb31687e5d",
+    "reviewer_decision": "uncertain",
+    "reviewer_confidence": "medium",
+    "reviewer_rationale": "Both size doubling and pointer-table byte multiplication lack explicit SIZE_MAX guards, but reaching a wrapping size may be prevented in practice by earlier allocation failure. Feasible reachability was not established from the reviewed function.",
+    "evidence_checked": ["win32port/dirent/dirent-win32.h:895-940"]
+  },
+  {
+    "anonymous_review_id": "MEMCACHED-001-f28d1694b7979f0e",
+    "reviewer_decision": "false_positive",
+    "reviewer_confidence": "medium",
+    "reviewer_rationale": "This is test harness code. A failed fopen immediately triggers assert(false) in the intended test configuration before fgets is reached, so the reported null dereference does not occur in that configuration.",
+    "evidence_checked": ["testapp.c:581-603"]
+  },
+  {
+    "anonymous_review_id": "MEMCACHED-002-cd90a727951ffe35",
+    "reviewer_decision": "false_positive",
+    "reviewer_confidence": "high",
+    "reviewer_rationale": "The null branch calls proxy_lua_error, whose implementation invokes lua_error and does not return. Therefore subrctx is not dereferenced after a null result.",
+    "evidence_checked": ["proxy_luafgen.c:230-252", "proto_proxy.c:717-723"]
+  },
+  {
+    "anonymous_review_id": "MEMCACHED-003-42549c114c094c64",
+    "reviewer_decision": "true_positive",
+    "reviewer_confidence": "high",
+    "reviewer_rationale": "The allocated thread state t is returned neither to the caller nor freed when automover initialization fails; the pthread_create failure path also returns without releasing it.",
+    "evidence_checked": ["slabs_mover.c:770-797"]
+  },
+  {
+    "anonymous_review_id": "MEMCACHED-004-2ec033c062d2025d",
+    "reviewer_decision": "true_positive",
+    "reviewer_confidence": "high",
+    "reviewer_rationale": "calloc can return null, but auth_data is immediately used to derive auth_cur and auth_end and then passed to fgets without an allocation check.",
+    "evidence_checked": ["authfile.c:42-67"]
+  },
+  {
+    "anonymous_review_id": "MEMCACHED-005-d55062e9a2955219",
+    "reviewer_decision": "false_positive",
+    "reviewer_confidence": "high",
+    "reviewer_rationale": "The code documents and enforces that these statistic keys are generated internally rather than supplied by users; the scanner's generic unbounded %s model does not establish oversized input here.",
+    "evidence_checked": ["proxy_lua.c:35-70"]
+  },
+  {
+    "anonymous_review_id": "MEMCACHED-006-2ff080b02858b804",
+    "reviewer_decision": "true_positive",
+    "reviewer_confidence": "high",
+    "reviewer_rationale": "e->bg_thread is assigned from calloc and dereferenced on the next line without a null check, so an allocation failure causes a null-pointer dereference.",
+    "evidence_checked": ["extstore.c:401-425"]
+  },
+  {
+    "anonymous_review_id": "MEMCACHED-007-3444b1d4b2706b04",
+    "reviewer_decision": "false_positive",
+    "reviewer_confidence": "high",
+    "reviewer_rationale": "This is the same internally generated statistics-key parsing operation as MEMCACHED-005, with no user-defined key input on the reviewed path.",
+    "evidence_checked": ["proxy_lua.c:35-70"]
+  },
+  {
+    "anonymous_review_id": "MEMCACHED-008-91a37ea1a3f6e364",
+    "reviewer_decision": "false_positive",
+    "reviewer_confidence": "high",
+    "reviewer_rationale": "The function returns unless id is between POWER_SMALLEST and power_largest before indexing slabclass. power_largest is the configured upper bound for that table.",
+    "evidence_checked": ["slabs.c:410-438", "slabs.c declarations of slabclass and power_largest"]
+  },
+  {
+    "anonymous_review_id": "MEMCACHED-009-84a2572d241e7a50",
+    "reviewer_decision": "true_positive",
+    "reviewer_confidence": "medium",
+    "reviewer_rationale": "The only check rejects negative values. A sufficiently large positive Lua integer converted to int can make deadline * 1000 overflow signed int before assignment.",
+    "evidence_checked": ["proxy_lua.c:295-315"]
+  },
+  {
+    "anonymous_review_id": "MEMCACHED-010-2aa3dea9c0a2e05a",
+    "reviewer_decision": "false_positive",
+    "reviewer_confidence": "medium",
+    "reviewer_rationale": "proxy_init_event_thread receives thread-state objects supplied by the proxy thread initialization paths; the reviewed callers pass addresses of existing thread structures rather than allocation results that may be null.",
+    "evidence_checked": ["proxy_network.c:1464-1485", "proto_proxy.c:400-485"]
+  }
+]

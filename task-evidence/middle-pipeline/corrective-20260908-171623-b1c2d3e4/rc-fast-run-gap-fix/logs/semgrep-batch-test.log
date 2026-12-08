@@ -1,0 +1,18 @@
+scanInBatches
+  ok   every file is scanned when no batch fails
+  ok   batchSize splits the file list
+  ok   a killed batch is split and its findings recovered
+  ok   splitting recurses until the batch is a single file
+  ok   a file that fails alone is reported unscanned, never dropped
+  ok   a non-timeout failure is not retried
+  ok   a spawn failure is not retried
+  ok   semgrep-reported errors are collected without losing the batch
+  ok   durationMs accumulates across every invocation, retries included
+  ok   an empty file list does nothing
+unscannedReport
+  ok   a clean scan is publishable
+  ok   a single unscanned file makes the whole run unpublishable
+  ok   unscanned files are totalled across repositories
+  ok   a repository with no unscanned key is treated as clean
+
+all semgrep-batch tests passed (14 checks)

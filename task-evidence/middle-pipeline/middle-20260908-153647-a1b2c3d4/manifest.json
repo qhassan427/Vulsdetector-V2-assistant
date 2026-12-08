@@ -1,0 +1,28 @@
+﻿{
+  "runId": "middle-20260908-153647-a1b2c3d4",
+  "timestamp": "2026-09-08T15:36:47+05:00",
+  "checkpointSha": "51ab3ff2eee740420eb5e36d25c4cba4703e7329",
+  "checkpointBranch": "checkpoint/pre-middle-pipeline",
+  "executionBranch": "gemini/middle-pipeline",
+  "toolchain": {
+    "node": "v22+",
+    "npm": "v10+",
+    "platform": "win32",
+    "codeql": "2.25.6"
+  },
+  "phase0_baseline": {
+    "status": "PASSED",
+    "checks": {
+      "checkTypes": "PASSED",
+      "compile": "PASSED",
+      "compileTests": "PASSED",
+      "adjudicationTest": "PASSED (78 checks)",
+      "evidenceContractTest": "PASSED (70 checks)",
+      "integrationFast": "PASSED",
+      "rankingParityTest": "PASSED (12 checks)",
+      "reportActionBridgeTest": "PASSED (22 checks)",
+      "datasetAuditIntegrityTest": "PASSED (22 checks)",
+      "releaseCandidateFastProfile": "PASSED (19 test suites, 0 failures)"
+    }
+  }
+}

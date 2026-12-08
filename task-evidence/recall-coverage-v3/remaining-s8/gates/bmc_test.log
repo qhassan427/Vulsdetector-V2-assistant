@@ -1,0 +1,19 @@
+expression variables
+  ok   identifiers are collected, calls and keywords are not
+
+slice checking
+  ok   four guards together prove a product safe
+  ok   the same product against a smaller destination is not safe
+  ok   an upper guard alone does not prove a signed length safe
+  ok   a declared width bounds the length on its own
+  ok   a guard that does not escape constrains nothing
+
+unmodelled influences must cost a verdict, never fake one
+  ok   an unconstrained variable yields a counterexample, not safety
+  ok   a conditional assignment does not bind the value
+  ok   an address escape abstains by name
+  ok   a length the model cannot express abstains
+  ok   empty input abstains
+
+all bmc tests passed
+received "cleanupThread" command from terminated worker: 1

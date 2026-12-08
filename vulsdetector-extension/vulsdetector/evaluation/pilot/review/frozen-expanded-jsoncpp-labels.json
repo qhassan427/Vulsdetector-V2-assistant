@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "status": "FROZEN",
+  "project": "jsoncpp",
+  "commit": "edc01ab10f52135ec80e3589b6b4e0a9c65b27fd",
+  "split": "expanded",
+  "evaluation_role": "untouched_validation",
+  "frozen_before_ranking": true,
+  "reviewer": "codex-primary-2026-07-27",
+  "records": 10,
+  "labels": [
+    {
+      "anonymous_review_id": "JSONCPP-001-236ff9f68a682226",
+      "label": "false_positive",
+      "confidence": "high",
+      "rationale": "The malloc result is checked and the null branch calls JSONCPP_NORETURN throwRuntimeError before memcpy.",
+      "evidence_checked": ["src/lib_json/json_value.cpp:117-132", "include/json/value.h:115"]
+    },
+    {
+      "anonymous_review_id": "JSONCPP-002-35695b33f1224212",
+      "label": "false_positive",
+      "confidence": "high",
+      "rationale": "newString is checked for null before its indexed write; throwRuntimeError is declared non-returning.",
+      "evidence_checked": ["src/lib_json/json_value.cpp:117-132", "include/json/value.h:115"]
+    },
+    {
+      "anonymous_review_id": "JSONCPP-003-99805881c69db655",
+      "label": "false_positive",
+      "confidence": "high",
+      "rationale": "This local JSON test-runner helper intentionally opens the path selected by its user; no trusted base-directory boundary is claimed or bypassed.",
+      "evidence_checked": ["src/jsontestrunner/main.cpp:55-72"]
+    },
+    {
+      "anonymous_review_id": "JSONCPP-004-f6b08d46d3113244",
+      "label": "false_positive",
+      "confidence": "high",
+      "rationale": "The secure-memory wipe reconstructs the exact allocation size from the prefix written by duplicateAndPrefixStringValue, then frees that same allocation.",
+      "evidence_checked": ["src/lib_json/json_value.cpp:135-160", "src/lib_json/json_value.cpp:169-176"]
+    },
+    {
+      "anonymous_review_id": "JSONCPP-005-47f15e2dc5b7432d",
+      "label": "false_positive",
+      "confidence": "high",
+      "rationale": "The destination is allocated for prefix plus length plus terminator, while the source length is the explicit caller-supplied range length used to create the value.",
+      "evidence_checked": ["src/lib_json/json_value.cpp:135-160", "src/lib_json/json_value.cpp:450-463"]
+    },
+    {
+      "anonymous_review_id": "JSONCPP-006-b98ba87c3a1c1503",
+      "label": "false_positive",
+      "confidence": "high",
+      "rationale": "length is clamped below Value::maxInt before length + 1, preventing size_t addition overflow.",
+      "evidence_checked": ["src/lib_json/json_value.cpp:117-132"]
+    },
+    {
+      "anonymous_review_id": "JSONCPP-007-21aefe3dcb055097",
+      "label": "false_positive",
+      "confidence": "high",
+      "rationale": "newString is checked before dereference and the failure helper is explicitly non-returning.",
+      "evidence_checked": ["src/lib_json/json_value.cpp:135-160", "include/json/value.h:115"]
+    },
+    {
+      "anonymous_review_id": "JSONCPP-008-83806ed23b549fa7",
+      "label": "false_positive",
+      "confidence": "high",
+      "rationale": "releaseStringValue receives the allocation's tracked string length, or computes strlen for the owned zero-terminated allocation, and wipes no more than that owned extent.",
+      "evidence_checked": ["src/lib_json/json_value.cpp:117-132", "src/lib_json/json_value.cpp:177-181", "src/lib_json/json_value.cpp:1050-1082"]
+    },
+    {
+      "anonymous_review_id": "JSONCPP-009-1e7f9c017de61e89",
+      "label": "false_positive",
+      "confidence": "high",
+      "rationale": "The command-line test runner intentionally writes to its caller-selected rewrite output path; there is no sandbox or trusted base-directory invariant to escape.",
+      "evidence_checked": ["src/jsontestrunner/main.cpp:197-209"]
+    },
+    {
+      "anonymous_review_id": "JSONCPP-010-65515529d5bdc954",
+      "label": "false_positive",
+      "confidence": "high",
+      "rationale": "The destination allocation is sizeof(length) + length + 1 and the memcpy writes exactly length bytes after the prefix, leaving one terminator byte.",
+      "evidence_checked": ["src/lib_json/json_value.cpp:135-160"]
+    }
+  ]
+}

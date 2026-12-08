@@ -1,0 +1,5 @@
+PASS compiler snapshots retain identity-bound function bodies and an explicit target data model
+PASS structural entry point accepts immutable receipts and reports engine coverage
+PASS lifetime aliases, reassignment, branches, direct/two/three-hop and returned ownership preserve unsafe/safe pairs
+PASS buffer destination/source extents, offsets, copied members, target sizes and guarded arithmetic retain unsafe/safe pairs
+PASS original sink paths and incomplete unknown/loop/recursion/cutoff scopes remain explicit

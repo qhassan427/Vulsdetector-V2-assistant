@@ -1,0 +1,23 @@
+{
+  "name": "VulsDetector Cloud (Node 24 + Scanners)",
+  "image": "mcr.microsoft.com/devcontainers/base:debian",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "24"
+    },
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "3.12"
+    }
+  },
+  "postCreateCommand": "bash scripts/codex/setup.sh",
+  "remoteEnv": {
+    "PATH": "${containerWorkspaceFolder}/.codex-cloud-evidence/cppcheck/bin:${containerWorkspaceFolder}/.codex-cloud-evidence/bin:${containerWorkspaceFolder}/.venv-cloud/bin:${containerWorkspaceFolder}/codeql:${containerEnv:PATH}",
+    "SEMGREP_SEND_METRICS": "off",
+    "SEMGREP_ENABLE_VERSION_CHECK": "0",
+    "SEMGREP_SETTINGS_FILE": "${containerWorkspaceFolder}/.codex-cloud-evidence/semgrep/settings.yml",
+    "SEMGREP_LOG_FILE": "${containerWorkspaceFolder}/.codex-cloud-evidence/semgrep/semgrep.log",
+    "SEMGREP_VERSION_CACHE_PATH": "${containerWorkspaceFolder}/.codex-cloud-evidence/semgrep/version",
+    "VULSDETECTOR_RESULTS_DIR": "${containerWorkspaceFolder}/.codex-cloud-evidence/results",
+    "npm_config_cache": "${containerWorkspaceFolder}/.codex-cloud-evidence/npm-cache"
+  }
+}

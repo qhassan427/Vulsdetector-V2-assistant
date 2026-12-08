@@ -1,0 +1,102 @@
+provider ready: gemini / gemini-3.5-flash-lite
+fallback ready: groq / openai/gpt-oss-120b
+
+fallback ready: groq / openai/gpt-oss-120b
+
+resuming: 180 already done
+
+[181/243] FP OK    r1 alert-de739824f4e6     
+[182/243] FP       r3 alert-e1dcc1cf5726     read_source
+[183/243] TP WRONG r5 alert-e2d87b9e628b     read_source,read_source,read_source
+[184/243] TP OK    r4 alert-e30cfa882fb4     read_source,resolve_type_definition,resolve_macro
+[185/243] FP       r3 alert-e343e3ee0239     read_source
+[186/243] --       r4 alert-e3a0ea48fa42     resolve_type_definition
+[187/243] FP OK    r1 alert-e668c877f65b     
+[188/243] TP OK    r3 alert-e6fb0a5bf645     read_source
+[189/243] --       r8 alert-e79afd819694     resolve_declaration
+[190/243] FP       r3 alert-eb0baffbd77e     read_source
+[191/243] --       r8 alert-eb9df36dc0cc     read_source,read_source
+[192/243] FP OK    r1 alert-ebe4e6af07dc     
+[193/243] FP OK    r4 alert-ec18bc5976a9     read_source,read_source
+[194/243] FP       r3 alert-ed7c50e8e5a5     read_source,read_source
+[195/243] FP WRONG r4 alert-ed981483239f     read_source,read_source
+[196/243] FP       r5 alert-ed9b181f0173     read_source
+[197/243] FP WRONG r2 alert-efb391fdd08a     read_source
+[198/243] TP OK    r4 alert-efb6d29fa40f     read_source,read_source,read_source
+[199/243] FP OK    r5 alert-f10967d50bf1     resolve_declaration,resolve_capacity,resolve_type_definition
+[200/243] FP       r3 alert-f10c637a108d     resolve_macro
+[201/243] FP OK    r1 alert-f13c009f5ee3     
+[202/243] FP OK    r1 alert-f242993cddd7     
+[203/243] TP       r4 alert-f4579c5c4841     read_source,resolve_macro
+[204/243] FP       r4 alert-f45c8f7233c5     resolve_declaration,resolve_macro
+[205/243] --       r8 alert-f5cbbf0ad14b     resolve_function_definition
+[206/243] FP       r4 alert-f6ed2f0a3dec     read_source,resolve_function_definition
+[207/243] FP       r7 alert-f7072e85a1a3     resolve_declaration,resolve_macro,read_source
+[208/243] TP       r4 alert-f77c0305028b     find_callers,resolve_macro
+[209/243] FP       r6 alert-f7eb50e4965b     resolve_function_definition,read_source,resolve_function_def
+[210/243] TP OK    r3 alert-f90a1a90573f     read_source,read_source
+[211/243] TP       r5 alert-f9bb2e2ed54a     read_source,read_source,resolve_macro
+[212/243] TP OK    r4 alert-faacc36956ec     resolve_declaration
+[213/243] FP OK    r2 alert-fd60f3278a93     read_source
+[214/243] FP WRONG r1 fixed-alert-03e182fd01 
+[215/243] FP       r1 fixed-alert-0714885c50 
+[216/243] TP OK    r4 fixed-alert-0d9d37fcb8 resolve_declaration,resolve_declaration
+[217/243] TP OK    r2 fixed-alert-10be310e55 read_source
+[218/243] TP OK    r2 fixed-alert-142344a9ae read_source
+[219/243] TP OK    r5 fixed-alert-1e7c779fb9 read_source,read_source,read_source,read_source
+[220/243] FP       r2 fixed-alert-250b07b314 resolve_macro
+[221/243] FP       r2 fixed-alert-3ae1fe129c resolve_macro
+[222/243] FP WRONG r8 fixed-alert-3f322e1689 read_source
+[223/243] FP       r1 fixed-alert-427d726308 
+[224/243] FP       r4 fixed-alert-56296405b0 read_source,resolve_macro
+[225/243] TP OK    r4 fixed-alert-5ffb0c54f9 read_source,resolve_declaration
+[226/243] FP       r8 fixed-alert-7208ad4639 read_source,resolve_macro,resolve_macro,resolve_macro
+[227/243] --       r8 fixed-alert-73602654f8 
+[228/243] --       r8 fixed-alert-7d9dd47ca9 
+[229/243] FP       r1 fixed-alert-8381018fc9 
+[230/243] FP       r4 fixed-alert-85b7be623d resolve_function_definition,resolve_macro,read_source
+[231/243] FP OK    r1 fixed-alert-8ee945b8d4 
+[232/243] FP       r2 fixed-alert-9cb19d35fa read_source
+[233/243] TP OK    r2 fixed-alert-9d7c458496 resolve_declaration
+[234/243] FP       r7 fixed-alert-a189b09ee8 resolve_declaration,resolve_type_definition,resolve_type_def
+[235/243] --       r4 fixed-alert-abec63943f read_source,find_callers
+[236/243] TP OK    r2 fixed-alert-ad8c41a9fb 
+[237/243] FP WRONG r2 fixed-alert-b8f6ac8512 read_source
+[238/243] FP       r5 fixed-alert-c68d448c39 resolve_macro
+[239/243] TP OK    r2 fixed-alert-cdd4b6c42e read_source
+[240/243] TP OK    r2 fixed-alert-db51853e62 read_source
+[241/243] --       r6 fixed-alert-e32ebddb80 read_source
+[242/243] FP       r6 fixed-alert-ed6a84ffc0 resolve_function_definition,resolve_type_definition,read_sou
+[243/243] FP       r5 fixed-alert-f60b6024a2 read_source,resolve_macro
+
+usage: {"calls": 238, "prompt_tokens": 451491, "completion_tokens": 12581, "errors": 0, "rate_limited": 23, "seconds": 847.1}
+fallback used on 0 call(s)
+results: D:\FYP\phase2\results_gemini_primary.jsonl
+=== TOOLED DONE ===
+===== ablation_notools  (243 rows)
+  -- control: 133 alerts, decided 115 (coverage 0.865), abstained 18, errors 0
+     accuracy 0.8957 (103/115)   missed TP 10   spurious TP 2
+     vs phase1: coverage 0.023 -> 0.865  (38.3x)
+       cppcheck  cov 0.86  acc 0.8704
+       semgrep   cov 0.87  acc 0.918
+     mean rounds 1.01, exhausted 1, no-tool alerts 133
+     tools: {}
+  -- target: 110 alerts, decided 66 (coverage 0.600), abstained 44, errors 0
+     vs phase1: coverage 0.073 -> 0.600
+     mean rounds 1.0, exhausted 0, no-tool alerts 110
+     tools: {}
+
+===== gemini_primary  (243 rows)
+  -- control: 133 alerts, decided 124 (coverage 0.932), abstained 9, errors 0
+     accuracy 0.879 (109/124)   missed TP 13   spurious TP 2
+     vs phase1: coverage 0.023 -> 0.932  (41.3x)
+       cppcheck  cov 0.89  acc 0.8571
+       semgrep   cov 0.97  acc 0.8971
+     mean rounds 3.16, exhausted 6, no-tool alerts 41
+     tools: {"read_source": 106, "resolve_declaration": 21, "resolve_type_definition": 11, "resolve_macro": 9, "find_callers": 4, "resolve_capacity": 4, "trace_po
+  -- target: 110 alerts, decided 92 (coverage 0.836), abstained 18, errors 0
+     vs phase1: coverage 0.073 -> 0.836
+     mean rounds 4.35, exhausted 7, no-tool alerts 9
+     tools: {"read_source": 73, "resolve_macro": 52, "resolve_declaration": 35, "resolve_type_definition": 19, "resolve_function_definition": 15, "find_callers": 
+
+written: D:\FYP\phase2\analysis.json

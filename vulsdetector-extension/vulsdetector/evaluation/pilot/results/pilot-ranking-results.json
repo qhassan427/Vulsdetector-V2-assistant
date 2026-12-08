@@ -1,0 +1,1411 @@
+{
+  "generatedAt": "2026-09-08T17:57:52.112Z",
+  "policy": "Separated likelihood and priority policy with no CWE-only likelihood override; fixed threshold 0.71; validation labels frozen before scoring; sealed test excluded.",
+  "threshold": 0.71,
+  "sourceHashes": {
+    "adjudicationTs": "51924cc931572e397a36e5839a4360072c8ed526c7c3150089807162ef54c207",
+    "semgrepRules": "56390a4c4ae7d0617a80f32684bf565510dbf9cbf49009b9d4a345e653c06aa4",
+    "frozenValidationLabels": "c1deaa0242e2090eeb440c7c7980b3cda221b94f459663ba5846e7e0b3a1868d"
+  },
+  "development": {
+    "overall": {
+      "records": 20,
+      "decisiveLabels": 20,
+      "uncertainLabels": 0,
+      "threshold": 0.71,
+      "tp": 5,
+      "fp": 0,
+      "tn": 15,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "accuracy": 1,
+      "abstentions": 11,
+      "abstentionRate": 0.55,
+      "semanticInconclusive": 11,
+      "semanticInconclusiveRate": 0.55,
+      "meanScore": 0.41837999999999986,
+      "tierCounts": {
+        "likely_false_positive": 3,
+        "likely": 6,
+        "uncertain": 11
+      },
+      "overridesApplied": 0
+    },
+    "byProject": {
+      "assimp": {
+        "records": 10,
+        "decisiveLabels": 10,
+        "uncertainLabels": 0,
+        "threshold": 0.71,
+        "tp": 1,
+        "fp": 0,
+        "tn": 9,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "accuracy": 1,
+        "abstentions": 5,
+        "abstentionRate": 0.5,
+        "semanticInconclusive": 5,
+        "semanticInconclusiveRate": 0.5,
+        "meanScore": 0.32556,
+        "tierCounts": {
+          "likely_false_positive": 3,
+          "likely": 2,
+          "uncertain": 5
+        },
+        "overridesApplied": 0
+      },
+      "memcached": {
+        "records": 10,
+        "decisiveLabels": 10,
+        "uncertainLabels": 0,
+        "threshold": 0.71,
+        "tp": 4,
+        "fp": 0,
+        "tn": 6,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "accuracy": 1,
+        "abstentions": 6,
+        "abstentionRate": 0.6,
+        "semanticInconclusive": 6,
+        "semanticInconclusiveRate": 0.6,
+        "meanScore": 0.5112,
+        "tierCounts": {
+          "uncertain": 6,
+          "likely": 4
+        },
+        "overridesApplied": 0
+      }
+    },
+    "byCwe": {
+      "CWE-119": {
+        "records": 2,
+        "decisiveLabels": 2,
+        "uncertainLabels": 0,
+        "threshold": 0.71,
+        "tp": 0,
+        "fp": 0,
+        "tn": 2,
+        "fn": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "accuracy": 1,
+        "abstentions": 2,
+        "abstentionRate": 1,
+        "semanticInconclusive": 2,
+        "semanticInconclusiveRate": 1,
+        "meanScore": 0.35,
+        "tierCounts": {
+          "uncertain": 2
+        },
+        "overridesApplied": 0
+      },
+      "CWE-125": {
+        "records": 3,
+        "decisiveLabels": 3,
+        "uncertainLabels": 0,
+        "threshold": 0.71,
+        "tp": 0,
+        "fp": 0,
+        "tn": 3,
+        "fn": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "accuracy": 1,
+        "abstentions": 1,
+        "abstentionRate": 0.3333333333333333,
+        "semanticInconclusive": 1,
+        "semanticInconclusiveRate": 0.3333333333333333,
+        "meanScore": 0.3508,
+        "tierCounts": {
+          "likely_false_positive": 1,
+          "likely": 1,
+          "uncertain": 1
+        },
+        "overridesApplied": 0
+      },
+      "CWE-134": {
+        "records": 1,
+        "decisiveLabels": 1,
+        "uncertainLabels": 0,
+        "threshold": 0.71,
+        "tp": 0,
+        "fp": 0,
+        "tn": 1,
+        "fn": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "accuracy": 1,
+        "abstentions": 1,
+        "abstentionRate": 1,
+        "semanticInconclusive": 1,
+        "semanticInconclusiveRate": 1,
+        "meanScore": 0.35,
+        "tierCounts": {
+          "uncertain": 1
+        },
+        "overridesApplied": 0
+      },
+      "CWE-190": {
+        "records": 1,
+        "decisiveLabels": 1,
+        "uncertainLabels": 0,
+        "threshold": 0.71,
+        "tp": 1,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "accuracy": 1,
+        "abstentions": 0,
+        "abstentionRate": 0,
+        "semanticInconclusive": 0,
+        "semanticInconclusiveRate": 0,
+        "meanScore": 0.728,
+        "tierCounts": {
+          "likely": 1
+        },
+        "overridesApplied": 0
+      },
+      "CWE-22": {
+        "records": 2,
+        "decisiveLabels": 2,
+        "uncertainLabels": 0,
+        "threshold": 0.71,
+        "tp": 0,
+        "fp": 0,
+        "tn": 2,
+        "fn": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "accuracy": 1,
+        "abstentions": 2,
+        "abstentionRate": 1,
+        "semanticInconclusive": 2,
+        "semanticInconclusiveRate": 1,
+        "meanScore": 0.375,
+        "tierCounts": {
+          "uncertain": 2
+        },
+        "overridesApplied": 0
+      },
+      "CWE-401": {
+        "records": 2,
+        "decisiveLabels": 2,
+        "uncertainLabels": 0,
+        "threshold": 0.71,
+        "tp": 2,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "accuracy": 1,
+        "abstentions": 0,
+        "abstentionRate": 0,
+        "semanticInconclusive": 0,
+        "semanticInconclusiveRate": 0,
+        "meanScore": 0.7405999999999999,
+        "tierCounts": {
+          "likely": 2
+        },
+        "overridesApplied": 0
+      },
+      "CWE-415": {
+        "records": 1,
+        "decisiveLabels": 1,
+        "uncertainLabels": 0,
+        "threshold": 0.71,
+        "tp": 0,
+        "fp": 0,
+        "tn": 1,
+        "fn": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "accuracy": 1,
+        "abstentions": 1,
+        "abstentionRate": 1,
+        "semanticInconclusive": 1,
+        "semanticInconclusiveRate": 1,
+        "meanScore": 0.35,
+        "tierCounts": {
+          "uncertain": 1
+        },
+        "overridesApplied": 0
+      },
+      "CWE-416": {
+        "records": 1,
+        "decisiveLabels": 1,
+        "uncertainLabels": 0,
+        "threshold": 0.71,
+        "tp": 0,
+        "fp": 0,
+        "tn": 1,
+        "fn": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "accuracy": 1,
+        "abstentions": 0,
+        "abstentionRate": 0,
+        "semanticInconclusive": 0,
+        "semanticInconclusiveRate": 0,
+        "meanScore": 0,
+        "tierCounts": {
+          "likely_false_positive": 1
+        },
+        "overridesApplied": 0
+      },
+      "CWE-476": {
+        "records": 5,
+        "decisiveLabels": 5,
+        "uncertainLabels": 0,
+        "threshold": 0.71,
+        "tp": 2,
+        "fp": 0,
+        "tn": 3,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "accuracy": 1,
+        "abstentions": 3,
+        "abstentionRate": 0.6,
+        "semanticInconclusive": 3,
+        "semanticInconclusiveRate": 0.6,
+        "meanScore": 0.5212000000000001,
+        "tierCounts": {
+          "uncertain": 3,
+          "likely": 2
+        },
+        "overridesApplied": 0
+      },
+      "CWE-787": {
+        "records": 1,
+        "decisiveLabels": 1,
+        "uncertainLabels": 0,
+        "threshold": 0.71,
+        "tp": 0,
+        "fp": 0,
+        "tn": 1,
+        "fn": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "accuracy": 1,
+        "abstentions": 0,
+        "abstentionRate": 0,
+        "semanticInconclusive": 0,
+        "semanticInconclusiveRate": 0,
+        "meanScore": 0,
+        "tierCounts": {
+          "likely_false_positive": 1
+        },
+        "overridesApplied": 0
+      },
+      "CWE-788": {
+        "records": 1,
+        "decisiveLabels": 1,
+        "uncertainLabels": 0,
+        "threshold": 0.71,
+        "tp": 0,
+        "fp": 0,
+        "tn": 1,
+        "fn": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "accuracy": 1,
+        "abstentions": 1,
+        "abstentionRate": 1,
+        "semanticInconclusive": 1,
+        "semanticInconclusiveRate": 1,
+        "meanScore": 0.35,
+        "tierCounts": {
+          "uncertain": 1
+        },
+        "overridesApplied": 0
+      }
+    },
+    "byEngine": {
+      "cppcheck": {
+        "records": 11,
+        "decisiveLabels": 11,
+        "uncertainLabels": 0,
+        "threshold": 0.71,
+        "tp": 5,
+        "fp": 0,
+        "tn": 6,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "accuracy": 1,
+        "abstentions": 6,
+        "abstentionRate": 0.5454545454545454,
+        "semanticInconclusive": 6,
+        "semanticInconclusiveRate": 0.5454545454545454,
+        "meanScore": 0.5331999999999999,
+        "tierCounts": {
+          "likely": 5,
+          "uncertain": 6
+        },
+        "overridesApplied": 0
+      },
+      "semgrep": {
+        "records": 9,
+        "decisiveLabels": 9,
+        "uncertainLabels": 0,
+        "threshold": 0.71,
+        "tp": 0,
+        "fp": 0,
+        "tn": 9,
+        "fn": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "accuracy": 1,
+        "abstentions": 5,
+        "abstentionRate": 0.5555555555555556,
+        "semanticInconclusive": 5,
+        "semanticInconclusiveRate": 0.5555555555555556,
+        "meanScore": 0.2780444444444445,
+        "tierCounts": {
+          "likely_false_positive": 3,
+          "likely": 1,
+          "uncertain": 5
+        },
+        "overridesApplied": 0
+      }
+    },
+    "byTier": {
+      "likely": {
+        "records": 6,
+        "decisiveLabels": 6,
+        "uncertainLabels": 0,
+        "threshold": 0.71,
+        "tp": 5,
+        "fp": 0,
+        "tn": 1,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "accuracy": 1,
+        "abstentions": 0,
+        "abstentionRate": 0,
+        "semanticInconclusive": 0,
+        "semanticInconclusiveRate": 0,
+        "meanScore": 0.7195999999999999,
+        "tierCounts": {
+          "likely": 6
+        },
+        "overridesApplied": 0
+      },
+      "likely_false_positive": {
+        "records": 3,
+        "decisiveLabels": 3,
+        "uncertainLabels": 0,
+        "threshold": 0.71,
+        "tp": 0,
+        "fp": 0,
+        "tn": 3,
+        "fn": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "accuracy": 1,
+        "abstentions": 0,
+        "abstentionRate": 0,
+        "semanticInconclusive": 0,
+        "semanticInconclusiveRate": 0,
+        "meanScore": 0,
+        "tierCounts": {
+          "likely_false_positive": 3
+        },
+        "overridesApplied": 0
+      },
+      "uncertain": {
+        "records": 11,
+        "decisiveLabels": 11,
+        "uncertainLabels": 0,
+        "threshold": 0.71,
+        "tp": 0,
+        "fp": 0,
+        "tn": 11,
+        "fn": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "accuracy": 1,
+        "abstentions": 11,
+        "abstentionRate": 1,
+        "semanticInconclusive": 11,
+        "semanticInconclusiveRate": 1,
+        "meanScore": 0.36818181818181817,
+        "tierCounts": {
+          "uncertain": 11
+        },
+        "overridesApplied": 0
+      }
+    }
+  },
+  "validation": {
+    "overall": {
+      "records": 10,
+      "decisiveLabels": 10,
+      "uncertainLabels": 0,
+      "threshold": 0.71,
+      "tp": 0,
+      "fp": 0,
+      "tn": 8,
+      "fn": 2,
+      "precision": 0,
+      "recall": 0,
+      "f1": 0,
+      "accuracy": 0.8,
+      "abstentions": 9,
+      "abstentionRate": 0.9,
+      "semanticInconclusive": 9,
+      "semanticInconclusiveRate": 0.9,
+      "meanScore": 0.38024,
+      "tierCounts": {
+        "uncertain": 9,
+        "likely": 1
+      },
+      "overridesApplied": 0
+    },
+    "byProject": {
+      "libwebsockets": {
+        "records": 10,
+        "decisiveLabels": 10,
+        "uncertainLabels": 0,
+        "threshold": 0.71,
+        "tp": 0,
+        "fp": 0,
+        "tn": 8,
+        "fn": 2,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "accuracy": 0.8,
+        "abstentions": 9,
+        "abstentionRate": 0.9,
+        "semanticInconclusive": 9,
+        "semanticInconclusiveRate": 0.9,
+        "meanScore": 0.38024,
+        "tierCounts": {
+          "uncertain": 9,
+          "likely": 1
+        },
+        "overridesApplied": 0
+      }
+    },
+    "byCwe": {
+      "CWE-119": {
+        "records": 1,
+        "decisiveLabels": 1,
+        "uncertainLabels": 0,
+        "threshold": 0.71,
+        "tp": 0,
+        "fp": 0,
+        "tn": 1,
+        "fn": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "accuracy": 1,
+        "abstentions": 1,
+        "abstentionRate": 1,
+        "semanticInconclusive": 1,
+        "semanticInconclusiveRate": 1,
+        "meanScore": 0.35,
+        "tierCounts": {
+          "uncertain": 1
+        },
+        "overridesApplied": 0
+      },
+      "CWE-125": {
+        "records": 1,
+        "decisiveLabels": 1,
+        "uncertainLabels": 0,
+        "threshold": 0.71,
+        "tp": 0,
+        "fp": 0,
+        "tn": 1,
+        "fn": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "accuracy": 1,
+        "abstentions": 1,
+        "abstentionRate": 1,
+        "semanticInconclusive": 1,
+        "semanticInconclusiveRate": 1,
+        "meanScore": 0.35,
+        "tierCounts": {
+          "uncertain": 1
+        },
+        "overridesApplied": 0
+      },
+      "CWE-190": {
+        "records": 1,
+        "decisiveLabels": 1,
+        "uncertainLabels": 0,
+        "threshold": 0.71,
+        "tp": 0,
+        "fp": 0,
+        "tn": 1,
+        "fn": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "accuracy": 1,
+        "abstentions": 1,
+        "abstentionRate": 1,
+        "semanticInconclusive": 1,
+        "semanticInconclusiveRate": 1,
+        "meanScore": 0.35,
+        "tierCounts": {
+          "uncertain": 1
+        },
+        "overridesApplied": 0
+      },
+      "CWE-22": {
+        "records": 3,
+        "decisiveLabels": 3,
+        "uncertainLabels": 0,
+        "threshold": 0.71,
+        "tp": 0,
+        "fp": 0,
+        "tn": 3,
+        "fn": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "accuracy": 1,
+        "abstentions": 2,
+        "abstentionRate": 0.6666666666666666,
+        "semanticInconclusive": 2,
+        "semanticInconclusiveRate": 0.6666666666666666,
+        "meanScore": 0.4507999999999999,
+        "tierCounts": {
+          "likely": 1,
+          "uncertain": 2
+        },
+        "overridesApplied": 0
+      },
+      "CWE-401": {
+        "records": 1,
+        "decisiveLabels": 1,
+        "uncertainLabels": 0,
+        "threshold": 0.71,
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 1,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "accuracy": 0,
+        "abstentions": 1,
+        "abstentionRate": 1,
+        "semanticInconclusive": 1,
+        "semanticInconclusiveRate": 1,
+        "meanScore": 0.35,
+        "tierCounts": {
+          "uncertain": 1
+        },
+        "overridesApplied": 0
+      },
+      "CWE-476": {
+        "records": 1,
+        "decisiveLabels": 1,
+        "uncertainLabels": 0,
+        "threshold": 0.71,
+        "tp": 0,
+        "fp": 0,
+        "tn": 1,
+        "fn": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "accuracy": 1,
+        "abstentions": 1,
+        "abstentionRate": 1,
+        "semanticInconclusive": 1,
+        "semanticInconclusiveRate": 1,
+        "meanScore": 0.35,
+        "tierCounts": {
+          "uncertain": 1
+        },
+        "overridesApplied": 0
+      },
+      "CWE-787": {
+        "records": 1,
+        "decisiveLabels": 1,
+        "uncertainLabels": 0,
+        "threshold": 0.71,
+        "tp": 0,
+        "fp": 0,
+        "tn": 1,
+        "fn": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "accuracy": 1,
+        "abstentions": 1,
+        "abstentionRate": 1,
+        "semanticInconclusive": 1,
+        "semanticInconclusiveRate": 1,
+        "meanScore": 0.35,
+        "tierCounts": {
+          "uncertain": 1
+        },
+        "overridesApplied": 0
+      },
+      "CWE-788": {
+        "records": 1,
+        "decisiveLabels": 1,
+        "uncertainLabels": 0,
+        "threshold": 0.71,
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 1,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "accuracy": 0,
+        "abstentions": 1,
+        "abstentionRate": 1,
+        "semanticInconclusive": 1,
+        "semanticInconclusiveRate": 1,
+        "meanScore": 0.35,
+        "tierCounts": {
+          "uncertain": 1
+        },
+        "overridesApplied": 0
+      }
+    },
+    "byEngine": {
+      "cppcheck": {
+        "records": 3,
+        "decisiveLabels": 3,
+        "uncertainLabels": 0,
+        "threshold": 0.71,
+        "tp": 0,
+        "fp": 0,
+        "tn": 1,
+        "fn": 2,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "accuracy": 0.3333333333333333,
+        "abstentions": 3,
+        "abstentionRate": 1,
+        "semanticInconclusive": 3,
+        "semanticInconclusiveRate": 1,
+        "meanScore": 0.3499999999999999,
+        "tierCounts": {
+          "uncertain": 3
+        },
+        "overridesApplied": 0
+      },
+      "semgrep": {
+        "records": 7,
+        "decisiveLabels": 7,
+        "uncertainLabels": 0,
+        "threshold": 0.71,
+        "tp": 0,
+        "fp": 0,
+        "tn": 7,
+        "fn": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "accuracy": 1,
+        "abstentions": 6,
+        "abstentionRate": 0.8571428571428571,
+        "semanticInconclusive": 6,
+        "semanticInconclusiveRate": 0.8571428571428571,
+        "meanScore": 0.39320000000000005,
+        "tierCounts": {
+          "likely": 1,
+          "uncertain": 6
+        },
+        "overridesApplied": 0
+      }
+    },
+    "byTier": {
+      "likely": {
+        "records": 1,
+        "decisiveLabels": 1,
+        "uncertainLabels": 0,
+        "threshold": 0.71,
+        "tp": 0,
+        "fp": 0,
+        "tn": 1,
+        "fn": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "accuracy": 1,
+        "abstentions": 0,
+        "abstentionRate": 0,
+        "semanticInconclusive": 0,
+        "semanticInconclusiveRate": 0,
+        "meanScore": 0.6524,
+        "tierCounts": {
+          "likely": 1
+        },
+        "overridesApplied": 0
+      },
+      "uncertain": {
+        "records": 9,
+        "decisiveLabels": 9,
+        "uncertainLabels": 0,
+        "threshold": 0.71,
+        "tp": 0,
+        "fp": 0,
+        "tn": 7,
+        "fn": 2,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "accuracy": 0.7777777777777778,
+        "abstentions": 9,
+        "abstentionRate": 1,
+        "semanticInconclusive": 9,
+        "semanticInconclusiveRate": 1,
+        "meanScore": 0.35000000000000003,
+        "tierCounts": {
+          "uncertain": 9
+        },
+        "overridesApplied": 0
+      }
+    }
+  },
+  "predictions": [
+    {
+      "id": "ASSIMP-001-6f72e31ee0c79acf",
+      "split": "development",
+      "project": "assimp",
+      "engine": "semgrep",
+      "cwe": "CWE-416",
+      "ruleId": "cwe-416-use-after-delete",
+      "label": "false_positive",
+      "score": 0,
+      "tier": "likely_false_positive",
+      "predicted": "false_positive",
+      "abstains": false,
+      "overrideApplied": false,
+      "semanticVerdicts": [
+        "refutes"
+      ],
+      "rationale": [
+        "pcProcess receives a fresh allocation before its later use and release"
+      ]
+    },
+    {
+      "id": "ASSIMP-002-df2b0e9b0c3a7fb0",
+      "split": "development",
+      "project": "assimp",
+      "engine": "semgrep",
+      "cwe": "CWE-125",
+      "ruleId": "cwe-125-memcpy-src-unbounded",
+      "label": "false_positive",
+      "score": 0,
+      "tier": "likely_false_positive",
+      "predicted": "false_positive",
+      "abstains": false,
+      "overrideApplied": false,
+      "semanticVerdicts": [
+        "refutes",
+        "inconclusive"
+      ],
+      "rationale": [
+        "constant copy length fits within the proven compile-time source array"
+      ]
+    },
+    {
+      "id": "ASSIMP-003-a558836335fde988",
+      "split": "development",
+      "project": "assimp",
+      "engine": "cppcheck",
+      "cwe": "CWE-401",
+      "ruleId": "cppcheck/memleakOnRealloc",
+      "label": "true_positive",
+      "score": 0.7532,
+      "tier": "likely",
+      "predicted": "true_positive",
+      "abstains": false,
+      "overrideApplied": false,
+      "semanticVerdicts": [
+        "inconclusive",
+        "supports"
+      ],
+      "rationale": [
+        "out is overwritten directly by realloc and the original allocation is lost on failure"
+      ]
+    },
+    {
+      "id": "ASSIMP-004-eeb74ad8ccd0e16a",
+      "split": "development",
+      "project": "assimp",
+      "engine": "semgrep",
+      "cwe": "CWE-125",
+      "ruleId": "cwe-125-memcpy-src-unbounded",
+      "label": "false_positive",
+      "score": 0.6524,
+      "tier": "likely",
+      "predicted": "false_positive",
+      "abstains": false,
+      "overrideApplied": false,
+      "semanticVerdicts": [
+        "supports",
+        "inconclusive"
+      ],
+      "rationale": [
+        "copy length is derived from a different object than the destination"
+      ]
+    },
+    {
+      "id": "ASSIMP-005-9e56d047affe9485",
+      "split": "development",
+      "project": "assimp",
+      "engine": "semgrep",
+      "cwe": "CWE-125",
+      "ruleId": "cwe-125-memmove-unbounded",
+      "label": "false_positive",
+      "score": 0.4,
+      "tier": "uncertain",
+      "predicted": "false_positive",
+      "abstains": true,
+      "overrideApplied": false,
+      "semanticVerdicts": [
+        "inconclusive"
+      ],
+      "rationale": [
+        "External-input evidence: input-like identifier."
+      ]
+    },
+    {
+      "id": "ASSIMP-006-8479affffe1bde89",
+      "split": "development",
+      "project": "assimp",
+      "engine": "semgrep",
+      "cwe": "CWE-415",
+      "ruleId": "cwe-415-double-delete",
+      "label": "false_positive",
+      "score": 0.35,
+      "tier": "uncertain",
+      "predicted": "false_positive",
+      "abstains": true,
+      "overrideApplied": false,
+      "semanticVerdicts": [
+        "inconclusive"
+      ],
+      "rationale": [
+        "Available evidence is insufficient for a confident decision."
+      ]
+    },
+    {
+      "id": "ASSIMP-007-9211ad992198dea6",
+      "split": "development",
+      "project": "assimp",
+      "engine": "semgrep",
+      "cwe": "CWE-22",
+      "ruleId": "D.FYP.vulsdetector-extension.vulsdetector.rules.cpp-path-injection-ifstream",
+      "label": "false_positive",
+      "score": 0.4,
+      "tier": "uncertain",
+      "predicted": "false_positive",
+      "abstains": true,
+      "overrideApplied": false,
+      "semanticVerdicts": [
+        "inconclusive"
+      ],
+      "rationale": [
+        "External-input evidence: external input API, input-like identifier."
+      ]
+    },
+    {
+      "id": "ASSIMP-008-6967fcd8aa00144a",
+      "split": "development",
+      "project": "assimp",
+      "engine": "semgrep",
+      "cwe": "CWE-134",
+      "ruleId": "cwe-134-printf-non-literal-format",
+      "label": "false_positive",
+      "score": 0.35,
+      "tier": "uncertain",
+      "predicted": "false_positive",
+      "abstains": true,
+      "overrideApplied": false,
+      "semanticVerdicts": [
+        "inconclusive"
+      ],
+      "rationale": [
+        "Available evidence is insufficient for a confident decision."
+      ]
+    },
+    {
+      "id": "ASSIMP-009-27ed51065413828e",
+      "split": "development",
+      "project": "assimp",
+      "engine": "semgrep",
+      "cwe": "CWE-22",
+      "ruleId": "cwe-22-open-non-literal-path",
+      "label": "false_positive",
+      "score": 0.35,
+      "tier": "uncertain",
+      "predicted": "false_positive",
+      "abstains": true,
+      "overrideApplied": false,
+      "semanticVerdicts": [
+        "inconclusive"
+      ],
+      "rationale": [
+        "Available evidence is insufficient for a confident decision."
+      ]
+    },
+    {
+      "id": "ASSIMP-010-d6219739aea75a40",
+      "split": "development",
+      "project": "assimp",
+      "engine": "semgrep",
+      "cwe": "CWE-787",
+      "ruleId": "cwe-787-unbounded-indexed-write-increment",
+      "label": "false_positive",
+      "score": 0,
+      "tier": "likely_false_positive",
+      "predicted": "false_positive",
+      "abstains": false,
+      "overrideApplied": false,
+      "semanticVerdicts": [
+        "inconclusive",
+        "refutes"
+      ],
+      "rationale": [
+        "tidx starts at zero and is reset when it reaches 4 immediately after writing arr4",
+        "External-input evidence: input-like identifier."
+      ]
+    },
+    {
+      "id": "MEMCACHED-001-f28d1694b7979f0e",
+      "split": "development",
+      "project": "memcached",
+      "engine": "cppcheck",
+      "cwe": "CWE-476",
+      "ruleId": "cppcheck/nullPointerRedundantCheck",
+      "label": "false_positive",
+      "score": 0.4,
+      "tier": "uncertain",
+      "predicted": "false_positive",
+      "abstains": true,
+      "overrideApplied": false,
+      "semanticVerdicts": [
+        "inconclusive"
+      ],
+      "rationale": [
+        "External-input evidence: command-line input, input-like identifier."
+      ]
+    },
+    {
+      "id": "MEMCACHED-002-cd90a727951ffe35",
+      "split": "development",
+      "project": "memcached",
+      "engine": "cppcheck",
+      "cwe": "CWE-476",
+      "ruleId": "cppcheck/nullPointerRedundantCheck",
+      "label": "false_positive",
+      "score": 0.4,
+      "tier": "uncertain",
+      "predicted": "false_positive",
+      "abstains": true,
+      "overrideApplied": false,
+      "semanticVerdicts": [
+        "inconclusive"
+      ],
+      "rationale": [
+        "External-input evidence: input-like identifier."
+      ]
+    },
+    {
+      "id": "MEMCACHED-003-42549c114c094c64",
+      "split": "development",
+      "project": "memcached",
+      "engine": "cppcheck",
+      "cwe": "CWE-401",
+      "ruleId": "cppcheck/memleak",
+      "label": "true_positive",
+      "score": 0.728,
+      "tier": "likely",
+      "predicted": "true_positive",
+      "abstains": false,
+      "overrideApplied": false,
+      "semanticVerdicts": [
+        "supports"
+      ],
+      "rationale": [
+        "t remains allocated on a local early-return path"
+      ]
+    },
+    {
+      "id": "MEMCACHED-004-2ec033c062d2025d",
+      "split": "development",
+      "project": "memcached",
+      "engine": "cppcheck",
+      "cwe": "CWE-476",
+      "ruleId": "cppcheck/nullPointerOutOfMemory",
+      "label": "true_positive",
+      "score": 0.728,
+      "tier": "likely",
+      "predicted": "true_positive",
+      "abstains": false,
+      "overrideApplied": false,
+      "semanticVerdicts": [
+        "supports"
+      ],
+      "rationale": [
+        "auth_cur aliases unchecked allocation result auth_data before use"
+      ]
+    },
+    {
+      "id": "MEMCACHED-005-d55062e9a2955219",
+      "split": "development",
+      "project": "memcached",
+      "engine": "cppcheck",
+      "cwe": "CWE-119",
+      "ruleId": "cppcheck/invalidscanf",
+      "label": "false_positive",
+      "score": 0.35,
+      "tier": "uncertain",
+      "predicted": "false_positive",
+      "abstains": true,
+      "overrideApplied": false,
+      "semanticVerdicts": [
+        "inconclusive"
+      ],
+      "rationale": [
+        "Available evidence is insufficient for a confident decision."
+      ]
+    },
+    {
+      "id": "MEMCACHED-006-2ff080b02858b804",
+      "split": "development",
+      "project": "memcached",
+      "engine": "cppcheck",
+      "cwe": "CWE-476",
+      "ruleId": "cppcheck/nullPointerOutOfMemory",
+      "label": "true_positive",
+      "score": 0.728,
+      "tier": "likely",
+      "predicted": "true_positive",
+      "abstains": false,
+      "overrideApplied": false,
+      "semanticVerdicts": [
+        "supports"
+      ],
+      "rationale": [
+        "e->bg_thread is dereferenced after allocation without an intervening null check"
+      ]
+    },
+    {
+      "id": "MEMCACHED-007-3444b1d4b2706b04",
+      "split": "development",
+      "project": "memcached",
+      "engine": "cppcheck",
+      "cwe": "CWE-119",
+      "ruleId": "cppcheck/invalidscanf",
+      "label": "false_positive",
+      "score": 0.35,
+      "tier": "uncertain",
+      "predicted": "false_positive",
+      "abstains": true,
+      "overrideApplied": false,
+      "semanticVerdicts": [
+        "inconclusive"
+      ],
+      "rationale": [
+        "Available evidence is insufficient for a confident decision."
+      ]
+    },
+    {
+      "id": "MEMCACHED-008-91a37ea1a3f6e364",
+      "split": "development",
+      "project": "memcached",
+      "engine": "cppcheck",
+      "cwe": "CWE-788",
+      "ruleId": "cppcheck/arrayIndexOutOfBoundsCond",
+      "label": "false_positive",
+      "score": 0.35,
+      "tier": "uncertain",
+      "predicted": "false_positive",
+      "abstains": true,
+      "overrideApplied": false,
+      "semanticVerdicts": [
+        "inconclusive"
+      ],
+      "rationale": [
+        "Available evidence is insufficient for a confident decision."
+      ]
+    },
+    {
+      "id": "MEMCACHED-009-84a2572d241e7a50",
+      "split": "development",
+      "project": "memcached",
+      "engine": "cppcheck",
+      "cwe": "CWE-190",
+      "ruleId": "cppcheck/integerOverflowCond",
+      "label": "true_positive",
+      "score": 0.728,
+      "tier": "likely",
+      "predicted": "true_positive",
+      "abstains": false,
+      "overrideApplied": false,
+      "semanticVerdicts": [
+        "supports"
+      ],
+      "rationale": [
+        "signed value deadline is multiplied by 1000 without an upper-bound overflow guard"
+      ]
+    },
+    {
+      "id": "MEMCACHED-010-2aa3dea9c0a2e05a",
+      "split": "development",
+      "project": "memcached",
+      "engine": "cppcheck",
+      "cwe": "CWE-476",
+      "ruleId": "cppcheck/ctunullpointerOutOfMemory",
+      "label": "false_positive",
+      "score": 0.35,
+      "tier": "uncertain",
+      "predicted": "false_positive",
+      "abstains": true,
+      "overrideApplied": false,
+      "semanticVerdicts": [
+        "inconclusive"
+      ],
+      "rationale": [
+        "Available evidence is insufficient for a confident decision."
+      ]
+    },
+    {
+      "id": "LIBWEBSOCKETS-001-2ceab3308c07eb37",
+      "split": "validation",
+      "project": "libwebsockets",
+      "engine": "cppcheck",
+      "cwe": "CWE-788",
+      "ruleId": "cppcheck/arrayIndexOutOfBounds",
+      "label": "true_positive",
+      "score": 0.35,
+      "tier": "uncertain",
+      "predicted": "false_positive",
+      "abstains": true,
+      "overrideApplied": false,
+      "semanticVerdicts": [
+        "inconclusive"
+      ],
+      "rationale": [
+        "Available evidence is insufficient for a confident decision."
+      ]
+    },
+    {
+      "id": "LIBWEBSOCKETS-002-c268faa426f07b03",
+      "split": "validation",
+      "project": "libwebsockets",
+      "engine": "semgrep",
+      "cwe": "CWE-22",
+      "ruleId": "cwe-22-open-non-literal-path",
+      "label": "false_positive",
+      "score": 0.6524,
+      "tier": "likely",
+      "predicted": "false_positive",
+      "abstains": false,
+      "overrideApplied": false,
+      "semanticVerdicts": [
+        "supports"
+      ],
+      "rationale": [
+        "externally influenced path reaches file access without evident canonical containment"
+      ]
+    },
+    {
+      "id": "LIBWEBSOCKETS-003-f5d55d4e29c3ac98",
+      "split": "validation",
+      "project": "libwebsockets",
+      "engine": "semgrep",
+      "cwe": "CWE-787",
+      "ruleId": "cwe-787-direct-indexed-write",
+      "label": "false_positive",
+      "score": 0.35,
+      "tier": "uncertain",
+      "predicted": "false_positive",
+      "abstains": true,
+      "overrideApplied": false,
+      "semanticVerdicts": [
+        "inconclusive"
+      ],
+      "rationale": [
+        "Available evidence is insufficient for a confident decision."
+      ]
+    },
+    {
+      "id": "LIBWEBSOCKETS-004-d780356327dc017e",
+      "split": "validation",
+      "project": "libwebsockets",
+      "engine": "semgrep",
+      "cwe": "CWE-22",
+      "ruleId": "cwe-22-open-non-literal-path",
+      "label": "false_positive",
+      "score": 0.35,
+      "tier": "uncertain",
+      "predicted": "false_positive",
+      "abstains": true,
+      "overrideApplied": false,
+      "semanticVerdicts": [
+        "inconclusive"
+      ],
+      "rationale": [
+        "Available evidence is insufficient for a confident decision."
+      ]
+    },
+    {
+      "id": "LIBWEBSOCKETS-005-608639fbca90bbd9",
+      "split": "validation",
+      "project": "libwebsockets",
+      "engine": "semgrep",
+      "cwe": "CWE-119",
+      "ruleId": "cwe-119-memcpy-no-bounds",
+      "label": "false_positive",
+      "score": 0.35,
+      "tier": "uncertain",
+      "predicted": "false_positive",
+      "abstains": true,
+      "overrideApplied": false,
+      "semanticVerdicts": [
+        "inconclusive"
+      ],
+      "rationale": [
+        "Available evidence is insufficient for a confident decision."
+      ]
+    },
+    {
+      "id": "LIBWEBSOCKETS-006-64cc2d4ee6e9e417",
+      "split": "validation",
+      "project": "libwebsockets",
+      "engine": "cppcheck",
+      "cwe": "CWE-476",
+      "ruleId": "cppcheck/nullPointerRedundantCheck",
+      "label": "false_positive",
+      "score": 0.35,
+      "tier": "uncertain",
+      "predicted": "false_positive",
+      "abstains": true,
+      "overrideApplied": false,
+      "semanticVerdicts": [
+        "inconclusive"
+      ],
+      "rationale": [
+        "Available evidence is insufficient for a confident decision."
+      ]
+    },
+    {
+      "id": "LIBWEBSOCKETS-007-4dbb7bd5c3c2fa18",
+      "split": "validation",
+      "project": "libwebsockets",
+      "engine": "cppcheck",
+      "cwe": "CWE-401",
+      "ruleId": "cppcheck/memleak",
+      "label": "true_positive",
+      "score": 0.35,
+      "tier": "uncertain",
+      "predicted": "false_positive",
+      "abstains": true,
+      "overrideApplied": false,
+      "semanticVerdicts": [
+        "inconclusive"
+      ],
+      "rationale": [
+        "Available evidence is insufficient for a confident decision."
+      ]
+    },
+    {
+      "id": "LIBWEBSOCKETS-008-681109f08a38fe06",
+      "split": "validation",
+      "project": "libwebsockets",
+      "engine": "semgrep",
+      "cwe": "CWE-125",
+      "ruleId": "cwe-125-memcpy-src-unbounded",
+      "label": "false_positive",
+      "score": 0.35,
+      "tier": "uncertain",
+      "predicted": "false_positive",
+      "abstains": true,
+      "overrideApplied": false,
+      "semanticVerdicts": [
+        "inconclusive"
+      ],
+      "rationale": [
+        "Available evidence is insufficient for a confident decision."
+      ]
+    },
+    {
+      "id": "LIBWEBSOCKETS-009-0aba1ea71a7a0bb8",
+      "split": "validation",
+      "project": "libwebsockets",
+      "engine": "semgrep",
+      "cwe": "CWE-22",
+      "ruleId": "D.FYP.vulsdetector-extension.vulsdetector.rules.cpp-path-injection-ifstream",
+      "label": "false_positive",
+      "score": 0.35,
+      "tier": "uncertain",
+      "predicted": "false_positive",
+      "abstains": true,
+      "overrideApplied": false,
+      "semanticVerdicts": [
+        "inconclusive"
+      ],
+      "rationale": [
+        "Available evidence is insufficient for a confident decision."
+      ]
+    },
+    {
+      "id": "LIBWEBSOCKETS-010-c70462eb31687e5d",
+      "split": "validation",
+      "project": "libwebsockets",
+      "engine": "semgrep",
+      "cwe": "CWE-190",
+      "ruleId": "D.FYP.vulsdetector-extension.vulsdetector.rules.vulsdetector-separated-allocation-multiplication",
+      "label": "false_positive",
+      "score": 0.35,
+      "tier": "uncertain",
+      "predicted": "false_positive",
+      "abstains": true,
+      "overrideApplied": false,
+      "semanticVerdicts": [
+        "inconclusive"
+      ],
+      "rationale": [
+        "Available evidence is insufficient for a confident decision."
+      ]
+    }
+  ]
+}

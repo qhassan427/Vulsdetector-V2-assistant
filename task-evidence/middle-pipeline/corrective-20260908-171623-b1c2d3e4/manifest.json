@@ -1,0 +1,43 @@
+{
+  "runId": "corrective-20260908-171623-b1c2d3e4",
+  "timestamp": "2026-09-08T12:17:02.873Z",
+  "completedAt": "2026-09-08T12:41:00.000Z",
+  "checkpointSha": "51ab3ff2eee740420eb5e36d25c4cba4703e7329",
+  "checkpointBranch": "checkpoint/pre-middle-pipeline",
+  "executionBranch": "gemini/middle-pipeline",
+  "phase": "corrective-pass",
+  "status": "completed",
+  "toolchain": {
+    "node": "v24.18.0",
+    "platform": "win32"
+  },
+  "verification": {
+    "releaseCandidateProfile": "fast",
+    "status": "passed",
+    "commandCount": 24,
+    "manifestPath": "rc-fast-run/run-manifest.json"
+  },
+  "phases": {
+    "phase1_production_assessment_and_stale_guard": {
+      "status": "completed",
+      "testCommand": "npm run codeql-refresh:test",
+      "testsPassed": 10
+    },
+    "phase2_empirical_profiling_and_reassessment": {
+      "status": "completed",
+      "decision": "NO_ELIGIBLE_RESOLVER_FROM_HISTORICAL_PROFILE",
+      "testCommand": "node scripts/profile_middle_pipeline_test.cjs",
+      "testsPassed": 5
+    },
+    "phase3_hardened_context_lookup_prototype": {
+      "status": "completed",
+      "testCommand": "npm run context-lookup:test",
+      "testsPassed": 14
+    },
+    "phase4_matched_ranking_comparison": {
+      "status": "completed",
+      "testCommand": "node scripts/middle_pipeline_comparison_test.cjs",
+      "testsPassed": 5
+    }
+  }
+}

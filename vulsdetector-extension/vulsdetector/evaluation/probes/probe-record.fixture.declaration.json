@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "probeId": "probe-record-schema-fixture",
+  "populationDefinition": {
+    "description": "Pinned reference fixture declaration for probe schema and git-committed gate verification",
+    "minEligibleSources": 2001
+  },
+  "targetRevisions": [
+    {
+      "repository": "FFmpeg/FFmpeg",
+      "origin": "https://github.com/FFmpeg/FFmpeg.git",
+      "tag": "n7.0",
+      "commit": "083443d67cb159ce469e5d902346b8d0c2cd1c93"
+    }
+  ],
+  "exclusions": [
+    "**/.git/**",
+    "**/node_modules/**",
+    "**/test/**",
+    "**/tests/**"
+  ],
+  "proofPrerequisites": [
+    "Declaration committed to HEAD with zero uncommitted modifications",
+    "Target repository commit SHA and eligible source count frozen before measurement",
+    "Parent Node.js and child scanner versions captured alongside memory units and scope"
+  ],
+  "settings": {
+    "maxFiles": 10000,
+    "batchSize": 80,
+    "semgrep": true,
+    "cppcheck": true
+  },
+  "threshold": {
+    "metric": "scannedFiles",
+    "operator": ">=",
+    "value": 2001
+  },
+  "onClear": {
+    "action": "ship",
+    "description": "Accept large-repository measurement receipt with explicit admission, timing, and memory scope"
+  },
+  "onDecline": {
+    "action": "decline",
+    "description": "Hold large-repository readiness claim until threshold is met on full eligible population"
+  }
+}

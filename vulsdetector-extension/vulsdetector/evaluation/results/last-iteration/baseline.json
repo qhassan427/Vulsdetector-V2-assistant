@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "label": "baseline",
+  "generatedAt": "2026-11-16T15:02:00.544Z",
+  "git": {
+    "head": "c74d167728aea0d9f375efd2e6e0e54018874688",
+    "branch": "codex/last-iteration-implementation",
+    "dirtyFiles": 7
+  },
+  "reviewed": {
+    "decisiveCoverage": 0.36,
+    "decisiveRecords": 36,
+    "supportedRecords": 17,
+    "safetyEvidenceRecords": 19,
+    "unavailableRecords": 0,
+    "totalRecords": 100,
+    "supportedPrecision": 1,
+    "safetyEvidencePrecision": 1,
+    "unsafeRefutations": 0,
+    "unresolvedRecords": 64,
+    "conditionalRecords": 7
+  },
+  "unseen": {
+    "tag": "unseen-c-v53-post12",
+    "findings": 1862,
+    "violation": 44,
+    "safety": 213,
+    "unresolved": 1605,
+    "unavailable": 0,
+    "decisiveCoverage": 0.13802363050483352,
+    "conditionalFindings": 275,
+    "sourceFiles": 319,
+    "byPack": {
+      "extent-range": 1535,
+      "null-dereference": 55,
+      "format-provenance": 69,
+      "unsupported": 122,
+      "allocation-arithmetic": 44,
+      "pointer-lifetime": 34,
+      "format-argument-type": 3
+    },
+    "repositories": [
+      {
+        "repository": "jansson",
+        "origin": "https://github.com/akheron/jansson.git",
+        "commit": "851a2145e3256f2e67e5dfe24b0e456bf198b741",
+        "sourceFiles": 21,
+        "findings": 87,
+        "violation": 0,
+        "safety": 3,
+        "unresolved": 84,
+        "unavailable": 0
+      },
+      {
+        "repository": "libpng",
+        "origin": "https://github.com/pnggroup/libpng.git",
+        "commit": "d1d0abeffede1cc898ddc3d0e600839cf026d749",
+        "sourceFiles": 48,
+        "findings": 270,
+        "violation": 0,
+        "safety": 1,
+        "unresolved": 269,
+        "unavailable": 0
+      },
+      {
+        "repository": "toybox",
+        "origin": "https://github.com/landley/toybox.git",
+        "commit": "b7ec52ac35e075caffca5d330995d44e8dbfc8c3",
+        "sourceFiles": 250,
+        "findings": 1505,
+        "violation": 44,
+        "safety": 209,
+        "unresolved": 1252,
+        "unavailable": 0
+      }
+    ]
+  },
+  "large": null,
+  "soundness": {
+    "held": 137,
+    "soundnessFailures": 0,
+    "recallRegressions": 0,
+    "notApplicable": 1117,
+    "baseRegressions": 0
+  },
+  "realAudit": {
+    "scan": "unseen-c-v53-post12",
+    "perturbations": 251,
+    "held": 251,
+    "survivingRefutations": 0,
+    "verdictsNotReproduced": 0,
+    "sourceUnreadable": 0,
+    "byPack": {
+      "extent-range": {
+        "applied": 251,
+        "survived": 0
+      }
+    },
+    "byPackOutcome": {
+      "extent-range": {
+        "bounded-safety-evidenced": {
+          "applied": 251,
+          "survived": 0,
+          "held": 251
+        }
+      }
+    }
+  },
+  "sourceManifest": {
+    "inputs": {
+      "reviewed": {
+        "path": "evaluation/results/reviewed-alert-ranking.json",
+        "sha256": "fd14e822cfbfac775be010e9f4e4a3ecfcbb1d035c99baa7b482a1913fe585eb",
+        "bytes": 77568,
+        "generatedAt": "2026-11-16T15:01:40.098Z"
+      },
+      "unseenScan": {
+        "path": "evaluation/results/external-repository-scan-unseen-c-v53-post12.json",
+        "sha256": "db3f9f925894f51843e2a9ceb7efc7fc616f0157ea3fb410e4f5663d614483b5",
+        "bytes": 3166029,
+        "generatedAt": "2026-08-26T21:31:27.873Z"
+      },
+      "soundness": {
+        "path": "evaluation/results/soundness-audit.json",
+        "sha256": "21b5e64ceed5db39862ad235649c1157d72dc4414d3c3afa1f5575777abd6317",
+        "bytes": 257012,
+        "generatedAt": "2026-11-16T15:01:47.965Z"
+      },
+      "realAudit": {
+        "path": "evaluation/results/real-findings-audit.json",
+        "sha256": "8c2b7cb94e519af71dfac4b54d209cecce8c13d7bf0a89668181c9ba78b49659",
+        "bytes": 1503,
+        "generatedAt": "2026-11-16T15:01:58.480Z"
+      }
+    },
+    "historicalScanProvenance": {
+      "tag": "unseen-c-v53-post12",
+      "generatedAt": "2026-08-26T21:31:27.873Z",
+      "startedAt": "2026-08-26T21:01:51.662Z",
+      "tools": {
+        "semgrep": "1.168.0",
+        "cppcheck": "Cppcheck 2.21.0",
+        "lifetime": "vulsdetector interprocedural lifetime summaries"
+      },
+      "selection": {
+        "kind": "fixed-seed convenience sample",
+        "seed": 20260728,
+        "tuningPolicy": "No rules, thresholds, or property packs were changed after repository selection.",
+        "sourceFileCapPerRepository": 250,
+        "accuracyPolicy": "Unlabeled findings measure behavior and evidence coverage, not vulnerability precision or recall."
+      }
+    },
+    "repositories": {
+      "reviewedContext": {
+        "enabled": true,
+        "recordsWithCheckout": 90,
+        "recordsWithoutCheckout": 10,
+        "recordsWithResolvedCapacity": 7,
+        "resolvedCapacityFacts": 7,
+        "indexedCheckouts": 62
+      },
+      "unseen": [
+        {
+          "repository": "jansson",
+          "origin": "https://github.com/akheron/jansson.git",
+          "commit": "851a2145e3256f2e67e5dfe24b0e456bf198b741",
+          "sourceFiles": 21
+        },
+        {
+          "repository": "libpng",
+          "origin": "https://github.com/pnggroup/libpng.git",
+          "commit": "d1d0abeffede1cc898ddc3d0e600839cf026d749",
+          "sourceFiles": 48
+        },
+        {
+          "repository": "toybox",
+          "origin": "https://github.com/landley/toybox.git",
+          "commit": "b7ec52ac35e075caffca5d330995d44e8dbfc8c3",
+          "sourceFiles": 250
+        }
+      ],
+      "realAudit": [
+        {
+          "repository": "jansson",
+          "origin": "https://github.com/akheron/jansson.git",
+          "commit": "851a2145e3256f2e67e5dfe24b0e456bf198b741",
+          "sourceFileCount": 50,
+          "decisiveFindings": 3
+        },
+        {
+          "repository": "libpng",
+          "origin": "https://github.com/pnggroup/libpng.git",
+          "commit": "d1d0abeffede1cc898ddc3d0e600839cf026d749",
+          "sourceFileCount": 102,
+          "decisiveFindings": 1
+        },
+        {
+          "repository": "toybox",
+          "origin": "https://github.com/landley/toybox.git",
+          "commit": "b7ec52ac35e075caffca5d330995d44e8dbfc8c3",
+          "sourceFileCount": 304,
+          "decisiveFindings": 209
+        }
+      ],
+      "large": null
+    },
+    "tools": {
+      "node": "v24.22.2",
+      "semgrep": "1.168.0",
+      "cppcheck": "Cppcheck 2.20.0",
+      "codeql": "2.25.6",
+      "unseenScanDeclaredTools": {
+        "semgrep": "1.168.0",
+        "cppcheck": "Cppcheck 2.21.0",
+        "lifetime": "vulsdetector interprocedural lifetime summaries"
+      }
+    },
+    "settings": {
+      "sourceAdmissionLimit": 0,
+      "targetDataModel": "unknown",
+      "contextResolutionMaxFiles": 4000,
+      "enableContextResolution": true,
+      "enableCppcheck": true,
+      "enableCodeQL": true,
+      "enableRepoCodeQL": true,
+      "rulesetSelection": "default",
+      "reviewedDataModel": "unknown",
+      "reviewedContextResolutionEnabled": true,
+      "unseenSourceFileCapPerRepository": 250
+    }
+  }
+}

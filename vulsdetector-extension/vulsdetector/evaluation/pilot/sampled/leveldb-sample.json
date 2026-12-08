@@ -1,0 +1,199 @@
+{
+  "project": "leveldb",
+  "commit": "7ee830d02b623e8ffe0b95d59a74db1e58da04c5",
+  "split": "expanded",
+  "eligible_candidates": 35,
+  "alerts_sampled": 10,
+  "alerts": [
+    {
+      "anonymous_review_id": "LEVELDB-001-4a90842c0b9fc078",
+      "project": "leveldb",
+      "commit": "7ee830d02b623e8ffe0b95d59a74db1e58da04c5",
+      "engine": "semgrep",
+      "engines": [
+        "semgrep"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cwe-787-direct-indexed-write",
+      "cwe": "CWE-787",
+      "file": "db/skiplist.h",
+      "start_line": 347,
+      "end_line": 347,
+      "message": "CWE-787: Direct array indexing with an unconstrained variable index. Verify destination buffer bounds.\n",
+      "code_slice": "  assert(x == nullptr || !Equal(key, x->key));\n\n  int height = RandomHeight();\n  if (height > GetMaxHeight()) {\n    for (int i = GetMaxHeight(); i < height; i++) {\n      prev[i] = head_;\n    }\n    // It is ok to mutate max_height_ without any synchronization\n    // with concurrent readers.  A concurrent reader that observes\n    // the new value of max_height_ will see either the old value of\n    // new level pointers from head_ (nullptr), or a new value set in",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "LEVELDB-002-cd38935c901569a1",
+      "project": "leveldb",
+      "commit": "7ee830d02b623e8ffe0b95d59a74db1e58da04c5",
+      "engine": "semgrep",
+      "engines": [
+        "semgrep"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cwe-787-pointer-increment-write",
+      "cwe": "CWE-787",
+      "file": "util/coding.cc",
+      "start_line": 29,
+      "end_line": 29,
+      "message": "CWE-787: Pointer-increment write can run past the destination buffer if the destination limit is not enforced.\n",
+      "code_slice": "  static const int B = 128;\n  if (v < (1 << 7)) {\n    *(ptr++) = v;\n  } else if (v < (1 << 14)) {\n    *(ptr++) = v | B;\n    *(ptr++) = v >> 7;\n  } else if (v < (1 << 21)) {\n    *(ptr++) = v | B;\n    *(ptr++) = (v >> 7) | B;\n    *(ptr++) = v >> 14;\n  } else if (v < (1 << 28)) {",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "LEVELDB-003-6b2c569028e1e879",
+      "project": "leveldb",
+      "commit": "7ee830d02b623e8ffe0b95d59a74db1e58da04c5",
+      "engine": "semgrep",
+      "engines": [
+        "semgrep"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cwe-787-pointer-increment-write",
+      "cwe": "CWE-787",
+      "file": "util/coding.cc",
+      "start_line": 26,
+      "end_line": 26,
+      "message": "CWE-787: Pointer-increment write can run past the destination buffer if the destination limit is not enforced.\n",
+      "code_slice": "char* EncodeVarint32(char* dst, uint32_t v) {\n  // Operate on characters as unsigneds\n  uint8_t* ptr = reinterpret_cast<uint8_t*>(dst);\n  static const int B = 128;\n  if (v < (1 << 7)) {\n    *(ptr++) = v;\n  } else if (v < (1 << 14)) {\n    *(ptr++) = v | B;\n    *(ptr++) = v >> 7;\n  } else if (v < (1 << 21)) {\n    *(ptr++) = v | B;",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "LEVELDB-004-7002f452477a4399",
+      "project": "leveldb",
+      "commit": "7ee830d02b623e8ffe0b95d59a74db1e58da04c5",
+      "engine": "cppcheck",
+      "engines": [
+        "cppcheck"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cppcheck/nullPointerOutOfMemory",
+      "cwe": "CWE-476",
+      "file": "db/c.cc",
+      "start_line": 164,
+      "end_line": 164,
+      "message": "If memory allocation fails, then there is a possible null pointer dereference: result",
+      "code_slice": "}\n\nstatic char* CopyString(const std::string& str) {\n  char* result =\n      reinterpret_cast<char*>(std::malloc(sizeof(char) * str.size()));\n  std::memcpy(result, str.data(), sizeof(char) * str.size());\n  return result;\n}\n\nleveldb_t* leveldb_open(const leveldb_options_t* options, const char* name,\n                        char** errptr) {",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "LEVELDB-005-bf1ab020163a947c",
+      "project": "leveldb",
+      "commit": "7ee830d02b623e8ffe0b95d59a74db1e58da04c5",
+      "engine": "semgrep",
+      "engines": [
+        "semgrep"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cwe-787-pointer-increment-write",
+      "cwe": "CWE-787",
+      "file": "util/coding.cc",
+      "start_line": 28,
+      "end_line": 28,
+      "message": "CWE-787: Pointer-increment write can run past the destination buffer if the destination limit is not enforced.\n",
+      "code_slice": "  uint8_t* ptr = reinterpret_cast<uint8_t*>(dst);\n  static const int B = 128;\n  if (v < (1 << 7)) {\n    *(ptr++) = v;\n  } else if (v < (1 << 14)) {\n    *(ptr++) = v | B;\n    *(ptr++) = v >> 7;\n  } else if (v < (1 << 21)) {\n    *(ptr++) = v | B;\n    *(ptr++) = (v >> 7) | B;\n    *(ptr++) = v >> 14;",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "LEVELDB-006-d7d198d0916f1b3c",
+      "project": "leveldb",
+      "commit": "7ee830d02b623e8ffe0b95d59a74db1e58da04c5",
+      "engine": "semgrep",
+      "engines": [
+        "semgrep"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cwe-787-memset-overflow",
+      "cwe": "CWE-787",
+      "file": "util/cache.cc",
+      "start_line": 129,
+      "end_line": 129,
+      "message": "CWE-787: memset() count is not bounded by sizeof(destination) --- out-of-bounds write.\n",
+      "code_slice": "    uint32_t new_length = 4;\n    while (new_length < elems_) {\n      new_length *= 2;\n    }\n    LRUHandle** new_list = new LRUHandle*[new_length];\n    memset(new_list, 0, sizeof(new_list[0]) * new_length);\n    uint32_t count = 0;\n    for (uint32_t i = 0; i < length_; i++) {\n      LRUHandle* h = list_[i];\n      while (h != nullptr) {\n        LRUHandle* next = h->next_hash;",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "LEVELDB-007-f7da435cd352b959",
+      "project": "leveldb",
+      "commit": "7ee830d02b623e8ffe0b95d59a74db1e58da04c5",
+      "engine": "semgrep",
+      "engines": [
+        "semgrep"
+      ],
+      "engine_agreement": false,
+      "rule_id": "D.FYP.vulsdetector-extension.vulsdetector.rules.vulsdetector-separated-allocation-multiplication",
+      "cwe": "CWE-190",
+      "file": "db/c.cc",
+      "start_line": 163,
+      "end_line": 163,
+      "message": "CWE-190: Separated multiplication used for allocation size without apparent bounds checking.\n",
+      "code_slice": "  return true;\n}\n\nstatic char* CopyString(const std::string& str) {\n  char* result =\n      reinterpret_cast<char*>(std::malloc(sizeof(char) * str.size()));\n  std::memcpy(result, str.data(), sizeof(char) * str.size());\n  return result;\n}\n\nleveldb_t* leveldb_open(const leveldb_options_t* options, const char* name,",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "LEVELDB-008-b6dbdfc1bae87fcc",
+      "project": "leveldb",
+      "commit": "7ee830d02b623e8ffe0b95d59a74db1e58da04c5",
+      "engine": "cppcheck",
+      "engines": [
+        "cppcheck"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cppcheck/nullPointerOutOfMemory",
+      "cwe": "CWE-476",
+      "file": "db/c.cc",
+      "start_line": 554,
+      "end_line": 554,
+      "message": "If memory allocation fails, then there is a possible null pointer dereference: buffer",
+      "code_slice": "  if (!env->rep->GetTestDirectory(&result).ok()) {\n    return nullptr;\n  }\n\n  char* buffer = static_cast<char*>(std::malloc(result.size() + 1));\n  std::memcpy(buffer, result.data(), result.size());\n  buffer[result.size()] = '\\0';\n  return buffer;\n}\n\nvoid leveldb_free(void* ptr) { std::free(ptr); }",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "LEVELDB-009-b25e4d1ef02d77c6",
+      "project": "leveldb",
+      "commit": "7ee830d02b623e8ffe0b95d59a74db1e58da04c5",
+      "engine": "semgrep",
+      "engines": [
+        "semgrep"
+      ],
+      "engine_agreement": false,
+      "rule_id": "D.FYP.vulsdetector-extension.vulsdetector.rules.vulsdetector-separated-allocation-multiplication",
+      "cwe": "CWE-190",
+      "file": "db/c.cc",
+      "start_line": 162,
+      "end_line": 163,
+      "message": "CWE-190: Separated multiplication used for allocation size without apparent bounds checking.\n",
+      "code_slice": "  }\n  return true;\n}\n\nstatic char* CopyString(const std::string& str) {\n  char* result =\n      reinterpret_cast<char*>(std::malloc(sizeof(char) * str.size()));\n  std::memcpy(result, str.data(), sizeof(char) * str.size());\n  return result;\n}\n",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "LEVELDB-010-284c3fb0ed0b2bd4",
+      "project": "leveldb",
+      "commit": "7ee830d02b623e8ffe0b95d59a74db1e58da04c5",
+      "engine": "semgrep",
+      "engines": [
+        "semgrep"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cwe-787-unbounded-indexed-write-increment",
+      "cwe": "CWE-787",
+      "file": "db/version_set.cc",
+      "start_line": 1235,
+      "end_line": 1236,
+      "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.\n",
+      "code_slice": "  for (int which = 0; which < 2; which++) {\n    if (!c->inputs_[which].empty()) {\n      if (c->level() + which == 0) {\n        const std::vector<FileMetaData*>& files = c->inputs_[which];\n        for (size_t i = 0; i < files.size(); i++) {\n          list[num++] = table_cache_->NewIterator(options, files[i]->number,\n                                                  files[i]->file_size);\n        }\n      } else {\n        // Create concatenating iterator for the files from this level\n        list[num++] = NewTwoLevelIterator(",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    }
+  ]
+}

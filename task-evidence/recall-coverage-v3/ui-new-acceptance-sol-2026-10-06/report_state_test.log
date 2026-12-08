@@ -1,0 +1,10 @@
+createState
+  ok   defaults to the overview with the all filter
+  ok   setQuery merges rather than replaces
+  ok   expansion survives a query change, which is what virtualisation needs
+  ok   toggle is symmetric
+  ok   subscribers fire on change
+  ok   direct mutation through get() does not affect internal state
+
+6 passed
+[rtk] /!\ No hook installed — run `rtk init -g` for automatic token savings

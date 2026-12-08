@@ -1,0 +1,3 @@
+# Exploratory probe reproduction
+
+Set VULSDETECTOR_RECALL_REPO to the preserved Sol FYP checkout and VULSDETECTOR_RECALL_EVIDENCE to a NEW output directory. Compile tests first. Copy baseline-rules.yaml from the recorded S7 evidence into that directory; the project probe requires the reviewed corpus snapshots, installed Semgrep and configured Clang. Run the three .cjs files with rtk proxy node. Never rerun against the original evidence directory: some outputs are write-once and configuration output can be overwritten. These copied harnesses differ from the executed originals only in output/root environment parameterization. They do not widen the engine scope or repair missing compiler headers.

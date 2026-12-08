@@ -1,0 +1,17 @@
+renderWorklist
+  ok   renders only the window, not all 1508 rows
+  ok   DOM size does not grow with total alert count
+  ok   spacers preserve total scroll height
+  ok   empty result set renders the no-results message and back button
+  ok   renders sticky top navigation bar with back to overview button
+  ok   collapsed facet renders as a counted details row, never hidden rows
+  ok   a mixed-band cluster shows band chips for its members
+  ok   a uniform-band cluster shows no band chips
+  ok   a non-undecided door renders in its original order, with no facet framing
+groupByCluster
+  ok   rows sharing a cluster id collapse into one group
+  ok   rows without a cluster id stay individual
+  ok   a multi-row cluster renders as an accordion, a single row does not
+
+12 passed
+[rtk] /!\ No hook installed — run `rtk init -g` for automatic token savings

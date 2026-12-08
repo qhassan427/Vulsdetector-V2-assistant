@@ -1,0 +1,17 @@
+--- Phase 3: Offline Context Lookup Tests ---
+  ok   Rejects proposal exceeding 2000 raw bytes before parsing
+  ok   Rejects unknown root fields in proposal
+  ok   Rejects unknown fields in request items
+  ok   Rejects duplicate candidateId requests in same proposal
+  ok   Rejects unsupported lookup kinds without consumers
+  ok   Rejects excessive lookup requests (>2)
+  ok   Rejects candidate ID not present in catalog
+  ok   Rejects symbol mismatch against catalog entry
+  ok   Rejects candidate attempting path traversal out of workspaceRoot
+  ok   assertCloudAllowed blocks cloud requests when privacyMode is enabled
+  ok   Declaration fact extraction uses real source declarations and citations without clang-ast
+  ok   Retrieved fact that does not change contract outcome is strictly retrieved_unverified
+  ok   ContextLookupCache enforces 11-field hashing, true LRU order on get, and byte bounds
+  ok   ContextLookupCache discards malformed entries on load
+
+Results: 14 passed, 0 failed.

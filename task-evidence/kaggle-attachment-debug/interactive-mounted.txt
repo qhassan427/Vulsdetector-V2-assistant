@@ -1,0 +1,160 @@
+- navigation "Main Kaggle page navigation":
+  - button "Navigation menu": menu
+  - link "Skip to content":
+    - /url: "#site-content"
+    - text: Skip to
+    - text: content
+  - link "Return to Kaggle home page":
+    - /url: /
+  - button "Create":
+    - generic: Create
+  - list:
+    - listitem "Home List Item":
+      - link "Home":
+        - /url: /
+        - generic: explore
+        - paragraph: Home
+    - listitem "Competitions List Item":
+      - link "Competitions":
+        - /url: /competitions
+        - generic: emoji_events
+        - paragraph: Competitions
+    - listitem "Benchmarks List Item":
+      - link "Benchmarks":
+        - /url: /benchmarks
+        - generic: leaderboard
+        - paragraph: Benchmarks
+    - listitem "Game Arena List Item":
+      - link "Game Arena":
+        - /url: /game-arena
+        - generic: smart_toy
+        - paragraph: Game Arena
+  - list:
+    - listitem "Data Hub List Item":
+      - link "Data Hub":
+        - /url: "#"
+        - generic: code
+        - paragraph: Data Hub
+      - button "Expand": expand_more
+  - list:
+    - listitem "More on Kaggle List Item":
+      - link "More on Kaggle":
+        - /url: "#"
+        - generic: format_list_bulleted
+        - paragraph: More
+      - button "Expand": expand_more
+  - button "Event running 2 View Active Events":
+    - generic "Event running": update
+    - generic: "2"
+    - paragraph: View Active Events
+- main:
+  - heading "vulsdetector-attachment-model" [level=1]:
+    - 'textbox "Title: vulsdetector-attachment-model"': vulsdetector-attachment-model
+    - paragraph:
+      - alert
+  - generic: Draft saved
+  - button "File"
+  - button "View"
+  - button "Run"
+  - button "Settings"
+  - button "Add-ons"
+  - button "Help"
+  - button "Share":
+    - generic: people
+    - generic: Share
+  - button "Save Version":
+    - generic: update
+    - generic: Save Version
+  - button "Show Versions":
+    - generic: "1"
+  - button "Run All":
+    - generic: fast_forward
+    - generic: Run All
+  - button "Running Draft Session (2m) HDD CPU RAM":
+    - generic "Running": circle
+    - generic: Draft Session
+    - generic: (2m)
+    - generic "Disk Space Usage":
+      - generic: HDD
+    - generic "CPU Usage":
+      - generic: CPU
+    - generic "RAM Usage":
+      - generic: RAM
+  - button "Stop session": power_settings_new
+  - button "Factory reset": loop
+  - button "More settings": more_vert
+  - document:
+    - iframe [name="notebook-editor-cells"]:
+      - main:
+        - region "notebook content":
+          - feed "Cells":
+            - generic "Code Cell Content with Output":
+              - generic: "[2]:"
+              - textbox:
+                - generic: "# %% [code]"
+                - generic: import json, time
+                - generic: from pathlib import Path
+                - generic: print('PYTHON_STARTED', flush=True)
+                - generic: started = time.time()
+                - generic: files = []
+                - generic: "for path in Path('/kaggle/input').rglob('*'):"
+                - generic: "if path.is_file():"
+                - generic: "files.append({'path': str(path), 'bytes': path.stat().st_size})"
+                - generic: "result = {'python_started_epoch': started, 'files': files,"
+                - generic: "'listing_seconds': time.time() - started}"
+                - generic: print(json.dumps(result), flush=True)
+                - generic: Path('/kaggle/working/attachment-result.json').write_text(json.dumps(result, indent=2))
+              - generic: "PYTHON_STARTED {\"python_started_epoch\": 1790972507.741441, \"files\": [{\"path\": \"/kaggle/input/datasets/faiqimtiaz/vulsdetector-model-cache/cache-preparation.json\", \"bytes\": 221}, {\"path\": \"/kaggle/input/datasets/faiqimtiaz/vulsdetector-model-cache/model-lock.json\", \"bytes\": 973}, {\"path\": \"/kaggle/input/datasets/faiqimtiaz/vulsdetector-model-cache/models/blobs/sha256-ac3714bfdddeca31351f2752bf1a63f266f4df87c0b68c895e44945ca704448e\", \"bytes\": 931146016}, {\"path\": \"/kaggle/input/datasets/faiqimtiaz/vulsdetector-model-cache/models/blobs/sha256-4c6a8e842ef0d8504549facfb03f1273a8d0022991519bc1888522cc1a5517d1\", \"bytes\": 11345}, {\"path\": \"/kaggle/input/datasets/faiqimtiaz/vulsdetector-model-cache/models/blobs/sha256-f5f1dd8920d417aac2718b0bda3403da274301efdd6760b4f0f4b864ff2ad57d\", \"bytes\": 16810714464}, {\"path\": \"/kaggle/input/datasets/faiqimtiaz/vulsdetector-model-cache/models/blobs/sha256-448d29437397713495b408d51b4ccbc5ba95240a7583643efb2304921950b111\", \"bytes\": 92}, {\"path\": \"/kaggle/input/datasets/faiqimtiaz/vulsdetector-model-cache/models/blobs/sha256-492b2922d38e553cabc2d319345644ed482874fbf5e5c9e4495cbf8e17b0cf5f\", \"bytes\": 215}, {\"path\": \"/kaggle/input/datasets/faiqimtiaz/vulsdetector-model-cache/models/manifests/registry.ollama.ai/library/qwen3.8/27b-q4_K_M\", \"bytes\": 903}], \"listing_seconds\": 0.046362876892089844}"
+              - generic: "[2]:"
+              - generic: "1513"
+  - separator
+  - generic: Console
+  - button "close"
+  - separator
+  - generic: Console
+  - button "Clear":
+    - generic: delete
+    - generic: Clear
+  - grid "grid":
+    - row:
+      - generic: "{\"python_started_epoch\": 1790972507.741441, \"files\": [{\"path\": \"/kaggle/input/datasets/faiqimtiaz/vulsdetector-model-cache/cache-preparation.json\", \"bytes\": 221}, {\"path\": \"/kaggle/input/datasets/faiqimtiaz/vulsdetector-model-cache/model-lock.json\", \"bytes\": 973}, {\"path\": \"/kaggle/input/datasets/faiqimtiaz/vulsdetector-model-cache/models/blobs/sha256-ac3714bfdddeca31351f2752bf1a63f266f4df87c0b68c895e44945ca704448e\", \"bytes\": 931146016}, {\"path\": \"/kaggle/input/datasets/faiqimtiaz/vulsdetector-model-cache/models/blobs/sha256-4c6a8e842ef0d8504549facfb03f1273a8d0022991519bc1888522cc1a5517d1\", \"bytes\": 11345}, {\"path\": \"/kaggle/input/datasets/faiqimtiaz/vulsdetector-model-cache/models/blobs/sha256-f5f1dd8920d417aac2718b0bda3403da274301efdd6760b4f0f4b864ff2ad57d\", \"bytes\": 16810714464}, {\"path\": \"/kaggle/input/datasets/faiqimtiaz/vulsdetector-model-cache/models/blobs/sha256-448d29437397713495b408d51b4ccbc5ba95240a7583643efb2304921950b111\", \"bytes\": 92}, {\"path\": \"/kaggle/input/datasets/faiqimtiaz/vulsdetector-model-cache/models/blobs/sha256-492b2922d38e553cabc2d319345644ed482874fbf5e5c9e4495cbf8e17b0cf5f\", \"bytes\": 215}, {\"path\": \"/kaggle/input/datasets/faiqimtiaz/vulsdetector-model-cache/models/manifests/registry.ollama.ai/library/qwen3.8/27b-q4_K_M\", \"bytes\": 903}], \"listing_seconds\": 0.046362876892089844}"
+      - generic: "1513"
+      - generic: "> import hashlib, json; root=Path('/kaggle/input/datasets/faiqimtiaz/vulsdetector-model-cache/models'); manifest=root/'manifests/registry.ollama.ai/library/qwen3.8/27b-q4_K_M'; print('READ_CHECK',json.dumps({'manifest_sha256':hashlib.sha256(manifest.read_bytes()).hexdigest(),'blob_prefix_reads':{p.name:len(p.open('rb').read(64)) for p in (root/'blobs').iterdir()}}),flush=True)"
+      - generic: "READ_CHECK {\"manifest_sha256\": \"25b843619e944cd0ae6069f94ff4e5e26a16e109ccbc0a66a0f05979ed70098e\", \"blob_prefix_reads\": {\"sha256-ac3714bfdddeca31351f2752bf1a63f266f4df87c0b68c895e44945ca704448e\": 64, \"sha256-4c6a8e842ef0d8504549facfb03f1273a8d0022991519bc1888522cc1a5517d1\": 64, \"sha256-f5f1dd8920d417aac2718b0bda3403da274301efdd6760b4f0f4b864ff2ad57d\": 64, \"sha256-448d29437397713495b408d51b4ccbc5ba95240a7583643efb2304921950b111\": 64, \"sha256-492b2922d38e553cabc2d319345644ed482874fbf5e5c9e4495cbf8e17b0cf5f\": 64}}"
+  - generic: keyboard_arrow_right
+  - textbox "Enter console command here" [active]
+  - button "Open console": terminal
+  - button "Open command palette": keyboard
+  - separator
+  - heading "Notebook" [level=2]
+  - heading "Input" [level=3]
+  - button "Collapse Input" [expanded]: keyboard_arrow_up
+  - button "Add Input":
+    - generic: add
+    - generic: Add Input
+  - button "Upload":
+    - generic: upload
+    - generic: Upload
+  - generic: DATASETS
+  - list:
+    - button "arrow_right":
+      - generic: arrow_right
+    - paragraph: vulsdetector-model-cache
+    - button "Copy file path (vulsdetector-model-cache)": content_copy
+    - button "More actions for (vulsdetector-model-cache)": more_vert
+  - heading "Output (88KiB / 19.5GiB)" [level=3]
+  - button "Collapse Output (88KiB / 19.5GiB)" [expanded]: keyboard_arrow_up
+  - list:
+    - button "arrow_right":
+      - generic: arrow_right
+    - generic: folder
+    - paragraph: /kaggle/working
+    - button "Copy directory path (/kaggle/working)": content_copy
+    - button "Refresh directory contents (/kaggle/working)": directory_sync
+  - heading "Session options" [level=3]
+  - button "Expand Session options": keyboard_arrow_down
+  - heading "Schedule a notebook to run" [level=3]
+  - button "Expand Schedule a notebook to run": keyboard_arrow_down
+  - button "Collapse Sidebar":
+    - generic "Collapse Sidebar": arrow_right
+- alert: vulsdetector-model-cache is ready to use.

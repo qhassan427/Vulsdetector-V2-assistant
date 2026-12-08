@@ -1,0 +1,1893 @@
+{
+  "name": "recovery-only",
+  "rulesSha256": "48b3decfb696eca97b7510ef556ad012d22a3653eb72cf7d9d4ab0aea2458669",
+  "durationMs": 40829,
+  "evaluation": {
+    "manifestSha256": "b9092781fe098650d5a1e70f5341f17d76c254acb15a04c626d6b3fe2eb5e09b",
+    "cases": [
+      {
+        "caseRecord": {
+          "id": "uriparser-34402-vulnerable",
+          "project": "uriparser/uriparser",
+          "revision": "a532d840260072ef6b13c39e3e391240ceacfb52",
+          "sourceSha256": "acfbf0c52d8ebbbe3fbc758074a923da6f668bcb393b61cd3f8b60e0fff80bf1",
+          "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c",
+          "label": "vulnerable",
+          "cwe": "CWE-190",
+          "originRegions": [
+            {
+              "startLine": 221,
+              "endLine": 230
+            }
+          ],
+          "functionRegions": [
+            {
+              "startLine": 202,
+              "endLine": 281
+            }
+          ]
+        },
+        "coverage": {
+          "discoveryComplete": true,
+          "includedFiles": 1,
+          "excludedFiles": 0,
+          "analyzedFiles": 1,
+          "completeFiles": 0,
+          "partialFiles": 0,
+          "failedFiles": 1,
+          "skippedFiles": 0,
+          "cancelledFiles": 0,
+          "unknownFiles": 0,
+          "scopedComplete": false
+        },
+        "observations": []
+      },
+      {
+        "caseRecord": {
+          "id": "uriparser-34402-safe",
+          "project": "uriparser/uriparser",
+          "revision": "760ade2947415dbb100053cf793c2f96fe257386",
+          "sourceSha256": "ff4e506665120667291ef700ca21a4b2e00ec3df6550f17aeec8924e2130735d",
+          "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\760ade2947415dbb100053cf793c2f96fe257386\\src\\UriQuery.c",
+          "label": "safe",
+          "cwe": "CWE-190",
+          "originRegions": [
+            {
+              "startLine": 222,
+              "endLine": 231
+            }
+          ],
+          "functionRegions": [
+            {
+              "startLine": 203,
+              "endLine": 282
+            }
+          ]
+        },
+        "coverage": {
+          "discoveryComplete": true,
+          "includedFiles": 1,
+          "excludedFiles": 0,
+          "analyzedFiles": 1,
+          "completeFiles": 0,
+          "partialFiles": 0,
+          "failedFiles": 1,
+          "skippedFiles": 0,
+          "cancelledFiles": 0,
+          "unknownFiles": 0,
+          "scopedComplete": false
+        },
+        "observations": []
+      },
+      {
+        "caseRecord": {
+          "id": "uriparser-34403-vulnerable",
+          "project": "uriparser/uriparser",
+          "revision": "a532d840260072ef6b13c39e3e391240ceacfb52",
+          "sourceSha256": "acfbf0c52d8ebbbe3fbc758074a923da6f668bcb393b61cd3f8b60e0fff80bf1",
+          "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c",
+          "label": "vulnerable",
+          "cwe": "CWE-190",
+          "originRegions": [
+            {
+              "startLine": 180,
+              "endLine": 183
+            }
+          ],
+          "functionRegions": [
+            {
+              "startLine": 160,
+              "endLine": 198
+            }
+          ]
+        },
+        "coverage": {
+          "discoveryComplete": true,
+          "includedFiles": 1,
+          "excludedFiles": 0,
+          "analyzedFiles": 1,
+          "completeFiles": 0,
+          "partialFiles": 0,
+          "failedFiles": 1,
+          "skippedFiles": 0,
+          "cancelledFiles": 0,
+          "unknownFiles": 0,
+          "scopedComplete": false
+        },
+        "observations": []
+      },
+      {
+        "caseRecord": {
+          "id": "uriparser-34403-safe",
+          "project": "uriparser/uriparser",
+          "revision": "bb6b9b3f25fbafeb12dac68574d9f677b09880e3",
+          "sourceSha256": "b1a02bb911b196ba8e87fcbd3bb2648499b99a9f133f232835fcbb664185b05b",
+          "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\bb6b9b3f25fbafeb12dac68574d9f677b09880e3\\src\\UriQuery.c",
+          "label": "safe",
+          "cwe": "CWE-190",
+          "originRegions": [
+            {
+              "startLine": 180,
+              "endLine": 186
+            }
+          ],
+          "functionRegions": [
+            {
+              "startLine": 160,
+              "endLine": 201
+            }
+          ]
+        },
+        "coverage": {
+          "discoveryComplete": true,
+          "includedFiles": 1,
+          "excludedFiles": 0,
+          "analyzedFiles": 1,
+          "completeFiles": 0,
+          "partialFiles": 0,
+          "failedFiles": 1,
+          "skippedFiles": 0,
+          "cancelledFiles": 0,
+          "unknownFiles": 0,
+          "scopedComplete": false
+        },
+        "observations": []
+      },
+      {
+        "caseRecord": {
+          "id": "minizip-path-resolve-vulnerable",
+          "project": "zlib-ng/minizip-ng",
+          "revision": "97d8e65dc839362cb55c65b3ae71caf15e55c4bb",
+          "sourceSha256": "90ccbc67dcf8b8c37c22524758193494b9fc6067283ff3c81837a7197324daec",
+          "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\97d8e65dc839362cb55c65b3ae71caf15e55c4bb\\mz_os.c",
+          "label": "vulnerable",
+          "cwe": "CWE-125",
+          "originRegions": [
+            {
+              "startLine": 176,
+              "endLine": 188
+            }
+          ],
+          "functionRegions": [
+            {
+              "startLine": 129,
+              "endLine": 211
+            }
+          ]
+        },
+        "coverage": {
+          "discoveryComplete": true,
+          "includedFiles": 1,
+          "excludedFiles": 0,
+          "analyzedFiles": 1,
+          "completeFiles": 1,
+          "partialFiles": 0,
+          "failedFiles": 0,
+          "skippedFiles": 0,
+          "cancelledFiles": 0,
+          "unknownFiles": 0,
+          "scopedComplete": true
+        },
+        "observations": []
+      },
+      {
+        "caseRecord": {
+          "id": "minizip-path-resolve-safe",
+          "project": "zlib-ng/minizip-ng",
+          "revision": "3920698d13681c35f2daf929c1c7f70f12d2ab13",
+          "sourceSha256": "f54f7527890dcf9c6baab7edad343fc98c8cab8b2ccf307ec58e639489fc157c",
+          "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\3920698d13681c35f2daf929c1c7f70f12d2ab13\\mz_os.c",
+          "label": "safe",
+          "cwe": "CWE-125",
+          "originRegions": [
+            {
+              "startLine": 176,
+              "endLine": 188
+            }
+          ],
+          "functionRegions": [
+            {
+              "startLine": 129,
+              "endLine": 211
+            }
+          ]
+        },
+        "coverage": {
+          "discoveryComplete": true,
+          "includedFiles": 1,
+          "excludedFiles": 0,
+          "analyzedFiles": 1,
+          "completeFiles": 1,
+          "partialFiles": 0,
+          "failedFiles": 0,
+          "skippedFiles": 0,
+          "cancelledFiles": 0,
+          "unknownFiles": 0,
+          "scopedComplete": true
+        },
+        "observations": []
+      },
+      {
+        "caseRecord": {
+          "id": "minizip-empty-path-vulnerable",
+          "project": "zlib-ng/minizip-ng",
+          "revision": "42b6b8997c3e5bf27ff299d263ffa18f6f765522",
+          "sourceSha256": "f54f7527890dcf9c6baab7edad343fc98c8cab8b2ccf307ec58e639489fc157c",
+          "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\42b6b8997c3e5bf27ff299d263ffa18f6f765522\\mz_os.c",
+          "label": "vulnerable",
+          "cwe": "CWE-125",
+          "originRegions": [
+            {
+              "startLine": 70,
+              "endLine": 71
+            }
+          ],
+          "functionRegions": [
+            {
+              "startLine": 69,
+              "endLine": 74
+            }
+          ]
+        },
+        "coverage": {
+          "discoveryComplete": true,
+          "includedFiles": 1,
+          "excludedFiles": 0,
+          "analyzedFiles": 1,
+          "completeFiles": 1,
+          "partialFiles": 0,
+          "failedFiles": 0,
+          "skippedFiles": 0,
+          "cancelledFiles": 0,
+          "unknownFiles": 0,
+          "scopedComplete": true
+        },
+        "observations": []
+      },
+      {
+        "caseRecord": {
+          "id": "minizip-empty-path-safe",
+          "project": "zlib-ng/minizip-ng",
+          "revision": "341760887456e78ed9b86b5b3008c3ddfbd96f97",
+          "sourceSha256": "3e067810f3af75774eef307ebb591d449885f56c84a86a9358c7ab851952a7cc",
+          "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\341760887456e78ed9b86b5b3008c3ddfbd96f97\\mz_os.c",
+          "label": "safe",
+          "cwe": "CWE-125",
+          "originRegions": [
+            {
+              "startLine": 70,
+              "endLine": 71
+            }
+          ],
+          "functionRegions": [
+            {
+              "startLine": 69,
+              "endLine": 74
+            }
+          ]
+        },
+        "coverage": {
+          "discoveryComplete": true,
+          "includedFiles": 1,
+          "excludedFiles": 0,
+          "analyzedFiles": 1,
+          "completeFiles": 1,
+          "partialFiles": 0,
+          "failedFiles": 0,
+          "skippedFiles": 0,
+          "cancelledFiles": 0,
+          "unknownFiles": 0,
+          "scopedComplete": true
+        },
+        "observations": []
+      },
+      {
+        "caseRecord": {
+          "id": "pugixml-large-allocation-vulnerable",
+          "project": "zeux/pugixml",
+          "revision": "05fc589176abfb84b0e25a2e3ef907395d11cec1",
+          "sourceSha256": "e75e2adbd6bbca48a9e38aa0fb3964fb5e872532addd01e2bd088f52d45b1235",
+          "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\pugixml\\05fc589176abfb84b0e25a2e3ef907395d11cec1\\src\\pugixml.cpp",
+          "label": "vulnerable",
+          "cwe": "CWE-190",
+          "originRegions": [
+            {
+              "startLine": 2192,
+              "endLine": 2192
+            },
+            {
+              "startLine": 2197,
+              "endLine": 2200
+            },
+            {
+              "startLine": 4938,
+              "endLine": 4938
+            },
+            {
+              "startLine": 4942,
+              "endLine": 4942
+            },
+            {
+              "startLine": 5027,
+              "endLine": 5027
+            },
+            {
+              "startLine": 5035,
+              "endLine": 5035
+            },
+            {
+              "startLine": 5066,
+              "endLine": 5066
+            },
+            {
+              "startLine": 5069,
+              "endLine": 5069
+            }
+          ],
+          "functionRegions": [
+            {
+              "startLine": 2183,
+              "endLine": 2206
+            },
+            {
+              "startLine": 4926,
+              "endLine": 4953
+            },
+            {
+              "startLine": 4994,
+              "endLine": 5046
+            },
+            {
+              "startLine": 5048,
+              "endLine": 5082
+            }
+          ]
+        },
+        "coverage": {
+          "discoveryComplete": true,
+          "includedFiles": 1,
+          "excludedFiles": 0,
+          "analyzedFiles": 0,
+          "completeFiles": 0,
+          "partialFiles": 0,
+          "failedFiles": 1,
+          "skippedFiles": 0,
+          "cancelledFiles": 0,
+          "unknownFiles": 0,
+          "scopedComplete": false
+        },
+        "observations": []
+      },
+      {
+        "caseRecord": {
+          "id": "pugixml-large-allocation-safe",
+          "project": "zeux/pugixml",
+          "revision": "8b863f56ade659933bc4bfd3a65e3a3a368c92ea",
+          "sourceSha256": "ce9e127b5af6bdf7ff4ae2ec15b7e0e1bb225bf2a55e6fb345abe47a400e40e2",
+          "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\pugixml\\8b863f56ade659933bc4bfd3a65e3a3a368c92ea\\src\\pugixml.cpp",
+          "label": "safe",
+          "cwe": "CWE-190",
+          "originRegions": [
+            {
+              "startLine": 2190,
+              "endLine": 2193
+            },
+            {
+              "startLine": 2198,
+              "endLine": 2201
+            },
+            {
+              "startLine": 4937,
+              "endLine": 4940
+            },
+            {
+              "startLine": 4944,
+              "endLine": 4944
+            },
+            {
+              "startLine": 5027,
+              "endLine": 5030
+            },
+            {
+              "startLine": 5038,
+              "endLine": 5038
+            },
+            {
+              "startLine": 5067,
+              "endLine": 5070
+            },
+            {
+              "startLine": 5073,
+              "endLine": 5073
+            }
+          ],
+          "functionRegions": [
+            {
+              "startLine": 2183,
+              "endLine": 2207
+            },
+            {
+              "startLine": 4927,
+              "endLine": 4955
+            },
+            {
+              "startLine": 4996,
+              "endLine": 5049
+            },
+            {
+              "startLine": 5051,
+              "endLine": 5086
+            }
+          ]
+        },
+        "coverage": {
+          "discoveryComplete": true,
+          "includedFiles": 1,
+          "excludedFiles": 0,
+          "analyzedFiles": 0,
+          "completeFiles": 0,
+          "partialFiles": 0,
+          "failedFiles": 1,
+          "skippedFiles": 0,
+          "cancelledFiles": 0,
+          "unknownFiles": 0,
+          "scopedComplete": false
+        },
+        "observations": []
+      }
+    ]
+  },
+  "campaign": {
+    "schemaVersion": 1,
+    "scanId": "recovery-only",
+    "discovery": {
+      "roots": [
+        "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52",
+        "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\760ade2947415dbb100053cf793c2f96fe257386",
+        "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\bb6b9b3f25fbafeb12dac68574d9f677b09880e3",
+        "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\97d8e65dc839362cb55c65b3ae71caf15e55c4bb",
+        "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\3920698d13681c35f2daf929c1c7f70f12d2ab13",
+        "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\42b6b8997c3e5bf27ff299d263ffa18f6f765522",
+        "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\341760887456e78ed9b86b5b3008c3ddfbd96f97",
+        "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\pugixml\\05fc589176abfb84b0e25a2e3ef907395d11cec1",
+        "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\pugixml\\8b863f56ade659933bc4bfd3a65e3a3a368c92ea"
+      ],
+      "includedFiles": [
+        "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c",
+        "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\760ade2947415dbb100053cf793c2f96fe257386\\src\\UriQuery.c",
+        "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\bb6b9b3f25fbafeb12dac68574d9f677b09880e3\\src\\UriQuery.c",
+        "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\97d8e65dc839362cb55c65b3ae71caf15e55c4bb\\mz_os.c",
+        "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\3920698d13681c35f2daf929c1c7f70f12d2ab13\\mz_os.c",
+        "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\42b6b8997c3e5bf27ff299d263ffa18f6f765522\\mz_os.c",
+        "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\341760887456e78ed9b86b5b3008c3ddfbd96f97\\mz_os.c",
+        "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\pugixml\\05fc589176abfb84b0e25a2e3ef907395d11cec1\\src\\pugixml.cpp",
+        "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\pugixml\\8b863f56ade659933bc4bfd3a65e3a3a368c92ea\\src\\pugixml.cpp"
+      ],
+      "includePatterns": [
+        "reviewed original translation units"
+      ],
+      "excludePatterns": [],
+      "excludedFiles": [],
+      "discoveryComplete": true,
+      "issues": []
+    },
+    "availableEngines": [
+      "semgrep",
+      "cppcheck",
+      "codeql"
+    ],
+    "enabledEngines": [
+      "semgrep"
+    ],
+    "requestedConfigurationIds": [
+      "development-probe"
+    ],
+    "outcomes": [
+      {
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c",
+        "engine": "semgrep",
+        "configurationId": "development-probe",
+        "state": "partial",
+        "sourceMode": "raw",
+        "receipt": {
+          "id": "5b5267b4-bd15-4d01-aa03-b5fd53d15175",
+          "sourceUri": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c",
+          "sourceSha256": "acfbf0c52d8ebbbe3fbc758074a923da6f668bcb393b61cd3f8b60e0fff80bf1",
+          "configurationId": "development-probe",
+          "rulesSha256": "48b3decfb696eca97b7510ef556ad012d22a3653eb72cf7d9d4ab0aea2458669",
+          "toolIdentity": "semgrep@1.168.0",
+          "dependencyState": "unknown",
+          "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "profileSha256": "665af850d634800123167c597016c2ba6aa23fc3789879bb7acac62d39e10a94",
+          "analysisVersion": "snapshot-v1"
+        },
+        "issues": [
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-URZU0m\\UriQuery.c:77:\n `(QueryList)` was unexpected",
+            "startLine": 77,
+            "endLine": 77,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-URZU0m\\UriQuery.c:77:\n `(QueryList)` was unexpected",
+            "startLine": 82,
+            "endLine": 82,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-URZU0m\\UriQuery.c:77:\n `(QueryList)` was unexpected",
+            "startLine": 83,
+            "endLine": 83,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-URZU0m\\UriQuery.c:77:\n `(QueryList)` was unexpected",
+            "startLine": 84,
+            "endLine": 84,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-URZU0m\\UriQuery.c:77:\n `(QueryList)` was unexpected",
+            "startLine": 89,
+            "endLine": 89,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-URZU0m\\UriQuery.c:77:\n `(QueryList)` was unexpected",
+            "startLine": 100,
+            "endLine": 100,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-URZU0m\\UriQuery.c:77:\n `(QueryList)` was unexpected",
+            "startLine": 113,
+            "endLine": 113,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-URZU0m\\UriQuery.c:77:\n `(QueryList)` was unexpected",
+            "startLine": 124,
+            "endLine": 124,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-URZU0m\\UriQuery.c:77:\n `(QueryList)` was unexpected",
+            "startLine": 141,
+            "endLine": 141,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-URZU0m\\UriQuery.c:77:\n `(QueryList)` was unexpected",
+            "startLine": 152,
+            "endLine": 152,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-URZU0m\\UriQuery.c:77:\n `(QueryList)` was unexpected",
+            "startLine": 161,
+            "endLine": 161,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-URZU0m\\UriQuery.c:77:\n `(QueryList)` was unexpected",
+            "startLine": 203,
+            "endLine": 203,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-URZU0m\\UriQuery.c:77:\n `(QueryList)` was unexpected",
+            "startLine": 286,
+            "endLine": 286,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-URZU0m\\UriQuery.c:77:\n `(QueryList)` was unexpected",
+            "startLine": 287,
+            "endLine": 287,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-URZU0m\\UriQuery.c:77:\n `(QueryList)` was unexpected",
+            "startLine": 288,
+            "endLine": 288,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-URZU0m\\UriQuery.c:77:\n `(QueryList)` was unexpected",
+            "startLine": 381,
+            "endLine": 381,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-URZU0m\\UriQuery.c:77:\n `(QueryList)` was unexpected",
+            "startLine": 382,
+            "endLine": 382,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-URZU0m\\UriQuery.c:77:\n `(QueryList)` was unexpected",
+            "startLine": 392,
+            "endLine": 392,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-URZU0m\\UriQuery.c:77:\n `(QueryList)` was unexpected",
+            "startLine": 393,
+            "endLine": 393,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-URZU0m\\UriQuery.c:77:\n `(QueryList)` was unexpected",
+            "startLine": 394,
+            "endLine": 394,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-URZU0m\\UriQuery.c:77:\n `(QueryList)` was unexpected",
+            "startLine": 401,
+            "endLine": 401,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-URZU0m\\UriQuery.c:77:\n `(QueryList)` was unexpected",
+            "startLine": 402,
+            "endLine": 402,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-URZU0m\\UriQuery.c:77:\n `(QueryList)` was unexpected",
+            "startLine": 403,
+            "endLine": 403,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+          }
+        ],
+        "findings": [],
+        "mapping": "exact"
+      },
+      {
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c",
+        "engine": "semgrep",
+        "configurationId": "development-probe",
+        "state": "failed",
+        "sourceMode": "preprocessed",
+        "receipt": {
+          "id": "9491976a-665e-4eda-9d18-47aebfea93d6",
+          "sourceUri": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c",
+          "sourceSha256": "acfbf0c52d8ebbbe3fbc758074a923da6f668bcb393b61cd3f8b60e0fff80bf1",
+          "configurationId": "development-probe",
+          "rulesSha256": "48b3decfb696eca97b7510ef556ad012d22a3653eb72cf7d9d4ab0aea2458669",
+          "toolIdentity": "semgrep@1.168.0",
+          "dependencyState": "complete",
+          "dependencySha256": "d631651fb6a23cda31007e11cc8d2cd518a3208c71afc7572d42f1f3c8457005",
+          "profileSha256": "665af850d634800123167c597016c2ba6aa23fc3789879bb7acac62d39e10a94",
+          "analysisVersion": "snapshot-v1"
+        },
+        "issues": [
+          {
+            "code": "dependency-closure-unknown",
+            "message": "Response and declared header hashes are recorded; transitive compiler include dependencies are not yet captured.",
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-total-parse",
+            "message": "Other syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-recovery-TNePMo\\66d795eb-8039-4037-bbe5-3456ae3db058.c:1:\n Failure: found invalid inline assembler statement as expression",
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+          }
+        ],
+        "findings": [],
+        "mapping": "exact",
+        "dependencyHashes": [
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\_mingw_mac.h",
+            "sha256": "a23e0228c8b760492cd7e150221f75d1888fcb59eefaabf71b7296d903533eb1"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\_mingw_off_t.h",
+            "sha256": "0ae087e3067d7b9ab832cc6026dd75351696b56603bc59545eda419c814c45d2"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\_mingw_secapi.h",
+            "sha256": "f7c73504b479a86e9323056d7785d7ebfdd224f2136a18c5388b100daa6484e9"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\_mingw_stat64.h",
+            "sha256": "f32f17d904a5181c750d603b250a9f2b5e847403d60e4144016ba3e3e6e85d93"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\_mingw.h",
+            "sha256": "a71ac0513566eddc1f0334a9fd4a7cc6d24c5b66fa1d78f97b38445333646046"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\corecrt_memory.h",
+            "sha256": "175eb2cb8f8cc1ddd502c71a9903810e4bbd1583d6510c1bb3a771891404f3e0"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\corecrt_stdio_config.h",
+            "sha256": "0ce0d387e81923aac77bcc98beb3064a5c2cde6b98f1d4bd36ec54ada74e64c6"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\corecrt_wconio.h",
+            "sha256": "c3c23d49625df4b9e1ccba44dfc3db8789e56c11df374eb91e67c0b2974ca924"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\corecrt_wctype.h",
+            "sha256": "02c548756fd6922e13d2e565181b281f8a9387cdbe41e6d0bb6adfaf23e81235"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\corecrt_wstdlib.h",
+            "sha256": "6613e19c3a345e0c064e4bddde699343211194f5d43846be97e0537f30a72c95"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\corecrt.h",
+            "sha256": "efc8fae1f0f9eb81e6cdfb4bd7e982a5ddd5cdec9642f21447e843225e8727a0"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\crtdefs.h",
+            "sha256": "c42926e8ce132a3152121c0cf1a379e0053c18ae8d6b13f9471134c63abd76ed"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\ctype.h",
+            "sha256": "07b913d6cf8b84d7e0a27ff495edaf696c989c67da6f08f19b430a9ac1864b36"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\limits.h",
+            "sha256": "709fc2afa7b6b3cd25c095b8e32d98e17772ad6f2f04eba1a486363079f1fa75"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\malloc.h",
+            "sha256": "3fa71bccd3d87abf25e47feb9c05df95cd42a578f26485e88582aab61406853a"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\sec_api\\stdio_s.h",
+            "sha256": "999018c38e4d68330c25f046ab688cc587d17ef5f375ec21d09f449f5482d878"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\sec_api\\stdlib_s.h",
+            "sha256": "909bf8f128c04681d489a0e7d4228e9b29360041be920ebbe90a15336c7d0e1c"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\sec_api\\string_s.h",
+            "sha256": "b2e3027a2b26c5e766738cd9b447601833116baeea16cfad5b5f952c852f9bd8"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\sec_api\\wchar_s.h",
+            "sha256": "c6ba8d3e1d7cd09e46a34f02f75f548b39e74da24c3fee1f1d46b41e34c84eac"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\sec_api\\wconio_s.h",
+            "sha256": "6555b1a7f37e10aebfdc21b592619a8ce442452c9ea029beaf47dc6366012b77"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\stdio.h",
+            "sha256": "0fe29d230290e2f0efbc5f3fa6e7644effdda000e3671fd93975ccb17f6c9055"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\stdlib.h",
+            "sha256": "735f32c04c624b98932ca968e9a0d4704896699fe78f5b389da84aadac2cff28"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\string.h",
+            "sha256": "6e17135a9e3df74537a1fcd5419478a46cfbd16a8bc7715d9854ab2c726437ae"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\swprintf.inl",
+            "sha256": "6eb1fbb448b4f417ee2f87f562f513cb065a701ffe46890351f51ac421ef382d"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\vadefs.h",
+            "sha256": "abbcc279d0a64730caa533f2df975f4fa10ce9768783b6d98c420e48d8820458"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\wchar.h",
+            "sha256": "9e6e876824481acef0f1b9211108cb4dc8b37b5fdca6208a66f53548ceee4f2e"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\lib\\clang\\22\\include\\__stddef_header_macro.h",
+            "sha256": "4cf46e8fbb809df048eecbbd63686fa741da27afa8db4245bd1f61c1fb1611dc"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\lib\\clang\\22\\include\\__stddef_max_align_t.h",
+            "sha256": "3c1e4de47f4f06b35e2c5890d670052e84f716760505ff51b022fc8b21a9400f"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\lib\\clang\\22\\include\\__stddef_null.h",
+            "sha256": "b1d71b08563ab3d2c22a1e4f8ddf4d9a1111c89e9404b859a45c307e8ebc6c69"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\lib\\clang\\22\\include\\__stddef_offsetof.h",
+            "sha256": "e5f0f4ff8ff5fc6a1cc8b535f5065f1728eadd2bf1e1401f021f803ec7b4222f"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\lib\\clang\\22\\include\\__stddef_ptrdiff_t.h",
+            "sha256": "b4178a57f3711b7013cba747a72a2f178c29fa9364e77d75b2159754072ced43"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\lib\\clang\\22\\include\\__stddef_size_t.h",
+            "sha256": "d86ddc0238da09b385846ebef814ffc50a44e40cf85d4e3793f485952b7e73ad"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\lib\\clang\\22\\include\\__stddef_wchar_t.h",
+            "sha256": "1900d4998aef3698b06399ed686db0c21e26509b08638a25734fb97ae89b1001"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\lib\\clang\\22\\include\\limits.h",
+            "sha256": "6b59cc1b6f86c901bf41ce942b8434530e852eb16e79e6e9287f89441f71efca"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\lib\\clang\\22\\include\\mm_malloc.h",
+            "sha256": "5cd8a3d288d469c9e5a2fc8a8ee624f50889dbcd06dea1262ef7aaf510a204af"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\lib\\clang\\22\\include\\stddef.h",
+            "sha256": "b3e62a046ddf28d09eedebe6eb9461cb7060e47cad2c69964b222c4eea10347e"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\lib\\clang\\22\\include\\vadefs.h",
+            "sha256": "e338a8bbdbc40a9662d76a0a395313cf17a9541a0fadf3cf8bfa6ee6fa3db4ec"
+          },
+          {
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\include\\uriparser\\Uri.h",
+            "sha256": "eca65dbde365af80c2e46540a2ed6749a77ec781d630ccb972bb15621148cf55"
+          },
+          {
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\include\\uriparser\\UriBase.h",
+            "sha256": "fe084937f891942dbd51f5b640d0404f9cb1f18c02dbfb3305e2abfbdfc51aef"
+          },
+          {
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\include\\uriparser\\UriDefsAnsi.h",
+            "sha256": "c4b0fcf5edcb068c0e0a32c52a3d4e8c4f4aecf53aa59c19b2d8317caf8a811c"
+          },
+          {
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\include\\uriparser\\UriDefsConfig.h",
+            "sha256": "4971bdec1d1ce4c15b26ee31b70aea5db844a62c00b3fb5c4db957f63958d78d"
+          },
+          {
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\include\\uriparser\\UriDefsUnicode.h",
+            "sha256": "4c46e9fbf1996080de79c3ce17c4f91a27e16fc6c334fefee802eea399ad7cec"
+          },
+          {
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriCommon.h",
+            "sha256": "8068249da76e76e07c9fa8e064bb742ae6ccea0165fcf839f20874b8fcb6abe3"
+          },
+          {
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriMemory.h",
+            "sha256": "0c62f142696e6f87c928be0776879e1eb7821611b97ecae9fc72cae41614da99"
+          }
+        ]
+      },
+      {
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\760ade2947415dbb100053cf793c2f96fe257386\\src\\UriQuery.c",
+        "engine": "semgrep",
+        "configurationId": "development-probe",
+        "state": "partial",
+        "sourceMode": "raw",
+        "receipt": {
+          "id": "040954a2-9bae-4c49-80f5-a4c251e110d4",
+          "sourceUri": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\760ade2947415dbb100053cf793c2f96fe257386\\src\\UriQuery.c",
+          "sourceSha256": "ff4e506665120667291ef700ca21a4b2e00ec3df6550f17aeec8924e2130735d",
+          "configurationId": "development-probe",
+          "rulesSha256": "48b3decfb696eca97b7510ef556ad012d22a3653eb72cf7d9d4ab0aea2458669",
+          "toolIdentity": "semgrep@1.168.0",
+          "dependencyState": "unknown",
+          "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "profileSha256": "b2265387f88bfb3fbdf5b9be3351a1c755486b20c55753da10c7515951abc044",
+          "analysisVersion": "snapshot-v1"
+        },
+        "issues": [
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-I2rl8b\\UriQuery.c:78:\n `(QueryList)` was unexpected",
+            "startLine": 78,
+            "endLine": 78,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\760ade2947415dbb100053cf793c2f96fe257386\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-I2rl8b\\UriQuery.c:78:\n `(QueryList)` was unexpected",
+            "startLine": 83,
+            "endLine": 83,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\760ade2947415dbb100053cf793c2f96fe257386\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-I2rl8b\\UriQuery.c:78:\n `(QueryList)` was unexpected",
+            "startLine": 84,
+            "endLine": 84,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\760ade2947415dbb100053cf793c2f96fe257386\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-I2rl8b\\UriQuery.c:78:\n `(QueryList)` was unexpected",
+            "startLine": 85,
+            "endLine": 85,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\760ade2947415dbb100053cf793c2f96fe257386\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-I2rl8b\\UriQuery.c:78:\n `(QueryList)` was unexpected",
+            "startLine": 90,
+            "endLine": 90,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\760ade2947415dbb100053cf793c2f96fe257386\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-I2rl8b\\UriQuery.c:78:\n `(QueryList)` was unexpected",
+            "startLine": 101,
+            "endLine": 101,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\760ade2947415dbb100053cf793c2f96fe257386\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-I2rl8b\\UriQuery.c:78:\n `(QueryList)` was unexpected",
+            "startLine": 114,
+            "endLine": 114,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\760ade2947415dbb100053cf793c2f96fe257386\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-I2rl8b\\UriQuery.c:78:\n `(QueryList)` was unexpected",
+            "startLine": 125,
+            "endLine": 125,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\760ade2947415dbb100053cf793c2f96fe257386\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-I2rl8b\\UriQuery.c:78:\n `(QueryList)` was unexpected",
+            "startLine": 142,
+            "endLine": 142,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\760ade2947415dbb100053cf793c2f96fe257386\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-I2rl8b\\UriQuery.c:78:\n `(QueryList)` was unexpected",
+            "startLine": 153,
+            "endLine": 153,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\760ade2947415dbb100053cf793c2f96fe257386\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-I2rl8b\\UriQuery.c:78:\n `(QueryList)` was unexpected",
+            "startLine": 162,
+            "endLine": 162,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\760ade2947415dbb100053cf793c2f96fe257386\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-I2rl8b\\UriQuery.c:78:\n `(QueryList)` was unexpected",
+            "startLine": 204,
+            "endLine": 204,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\760ade2947415dbb100053cf793c2f96fe257386\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-I2rl8b\\UriQuery.c:78:\n `(QueryList)` was unexpected",
+            "startLine": 287,
+            "endLine": 287,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\760ade2947415dbb100053cf793c2f96fe257386\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-I2rl8b\\UriQuery.c:78:\n `(QueryList)` was unexpected",
+            "startLine": 288,
+            "endLine": 288,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\760ade2947415dbb100053cf793c2f96fe257386\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-I2rl8b\\UriQuery.c:78:\n `(QueryList)` was unexpected",
+            "startLine": 289,
+            "endLine": 289,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\760ade2947415dbb100053cf793c2f96fe257386\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-I2rl8b\\UriQuery.c:78:\n `(QueryList)` was unexpected",
+            "startLine": 382,
+            "endLine": 382,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\760ade2947415dbb100053cf793c2f96fe257386\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-I2rl8b\\UriQuery.c:78:\n `(QueryList)` was unexpected",
+            "startLine": 383,
+            "endLine": 383,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\760ade2947415dbb100053cf793c2f96fe257386\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-I2rl8b\\UriQuery.c:78:\n `(QueryList)` was unexpected",
+            "startLine": 393,
+            "endLine": 393,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\760ade2947415dbb100053cf793c2f96fe257386\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-I2rl8b\\UriQuery.c:78:\n `(QueryList)` was unexpected",
+            "startLine": 394,
+            "endLine": 394,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\760ade2947415dbb100053cf793c2f96fe257386\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-I2rl8b\\UriQuery.c:78:\n `(QueryList)` was unexpected",
+            "startLine": 395,
+            "endLine": 395,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\760ade2947415dbb100053cf793c2f96fe257386\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-I2rl8b\\UriQuery.c:78:\n `(QueryList)` was unexpected",
+            "startLine": 402,
+            "endLine": 402,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\760ade2947415dbb100053cf793c2f96fe257386\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-I2rl8b\\UriQuery.c:78:\n `(QueryList)` was unexpected",
+            "startLine": 403,
+            "endLine": 403,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\760ade2947415dbb100053cf793c2f96fe257386\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-I2rl8b\\UriQuery.c:78:\n `(QueryList)` was unexpected",
+            "startLine": 404,
+            "endLine": 404,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\760ade2947415dbb100053cf793c2f96fe257386\\src\\UriQuery.c"
+          }
+        ],
+        "findings": [],
+        "mapping": "exact"
+      },
+      {
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\760ade2947415dbb100053cf793c2f96fe257386\\src\\UriQuery.c",
+        "engine": "semgrep",
+        "configurationId": "development-probe",
+        "state": "failed",
+        "sourceMode": "preprocessed",
+        "receipt": {
+          "id": "4a9d352d-fdd5-4281-a677-16db3a4931d0",
+          "sourceUri": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\760ade2947415dbb100053cf793c2f96fe257386\\src\\UriQuery.c",
+          "sourceSha256": "ff4e506665120667291ef700ca21a4b2e00ec3df6550f17aeec8924e2130735d",
+          "configurationId": "development-probe",
+          "rulesSha256": "48b3decfb696eca97b7510ef556ad012d22a3653eb72cf7d9d4ab0aea2458669",
+          "toolIdentity": "semgrep@1.168.0",
+          "dependencyState": "complete",
+          "dependencySha256": "c3233b6120a74f93d685409e0265691671d22f1482119ca107c916c98b2e0eb3",
+          "profileSha256": "b2265387f88bfb3fbdf5b9be3351a1c755486b20c55753da10c7515951abc044",
+          "analysisVersion": "snapshot-v1"
+        },
+        "issues": [
+          {
+            "code": "dependency-closure-unknown",
+            "message": "Response and declared header hashes are recorded; transitive compiler include dependencies are not yet captured.",
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\760ade2947415dbb100053cf793c2f96fe257386\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-total-parse",
+            "message": "Other syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-recovery-38bHDl\\cbf8dc24-b63f-4692-b172-f5ad1602dace.c:1:\n Failure: found invalid inline assembler statement as expression",
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\760ade2947415dbb100053cf793c2f96fe257386\\src\\UriQuery.c"
+          }
+        ],
+        "findings": [],
+        "mapping": "exact",
+        "dependencyHashes": [
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\_mingw_mac.h",
+            "sha256": "a23e0228c8b760492cd7e150221f75d1888fcb59eefaabf71b7296d903533eb1"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\_mingw_off_t.h",
+            "sha256": "0ae087e3067d7b9ab832cc6026dd75351696b56603bc59545eda419c814c45d2"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\_mingw_secapi.h",
+            "sha256": "f7c73504b479a86e9323056d7785d7ebfdd224f2136a18c5388b100daa6484e9"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\_mingw_stat64.h",
+            "sha256": "f32f17d904a5181c750d603b250a9f2b5e847403d60e4144016ba3e3e6e85d93"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\_mingw.h",
+            "sha256": "a71ac0513566eddc1f0334a9fd4a7cc6d24c5b66fa1d78f97b38445333646046"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\corecrt_memory.h",
+            "sha256": "175eb2cb8f8cc1ddd502c71a9903810e4bbd1583d6510c1bb3a771891404f3e0"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\corecrt_stdio_config.h",
+            "sha256": "0ce0d387e81923aac77bcc98beb3064a5c2cde6b98f1d4bd36ec54ada74e64c6"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\corecrt_wconio.h",
+            "sha256": "c3c23d49625df4b9e1ccba44dfc3db8789e56c11df374eb91e67c0b2974ca924"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\corecrt_wctype.h",
+            "sha256": "02c548756fd6922e13d2e565181b281f8a9387cdbe41e6d0bb6adfaf23e81235"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\corecrt_wstdlib.h",
+            "sha256": "6613e19c3a345e0c064e4bddde699343211194f5d43846be97e0537f30a72c95"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\corecrt.h",
+            "sha256": "efc8fae1f0f9eb81e6cdfb4bd7e982a5ddd5cdec9642f21447e843225e8727a0"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\crtdefs.h",
+            "sha256": "c42926e8ce132a3152121c0cf1a379e0053c18ae8d6b13f9471134c63abd76ed"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\ctype.h",
+            "sha256": "07b913d6cf8b84d7e0a27ff495edaf696c989c67da6f08f19b430a9ac1864b36"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\limits.h",
+            "sha256": "709fc2afa7b6b3cd25c095b8e32d98e17772ad6f2f04eba1a486363079f1fa75"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\malloc.h",
+            "sha256": "3fa71bccd3d87abf25e47feb9c05df95cd42a578f26485e88582aab61406853a"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\sec_api\\stdio_s.h",
+            "sha256": "999018c38e4d68330c25f046ab688cc587d17ef5f375ec21d09f449f5482d878"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\sec_api\\stdlib_s.h",
+            "sha256": "909bf8f128c04681d489a0e7d4228e9b29360041be920ebbe90a15336c7d0e1c"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\sec_api\\string_s.h",
+            "sha256": "b2e3027a2b26c5e766738cd9b447601833116baeea16cfad5b5f952c852f9bd8"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\sec_api\\wchar_s.h",
+            "sha256": "c6ba8d3e1d7cd09e46a34f02f75f548b39e74da24c3fee1f1d46b41e34c84eac"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\sec_api\\wconio_s.h",
+            "sha256": "6555b1a7f37e10aebfdc21b592619a8ce442452c9ea029beaf47dc6366012b77"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\stdio.h",
+            "sha256": "0fe29d230290e2f0efbc5f3fa6e7644effdda000e3671fd93975ccb17f6c9055"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\stdlib.h",
+            "sha256": "735f32c04c624b98932ca968e9a0d4704896699fe78f5b389da84aadac2cff28"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\string.h",
+            "sha256": "6e17135a9e3df74537a1fcd5419478a46cfbd16a8bc7715d9854ab2c726437ae"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\swprintf.inl",
+            "sha256": "6eb1fbb448b4f417ee2f87f562f513cb065a701ffe46890351f51ac421ef382d"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\vadefs.h",
+            "sha256": "abbcc279d0a64730caa533f2df975f4fa10ce9768783b6d98c420e48d8820458"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\wchar.h",
+            "sha256": "9e6e876824481acef0f1b9211108cb4dc8b37b5fdca6208a66f53548ceee4f2e"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\lib\\clang\\22\\include\\__stddef_header_macro.h",
+            "sha256": "4cf46e8fbb809df048eecbbd63686fa741da27afa8db4245bd1f61c1fb1611dc"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\lib\\clang\\22\\include\\__stddef_max_align_t.h",
+            "sha256": "3c1e4de47f4f06b35e2c5890d670052e84f716760505ff51b022fc8b21a9400f"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\lib\\clang\\22\\include\\__stddef_null.h",
+            "sha256": "b1d71b08563ab3d2c22a1e4f8ddf4d9a1111c89e9404b859a45c307e8ebc6c69"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\lib\\clang\\22\\include\\__stddef_offsetof.h",
+            "sha256": "e5f0f4ff8ff5fc6a1cc8b535f5065f1728eadd2bf1e1401f021f803ec7b4222f"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\lib\\clang\\22\\include\\__stddef_ptrdiff_t.h",
+            "sha256": "b4178a57f3711b7013cba747a72a2f178c29fa9364e77d75b2159754072ced43"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\lib\\clang\\22\\include\\__stddef_size_t.h",
+            "sha256": "d86ddc0238da09b385846ebef814ffc50a44e40cf85d4e3793f485952b7e73ad"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\lib\\clang\\22\\include\\__stddef_wchar_t.h",
+            "sha256": "1900d4998aef3698b06399ed686db0c21e26509b08638a25734fb97ae89b1001"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\lib\\clang\\22\\include\\limits.h",
+            "sha256": "6b59cc1b6f86c901bf41ce942b8434530e852eb16e79e6e9287f89441f71efca"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\lib\\clang\\22\\include\\mm_malloc.h",
+            "sha256": "5cd8a3d288d469c9e5a2fc8a8ee624f50889dbcd06dea1262ef7aaf510a204af"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\lib\\clang\\22\\include\\stddef.h",
+            "sha256": "b3e62a046ddf28d09eedebe6eb9461cb7060e47cad2c69964b222c4eea10347e"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\lib\\clang\\22\\include\\vadefs.h",
+            "sha256": "e338a8bbdbc40a9662d76a0a395313cf17a9541a0fadf3cf8bfa6ee6fa3db4ec"
+          },
+          {
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\760ade2947415dbb100053cf793c2f96fe257386\\include\\uriparser\\Uri.h",
+            "sha256": "eca65dbde365af80c2e46540a2ed6749a77ec781d630ccb972bb15621148cf55"
+          },
+          {
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\760ade2947415dbb100053cf793c2f96fe257386\\include\\uriparser\\UriBase.h",
+            "sha256": "fe084937f891942dbd51f5b640d0404f9cb1f18c02dbfb3305e2abfbdfc51aef"
+          },
+          {
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\760ade2947415dbb100053cf793c2f96fe257386\\include\\uriparser\\UriDefsAnsi.h",
+            "sha256": "c4b0fcf5edcb068c0e0a32c52a3d4e8c4f4aecf53aa59c19b2d8317caf8a811c"
+          },
+          {
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\760ade2947415dbb100053cf793c2f96fe257386\\include\\uriparser\\UriDefsConfig.h",
+            "sha256": "4971bdec1d1ce4c15b26ee31b70aea5db844a62c00b3fb5c4db957f63958d78d"
+          },
+          {
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\760ade2947415dbb100053cf793c2f96fe257386\\include\\uriparser\\UriDefsUnicode.h",
+            "sha256": "4c46e9fbf1996080de79c3ce17c4f91a27e16fc6c334fefee802eea399ad7cec"
+          },
+          {
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\760ade2947415dbb100053cf793c2f96fe257386\\src\\UriCommon.h",
+            "sha256": "8068249da76e76e07c9fa8e064bb742ae6ccea0165fcf839f20874b8fcb6abe3"
+          },
+          {
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\760ade2947415dbb100053cf793c2f96fe257386\\src\\UriMemory.h",
+            "sha256": "0c62f142696e6f87c928be0776879e1eb7821611b97ecae9fc72cae41614da99"
+          }
+        ]
+      },
+      {
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\bb6b9b3f25fbafeb12dac68574d9f677b09880e3\\src\\UriQuery.c",
+        "engine": "semgrep",
+        "configurationId": "development-probe",
+        "state": "partial",
+        "sourceMode": "raw",
+        "receipt": {
+          "id": "bda34e4c-05b1-412d-9d73-dfcf9141316c",
+          "sourceUri": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\bb6b9b3f25fbafeb12dac68574d9f677b09880e3\\src\\UriQuery.c",
+          "sourceSha256": "b1a02bb911b196ba8e87fcbd3bb2648499b99a9f133f232835fcbb664185b05b",
+          "configurationId": "development-probe",
+          "rulesSha256": "48b3decfb696eca97b7510ef556ad012d22a3653eb72cf7d9d4ab0aea2458669",
+          "toolIdentity": "semgrep@1.168.0",
+          "dependencyState": "unknown",
+          "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "profileSha256": "9e57984b75652e466608ded315487664f1330c298f04a43073b897adb3cca186",
+          "analysisVersion": "snapshot-v1"
+        },
+        "issues": [
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-VGAOJ8\\UriQuery.c:77:\n `(QueryList)` was unexpected",
+            "startLine": 77,
+            "endLine": 77,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\bb6b9b3f25fbafeb12dac68574d9f677b09880e3\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-VGAOJ8\\UriQuery.c:77:\n `(QueryList)` was unexpected",
+            "startLine": 82,
+            "endLine": 82,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\bb6b9b3f25fbafeb12dac68574d9f677b09880e3\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-VGAOJ8\\UriQuery.c:77:\n `(QueryList)` was unexpected",
+            "startLine": 83,
+            "endLine": 83,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\bb6b9b3f25fbafeb12dac68574d9f677b09880e3\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-VGAOJ8\\UriQuery.c:77:\n `(QueryList)` was unexpected",
+            "startLine": 84,
+            "endLine": 84,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\bb6b9b3f25fbafeb12dac68574d9f677b09880e3\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-VGAOJ8\\UriQuery.c:77:\n `(QueryList)` was unexpected",
+            "startLine": 89,
+            "endLine": 89,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\bb6b9b3f25fbafeb12dac68574d9f677b09880e3\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-VGAOJ8\\UriQuery.c:77:\n `(QueryList)` was unexpected",
+            "startLine": 100,
+            "endLine": 100,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\bb6b9b3f25fbafeb12dac68574d9f677b09880e3\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-VGAOJ8\\UriQuery.c:77:\n `(QueryList)` was unexpected",
+            "startLine": 113,
+            "endLine": 113,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\bb6b9b3f25fbafeb12dac68574d9f677b09880e3\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-VGAOJ8\\UriQuery.c:77:\n `(QueryList)` was unexpected",
+            "startLine": 124,
+            "endLine": 124,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\bb6b9b3f25fbafeb12dac68574d9f677b09880e3\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-VGAOJ8\\UriQuery.c:77:\n `(QueryList)` was unexpected",
+            "startLine": 141,
+            "endLine": 141,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\bb6b9b3f25fbafeb12dac68574d9f677b09880e3\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-VGAOJ8\\UriQuery.c:77:\n `(QueryList)` was unexpected",
+            "startLine": 152,
+            "endLine": 152,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\bb6b9b3f25fbafeb12dac68574d9f677b09880e3\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-VGAOJ8\\UriQuery.c:77:\n `(QueryList)` was unexpected",
+            "startLine": 161,
+            "endLine": 161,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\bb6b9b3f25fbafeb12dac68574d9f677b09880e3\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-VGAOJ8\\UriQuery.c:77:\n `(QueryList)` was unexpected",
+            "startLine": 206,
+            "endLine": 206,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\bb6b9b3f25fbafeb12dac68574d9f677b09880e3\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-VGAOJ8\\UriQuery.c:77:\n `(QueryList)` was unexpected",
+            "startLine": 289,
+            "endLine": 289,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\bb6b9b3f25fbafeb12dac68574d9f677b09880e3\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-VGAOJ8\\UriQuery.c:77:\n `(QueryList)` was unexpected",
+            "startLine": 290,
+            "endLine": 290,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\bb6b9b3f25fbafeb12dac68574d9f677b09880e3\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-VGAOJ8\\UriQuery.c:77:\n `(QueryList)` was unexpected",
+            "startLine": 291,
+            "endLine": 291,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\bb6b9b3f25fbafeb12dac68574d9f677b09880e3\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-VGAOJ8\\UriQuery.c:77:\n `(QueryList)` was unexpected",
+            "startLine": 384,
+            "endLine": 384,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\bb6b9b3f25fbafeb12dac68574d9f677b09880e3\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-VGAOJ8\\UriQuery.c:77:\n `(QueryList)` was unexpected",
+            "startLine": 385,
+            "endLine": 385,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\bb6b9b3f25fbafeb12dac68574d9f677b09880e3\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-VGAOJ8\\UriQuery.c:77:\n `(QueryList)` was unexpected",
+            "startLine": 395,
+            "endLine": 395,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\bb6b9b3f25fbafeb12dac68574d9f677b09880e3\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-VGAOJ8\\UriQuery.c:77:\n `(QueryList)` was unexpected",
+            "startLine": 396,
+            "endLine": 396,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\bb6b9b3f25fbafeb12dac68574d9f677b09880e3\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-VGAOJ8\\UriQuery.c:77:\n `(QueryList)` was unexpected",
+            "startLine": 397,
+            "endLine": 397,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\bb6b9b3f25fbafeb12dac68574d9f677b09880e3\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-VGAOJ8\\UriQuery.c:77:\n `(QueryList)` was unexpected",
+            "startLine": 404,
+            "endLine": 404,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\bb6b9b3f25fbafeb12dac68574d9f677b09880e3\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-VGAOJ8\\UriQuery.c:77:\n `(QueryList)` was unexpected",
+            "startLine": 405,
+            "endLine": 405,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\bb6b9b3f25fbafeb12dac68574d9f677b09880e3\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-VGAOJ8\\UriQuery.c:77:\n `(QueryList)` was unexpected",
+            "startLine": 406,
+            "endLine": 406,
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\bb6b9b3f25fbafeb12dac68574d9f677b09880e3\\src\\UriQuery.c"
+          }
+        ],
+        "findings": [],
+        "mapping": "exact"
+      },
+      {
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\bb6b9b3f25fbafeb12dac68574d9f677b09880e3\\src\\UriQuery.c",
+        "engine": "semgrep",
+        "configurationId": "development-probe",
+        "state": "failed",
+        "sourceMode": "preprocessed",
+        "receipt": {
+          "id": "655d7b88-bb75-4b48-a054-81a0e454b35d",
+          "sourceUri": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\bb6b9b3f25fbafeb12dac68574d9f677b09880e3\\src\\UriQuery.c",
+          "sourceSha256": "b1a02bb911b196ba8e87fcbd3bb2648499b99a9f133f232835fcbb664185b05b",
+          "configurationId": "development-probe",
+          "rulesSha256": "48b3decfb696eca97b7510ef556ad012d22a3653eb72cf7d9d4ab0aea2458669",
+          "toolIdentity": "semgrep@1.168.0",
+          "dependencyState": "complete",
+          "dependencySha256": "ed0ed065564c333678bd645769525a6dd65446775efca918252e7ad719758499",
+          "profileSha256": "9e57984b75652e466608ded315487664f1330c298f04a43073b897adb3cca186",
+          "analysisVersion": "snapshot-v1"
+        },
+        "issues": [
+          {
+            "code": "dependency-closure-unknown",
+            "message": "Response and declared header hashes are recorded; transitive compiler include dependencies are not yet captured.",
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\bb6b9b3f25fbafeb12dac68574d9f677b09880e3\\src\\UriQuery.c"
+          },
+          {
+            "code": "scanner-total-parse",
+            "message": "Other syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-recovery-dBbQT9\\9f05622b-a8c5-419c-a3d8-6ca719330f2d.c:1:\n Failure: found invalid inline assembler statement as expression",
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\bb6b9b3f25fbafeb12dac68574d9f677b09880e3\\src\\UriQuery.c"
+          }
+        ],
+        "findings": [],
+        "mapping": "exact",
+        "dependencyHashes": [
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\_mingw_mac.h",
+            "sha256": "a23e0228c8b760492cd7e150221f75d1888fcb59eefaabf71b7296d903533eb1"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\_mingw_off_t.h",
+            "sha256": "0ae087e3067d7b9ab832cc6026dd75351696b56603bc59545eda419c814c45d2"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\_mingw_secapi.h",
+            "sha256": "f7c73504b479a86e9323056d7785d7ebfdd224f2136a18c5388b100daa6484e9"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\_mingw_stat64.h",
+            "sha256": "f32f17d904a5181c750d603b250a9f2b5e847403d60e4144016ba3e3e6e85d93"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\_mingw.h",
+            "sha256": "a71ac0513566eddc1f0334a9fd4a7cc6d24c5b66fa1d78f97b38445333646046"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\corecrt_memory.h",
+            "sha256": "175eb2cb8f8cc1ddd502c71a9903810e4bbd1583d6510c1bb3a771891404f3e0"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\corecrt_stdio_config.h",
+            "sha256": "0ce0d387e81923aac77bcc98beb3064a5c2cde6b98f1d4bd36ec54ada74e64c6"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\corecrt_wconio.h",
+            "sha256": "c3c23d49625df4b9e1ccba44dfc3db8789e56c11df374eb91e67c0b2974ca924"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\corecrt_wctype.h",
+            "sha256": "02c548756fd6922e13d2e565181b281f8a9387cdbe41e6d0bb6adfaf23e81235"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\corecrt_wstdlib.h",
+            "sha256": "6613e19c3a345e0c064e4bddde699343211194f5d43846be97e0537f30a72c95"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\corecrt.h",
+            "sha256": "efc8fae1f0f9eb81e6cdfb4bd7e982a5ddd5cdec9642f21447e843225e8727a0"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\crtdefs.h",
+            "sha256": "c42926e8ce132a3152121c0cf1a379e0053c18ae8d6b13f9471134c63abd76ed"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\ctype.h",
+            "sha256": "07b913d6cf8b84d7e0a27ff495edaf696c989c67da6f08f19b430a9ac1864b36"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\limits.h",
+            "sha256": "709fc2afa7b6b3cd25c095b8e32d98e17772ad6f2f04eba1a486363079f1fa75"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\malloc.h",
+            "sha256": "3fa71bccd3d87abf25e47feb9c05df95cd42a578f26485e88582aab61406853a"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\sec_api\\stdio_s.h",
+            "sha256": "999018c38e4d68330c25f046ab688cc587d17ef5f375ec21d09f449f5482d878"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\sec_api\\stdlib_s.h",
+            "sha256": "909bf8f128c04681d489a0e7d4228e9b29360041be920ebbe90a15336c7d0e1c"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\sec_api\\string_s.h",
+            "sha256": "b2e3027a2b26c5e766738cd9b447601833116baeea16cfad5b5f952c852f9bd8"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\sec_api\\wchar_s.h",
+            "sha256": "c6ba8d3e1d7cd09e46a34f02f75f548b39e74da24c3fee1f1d46b41e34c84eac"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\sec_api\\wconio_s.h",
+            "sha256": "6555b1a7f37e10aebfdc21b592619a8ce442452c9ea029beaf47dc6366012b77"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\stdio.h",
+            "sha256": "0fe29d230290e2f0efbc5f3fa6e7644effdda000e3671fd93975ccb17f6c9055"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\stdlib.h",
+            "sha256": "735f32c04c624b98932ca968e9a0d4704896699fe78f5b389da84aadac2cff28"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\string.h",
+            "sha256": "6e17135a9e3df74537a1fcd5419478a46cfbd16a8bc7715d9854ab2c726437ae"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\swprintf.inl",
+            "sha256": "6eb1fbb448b4f417ee2f87f562f513cb065a701ffe46890351f51ac421ef382d"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\vadefs.h",
+            "sha256": "abbcc279d0a64730caa533f2df975f4fa10ce9768783b6d98c420e48d8820458"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\wchar.h",
+            "sha256": "9e6e876824481acef0f1b9211108cb4dc8b37b5fdca6208a66f53548ceee4f2e"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\lib\\clang\\22\\include\\__stddef_header_macro.h",
+            "sha256": "4cf46e8fbb809df048eecbbd63686fa741da27afa8db4245bd1f61c1fb1611dc"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\lib\\clang\\22\\include\\__stddef_max_align_t.h",
+            "sha256": "3c1e4de47f4f06b35e2c5890d670052e84f716760505ff51b022fc8b21a9400f"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\lib\\clang\\22\\include\\__stddef_null.h",
+            "sha256": "b1d71b08563ab3d2c22a1e4f8ddf4d9a1111c89e9404b859a45c307e8ebc6c69"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\lib\\clang\\22\\include\\__stddef_offsetof.h",
+            "sha256": "e5f0f4ff8ff5fc6a1cc8b535f5065f1728eadd2bf1e1401f021f803ec7b4222f"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\lib\\clang\\22\\include\\__stddef_ptrdiff_t.h",
+            "sha256": "b4178a57f3711b7013cba747a72a2f178c29fa9364e77d75b2159754072ced43"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\lib\\clang\\22\\include\\__stddef_size_t.h",
+            "sha256": "d86ddc0238da09b385846ebef814ffc50a44e40cf85d4e3793f485952b7e73ad"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\lib\\clang\\22\\include\\__stddef_wchar_t.h",
+            "sha256": "1900d4998aef3698b06399ed686db0c21e26509b08638a25734fb97ae89b1001"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\lib\\clang\\22\\include\\limits.h",
+            "sha256": "6b59cc1b6f86c901bf41ce942b8434530e852eb16e79e6e9287f89441f71efca"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\lib\\clang\\22\\include\\mm_malloc.h",
+            "sha256": "5cd8a3d288d469c9e5a2fc8a8ee624f50889dbcd06dea1262ef7aaf510a204af"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\lib\\clang\\22\\include\\stddef.h",
+            "sha256": "b3e62a046ddf28d09eedebe6eb9461cb7060e47cad2c69964b222c4eea10347e"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\lib\\clang\\22\\include\\vadefs.h",
+            "sha256": "e338a8bbdbc40a9662d76a0a395313cf17a9541a0fadf3cf8bfa6ee6fa3db4ec"
+          },
+          {
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\bb6b9b3f25fbafeb12dac68574d9f677b09880e3\\include\\uriparser\\Uri.h",
+            "sha256": "eca65dbde365af80c2e46540a2ed6749a77ec781d630ccb972bb15621148cf55"
+          },
+          {
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\bb6b9b3f25fbafeb12dac68574d9f677b09880e3\\include\\uriparser\\UriBase.h",
+            "sha256": "fe084937f891942dbd51f5b640d0404f9cb1f18c02dbfb3305e2abfbdfc51aef"
+          },
+          {
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\bb6b9b3f25fbafeb12dac68574d9f677b09880e3\\include\\uriparser\\UriDefsAnsi.h",
+            "sha256": "c4b0fcf5edcb068c0e0a32c52a3d4e8c4f4aecf53aa59c19b2d8317caf8a811c"
+          },
+          {
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\bb6b9b3f25fbafeb12dac68574d9f677b09880e3\\include\\uriparser\\UriDefsConfig.h",
+            "sha256": "4971bdec1d1ce4c15b26ee31b70aea5db844a62c00b3fb5c4db957f63958d78d"
+          },
+          {
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\bb6b9b3f25fbafeb12dac68574d9f677b09880e3\\include\\uriparser\\UriDefsUnicode.h",
+            "sha256": "4c46e9fbf1996080de79c3ce17c4f91a27e16fc6c334fefee802eea399ad7cec"
+          },
+          {
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\bb6b9b3f25fbafeb12dac68574d9f677b09880e3\\src\\UriCommon.h",
+            "sha256": "8068249da76e76e07c9fa8e064bb742ae6ccea0165fcf839f20874b8fcb6abe3"
+          },
+          {
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\bb6b9b3f25fbafeb12dac68574d9f677b09880e3\\src\\UriMemory.h",
+            "sha256": "0c62f142696e6f87c928be0776879e1eb7821611b97ecae9fc72cae41614da99"
+          }
+        ]
+      },
+      {
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\97d8e65dc839362cb55c65b3ae71caf15e55c4bb\\mz_os.c",
+        "engine": "semgrep",
+        "configurationId": "development-probe",
+        "state": "complete",
+        "sourceMode": "raw",
+        "receipt": {
+          "id": "1ac5d656-8d69-4ba0-a1c7-2ffd060d5e5d",
+          "sourceUri": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\97d8e65dc839362cb55c65b3ae71caf15e55c4bb\\mz_os.c",
+          "sourceSha256": "90ccbc67dcf8b8c37c22524758193494b9fc6067283ff3c81837a7197324daec",
+          "configurationId": "development-probe",
+          "rulesSha256": "48b3decfb696eca97b7510ef556ad012d22a3653eb72cf7d9d4ab0aea2458669",
+          "toolIdentity": "semgrep@1.168.0",
+          "dependencyState": "unknown",
+          "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "profileSha256": "4fb7e891ce1d46c4ef2e18dd71ee35011aa7548a2a125b8a6046a2e15bdfc3ca",
+          "analysisVersion": "snapshot-v1"
+        },
+        "issues": [],
+        "findings": [],
+        "mapping": "exact"
+      },
+      {
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\3920698d13681c35f2daf929c1c7f70f12d2ab13\\mz_os.c",
+        "engine": "semgrep",
+        "configurationId": "development-probe",
+        "state": "complete",
+        "sourceMode": "raw",
+        "receipt": {
+          "id": "96ae3d86-7ba5-4924-bd48-c711abaaf90e",
+          "sourceUri": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\3920698d13681c35f2daf929c1c7f70f12d2ab13\\mz_os.c",
+          "sourceSha256": "f54f7527890dcf9c6baab7edad343fc98c8cab8b2ccf307ec58e639489fc157c",
+          "configurationId": "development-probe",
+          "rulesSha256": "48b3decfb696eca97b7510ef556ad012d22a3653eb72cf7d9d4ab0aea2458669",
+          "toolIdentity": "semgrep@1.168.0",
+          "dependencyState": "unknown",
+          "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "profileSha256": "373e7a7aa1e701ebb735d2bc4c2b2e4ab653f6db3910f5d4e1ef5020b1d19ae8",
+          "analysisVersion": "snapshot-v1"
+        },
+        "issues": [],
+        "findings": [],
+        "mapping": "exact"
+      },
+      {
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\42b6b8997c3e5bf27ff299d263ffa18f6f765522\\mz_os.c",
+        "engine": "semgrep",
+        "configurationId": "development-probe",
+        "state": "complete",
+        "sourceMode": "raw",
+        "receipt": {
+          "id": "542cb487-6e8c-413e-9a31-ddcaffeb3768",
+          "sourceUri": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\42b6b8997c3e5bf27ff299d263ffa18f6f765522\\mz_os.c",
+          "sourceSha256": "f54f7527890dcf9c6baab7edad343fc98c8cab8b2ccf307ec58e639489fc157c",
+          "configurationId": "development-probe",
+          "rulesSha256": "48b3decfb696eca97b7510ef556ad012d22a3653eb72cf7d9d4ab0aea2458669",
+          "toolIdentity": "semgrep@1.168.0",
+          "dependencyState": "unknown",
+          "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "profileSha256": "e7f5eeece9cda75ab50ca2a5dba07419a92e3d269ce38254081c2e2c293bbcf2",
+          "analysisVersion": "snapshot-v1"
+        },
+        "issues": [],
+        "findings": [],
+        "mapping": "exact"
+      },
+      {
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\341760887456e78ed9b86b5b3008c3ddfbd96f97\\mz_os.c",
+        "engine": "semgrep",
+        "configurationId": "development-probe",
+        "state": "complete",
+        "sourceMode": "raw",
+        "receipt": {
+          "id": "9ddcd49e-201b-47eb-9a16-9549c25a593b",
+          "sourceUri": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\341760887456e78ed9b86b5b3008c3ddfbd96f97\\mz_os.c",
+          "sourceSha256": "3e067810f3af75774eef307ebb591d449885f56c84a86a9358c7ab851952a7cc",
+          "configurationId": "development-probe",
+          "rulesSha256": "48b3decfb696eca97b7510ef556ad012d22a3653eb72cf7d9d4ab0aea2458669",
+          "toolIdentity": "semgrep@1.168.0",
+          "dependencyState": "unknown",
+          "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "profileSha256": "3e54e390fcfeb8bb924390d108f6e2ca111f1037bb54dbf73296b6a0c9d3df95",
+          "analysisVersion": "snapshot-v1"
+        },
+        "issues": [],
+        "findings": [],
+        "mapping": "exact"
+      },
+      {
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\pugixml\\05fc589176abfb84b0e25a2e3ef907395d11cec1\\src\\pugixml.cpp",
+        "engine": "semgrep",
+        "configurationId": "development-probe",
+        "state": "failed",
+        "sourceMode": "raw",
+        "receipt": {
+          "id": "f8137f44-a7e3-4cc3-bf61-63848bbcab96",
+          "sourceUri": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\pugixml\\05fc589176abfb84b0e25a2e3ef907395d11cec1\\src\\pugixml.cpp",
+          "sourceSha256": "e75e2adbd6bbca48a9e38aa0fb3964fb5e872532addd01e2bd088f52d45b1235",
+          "configurationId": "development-probe",
+          "rulesSha256": "48b3decfb696eca97b7510ef556ad012d22a3653eb72cf7d9d4ab0aea2458669",
+          "toolIdentity": "semgrep@1.168.0",
+          "dependencyState": "unknown",
+          "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "profileSha256": "2b0b40934b1fb8f4589dcdd1890e395cd698ba306009890a5f36b1802c20871e",
+          "analysisVersion": "snapshot-v1"
+        },
+        "issues": [
+          {
+            "code": "scanner-total-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-yarwm4\\pugixml.cpp:1:\n `/**\n * pugixml parser - version 1.15\n * --------------------------------------------------------\n * Report bugs and download new versions at https://pugixml.org/\n *\n * SPDX-FileCopyrightText: Copyright (C) 2006-2026, by Arseny Kapoulkine (arseny.kapoulkine@gmail.com)\n * SPDX-License-Identifier: MIT\n *\n * See LICENSE.md or notice at the end of this file.\n */\n\n#ifndef SOURCE_PUGIXML_CPP\n#define SOURCE_PUGIXML_CPP\n\n#include \"pugixml.hpp\"\n\n#include <stdlib.h>\n#include <stdio.h>\n#include <string.h>\n#include <assert.h>\n#include <limits.h>\n\n#ifdef PUGIXML_WCHAR_MODE\n#\tinclude <wchar.h>\n#endif\n\n#ifndef PUGIXML_NO_XPATH\n#\tinclude <math.h>\n#\tinclude <float.h>\n#endif\n\n#ifndef PUGIXML_NO_STL\n#\tinclude <istream>\n#\tinclude <ostream>\n#\tinclude <string>\n#endif\n\n// For placement new\n#include <new>\n\n// For load_file\n#if defined(__linux__) || defined(__APPLE__)\n#include <sys/stat.h>\n#endif\n\n#ifdef _MSC_VER\n#\tpragma warning(push)\n#\tpragma warning(disable: 4127) // conditional expression is constant\n#\tpragma warning(disable: 4324) // structure was padded due to __declspec(align())\n#\tpragma warning(disable: 4702) // unreachable code\n#\tpragma warning(disable: 4996) // this function or variable may be unsafe\n#endif\n\n#if defined(__clang__)\n#\tpragma clang diagnostic push\n#\tpragma clang diagnostic ignored \"-Wzero-as-null-pointer-constant\" // NULL as null pointer constant\n#\tpragma clang diagnostic ignored \"-Wsign-conversion\" // implicit conversion changes signedness\n#endif\n\n#if defined(_MSC_VER) && defined(__c2__)\n#\tpragma clang diagnostic push\n#\tpragma clang diagnostic ignored \"-Wdeprecated\" // this function or variable may be unsafe\n#endif\n\n#ifdef __INTEL_COMPILER\n#\tpragma warning(disable: 177) // function was declared but never referenced\n#\tpragma warning(disable: 279) // controlling expression is constant\n#\tpragma warning(disable: 1478 1786) // function was declared \"deprecated\"\n#\tpragma warning(disable: 1684) // conversion from pointer to same-sized integral type\n#endif\n\n#if defined(__BORLANDC__) && defined(PUGIXML_HEADER_ONLY)\n#\tprag... (truncated 355753 more characters)",
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\pugixml\\05fc589176abfb84b0e25a2e3ef907395d11cec1\\src\\pugixml.cpp"
+          }
+        ],
+        "findings": [],
+        "mapping": "exact"
+      },
+      {
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\pugixml\\05fc589176abfb84b0e25a2e3ef907395d11cec1\\src\\pugixml.cpp",
+        "engine": "semgrep",
+        "configurationId": "development-probe",
+        "state": "skipped",
+        "sourceMode": "preprocessed",
+        "receipt": {
+          "id": "8824b1a0-fcc3-4c2a-a03c-c13b93fbce16",
+          "sourceUri": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\pugixml\\05fc589176abfb84b0e25a2e3ef907395d11cec1\\src\\pugixml.cpp",
+          "sourceSha256": "e75e2adbd6bbca48a9e38aa0fb3964fb5e872532addd01e2bd088f52d45b1235",
+          "configurationId": "development-probe",
+          "rulesSha256": "48b3decfb696eca97b7510ef556ad012d22a3653eb72cf7d9d4ab0aea2458669",
+          "toolIdentity": "semgrep@1.168.0",
+          "dependencyState": "unknown",
+          "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "profileSha256": "2b0b40934b1fb8f4589dcdd1890e395cd698ba306009890a5f36b1802c20871e",
+          "analysisVersion": "snapshot-v1"
+        },
+        "issues": [
+          {
+            "code": "recovery-preprocess-failed",
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\pugixml\\05fc589176abfb84b0e25a2e3ef907395d11cec1\\src\\pugixml.cpp",
+            "message": "Semgrep exited with code 1"
+          }
+        ],
+        "findings": [],
+        "mapping": "unavailable"
+      },
+      {
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\pugixml\\8b863f56ade659933bc4bfd3a65e3a3a368c92ea\\src\\pugixml.cpp",
+        "engine": "semgrep",
+        "configurationId": "development-probe",
+        "state": "failed",
+        "sourceMode": "raw",
+        "receipt": {
+          "id": "f9af73a1-97a8-4a75-a9f1-0135c960e924",
+          "sourceUri": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\pugixml\\8b863f56ade659933bc4bfd3a65e3a3a368c92ea\\src\\pugixml.cpp",
+          "sourceSha256": "ce9e127b5af6bdf7ff4ae2ec15b7e0e1bb225bf2a55e6fb345abe47a400e40e2",
+          "configurationId": "development-probe",
+          "rulesSha256": "48b3decfb696eca97b7510ef556ad012d22a3653eb72cf7d9d4ab0aea2458669",
+          "toolIdentity": "semgrep@1.168.0",
+          "dependencyState": "unknown",
+          "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "profileSha256": "5799bfdd008008899f6ff637b7a309e47e4682e20e87efcadd6670ada6557905",
+          "analysisVersion": "snapshot-v1"
+        },
+        "issues": [
+          {
+            "code": "scanner-total-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-mYwd8n\\pugixml.cpp:1:\n `/**\n * pugixml parser - version 1.15\n * --------------------------------------------------------\n * Report bugs and download new versions at https://pugixml.org/\n *\n * SPDX-FileCopyrightText: Copyright (C) 2006-2026, by Arseny Kapoulkine (arseny.kapoulkine@gmail.com)\n * SPDX-License-Identifier: MIT\n *\n * See LICENSE.md or notice at the end of this file.\n */\n\n#ifndef SOURCE_PUGIXML_CPP\n#define SOURCE_PUGIXML_CPP\n\n#include \"pugixml.hpp\"\n\n#include <stdlib.h>\n#include <stdio.h>\n#include <string.h>\n#include <assert.h>\n#include <limits.h>\n\n#ifdef PUGIXML_WCHAR_MODE\n#\tinclude <wchar.h>\n#endif\n\n#ifndef PUGIXML_NO_XPATH\n#\tinclude <math.h>\n#\tinclude <float.h>\n#endif\n\n#ifndef PUGIXML_NO_STL\n#\tinclude <istream>\n#\tinclude <ostream>\n#\tinclude <string>\n#endif\n\n// For placement new\n#include <new>\n\n// For load_file\n#if defined(__linux__) || defined(__APPLE__)\n#include <sys/stat.h>\n#endif\n\n#ifdef _MSC_VER\n#\tpragma warning(push)\n#\tpragma warning(disable: 4127) // conditional expression is constant\n#\tpragma warning(disable: 4324) // structure was padded due to __declspec(align())\n#\tpragma warning(disable: 4702) // unreachable code\n#\tpragma warning(disable: 4996) // this function or variable may be unsafe\n#endif\n\n#if defined(__clang__)\n#\tpragma clang diagnostic push\n#\tpragma clang diagnostic ignored \"-Wzero-as-null-pointer-constant\" // NULL as null pointer constant\n#\tpragma clang diagnostic ignored \"-Wsign-conversion\" // implicit conversion changes signedness\n#endif\n\n#if defined(_MSC_VER) && defined(__c2__)\n#\tpragma clang diagnostic push\n#\tpragma clang diagnostic ignored \"-Wdeprecated\" // this function or variable may be unsafe\n#endif\n\n#ifdef __INTEL_COMPILER\n#\tpragma warning(disable: 177) // function was declared but never referenced\n#\tpragma warning(disable: 279) // controlling expression is constant\n#\tpragma warning(disable: 1478 1786) // function was declared \"deprecated\"\n#\tpragma warning(disable: 1684) // conversion from pointer to same-sized integral type\n#endif\n\n#if defined(__BORLANDC__) && defined(PUGIXML_HEADER_ONLY)\n#\tprag... (truncated 356121 more characters)",
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\pugixml\\8b863f56ade659933bc4bfd3a65e3a3a368c92ea\\src\\pugixml.cpp"
+          }
+        ],
+        "findings": [],
+        "mapping": "exact"
+      },
+      {
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\pugixml\\8b863f56ade659933bc4bfd3a65e3a3a368c92ea\\src\\pugixml.cpp",
+        "engine": "semgrep",
+        "configurationId": "development-probe",
+        "state": "skipped",
+        "sourceMode": "preprocessed",
+        "receipt": {
+          "id": "6f797580-d5d4-4c4f-8331-a7a0d7584ffb",
+          "sourceUri": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\pugixml\\8b863f56ade659933bc4bfd3a65e3a3a368c92ea\\src\\pugixml.cpp",
+          "sourceSha256": "ce9e127b5af6bdf7ff4ae2ec15b7e0e1bb225bf2a55e6fb345abe47a400e40e2",
+          "configurationId": "development-probe",
+          "rulesSha256": "48b3decfb696eca97b7510ef556ad012d22a3653eb72cf7d9d4ab0aea2458669",
+          "toolIdentity": "semgrep@1.168.0",
+          "dependencyState": "unknown",
+          "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "profileSha256": "5799bfdd008008899f6ff637b7a309e47e4682e20e87efcadd6670ada6557905",
+          "analysisVersion": "snapshot-v1"
+        },
+        "issues": [
+          {
+            "code": "recovery-preprocess-failed",
+            "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\pugixml\\8b863f56ade659933bc4bfd3a65e3a3a368c92ea\\src\\pugixml.cpp",
+            "message": "Semgrep exited with code 1"
+          }
+        ],
+        "findings": [],
+        "mapping": "unavailable"
+      }
+    ]
+  }
+}

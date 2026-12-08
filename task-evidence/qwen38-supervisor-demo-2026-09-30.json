@@ -1,0 +1,722 @@
+{
+  "model": "qwen3.8:27b",
+  "notebook_summary": [
+    {
+      "file": "01_buffer_overflow.c",
+      "kind": "vulnerable",
+      "cwe": "CWE-120",
+      "wall_s": 16.24,
+      "fix_compiles": true,
+      "compiler_error": ""
+    },
+    {
+      "file": "01_buffer_overflow.c",
+      "kind": "safe",
+      "cwe": "NONE",
+      "wall_s": 11.16,
+      "fix_compiles": null
+    },
+    {
+      "file": "02_format_string.c",
+      "kind": "vulnerable",
+      "cwe": "CWE-134",
+      "wall_s": 12.39,
+      "fix_compiles": true,
+      "compiler_error": ""
+    },
+    {
+      "file": "02_format_string.c",
+      "kind": "safe",
+      "cwe": "NONE",
+      "wall_s": 10.27,
+      "fix_compiles": null
+    },
+    {
+      "file": "03_use_after_free.cpp",
+      "kind": "vulnerable",
+      "cwe": "CWE-416",
+      "wall_s": 12.65,
+      "fix_compiles": true,
+      "compiler_error": ""
+    },
+    {
+      "file": "03_use_after_free.cpp",
+      "kind": "safe",
+      "cwe": "NONE",
+      "wall_s": 9.72,
+      "fix_compiles": null
+    },
+    {
+      "file": "04_double_free.c",
+      "kind": "vulnerable",
+      "cwe": "CWE-415",
+      "wall_s": 16.24,
+      "fix_compiles": true,
+      "compiler_error": ""
+    },
+    {
+      "file": "04_double_free.c",
+      "kind": "safe",
+      "cwe": "NONE",
+      "wall_s": 9.67,
+      "fix_compiles": null
+    },
+    {
+      "file": "05_null_dereference.c",
+      "kind": "vulnerable",
+      "cwe": "CWE-476",
+      "wall_s": 17.4,
+      "fix_compiles": true,
+      "compiler_error": ""
+    },
+    {
+      "file": "05_null_dereference.c",
+      "kind": "safe",
+      "cwe": "NONE",
+      "wall_s": 10.22,
+      "fix_compiles": null
+    }
+  ],
+  "notebook_results": [
+    {
+      "file": "01_buffer_overflow.c",
+      "kind": "vulnerable",
+      "wall_s": 16.24,
+      "tokens": 192,
+      "done_reason": "stop",
+      "reply": "{\n  \"cwe\": \"CWE-120\",\n  \"explanation\": \"The function uses `strcpy` to copy a string of unknown length into a fixed-size buffer of 8 bytes. If the input string is longer than 7 characters (excluding the null terminator), a buffer overflow occurs, leading to memory corruption.\",\n  \"taint_flow\": {\n    \"source\": \"input\",\n    \"propagator\": \"strcpy\",\n    \"sink\": \"destination\"\n  },\n  \"fix_suggestion\": \"void copy_name_vulnerable(const char *input) {\\n    char destination[8];\\n    if (input == NULL) return;\\n    size_t len = strlen(input);\\n    if (len >= sizeof(destination)) {\\n        return; // or handle error\\n    }\\n    memcpy(destination, input, len + 1);\\n}\"\n}",
+      "parsed": {
+        "cwe": "CWE-120",
+        "explanation": "The function uses `strcpy` to copy a string of unknown length into a fixed-size buffer of 8 bytes. If the input string is longer than 7 characters (excluding the null terminator), a buffer overflow occurs, leading to memory corruption.",
+        "taint_flow": {
+          "source": "input",
+          "propagator": "strcpy",
+          "sink": "destination"
+        },
+        "fix_suggestion": "void copy_name_vulnerable(const char *input) {\n    char destination[8];\n    if (input == NULL) return;\n    size_t len = strlen(input);\n    if (len >= sizeof(destination)) {\n        return; // or handle error\n    }\n    memcpy(destination, input, len + 1);\n}"
+      }
+    },
+    {
+      "file": "01_buffer_overflow.c",
+      "kind": "safe",
+      "wall_s": 11.16,
+      "tokens": 127,
+      "done_reason": "stop",
+      "reply": "{\n  \"cwe\": \"NONE\",\n  \"explanation\": \"The function `copy_name_safe` uses `snprintf` to safely copy the input string into a fixed-size buffer. It correctly checks the return value to ensure that the string was not truncated and that no error occurred. This prevents the buffer overflow vulnerability present in the `copy_name_vulnerable` function.\",\n  \"taint_flow\": {\n    \"source\": \"input\",\n    \"propagator\": \"snprintf\",\n    \"sink\": \"destination\"\n  },\n  \"fix_suggestion\": \"\"\n}",
+      "parsed": {
+        "cwe": "NONE",
+        "explanation": "The function `copy_name_safe` uses `snprintf` to safely copy the input string into a fixed-size buffer. It correctly checks the return value to ensure that the string was not truncated and that no error occurred. This prevents the buffer overflow vulnerability present in the `copy_name_vulnerable` function.",
+        "taint_flow": {
+          "source": "input",
+          "propagator": "snprintf",
+          "sink": "destination"
+        },
+        "fix_suggestion": ""
+      }
+    },
+    {
+      "file": "02_format_string.c",
+      "kind": "vulnerable",
+      "wall_s": 12.39,
+      "tokens": 144,
+      "done_reason": "stop",
+      "reply": "{\n  \"cwe\": \"CWE-134\",\n  \"explanation\": \"The function passes the user-controlled `message` parameter directly as the format string to `printf`. If `message` contains format specifiers (e.g., `%x`, `%s`), it can lead to information disclosure or a crash (denial of service).\",\n  \"taint_flow\": {\n    \"source\": \"message\",\n    \"propagator\": \"printf\",\n    \"sink\": \"printf\"\n  },\n  \"fix_suggestion\": \"void print_message_vulnerable(const char *message) { printf(\\\"%s\\\", message); }\"\n}",
+      "parsed": {
+        "cwe": "CWE-134",
+        "explanation": "The function passes the user-controlled `message` parameter directly as the format string to `printf`. If `message` contains format specifiers (e.g., `%x`, `%s`), it can lead to information disclosure or a crash (denial of service).",
+        "taint_flow": {
+          "source": "message",
+          "propagator": "printf",
+          "sink": "printf"
+        },
+        "fix_suggestion": "void print_message_vulnerable(const char *message) { printf(\"%s\", message); }"
+      }
+    },
+    {
+      "file": "02_format_string.c",
+      "kind": "safe",
+      "wall_s": 10.27,
+      "tokens": 115,
+      "done_reason": "stop",
+      "reply": "{\n  \"cwe\": \"NONE\",\n  \"explanation\": \"The function `print_message_safe` correctly uses a format string literal (\\\"%s\\\") and passes the user-controlled input as an argument. This prevents format string vulnerabilities by ensuring that the input is treated strictly as data rather than as a format specifier.\",\n  \"taint_flow\": {\n    \"source\": \"message\",\n    \"propagator\": \"printf\",\n    \"sink\": \"stdout\"\n  },\n  \"fix_suggestion\": \"\"\n}",
+      "parsed": {
+        "cwe": "NONE",
+        "explanation": "The function `print_message_safe` correctly uses a format string literal (\"%s\") and passes the user-controlled input as an argument. This prevents format string vulnerabilities by ensuring that the input is treated strictly as data rather than as a format specifier.",
+        "taint_flow": {
+          "source": "message",
+          "propagator": "printf",
+          "sink": "stdout"
+        },
+        "fix_suggestion": ""
+      }
+    },
+    {
+      "file": "03_use_after_free.cpp",
+      "kind": "vulnerable",
+      "wall_s": 12.65,
+      "tokens": 141,
+      "done_reason": "stop",
+      "reply": "```json\n{\n  \"cwe\": \"CWE-416\",\n  \"explanation\": \"The function allocates memory for an integer, deletes it, and then attempts to dereference the pointer, resulting in a use-after-free vulnerability.\",\n  \"taint_flow\": {\n    \"source\": \"new int(42)\",\n    \"propagator\": \"delete value\",\n    \"sink\": \"*value\"\n  },\n  \"fix_suggestion\": \"int read_after_delete_vulnerable() { int *value = new int(42); int result = *value; delete value; return result; }\"\n}\n```",
+      "parsed": {
+        "cwe": "CWE-416",
+        "explanation": "The function allocates memory for an integer, deletes it, and then attempts to dereference the pointer, resulting in a use-after-free vulnerability.",
+        "taint_flow": {
+          "source": "new int(42)",
+          "propagator": "delete value",
+          "sink": "*value"
+        },
+        "fix_suggestion": "int read_after_delete_vulnerable() { int *value = new int(42); int result = *value; delete value; return result; }"
+      }
+    },
+    {
+      "file": "03_use_after_free.cpp",
+      "kind": "safe",
+      "wall_s": 9.72,
+      "tokens": 105,
+      "done_reason": "stop",
+      "reply": "```json\n{\n  \"cwe\": \"NONE\",\n  \"explanation\": \"The function read_before_delete_safe correctly reads the value from the allocated memory before deleting it, avoiding any use-after-free vulnerability.\",\n  \"taint_flow\": {\n    \"source\": \"new int(42)\",\n    \"propagator\": \"int *value\",\n    \"sink\": \"int result = *value\"\n  },\n  \"fix_suggestion\": \"\"\n}\n```",
+      "parsed": {
+        "cwe": "NONE",
+        "explanation": "The function read_before_delete_safe correctly reads the value from the allocated memory before deleting it, avoiding any use-after-free vulnerability.",
+        "taint_flow": {
+          "source": "new int(42)",
+          "propagator": "int *value",
+          "sink": "int result = *value"
+        },
+        "fix_suggestion": ""
+      }
+    },
+    {
+      "file": "04_double_free.c",
+      "kind": "vulnerable",
+      "wall_s": 16.24,
+      "tokens": 187,
+      "done_reason": "stop",
+      "reply": "```json\n{\n  \"cwe\": \"CWE-415\",\n  \"explanation\": \"The function allocates memory with malloc, then calls free() twice on the same pointer. The second free() call on an already-freed pointer constitutes a double-free vulnerability, which can lead to undefined behavior, memory corruption, or potential exploitation.\",\n  \"taint_flow\": {\n    \"source\": \"malloc(4 * sizeof(int))\",\n    \"propagator\": \"free(items)\",\n    \"sink\": \"free(items)\"\n  },\n  \"fix_suggestion\": \"void release_twice_vulnerable(void) {\\n    int *items = (int *)malloc(4 * sizeof(int));\\n    if (items == NULL) {\\n        return;\\n    }\\n    free(items);\\n    items = NULL;\\n}\"\n}\n```",
+      "parsed": {
+        "cwe": "CWE-415",
+        "explanation": "The function allocates memory with malloc, then calls free() twice on the same pointer. The second free() call on an already-freed pointer constitutes a double-free vulnerability, which can lead to undefined behavior, memory corruption, or potential exploitation.",
+        "taint_flow": {
+          "source": "malloc(4 * sizeof(int))",
+          "propagator": "free(items)",
+          "sink": "free(items)"
+        },
+        "fix_suggestion": "void release_twice_vulnerable(void) {\n    int *items = (int *)malloc(4 * sizeof(int));\n    if (items == NULL) {\n        return;\n    }\n    free(items);\n    items = NULL;\n}"
+      }
+    },
+    {
+      "file": "04_double_free.c",
+      "kind": "safe",
+      "wall_s": 9.67,
+      "tokens": 106,
+      "done_reason": "stop",
+      "reply": "```json\n{\n  \"cwe\": \"NONE\",\n  \"explanation\": \"The function release_once_safe correctly allocates memory, checks for allocation failure, and frees the memory exactly once. There is no double-free or use-after-free vulnerability in this function.\",\n  \"taint_flow\": {\n    \"source\": \"malloc\",\n    \"propagator\": \"items\",\n    \"sink\": \"free\"\n  },\n  \"fix_suggestion\": \"\"\n}\n```",
+      "parsed": {
+        "cwe": "NONE",
+        "explanation": "The function release_once_safe correctly allocates memory, checks for allocation failure, and frees the memory exactly once. There is no double-free or use-after-free vulnerability in this function.",
+        "taint_flow": {
+          "source": "malloc",
+          "propagator": "items",
+          "sink": "free"
+        },
+        "fix_suggestion": ""
+      }
+    },
+    {
+      "file": "05_null_dereference.c",
+      "kind": "vulnerable",
+      "wall_s": 17.4,
+      "tokens": 205,
+      "done_reason": "stop",
+      "reply": "{\n  \"cwe\": \"CWE-476\",\n  \"explanation\": \"The function calls malloc() to allocate memory but does not check if the returned pointer is NULL before dereferencing it. If malloc fails, value will be NULL, and the subsequent assignment *value = 42 will cause a null pointer dereference, leading to a crash.\",\n  \"taint_flow\": {\n    \"source\": \"malloc(sizeof(int))\",\n    \"propagator\": \"value\",\n    \"sink\": \"*value = 42\"\n  },\n  \"fix_suggestion\": \"int use_allocation_without_null_check_vulnerable(void) {\\n    int *value = (int *)malloc(sizeof(int));\\n    if (value == NULL) {\\n        return 0;\\n    }\\n    *value = 42;\\n    int result = *value;\\n    free(value);\\n    return result;\\n}\"\n}",
+      "parsed": {
+        "cwe": "CWE-476",
+        "explanation": "The function calls malloc() to allocate memory but does not check if the returned pointer is NULL before dereferencing it. If malloc fails, value will be NULL, and the subsequent assignment *value = 42 will cause a null pointer dereference, leading to a crash.",
+        "taint_flow": {
+          "source": "malloc(sizeof(int))",
+          "propagator": "value",
+          "sink": "*value = 42"
+        },
+        "fix_suggestion": "int use_allocation_without_null_check_vulnerable(void) {\n    int *value = (int *)malloc(sizeof(int));\n    if (value == NULL) {\n        return 0;\n    }\n    *value = 42;\n    int result = *value;\n    free(value);\n    return result;\n}"
+      }
+    },
+    {
+      "file": "05_null_dereference.c",
+      "kind": "safe",
+      "wall_s": 10.22,
+      "tokens": 112,
+      "done_reason": "stop",
+      "reply": "{\n  \"cwe\": \"NONE\",\n  \"explanation\": \"The function 'use_allocation_after_null_check_safe' correctly checks the return value of 'malloc' for NULL before dereferencing the pointer. This prevents a null pointer dereference vulnerability. The allocated memory is also properly freed before returning.\",\n  \"taint_flow\": {\n    \"source\": \"malloc\",\n    \"propagator\": \"value\",\n    \"sink\": \"*value\"\n  },\n  \"fix_suggestion\": \"\"\n}",
+      "parsed": {
+        "cwe": "NONE",
+        "explanation": "The function 'use_allocation_after_null_check_safe' correctly checks the return value of 'malloc' for NULL before dereferencing the pointer. This prevents a null pointer dereference vulnerability. The allocated memory is also properly freed before returning.",
+        "taint_flow": {
+          "source": "malloc",
+          "propagator": "value",
+          "sink": "*value"
+        },
+        "fix_suggestion": ""
+      }
+    }
+  ],
+  "extension_responses": [
+    {
+      "model": "qwen3.8:27b",
+      "created_at": "2026-09-30T12:22:16.26780185Z",
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"cwe\": \"CWE-415\",\n  \"explanation\": \"The pointer 'items' is freed on line 8, but the pointer value is not set to NULL or reassigned. On line 9, 'free(items)' is called again on the same dangling pointer, resulting in a double-free vulnerability. This can lead to undefined behavior, memory corruption, or potential exploitation.\",\n  \"taint_flow\": {\n    \"source\": \"malloc(4 * sizeof(int))\",\n    \"propagator\": \"items pointer is assigned the result of malloc and then passed to free without being invalidated\",\n    \"sink\": \"free(items)\"\n  },\n  \"fix_suggestion\": \"void release_twice_vulnerable(void) {\\n    int *items = (int *)malloc(4 * sizeof(int));\\n    if (items == NULL) {\\n        return;\\n    }\\n    free(items);\\n    items = NULL;\\n}\"\n}\n```"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 29016762124,
+      "load_duration": 9018888838,
+      "prompt_eval_count": 925,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_duration": 3502365000,
+      "eval_count": 216,
+      "eval_duration": 16484414000,
+      "wall_s": 29.02,
+      "http_status": 200,
+      "functions": [
+        "release_twice_vulnerable"
+      ]
+    },
+    {
+      "model": "qwen3.8:27b",
+      "created_at": "2026-09-30T12:24:46.402451968Z",
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"cwe\": \"CWE-120\",\n  \"explanation\": \"The function uses strcpy() to copy a string from the input parameter into a fixed-size buffer destination[8]. Since strcpy() does not perform bounds checking, if the input string is longer than 7 characters (plus the null terminator), it will overflow the destination buffer, leading to a buffer overflow vulnerability.\",\n  \"taint_flow\": {\n    \"source\": \"input parameter (const char *input)\",\n    \"propagator\": \"Direct assignment without bounds checking\",\n    \"sink\": \"strcpy(destination, input)\"\n  },\n  \"fix_suggestion\": \"void copy_name_vulnerable(const char *input) {\\n    char destination[8];\\n    strncpy(destination, input, sizeof(destination) - 1);\\n    destination[sizeof(destination) - 1] = '\\\\0';\\n}\"\n}\n```"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 19223240196,
+      "load_duration": 2337851,
+      "prompt_eval_count": 893,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_duration": 3420943000,
+      "eval_count": 199,
+      "eval_duration": 15305314000,
+      "wall_s": 19.23,
+      "http_status": 200,
+      "functions": [
+        "copy_name_vulnerable"
+      ]
+    },
+    {
+      "model": "qwen3.8:27b",
+      "created_at": "2026-09-30T12:25:49.472960738Z",
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"cwe\": \"CWE-120\",\n  \"explanation\": \"The function uses strcpy() to copy a string from the input parameter into a fixed-size buffer destination[8]. Since strcpy() does not perform bounds checking, if the input string is longer than 7 characters (plus the null terminator), it will overflow the destination buffer, leading to a buffer overflow vulnerability.\",\n  \"taint_flow\": {\n    \"source\": \"input parameter (const char *input)\",\n    \"propagator\": \"Direct assignment without bounds checking\",\n    \"sink\": \"strcpy(destination, input)\"\n  },\n  \"fix_suggestion\": \"void copy_name_vulnerable(const char *input) {\\n    char destination[8];\\n    size_t len = strlen(input);\\n    if (len >= sizeof(destination)) {\\n        len = sizeof(destination) - 1;\\n    }\\n    memcpy(destination, input, len);\\n    destination[len] = '\\\\0';\\n}\",\n  \"explainedBy\": \"Ollama / qwen3.8:27b\",\n  \"fix_verification\": {\n    \"status\": \"passed\",\n    \"warnings\": [],\n    \"syntaxStatus\": \"passed\",\n    \"syntaxMessage\": \"gcc -fsyntax-only passed for the complete patched translation unit.\",\n    \"scannerStatus\": \"passed\",\n    \"scannerMessage\": \"The complete patched source no longer triggers the originating Semgrep rule.\",\n    \"regressionStatus\": \"passed\",\n    \"regressionMessage\": \"No new Semgrep rules triggered in the replacement region.\",\n    \"configuredTestStatus\": \"skipped\",\n    \"configuredTestMessage\": \"Configured repair tests were not run.\",\n    \"witnessStatus\": \"skipped\",\n    \"witnessMessage\": \"Configured repair witness was not run.\",\n    \"propertyStatus\": \"passed\",\n    \"propertyMessage\": \"The exact reported sink was removed and the originating rule no longer reports the replacement region.\",\n    \"propertyDischarge\": \"origin-rule-discharged\",\n    \"originalEvidenceSha256\": \"dfdb63604aa63a80c3a2ebcce90023505df085e2832a38581cbbe9ba82af37c0\",\n    \"patchedEvidenceSha256\": \"0d31b12b5e91a893834b50c1a5e0eed0f86f26581a7d85a881326209276086cc\"\n  }\n}\n```"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 51080116647,
+      "load_duration": 2295343,
+      "prompt_eval_count": 1401,
+      "prompt_eval_cached_count": 381,
+      "prompt_eval_duration": 3988628000,
+      "eval_count": 593,
+      "eval_duration": 46593299000,
+      "wall_s": 51.08,
+      "http_status": 200,
+      "functions": [
+        "copy_name_vulnerable"
+      ]
+    },
+    {
+      "model": "qwen3.8:27b",
+      "created_at": "2026-09-30T12:28:00.650480583Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"cwe\": \"CWE-416\",\n  \"explanation\": \"The pointer 'value' is deallocated using 'delete' on line 3, invalidating the memory it points to. On line 4, the code attempts to dereference this dangling pointer ('*value') to read the integer value. This constitutes a use-after-free vulnerability, as accessing memory after it has been returned to the heap allocator leads to undefined behavior, potential crashes, or security exploits.\",\n  \"taint_flow\": {\n    \"source\": \"Release of value (delete value)\",\n    \"propagator\": \"Dangling pointer state persists\",\n    \"sink\": \"*value\"\n  },\n  \"fix_suggestion\": \"int read_after_delete_vulnerable() {\\n    int *value = new int(42);\\n    int result = *value;\\n    delete value;\\n    return result;\\n}\"\n}"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 20479537749,
+      "load_duration": 1771056,
+      "prompt_eval_count": 931,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_duration": 3926882000,
+      "eval_count": 200,
+      "eval_duration": 15860271000,
+      "wall_s": 20.48,
+      "http_status": 200,
+      "functions": [
+        "read_after_delete_vulnerable"
+      ]
+    },
+    {
+      "model": "qwen3.8:27b",
+      "created_at": "2026-09-30T12:30:05.644421813Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"cwe\": \"CWE-476\",\n  \"explanation\": \"The function calls malloc() to allocate memory for an integer but immediately dereferences the returned pointer (*value = 42) without checking if the allocation succeeded. If malloc() fails and returns NULL, the subsequent write operation causes a NULL pointer dereference, leading to undefined behavior or a crash.\",\n  \"taint_flow\": {\n    \"source\": \"malloc(sizeof(int))\",\n    \"propagator\": \"Assignment to pointer 'value' without NULL check\",\n    \"sink\": \"*value = 42\"\n  },\n  \"fix_suggestion\": \"int use_allocation_without_null_check_vulnerable(void) {\\n    int *value = (int *)malloc(sizeof(int));\\n    if (value == NULL) {\\n        return -1;\\n    }\\n    *value = 42;\\n    int result = *value;\\n    free(value);\\n    return result;\\n}\"\n}"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 22001976777,
+      "load_duration": 1954672,
+      "prompt_eval_count": 973,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_duration": 4134193000,
+      "eval_count": 216,
+      "eval_duration": 17361036000,
+      "wall_s": 22.01,
+      "http_status": 200,
+      "functions": [
+        "use_allocation_without_null_check_vulnerable"
+      ]
+    },
+    {
+      "model": "qwen3.8:27b",
+      "created_at": "2026-09-30T12:32:12.886720367Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"cwe\": \"CWE-476\",\n  \"explanation\": \"The function allocates memory using `malloc`, which returns `NULL` on failure. The code immediately dereferences the pointer `value` without checking if it is `NULL`. If the allocation fails, the dereference `*value` (and the subsequent `*value = 42`) will cause a null pointer dereference, leading to undefined behavior or a crash.\",\n  \"taint_flow\": {\n    \"source\": \"malloc(sizeof(int))\",\n    \"propagator\": \"Assignment to pointer 'value' without null check\",\n    \"sink\": \"*value\"\n  },\n  \"fix_suggestion\": \"int use_allocation_without_null_check_vulnerable(void) {\\n    int *value = (int *)malloc(sizeof(int));\\n    if (value == NULL) {\\n        return 0;\\n    }\\n    *value = 42;\\n    int result = *value;\\n    free(value);\\n    return result;\\n}\"\n}"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 22382192120,
+      "load_duration": 2579201,
+      "prompt_eval_count": 874,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_duration": 3686932000,
+      "eval_count": 228,
+      "eval_duration": 18200050000,
+      "wall_s": 22.39,
+      "http_status": 200,
+      "functions": [
+        "use_allocation_without_null_check_vulnerable"
+      ]
+    },
+    {
+      "model": "qwen3.8:27b",
+      "created_at": "2026-09-30T12:33:37.777233709Z",
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"cwe\": \"CWE-476\",\n  \"explanation\": \"The function allocates memory using `malloc`, which returns `NULL` on failure. The code immediately dereferences the pointer `value` without checking if it is `NULL`. If the allocation fails, the dereference `*value` (and the subsequent `*value = 42`) will cause a null pointer dereference, leading to undefined behavior or a crash.\",\n  \"taint_flow\": {\n    \"source\": \"malloc(sizeof(int))\",\n    \"propagator\": \"Assignment to pointer 'value' without null check\",\n    \"sink\": \"*value\"\n  },\n  \"fix_suggestion\": \"int use_allocation_without_null_check_vulnerable(void) {\\n    int *value = (int *)malloc(sizeof(int));\\n    if (value == NULL) {\\n        return 0;\\n    }\\n    *value = 42;\\n    int result = *value;\\n    free(value);\\n    return result;\\n}\",\n  \"explainedBy\": \"Ollama / qwen3.8:27b\",\n  \"fix_verification\": {\n    \"status\": \"warning\",\n    \"warnings\": [\n      \"The patched function did not provide decisive evidence that the original vulnerability property was discharged.\"\n    ],\n    \"syntaxStatus\": \"passed\",\n    \"syntaxMessage\": \"gcc -fsyntax-only passed for the complete patched translation unit.\",\n    \"scannerStatus\": \"passed\",\n    \"scannerMessage\": \"Cppcheck verification passed: originating alert removed with no new findings introduced.\",\n    \"regressionStatus\": \"passed\",\n    \"regressionMessage\": \"Cppcheck verification passed: originating alert removed with no new findings introduced.\",\n    \"configuredTestStatus\": \"skipped\",\n    \"configuredTestMessage\": \"Configured repair tests were not run.\",\n    \"witnessStatus\": \"skipped\",\n    \"witnessMessage\": \"Configured repair witness was not run.\",\n    \"propertyStatus\": \"failed\",\n    \"propertyMessage\": \"The patched function did not provide decisive evidence that the original vulnerability property was discharged.\",\n    \"originalEvidenceSha256\": \"bd0f53284cd1c7ab9aade89dc1e09c01146eeb6afe3e560bcf9738a1e91f2590\",\n    \"patchedEvidenceSha256\": \"941241d03e4746101afd325837852aeb681ad45b25e85369393c12bf4af94643\",\n    \"cppcheckRepair\": {\n      \"sourceSha256\": \"a2817df1a0b4f83166b4da52118ba936aa19b85cac9b270047ef85b8a056cbe6\",\n      \"patchedSourceSha256\": \"298e2a277e2bb138fa9361e48b11e53e6bcda3897786a12d064cef9b697d64a2\",\n      \"cppcheckVersion\": \"Cppcheck 2.21.0\",\n      \"configurationSha256\": \"a406b8a956a940bbdaa6562db218667d9fe27a060d64bd75c2836de7c8da869c\",\n      \"baselineDigest\": \"4a5b860860c3d62ec4c238d399bc99fa5d7414679e693c86af52ed8eb8f4ce11\",\n      \"patchedDigest\": \"6fd0a210233ef8d94c54406278b8386443f63f56589fde0e96f5e2218bdf3334\"\n    }\n  }\n}\n```"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 83951375754,
+      "load_duration": 1672826,
+      "prompt_eval_count": 1738,
+      "prompt_eval_cached_count": 362,
+      "prompt_eval_duration": 5059240000,
+      "eval_count": 983,
+      "eval_duration": 78392461000,
+      "wall_s": 83.95,
+      "http_status": 200,
+      "functions": [
+        "use_allocation_without_null_check_vulnerable"
+      ]
+    },
+    {
+      "model": "qwen3.8:27b",
+      "created_at": "2026-09-30T12:33:57.073160238Z",
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"cwe\": \"CWE-134\",\n  \"explanation\": \"The function passes the user-controlled parameter `message` directly as the format string argument to `printf`. If `message` contains format specifiers (e.g., `%s`, `%x`, `%n`), `printf` will interpret them, leading to information disclosure, crashes, or arbitrary memory writes. This is a classic non-literal format string vulnerability.\",\n  \"taint_flow\": {\n    \"source\": \"const char *message (function parameter)\",\n    \"propagator\": \"Direct pass-through without validation or sanitization\",\n    \"sink\": \"printf(message)\"\n  },\n  \"fix_suggestion\": \"void print_message_vulnerable(const char *message) {\\n    printf(\\\"%s\\\", message);\\n}\"\n}\n```"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 18689214201,
+      "load_duration": 1734936,
+      "prompt_eval_count": 839,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_duration": 3519721000,
+      "eval_count": 183,
+      "eval_duration": 14441887000,
+      "wall_s": 18.69,
+      "http_status": 200,
+      "functions": [
+        "print_message_vulnerable"
+      ]
+    },
+    {
+      "model": "qwen3.8:27b",
+      "created_at": "2026-09-30T12:35:57.310380819Z",
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"cwe\": \"CWE-476\",\n  \"explanation\": \"The static analysis tool flagged the dereference of the pointer `value` on line 15 (`*value = 42;`) as a potential null pointer dereference (CWE-476). However, upon inspection of the code, the pointer `value` is explicitly checked for NULL immediately after allocation (lines 13-14). If `value` is NULL, the function returns early. Therefore, at the point of dereference on line 15, `value` is guaranteed to be non-NULL. This is a false positive.\",\n  \"taint_flow\": {\n    \"source\": \"malloc(sizeof(int))\",\n    \"propagator\": \"Assignment to pointer variable 'value'\",\n    \"sink\": \"*value = 42;\"\n  },\n  \"fix_suggestion\": \"int use_allocation_after_null_check_safe(void) {\\n    int *value = (int *)malloc(sizeof(int));\\n    if (value == NULL) {\\n        return 0;\\n    }\\n    *value = 42;\\n    int result = *value;\\n    free(value);\\n    return result;\\n}\"\n}\n```"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 26438304591,
+      "load_duration": 2513153,
+      "prompt_eval_count": 973,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_duration": 4109885000,
+      "eval_count": 274,
+      "eval_duration": 21835340000,
+      "wall_s": 26.44,
+      "http_status": 200,
+      "functions": [
+        "use_allocation_after_null_check_safe"
+      ]
+    },
+    {
+      "model": "qwen3.8:27b",
+      "created_at": "2026-09-30T12:37:08.010397402Z",
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"cwe\": \"CWE-476\",\n  \"explanation\": \"The static analysis tool flagged the dereference of the pointer `value` on line 15 (`*value = 42;`) as a potential null pointer dereference (CWE-476). However, upon inspection of the code, the pointer `value` is explicitly checked for NULL immediately after allocation (lines 13-14). If `value` is NULL, the function returns early. Therefore, at the point of dereference on line 15, `value` is guaranteed to be non-NULL. This is a false positive.\",\n  \"taint_flow\": {\n    \"source\": \"malloc(sizeof(int))\",\n    \"propagator\": \"Assignment to pointer variable 'value'\",\n    \"sink\": \"*value = 42;\"\n  },\n  \"fix_suggestion\": \"int use_allocation_after_null_check_safe(void) {\\n    int *value = (int *)malloc(sizeof(int));\\n    if (value == NULL) {\\n        return 0;\\n    }\\n    *value = 42;\\n    int result = *value;\\n    free(value);\\n    return result;\\n}\",\n  \"explainedBy\": \"Ollama / qwen3.8:27b\",\n  \"fix_verification\": {\n    \"status\": \"warning\",\n    \"warnings\": [\n      \"The originating Semgrep rule still reports 1 finding(s) after patching.\"\n    ],\n    \"syntaxStatus\": \"passed\",\n    \"syntaxMessage\": \"gcc -fsyntax-only passed for the complete patched translation unit.\",\n    \"scannerStatus\": \"failed\",\n    \"scannerMessage\": \"The originating Semgrep rule still reports 1 finding(s) after patching.\",\n    \"regressionStatus\": \"passed\",\n    \"regressionMessage\": \"The active Semgrep rules introduced no new findings in the replacement region.\",\n    \"configuredTestStatus\": \"skipped\",\n    \"configuredTestMessage\": \"Configured repair tests were not run.\",\n    \"witnessStatus\": \"skipped\",\n    \"witnessMessage\": \"Configured repair witness was not run.\",\n    \"propertyStatus\": \"passed\",\n    \"propertyMessage\": \"A null check on 'value' dominates the reported dereference.\",\n    \"propertyDischarge\": \"bounded-safety-evidenced\",\n    \"originalEvidenceSha256\": \"a1b00d415b42f4276cddf7c50d8d9fe7b1a8cc054416781405e118d55c9a73a1\",\n    \"patchedEvidenceSha256\": \"a1b00d415b42f4276cddf7c50d8d9fe7b1a8cc054416781405e118d55c9a73a1\"\n  }\n}\n```"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 59092749081,
+      "load_duration": 1764043,
+      "prompt_eval_count": 1531,
+      "prompt_eval_cached_count": 461,
+      "prompt_eval_duration": 4428646000,
+      "eval_count": 677,
+      "eval_duration": 54152745000,
+      "wall_s": 59.1,
+      "http_status": 200,
+      "functions": [
+        "use_allocation_after_null_check_safe"
+      ]
+    }
+  ],
+  "extension_verification_records": [
+    {
+      "cwe": "CWE-415",
+      "explanation": "The pointer 'items' is freed on line 8, but the pointer value is not set to NULL or reassigned. On line 9, 'free(items)' is called again on the same dangling pointer, resulting in a double-free vulnerability. This can lead to undefined behavior, memory corruption, or potential exploitation.",
+      "taint_flow": {
+        "source": "malloc(4 * sizeof(int))",
+        "propagator": "items pointer is assigned the result of malloc and then passed to free without being invalidated",
+        "sink": "free(items)"
+      },
+      "fix_suggestion": "void release_twice_vulnerable(void) {\n    int *items = (int *)malloc(4 * sizeof(int));\n    if (items == NULL) {\n        return;\n    }\n    free(items);\n    items = NULL;\n}",
+      "explainedBy": "Ollama / qwen3.8:27b",
+      "fix_verification": {
+        "status": "passed",
+        "warnings": [],
+        "syntaxStatus": "passed",
+        "syntaxMessage": "gcc -fsyntax-only passed for the complete patched translation unit.",
+        "scannerStatus": "passed",
+        "scannerMessage": "The complete patched source no longer triggers the originating Semgrep rule.",
+        "regressionStatus": "passed",
+        "regressionMessage": "The active Semgrep rules introduced no new findings in the replacement region.",
+        "configuredTestStatus": "not-configured",
+        "configuredTestMessage": "No project-specific repair test command is configured.",
+        "witnessStatus": "not-configured",
+        "witnessMessage": "No project-specific repair witness command is configured.",
+        "propertyStatus": "passed",
+        "propertyMessage": "The exact reported sink was removed and the originating rule no longer reports the replacement region.",
+        "propertyDischarge": "origin-rule-discharged",
+        "originalEvidenceSha256": "60630fcdffda5b1d15d88bc2f8220b031cfd0ed71acc5a44561e66b74571244a",
+        "patchedEvidenceSha256": "32a43afa4ff44b97534300456f36fbcbf0553d9201449499510499d6ce2649d1"
+      },
+      "explanationSource": "fresh"
+    },
+    {
+      "cwe": "CWE-120",
+      "explanation": "The function uses strcpy() to copy a string from the input parameter into a fixed-size buffer destination[8]. Since strcpy() does not perform bounds checking, if the input string is longer than 7 characters (plus the null terminator), it will overflow the destination buffer, leading to a buffer overflow vulnerability.",
+      "taint_flow": {
+        "source": "input parameter (const char *input)",
+        "propagator": "Direct assignment without bounds checking",
+        "sink": "strcpy(destination, input)"
+      },
+      "fix_suggestion": "void copy_name_vulnerable(const char *input) {\n    char destination[8];\n    size_t len = strlen(input);\n    if (len >= sizeof(destination)) {\n        len = sizeof(destination) - 1;\n    }\n    memcpy(destination, input, len);\n    destination[len] = '\\0';\n}",
+      "explainedBy": "Ollama / qwen3.8:27b",
+      "fix_verification": {
+        "status": "warning",
+        "warnings": [
+          "The patch introduced new Semgrep rule(s) in the replacement region: cwe-119-memcpy-no-bounds, cwe-125-memcpy-src-unbounded, cwe-787-direct-indexed-write."
+        ],
+        "syntaxStatus": "passed",
+        "syntaxMessage": "gcc -fsyntax-only passed for the complete patched translation unit.",
+        "scannerStatus": "passed",
+        "scannerMessage": "The complete patched source no longer triggers the originating Semgrep rule.",
+        "regressionStatus": "failed",
+        "regressionMessage": "The patch introduced new Semgrep rule(s) in the replacement region: cwe-119-memcpy-no-bounds, cwe-125-memcpy-src-unbounded, cwe-787-direct-indexed-write.",
+        "configuredTestStatus": "skipped",
+        "configuredTestMessage": "Configured repair tests were not run.",
+        "witnessStatus": "skipped",
+        "witnessMessage": "Configured repair witness was not run.",
+        "propertyStatus": "passed",
+        "propertyMessage": "The exact reported sink was removed and the originating rule no longer reports the replacement region.",
+        "propertyDischarge": "origin-rule-discharged",
+        "originalEvidenceSha256": "dfdb63604aa63a80c3a2ebcce90023505df085e2832a38581cbbe9ba82af37c0",
+        "patchedEvidenceSha256": "1a91fa8e5c42bd78fa4ce5e1a79e24941e9687fa0625a7aea66707e917347918"
+      },
+      "explanationSource": "fresh"
+    },
+    {
+      "cwe": "CWE-416",
+      "explanation": "The pointer 'value' is deallocated using 'delete' on line 3, invalidating the memory it points to. On line 4, the code attempts to dereference this dangling pointer ('*value') to read the integer value. This constitutes a use-after-free vulnerability, as accessing memory after it has been returned to the heap allocator leads to undefined behavior, potential crashes, or security exploits.",
+      "taint_flow": {
+        "source": "Release of value (delete value)",
+        "propagator": "Dangling pointer state persists",
+        "sink": "*value"
+      },
+      "fix_suggestion": "int read_after_delete_vulnerable() {\n    int *value = new int(42);\n    int result = *value;\n    delete value;\n    return result;\n}",
+      "explainedBy": "Ollama / qwen3.8:27b",
+      "fix_verification": {
+        "status": "passed",
+        "warnings": [],
+        "syntaxStatus": "passed",
+        "syntaxMessage": "g++ -fsyntax-only passed for the complete patched translation unit.",
+        "scannerStatus": "passed",
+        "scannerMessage": "The complete patched source no longer triggers the originating Semgrep rule.",
+        "regressionStatus": "passed",
+        "regressionMessage": "The active Semgrep rules introduced no new findings in the replacement region.",
+        "configuredTestStatus": "not-configured",
+        "configuredTestMessage": "No project-specific repair test command is configured.",
+        "witnessStatus": "not-configured",
+        "witnessMessage": "No project-specific repair witness command is configured.",
+        "propertyStatus": "passed",
+        "propertyMessage": "The exact reported sink was removed and the originating rule no longer reports the replacement region.",
+        "propertyDischarge": "origin-rule-discharged",
+        "originalEvidenceSha256": "d31194012f909b9ef0b0ccdd8a3c1c336c15178ef6256c7968cd51b8a52286fc",
+        "patchedEvidenceSha256": "117b023c4e56b6a6f55479cd4615bf27d88a324fcca4aab2cd2d1f2bbc19cc4e"
+      },
+      "explanationSource": "fresh"
+    },
+    {
+      "cwe": "CWE-476",
+      "explanation": "The function calls malloc() to allocate memory for an integer but immediately dereferences the returned pointer (*value = 42) without checking if the allocation succeeded. If malloc() fails and returns NULL, the subsequent write operation causes a NULL pointer dereference, leading to undefined behavior or a crash.",
+      "taint_flow": {
+        "source": "malloc(sizeof(int))",
+        "propagator": "Assignment to pointer 'value' without NULL check",
+        "sink": "*value = 42"
+      },
+      "fix_suggestion": "int use_allocation_without_null_check_vulnerable(void) {\n    int *value = (int *)malloc(sizeof(int));\n    if (value == NULL) {\n        return -1;\n    }\n    *value = 42;\n    int result = *value;\n    free(value);\n    return result;\n}",
+      "explainedBy": "Ollama / qwen3.8:27b",
+      "fix_verification": {
+        "status": "passed",
+        "warnings": [],
+        "syntaxStatus": "passed",
+        "syntaxMessage": "gcc -fsyntax-only passed for the complete patched translation unit.",
+        "scannerStatus": "passed",
+        "scannerMessage": "The complete patched source no longer triggers the originating Semgrep rule.",
+        "regressionStatus": "passed",
+        "regressionMessage": "The active Semgrep rules introduced no new findings in the replacement region.",
+        "configuredTestStatus": "not-configured",
+        "configuredTestMessage": "No project-specific repair test command is configured.",
+        "witnessStatus": "not-configured",
+        "witnessMessage": "No project-specific repair witness command is configured.",
+        "propertyStatus": "passed",
+        "propertyMessage": "A null check on 'value' dominates the reported dereference.",
+        "propertyDischarge": "bounded-safety-evidenced",
+        "originalEvidenceSha256": "ab1f59f356ed8cf91d49f48bc586d2fab5b664ddf705e18d864cbc6952e12a44",
+        "patchedEvidenceSha256": "ed1aef2dbb7e0ed81c2a1e3ec038c2fd8b9e9cd16aa07334241a4f68a0902a04"
+      },
+      "explanationSource": "fresh"
+    },
+    {
+      "cwe": "CWE-476",
+      "explanation": "The function allocates memory using `malloc`, which returns `NULL` on failure. The code immediately dereferences the pointer `value` without checking if it is `NULL`. If the allocation fails, the dereference `*value` (and the subsequent `*value = 42`) will cause a null pointer dereference, leading to undefined behavior or a crash.",
+      "taint_flow": {
+        "source": "malloc(sizeof(int))",
+        "propagator": "Assignment to pointer 'value' without null check",
+        "sink": "*value"
+      },
+      "fix_suggestion": "int use_allocation_without_null_check_vulnerable(void) {\n    int *value = (int *)malloc(sizeof(int));\n    if (value == NULL) {\n        return 0;\n    }\n    *value = 42;\n    int result = *value;\n    free(value);\n    return result;\n}",
+      "explainedBy": "Ollama / qwen3.8:27b",
+      "fix_verification": {
+        "status": "warning",
+        "warnings": [
+          "The patched function did not provide decisive evidence that the original vulnerability property was discharged."
+        ],
+        "syntaxStatus": "passed",
+        "syntaxMessage": "gcc -fsyntax-only passed for the complete patched translation unit.",
+        "scannerStatus": "passed",
+        "scannerMessage": "Cppcheck verification passed: originating alert removed with no new findings introduced.",
+        "regressionStatus": "passed",
+        "regressionMessage": "Cppcheck verification passed: originating alert removed with no new findings introduced.",
+        "configuredTestStatus": "skipped",
+        "configuredTestMessage": "Configured repair tests were not run.",
+        "witnessStatus": "skipped",
+        "witnessMessage": "Configured repair witness was not run.",
+        "propertyStatus": "failed",
+        "propertyMessage": "The patched function did not provide decisive evidence that the original vulnerability property was discharged.",
+        "originalEvidenceSha256": "bd0f53284cd1c7ab9aade89dc1e09c01146eeb6afe3e560bcf9738a1e91f2590",
+        "patchedEvidenceSha256": "941241d03e4746101afd325837852aeb681ad45b25e85369393c12bf4af94643",
+        "cppcheckRepair": {
+          "sourceSha256": "a2817df1a0b4f83166b4da52118ba936aa19b85cac9b270047ef85b8a056cbe6",
+          "patchedSourceSha256": "298e2a277e2bb138fa9361e48b11e53e6bcda3897786a12d064cef9b697d64a2",
+          "cppcheckVersion": "Cppcheck 2.21.0",
+          "configurationSha256": "a406b8a956a940bbdaa6562db218667d9fe27a060d64bd75c2836de7c8da869c",
+          "baselineDigest": "44f84baeec69718ec8d9c01e436437fd1b7231f31638cd45f12cf396b7c42a3e",
+          "patchedDigest": "6fd0a210233ef8d94c54406278b8386443f63f56589fde0e96f5e2218bdf3334"
+        }
+      },
+      "explanationSource": "fresh"
+    },
+    {
+      "cwe": "CWE-134",
+      "explanation": "The function passes the user-controlled parameter `message` directly as the format string argument to `printf`. If `message` contains format specifiers (e.g., `%s`, `%x`, `%n`), `printf` will interpret them, leading to information disclosure, crashes, or arbitrary memory writes. This is a classic non-literal format string vulnerability.",
+      "taint_flow": {
+        "source": "const char *message (function parameter)",
+        "propagator": "Direct pass-through without validation or sanitization",
+        "sink": "printf(message)"
+      },
+      "fix_suggestion": "void print_message_vulnerable(const char *message) {\n    printf(\"%s\", message);\n}",
+      "explainedBy": "Ollama / qwen3.8:27b",
+      "fix_verification": {
+        "status": "passed",
+        "warnings": [],
+        "syntaxStatus": "passed",
+        "syntaxMessage": "gcc -fsyntax-only passed for the complete patched translation unit.",
+        "scannerStatus": "passed",
+        "scannerMessage": "The complete patched source no longer triggers the originating Semgrep rule.",
+        "regressionStatus": "passed",
+        "regressionMessage": "The active Semgrep rules introduced no new findings in the replacement region.",
+        "configuredTestStatus": "not-configured",
+        "configuredTestMessage": "No project-specific repair test command is configured.",
+        "witnessStatus": "not-configured",
+        "witnessMessage": "No project-specific repair witness command is configured.",
+        "propertyStatus": "passed",
+        "propertyMessage": "The exact reported sink was removed and the originating rule no longer reports the replacement region.",
+        "propertyDischarge": "origin-rule-discharged",
+        "originalEvidenceSha256": "a96f712753006aea063199ff919a3628ee987cc60d159f7dce7d8b8f02c16160",
+        "patchedEvidenceSha256": "a28a5fb608a0c96bb1323126e68989b53ef2b3eb4180316b15bc7cca74ed7c01"
+      },
+      "explanationSource": "fresh"
+    },
+    {
+      "cwe": "CWE-476",
+      "explanation": "The static analysis tool flagged the dereference of the pointer `value` on line 15 (`*value = 42;`) as a potential null pointer dereference (CWE-476). However, upon inspection of the code, the pointer `value` is explicitly checked for NULL immediately after allocation (lines 13-14). If `value` is NULL, the function returns early. Therefore, at the point of dereference on line 15, `value` is guaranteed to be non-NULL. This is a false positive.",
+      "taint_flow": {
+        "source": "malloc(sizeof(int))",
+        "propagator": "Assignment to pointer variable 'value'",
+        "sink": "*value = 42;"
+      },
+      "fix_suggestion": "int use_allocation_after_null_check_safe(void) {\n    int *value = (int *)malloc(sizeof(int));\n    if (value == NULL) {\n        return 0;\n    }\n    *value = 42;\n    int result = *value;\n    free(value);\n    return result;\n}",
+      "explainedBy": "Ollama / qwen3.8:27b",
+      "fix_verification": {
+        "status": "warning",
+        "warnings": [
+          "The originating Semgrep rule still reports 1 finding(s) after patching."
+        ],
+        "syntaxStatus": "passed",
+        "syntaxMessage": "gcc -fsyntax-only passed for the complete patched translation unit.",
+        "scannerStatus": "failed",
+        "scannerMessage": "The originating Semgrep rule still reports 1 finding(s) after patching.",
+        "regressionStatus": "passed",
+        "regressionMessage": "The active Semgrep rules introduced no new findings in the replacement region.",
+        "configuredTestStatus": "skipped",
+        "configuredTestMessage": "Configured repair tests were not run.",
+        "witnessStatus": "skipped",
+        "witnessMessage": "Configured repair witness was not run.",
+        "propertyStatus": "passed",
+        "propertyMessage": "A null check on 'value' dominates the reported dereference.",
+        "propertyDischarge": "bounded-safety-evidenced",
+        "originalEvidenceSha256": "a1b00d415b42f4276cddf7c50d8d9fe7b1a8cc054416781405e118d55c9a73a1",
+        "patchedEvidenceSha256": "a1b00d415b42f4276cddf7c50d8d9fe7b1a8cc054416781405e118d55c9a73a1"
+      },
+      "explanationSource": "fresh"
+    }
+  ],
+  "cleanup": {
+    "requests": 10,
+    "completed": 10,
+    "active_tunnels": 0,
+    "kaggle_session": "stopped"
+  }
+}

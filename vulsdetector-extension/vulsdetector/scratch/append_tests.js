@@ -1,0 +1,2 @@
+const fs = require('fs');
+fs.appendFileSync('tests/corpus/path_traversal.cpp', '\nvoid pt_deceptive_1(const char* user_path) { auto p = std::filesystem::weakly_canonical(user_path); /* relative(p) */ std::ifstream f(p); }\nvoid pt_deceptive_2(const char* user_path) { auto p = std::filesystem::weakly_canonical(user_path); const char* padding = "long string to shift index"; std::ifstream f(p); auto rel = std::filesystem::relative(p, "base"); if (rel == "..") return; }\n');

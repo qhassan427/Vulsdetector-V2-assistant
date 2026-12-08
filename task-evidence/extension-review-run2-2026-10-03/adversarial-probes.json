@@ -1,0 +1,83 @@
+[
+  {
+    "probe": "saved result adjudicated against later unsaved buffer",
+    "reproduced": true,
+    "published": 1,
+    "evidenceSource": "UNSAVED_V2"
+  },
+  {
+    "probe": "persistent worker scans changed buffer under saved fingerprint",
+    "reproduced": true,
+    "scanText": "UNSAVED_V2"
+  },
+  {
+    "probe": "runSemgrep with parser errors and no coverage collector",
+    "reproduced": true,
+    "resultCount": 0,
+    "throws": false
+  },
+  {
+    "probe": "originating repair rule ignores scanner parser errors",
+    "reproduced": true,
+    "resultCount": 0,
+    "throws": false,
+    "note": "Actual originating-rule runner and result mapper, synthetic Semgrep JSON. Full certificate issuance on a real scanner parse failure was not attempted."
+  },
+  {
+    "probe": "disposed persistent manager still launches fallback",
+    "reproduced": true,
+    "fallbackCalls": 1
+  },
+  {
+    "probe": "virtual window splits one thirty-finding cluster",
+    "reproduced": true,
+    "wholeCluster": 30,
+    "shownClusterCount": 10
+  },
+  {
+    "probe": "provider wrapper follows 307 to non-loopback hostname with prompt body",
+    "reproduced": true,
+    "bodyTransferred": true,
+    "targetPassesLoopbackGuard": false,
+    "localMachineOnly": true,
+    "note": "Synthetic body sent between two addresses of this same machine; no user source or external recipient involved. Initial endpoint passes strict guard, redirected hostname fails it."
+  },
+  {
+    "probe": "recorded compiler and Semgrep version drift accepted by certificate validator",
+    "reproduced": true,
+    "issuedToolVersion": "version-A",
+    "currentStubToolVersion": "version-B",
+    "validation": true,
+    "note": "Actual certificate creation and validation functions, stubbed version provider. Post-apply verification remains a separate defense."
+  },
+  {
+    "probe": "Problems quick fix exposes direct edit without certificate validation",
+    "reproduced": true,
+    "dirtyDocument": true,
+    "certificatePresent": false,
+    "directEditReturned": true,
+    "validatorCalls": 0,
+    "applyCommandPresent": false,
+    "note": "Actual code-action provider, in-memory stale candidate and fake VS Code types; no edit applied."
+  },
+  {
+    "probe": "Problems quick fix uses normalized offset directly in CRLF document",
+    "reproduced": true,
+    "actualStart": 7,
+    "expectedStart": 8,
+    "note": "Actual code-action provider; no edit applied."
+  },
+  {
+    "probe": "single-file CodeQL analysis failure returns zero findings",
+    "reproduced": true,
+    "resultCount": 0,
+    "throws": false
+  },
+  {
+    "probe": "single-file CodeQL remaps another same-basename file to selected file",
+    "reproduced": true,
+    "inputUri": "another-folder/review.cpp",
+    "reportedAsSelectedFile": true,
+    "note": "Synthetic SARIF from shared DB, actual single-file parser. No CodeQL CLI run."
+  }
+]

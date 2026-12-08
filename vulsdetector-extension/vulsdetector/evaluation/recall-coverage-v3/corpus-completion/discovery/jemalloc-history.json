@@ -1,0 +1,298 @@
+{
+  "project": "jemalloc/jemalloc",
+  "remote": "https://github.com/jemalloc/jemalloc.git",
+  "head": "3983999883e13eeb0ec3f2dc9d0690d4252e18e7",
+  "commitsInspected": 3814,
+  "items": [
+    {
+      "project": "jemalloc/jemalloc",
+      "revision": "2b63cdbdc98de0785763c6b816a035dc9f4589f3",
+      "parents": [
+        "6957341f190b8c66a197e181d5f413d4c77526c2"
+      ],
+      "title": "Fix SEC shard count integer overflow (#2892)",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/jemalloc/jemalloc/commit/2b63cdbdc98de0785763c6b816a035dc9f4589f3"
+    },
+    {
+      "project": "jemalloc/jemalloc",
+      "revision": "dfb276f03555230bc8cecd372c9287e1074585b2",
+      "parents": [
+        "2f4db8cf5dad7f53164bef13a2c5b49e1195d042"
+      ],
+      "title": "Speculative fix for Veracode integer overflow/underflow in sz.h",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/jemalloc/jemalloc/commit/dfb276f03555230bc8cecd372c9287e1074585b2"
+    },
+    {
+      "project": "jemalloc/jemalloc",
+      "revision": "6b245225459fd09132c877b83a91725cb56097da",
+      "parents": [
+        "136d342aa09434860846073b173f889d908bafec"
+      ],
+      "title": "Fix numeric overflow checks in size classes",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/jemalloc/jemalloc/commit/6b245225459fd09132c877b83a91725cb56097da"
+    },
+    {
+      "project": "jemalloc/jemalloc",
+      "revision": "c2d57040f0d281449febb9bb80287e63bfb271fe",
+      "parents": [
+        "eab2b29736a3f499f7be1236950ed9aab57c4267"
+      ],
+      "title": "Fix out-of-bounds write in malloc_vsnprintf when size is 0",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/jemalloc/jemalloc/commit/c2d57040f0d281449febb9bb80287e63bfb271fe"
+    },
+    {
+      "project": "jemalloc/jemalloc",
+      "revision": "fd60645260b74645cd606bb6a48464890ab39dee",
+      "parents": [
+        "5e460bfea25c39d9bf8ea0077c3b6740e9515487"
+      ],
+      "title": "Add one more check to double free validation.",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/jemalloc/jemalloc/commit/fd60645260b74645cd606bb6a48464890ab39dee"
+    },
+    {
+      "project": "jemalloc/jemalloc",
+      "revision": "52fa9577ba8fa94f41c8c92f845a74c3fb04db80",
+      "parents": [
+        "17881ebbfd76529904e826f425f3266834cf3a75"
+      ],
+      "title": "Fix integer overflow in test/unit/hash.c",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/jemalloc/jemalloc/commit/52fa9577ba8fa94f41c8c92f845a74c3fb04db80"
+    },
+    {
+      "project": "jemalloc/jemalloc",
+      "revision": "1897f185d2c06307fefc4d8f4512eeb13c474999",
+      "parents": [
+        "b04e7666f2f29de096a170c49cb49cd8f308b7e1"
+      ],
+      "title": "Fix safety_check segfault in double free test",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/jemalloc/jemalloc/commit/1897f185d2c06307fefc4d8f4512eeb13c474999"
+    },
+    {
+      "project": "jemalloc/jemalloc",
+      "revision": "42daa1ac4405a06ed79f68dc2c0ca8c5ad477ecd",
+      "parents": [
+        "36366f3c4c741723369853c923e56999716398fc"
+      ],
+      "title": "Add double free detection using slab bitmap for debug build",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/jemalloc/jemalloc/commit/42daa1ac4405a06ed79f68dc2c0ca8c5ad477ecd"
+    },
+    {
+      "project": "jemalloc/jemalloc",
+      "revision": "36366f3c4c741723369853c923e56999716398fc",
+      "parents": [
+        "adc70c051135ac8909ca37492d7b104150077033"
+      ],
+      "title": "Add double free detection in thread cache for debug build",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/jemalloc/jemalloc/commit/36366f3c4c741723369853c923e56999716398fc"
+    },
+    {
+      "project": "jemalloc/jemalloc",
+      "revision": "ed5fc14b28ca62a6ba57b65adf557e1ef09037f0",
+      "parents": [
+        "25517b852e76b429d4a97f4c96606263b2a9c209"
+      ],
+      "title": "Use volatile to workaround buffer overflow false positives.",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/jemalloc/jemalloc/commit/ed5fc14b28ca62a6ba57b65adf557e1ef09037f0"
+    },
+    {
+      "project": "jemalloc/jemalloc",
+      "revision": "20f9802e4f25922884448d9581c66d76cc905c0c",
+      "parents": [
+        "8c59c44ffa83bab0f73d5cc8f7d0bbc8d649220b"
+      ],
+      "title": "Avoid overflow warnings in test/unit/safety_check.",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/jemalloc/jemalloc/commit/20f9802e4f25922884448d9581c66d76cc905c0c"
+    },
+    {
+      "project": "jemalloc/jemalloc",
+      "revision": "b75822bc6e5cbbf463c611d8dea32857f8de9d3e",
+      "parents": [
+        "06aac61c4b261e5d1c8dcf3c7dd7921e9e395d62"
+      ],
+      "title": "Implement use-after-free detection using junk and stash.",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/jemalloc/jemalloc/commit/b75822bc6e5cbbf463c611d8dea32857f8de9d3e"
+    },
+    {
+      "project": "jemalloc/jemalloc",
+      "revision": "3de19ba401bd752af37e4f235878f764c8ba55fb",
+      "parents": [
+        "be9548f2bef30b75294fdd0eb6721d1bf6e6a56a"
+      ],
+      "title": "Eagerly detect double free and sized dealloc bugs for large sizes.",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/jemalloc/jemalloc/commit/3de19ba401bd752af37e4f235878f764c8ba55fb"
+    },
+    {
+      "project": "jemalloc/jemalloc",
+      "revision": "22bc75ee3e98fb45058fbee45210ed3ab65da6f4",
+      "parents": [
+        "93d61518005d868c08b597a2d39bdd1775b2a211"
+      ],
+      "title": "Workaround the stringop-overflow check false positives.",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/jemalloc/jemalloc/commit/22bc75ee3e98fb45058fbee45210ed3ab65da6f4"
+    },
+    {
+      "project": "jemalloc/jemalloc",
+      "revision": "1bac516aaae4582eb1a6f58ae58fa13c27de95a6",
+      "parents": [
+        "767ffa2b5f79d0f8458aceab3e628e27fe7a88dc"
+      ],
+      "title": "Optimize compute_size_with_overflow().",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/jemalloc/jemalloc/commit/1bac516aaae4582eb1a6f58ae58fa13c27de95a6"
+    },
+    {
+      "project": "jemalloc/jemalloc",
+      "revision": "767ffa2b5f79d0f8458aceab3e628e27fe7a88dc",
+      "parents": [
+        "d27f29b468ae3e9d2b1da4a9880351d76e5a1662"
+      ],
+      "title": "Fix compute_size_with_overflow().",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/jemalloc/jemalloc/commit/767ffa2b5f79d0f8458aceab3e628e27fe7a88dc"
+    },
+    {
+      "project": "jemalloc/jemalloc",
+      "revision": "871a9498e13572f99451ed88db36cda6c9fecf8f",
+      "parents": [
+        "d51139c33c180a59dcee0c3880b8261f075139b3"
+      ],
+      "title": "Fix size class overflow bugs.",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/jemalloc/jemalloc/commit/871a9498e13572f99451ed88db36cda6c9fecf8f"
+    },
+    {
+      "project": "jemalloc/jemalloc",
+      "revision": "9d2c10f2e83e9a357630bebd220e02a2ef95d6fa",
+      "parents": [
+        "e3195fa4a54344cf707d30e510e91ed43f5a8b84"
+      ],
+      "title": "Add more HUGE_MAXCLASS overflow checks.",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/jemalloc/jemalloc/commit/9d2c10f2e83e9a357630bebd220e02a2ef95d6fa"
+    },
+    {
+      "project": "jemalloc/jemalloc",
+      "revision": "0c516a00c4cb28cff55ce0995f756b5aae074c9e",
+      "parents": [
+        "767d85061a6fb88ec977bbcd9b429a43aff391e6"
+      ],
+      "title": "Make *allocx() size class overflow behavior defined.",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/jemalloc/jemalloc/commit/0c516a00c4cb28cff55ce0995f756b5aae074c9e"
+    },
+    {
+      "project": "jemalloc/jemalloc",
+      "revision": "ecae12323d44cd739662051a2b9a5965cbe0e965",
+      "parents": [
+        "aac93f414eaeea8b84e14bd9b6a2430828ba700d"
+      ],
+      "title": "Fix overflow in prng_range().",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/jemalloc/jemalloc/commit/ecae12323d44cd739662051a2b9a5965cbe0e965"
+    },
+    {
+      "project": "jemalloc/jemalloc",
+      "revision": "9a505b768cd50bffbfaa3a993df9117e7454134e",
+      "parents": [
+        "aca490f004bffa619319aec718fc74e9855b45ae"
+      ],
+      "title": "Centralize xallocx() size[+extra] overflow checks.",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/jemalloc/jemalloc/commit/9a505b768cd50bffbfaa3a993df9117e7454134e"
+    },
+    {
+      "project": "jemalloc/jemalloc",
+      "revision": "aca490f004bffa619319aec718fc74e9855b45ae",
+      "parents": [
+        "78ae1ac486ffd7953536786c9a5f9dc2bda78858"
+      ],
+      "title": "Add more xallocx() overflow tests.",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/jemalloc/jemalloc/commit/aca490f004bffa619319aec718fc74e9855b45ae"
+    },
+    {
+      "project": "jemalloc/jemalloc",
+      "revision": "4acb6c7ff3411ddc4d180b0cbdba4fd2c3651ef0",
+      "parents": [
+        "8f57e3f1aeb86021b3d078b825bc8c42b2a9af6f"
+      ],
+      "title": "Fix ixallocx_prof() size+extra overflow.",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/jemalloc/jemalloc/commit/4acb6c7ff3411ddc4d180b0cbdba4fd2c3651ef0"
+    },
+    {
+      "project": "jemalloc/jemalloc",
+      "revision": "dde067264db6b801f7ffae9616a35dba5d2d9ad4",
+      "parents": [
+        "7ae1239177c2e2d4e57d03468539f522bb38406a"
+      ],
+      "title": "Fix an integer overflow bug in {size2index,s2u}_compute().",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/jemalloc/jemalloc/commit/dde067264db6b801f7ffae9616a35dba5d2d9ad4"
+    },
+    {
+      "project": "jemalloc/jemalloc",
+      "revision": "241abc601b947c5e0e56791bd73a924ce872b4a1",
+      "parents": [
+        "0a9f9a4d511e0c3343ff26e04d9592fefd96c2bc"
+      ],
+      "title": "Fix size class overflow handling when profiling is enabled.",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/jemalloc/jemalloc/commit/241abc601b947c5e0e56791bd73a924ce872b4a1"
+    },
+    {
+      "project": "jemalloc/jemalloc",
+      "revision": "fbd8d773ad0230ffba4e2c296dac3edcac9ca27e",
+      "parents": [
+        "bc45d41d23bac598dbd38e5aac5a85b43d24bc04"
+      ],
+      "title": "Fix unsigned comparison underflow.",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/jemalloc/jemalloc/commit/fbd8d773ad0230ffba4e2c296dac3edcac9ca27e"
+    },
+    {
+      "project": "jemalloc/jemalloc",
+      "revision": "2850e90d0d42d0e2b54864949bfa41c59c3a8dc9",
+      "parents": [
+        "5f60afa01eb2cf7d44024d162a1ecc6cceedcca1"
+      ],
+      "title": "Remove flawed alignment-related overflow test.",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/jemalloc/jemalloc/commit/2850e90d0d42d0e2b54864949bfa41c59c3a8dc9"
+    },
+    {
+      "project": "jemalloc/jemalloc",
+      "revision": "a184d3fcdecfaaf694029fb375d023882aea444e",
+      "parents": [
+        "2b51a3e9e9bfebf081d25dfa92f3cd89e4a8ed73"
+      ],
+      "title": "Fix/remove flawed alignment-related overflow tests.",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/jemalloc/jemalloc/commit/a184d3fcdecfaaf694029fb375d023882aea444e"
+    },
+    {
+      "project": "jemalloc/jemalloc",
+      "revision": "47e57f9bdadfaf999c9dea5d126edf3a4f1b2995",
+      "parents": [
+        "1dcb4f86b23a5760f5a717ace716360b63b33fad"
+      ],
+      "title": "Avoid overflow in arena_run_regind().",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/jemalloc/jemalloc/commit/47e57f9bdadfaf999c9dea5d126edf3a4f1b2995"
+    }
+  ]
+}

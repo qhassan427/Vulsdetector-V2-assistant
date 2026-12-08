@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "originalProductInputsChanged": [],
+  "contractVersion": 1,
+  "contractHashes": [
+    {
+      "file": "src/scanOutcome.ts",
+      "sha256": "0e0ae7ae6f20228a3027d3d3207e003eec6968d2236fc7c355f0294f88955bcc"
+    },
+    {
+      "file": "src/sourceDiscovery.ts",
+      "sha256": "a8df2c3af50e8ab45bf1382e6797ddccca5d328d016206e3d848cf11dd669db3"
+    },
+    {
+      "file": "src/semgrepOutcome.ts",
+      "sha256": "c96f56bef9281f9b88f78b503bf31f26450270c47917dfd2afa63a08b7bbd2a8"
+    },
+    {
+      "file": "src/scanCampaign.ts",
+      "sha256": "338d8275d24c9680c307cc6ff7937768c4ecd51968cb43c162f39b6e91a86ffa"
+    },
+    {
+      "file": "scripts/fixtures/coverage_campaign.cjs",
+      "sha256": "8375cc6230703297de3db166b8e6fed7fb5bb05b998110cde23c8212b1fb2eba"
+    }
+  ],
+  "baselineMeasurement": "not-run-no-fresh-corpus",
+  "scope": "G1 coverage UI adapter only; G2/G4 await S3",
+  "knownLimitations": [
+    "No accuracy improvement measured",
+    "No actual UI acceptance performed",
+    "Privileged Windows file-symlink test skipped with EPERM"
+  ]
+}

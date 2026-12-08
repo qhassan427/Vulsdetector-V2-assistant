@@ -1,0 +1,160 @@
+\chapter{Literature Review}
+This chapter reviews work on combining static analysis with language models for vulnerability detection, the evidence on how reliable such models are, and approaches in which a symbolic component checks what a model proposes. The FYP-I report reviewed learned vulnerability classifiers (VulBERTa \cite{hanif2022} and ReGVD \cite{NguyenReGVD}), a study of AI-generated code \cite{schreiber2025} and a realistic LLM evaluation \cite{carletti2025}. Because the FYP-II system no longer uses a classifier to filter alerts, this chapter keeps the items that bear on the final design and adds work on the question FYP-II addresses: who, or what, should be allowed to decide whether an alert is real.
+
+\section{Related Research}
+
+\subsection{Research Item 1: IRIS: LLM-Assisted Static Analysis for Detecting Security Vulnerabilities (Li et al., 2025)}
+\subsubsection{Summary of the research item}
+IRIS combines an LLM with CodeQL for whole-repository vulnerability detection in Java \cite{li2024iris}. The model infers taint specifications (which library calls act as sources and sinks), CodeQL computes data-flow paths using those specifications, and the model then performs a contextual review of the candidate paths. On CWE-Bench-Java, a new dataset of 120 manually validated vulnerabilities in real Java projects, CodeQL alone detected 27 vulnerabilities while IRIS with GPT-4 detected 55 and reduced the average false discovery rate by five percentage points. IRIS also found four previously unknown vulnerabilities.
+
+\subsubsection{Critical analysis of the research item}
+IRIS shows that a model can supply the specifications that a static analyzer lacks, and that doing so can double the number of vulnerabilities found. The cost is that the model's output becomes part of the analysis: an incorrect specification or an incorrect path review changes the result without any check on the model's claim. The evaluation reports detection and false discovery rate, but not how often a real vulnerability was dismissed during contextual review. The method targets taint-style weaknesses in Java and runs as an offline batch analysis.
+
+\subsubsection{Relationship to the proposed research work}
+IRIS was the base paper of FYP-I, which reproduced it on one Java benchmark. FYP-II takes the opposite position on one design decision. VulsDetector also retrieves facts that the flagged code lacks, but it obtains them from the repository source rather than from a model, and it never lets a model-supplied fact decide a verdict.
+
+\subsection{Research Item 2: Enhancing Static Analysis for Practical Bug Detection: An LLM-Integrated Approach (Li et al., 2024)}
+\subsubsection{Summary of the research item}
+LLift targets use-before-initialization bugs in the Linux kernel \cite{li2024llift}. The UBITect static analyzer leaves many cases undecided because resolving them requires reasoning about the post-conditions of called functions. LLift asks an LLM to perform that reasoning, guided by constraints from the static analysis. On nearly 300 undecided UBITect cases it reached a precision of about 50\%, found no missed bugs on its evaluated set, and identified 13 previously unknown bugs in the kernel.
+
+\subsubsection{Critical analysis of the research item}
+LLift is a clear example of using a model only for the cases a static analyzer cannot decide, which keeps the analyzer's scalability. Its results also show the limits of that substitution: half of the reports it confirmed were false. The study concerns one bug class in one code base, and the model's decisions on the undecided cases are not themselves checked.
+
+\subsubsection{Relationship to the proposed research work}
+LLift and VulsDetector start from the same observation: some alerts cannot be decided because of facts the analyzer does not have. LLift fills that gap with model reasoning. VulsDetector instead names the missing fact, tries to retrieve it from source and, if it cannot, leaves the finding unresolved and visible.
+
+\subsection{Research Item 3: ZeroFalse: Improving Precision in Static Analysis with LLMs (Iranmanesh et al., 2025)}
+\subsubsection{Summary of the research item}
+ZeroFalse reduces false positives from SAST tools \cite{iranmanesh2025zerofalse}. It treats each analyzer finding as a structured contract, enriches it with flow-sensitive traces, contextual evidence and CWE-specific knowledge, and asks an LLM to decide whether the finding is real. Across ten LLMs, the best models reached F1 scores of 0.912 on the OWASP Java Benchmark and 0.955 on the OpenVuln dataset, with precision and recall above 90\%. CWE-specific prompts outperformed generic prompts.
+
+\subsubsection{Critical analysis of the research item}
+The high F1 scores show that well-structured evidence helps a model decide. The OWASP Java Benchmark is synthetic, however, and the evaluation measures agreement with labels rather than the absence of incorrect dismissals. Because the LLM is the final adjudicator, a convincing but wrong judgement removes a true positive without a trace. The work is a preprint and its evaluated datasets are mainly Java.
+
+\subsubsection{Relationship to the proposed research work}
+ZeroFalse is the closest work to VulsDetector in vocabulary: both treat an analyzer finding as a contract to be adjudicated against evidence. The difference is the adjudicator. In VulsDetector a symbolic judge decides, and only when the cited source facts entitle the verdict; the language model's opinion is shown beside the finding but cannot change it.
+
+\subsection{Research Item 4: LLM Meets Bounded Model Checking: Neuro-symbolic Loop Invariant Inference (Wu et al., 2024)}
+\subsubsection{Summary of the research item}
+LaM4Inv infers loop invariants for program verification by combining LLMs with symbolic checking \cite{wu2024lam4inv}. The model proposes candidate invariants, bounded model checking filters out incorrect predicates, the remaining predicates are reassembled into new candidates, and an SMT solver verifies each candidate. Counterexamples are fed back into the next prompt. On a benchmark of 316 problems, LaM4Inv produced invariants for 309, at least 90 more than the eight methods it was compared with.
+
+\subsubsection{Critical analysis of the research item}
+The key property of this design is that the model is never trusted: every invariant that is returned has been checked by a solver, so an incorrect model suggestion costs time but cannot produce a wrong result. The approach is evaluated on small C programs with loops for invariant synthesis, not on vulnerability detection or alert triage.
+
+\subsubsection{Relationship to the proposed research work}
+LaM4Inv is the closest methodological relative of VulsDetector. Both follow the principle that a model may propose but a symbolic component must check. VulsDetector applies that principle to the triage of static-analysis alerts and to repair: a model may suggest a fix, but only checks run by the extension can mark it verified.
+
+\subsection{Research Item 5: Vulnerability Detection with Code Language Models: How Far Are We? (Ding et al., 2025)}
+\subsubsection{Summary of the research item}
+Ding et al. examine the datasets used to train and evaluate code language models for vulnerability detection \cite{ding2025primevul}. They find poor label accuracy and high duplication in existing datasets and introduce PrimeVul, which uses stricter labelling, de-duplication and chronological splits. On PrimeVul, a 7B model that scored 68.26\% F1 on BigVul scored only 3.09\% F1. GPT-3.5 and GPT-4 did not close the gap, and in a pairwise evaluation that asks a model to distinguish vulnerable code from its patched version, results were close to random guessing.
+
+\subsubsection{Critical analysis of the research item}
+The study is a careful correction of earlier, inflated results, and its pairwise setting directly tests whether a model understands the vulnerability rather than surface features. It evaluates detection at the function level, so it does not address whether models perform better when given repository context.
+
+\subsubsection{Relationship to the proposed research work}
+PrimeVul supports keeping language models out of the deciding role in VulsDetector. It also provides realistic vulnerable and patched C/C++ functions, which FYP-II uses to test whether the evidence judge wrongly declares real vulnerabilities safe.
+
+\subsection{Research Item 6: To Err is Machine: Vulnerability Detection Challenges LLM Reasoning (Steenhoek et al., 2024)}
+\subsubsection{Summary of the research item}
+Steenhoek et al. treat vulnerability detection as a code reasoning task \cite{steenhoek2024err}. State-of-the-art models reached only 54.5\% balanced accuracy in their evaluation. Error analysis showed that the models struggled with the code semantics that matter for vulnerabilities, especially subtle differences caused by small textual changes. Better prompts, larger models, more pre-training data and fine-tuning did not lead to significant improvements, and adding domain knowledge to prompts helped only partially because the models still failed at multi-step reasoning about relations between variables.
+
+\subsubsection{Critical analysis of the research item}
+The detailed error analysis explains \emph{why} models fail, which is more useful for design than a single score. The study is available as a preprint and works at the function level, so its conclusions apply most directly to models that decide from a single function.
+
+\subsubsection{Relationship to the proposed research work}
+Reasoning about relations between variables, which the study identifies as a point where models fail, is exactly what a bounds alert requires, for example relating a write length to a buffer capacity. VulsDetector therefore makes those relations explicit as cited facts and checks them symbolically instead of asking a model to infer them.
+
+\subsection{Research Item 7: An Empirical Study on the Effectiveness of Static C Code Analyzers for Vulnerability Detection (Lipp et al., 2022)}
+\subsubsection{Summary of the research item}
+Lipp et al. propose an automated method for evaluating static C analyzers against CVE reports and apply it to five free and open-source analyzers and one commercial analyzer \cite{lipp2022sast}. The benchmark consists of 27 projects with 1.15 million lines of code and 192 known vulnerabilities. The analyzers missed between 47\% and 80\% of the vulnerabilities. Combining analyzers reduced the miss rate to between 30\% and 69\%, at the cost of flagging 15 percentage points more functions.
+
+\subsubsection{Critical analysis of the research item}
+The study's use of real CVEs rather than synthetic bugs gives a realistic picture of analyzer recall and shows how much better tools appear on synthetic suites. It measures detection at the function level and does not evaluate how developers triage the resulting alerts.
+
+\subsubsection{Relationship to the proposed research work}
+These results motivate two VulsDetector decisions: running several engines together, and evaluating on real projects as well as on the Juliet suite. They also show that improving triage cannot recover vulnerabilities that no analyzer reports, which is why FYP-II reports detection and adjudication as separate measurements.
+
+\subsection{Research Item 8: Copiloting the Copilots: Fusing Large Language Models with Completion Engines for Automated Program Repair (Wei et al., 2023)}
+\subsubsection{Summary of the research item}
+Repilot generates patches by letting an LLM and a completion engine work together \cite{wei2023}. The completion engine prunes tokens that would make the program invalid and completes tokens it can determine. On subsets of Defects4J 1.2 and 2.0, Repilot fixed 27\% and 47\% more bugs, respectively, than the techniques it was compared with, and produced more valid patches than the base model under the same budget.
+
+\subsubsection{Critical analysis of the research item}
+Repilot shows that program information can constrain a model during generation and reduce invalid patches. Validity, however, means that the patch compiles and passes the available tests; it does not guarantee that the repair addresses a security property. The evaluation concerns Java bugs.
+
+\subsubsection{Relationship to the proposed research work}
+Repilot constrains a patch while it is being generated. VulsDetector checks a patch after generation: it reruns the originating scanner rule, checks for new findings and checks the property relevant to the finding before a repair can be marked verified.
+
+\subsection{Research Item 9: LLMs in Software Security: A Survey of Vulnerability Detection Techniques and Insights (Sheng et al., 2026)}
+\subsubsection{Summary of the research item}
+Sheng et al. present a systematic survey of LLM-based software vulnerability detection in \emph{ACM Computing Surveys} \cite{sheng2025survey}. They organize the field along a taxonomy covering problem formulations, model families (encoder-only models such as BERT and CodeBERT alongside autoregressive GPT-style models), and application strategies including prompt engineering, fine-tuning, retrieval-augmented generation, and combinations with program analysis. The survey also reviews benchmark datasets, execution setups, and evaluation metrics, and examines emerging directions such as repository-level analysis, cross-language detection, and multi-modal inputs alongside open challenges in dataset quality, scalability, and interpretability.
+
+\subsubsection{Critical analysis of the research item}
+The survey provides a comprehensive, structured map of a fast-moving field and highlights why dataset construction and experimental protocol strongly shape reported performance. Its synthesis makes clear that function-level benchmarks and heterogeneous metrics complicate cross-paper comparisons. As with any survey of recent work, however, many of the systems it catalogues are preprints evaluated under differing datasets, prompts, and label definitions, so the survey cannot establish a uniform head-to-head ranking across tools.
+
+\subsubsection{Relationship to the proposed research work}
+The survey positions VulsDetector within hybrid neuro-symbolic approaches that couple static program analysis with language models, and its discussion of repository-level context and interpretability directly aligns with FYP-II's focus on cited source evidence. Its methodological observations also reinforce our decision to report every FYP-II result with its exact dataset, unit of measurement, and statistical uncertainty rather than combining incompatible figures.
+
+\section{Analysis Summary of Research Items}
+
+Table~\ref{tab:research_summary} summarizes the critical analysis of the reviewed research items. The items fall into three groups. IRIS, LLift and ZeroFalse let a language model take part in the decision about an alert and report gains in detection or precision without measuring how often a real vulnerability is dismissed. PrimeVul, the reasoning study of Steenhoek et al.\ and the analyzer study of Lipp et al.\ show that both models and analyzers perform much worse on realistic code than on earlier benchmarks. LaM4Inv and Repilot use symbolic components to check or constrain model output, but neither applies that discipline to alert triage.
+
+\begin{landscape}
+    \renewcommand{\arraystretch}{1.4}
+    \small
+    \begin{longtable}{ >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{1.0cm} >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{3.6cm} }
+        \caption{Summary of critical analysis of research items.} \label{tab:research_summary} \\ \hline
+        \textbf{Paper} & \textbf{Publication} & \textbf{Year} & \textbf{Methodology} & \textbf{Datasets} & \textbf{Results} & \textbf{Limitations} \\ \hline
+        \endfirsthead
+        \hline
+        \textbf{Paper} & \textbf{Publication} & \textbf{Year} & \textbf{Methodology} & \textbf{Datasets} & \textbf{Results} & \textbf{Limitations} \\ \hline
+        \endhead
+        IRIS \cite{li2024iris} & ICLR & 2025 & LLM infers taint specifications and reviews CodeQL paths & CWE-Bench-Java (120 vulnerabilities) & 55 vs.\ 27 detected; false discovery rate 5 points lower & Java only; model output unchecked; dismissals not measured \\ \hline
+        LLift \cite{li2024llift} & OOPSLA (PACMPL) & 2024 & LLM resolves cases a static analyzer leaves undecided & About 300 undecided UBITect cases in Linux & About 50\% precision; 13 new bugs & One bug class; model decisions unchecked \\ \hline
+        ZeroFalse \cite{iranmanesh2025zerofalse} & arXiv preprint & 2025 & LLM adjudicates analyzer findings enriched as contracts & OWASP Java Benchmark; OpenVuln & F1 0.912 and 0.955 & Synthetic benchmark; LLM is final judge; no guarantee \\ \hline
+        LaM4Inv \cite{wu2024lam4inv} & ASE & 2024 & LLM proposes invariants; BMC filters; SMT verifies & 316 loop-invariant problems & 309 of 316 solved & Verification task, not vulnerability triage \\ \hline
+        PrimeVul \cite{ding2025primevul} & ICSE & 2025 & Re-labelled, de-duplicated dataset with chronological and pairwise evaluation & PrimeVul (C/C++) & 7B model: 68.26\% F1 on BigVul vs.\ 3.09\% on PrimeVul & Function-level only; no repository context \\ \hline
+        Steenhoek et al.\ \cite{steenhoek2024err} & arXiv preprint & 2024 & Error analysis of LLM vulnerability reasoning & Function-level C/C++ samples & 54.5\% balanced accuracy; no significant gain from scale or fine-tuning & Preprint; single-function setting \\ \hline
+        Lipp et al.\ \cite{lipp2022sast} & ISSTA & 2022 & CVE-based evaluation of six static C analyzers & 27 projects, 192 CVEs & 47--80\% of vulnerabilities missed & Detection only; triage not studied \\ \hline
+        Repilot \cite{wei2023} & ESEC/FSE & 2023 & Completion engine constrains LLM patch generation & Defects4J 1.2 and 2.0 subsets & 27\% and 47\% more bugs fixed & Java; validity does not imply security repair \\ \hline
+        Sheng et al.\ \cite{sheng2025survey} & ACM Computing Surveys & 2026 & Survey of LLM-based vulnerability detection & Literature & Taxonomy of models, methods, datasets, metrics & Relies on figures from differing setups \\ \hline
+    \end{longtable}
+\end{landscape}
+
+\section{Further Related Work}
+\label{sec:further_related}
+The research items above are the closest to VulsDetector. This section places them in four wider lines of work that shaped the design.
+
+\paragraph{Static analysis in developers' hands.} Interviews with 20 developers found that, although all of them considered static analysis beneficial, false positives and the way warnings were presented were barriers to using it \cite{johnson2013why}. Industrial experience points the same way. At Google, analyses report during code review, and an analysis whose warnings developers too often judge not useful is removed \cite{sadowski2018lessons}. At Facebook, Infer's warnings were fixed far more often when they were reported on the change under review than when they were listed in a batch report \cite{distefano2019scaling}. VulsDetector follows these lessons by reporting findings in the editor, explaining each one, and ranking rather than hiding them.
+
+\paragraph{Learned vulnerability detectors.} Graph neural networks over code structure \cite{zhou2019devign} and transformer models that also point to the vulnerable lines \cite{fu2022linevul} reported high scores on curated function-level datasets; LineVul, for example, was evaluated on Big-Vul, which was mined from CVE fixes in 348 open-source C/C++ projects \cite{fan2020bigvul}. When these detectors were evaluated on realistic data, their performance dropped by more than half, and the models were found to learn dataset artefacts, such as variable and function names, rather than the cause of the vulnerability \cite{chakraborty2022deep}. PrimeVul \cite{ding2025primevul} later reached the same conclusion with cleaner labels. A study of large language models on security reasoning found non-deterministic answers, incorrect and unfaithful reasoning, and answers that changed when only function or variable names were changed \cite{ullah2024llms}. These results are why VulsDetector does not let a model decide a finding.
+
+\paragraph{Automated vulnerability repair.} Language models can repair many synthetic and simple vulnerabilities without task-specific training, but they are less reliable on real-world bugs \cite{pearce2023examining}. Learned repair models such as VulRepair are typically scored by exact match with the developer's historical fix \cite{fu2022vulrepair}, which neither rewards a different correct fix nor shows that the vulnerability is gone. VulsDetector instead treats a generated patch as untrusted until the extension's own compilation, scanner and regression checks pass.
+
+\paragraph{Sound reasoning.} Abstract interpretation gives the classical basis for static analyses whose conclusions hold for every execution, by computing over-approximations of program behaviour \cite{cousot1977abstract}. The evidence judge borrows the soundness requirement but not the whole-program approach: it reasons only over the cited facts around one sink and abstains whenever something it cannot model lies between those facts and the sink.
+
+\section{Research Gap}
+The reviewed work leaves four gaps that FYP-II addresses.
+\begin{enumerate}
+    \item \textbf{Decisions without guarantees.} Systems that combine static analysis with language models let the model decide which alerts are real \cite{li2024iris, li2024llift, iranmanesh2025zerofalse}. Their evaluations report coverage, precision or F1, but not how often a real vulnerability was declared safe, which is the error a developer cannot see.
+    \item \textbf{Unreliable model judgement on realistic code.} Models perform poorly when evaluated on realistic, de-duplicated C/C++ data and struggle with the multi-step reasoning that bounds and lifetime alerts require \cite{ding2025primevul, steenhoek2024err, chakraborty2022deep, ullah2024llms}.
+    \item \textbf{Checked neuro-symbolic designs are not applied to triage.} The principle that a model may propose but a checker must verify has been applied to invariant synthesis \cite{wu2024lam4inv} and to constraining patch generation \cite{wei2023}, but not to deciding static-analysis alerts.
+    \item \textbf{Repair validity is not security validity.} Automated repair is typically judged by whether a patch is valid, passes tests or matches the historical fix \cite{wei2023, fu2022vulrepair, pearce2023examining}, not by whether the original finding is resolved without introducing new ones.
+\end{enumerate}
+
+\subsection{Research Scope}
+FYP-II is limited to C and C++ code reviewed in Visual Studio Code. Alerts come from Semgrep, Cppcheck and, optionally, CodeQL and the GCC analyzer. The evidence judge decides findings in six property families: extent and range, allocation arithmetic, pointer lifetime, null dereference, format-string provenance and format-argument type. Findings in other categories, such as command injection, path traversal, concurrency and cryptographic misuse, are reported and explained but not decided. The judge resolves context from declarations, macros and allocations in the workspace; it does not perform whole-program verification.
+
+\subsection{Research Questions}
+\begin{enumerate}
+    \item[\textbf{RQ1}] Why are static-analysis alerts hard to decide, and how much does access to repository facts change a reviewer's ability to decide them?
+    \item[\textbf{RQ2}] How many scanner findings can an evidence judge that decides only from cited source facts settle, and how often are its decisions wrong according to labels, mutation testing and independent review?
+    \item[\textbf{RQ3}] On the same alerts, how does such a judge compare with a language-model judge in decisive coverage and in the number of real vulnerabilities each declares safe?
+    \item[\textbf{RQ4}] Does supplying source evidence improve automated repair, and can a repair be checked by the extension before it is applied?
+\end{enumerate}
+
+\subsection{Research Objectives}
+\begin{itemize}
+    \item To identify the facts reviewers lack when they abstain on an alert, and to measure how many of them can be recovered from repository source.
+    \item To design and implement an evidence judge that issues a violation or safety verdict only when it can cite the source facts that entitle it, and that records the open question otherwise.
+    \item To evaluate the judge's coverage and errors on labelled cases, unlabelled open-source projects, mutation tests and blind review, and to compare it with a language-model judge on the same alerts.
+    \item To integrate scanning, the judge, advisory explanations and verified repair into a VS Code extension in which every scanner finding remains visible.
+\end{itemize}

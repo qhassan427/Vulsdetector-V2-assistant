@@ -1,0 +1,619 @@
+{
+  "generatedAt": "2026-09-01T09:30:37.800Z",
+  "totalFunctions": 99,
+  "counts": {
+    "SAFE": 9,
+    "DEFERRED": 1,
+    "COUPLED": 89
+  },
+  "lineTotals": {
+    "SAFE": 40,
+    "DEFERRED": 6,
+    "COUPLED": 6033
+  },
+  "crossModuleImportsFromExtension": [],
+  "bundleByNameConsumers": [
+    "integration_test.cjs",
+    "unresolved_ranking_integration_test.cjs",
+    "smoke_test.cjs"
+  ],
+  "bundleExistenceOnlyConsumers": [
+    "vsix_smoke_test.cjs"
+  ],
+  "functions": [
+    {
+      "name": "activate",
+      "lines": 575,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "getWebviewContent",
+      "lines": 554,
+      "class": "COUPLED",
+      "reason": "direct vscode. reference in body"
+    },
+    {
+      "name": "explain",
+      "lines": 347,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "scanRepository",
+      "lines": 327,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "runFixContextVerification",
+      "lines": 293,
+      "class": "COUPLED",
+      "reason": "direct vscode. reference in body"
+    },
+    {
+      "name": "scanFile",
+      "lines": 292,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "attachReportMessageHandlers",
+      "lines": 260,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "generatePocExploit",
+      "lines": 182,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "deepAnalyzeFindingOnDemand",
+      "lines": 139,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "checkSetup",
+      "lines": 131,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "applyPatchCandidate",
+      "lines": 127,
+      "class": "COUPLED",
+      "reason": "direct vscode. reference in body"
+    },
+    {
+      "name": "verifySuggestedFix",
+      "lines": 119,
+      "class": "COUPLED",
+      "reason": "calls a COUPLED function: runFixContextVerification"
+    },
+    {
+      "name": "recoverUnparsedFiles",
+      "lines": 97,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "explainDiagnosticFinding",
+      "lines": 96,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "selectExplainerModel",
+      "lines": 92,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "runAsyncAiTriage",
+      "lines": 83,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "verifyAppliedPatch",
+      "lines": 81,
+      "class": "COUPLED",
+      "reason": "direct vscode. reference in body"
+    },
+    {
+      "name": "runCodeQL",
+      "lines": 77,
+      "class": "COUPLED",
+      "reason": "direct vscode. reference in body"
+    },
+    {
+      "name": "createVerificationCertificate",
+      "lines": 76,
+      "class": "COUPLED",
+      "reason": "direct vscode. reference in body"
+    },
+    {
+      "name": "reviewCalibrationBatch",
+      "lines": 72,
+      "class": "COUPLED",
+      "reason": "direct vscode. reference in body"
+    },
+    {
+      "name": "ensureRepoCodeQLDatabase",
+      "lines": 71,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "runCodeQLDiagnostics",
+      "lines": 71,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "runRepoCodeQL",
+      "lines": 71,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "createAutoRepoCodeQLBuildCommand",
+      "lines": 60,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "checkPackageHealth",
+      "lines": 60,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "generateCustomCodeQLModelsSync",
+      "lines": 59,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "handleChat",
+      "lines": 58,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "runSemgrepBatched",
+      "lines": 57,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "runSemgrep",
+      "lines": 57,
+      "class": "COUPLED",
+      "reason": "direct vscode. reference in body"
+    },
+    {
+      "name": "ensureCodeQLDatabase",
+      "lines": 56,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "collectRequestedTriageContext",
+      "lines": 54,
+      "class": "COUPLED",
+      "reason": "direct vscode. reference in body"
+    },
+    {
+      "name": "chatWithGroq",
+      "lines": 51,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "resolveCodeQLQuerySelection",
+      "lines": 49,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "validateVerificationCertificate",
+      "lines": 48,
+      "class": "COUPLED",
+      "reason": "direct vscode. reference in body"
+    },
+    {
+      "name": "renderScanDashboard",
+      "lines": 44,
+      "class": "COUPLED",
+      "reason": "calls a COUPLED function: buildScanDashboard"
+    },
+    {
+      "name": "requestAiTriage",
+      "lines": 42,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "buildWorkspaceContext",
+      "lines": 42,
+      "class": "COUPLED",
+      "reason": "direct vscode. reference in body"
+    },
+    {
+      "name": "runCppcheckTargets",
+      "lines": 41,
+      "class": "COUPLED",
+      "reason": "direct vscode. reference in body"
+    },
+    {
+      "name": "createPatchCandidate",
+      "lines": 41,
+      "class": "COUPLED",
+      "reason": "calls a COUPLED function: validateVerificationCertificate"
+    },
+    {
+      "name": "exportReport",
+      "lines": 41,
+      "class": "COUPLED",
+      "reason": "direct vscode. reference in body"
+    },
+    {
+      "name": "resolveCodeQLQueries",
+      "lines": 40,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "runOriginatingSemgrepRule",
+      "lines": 38,
+      "class": "COUPLED",
+      "reason": "direct vscode. reference in body"
+    },
+    {
+      "name": "extractCodeContext",
+      "lines": 38,
+      "class": "COUPLED",
+      "reason": "direct vscode. reference in body"
+    },
+    {
+      "name": "chatWithGemini",
+      "lines": 37,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "applyAllVerifiedPatches",
+      "lines": 37,
+      "class": "COUPLED",
+      "reason": "calls a COUPLED function: applyPatchCandidate"
+    },
+    {
+      "name": "runSemgrepTargets",
+      "lines": 36,
+      "class": "COUPLED",
+      "reason": "direct vscode. reference in body"
+    },
+    {
+      "name": "buildScanDashboard",
+      "lines": 35,
+      "class": "COUPLED",
+      "reason": "calls a COUPLED function: getWorkspaceRelativePath"
+    },
+    {
+      "name": "renderWorklist",
+      "lines": 35,
+      "class": "COUPLED",
+      "reason": "calls a COUPLED function: getWorkspaceRelativePath"
+    },
+    {
+      "name": "updateEditorDiagnostics",
+      "lines": 34,
+      "class": "COUPLED",
+      "reason": "direct vscode. reference in body"
+    },
+    {
+      "name": "shouldRunRepoCodeQL",
+      "lines": 32,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "chooseRepoRoot",
+      "lines": 29,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "generateCalibrationAgreementReport",
+      "lines": 28,
+      "class": "COUPLED",
+      "reason": "direct vscode. reference in body"
+    },
+    {
+      "name": "attachCompilerFacts",
+      "lines": 27,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "getConfiguredExplainerModel",
+      "lines": 26,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "chatWithOllama",
+      "lines": 25,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "runPocWithSanitizers",
+      "lines": 25,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "warnAboutUnanalyzedFiles",
+      "lines": 24,
+      "class": "COUPLED",
+      "reason": "direct vscode. reference in body"
+    },
+    {
+      "name": "confirmCloudUseIfNeeded",
+      "lines": 23,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "preprocessForParsing",
+      "lines": 22,
+      "class": "COUPLED",
+      "reason": "direct vscode. reference in body"
+    },
+    {
+      "name": "assertPrivateOllamaEndpoint",
+      "lines": 22,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "deduplicateFindings",
+      "lines": 22,
+      "class": "COUPLED",
+      "reason": "calls a COUPLED function: findingIdentityInput, clusterMember"
+    },
+    {
+      "name": "resolveSemgrepRulesPath",
+      "lines": 21,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "applyFindingBaseline",
+      "lines": 21,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "runCppcheckBatched",
+      "lines": 20,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "shouldRunCodeQL",
+      "lines": 20,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "repairConfigurationSha256",
+      "lines": 18,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "probeOllamaSetup",
+      "lines": 18,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "compilePocSyntax",
+      "lines": 17,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "resolveFixVerificationRulesPath",
+      "lines": 14,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "findingIdentityInput",
+      "lines": 14,
+      "class": "COUPLED",
+      "reason": "direct vscode. reference in body"
+    },
+    {
+      "name": "getProvider",
+      "lines": 13,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "formatAnalyzerPathEvidence",
+      "lines": 11,
+      "class": "COUPLED",
+      "reason": "calls a COUPLED function: getWorkspaceRelativePath"
+    },
+    {
+      "name": "clusterMember",
+      "lines": 11,
+      "class": "COUPLED",
+      "reason": "calls a COUPLED function: findingIdentityInput"
+    },
+    {
+      "name": "createTimestampedReportPath",
+      "lines": 11,
+      "class": "SAFE",
+      "reason": "no vscode reach, no mutable module-state closure"
+    },
+    {
+      "name": "diagnosticsInScope",
+      "lines": 10,
+      "class": "COUPLED",
+      "reason": "direct vscode. reference in body"
+    },
+    {
+      "name": "getSemgrepInvocation",
+      "lines": 10,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "getCustomRulesOutputPath",
+      "lines": 10,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "attachFixVerification",
+      "lines": 10,
+      "class": "COUPLED",
+      "reason": "calls a COUPLED function: verifySuggestedFix, createVerificationCertificate"
+    },
+    {
+      "name": "sourceAtFinding",
+      "lines": 10,
+      "class": "SAFE",
+      "reason": "no vscode reach, no mutable module-state closure"
+    },
+    {
+      "name": "findRepoSourceFiles",
+      "lines": 9,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "assertCloudAllowed",
+      "lines": 8,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "formatAnalyzerPathInline",
+      "lines": 8,
+      "class": "COUPLED",
+      "reason": "calls a COUPLED function: getWorkspaceRelativePath"
+    },
+    {
+      "name": "getSetupOutputChannel",
+      "lines": 7,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "getCustomCodeQLPackPath",
+      "lines": 6,
+      "class": "DEFERRED",
+      "reason": "closes over module-level mutable state: extensionContext"
+    },
+    {
+      "name": "countCodeQLAdditionalFindings",
+      "lines": 6,
+      "class": "COUPLED",
+      "reason": "calls a COUPLED function: deduplicateFindings"
+    },
+    {
+      "name": "countCppcheckAdditionalFindings",
+      "lines": 6,
+      "class": "COUPLED",
+      "reason": "calls a COUPLED function: deduplicateFindings"
+    },
+    {
+      "name": "getGroqApiKey",
+      "lines": 4,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "getGeminiApiKey",
+      "lines": 4,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "getWorkspaceRelativePath",
+      "lines": 4,
+      "class": "COUPLED",
+      "reason": "direct vscode. reference in body"
+    },
+    {
+      "name": "configuredDataModel",
+      "lines": 4,
+      "class": "COUPLED",
+      "reason": "direct vscode. reference in body"
+    },
+    {
+      "name": "openCalibrationPacket",
+      "lines": 4,
+      "class": "COUPLED",
+      "reason": "direct vscode. reference in body"
+    },
+    {
+      "name": "mapCppcheckSarif",
+      "lines": 3,
+      "class": "SAFE",
+      "reason": "no vscode reach, no mutable module-state closure"
+    },
+    {
+      "name": "parseCodeQLSarif",
+      "lines": 3,
+      "class": "SAFE",
+      "reason": "no vscode reach, no mutable module-state closure"
+    },
+    {
+      "name": "getToolCommand",
+      "lines": 3,
+      "class": "COUPLED",
+      "reason": "signature references a vscode type"
+    },
+    {
+      "name": "rankFindings",
+      "lines": 3,
+      "class": "SAFE",
+      "reason": "no vscode reach, no mutable module-state closure"
+    },
+    {
+      "name": "buildThreatModelFallback",
+      "lines": 3,
+      "class": "SAFE",
+      "reason": "no vscode reach, no mutable module-state closure"
+    },
+    {
+      "name": "findingToExportRow",
+      "lines": 3,
+      "class": "SAFE",
+      "reason": "no vscode reach, no mutable module-state closure"
+    },
+    {
+      "name": "renderFindingCard",
+      "lines": 3,
+      "class": "SAFE",
+      "reason": "no vscode reach, no mutable module-state closure"
+    },
+    {
+      "name": "deactivate",
+      "lines": 1,
+      "class": "SAFE",
+      "reason": "no vscode reach, no mutable module-state closure"
+    }
+  ]
+}

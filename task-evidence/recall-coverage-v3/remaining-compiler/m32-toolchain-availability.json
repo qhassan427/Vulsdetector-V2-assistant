@@ -1,0 +1,66 @@
+{
+  "availability": [
+    {
+      "file": "C:/msys64/mingw32/bin/g++.exe",
+      "exists": false
+    },
+    {
+      "file": "C:/msys64/mingw32/bin/clang++.exe",
+      "exists": false
+    },
+    {
+      "file": "C:/msys64/mingw32/include/c++",
+      "exists": false
+    },
+    {
+      "file": "C:/msys64/ucrt64/include/c++/16.1.0/exception",
+      "exists": true
+    },
+    {
+      "file": "C:/msys64/ucrt64/include/c++/16.1.0/x86_64-w64-mingw32",
+      "exists": true
+    },
+    {
+      "file": "C:/msys64/ucrt64/include/c++/16.1.0/i686-w64-mingw32",
+      "exists": false
+    },
+    {
+      "file": "C:/Program Files/LLVM/bin/clang.exe",
+      "exists": true
+    },
+    {
+      "file": "C:/Program Files (x86)/Microsoft Visual Studio/Installer/vswhere.exe",
+      "exists": true
+    }
+  ],
+  "runs": [
+    {
+      "compiler": "C:\\msys64\\ucrt64\\bin\\clang++.exe",
+      "args": [
+        "-std=c++17",
+        "-m32",
+        "-DPUGIXML_WCHAR_MODE",
+        "-v",
+        "-fsyntax-only",
+        "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\pugixml\\05fc589176abfb84b0e25a2e3ef907395d11cec1\\src\\pugixml.cpp"
+      ],
+      "status": 1,
+      "stderr": "clang version 22.1.8 (https://github.com/msys2/MINGW-packages 6e4e79c2f86eeb534e324e583f2057dc9fd5ecab)\r\nTarget: i386-w64-windows-gnu\r\nThread model: posix\r\nInstalledDir: C:/msys64/ucrt64/bin\r\n (in-process)\r\n \"C:/msys64/ucrt64/bin/clang++.exe\" -cc1 -triple i386-w64-windows-gnu -fsyntax-only -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name pugixml.cpp -mrelocation-model static -mframe-pointer=all -fmath-errno -ffp-contract=on -fno-rounding-math -mconstructor-aliases -fno-sized-deallocation -fno-use-init-array -target-cpu pentium4 -tune-cpu generic -debugger-tuning=gdb -fdebug-compilation-dir=C:/Users/sfaiq/.codex/worktrees/recall-coverage-sol/FYP/vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/new-corpus/snapshots/pugixml/05fc589176abfb84b0e25a2e3ef907395d11cec1 -v -fcoverage-compilation-dir=C:/Users/sfaiq/.codex/worktrees/recall-coverage-sol/FYP/vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/new-corpus/snapshots/pugixml/05fc589176abfb84b0e25a2e3ef907395d11cec1 -resource-dir C:/msys64/ucrt64/lib/clang/22 -D PUGIXML_WCHAR_MODE -internal-isystem C:/msys64/ucrt64/i386-w64-mingw32/include/c++ -internal-isystem C:/msys64/ucrt64/i386-w64-mingw32/include/c++/i386-w64-mingw32 -internal-isystem C:/msys64/ucrt64/i386-w64-mingw32/include/c++/backward -internal-isystem C:/msys64/ucrt64/i386-w64-mingw32/include/c++/ -internal-isystem C:/msys64/ucrt64/i386-w64-mingw32/include/c++//i386-w64-mingw32 -internal-isystem C:/msys64/ucrt64/i386-w64-mingw32/include/c++//backward -internal-isystem C:/msys64/ucrt64/include/c++/ -internal-isystem C:/msys64/ucrt64/include/c++//i386-w64-mingw32 -internal-isystem C:/msys64/ucrt64/include/c++//backward -internal-isystem include/c++ -internal-isystem include/c++/i386-w64-mingw32 -internal-isystem include/c++/backward -internal-isystem include/g++-v0.0.0 -internal-isystem include/g++-v0.0.0/i386-w64-mingw32 -internal-isystem include/g++-v0.0.0/backward -internal-isystem include/g++-v0.0 -internal-isystem include/g++-v0.0/i386-w64-mingw32 -internal-isystem include/g++-v0.0/backward -internal-isystem include/g++-v0 -internal-isystem include/g++-v0/i386-w64-mingw32 -internal-isystem include/g++-v0/backward -internal-isystem C:/msys64/ucrt64/lib/clang/22/include -internal-isystem C:/msys64/ucrt64/i386-w64-mingw32/include -internal-isystem C:/msys64/ucrt64/i386-w64-mingw32/usr/include -internal-isystem C:/msys64/ucrt64/include -std=c++17 -fdeprecated-macro -ferror-limit 19 -fno-use-cxa-atexit -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -fcxx-exceptions -fexceptions -exception-model=dwarf -faddrsig -x c++ \"C:\\\\Users\\\\sfaiq\\\\.codex\\\\worktrees\\\\recall-coverage-sol\\\\FYP\\\\vulsdetector-extension\\\\vulsdetector\\\\evaluation\\\\recall-coverage-v3\\\\new-corpus\\\\snapshots\\\\pugixml\\\\05fc589176abfb84b0e25a2e3ef907395d11cec1\\\\src\\\\pugixml.cpp\"\r\nclang -cc1 version 22.1.8 based upon LLVM 22.1.8 default target x86_64-w64-windows-gnu\r\nignoring nonexistent directory \"C:/msys64/ucrt64/i386-w64-mingw32/include/c++\"\r\nignoring nonexistent directory \"C:/msys64/ucrt64/i386-w64-mingw32/include/c++/i386-w64-mingw32\"\r\nignoring nonexistent directory \"C:/msys64/ucrt64/i386-w64-mingw32/include/c++/backward\"\r\nignoring nonexistent directory \"C:/msys64/ucrt64/i386-w64-mingw32/include/c++/\"\r\nignoring nonexistent directory \"C:/msys64/ucrt64/i386-w64-mingw32/include/c++//i386-w64-mingw32\"\r\nignoring nonexistent directory \"C:/msys64/ucrt64/i386-w64-mingw32/include/c++//backward\"\r\nignoring nonexistent directory \"C:/msys64/ucrt64/include/c++//i386-w64-mingw32\"\r\nignoring nonexistent directory \"C:/msys64/ucrt64/include/c++//backward\"\r\nignoring nonexistent directory \"include/c++\"\r\nignoring nonexistent directory \"include/c++/i386-w64-mingw32\"\r\nignoring nonexistent directory \"include/c++/backward\"\r\nignoring nonexistent directory \"include/g++-v0.0.0\"\r\nignoring nonexistent directory \"include/g++-v0.0.0/i386-w64-mingw32\"\r\nignoring nonexistent directory \"include/g++-v0.0.0/backward\"\r\nignoring nonexistent directory \"include/g++-v0.0\"\r\nignoring nonexistent directory \"include/g++-v0.0/i386-w64-mingw32\"\r\nignoring nonexistent directory \"include/g++-v0.0/backward\"\r\nignoring nonexistent directory \"include/g++-v0\"\r\nignoring nonexistent directory \"include/g++-v0/i386-w64-mingw32\"\r\nignoring nonexistent directory \"include/g++-v0/backward\"\r\nignoring nonexistent directory \"C:/msys64/ucrt64/i386-w64-mingw32/include\"\r\nignoring nonexistent directory \"C:/msys64/ucrt64/i386-w64-mingw32/usr/include\"\r\n#include \"...\" search starts here:\r\n#include <...> search starts here:\r\n C:/msys64/ucrt64/include/c++\r\n C:/msys64/ucrt64/lib/clang/22/include\r\n C:/msys64/ucrt64/include\r\nEnd of search list.\r\nIn file included from C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\pugixml\\05fc589176abfb84b0e25a2e3ef907395d11cec1\\src\\pugixml.cpp:15:\r\nC:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\pugixml\\05fc589176abfb84b0e25a2e3ef907395d11cec1\\src/pugixml.hpp:29:11: fatal error: 'exception' file not found\r\n   29 | #       include <exception>\r\n      |                 ^~~~~~~~~~~\r\n1 error generated.\r\n",
+      "stdout": ""
+    },
+    {
+      "compiler": "C:/msys64/ucrt64/bin/g++.exe",
+      "args": [
+        "-std=c++17",
+        "-m32",
+        "-DPUGIXML_WCHAR_MODE",
+        "-v",
+        "-fsyntax-only",
+        "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\pugixml\\05fc589176abfb84b0e25a2e3ef907395d11cec1\\src\\pugixml.cpp"
+      ],
+      "status": 0,
+      "stderr": "Using built-in specs.\r\nCOLLECT_GCC=C:/msys64/ucrt64/bin/g++.exe\r\nCOLLECT_LTO_WRAPPER=C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/lto-wrapper.exe\r\nTarget: x86_64-w64-mingw32\r\nConfigured with: ../gcc-16.1.0/configure --prefix=/ucrt64 --with-local-prefix=/ucrt64/local --libexecdir=/ucrt64/lib --enable-bootstrap --enable-checking=release --with-arch=nocona --with-tune=generic --enable-mingw-wildcard --enable-languages=c,c++,ada,fortran,lto,objc,obj-c++,jit --enable-shared --enable-static --enable-libatomic --enable-threads=posix --enable-tls --enable-graphite --enable-fully-dynamic-string --enable-libstdcxx-backtrace=yes --enable-libstdcxx-filesystem-ts --enable-libstdcxx-time --disable-libstdcxx-pch --enable-libgomp --disable-libssp --disable-multilib --disable-rpath --disable-win32-registry --disable-nls --disable-werror --disable-symvers --with-libiconv --with-system-zlib --with-gmp=/ucrt64 --with-mpfr=/ucrt64 --with-mpc=/ucrt64 --with-isl=/ucrt64 --with-pkgversion='Rev5, Built by MSYS2 project' --with-bugurl=https://github.com/msys2/MINGW-packages/issues --with-gnu-as --with-gnu-ld --with-libstdcxx-zoneinfo=yes --disable-libstdcxx-debug --enable-lto --with-boot-ldflags=-static-libstdc++ --with-stage1-ldflags=-static-libstdc++\r\nThread model: posix\r\nSupported LTO compression algorithms: zlib zstd\r\ngcc version 16.1.0 (Rev5, Built by MSYS2 project) \r\nCOLLECT_GCC_OPTIONS='-std=c++17' '-m32' '-D' 'PUGIXML_WCHAR_MODE' '-v' '-fsyntax-only' '-shared-libgcc' '-mtune=generic' '-march=nocona' '-dumpdir' 'a-'\r\n C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/cc1plus.exe -quiet -v -imultilib . -iprefix C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/ -D_REENTRANT -D PUGIXML_WCHAR_MODE C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\pugixml\\05fc589176abfb84b0e25a2e3ef907395d11cec1\\src\\pugixml.cpp -quiet -dumpdir a- -dumpbase pugixml.cpp -dumpbase-ext .cpp -m32 -mtune=generic -march=nocona -std=c++17 -version -fsyntax-only -o nul\r\nGNU C++17 (Rev5, Built by MSYS2 project) version 16.1.0 (x86_64-w64-mingw32)\r\n\tcompiled by GNU C version 16.1.0, GMP version 6.3.0, MPFR version 4.2.2, MPC version 1.4.1, isl version isl-0.27-GMP\r\n\r\nGGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072\r\nignoring nonexistent directory \"C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/include\"\r\nignoring duplicate directory \"C:/msys64/ucrt64/lib/gcc/../../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../include/c++/16.1.0\"\r\nignoring duplicate directory \"C:/msys64/ucrt64/lib/gcc/../../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../include/c++/16.1.0/x86_64-w64-mingw32/.\"\r\nignoring duplicate directory \"C:/msys64/ucrt64/lib/gcc/../../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../include/c++/16.1.0/backward\"\r\nignoring duplicate directory \"C:/msys64/ucrt64/lib/gcc/../../lib/gcc/x86_64-w64-mingw32/16.1.0/include\"\r\nignoring nonexistent directory \"D:/M/msys64/ucrt64/include\"\r\nignoring nonexistent directory \"/ucrt64/include\"\r\nignoring duplicate directory \"C:/msys64/ucrt64/lib/gcc/../../lib/gcc/x86_64-w64-mingw32/16.1.0/include-fixed\"\r\nignoring nonexistent directory \"C:/msys64/ucrt64/lib/gcc/../../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/include\"\r\n#include \"...\" search starts here:\r\n#include <...> search starts here:\r\n C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../include/c++/16.1.0\r\n C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../include/c++/16.1.0/x86_64-w64-mingw32/.\r\n C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../include/c++/16.1.0/backward\r\n C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/include\r\n C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../include\r\n C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/include-fixed\r\nEnd of search list.\r\nCompiler executable checksum: c17fb94a142b10fdb3ae88ea0e837cbf\r\nCOMPILER_PATH=C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/;C:/msys64/ucrt64/bin/../lib/gcc/;C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/\r\nLIBRARY_PATH=C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/;C:/msys64/ucrt64/bin/../lib/gcc/;C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/lib/;C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../\r\nCOLLECT_GCC_OPTIONS='-std=c++17' '-m32' '-D' 'PUGIXML_WCHAR_MODE' '-v' '-fsyntax-only' '-shared-libgcc' '-mtune=generic' '-march=nocona' '-dumpdir' 'a.'\r\n",
+      "stdout": ""
+    }
+  ]
+}

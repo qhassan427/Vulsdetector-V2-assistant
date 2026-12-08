@@ -1,0 +1,440 @@
+{
+  "completedAt": "2026-10-05T14:10:19.289Z",
+  "durationMs": 16962,
+  "sourceSha256": "d607202e5f3883d46ba7a1ec5307dd499c9ef18fd528b390b1dd52fd4f1de37b",
+  "coverage": {
+    "discoveryComplete": true,
+    "includedFiles": 1,
+    "excludedFiles": 0,
+    "analyzedFiles": 1,
+    "completeFiles": 0,
+    "partialFiles": 1,
+    "failedFiles": 0,
+    "skippedFiles": 0,
+    "cancelledFiles": 0,
+    "unknownFiles": 0,
+    "scopedComplete": false
+  },
+  "campaign": {
+    "schemaVersion": 1,
+    "scanId": "s5-real-snapshot-campaign",
+    "discovery": {
+      "roots": [
+        "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-s5-real-campaign-6YUMh6"
+      ],
+      "includedFiles": [
+        "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-s5-real-campaign-6YUMh6\\snapshot.c"
+      ],
+      "excludedFiles": [],
+      "includePatterns": [
+        "**/*.c"
+      ],
+      "excludePatterns": [],
+      "discoveryComplete": true,
+      "issues": []
+    },
+    "availableEngines": [
+      "semgrep",
+      "cppcheck",
+      "codeql"
+    ],
+    "enabledEngines": [
+      "semgrep"
+    ],
+    "requestedConfigurationIds": [
+      "default"
+    ],
+    "outcomes": [
+      {
+        "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-s5-real-campaign-6YUMh6\\snapshot.c",
+        "engine": "semgrep",
+        "configurationId": "default",
+        "state": "partial",
+        "sourceMode": "raw",
+        "receipt": {
+          "id": "9127d015-61db-489e-acf3-7aec3082bc27",
+          "sourceUri": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-s5-real-campaign-6YUMh6\\snapshot.c",
+          "sourceSha256": "d607202e5f3883d46ba7a1ec5307dd499c9ef18fd528b390b1dd52fd4f1de37b",
+          "documentVersion": 7,
+          "configurationId": "default",
+          "rulesSha256": "b2927d6d530b029a4ca18657ab8a4cd168fed8809893de4ecdcccdf3e911bb7f",
+          "toolIdentity": "semgrep@1.168.0",
+          "dependencyState": "unknown",
+          "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "profileSha256": "62f59a2a713f763b556d11521c46d244142b03d2a805b7a130af61cf1e29853f",
+          "analysisVersion": "snapshot-v1"
+        },
+        "issues": [
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-snapshot-8O6upe\\snapshot.c:9:\n `@@@ deliberately invalid inactive development branch` was unexpected",
+            "startLine": 9,
+            "endLine": 9,
+            "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-s5-real-campaign-6YUMh6\\snapshot.c"
+          }
+        ],
+        "findings": [
+          {
+            "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-s5-real-campaign-6YUMh6\\snapshot.c",
+            "startLine": 6,
+            "endLine": 6,
+            "startColumn": 2,
+            "endColumn": 15,
+            "matchId": "requires login",
+            "engine": "semgrep",
+            "ruleId": "snapshot-format",
+            "cwe": "CWE-UNKNOWN",
+            "message": "format argument",
+            "findingCode": "printf(input);",
+            "analysisProvenance": {
+              "receiptId": "9127d015-61db-489e-acf3-7aec3082bc27",
+              "configurationId": "default",
+              "sourceMode": "raw",
+              "mapping": "exact",
+              "originalSpan": {
+                "startLine": 6,
+                "endLine": 6,
+                "startColumn": 2,
+                "endColumn": 15
+              }
+            }
+          }
+        ],
+        "mapping": "exact"
+      },
+      {
+        "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-s5-real-campaign-6YUMh6\\snapshot.c",
+        "engine": "semgrep",
+        "configurationId": "default",
+        "state": "partial",
+        "sourceMode": "c-identifier-rewrite",
+        "receipt": {
+          "id": "10cac809-0494-46d2-bada-80c4135e3990",
+          "sourceUri": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-s5-real-campaign-6YUMh6\\snapshot.c",
+          "sourceSha256": "d607202e5f3883d46ba7a1ec5307dd499c9ef18fd528b390b1dd52fd4f1de37b",
+          "documentVersion": 7,
+          "configurationId": "default",
+          "rulesSha256": "b2927d6d530b029a4ca18657ab8a4cd168fed8809893de4ecdcccdf3e911bb7f",
+          "toolIdentity": "semgrep@1.168.0",
+          "dependencyState": "unknown",
+          "profileSha256": "62f59a2a713f763b556d11521c46d244142b03d2a805b7a130af61cf1e29853f",
+          "analysisVersion": "snapshot-v1"
+        },
+        "issues": [
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-recovery-GhoqHx\\ecfd5def-429e-4cd0-8a58-6f664c6325ae.c:9:\n `@@@ deliberately invalid inactive development branch` was unexpected",
+            "startLine": 9,
+            "endLine": 9,
+            "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-s5-real-campaign-6YUMh6\\snapshot.c"
+          }
+        ],
+        "findings": [
+          {
+            "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-s5-real-campaign-6YUMh6\\snapshot.c",
+            "startLine": 6,
+            "endLine": 6,
+            "startColumn": 2,
+            "endColumn": 15,
+            "matchId": "requires login",
+            "engine": "semgrep",
+            "ruleId": "C.Users.sfaiq.AppData.Local.Temp.vulsdetector-snapshot-8O6upe.snapshot-format",
+            "cwe": "CWE-UNKNOWN",
+            "message": "format argument",
+            "analysisProvenance": {
+              "receiptId": "10cac809-0494-46d2-bada-80c4135e3990",
+              "configurationId": "default",
+              "sourceMode": "c-identifier-rewrite",
+              "mapping": "exact",
+              "originalSpan": {
+                "startLine": 6,
+                "endLine": 6,
+                "startColumn": 2,
+                "endColumn": 15
+              },
+              "matchIdentity": "requires login",
+              "reverseIdentifiers": {
+                "class_": "class"
+              },
+              "transformedSourceSha256": "e9018908e4989e92834e3d40a3071a100fb11f362ee194946cd8426187000dac",
+              "observations": [
+                {
+                  "receiptId": "10cac809-0494-46d2-bada-80c4135e3990",
+                  "configurationId": "default",
+                  "sourceMode": "c-identifier-rewrite",
+                  "mapping": "exact",
+                  "originalSpan": {
+                    "startLine": 6,
+                    "endLine": 6,
+                    "startColumn": 2,
+                    "endColumn": 15
+                  },
+                  "matchIdentity": "requires login",
+                  "reverseIdentifiers": {
+                    "class_": "class"
+                  },
+                  "transformedSourceSha256": "e9018908e4989e92834e3d40a3071a100fb11f362ee194946cd8426187000dac"
+                }
+              ]
+            }
+          }
+        ],
+        "mapping": "exact"
+      },
+      {
+        "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-s5-real-campaign-6YUMh6\\snapshot.c",
+        "engine": "semgrep",
+        "configurationId": "s5-clang",
+        "state": "partial",
+        "sourceMode": "preprocessed",
+        "receipt": {
+          "id": "ed7264cb-aecf-4f4c-8af6-a5f9ad103468",
+          "sourceUri": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-s5-real-campaign-6YUMh6\\snapshot.c",
+          "sourceSha256": "d607202e5f3883d46ba7a1ec5307dd499c9ef18fd528b390b1dd52fd4f1de37b",
+          "documentVersion": 7,
+          "configurationId": "s5-clang",
+          "rulesSha256": "b2927d6d530b029a4ca18657ab8a4cd168fed8809893de4ecdcccdf3e911bb7f",
+          "toolIdentity": "semgrep@1.168.0",
+          "dependencyState": "complete",
+          "dependencySha256": "3c3a31e75a8bab1a9840e00e6db635e52d745cb10fd769a16541ead5902c9b9b",
+          "profileSha256": "d431a2a211a9db7d7d504c4eb5d5d5623a2b78f90e9e4f9a15acbb8f8f04b2c7",
+          "analysisVersion": "snapshot-v1"
+        },
+        "issues": [
+          {
+            "code": "dependency-closure-unknown",
+            "message": "Response and declared header hashes are recorded; transitive compiler include dependencies are not yet captured.",
+            "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-s5-real-campaign-6YUMh6\\snapshot.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-recovery-GhoqHx\\48d24f13-6575-4833-9121-ef554a56ac2a.c:67:\n `__asm__` was unexpected",
+            "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-s5-real-campaign-6YUMh6\\snapshot.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-recovery-GhoqHx\\48d24f13-6575-4833-9121-ef554a56ac2a.c:67:\n `__asm__` was unexpected",
+            "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-s5-real-campaign-6YUMh6\\snapshot.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-recovery-GhoqHx\\48d24f13-6575-4833-9121-ef554a56ac2a.c:67:\n `__asm__` was unexpected",
+            "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-s5-real-campaign-6YUMh6\\snapshot.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-recovery-GhoqHx\\48d24f13-6575-4833-9121-ef554a56ac2a.c:67:\n `__asm__` was unexpected",
+            "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-s5-real-campaign-6YUMh6\\snapshot.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-recovery-GhoqHx\\48d24f13-6575-4833-9121-ef554a56ac2a.c:67:\n `__asm__` was unexpected",
+            "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-s5-real-campaign-6YUMh6\\snapshot.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-recovery-GhoqHx\\48d24f13-6575-4833-9121-ef554a56ac2a.c:67:\n `__asm__` was unexpected",
+            "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-s5-real-campaign-6YUMh6\\snapshot.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-recovery-GhoqHx\\48d24f13-6575-4833-9121-ef554a56ac2a.c:67:\n `__asm__` was unexpected",
+            "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-s5-real-campaign-6YUMh6\\snapshot.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-recovery-GhoqHx\\48d24f13-6575-4833-9121-ef554a56ac2a.c:67:\n `__asm__` was unexpected",
+            "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-s5-real-campaign-6YUMh6\\snapshot.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-recovery-GhoqHx\\48d24f13-6575-4833-9121-ef554a56ac2a.c:67:\n `__asm__` was unexpected",
+            "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-s5-real-campaign-6YUMh6\\snapshot.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-recovery-GhoqHx\\48d24f13-6575-4833-9121-ef554a56ac2a.c:67:\n `__asm__` was unexpected",
+            "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-s5-real-campaign-6YUMh6\\snapshot.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-recovery-GhoqHx\\48d24f13-6575-4833-9121-ef554a56ac2a.c:67:\n `__asm__` was unexpected",
+            "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-s5-real-campaign-6YUMh6\\snapshot.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-recovery-GhoqHx\\48d24f13-6575-4833-9121-ef554a56ac2a.c:67:\n `__asm__` was unexpected",
+            "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-s5-real-campaign-6YUMh6\\snapshot.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-recovery-GhoqHx\\48d24f13-6575-4833-9121-ef554a56ac2a.c:67:\n `__asm__` was unexpected",
+            "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-s5-real-campaign-6YUMh6\\snapshot.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-recovery-GhoqHx\\48d24f13-6575-4833-9121-ef554a56ac2a.c:67:\n `__asm__` was unexpected",
+            "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-s5-real-campaign-6YUMh6\\snapshot.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-recovery-GhoqHx\\48d24f13-6575-4833-9121-ef554a56ac2a.c:67:\n `__asm__` was unexpected",
+            "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-s5-real-campaign-6YUMh6\\snapshot.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-recovery-GhoqHx\\48d24f13-6575-4833-9121-ef554a56ac2a.c:67:\n `__asm__` was unexpected",
+            "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-s5-real-campaign-6YUMh6\\snapshot.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-recovery-GhoqHx\\48d24f13-6575-4833-9121-ef554a56ac2a.c:67:\n `__asm__` was unexpected",
+            "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-s5-real-campaign-6YUMh6\\snapshot.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-recovery-GhoqHx\\48d24f13-6575-4833-9121-ef554a56ac2a.c:67:\n `__asm__` was unexpected",
+            "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-s5-real-campaign-6YUMh6\\snapshot.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-recovery-GhoqHx\\48d24f13-6575-4833-9121-ef554a56ac2a.c:67:\n `__asm__` was unexpected",
+            "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-s5-real-campaign-6YUMh6\\snapshot.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-recovery-GhoqHx\\48d24f13-6575-4833-9121-ef554a56ac2a.c:67:\n `__asm__` was unexpected",
+            "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-s5-real-campaign-6YUMh6\\snapshot.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-recovery-GhoqHx\\48d24f13-6575-4833-9121-ef554a56ac2a.c:67:\n `__asm__` was unexpected",
+            "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-s5-real-campaign-6YUMh6\\snapshot.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-recovery-GhoqHx\\48d24f13-6575-4833-9121-ef554a56ac2a.c:67:\n `__asm__` was unexpected",
+            "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-s5-real-campaign-6YUMh6\\snapshot.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-recovery-GhoqHx\\48d24f13-6575-4833-9121-ef554a56ac2a.c:67:\n `__asm__` was unexpected",
+            "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-s5-real-campaign-6YUMh6\\snapshot.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-recovery-GhoqHx\\48d24f13-6575-4833-9121-ef554a56ac2a.c:67:\n `__asm__` was unexpected",
+            "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-s5-real-campaign-6YUMh6\\snapshot.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-recovery-GhoqHx\\48d24f13-6575-4833-9121-ef554a56ac2a.c:67:\n `__asm__` was unexpected",
+            "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-s5-real-campaign-6YUMh6\\snapshot.c"
+          },
+          {
+            "code": "scanner-partial-parse",
+            "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-recovery-GhoqHx\\48d24f13-6575-4833-9121-ef554a56ac2a.c:67:\n `__asm__` was unexpected",
+            "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-s5-real-campaign-6YUMh6\\snapshot.c"
+          }
+        ],
+        "findings": [
+          {
+            "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-s5-real-campaign-6YUMh6\\snapshot.c",
+            "startLine": 6,
+            "endLine": 6,
+            "startColumn": 2,
+            "endColumn": 15,
+            "matchId": "requires login",
+            "engine": "semgrep",
+            "ruleId": "C.Users.sfaiq.AppData.Local.Temp.vulsdetector-snapshot-8O6upe.snapshot-format",
+            "cwe": "CWE-UNKNOWN",
+            "message": "format argument",
+            "analysisProvenance": {
+              "receiptId": "ed7264cb-aecf-4f4c-8af6-a5f9ad103468",
+              "configurationId": "s5-clang",
+              "sourceMode": "preprocessed",
+              "mapping": "exact",
+              "originalSpan": {
+                "startLine": 6,
+                "endLine": 6,
+                "startColumn": 2,
+                "endColumn": 15
+              },
+              "matchIdentity": "requires login",
+              "reverseIdentifiers": {},
+              "transformedSourceSha256": "c972c9d2d27204af39bca3948cba595aedcad2a9ea9512fb6739570ca75d430a",
+              "observations": [
+                {
+                  "receiptId": "ed7264cb-aecf-4f4c-8af6-a5f9ad103468",
+                  "configurationId": "s5-clang",
+                  "sourceMode": "preprocessed",
+                  "mapping": "exact",
+                  "originalSpan": {
+                    "startLine": 6,
+                    "endLine": 6,
+                    "startColumn": 2,
+                    "endColumn": 15
+                  },
+                  "matchIdentity": "requires login",
+                  "reverseIdentifiers": {},
+                  "transformedSourceSha256": "c972c9d2d27204af39bca3948cba595aedcad2a9ea9512fb6739570ca75d430a"
+                }
+              ]
+            }
+          }
+        ],
+        "mapping": "exact",
+        "dependencyHashes": [
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\_mingw_mac.h",
+            "sha256": "a23e0228c8b760492cd7e150221f75d1888fcb59eefaabf71b7296d903533eb1"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\_mingw_off_t.h",
+            "sha256": "0ae087e3067d7b9ab832cc6026dd75351696b56603bc59545eda419c814c45d2"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\_mingw_secapi.h",
+            "sha256": "f7c73504b479a86e9323056d7785d7ebfdd224f2136a18c5388b100daa6484e9"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\_mingw.h",
+            "sha256": "a71ac0513566eddc1f0334a9fd4a7cc6d24c5b66fa1d78f97b38445333646046"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\corecrt_stdio_config.h",
+            "sha256": "0ce0d387e81923aac77bcc98beb3064a5c2cde6b98f1d4bd36ec54ada74e64c6"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\corecrt.h",
+            "sha256": "efc8fae1f0f9eb81e6cdfb4bd7e982a5ddd5cdec9642f21447e843225e8727a0"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\sec_api\\stdio_s.h",
+            "sha256": "999018c38e4d68330c25f046ab688cc587d17ef5f375ec21d09f449f5482d878"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\stdio.h",
+            "sha256": "0fe29d230290e2f0efbc5f3fa6e7644effdda000e3671fd93975ccb17f6c9055"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\swprintf.inl",
+            "sha256": "6eb1fbb448b4f417ee2f87f562f513cb065a701ffe46890351f51ac421ef382d"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\include\\vadefs.h",
+            "sha256": "abbcc279d0a64730caa533f2df975f4fa10ce9768783b6d98c420e48d8820458"
+          },
+          {
+            "file": "C:\\msys64\\ucrt64\\lib\\clang\\22\\include\\vadefs.h",
+            "sha256": "e338a8bbdbc40a9662d76a0a395313cf17a9541a0fadf3cf8bfa6ee6fa3db4ec"
+          },
+          {
+            "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vd-s5-real-campaign-6YUMh6\\config.h",
+            "sha256": "f84ec26979340639809a49814caa4eead7b348e06b5003b0ff7462336adb35dd"
+          }
+        ]
+      }
+    ]
+  }
+}

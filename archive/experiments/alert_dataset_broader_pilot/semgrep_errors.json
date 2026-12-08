@@ -1,0 +1,2750 @@
+{
+  "before": [
+    {
+      "code": 3,
+      "level": "warn",
+      "type": "Syntax error",
+      "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000056_96d2eb74c5a8.c:1:\n `static int exif_process_IFD_TAG(image_info_type *ImageInfo, char *dir_entry, char *offset_base, size_t IFDlength, size_t displacement, int section_index, int ReadNextIFD, tag_table_type tag_table)\r\n{\r\n\tsize_t length;\r\n\tunsigned int tag, format, components;\r\n\tchar *value_ptr, tagname[64], cbuf[32], *outside=NULL;\r\n\tsize_t byte_count, offset_val, fpos, fgot;\r\n\tint64_t byte_count_signed;\r\n\txp_field_type *tmp_xp;\r\n#ifdef EXIF_DEBUG\r\n\tchar *dump_data;\r\n\tint dump_free;\r\n#endif /* EXIF_DEBUG */\r\n\r\n\t/* Protect against corrupt headers */\r\n\tif (ImageInfo->ifd_nesting_level > MAX_IFD_NESTING_LEVEL) {\r\n\t\texif_error_docref(\"exif_read_data#error_ifd\" EXIFERR_CC, ImageInfo, E_WARNING, \"corrupt EXIF header: maximum directory nesting level reached\");\r\n\t\treturn FALSE;\r\n\t}\r\n\tImageInfo->ifd_nesting_level++;\r\n\r\n\ttag = php_ifd_get16u(dir_entry, ImageInfo->motorola_intel);\r\n\tformat = php_ifd_get16u(dir_entry+2, ImageInfo->motorola_intel);\r\n\tcomponents = php_ifd_get32u(dir_entry+4, ImageInfo->motorola_intel);\r\n\r\n\tif (!format || format > NUM_FORMATS) {\r\n\t\t/* (-1) catches illegal zero case as unsigned underflows to positive large. */\r\n\t\texif_error_docref(\"exif_read_data#error_ifd\" EXIFERR_CC, ImageInfo, E_WARNING, \"Process tag(x%04X=%s): Illegal format code 0x%04X, suppose BYTE\", tag, exif_get_tagname(tag, tagname, -12, tag_table), format);\r\n\t\tformat = TAG_FMT_BYTE;\r\n\t\t/*return TRUE;*/\r\n\t}\r\n\r\n\tif (components < 0) {\r\n\t\texif_error_docref(\"exif_read_data#error_ifd\" EXIFERR_CC, ImageInfo, E_WARNING, \"Process tag(x%04X=%s): Illegal components(%d)\", tag, exif_get_tagname(tag, tagname, -12, tag_table), components);\r\n\t\treturn FALSE;\r\n\t}\r\n\r\n\tbyte_count_signed = (int64_t)components * php_tiff_bytes_per_format[format];\r\n\r\n\tif (byte_count_signed < 0 || (byte_count_signed > INT32_MAX)) {\r\n\t\texif_error_docref(\"exif_read_data#error_ifd\" EXIFERR_CC, ImageInfo, E_WARNING, \"Process tag(x%04X=%s): Illegal byte_count\", tag, exif_get_tagname(tag, tagname, -12, tag_table));\r\n\t\treturn FALSE;\r\n\t}\r\n\r\n\tbyte_count = (size_t)byte_count_signed;\r\n\r\n\tif (byte_count > ... (truncated 11672 more characters)",
+      "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000056_96d2eb74c5a8.c"
+    },
+    {
+      "code": 3,
+      "level": "warn",
+      "type": [
+        "PartialParsing",
+        [
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000011_2e63dda90200.c",
+            "start": {
+              "line": 2,
+              "col": 32,
+              "offset": 0
+            },
+            "end": {
+              "line": 2,
+              "col": 38,
+              "offset": 6
+            }
+          }
+        ]
+      ],
+      "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000011_2e63dda90200.c:2:\n `UNUSED` was unexpected",
+      "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000011_2e63dda90200.c",
+      "spans": [
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000011_2e63dda90200.c",
+          "start": {
+            "line": 2,
+            "col": 32,
+            "offset": 0
+          },
+          "end": {
+            "line": 2,
+            "col": 38,
+            "offset": 6
+          }
+        }
+      ]
+    },
+    {
+      "code": 3,
+      "level": "warn",
+      "type": [
+        "PartialParsing",
+        [
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000012_72be16c299d2.c",
+            "start": {
+              "line": 51,
+              "col": 35,
+              "offset": 0
+            },
+            "end": {
+              "line": 51,
+              "col": 44,
+              "offset": 9
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000012_72be16c299d2.c",
+            "start": {
+              "line": 53,
+              "col": 33,
+              "offset": 0
+            },
+            "end": {
+              "line": 53,
+              "col": 42,
+              "offset": 9
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000012_72be16c299d2.c",
+            "start": {
+              "line": 55,
+              "col": 33,
+              "offset": 0
+            },
+            "end": {
+              "line": 55,
+              "col": 42,
+              "offset": 9
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000012_72be16c299d2.c",
+            "start": {
+              "line": 58,
+              "col": 47,
+              "offset": 0
+            },
+            "end": {
+              "line": 58,
+              "col": 56,
+              "offset": 9
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000012_72be16c299d2.c",
+            "start": {
+              "line": 61,
+              "col": 34,
+              "offset": 0
+            },
+            "end": {
+              "line": 61,
+              "col": 43,
+              "offset": 9
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000012_72be16c299d2.c",
+            "start": {
+              "line": 64,
+              "col": 31,
+              "offset": 0
+            },
+            "end": {
+              "line": 64,
+              "col": 40,
+              "offset": 9
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000012_72be16c299d2.c",
+            "start": {
+              "line": 66,
+              "col": 31,
+              "offset": 0
+            },
+            "end": {
+              "line": 66,
+              "col": 41,
+              "offset": 10
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000012_72be16c299d2.c",
+            "start": {
+              "line": 89,
+              "col": 3,
+              "offset": 0
+            },
+            "end": {
+              "line": 89,
+              "col": 8,
+              "offset": 5
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000012_72be16c299d2.c",
+            "start": {
+              "line": 223,
+              "col": 5,
+              "offset": 0
+            },
+            "end": {
+              "line": 223,
+              "col": 15,
+              "offset": 10
+            }
+          }
+        ]
+      ],
+      "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000012_72be16c299d2.c:51:\n `FORMAT_RL` was unexpected",
+      "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000012_72be16c299d2.c",
+      "spans": [
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000012_72be16c299d2.c",
+          "start": {
+            "line": 51,
+            "col": 35,
+            "offset": 0
+          },
+          "end": {
+            "line": 51,
+            "col": 44,
+            "offset": 9
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000012_72be16c299d2.c",
+          "start": {
+            "line": 53,
+            "col": 33,
+            "offset": 0
+          },
+          "end": {
+            "line": 53,
+            "col": 42,
+            "offset": 9
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000012_72be16c299d2.c",
+          "start": {
+            "line": 55,
+            "col": 33,
+            "offset": 0
+          },
+          "end": {
+            "line": 55,
+            "col": 42,
+            "offset": 9
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000012_72be16c299d2.c",
+          "start": {
+            "line": 58,
+            "col": 47,
+            "offset": 0
+          },
+          "end": {
+            "line": 58,
+            "col": 56,
+            "offset": 9
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000012_72be16c299d2.c",
+          "start": {
+            "line": 61,
+            "col": 34,
+            "offset": 0
+          },
+          "end": {
+            "line": 61,
+            "col": 43,
+            "offset": 9
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000012_72be16c299d2.c",
+          "start": {
+            "line": 64,
+            "col": 31,
+            "offset": 0
+          },
+          "end": {
+            "line": 64,
+            "col": 40,
+            "offset": 9
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000012_72be16c299d2.c",
+          "start": {
+            "line": 66,
+            "col": 31,
+            "offset": 0
+          },
+          "end": {
+            "line": 66,
+            "col": 41,
+            "offset": 10
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000012_72be16c299d2.c",
+          "start": {
+            "line": 89,
+            "col": 3,
+            "offset": 0
+          },
+          "end": {
+            "line": 89,
+            "col": 8,
+            "offset": 5
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000012_72be16c299d2.c",
+          "start": {
+            "line": 223,
+            "col": 5,
+            "offset": 0
+          },
+          "end": {
+            "line": 223,
+            "col": 15,
+            "offset": 10
+          }
+        }
+      ]
+    },
+    {
+      "code": 3,
+      "level": "warn",
+      "type": [
+        "PartialParsing",
+        [
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000022_f50a3b6d8dd5.c",
+            "start": {
+              "line": 2,
+              "col": 1,
+              "offset": 0
+            },
+            "end": {
+              "line": 2,
+              "col": 10,
+              "offset": 9
+            }
+          }
+        ]
+      ],
+      "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000022_f50a3b6d8dd5.c:2:\n `GF_Filter` was unexpected",
+      "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000022_f50a3b6d8dd5.c",
+      "spans": [
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000022_f50a3b6d8dd5.c",
+          "start": {
+            "line": 2,
+            "col": 1,
+            "offset": 0
+          },
+          "end": {
+            "line": 2,
+            "col": 10,
+            "offset": 9
+          }
+        }
+      ]
+    },
+    {
+      "code": 3,
+      "level": "warn",
+      "type": [
+        "PartialParsing",
+        [
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000023_8462e1bd1eab.cc",
+            "start": {
+              "line": 38,
+              "col": 30,
+              "offset": 0
+            },
+            "end": {
+              "line": 38,
+              "col": 33,
+              "offset": 3
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000023_8462e1bd1eab.cc",
+            "start": {
+              "line": 39,
+              "col": 30,
+              "offset": 0
+            },
+            "end": {
+              "line": 39,
+              "col": 33,
+              "offset": 3
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000023_8462e1bd1eab.cc",
+            "start": {
+              "line": 41,
+              "col": 30,
+              "offset": 0
+            },
+            "end": {
+              "line": 41,
+              "col": 33,
+              "offset": 3
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000023_8462e1bd1eab.cc",
+            "start": {
+              "line": 42,
+              "col": 30,
+              "offset": 0
+            },
+            "end": {
+              "line": 42,
+              "col": 33,
+              "offset": 3
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000023_8462e1bd1eab.cc",
+            "start": {
+              "line": 49,
+              "col": 38,
+              "offset": 0
+            },
+            "end": {
+              "line": 49,
+              "col": 41,
+              "offset": 3
+            }
+          }
+        ]
+      ],
+      "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000023_8462e1bd1eab.cc:38:\n `hex` was unexpected",
+      "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000023_8462e1bd1eab.cc",
+      "spans": [
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000023_8462e1bd1eab.cc",
+          "start": {
+            "line": 38,
+            "col": 30,
+            "offset": 0
+          },
+          "end": {
+            "line": 38,
+            "col": 33,
+            "offset": 3
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000023_8462e1bd1eab.cc",
+          "start": {
+            "line": 39,
+            "col": 30,
+            "offset": 0
+          },
+          "end": {
+            "line": 39,
+            "col": 33,
+            "offset": 3
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000023_8462e1bd1eab.cc",
+          "start": {
+            "line": 41,
+            "col": 30,
+            "offset": 0
+          },
+          "end": {
+            "line": 41,
+            "col": 33,
+            "offset": 3
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000023_8462e1bd1eab.cc",
+          "start": {
+            "line": 42,
+            "col": 30,
+            "offset": 0
+          },
+          "end": {
+            "line": 42,
+            "col": 33,
+            "offset": 3
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000023_8462e1bd1eab.cc",
+          "start": {
+            "line": 49,
+            "col": 38,
+            "offset": 0
+          },
+          "end": {
+            "line": 49,
+            "col": 41,
+            "offset": 3
+          }
+        }
+      ]
+    },
+    {
+      "code": 3,
+      "level": "warn",
+      "type": [
+        "PartialParsing",
+        [
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000024_aa611700ab96.cc",
+            "start": {
+              "line": 40,
+              "col": 30,
+              "offset": 0
+            },
+            "end": {
+              "line": 40,
+              "col": 33,
+              "offset": 3
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000024_aa611700ab96.cc",
+            "start": {
+              "line": 41,
+              "col": 30,
+              "offset": 0
+            },
+            "end": {
+              "line": 41,
+              "col": 33,
+              "offset": 3
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000024_aa611700ab96.cc",
+            "start": {
+              "line": 46,
+              "col": 34,
+              "offset": 0
+            },
+            "end": {
+              "line": 46,
+              "col": 37,
+              "offset": 3
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000024_aa611700ab96.cc",
+            "start": {
+              "line": 53,
+              "col": 75,
+              "offset": 0
+            },
+            "end": {
+              "line": 53,
+              "col": 87,
+              "offset": 12
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000024_aa611700ab96.cc",
+            "start": {
+              "line": 63,
+              "col": 75,
+              "offset": 0
+            },
+            "end": {
+              "line": 63,
+              "col": 87,
+              "offset": 12
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000024_aa611700ab96.cc",
+            "start": {
+              "line": 72,
+              "col": 75,
+              "offset": 0
+            },
+            "end": {
+              "line": 72,
+              "col": 87,
+              "offset": 12
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000024_aa611700ab96.cc",
+            "start": {
+              "line": 82,
+              "col": 75,
+              "offset": 0
+            },
+            "end": {
+              "line": 82,
+              "col": 87,
+              "offset": 12
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000024_aa611700ab96.cc",
+            "start": {
+              "line": 90,
+              "col": 75,
+              "offset": 0
+            },
+            "end": {
+              "line": 90,
+              "col": 87,
+              "offset": 12
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000024_aa611700ab96.cc",
+            "start": {
+              "line": 107,
+              "col": 75,
+              "offset": 0
+            },
+            "end": {
+              "line": 107,
+              "col": 87,
+              "offset": 12
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000024_aa611700ab96.cc",
+            "start": {
+              "line": 126,
+              "col": 73,
+              "offset": 0
+            },
+            "end": {
+              "line": 126,
+              "col": 85,
+              "offset": 12
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000024_aa611700ab96.cc",
+            "start": {
+              "line": 138,
+              "col": 40,
+              "offset": 0
+            },
+            "end": {
+              "line": 138,
+              "col": 45,
+              "offset": 5
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000024_aa611700ab96.cc",
+            "start": {
+              "line": 139,
+              "col": 81,
+              "offset": 0
+            },
+            "end": {
+              "line": 139,
+              "col": 86,
+              "offset": 5
+            }
+          }
+        ]
+      ],
+      "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000024_aa611700ab96.cc:40:\n `hex` was unexpected",
+      "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000024_aa611700ab96.cc",
+      "spans": [
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000024_aa611700ab96.cc",
+          "start": {
+            "line": 40,
+            "col": 30,
+            "offset": 0
+          },
+          "end": {
+            "line": 40,
+            "col": 33,
+            "offset": 3
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000024_aa611700ab96.cc",
+          "start": {
+            "line": 41,
+            "col": 30,
+            "offset": 0
+          },
+          "end": {
+            "line": 41,
+            "col": 33,
+            "offset": 3
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000024_aa611700ab96.cc",
+          "start": {
+            "line": 46,
+            "col": 34,
+            "offset": 0
+          },
+          "end": {
+            "line": 46,
+            "col": 37,
+            "offset": 3
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000024_aa611700ab96.cc",
+          "start": {
+            "line": 53,
+            "col": 75,
+            "offset": 0
+          },
+          "end": {
+            "line": 53,
+            "col": 87,
+            "offset": 12
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000024_aa611700ab96.cc",
+          "start": {
+            "line": 63,
+            "col": 75,
+            "offset": 0
+          },
+          "end": {
+            "line": 63,
+            "col": 87,
+            "offset": 12
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000024_aa611700ab96.cc",
+          "start": {
+            "line": 72,
+            "col": 75,
+            "offset": 0
+          },
+          "end": {
+            "line": 72,
+            "col": 87,
+            "offset": 12
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000024_aa611700ab96.cc",
+          "start": {
+            "line": 82,
+            "col": 75,
+            "offset": 0
+          },
+          "end": {
+            "line": 82,
+            "col": 87,
+            "offset": 12
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000024_aa611700ab96.cc",
+          "start": {
+            "line": 90,
+            "col": 75,
+            "offset": 0
+          },
+          "end": {
+            "line": 90,
+            "col": 87,
+            "offset": 12
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000024_aa611700ab96.cc",
+          "start": {
+            "line": 107,
+            "col": 75,
+            "offset": 0
+          },
+          "end": {
+            "line": 107,
+            "col": 87,
+            "offset": 12
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000024_aa611700ab96.cc",
+          "start": {
+            "line": 126,
+            "col": 73,
+            "offset": 0
+          },
+          "end": {
+            "line": 126,
+            "col": 85,
+            "offset": 12
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000024_aa611700ab96.cc",
+          "start": {
+            "line": 138,
+            "col": 40,
+            "offset": 0
+          },
+          "end": {
+            "line": 138,
+            "col": 45,
+            "offset": 5
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000024_aa611700ab96.cc",
+          "start": {
+            "line": 139,
+            "col": 81,
+            "offset": 0
+          },
+          "end": {
+            "line": 139,
+            "col": 86,
+            "offset": 5
+          }
+        }
+      ]
+    },
+    {
+      "code": 3,
+      "level": "warn",
+      "type": [
+        "PartialParsing",
+        [
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000025_cc11cc799f1a.cc",
+            "start": {
+              "line": 69,
+              "col": 30,
+              "offset": 0
+            },
+            "end": {
+              "line": 69,
+              "col": 33,
+              "offset": 3
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000025_cc11cc799f1a.cc",
+            "start": {
+              "line": 70,
+              "col": 30,
+              "offset": 0
+            },
+            "end": {
+              "line": 70,
+              "col": 33,
+              "offset": 3
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000025_cc11cc799f1a.cc",
+            "start": {
+              "line": 72,
+              "col": 30,
+              "offset": 0
+            },
+            "end": {
+              "line": 72,
+              "col": 33,
+              "offset": 3
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000025_cc11cc799f1a.cc",
+            "start": {
+              "line": 73,
+              "col": 30,
+              "offset": 0
+            },
+            "end": {
+              "line": 73,
+              "col": 33,
+              "offset": 3
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000025_cc11cc799f1a.cc",
+            "start": {
+              "line": 82,
+              "col": 34,
+              "offset": 0
+            },
+            "end": {
+              "line": 82,
+              "col": 37,
+              "offset": 3
+            }
+          }
+        ]
+      ],
+      "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000025_cc11cc799f1a.cc:69:\n `hex` was unexpected",
+      "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000025_cc11cc799f1a.cc",
+      "spans": [
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000025_cc11cc799f1a.cc",
+          "start": {
+            "line": 69,
+            "col": 30,
+            "offset": 0
+          },
+          "end": {
+            "line": 69,
+            "col": 33,
+            "offset": 3
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000025_cc11cc799f1a.cc",
+          "start": {
+            "line": 70,
+            "col": 30,
+            "offset": 0
+          },
+          "end": {
+            "line": 70,
+            "col": 33,
+            "offset": 3
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000025_cc11cc799f1a.cc",
+          "start": {
+            "line": 72,
+            "col": 30,
+            "offset": 0
+          },
+          "end": {
+            "line": 72,
+            "col": 33,
+            "offset": 3
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000025_cc11cc799f1a.cc",
+          "start": {
+            "line": 73,
+            "col": 30,
+            "offset": 0
+          },
+          "end": {
+            "line": 73,
+            "col": 33,
+            "offset": 3
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000025_cc11cc799f1a.cc",
+          "start": {
+            "line": 82,
+            "col": 34,
+            "offset": 0
+          },
+          "end": {
+            "line": 82,
+            "col": 37,
+            "offset": 3
+          }
+        }
+      ]
+    },
+    {
+      "code": 3,
+      "level": "warn",
+      "type": [
+        "PartialParsing",
+        [
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000071_d017dfa16d75.c",
+            "start": {
+              "line": 97,
+              "col": 45,
+              "offset": 0
+            },
+            "end": {
+              "line": 97,
+              "col": 51,
+              "offset": 6
+            }
+          }
+        ]
+      ],
+      "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000071_d017dfa16d75.c:97:\n `struct` was unexpected",
+      "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000071_d017dfa16d75.c",
+      "spans": [
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000071_d017dfa16d75.c",
+          "start": {
+            "line": 97,
+            "col": 45,
+            "offset": 0
+          },
+          "end": {
+            "line": 97,
+            "col": 51,
+            "offset": 6
+          }
+        }
+      ]
+    },
+    {
+      "code": 3,
+      "level": "warn",
+      "type": [
+        "PartialParsing",
+        [
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000072_0824d6334338.c",
+            "start": {
+              "line": 94,
+              "col": 45,
+              "offset": 0
+            },
+            "end": {
+              "line": 94,
+              "col": 51,
+              "offset": 6
+            }
+          }
+        ]
+      ],
+      "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000072_0824d6334338.c:94:\n `struct` was unexpected",
+      "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000072_0824d6334338.c",
+      "spans": [
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000072_0824d6334338.c",
+          "start": {
+            "line": 94,
+            "col": 45,
+            "offset": 0
+          },
+          "end": {
+            "line": 94,
+            "col": 51,
+            "offset": 6
+          }
+        }
+      ]
+    },
+    {
+      "code": 3,
+      "level": "warn",
+      "type": [
+        "PartialParsing",
+        [
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000079_e15a161646a8.c",
+            "start": {
+              "line": 5,
+              "col": 21,
+              "offset": 0
+            },
+            "end": {
+              "line": 5,
+              "col": 26,
+              "offset": 5
+            }
+          }
+        ]
+      ],
+      "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000079_e15a161646a8.c:5:\n `__rcu` was unexpected",
+      "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000079_e15a161646a8.c",
+      "spans": [
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000079_e15a161646a8.c",
+          "start": {
+            "line": 5,
+            "col": 21,
+            "offset": 0
+          },
+          "end": {
+            "line": 5,
+            "col": 26,
+            "offset": 5
+          }
+        }
+      ]
+    },
+    {
+      "code": 3,
+      "level": "warn",
+      "type": [
+        "PartialParsing",
+        [
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000081_2c891f2b539a.c",
+            "start": {
+              "line": 1,
+              "col": 22,
+              "offset": 0
+            },
+            "end": {
+              "line": 1,
+              "col": 28,
+              "offset": 6
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000081_2c891f2b539a.c",
+            "start": {
+              "line": 15,
+              "col": 7,
+              "offset": 0
+            },
+            "end": {
+              "line": 15,
+              "col": 14,
+              "offset": 7
+            }
+          }
+        ]
+      ],
+      "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000081_2c891f2b539a.c:1:\n `__init` was unexpected",
+      "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000081_2c891f2b539a.c",
+      "spans": [
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000081_2c891f2b539a.c",
+          "start": {
+            "line": 1,
+            "col": 22,
+            "offset": 0
+          },
+          "end": {
+            "line": 1,
+            "col": 28,
+            "offset": 6
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000081_2c891f2b539a.c",
+          "start": {
+            "line": 15,
+            "col": 7,
+            "offset": 0
+          },
+          "end": {
+            "line": 15,
+            "col": 14,
+            "offset": 7
+          }
+        }
+      ]
+    },
+    {
+      "code": 3,
+      "level": "warn",
+      "type": [
+        "PartialParsing",
+        [
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000083_b6b6e61b4784.c",
+            "start": {
+              "line": 2,
+              "col": 1,
+              "offset": 0
+            },
+            "end": {
+              "line": 2,
+              "col": 7,
+              "offset": 6
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000083_b6b6e61b4784.c",
+            "start": {
+              "line": 75,
+              "col": 2,
+              "offset": 0
+            },
+            "end": {
+              "line": 75,
+              "col": 8,
+              "offset": 6
+            }
+          }
+        ]
+      ],
+      "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000083_b6b6e61b4784.c:2:\n `GF_Err` was unexpected",
+      "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000083_b6b6e61b4784.c",
+      "spans": [
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000083_b6b6e61b4784.c",
+          "start": {
+            "line": 2,
+            "col": 1,
+            "offset": 0
+          },
+          "end": {
+            "line": 2,
+            "col": 7,
+            "offset": 6
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000083_b6b6e61b4784.c",
+          "start": {
+            "line": 75,
+            "col": 2,
+            "offset": 0
+          },
+          "end": {
+            "line": 75,
+            "col": 8,
+            "offset": 6
+          }
+        }
+      ]
+    },
+    {
+      "code": 3,
+      "level": "warn",
+      "type": [
+        "PartialParsing",
+        [
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000094_6ae78e7ece20.c",
+            "start": {
+              "line": 1,
+              "col": 7,
+              "offset": 0
+            },
+            "end": {
+              "line": 1,
+              "col": 10,
+              "offset": 3
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000094_6ae78e7ece20.c",
+            "start": {
+              "line": 101,
+              "col": 6,
+              "offset": 0
+            },
+            "end": {
+              "line": 101,
+              "col": 9,
+              "offset": 3
+            }
+          }
+        ]
+      ],
+      "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000094_6ae78e7ece20.c:1:\n `int` was unexpected",
+      "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000094_6ae78e7ece20.c",
+      "spans": [
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000094_6ae78e7ece20.c",
+          "start": {
+            "line": 1,
+            "col": 7,
+            "offset": 0
+          },
+          "end": {
+            "line": 1,
+            "col": 10,
+            "offset": 3
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000094_6ae78e7ece20.c",
+          "start": {
+            "line": 101,
+            "col": 6,
+            "offset": 0
+          },
+          "end": {
+            "line": 101,
+            "col": 9,
+            "offset": 3
+          }
+        }
+      ]
+    },
+    {
+      "code": 3,
+      "level": "warn",
+      "type": [
+        "PartialParsing",
+        [
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000099_9693419b08b5.c",
+            "start": {
+              "line": 84,
+              "col": 19,
+              "offset": 0
+            },
+            "end": {
+              "line": 84,
+              "col": 39,
+              "offset": 20
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000099_9693419b08b5.c",
+            "start": {
+              "line": 90,
+              "col": 19,
+              "offset": 0
+            },
+            "end": {
+              "line": 90,
+              "col": 35,
+              "offset": 16
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000099_9693419b08b5.c",
+            "start": {
+              "line": 116,
+              "col": 20,
+              "offset": 0
+            },
+            "end": {
+              "line": 116,
+              "col": 59,
+              "offset": 39
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000099_9693419b08b5.c",
+            "start": {
+              "line": 151,
+              "col": 19,
+              "offset": 0
+            },
+            "end": {
+              "line": 151,
+              "col": 43,
+              "offset": 24
+            }
+          }
+        ]
+      ],
+      "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000099_9693419b08b5.c:84:\n `\"m %s %s 0x%\"PFMT64x` was unexpected",
+      "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000099_9693419b08b5.c",
+      "spans": [
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000099_9693419b08b5.c",
+          "start": {
+            "line": 84,
+            "col": 19,
+            "offset": 0
+          },
+          "end": {
+            "line": 84,
+            "col": 39,
+            "offset": 20
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000099_9693419b08b5.c",
+          "start": {
+            "line": 90,
+            "col": 19,
+            "offset": 0
+          },
+          "end": {
+            "line": 90,
+            "col": 35,
+            "offset": 16
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000099_9693419b08b5.c",
+          "start": {
+            "line": 116,
+            "col": 20,
+            "offset": 0
+          },
+          "end": {
+            "line": 116,
+            "col": 59,
+            "offset": 39
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\before\\p000099_9693419b08b5.c",
+          "start": {
+            "line": 151,
+            "col": 19,
+            "offset": 0
+          },
+          "end": {
+            "line": 151,
+            "col": 43,
+            "offset": 24
+          }
+        }
+      ]
+    }
+  ],
+  "after": [
+    {
+      "code": 3,
+      "level": "warn",
+      "type": "Syntax error",
+      "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000056_96d2eb74c5a8.c:1:\n `static int exif_process_IFD_TAG(image_info_type *ImageInfo, char *dir_entry, char *offset_base, size_t IFDlength, size_t displacement, int section_index, int ReadNextIFD, tag_table_type tag_table)\r\n{\r\n\tsize_t length;\r\n\tunsigned int tag, format, components;\r\n\tchar *value_ptr, tagname[64], cbuf[32], *outside=NULL;\r\n\tsize_t byte_count, offset_val, fpos, fgot;\r\n\tint64_t byte_count_signed;\r\n\txp_field_type *tmp_xp;\r\n#ifdef EXIF_DEBUG\r\n\tchar *dump_data;\r\n\tint dump_free;\r\n#endif /* EXIF_DEBUG */\r\n\r\n\t/* Protect against corrupt headers */\r\n\tif (ImageInfo->ifd_nesting_level > MAX_IFD_NESTING_LEVEL) {\r\n\t\texif_error_docref(\"exif_read_data#error_ifd\" EXIFERR_CC, ImageInfo, E_WARNING, \"corrupt EXIF header: maximum directory nesting level reached\");\r\n\t\treturn FALSE;\r\n\t}\r\n\tImageInfo->ifd_nesting_level++;\r\n\r\n\ttag = php_ifd_get16u(dir_entry, ImageInfo->motorola_intel);\r\n\tformat = php_ifd_get16u(dir_entry+2, ImageInfo->motorola_intel);\r\n\tcomponents = php_ifd_get32u(dir_entry+4, ImageInfo->motorola_intel);\r\n\r\n\tif (!format || format > NUM_FORMATS) {\r\n\t\t/* (-1) catches illegal zero case as unsigned underflows to positive large. */\r\n\t\texif_error_docref(\"exif_read_data#error_ifd\" EXIFERR_CC, ImageInfo, E_WARNING, \"Process tag(x%04X=%s): Illegal format code 0x%04X, suppose BYTE\", tag, exif_get_tagname(tag, tagname, -12, tag_table), format);\r\n\t\tformat = TAG_FMT_BYTE;\r\n\t\t/*return TRUE;*/\r\n\t}\r\n\r\n\tif (components < 0) {\r\n\t\texif_error_docref(\"exif_read_data#error_ifd\" EXIFERR_CC, ImageInfo, E_WARNING, \"Process tag(x%04X=%s): Illegal components(%d)\", tag, exif_get_tagname(tag, tagname, -12, tag_table), components);\r\n\t\treturn FALSE;\r\n\t}\r\n\r\n\tbyte_count_signed = (int64_t)components * php_tiff_bytes_per_format[format];\r\n\r\n\tif (byte_count_signed < 0 || (byte_count_signed > INT32_MAX)) {\r\n\t\texif_error_docref(\"exif_read_data#error_ifd\" EXIFERR_CC, ImageInfo, E_WARNING, \"Process tag(x%04X=%s): Illegal byte_count\", tag, exif_get_tagname(tag, tagname, -12, tag_table));\r\n\t\treturn FALSE;\r\n\t}\r\n\r\n\tbyte_count = (size_t)byte_count_signed;\r\n\r\n\tif (byte_count > ... (truncated 11700 more characters)",
+      "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000056_96d2eb74c5a8.c"
+    },
+    {
+      "code": 3,
+      "level": "warn",
+      "type": [
+        "PartialParsing",
+        [
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000011_2e63dda90200.c",
+            "start": {
+              "line": 2,
+              "col": 32,
+              "offset": 0
+            },
+            "end": {
+              "line": 2,
+              "col": 38,
+              "offset": 6
+            }
+          }
+        ]
+      ],
+      "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000011_2e63dda90200.c:2:\n `UNUSED` was unexpected",
+      "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000011_2e63dda90200.c",
+      "spans": [
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000011_2e63dda90200.c",
+          "start": {
+            "line": 2,
+            "col": 32,
+            "offset": 0
+          },
+          "end": {
+            "line": 2,
+            "col": 38,
+            "offset": 6
+          }
+        }
+      ]
+    },
+    {
+      "code": 3,
+      "level": "warn",
+      "type": [
+        "PartialParsing",
+        [
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000012_72be16c299d2.c",
+            "start": {
+              "line": 51,
+              "col": 35,
+              "offset": 0
+            },
+            "end": {
+              "line": 51,
+              "col": 44,
+              "offset": 9
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000012_72be16c299d2.c",
+            "start": {
+              "line": 53,
+              "col": 33,
+              "offset": 0
+            },
+            "end": {
+              "line": 53,
+              "col": 42,
+              "offset": 9
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000012_72be16c299d2.c",
+            "start": {
+              "line": 55,
+              "col": 33,
+              "offset": 0
+            },
+            "end": {
+              "line": 55,
+              "col": 42,
+              "offset": 9
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000012_72be16c299d2.c",
+            "start": {
+              "line": 58,
+              "col": 47,
+              "offset": 0
+            },
+            "end": {
+              "line": 58,
+              "col": 56,
+              "offset": 9
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000012_72be16c299d2.c",
+            "start": {
+              "line": 61,
+              "col": 34,
+              "offset": 0
+            },
+            "end": {
+              "line": 61,
+              "col": 43,
+              "offset": 9
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000012_72be16c299d2.c",
+            "start": {
+              "line": 64,
+              "col": 31,
+              "offset": 0
+            },
+            "end": {
+              "line": 64,
+              "col": 40,
+              "offset": 9
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000012_72be16c299d2.c",
+            "start": {
+              "line": 66,
+              "col": 31,
+              "offset": 0
+            },
+            "end": {
+              "line": 66,
+              "col": 41,
+              "offset": 10
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000012_72be16c299d2.c",
+            "start": {
+              "line": 89,
+              "col": 3,
+              "offset": 0
+            },
+            "end": {
+              "line": 89,
+              "col": 8,
+              "offset": 5
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000012_72be16c299d2.c",
+            "start": {
+              "line": 231,
+              "col": 5,
+              "offset": 0
+            },
+            "end": {
+              "line": 231,
+              "col": 15,
+              "offset": 10
+            }
+          }
+        ]
+      ],
+      "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000012_72be16c299d2.c:51:\n `FORMAT_RL` was unexpected",
+      "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000012_72be16c299d2.c",
+      "spans": [
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000012_72be16c299d2.c",
+          "start": {
+            "line": 51,
+            "col": 35,
+            "offset": 0
+          },
+          "end": {
+            "line": 51,
+            "col": 44,
+            "offset": 9
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000012_72be16c299d2.c",
+          "start": {
+            "line": 53,
+            "col": 33,
+            "offset": 0
+          },
+          "end": {
+            "line": 53,
+            "col": 42,
+            "offset": 9
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000012_72be16c299d2.c",
+          "start": {
+            "line": 55,
+            "col": 33,
+            "offset": 0
+          },
+          "end": {
+            "line": 55,
+            "col": 42,
+            "offset": 9
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000012_72be16c299d2.c",
+          "start": {
+            "line": 58,
+            "col": 47,
+            "offset": 0
+          },
+          "end": {
+            "line": 58,
+            "col": 56,
+            "offset": 9
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000012_72be16c299d2.c",
+          "start": {
+            "line": 61,
+            "col": 34,
+            "offset": 0
+          },
+          "end": {
+            "line": 61,
+            "col": 43,
+            "offset": 9
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000012_72be16c299d2.c",
+          "start": {
+            "line": 64,
+            "col": 31,
+            "offset": 0
+          },
+          "end": {
+            "line": 64,
+            "col": 40,
+            "offset": 9
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000012_72be16c299d2.c",
+          "start": {
+            "line": 66,
+            "col": 31,
+            "offset": 0
+          },
+          "end": {
+            "line": 66,
+            "col": 41,
+            "offset": 10
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000012_72be16c299d2.c",
+          "start": {
+            "line": 89,
+            "col": 3,
+            "offset": 0
+          },
+          "end": {
+            "line": 89,
+            "col": 8,
+            "offset": 5
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000012_72be16c299d2.c",
+          "start": {
+            "line": 231,
+            "col": 5,
+            "offset": 0
+          },
+          "end": {
+            "line": 231,
+            "col": 15,
+            "offset": 10
+          }
+        }
+      ]
+    },
+    {
+      "code": 3,
+      "level": "warn",
+      "type": [
+        "PartialParsing",
+        [
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000022_f50a3b6d8dd5.c",
+            "start": {
+              "line": 2,
+              "col": 1,
+              "offset": 0
+            },
+            "end": {
+              "line": 2,
+              "col": 10,
+              "offset": 9
+            }
+          }
+        ]
+      ],
+      "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000022_f50a3b6d8dd5.c:2:\n `GF_Filter` was unexpected",
+      "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000022_f50a3b6d8dd5.c",
+      "spans": [
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000022_f50a3b6d8dd5.c",
+          "start": {
+            "line": 2,
+            "col": 1,
+            "offset": 0
+          },
+          "end": {
+            "line": 2,
+            "col": 10,
+            "offset": 9
+          }
+        }
+      ]
+    },
+    {
+      "code": 3,
+      "level": "warn",
+      "type": [
+        "PartialParsing",
+        [
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000023_8462e1bd1eab.cc",
+            "start": {
+              "line": 38,
+              "col": 30,
+              "offset": 0
+            },
+            "end": {
+              "line": 38,
+              "col": 33,
+              "offset": 3
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000023_8462e1bd1eab.cc",
+            "start": {
+              "line": 39,
+              "col": 30,
+              "offset": 0
+            },
+            "end": {
+              "line": 39,
+              "col": 33,
+              "offset": 3
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000023_8462e1bd1eab.cc",
+            "start": {
+              "line": 41,
+              "col": 30,
+              "offset": 0
+            },
+            "end": {
+              "line": 41,
+              "col": 33,
+              "offset": 3
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000023_8462e1bd1eab.cc",
+            "start": {
+              "line": 42,
+              "col": 30,
+              "offset": 0
+            },
+            "end": {
+              "line": 42,
+              "col": 33,
+              "offset": 3
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000023_8462e1bd1eab.cc",
+            "start": {
+              "line": 49,
+              "col": 38,
+              "offset": 0
+            },
+            "end": {
+              "line": 49,
+              "col": 41,
+              "offset": 3
+            }
+          }
+        ]
+      ],
+      "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000023_8462e1bd1eab.cc:38:\n `hex` was unexpected",
+      "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000023_8462e1bd1eab.cc",
+      "spans": [
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000023_8462e1bd1eab.cc",
+          "start": {
+            "line": 38,
+            "col": 30,
+            "offset": 0
+          },
+          "end": {
+            "line": 38,
+            "col": 33,
+            "offset": 3
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000023_8462e1bd1eab.cc",
+          "start": {
+            "line": 39,
+            "col": 30,
+            "offset": 0
+          },
+          "end": {
+            "line": 39,
+            "col": 33,
+            "offset": 3
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000023_8462e1bd1eab.cc",
+          "start": {
+            "line": 41,
+            "col": 30,
+            "offset": 0
+          },
+          "end": {
+            "line": 41,
+            "col": 33,
+            "offset": 3
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000023_8462e1bd1eab.cc",
+          "start": {
+            "line": 42,
+            "col": 30,
+            "offset": 0
+          },
+          "end": {
+            "line": 42,
+            "col": 33,
+            "offset": 3
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000023_8462e1bd1eab.cc",
+          "start": {
+            "line": 49,
+            "col": 38,
+            "offset": 0
+          },
+          "end": {
+            "line": 49,
+            "col": 41,
+            "offset": 3
+          }
+        }
+      ]
+    },
+    {
+      "code": 3,
+      "level": "warn",
+      "type": [
+        "PartialParsing",
+        [
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000024_aa611700ab96.cc",
+            "start": {
+              "line": 40,
+              "col": 30,
+              "offset": 0
+            },
+            "end": {
+              "line": 40,
+              "col": 33,
+              "offset": 3
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000024_aa611700ab96.cc",
+            "start": {
+              "line": 41,
+              "col": 30,
+              "offset": 0
+            },
+            "end": {
+              "line": 41,
+              "col": 33,
+              "offset": 3
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000024_aa611700ab96.cc",
+            "start": {
+              "line": 46,
+              "col": 34,
+              "offset": 0
+            },
+            "end": {
+              "line": 46,
+              "col": 37,
+              "offset": 3
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000024_aa611700ab96.cc",
+            "start": {
+              "line": 53,
+              "col": 75,
+              "offset": 0
+            },
+            "end": {
+              "line": 53,
+              "col": 87,
+              "offset": 12
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000024_aa611700ab96.cc",
+            "start": {
+              "line": 63,
+              "col": 75,
+              "offset": 0
+            },
+            "end": {
+              "line": 63,
+              "col": 87,
+              "offset": 12
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000024_aa611700ab96.cc",
+            "start": {
+              "line": 72,
+              "col": 75,
+              "offset": 0
+            },
+            "end": {
+              "line": 72,
+              "col": 87,
+              "offset": 12
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000024_aa611700ab96.cc",
+            "start": {
+              "line": 86,
+              "col": 75,
+              "offset": 0
+            },
+            "end": {
+              "line": 86,
+              "col": 87,
+              "offset": 12
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000024_aa611700ab96.cc",
+            "start": {
+              "line": 94,
+              "col": 75,
+              "offset": 0
+            },
+            "end": {
+              "line": 94,
+              "col": 87,
+              "offset": 12
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000024_aa611700ab96.cc",
+            "start": {
+              "line": 111,
+              "col": 75,
+              "offset": 0
+            },
+            "end": {
+              "line": 111,
+              "col": 87,
+              "offset": 12
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000024_aa611700ab96.cc",
+            "start": {
+              "line": 130,
+              "col": 73,
+              "offset": 0
+            },
+            "end": {
+              "line": 130,
+              "col": 85,
+              "offset": 12
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000024_aa611700ab96.cc",
+            "start": {
+              "line": 142,
+              "col": 40,
+              "offset": 0
+            },
+            "end": {
+              "line": 142,
+              "col": 45,
+              "offset": 5
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000024_aa611700ab96.cc",
+            "start": {
+              "line": 143,
+              "col": 81,
+              "offset": 0
+            },
+            "end": {
+              "line": 143,
+              "col": 86,
+              "offset": 5
+            }
+          }
+        ]
+      ],
+      "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000024_aa611700ab96.cc:40:\n `hex` was unexpected",
+      "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000024_aa611700ab96.cc",
+      "spans": [
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000024_aa611700ab96.cc",
+          "start": {
+            "line": 40,
+            "col": 30,
+            "offset": 0
+          },
+          "end": {
+            "line": 40,
+            "col": 33,
+            "offset": 3
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000024_aa611700ab96.cc",
+          "start": {
+            "line": 41,
+            "col": 30,
+            "offset": 0
+          },
+          "end": {
+            "line": 41,
+            "col": 33,
+            "offset": 3
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000024_aa611700ab96.cc",
+          "start": {
+            "line": 46,
+            "col": 34,
+            "offset": 0
+          },
+          "end": {
+            "line": 46,
+            "col": 37,
+            "offset": 3
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000024_aa611700ab96.cc",
+          "start": {
+            "line": 53,
+            "col": 75,
+            "offset": 0
+          },
+          "end": {
+            "line": 53,
+            "col": 87,
+            "offset": 12
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000024_aa611700ab96.cc",
+          "start": {
+            "line": 63,
+            "col": 75,
+            "offset": 0
+          },
+          "end": {
+            "line": 63,
+            "col": 87,
+            "offset": 12
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000024_aa611700ab96.cc",
+          "start": {
+            "line": 72,
+            "col": 75,
+            "offset": 0
+          },
+          "end": {
+            "line": 72,
+            "col": 87,
+            "offset": 12
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000024_aa611700ab96.cc",
+          "start": {
+            "line": 86,
+            "col": 75,
+            "offset": 0
+          },
+          "end": {
+            "line": 86,
+            "col": 87,
+            "offset": 12
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000024_aa611700ab96.cc",
+          "start": {
+            "line": 94,
+            "col": 75,
+            "offset": 0
+          },
+          "end": {
+            "line": 94,
+            "col": 87,
+            "offset": 12
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000024_aa611700ab96.cc",
+          "start": {
+            "line": 111,
+            "col": 75,
+            "offset": 0
+          },
+          "end": {
+            "line": 111,
+            "col": 87,
+            "offset": 12
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000024_aa611700ab96.cc",
+          "start": {
+            "line": 130,
+            "col": 73,
+            "offset": 0
+          },
+          "end": {
+            "line": 130,
+            "col": 85,
+            "offset": 12
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000024_aa611700ab96.cc",
+          "start": {
+            "line": 142,
+            "col": 40,
+            "offset": 0
+          },
+          "end": {
+            "line": 142,
+            "col": 45,
+            "offset": 5
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000024_aa611700ab96.cc",
+          "start": {
+            "line": 143,
+            "col": 81,
+            "offset": 0
+          },
+          "end": {
+            "line": 143,
+            "col": 86,
+            "offset": 5
+          }
+        }
+      ]
+    },
+    {
+      "code": 3,
+      "level": "warn",
+      "type": [
+        "PartialParsing",
+        [
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000025_cc11cc799f1a.cc",
+            "start": {
+              "line": 66,
+              "col": 30,
+              "offset": 0
+            },
+            "end": {
+              "line": 66,
+              "col": 33,
+              "offset": 3
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000025_cc11cc799f1a.cc",
+            "start": {
+              "line": 67,
+              "col": 30,
+              "offset": 0
+            },
+            "end": {
+              "line": 67,
+              "col": 33,
+              "offset": 3
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000025_cc11cc799f1a.cc",
+            "start": {
+              "line": 69,
+              "col": 30,
+              "offset": 0
+            },
+            "end": {
+              "line": 69,
+              "col": 33,
+              "offset": 3
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000025_cc11cc799f1a.cc",
+            "start": {
+              "line": 70,
+              "col": 30,
+              "offset": 0
+            },
+            "end": {
+              "line": 70,
+              "col": 33,
+              "offset": 3
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000025_cc11cc799f1a.cc",
+            "start": {
+              "line": 81,
+              "col": 34,
+              "offset": 0
+            },
+            "end": {
+              "line": 81,
+              "col": 37,
+              "offset": 3
+            }
+          }
+        ]
+      ],
+      "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000025_cc11cc799f1a.cc:66:\n `hex` was unexpected",
+      "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000025_cc11cc799f1a.cc",
+      "spans": [
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000025_cc11cc799f1a.cc",
+          "start": {
+            "line": 66,
+            "col": 30,
+            "offset": 0
+          },
+          "end": {
+            "line": 66,
+            "col": 33,
+            "offset": 3
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000025_cc11cc799f1a.cc",
+          "start": {
+            "line": 67,
+            "col": 30,
+            "offset": 0
+          },
+          "end": {
+            "line": 67,
+            "col": 33,
+            "offset": 3
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000025_cc11cc799f1a.cc",
+          "start": {
+            "line": 69,
+            "col": 30,
+            "offset": 0
+          },
+          "end": {
+            "line": 69,
+            "col": 33,
+            "offset": 3
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000025_cc11cc799f1a.cc",
+          "start": {
+            "line": 70,
+            "col": 30,
+            "offset": 0
+          },
+          "end": {
+            "line": 70,
+            "col": 33,
+            "offset": 3
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000025_cc11cc799f1a.cc",
+          "start": {
+            "line": 81,
+            "col": 34,
+            "offset": 0
+          },
+          "end": {
+            "line": 81,
+            "col": 37,
+            "offset": 3
+          }
+        }
+      ]
+    },
+    {
+      "code": 3,
+      "level": "warn",
+      "type": [
+        "PartialParsing",
+        [
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000071_d017dfa16d75.c",
+            "start": {
+              "line": 97,
+              "col": 45,
+              "offset": 0
+            },
+            "end": {
+              "line": 97,
+              "col": 51,
+              "offset": 6
+            }
+          }
+        ]
+      ],
+      "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000071_d017dfa16d75.c:97:\n `struct` was unexpected",
+      "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000071_d017dfa16d75.c",
+      "spans": [
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000071_d017dfa16d75.c",
+          "start": {
+            "line": 97,
+            "col": 45,
+            "offset": 0
+          },
+          "end": {
+            "line": 97,
+            "col": 51,
+            "offset": 6
+          }
+        }
+      ]
+    },
+    {
+      "code": 3,
+      "level": "warn",
+      "type": [
+        "PartialParsing",
+        [
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000072_0824d6334338.c",
+            "start": {
+              "line": 97,
+              "col": 45,
+              "offset": 0
+            },
+            "end": {
+              "line": 97,
+              "col": 51,
+              "offset": 6
+            }
+          }
+        ]
+      ],
+      "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000072_0824d6334338.c:97:\n `struct` was unexpected",
+      "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000072_0824d6334338.c",
+      "spans": [
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000072_0824d6334338.c",
+          "start": {
+            "line": 97,
+            "col": 45,
+            "offset": 0
+          },
+          "end": {
+            "line": 97,
+            "col": 51,
+            "offset": 6
+          }
+        }
+      ]
+    },
+    {
+      "code": 3,
+      "level": "warn",
+      "type": [
+        "PartialParsing",
+        [
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000079_e15a161646a8.c",
+            "start": {
+              "line": 5,
+              "col": 21,
+              "offset": 0
+            },
+            "end": {
+              "line": 5,
+              "col": 26,
+              "offset": 5
+            }
+          }
+        ]
+      ],
+      "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000079_e15a161646a8.c:5:\n `__rcu` was unexpected",
+      "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000079_e15a161646a8.c",
+      "spans": [
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000079_e15a161646a8.c",
+          "start": {
+            "line": 5,
+            "col": 21,
+            "offset": 0
+          },
+          "end": {
+            "line": 5,
+            "col": 26,
+            "offset": 5
+          }
+        }
+      ]
+    },
+    {
+      "code": 3,
+      "level": "warn",
+      "type": [
+        "PartialParsing",
+        [
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000081_2c891f2b539a.c",
+            "start": {
+              "line": 1,
+              "col": 22,
+              "offset": 0
+            },
+            "end": {
+              "line": 1,
+              "col": 28,
+              "offset": 6
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000081_2c891f2b539a.c",
+            "start": {
+              "line": 15,
+              "col": 7,
+              "offset": 0
+            },
+            "end": {
+              "line": 15,
+              "col": 14,
+              "offset": 7
+            }
+          }
+        ]
+      ],
+      "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000081_2c891f2b539a.c:1:\n `__init` was unexpected",
+      "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000081_2c891f2b539a.c",
+      "spans": [
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000081_2c891f2b539a.c",
+          "start": {
+            "line": 1,
+            "col": 22,
+            "offset": 0
+          },
+          "end": {
+            "line": 1,
+            "col": 28,
+            "offset": 6
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000081_2c891f2b539a.c",
+          "start": {
+            "line": 15,
+            "col": 7,
+            "offset": 0
+          },
+          "end": {
+            "line": 15,
+            "col": 14,
+            "offset": 7
+          }
+        }
+      ]
+    },
+    {
+      "code": 3,
+      "level": "warn",
+      "type": [
+        "PartialParsing",
+        [
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000083_b6b6e61b4784.c",
+            "start": {
+              "line": 2,
+              "col": 1,
+              "offset": 0
+            },
+            "end": {
+              "line": 2,
+              "col": 7,
+              "offset": 6
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000083_b6b6e61b4784.c",
+            "start": {
+              "line": 75,
+              "col": 2,
+              "offset": 0
+            },
+            "end": {
+              "line": 75,
+              "col": 8,
+              "offset": 6
+            }
+          }
+        ]
+      ],
+      "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000083_b6b6e61b4784.c:2:\n `GF_Err` was unexpected",
+      "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000083_b6b6e61b4784.c",
+      "spans": [
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000083_b6b6e61b4784.c",
+          "start": {
+            "line": 2,
+            "col": 1,
+            "offset": 0
+          },
+          "end": {
+            "line": 2,
+            "col": 7,
+            "offset": 6
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000083_b6b6e61b4784.c",
+          "start": {
+            "line": 75,
+            "col": 2,
+            "offset": 0
+          },
+          "end": {
+            "line": 75,
+            "col": 8,
+            "offset": 6
+          }
+        }
+      ]
+    },
+    {
+      "code": 3,
+      "level": "warn",
+      "type": [
+        "PartialParsing",
+        [
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000094_6ae78e7ece20.c",
+            "start": {
+              "line": 1,
+              "col": 7,
+              "offset": 0
+            },
+            "end": {
+              "line": 1,
+              "col": 10,
+              "offset": 3
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000094_6ae78e7ece20.c",
+            "start": {
+              "line": 106,
+              "col": 6,
+              "offset": 0
+            },
+            "end": {
+              "line": 106,
+              "col": 9,
+              "offset": 3
+            }
+          }
+        ]
+      ],
+      "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000094_6ae78e7ece20.c:1:\n `int` was unexpected",
+      "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000094_6ae78e7ece20.c",
+      "spans": [
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000094_6ae78e7ece20.c",
+          "start": {
+            "line": 1,
+            "col": 7,
+            "offset": 0
+          },
+          "end": {
+            "line": 1,
+            "col": 10,
+            "offset": 3
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000094_6ae78e7ece20.c",
+          "start": {
+            "line": 106,
+            "col": 6,
+            "offset": 0
+          },
+          "end": {
+            "line": 106,
+            "col": 9,
+            "offset": 3
+          }
+        }
+      ]
+    },
+    {
+      "code": 3,
+      "level": "warn",
+      "type": [
+        "PartialParsing",
+        [
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000099_9693419b08b5.c",
+            "start": {
+              "line": 84,
+              "col": 19,
+              "offset": 0
+            },
+            "end": {
+              "line": 84,
+              "col": 39,
+              "offset": 20
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000099_9693419b08b5.c",
+            "start": {
+              "line": 90,
+              "col": 19,
+              "offset": 0
+            },
+            "end": {
+              "line": 90,
+              "col": 35,
+              "offset": 16
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000099_9693419b08b5.c",
+            "start": {
+              "line": 116,
+              "col": 20,
+              "offset": 0
+            },
+            "end": {
+              "line": 116,
+              "col": 59,
+              "offset": 39
+            }
+          },
+          {
+            "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000099_9693419b08b5.c",
+            "start": {
+              "line": 151,
+              "col": 19,
+              "offset": 0
+            },
+            "end": {
+              "line": 151,
+              "col": 43,
+              "offset": 24
+            }
+          }
+        ]
+      ],
+      "message": "Syntax error at line C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000099_9693419b08b5.c:84:\n `\"m %s %s 0x%\"PFMT64x` was unexpected",
+      "path": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000099_9693419b08b5.c",
+      "spans": [
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000099_9693419b08b5.c",
+          "start": {
+            "line": 84,
+            "col": 19,
+            "offset": 0
+          },
+          "end": {
+            "line": 84,
+            "col": 39,
+            "offset": 20
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000099_9693419b08b5.c",
+          "start": {
+            "line": 90,
+            "col": 19,
+            "offset": 0
+          },
+          "end": {
+            "line": 90,
+            "col": 35,
+            "offset": 16
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000099_9693419b08b5.c",
+          "start": {
+            "line": 116,
+            "col": 20,
+            "offset": 0
+          },
+          "end": {
+            "line": 116,
+            "col": 59,
+            "offset": 39
+          }
+        },
+        {
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-alerts-s5c0sz58\\after\\p000099_9693419b08b5.c",
+          "start": {
+            "line": 151,
+            "col": 19,
+            "offset": 0
+          },
+          "end": {
+            "line": 151,
+            "col": 43,
+            "offset": 24
+          }
+        }
+      ]
+    }
+  ]
+}

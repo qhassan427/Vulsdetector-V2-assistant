@@ -1,0 +1,1820 @@
+{
+  "schemaVersion": 1,
+  "milestone": "Large-Repository Completion & Honest Parse-Coverage Receipt",
+  "generatedAt": "2026-11-27T16:10:34.598Z",
+  "branch": "codex/large-repo-completion",
+  "inputHeads": {
+    "parseRecoveryBranch": {
+      "branch": "origin/codex/parse-recovery-measurement",
+      "commit": "96766776db2476b39d1c212d9fb46d7801844377"
+    },
+    "campaignEvidenceBranch": {
+      "branch": "origin/codex/campaign-evidence-review",
+      "commit": "fb6ccf439df6f4c1f6f24b1b1cb175132d45a10a"
+    },
+    "priorMicropythonReceipt": {
+      "branch": "origin/codex/antigravity-audit-scale",
+      "commit": "7b059f2a15dee9790aa9f023541b5dabbee2bf4c"
+    },
+    "mergeCommit": "d3fe139d4a125011ae7c56865ab74624689e1155",
+    "implementationCommit": "429fdbf488c7c96d8bc892a8a33d61cba69a6ec3"
+  },
+  "tools": {
+    "node": "v24.22.3",
+    "semgrep": "1.168.0",
+    "cppcheck": "Cppcheck 2.20.0",
+    "interval": "vulsdetector integer interval analyzer",
+    "lifetime": "vulsdetector interprocedural lifetime summaries"
+  },
+  "rulesFile": {
+    "path": "vulsdetector-extension/vulsdetector/rules/vulsdetector-semgrep-rules-v2.yaml",
+    "sha256": "b35d32b75c851dfa12946aeac7fb00824c1fe0eafc9f20813d920d2f08d6b2be"
+  },
+  "unseenC": {
+    "artifact": {
+      "path": ".codex-cloud-evidence/large-repo-completion-20261127T152245Z/unseen/scan.json",
+      "sha256": "e825978c76582acb7ca4709737bf23c25d902dfbaf0cc2e7225d2afb74cc3180"
+    },
+    "wallClockMs": 241682,
+    "memory": {
+      "units": "bytes",
+      "scope": "parent Node.js process peak RSS (process.resourceUsage().maxRSS * 1024 on Linux) plus child scanner trees peak RSS (POSIX RUSAGE_CHILDREN ru_maxrss * 1024 per batch via wait4)",
+      "parentMaxRssBytes": 359108608,
+      "parentCurrentRssBytes": 351944704,
+      "parentHeapTotalBytes": 271118336,
+      "parentHeapUsedBytes": 160723048,
+      "childScannerPeakRssBytes": 228352000,
+      "childPeakByEngine": {
+        "semgrepBytes": 228352000,
+        "cppcheckBytes": 37715968
+      },
+      "maxRssBytes": 359108608
+    },
+    "batchExecution": {
+      "discoveredFiles": 366,
+      "eligibleFiles": 364,
+      "excludedFiles": 2,
+      "admittedFiles": 319,
+      "deferredFiles": 45,
+      "scannedFiles": 319,
+      "unscannedFiles": 0,
+      "erroredFiles": 0,
+      "byEngine": {
+        "semgrep": {
+          "admittedFiles": 319,
+          "completedFiles": 319,
+          "unscannedFiles": 0,
+          "notAttemptedFiles": 0
+        },
+        "cppcheck": {
+          "admittedFiles": 319,
+          "completedFiles": 319,
+          "unscannedFiles": 0,
+          "notAttemptedFiles": 0
+        }
+      }
+    },
+    "parseCoverage": {
+      "rawDiagnostics": {
+        "totalNotices": 194,
+        "semgrepNotices": 194,
+        "semgrepPartialParsingNotices": 177,
+        "cppcheckNotices": 0
+      },
+      "initiallyRejectedFiles": 17,
+      "cleanRecoveredFiles": 10,
+      "partialRecoveredFiles": 5,
+      "stillRejectedFiles": 2,
+      "recoveryNotAttemptedFiles": 0,
+      "partialParseOnlyFiles": 177,
+      "rawCleanFiles": 125,
+      "cleanCompleteParseFiles": 135,
+      "incompleteParseFiles": 184,
+      "legacyRecoveredFiles": 15,
+      "unrecoveredFiles": 2,
+      "rawPartialParseFiles": 177,
+      "historicalCoverageUnknown": false
+    },
+    "findings": 1878,
+    "findingsRecovered": 347,
+    "findingsPartialRecovery": 184,
+    "findingsByEngine": {
+      "semgrep": 1802,
+      "cppcheck": 76
+    },
+    "evidenceOutcomes": {
+      "unresolved": 1624,
+      "bounded-safety-evidenced": 213,
+      "violation-supported": 41
+    },
+    "buildContext": {
+      "jansson": {
+        "present": true,
+        "compileDatabaseSha256": "819a7c823a0eb1962cdd72aa13426b854807e9d549473a6c1490884f8b54f302",
+        "compileDatabaseEntries": 49,
+        "generatedHeadersDigest": "c16ffe1300e0905b3960f64e0589f0366e6e193a269e1e28e29089d7bda8d072",
+        "generatedHeaderCount": 1,
+        "generatedHeaders": [
+          ".vulsdetector-generated/jansson_config.h"
+        ]
+      },
+      "libpng": {
+        "present": true,
+        "compileDatabaseSha256": "9e81d4d394bf62fb45367442ab5ba43020945d57b7922a0bc9b47a417f35ee93",
+        "compileDatabaseEntries": 49,
+        "generatedHeadersDigest": "8d4e4cd0dfe7aea63bb6a2758aea65abed0d9a553c1a12d7ce300844cbdca1ab",
+        "generatedHeaderCount": 1,
+        "generatedHeaders": [
+          ".vulsdetector-generated/pnglibconf.h"
+        ]
+      },
+      "toybox": {
+        "present": true,
+        "compileDatabaseSha256": "dc714dc0a79e4460c711decead0c225c59afbd430cc5d4caac60c39c69fc5444",
+        "compileDatabaseEntries": 304,
+        "generatedHeadersDigest": null,
+        "generatedHeaderCount": 0,
+        "generatedHeaders": []
+      }
+    },
+    "repositories": [
+      {
+        "repository": "jansson",
+        "commit": "851a2145e3256f2e67e5dfe24b0e456bf198b741",
+        "admittedFiles": 21,
+        "eligibleFiles": 21,
+        "batchExecution": {
+          "discoveredFiles": 21,
+          "eligibleFiles": 21,
+          "excludedFiles": 0,
+          "admittedFiles": 21,
+          "deferredFiles": 0,
+          "scannedFiles": 21,
+          "unscannedFiles": 0,
+          "erroredFiles": 0,
+          "byEngine": {
+            "semgrep": {
+              "admittedFiles": 21,
+              "completedFiles": 21,
+              "unscannedFiles": 0,
+              "notAttemptedFiles": 0
+            },
+            "cppcheck": {
+              "admittedFiles": 21,
+              "completedFiles": 21,
+              "unscannedFiles": 0,
+              "notAttemptedFiles": 0
+            }
+          }
+        },
+        "parseCoverage": {
+          "rawDiagnostics": {
+            "totalNotices": 8,
+            "semgrepNotices": 8,
+            "semgrepPartialParsingNotices": 6,
+            "cppcheckNotices": 0
+          },
+          "initiallyRejectedFiles": 2,
+          "cleanRecoveredFiles": 2,
+          "partialRecoveredFiles": 0,
+          "stillRejectedFiles": 0,
+          "recoveryNotAttemptedFiles": 0,
+          "partialParseOnlyFiles": 6,
+          "rawCleanFiles": 13,
+          "cleanCompleteParseFiles": 15,
+          "incompleteParseFiles": 6,
+          "legacyRecoveredFiles": 2,
+          "unrecoveredFiles": 0,
+          "rawPartialParseFiles": 6,
+          "historicalCoverageUnknown": false
+        },
+        "cleanRecovered": [
+          {
+            "file": "src/load.c",
+            "findings": 3,
+            "partial": false,
+            "strategy": "pp"
+          },
+          {
+            "file": "src/dtoa.c",
+            "findings": 38,
+            "partial": false,
+            "strategy": "pp"
+          }
+        ],
+        "partialRecovered": [],
+        "stillRejected": [],
+        "recoveryNotAttempted": [],
+        "findingsCount": 87
+      },
+      {
+        "repository": "libpng",
+        "commit": "d1d0abeffede1cc898ddc3d0e600839cf026d749",
+        "admittedFiles": 48,
+        "eligibleFiles": 48,
+        "batchExecution": {
+          "discoveredFiles": 49,
+          "eligibleFiles": 48,
+          "excludedFiles": 1,
+          "admittedFiles": 48,
+          "deferredFiles": 0,
+          "scannedFiles": 48,
+          "unscannedFiles": 0,
+          "erroredFiles": 0,
+          "byEngine": {
+            "semgrep": {
+              "admittedFiles": 48,
+              "completedFiles": 48,
+              "unscannedFiles": 0,
+              "notAttemptedFiles": 0
+            },
+            "cppcheck": {
+              "admittedFiles": 48,
+              "completedFiles": 48,
+              "unscannedFiles": 0,
+              "notAttemptedFiles": 0
+            }
+          }
+        },
+        "parseCoverage": {
+          "rawDiagnostics": {
+            "totalNotices": 23,
+            "semgrepNotices": 23,
+            "semgrepPartialParsingNotices": 13,
+            "cppcheckNotices": 0
+          },
+          "initiallyRejectedFiles": 10,
+          "cleanRecoveredFiles": 7,
+          "partialRecoveredFiles": 2,
+          "stillRejectedFiles": 1,
+          "recoveryNotAttemptedFiles": 0,
+          "partialParseOnlyFiles": 13,
+          "rawCleanFiles": 25,
+          "cleanCompleteParseFiles": 32,
+          "incompleteParseFiles": 16,
+          "legacyRecoveredFiles": 9,
+          "unrecoveredFiles": 1,
+          "rawPartialParseFiles": 13,
+          "historicalCoverageUnknown": false
+        },
+        "cleanRecovered": [
+          {
+            "file": "pngerror.c",
+            "findings": 15,
+            "partial": false,
+            "strategy": "pp"
+          },
+          {
+            "file": "pngget.c",
+            "findings": 0,
+            "partial": false,
+            "strategy": "pp"
+          },
+          {
+            "file": "pngmem.c",
+            "findings": 4,
+            "partial": false,
+            "strategy": "pp"
+          },
+          {
+            "file": "pngpread.c",
+            "findings": 11,
+            "partial": false,
+            "strategy": "pp"
+          },
+          {
+            "file": "pngread.c",
+            "findings": 17,
+            "partial": false,
+            "strategy": "pp"
+          },
+          {
+            "file": "pngrtran.c",
+            "findings": 31,
+            "partial": false,
+            "strategy": "pp"
+          },
+          {
+            "file": "pngset.c",
+            "findings": 44,
+            "partial": false,
+            "strategy": "pp"
+          }
+        ],
+        "partialRecovered": [
+          {
+            "file": "png.c",
+            "findings": 30,
+            "partial": true,
+            "strategy": "pp",
+            "residualDiagnosticKinds": [
+              "PartialParsing"
+            ]
+          },
+          {
+            "file": "pngrutil.c",
+            "findings": 27,
+            "partial": true,
+            "strategy": "pp",
+            "residualDiagnosticKinds": [
+              "PartialParsing"
+            ]
+          }
+        ],
+        "stillRejected": [
+          "arm/filter_neon_intrinsics.c"
+        ],
+        "recoveryNotAttempted": [],
+        "findingsCount": 276
+      },
+      {
+        "repository": "toybox",
+        "commit": "b7ec52ac35e075caffca5d330995d44e8dbfc8c3",
+        "admittedFiles": 250,
+        "eligibleFiles": 295,
+        "batchExecution": {
+          "discoveredFiles": 296,
+          "eligibleFiles": 295,
+          "excludedFiles": 1,
+          "admittedFiles": 250,
+          "deferredFiles": 45,
+          "scannedFiles": 250,
+          "unscannedFiles": 0,
+          "erroredFiles": 0,
+          "byEngine": {
+            "semgrep": {
+              "admittedFiles": 250,
+              "completedFiles": 250,
+              "unscannedFiles": 0,
+              "notAttemptedFiles": 0
+            },
+            "cppcheck": {
+              "admittedFiles": 250,
+              "completedFiles": 250,
+              "unscannedFiles": 0,
+              "notAttemptedFiles": 0
+            }
+          }
+        },
+        "parseCoverage": {
+          "rawDiagnostics": {
+            "totalNotices": 163,
+            "semgrepNotices": 163,
+            "semgrepPartialParsingNotices": 158,
+            "cppcheckNotices": 0
+          },
+          "initiallyRejectedFiles": 5,
+          "cleanRecoveredFiles": 1,
+          "partialRecoveredFiles": 3,
+          "stillRejectedFiles": 1,
+          "recoveryNotAttemptedFiles": 0,
+          "partialParseOnlyFiles": 158,
+          "rawCleanFiles": 87,
+          "cleanCompleteParseFiles": 88,
+          "incompleteParseFiles": 162,
+          "legacyRecoveredFiles": 4,
+          "unrecoveredFiles": 1,
+          "rawPartialParseFiles": 158,
+          "historicalCoverageUnknown": false
+        },
+        "cleanRecovered": [
+          {
+            "file": "toys/lsb/mktemp.c",
+            "findings": 0,
+            "partial": false,
+            "strategy": "pp-rename"
+          }
+        ],
+        "partialRecovered": [
+          {
+            "file": "toys/posix/find.c",
+            "findings": 17,
+            "partial": true,
+            "strategy": "rename",
+            "residualDiagnosticKinds": [
+              "PartialParsing"
+            ]
+          },
+          {
+            "file": "lib/portability.c",
+            "findings": 8,
+            "partial": true,
+            "strategy": "rename",
+            "residualDiagnosticKinds": [
+              "PartialParsing"
+            ]
+          },
+          {
+            "file": "toys/pending/sh.c",
+            "findings": 102,
+            "partial": true,
+            "strategy": "rename",
+            "residualDiagnosticKinds": [
+              "PartialParsing"
+            ]
+          }
+        ],
+        "stillRejected": [
+          "scripts/prereq/generated/newtoys.h"
+        ],
+        "recoveryNotAttempted": [],
+        "findingsCount": 1515
+      }
+    ]
+  },
+  "micropython": {
+    "targetManifest": {
+      "path": ".codex-cloud-evidence/large-repo-completion-20261127T152245Z/micropython/target-manifest.json",
+      "sha256": "2e09224ded88573e9f18c46f8f847615ecb0e9dfe825ff950a3ffbe5d1c38681"
+    },
+    "probeResult": {
+      "path": ".codex-cloud-evidence/large-repo-completion-20261127T152245Z/micropython/probe-result.json",
+      "sha256": "1ebe62952a61a61e9f0ef649a0729aa4af3340cd15e825cbd71e04d7548a93a2",
+      "status": "ship",
+      "decisionAction": {
+        "action": "ship",
+        "description": "Large-repository explicit path scanned >2,000 eligible sources with zero unscanned files and complete timing/memory provenance"
+      },
+      "thresholdEvaluation": {
+        "metric": "scannedFiles",
+        "operator": ">=",
+        "expected": 2001,
+        "observed": 2052,
+        "passed": true
+      }
+    },
+    "scanArtifact": {
+      "path": ".codex-cloud-evidence/large-repo-completion-20261127T152245Z/micropython/scan.json",
+      "sha256": "032289312782e9546ee46ddd16f6909e88ce77a283db5f700912a2df665e5956"
+    },
+    "declaration": {
+      "path": "vulsdetector-extension/vulsdetector/evaluation/probes/large-repo-scan.declaration.json",
+      "sha256": "bf66d8e7a0cc3d64969d450b59075031fc9b4ab7680376c455f00f4121b450e6"
+    },
+    "commit": "ecfdd5d6f9be971852003c2049600dc7b3e2a838",
+    "wallClockMs": 823006,
+    "probeElapsedMs": 823006,
+    "scannerDurationMs": 684708,
+    "memory": {
+      "units": "bytes",
+      "scope": "parent Node.js process peak RSS (process.resourceUsage().maxRSS * 1024 on Linux) plus child scanner trees peak RSS (POSIX RUSAGE_CHILDREN ru_maxrss * 1024 per batch via wait4)",
+      "parentMaxRssBytes": 438681600,
+      "parentCurrentRssBytes": 433905664,
+      "parentHeapTotalBytes": 343109632,
+      "parentHeapUsedBytes": 246362760,
+      "childScannerPeakRssBytes": 187473920,
+      "childPeakByEngine": {
+        "semgrepBytes": 187473920,
+        "cppcheckBytes": 40767488
+      },
+      "maxRssBytes": 438681600
+    },
+    "batchExecution": {
+      "discoveredFiles": 2052,
+      "eligibleFiles": 2052,
+      "excludedFiles": 0,
+      "admittedFiles": 2052,
+      "deferredFiles": 0,
+      "scannedFiles": 2052,
+      "unscannedFiles": 0,
+      "erroredFiles": 0,
+      "byEngine": {
+        "semgrep": {
+          "admittedFiles": 2052,
+          "completedFiles": 2052,
+          "unscannedFiles": 0,
+          "notAttemptedFiles": 0
+        },
+        "cppcheck": {
+          "admittedFiles": 2052,
+          "completedFiles": 2052,
+          "unscannedFiles": 0,
+          "notAttemptedFiles": 0
+        }
+      }
+    },
+    "parseCoverage": {
+      "rawDiagnostics": {
+        "totalNotices": 623,
+        "semgrepNotices": 623,
+        "semgrepPartialParsingNotices": 504,
+        "cppcheckNotices": 0
+      },
+      "initiallyRejectedFiles": 119,
+      "cleanRecoveredFiles": 26,
+      "partialRecoveredFiles": 8,
+      "stillRejectedFiles": 85,
+      "recoveryNotAttemptedFiles": 0,
+      "partialParseOnlyFiles": 504,
+      "rawCleanFiles": 1429,
+      "cleanCompleteParseFiles": 1455,
+      "incompleteParseFiles": 597,
+      "legacyRecoveredFiles": 34,
+      "unrecoveredFiles": 85,
+      "rawPartialParseFiles": 504,
+      "historicalCoverageUnknown": false
+    },
+    "findings": 1196,
+    "findingsRecovered": 135,
+    "findingsPartialRecovery": 17,
+    "findingsByEngine": {
+      "semgrep": 1009,
+      "cppcheck": 186,
+      "vulsdetector-interval": 1
+    },
+    "evidenceOutcomes": {
+      "unresolved": 1147,
+      "bounded-safety-evidenced": 46,
+      "violation-supported": 3
+    },
+    "buildContext": {
+      "present": true,
+      "compileDatabaseSha256": "84e24da9ca8f6d71bbcd36ea792ffbaa94f6ec7ac0cb5812c408c5eb2e95d420",
+      "compileDatabaseEntries": 2075,
+      "generatedHeadersDigest": "16c34e591c631470e867ca122e32f2331480ad4a257e0958aac0ef34f362f2e9",
+      "generatedHeaderCount": 7,
+      "generatedHeaders": [
+        ".vulsdetector-generated/genhdr/compressed.data.h",
+        ".vulsdetector-generated/genhdr/moduledefs.h",
+        ".vulsdetector-generated/genhdr/mpversion.h",
+        ".vulsdetector-generated/genhdr/qstrdefs.collected.h",
+        ".vulsdetector-generated/genhdr/qstrdefs.generated.h",
+        ".vulsdetector-generated/genhdr/qstrdefs.preprocessed.h",
+        ".vulsdetector-generated/genhdr/root_pointers.h"
+      ]
+    },
+    "cleanRecovered": [
+      {
+        "file": "extmod/machine_signal.c",
+        "findings": 0,
+        "partial": false,
+        "strategy": "pp"
+      },
+      {
+        "file": "lib/libm/ef_rem_pio2.c",
+        "findings": 1,
+        "partial": false,
+        "strategy": "pp"
+      },
+      {
+        "file": "lib/libm/kf_rem_pio2.c",
+        "findings": 10,
+        "partial": false,
+        "strategy": "pp"
+      },
+      {
+        "file": "drivers/cc3100/src/driver.c",
+        "findings": 13,
+        "partial": false,
+        "strategy": "pp"
+      },
+      {
+        "file": "lib/littlefs/lfs2.c",
+        "findings": 25,
+        "partial": false,
+        "strategy": "pp"
+      },
+      {
+        "file": "lib/oofatfs/ff.c",
+        "findings": 58,
+        "partial": false,
+        "strategy": "pp"
+      },
+      {
+        "file": "ports/mimxrt/boards/MIMXRT1052_clock_config.h",
+        "findings": 0,
+        "partial": false,
+        "strategy": "linkage"
+      },
+      {
+        "file": "ports/mimxrt/boards/MIMXRT1015_clock_config.h",
+        "findings": 0,
+        "partial": false,
+        "strategy": "linkage"
+      },
+      {
+        "file": "ports/mimxrt/boards/MIMXRT1021_clock_config.h",
+        "findings": 0,
+        "partial": false,
+        "strategy": "linkage"
+      },
+      {
+        "file": "ports/mimxrt/boards/MIMXRT1064_clock_config.h",
+        "findings": 0,
+        "partial": false,
+        "strategy": "linkage"
+      },
+      {
+        "file": "ports/mimxrt/boards/MIMXRT1062_clock_config.h",
+        "findings": 0,
+        "partial": false,
+        "strategy": "linkage"
+      },
+      {
+        "file": "ports/mimxrt/boards/MIMXRT1011_clock_config.h",
+        "findings": 0,
+        "partial": false,
+        "strategy": "linkage"
+      },
+      {
+        "file": "ports/mimxrt/boards/MIMXRT1176_clock_config.h",
+        "findings": 0,
+        "partial": false,
+        "strategy": "linkage"
+      },
+      {
+        "file": "ports/minimal/main.c",
+        "findings": 0,
+        "partial": false,
+        "strategy": "pp"
+      },
+      {
+        "file": "ports/nrf/boards/MICROBIT/modules/microbitimage.c",
+        "findings": 1,
+        "partial": false,
+        "strategy": "pp"
+      },
+      {
+        "file": "ports/stm32/rtc.c",
+        "findings": 0,
+        "partial": false,
+        "strategy": "pp"
+      },
+      {
+        "file": "ports/stm32/spi.c",
+        "findings": 0,
+        "partial": false,
+        "strategy": "pp"
+      },
+      {
+        "file": "py/obj.c",
+        "findings": 0,
+        "partial": false,
+        "strategy": "pp"
+      },
+      {
+        "file": "py/malloc.c",
+        "findings": 0,
+        "partial": false,
+        "strategy": "pp"
+      },
+      {
+        "file": "py/objint.c",
+        "findings": 2,
+        "partial": false,
+        "strategy": "pp"
+      },
+      {
+        "file": "py/builtinimport.c",
+        "findings": 5,
+        "partial": false,
+        "strategy": "pp"
+      },
+      {
+        "file": "py/objgenerator.c",
+        "findings": 0,
+        "partial": false,
+        "strategy": "pp"
+      },
+      {
+        "file": "py/compile.c",
+        "findings": 3,
+        "partial": false,
+        "strategy": "pp"
+      },
+      {
+        "file": "shared/runtime/pyexec.c",
+        "findings": 0,
+        "partial": false,
+        "strategy": "pp"
+      },
+      {
+        "file": "shared/runtime/sys_stdio_mphal.c",
+        "findings": 0,
+        "partial": false,
+        "strategy": "pp"
+      },
+      {
+        "file": "shared/libc/__errno.c",
+        "findings": 0,
+        "partial": false,
+        "strategy": "pp"
+      }
+    ],
+    "partialRecovered": [
+      {
+        "file": "extmod/modre.c",
+        "findings": 1,
+        "partial": true,
+        "strategy": "pp",
+        "residualDiagnosticKinds": [
+          "PartialParsing"
+        ]
+      },
+      {
+        "file": "extmod/moddeflate.c",
+        "findings": 1,
+        "partial": true,
+        "strategy": "pp",
+        "residualDiagnosticKinds": [
+          "PartialParsing"
+        ]
+      },
+      {
+        "file": "ports/qemu/mcu/arm/startup.c",
+        "findings": 2,
+        "partial": true,
+        "strategy": "pp",
+        "residualDiagnosticKinds": [
+          "PartialParsing"
+        ]
+      },
+      {
+        "file": "ports/stm32/uart.c",
+        "findings": 1,
+        "partial": true,
+        "strategy": "pp",
+        "residualDiagnosticKinds": [
+          "PartialParsing"
+        ]
+      },
+      {
+        "file": "py/gc.c",
+        "findings": 5,
+        "partial": true,
+        "strategy": "pp",
+        "residualDiagnosticKinds": [
+          "PartialParsing"
+        ]
+      },
+      {
+        "file": "py/persistentcode.c",
+        "findings": 1,
+        "partial": true,
+        "strategy": "pp",
+        "residualDiagnosticKinds": [
+          "PartialParsing"
+        ]
+      },
+      {
+        "file": "shared/readline/readline.c",
+        "findings": 3,
+        "partial": true,
+        "strategy": "pp",
+        "residualDiagnosticKinds": [
+          "PartialParsing"
+        ]
+      },
+      {
+        "file": "py/vm.c",
+        "findings": 3,
+        "partial": true,
+        "strategy": "pp",
+        "residualDiagnosticKinds": [
+          "PartialParsing"
+        ]
+      }
+    ],
+    "stillRejected": [
+      "extmod/modlwip.c",
+      "extmod/modhashlib.c",
+      "extmod/machine_spi.c",
+      "extmod/modcryptolib.c",
+      "extmod/modbluetooth.c",
+      "extmod/nimble/modbluetooth_nimble.c",
+      "extmod/btstack/modbluetooth_btstack.c",
+      "extmod/machine_i2s.c",
+      "extmod/machine_usb_device.c",
+      "drivers/cc3100/src/nonos.c",
+      "lib/cmsis/inc/cmsis_iccarm.h",
+      "lib/cmsis/inc/core_armv81mml.h",
+      "lib/cmsis/inc/core_armv8mbl.h",
+      "lib/cmsis/inc/core_armv8mml.h",
+      "lib/cmsis/inc/core_cm0.h",
+      "lib/cmsis/inc/core_cm0plus.h",
+      "lib/cmsis/inc/core_cm1.h",
+      "lib/cmsis/inc/core_cm23.h",
+      "lib/cmsis/inc/core_cm3.h",
+      "lib/cmsis/inc/core_cm33.h",
+      "lib/cmsis/inc/core_cm35p.h",
+      "lib/cmsis/inc/core_cm4.h",
+      "lib/cmsis/inc/core_cm55.h",
+      "lib/cmsis/inc/core_cm7.h",
+      "lib/cmsis/inc/core_cm85.h",
+      "lib/cmsis/inc/core_sc000.h",
+      "lib/cmsis/inc/core_sc300.h",
+      "lib/cmsis/inc/core_starmc1.h",
+      "lib/mbedtls_errors/mp_mbedtls_errors.c",
+      "lib/mbedtls_errors/esp32_mbedtls_errors.c",
+      "ports/cc3200/mods/modhashlib.c",
+      "ports/cc3200/ftp/ftp.c",
+      "ports/esp32/mphalport.c",
+      "ports/esp32/machine_uart.c",
+      "ports/mimxrt/machine_pin.c",
+      "ports/esp8266/modnetwork_globals.h",
+      "ports/esp32/modnetwork_globals.h",
+      "ports/nrf/drivers/usb/usb_cdc.c",
+      "ports/nrf/modules/board/led.c",
+      "ports/nrf/drivers/bluetooth/ble_drv.c",
+      "ports/nrf/modules/ble/modble.c",
+      "ports/nrf/modules/machine/pwm.c",
+      "ports/nrf/modules/ubluepy/ubluepy_descriptor.c",
+      "ports/nrf/modules/ubluepy/ubluepy_uuid.c",
+      "ports/renesas-ra/ra/ra_icu.c",
+      "ports/renesas-ra/ra/ra_adc.c",
+      "ports/renesas-ra/ra/ra_sci.c",
+      "ports/renesas-ra/ra/ra_spi.c",
+      "ports/renesas-ra/ra/ra_i2c.c",
+      "ports/renesas-ra/ra/ra_dac.c",
+      "ports/renesas-ra/ra/ra_gpt.c",
+      "ports/renesas-ra/led.c",
+      "ports/renesas-ra/machine_spi.c",
+      "ports/renesas-ra/machine_pwm.c",
+      "ports/renesas-ra/machine_i2c.c",
+      "ports/renesas-ra/machine_dac.c",
+      "ports/rp2/machine_pin.c",
+      "ports/renesas-ra/ra/ra_flash.h",
+      "ports/stm32/adc.c",
+      "ports/samd/machine_dac.c",
+      "ports/samd/samd_isr.c",
+      "ports/samd/machine_uart.c",
+      "ports/stm32/boards/LEGO_HUB_NO6/spiflash.c",
+      "ports/stm32/stm32_it.c",
+      "ports/stm32/pyb_i2c.c",
+      "ports/stm32/flash.c",
+      "ports/stm32/led.c",
+      "ports/stm32/sdcard.c",
+      "ports/stm32/modmachine.c",
+      "ports/stm32/usbdev/class/src/usbd_cdc_msc_hid.c",
+      "ports/stm32/dma.c",
+      "ports/stm32/machine_i2c.c",
+      "ports/stm32/mboot/main.c",
+      "ports/stm32/i2c.c",
+      "ports/stm32/machine_adc.c",
+      "ports/stm32/usbhost/Core/Inc/usbh_conf_template.h",
+      "ports/stm32/usbhost/Class/Template/Src/usbh_template.c",
+      "py/modbuiltins.c",
+      "py/asmthumb.c",
+      "py/qstrdefs.h",
+      "py/nlrthumb.c",
+      "py/nlrx64.c",
+      "py/nlrx86.c",
+      "py/scheduler.c",
+      "ports/zephyr/modzsensor.c"
+    ],
+    "recoveryNotAttempted": [],
+    "stillRejectedCategoryCounts": {
+      "missing_external_submodule_or_sdk": 9,
+      "platform_or_macro_unexpanded": 6,
+      "mutually_exclusive_single_thread_variant": 1,
+      "cmsis_intrinsics_partial_0findings": 18,
+      "target_board_or_vendor_sdk_missing": 46,
+      "gnu_asm_or_preprocessor_table_fragment": 5
+    }
+  },
+  "combinedCampaign": {
+    "artifact": {
+      "path": ".codex-cloud-evidence/large-repo-completion-20261127T152245Z/campaign/2026-11-27T15-51-45-708Z-82b28c87-8a42-4986-814d-051a53de6092/campaign.json",
+      "sha256": "713cf0fee56db32b955e04e3d845c30f3450314a67881d1024de5e5d8174c794"
+    },
+    "status": "failed",
+    "reason": "The unseen scan requires zero scanner diagnostics (reported 194)",
+    "implementationSha": "429fdbf488c7c96d8bc892a8a33d61cba69a6ec3",
+    "inputSha256": "3d6a66931197d35510d8d988e69677078e27f6e3d8dc14783751e9f89d7222d4",
+    "capabilities": {
+      "large": "pending",
+      "liveProvider": "unconfigured"
+    },
+    "steps": {
+      "reviewed": {
+        "status": "passed",
+        "exitCode": 0,
+        "reason": null,
+        "coverage": null,
+        "failure": null
+      },
+      "fixture": {
+        "status": "passed",
+        "exitCode": 0,
+        "reason": null,
+        "coverage": null,
+        "failure": null
+      },
+      "unseen": {
+        "status": "failed",
+        "exitCode": 0,
+        "reason": "The unseen scan requires zero scanner diagnostics (reported 194)",
+        "coverage": {
+          "schemaVersion": 1,
+          "batchExecution": {
+            "discoveredFiles": 366,
+            "eligibleFiles": 364,
+            "excludedFiles": 2,
+            "admittedFiles": 319,
+            "deferredFiles": 45,
+            "scannedFiles": 319,
+            "unscannedFiles": 0,
+            "erroredFiles": 0,
+            "byEngine": {
+              "semgrep": {
+                "admittedFiles": 319,
+                "completedFiles": 319,
+                "unscannedFiles": 0,
+                "notAttemptedFiles": 0
+              },
+              "cppcheck": {
+                "admittedFiles": 319,
+                "completedFiles": 319,
+                "unscannedFiles": 0,
+                "notAttemptedFiles": 0
+              }
+            }
+          },
+          "parseCoverage": {
+            "rawDiagnostics": {
+              "totalNotices": 194,
+              "semgrepNotices": 194,
+              "semgrepPartialParsingNotices": 177,
+              "cppcheckNotices": 0
+            },
+            "initiallyRejectedFiles": 17,
+            "cleanRecoveredFiles": 10,
+            "partialRecoveredFiles": 5,
+            "stillRejectedFiles": 2,
+            "recoveryNotAttemptedFiles": 0,
+            "partialParseOnlyFiles": 177,
+            "rawCleanFiles": 125,
+            "cleanCompleteParseFiles": 135,
+            "incompleteParseFiles": 184,
+            "legacyRecoveredFiles": 15,
+            "unrecoveredFiles": 2,
+            "rawPartialParseFiles": 177,
+            "historicalCoverageUnknown": false
+          },
+          "repositories": [
+            {
+              "repository": "jansson",
+              "stage": null,
+              "admittedFiles": 21,
+              "unscannedFiles": 0,
+              "engines": [
+                {
+                  "engine": "semgrep",
+                  "diagnosticCount": 8,
+                  "diagnosticFiles": 8,
+                  "partialParseFiles": 6,
+                  "rawPartialParseNoticeCount": 6,
+                  "rejectedFiles": 2,
+                  "recoveredFiles": 2,
+                  "cleanRecoveredFiles": 2,
+                  "partialRecoveredFiles": 0,
+                  "stillRejectedFiles": 0,
+                  "recoveryNotAttemptedFiles": 0,
+                  "partialParseOnlyFiles": 6,
+                  "unrecoveredFiles": 0,
+                  "historicalCoverageUnknown": false,
+                  "allNoticesParsed": true,
+                  "recoveryKnown": true,
+                  "admittedFiles": 21,
+                  "completedFiles": 21,
+                  "unscannedFiles": 0,
+                  "notAttemptedFiles": 0
+                },
+                {
+                  "engine": "cppcheck",
+                  "diagnosticCount": 0,
+                  "diagnosticFiles": 0,
+                  "partialParseFiles": 0,
+                  "rawPartialParseNoticeCount": 0,
+                  "rejectedFiles": null,
+                  "recoveredFiles": null,
+                  "cleanRecoveredFiles": null,
+                  "partialRecoveredFiles": null,
+                  "stillRejectedFiles": null,
+                  "recoveryNotAttemptedFiles": null,
+                  "partialParseOnlyFiles": null,
+                  "unrecoveredFiles": null,
+                  "historicalCoverageUnknown": false,
+                  "allNoticesParsed": true,
+                  "recoveryKnown": false,
+                  "admittedFiles": 21,
+                  "completedFiles": 21,
+                  "unscannedFiles": 0,
+                  "notAttemptedFiles": 0
+                }
+              ],
+              "batchExecution": {
+                "discoveredFiles": 21,
+                "eligibleFiles": 21,
+                "excludedFiles": 0,
+                "admittedFiles": 21,
+                "deferredFiles": 0,
+                "scannedFiles": 21,
+                "unscannedFiles": 0,
+                "erroredFiles": 0,
+                "byEngine": {
+                  "semgrep": {
+                    "admittedFiles": 21,
+                    "completedFiles": 21,
+                    "unscannedFiles": 0,
+                    "notAttemptedFiles": 0
+                  },
+                  "cppcheck": {
+                    "admittedFiles": 21,
+                    "completedFiles": 21,
+                    "unscannedFiles": 0,
+                    "notAttemptedFiles": 0
+                  }
+                }
+              },
+              "parseCoverage": {
+                "rawDiagnostics": {
+                  "totalNotices": 8,
+                  "semgrepNotices": 8,
+                  "semgrepPartialParsingNotices": 6,
+                  "cppcheckNotices": 0
+                },
+                "initiallyRejectedFiles": 2,
+                "cleanRecoveredFiles": 2,
+                "partialRecoveredFiles": 0,
+                "stillRejectedFiles": 0,
+                "recoveryNotAttemptedFiles": 0,
+                "partialParseOnlyFiles": 6,
+                "rawCleanFiles": 13,
+                "cleanCompleteParseFiles": 15,
+                "incompleteParseFiles": 6,
+                "legacyRecoveredFiles": 2,
+                "unrecoveredFiles": 0,
+                "rawPartialParseFiles": 6,
+                "historicalCoverageUnknown": false
+              }
+            },
+            {
+              "repository": "libpng",
+              "stage": null,
+              "admittedFiles": 48,
+              "unscannedFiles": 0,
+              "engines": [
+                {
+                  "engine": "semgrep",
+                  "diagnosticCount": 23,
+                  "diagnosticFiles": 23,
+                  "partialParseFiles": 13,
+                  "rawPartialParseNoticeCount": 13,
+                  "rejectedFiles": 10,
+                  "recoveredFiles": 9,
+                  "cleanRecoveredFiles": 7,
+                  "partialRecoveredFiles": 2,
+                  "stillRejectedFiles": 1,
+                  "recoveryNotAttemptedFiles": 0,
+                  "partialParseOnlyFiles": 13,
+                  "unrecoveredFiles": 1,
+                  "historicalCoverageUnknown": false,
+                  "allNoticesParsed": true,
+                  "recoveryKnown": true,
+                  "admittedFiles": 48,
+                  "completedFiles": 48,
+                  "unscannedFiles": 0,
+                  "notAttemptedFiles": 0
+                },
+                {
+                  "engine": "cppcheck",
+                  "diagnosticCount": 0,
+                  "diagnosticFiles": 0,
+                  "partialParseFiles": 0,
+                  "rawPartialParseNoticeCount": 0,
+                  "rejectedFiles": null,
+                  "recoveredFiles": null,
+                  "cleanRecoveredFiles": null,
+                  "partialRecoveredFiles": null,
+                  "stillRejectedFiles": null,
+                  "recoveryNotAttemptedFiles": null,
+                  "partialParseOnlyFiles": null,
+                  "unrecoveredFiles": null,
+                  "historicalCoverageUnknown": false,
+                  "allNoticesParsed": true,
+                  "recoveryKnown": false,
+                  "admittedFiles": 48,
+                  "completedFiles": 48,
+                  "unscannedFiles": 0,
+                  "notAttemptedFiles": 0
+                }
+              ],
+              "batchExecution": {
+                "discoveredFiles": 49,
+                "eligibleFiles": 48,
+                "excludedFiles": 1,
+                "admittedFiles": 48,
+                "deferredFiles": 0,
+                "scannedFiles": 48,
+                "unscannedFiles": 0,
+                "erroredFiles": 0,
+                "byEngine": {
+                  "semgrep": {
+                    "admittedFiles": 48,
+                    "completedFiles": 48,
+                    "unscannedFiles": 0,
+                    "notAttemptedFiles": 0
+                  },
+                  "cppcheck": {
+                    "admittedFiles": 48,
+                    "completedFiles": 48,
+                    "unscannedFiles": 0,
+                    "notAttemptedFiles": 0
+                  }
+                }
+              },
+              "parseCoverage": {
+                "rawDiagnostics": {
+                  "totalNotices": 23,
+                  "semgrepNotices": 23,
+                  "semgrepPartialParsingNotices": 13,
+                  "cppcheckNotices": 0
+                },
+                "initiallyRejectedFiles": 10,
+                "cleanRecoveredFiles": 7,
+                "partialRecoveredFiles": 2,
+                "stillRejectedFiles": 1,
+                "recoveryNotAttemptedFiles": 0,
+                "partialParseOnlyFiles": 13,
+                "rawCleanFiles": 25,
+                "cleanCompleteParseFiles": 32,
+                "incompleteParseFiles": 16,
+                "legacyRecoveredFiles": 9,
+                "unrecoveredFiles": 1,
+                "rawPartialParseFiles": 13,
+                "historicalCoverageUnknown": false
+              }
+            },
+            {
+              "repository": "toybox",
+              "stage": null,
+              "admittedFiles": 250,
+              "unscannedFiles": 0,
+              "engines": [
+                {
+                  "engine": "semgrep",
+                  "diagnosticCount": 163,
+                  "diagnosticFiles": 163,
+                  "partialParseFiles": 158,
+                  "rawPartialParseNoticeCount": 158,
+                  "rejectedFiles": 5,
+                  "recoveredFiles": 4,
+                  "cleanRecoveredFiles": 1,
+                  "partialRecoveredFiles": 3,
+                  "stillRejectedFiles": 1,
+                  "recoveryNotAttemptedFiles": 0,
+                  "partialParseOnlyFiles": 158,
+                  "unrecoveredFiles": 1,
+                  "historicalCoverageUnknown": false,
+                  "allNoticesParsed": true,
+                  "recoveryKnown": true,
+                  "admittedFiles": 250,
+                  "completedFiles": 250,
+                  "unscannedFiles": 0,
+                  "notAttemptedFiles": 0
+                },
+                {
+                  "engine": "cppcheck",
+                  "diagnosticCount": 0,
+                  "diagnosticFiles": 0,
+                  "partialParseFiles": 0,
+                  "rawPartialParseNoticeCount": 0,
+                  "rejectedFiles": null,
+                  "recoveredFiles": null,
+                  "cleanRecoveredFiles": null,
+                  "partialRecoveredFiles": null,
+                  "stillRejectedFiles": null,
+                  "recoveryNotAttemptedFiles": null,
+                  "partialParseOnlyFiles": null,
+                  "unrecoveredFiles": null,
+                  "historicalCoverageUnknown": false,
+                  "allNoticesParsed": true,
+                  "recoveryKnown": false,
+                  "admittedFiles": 250,
+                  "completedFiles": 250,
+                  "unscannedFiles": 0,
+                  "notAttemptedFiles": 0
+                }
+              ],
+              "batchExecution": {
+                "discoveredFiles": 296,
+                "eligibleFiles": 295,
+                "excludedFiles": 1,
+                "admittedFiles": 250,
+                "deferredFiles": 45,
+                "scannedFiles": 250,
+                "unscannedFiles": 0,
+                "erroredFiles": 0,
+                "byEngine": {
+                  "semgrep": {
+                    "admittedFiles": 250,
+                    "completedFiles": 250,
+                    "unscannedFiles": 0,
+                    "notAttemptedFiles": 0
+                  },
+                  "cppcheck": {
+                    "admittedFiles": 250,
+                    "completedFiles": 250,
+                    "unscannedFiles": 0,
+                    "notAttemptedFiles": 0
+                  }
+                }
+              },
+              "parseCoverage": {
+                "rawDiagnostics": {
+                  "totalNotices": 163,
+                  "semgrepNotices": 163,
+                  "semgrepPartialParsingNotices": 158,
+                  "cppcheckNotices": 0
+                },
+                "initiallyRejectedFiles": 5,
+                "cleanRecoveredFiles": 1,
+                "partialRecoveredFiles": 3,
+                "stillRejectedFiles": 1,
+                "recoveryNotAttemptedFiles": 0,
+                "partialParseOnlyFiles": 158,
+                "rawCleanFiles": 87,
+                "cleanCompleteParseFiles": 88,
+                "incompleteParseFiles": 162,
+                "legacyRecoveredFiles": 4,
+                "unrecoveredFiles": 1,
+                "rawPartialParseFiles": 158,
+                "historicalCoverageUnknown": false
+              }
+            }
+          ]
+        },
+        "failure": {
+          "step": "unseen",
+          "code": "scan-diagnostics",
+          "artifact": {
+            "path": "external-repository-scan-unseen-c-last-iteration-2026-11-27t15-51-45-708z-82b28c87-8a42-4986-814d-051a53de6092.json",
+            "sha256": "721118d18a081b2ef80c95631c2a6d115b9e7701ea79844749fe864275a465f7"
+          },
+          "producerErrorCode": null,
+          "failedRepository": null,
+          "failedEngine": null,
+          "totals": {
+            "diagnostics": 194,
+            "diagnosticFiles": 194,
+            "admittedFiles": 319,
+            "unscannedFiles": 0
+          },
+          "batchExecution": {
+            "discoveredFiles": 366,
+            "eligibleFiles": 364,
+            "excludedFiles": 2,
+            "admittedFiles": 319,
+            "deferredFiles": 45,
+            "scannedFiles": 319,
+            "unscannedFiles": 0,
+            "erroredFiles": 0,
+            "byEngine": {
+              "semgrep": {
+                "admittedFiles": 319,
+                "completedFiles": 319,
+                "unscannedFiles": 0,
+                "notAttemptedFiles": 0
+              },
+              "cppcheck": {
+                "admittedFiles": 319,
+                "completedFiles": 319,
+                "unscannedFiles": 0,
+                "notAttemptedFiles": 0
+              }
+            }
+          },
+          "parseCoverage": {
+            "rawDiagnostics": {
+              "totalNotices": 194,
+              "semgrepNotices": 194,
+              "semgrepPartialParsingNotices": 177,
+              "cppcheckNotices": 0
+            },
+            "initiallyRejectedFiles": 17,
+            "cleanRecoveredFiles": 10,
+            "partialRecoveredFiles": 5,
+            "stillRejectedFiles": 2,
+            "recoveryNotAttemptedFiles": 0,
+            "partialParseOnlyFiles": 177,
+            "rawCleanFiles": 125,
+            "cleanCompleteParseFiles": 135,
+            "incompleteParseFiles": 184,
+            "legacyRecoveredFiles": 15,
+            "unrecoveredFiles": 2,
+            "rawPartialParseFiles": 177,
+            "historicalCoverageUnknown": false
+          },
+          "repositories": [
+            {
+              "repository": "jansson",
+              "stage": null,
+              "admittedFiles": 21,
+              "unscannedFiles": 0,
+              "engines": [
+                {
+                  "engine": "semgrep",
+                  "diagnosticCount": 8,
+                  "diagnosticFiles": 8,
+                  "partialParseFiles": 6,
+                  "rawPartialParseNoticeCount": 6,
+                  "rejectedFiles": 2,
+                  "recoveredFiles": 2,
+                  "cleanRecoveredFiles": 2,
+                  "partialRecoveredFiles": 0,
+                  "stillRejectedFiles": 0,
+                  "recoveryNotAttemptedFiles": 0,
+                  "partialParseOnlyFiles": 6,
+                  "unrecoveredFiles": 0,
+                  "historicalCoverageUnknown": false,
+                  "allNoticesParsed": true,
+                  "recoveryKnown": true,
+                  "admittedFiles": 21,
+                  "completedFiles": 21,
+                  "unscannedFiles": 0,
+                  "notAttemptedFiles": 0
+                },
+                {
+                  "engine": "cppcheck",
+                  "diagnosticCount": 0,
+                  "diagnosticFiles": 0,
+                  "partialParseFiles": 0,
+                  "rawPartialParseNoticeCount": 0,
+                  "rejectedFiles": null,
+                  "recoveredFiles": null,
+                  "cleanRecoveredFiles": null,
+                  "partialRecoveredFiles": null,
+                  "stillRejectedFiles": null,
+                  "recoveryNotAttemptedFiles": null,
+                  "partialParseOnlyFiles": null,
+                  "unrecoveredFiles": null,
+                  "historicalCoverageUnknown": false,
+                  "allNoticesParsed": true,
+                  "recoveryKnown": false,
+                  "admittedFiles": 21,
+                  "completedFiles": 21,
+                  "unscannedFiles": 0,
+                  "notAttemptedFiles": 0
+                }
+              ],
+              "batchExecution": {
+                "discoveredFiles": 21,
+                "eligibleFiles": 21,
+                "excludedFiles": 0,
+                "admittedFiles": 21,
+                "deferredFiles": 0,
+                "scannedFiles": 21,
+                "unscannedFiles": 0,
+                "erroredFiles": 0,
+                "byEngine": {
+                  "semgrep": {
+                    "admittedFiles": 21,
+                    "completedFiles": 21,
+                    "unscannedFiles": 0,
+                    "notAttemptedFiles": 0
+                  },
+                  "cppcheck": {
+                    "admittedFiles": 21,
+                    "completedFiles": 21,
+                    "unscannedFiles": 0,
+                    "notAttemptedFiles": 0
+                  }
+                }
+              },
+              "parseCoverage": {
+                "rawDiagnostics": {
+                  "totalNotices": 8,
+                  "semgrepNotices": 8,
+                  "semgrepPartialParsingNotices": 6,
+                  "cppcheckNotices": 0
+                },
+                "initiallyRejectedFiles": 2,
+                "cleanRecoveredFiles": 2,
+                "partialRecoveredFiles": 0,
+                "stillRejectedFiles": 0,
+                "recoveryNotAttemptedFiles": 0,
+                "partialParseOnlyFiles": 6,
+                "rawCleanFiles": 13,
+                "cleanCompleteParseFiles": 15,
+                "incompleteParseFiles": 6,
+                "legacyRecoveredFiles": 2,
+                "unrecoveredFiles": 0,
+                "rawPartialParseFiles": 6,
+                "historicalCoverageUnknown": false
+              }
+            },
+            {
+              "repository": "libpng",
+              "stage": null,
+              "admittedFiles": 48,
+              "unscannedFiles": 0,
+              "engines": [
+                {
+                  "engine": "semgrep",
+                  "diagnosticCount": 23,
+                  "diagnosticFiles": 23,
+                  "partialParseFiles": 13,
+                  "rawPartialParseNoticeCount": 13,
+                  "rejectedFiles": 10,
+                  "recoveredFiles": 9,
+                  "cleanRecoveredFiles": 7,
+                  "partialRecoveredFiles": 2,
+                  "stillRejectedFiles": 1,
+                  "recoveryNotAttemptedFiles": 0,
+                  "partialParseOnlyFiles": 13,
+                  "unrecoveredFiles": 1,
+                  "historicalCoverageUnknown": false,
+                  "allNoticesParsed": true,
+                  "recoveryKnown": true,
+                  "admittedFiles": 48,
+                  "completedFiles": 48,
+                  "unscannedFiles": 0,
+                  "notAttemptedFiles": 0
+                },
+                {
+                  "engine": "cppcheck",
+                  "diagnosticCount": 0,
+                  "diagnosticFiles": 0,
+                  "partialParseFiles": 0,
+                  "rawPartialParseNoticeCount": 0,
+                  "rejectedFiles": null,
+                  "recoveredFiles": null,
+                  "cleanRecoveredFiles": null,
+                  "partialRecoveredFiles": null,
+                  "stillRejectedFiles": null,
+                  "recoveryNotAttemptedFiles": null,
+                  "partialParseOnlyFiles": null,
+                  "unrecoveredFiles": null,
+                  "historicalCoverageUnknown": false,
+                  "allNoticesParsed": true,
+                  "recoveryKnown": false,
+                  "admittedFiles": 48,
+                  "completedFiles": 48,
+                  "unscannedFiles": 0,
+                  "notAttemptedFiles": 0
+                }
+              ],
+              "batchExecution": {
+                "discoveredFiles": 49,
+                "eligibleFiles": 48,
+                "excludedFiles": 1,
+                "admittedFiles": 48,
+                "deferredFiles": 0,
+                "scannedFiles": 48,
+                "unscannedFiles": 0,
+                "erroredFiles": 0,
+                "byEngine": {
+                  "semgrep": {
+                    "admittedFiles": 48,
+                    "completedFiles": 48,
+                    "unscannedFiles": 0,
+                    "notAttemptedFiles": 0
+                  },
+                  "cppcheck": {
+                    "admittedFiles": 48,
+                    "completedFiles": 48,
+                    "unscannedFiles": 0,
+                    "notAttemptedFiles": 0
+                  }
+                }
+              },
+              "parseCoverage": {
+                "rawDiagnostics": {
+                  "totalNotices": 23,
+                  "semgrepNotices": 23,
+                  "semgrepPartialParsingNotices": 13,
+                  "cppcheckNotices": 0
+                },
+                "initiallyRejectedFiles": 10,
+                "cleanRecoveredFiles": 7,
+                "partialRecoveredFiles": 2,
+                "stillRejectedFiles": 1,
+                "recoveryNotAttemptedFiles": 0,
+                "partialParseOnlyFiles": 13,
+                "rawCleanFiles": 25,
+                "cleanCompleteParseFiles": 32,
+                "incompleteParseFiles": 16,
+                "legacyRecoveredFiles": 9,
+                "unrecoveredFiles": 1,
+                "rawPartialParseFiles": 13,
+                "historicalCoverageUnknown": false
+              }
+            },
+            {
+              "repository": "toybox",
+              "stage": null,
+              "admittedFiles": 250,
+              "unscannedFiles": 0,
+              "engines": [
+                {
+                  "engine": "semgrep",
+                  "diagnosticCount": 163,
+                  "diagnosticFiles": 163,
+                  "partialParseFiles": 158,
+                  "rawPartialParseNoticeCount": 158,
+                  "rejectedFiles": 5,
+                  "recoveredFiles": 4,
+                  "cleanRecoveredFiles": 1,
+                  "partialRecoveredFiles": 3,
+                  "stillRejectedFiles": 1,
+                  "recoveryNotAttemptedFiles": 0,
+                  "partialParseOnlyFiles": 158,
+                  "unrecoveredFiles": 1,
+                  "historicalCoverageUnknown": false,
+                  "allNoticesParsed": true,
+                  "recoveryKnown": true,
+                  "admittedFiles": 250,
+                  "completedFiles": 250,
+                  "unscannedFiles": 0,
+                  "notAttemptedFiles": 0
+                },
+                {
+                  "engine": "cppcheck",
+                  "diagnosticCount": 0,
+                  "diagnosticFiles": 0,
+                  "partialParseFiles": 0,
+                  "rawPartialParseNoticeCount": 0,
+                  "rejectedFiles": null,
+                  "recoveredFiles": null,
+                  "cleanRecoveredFiles": null,
+                  "partialRecoveredFiles": null,
+                  "stillRejectedFiles": null,
+                  "recoveryNotAttemptedFiles": null,
+                  "partialParseOnlyFiles": null,
+                  "unrecoveredFiles": null,
+                  "historicalCoverageUnknown": false,
+                  "allNoticesParsed": true,
+                  "recoveryKnown": false,
+                  "admittedFiles": 250,
+                  "completedFiles": 250,
+                  "unscannedFiles": 0,
+                  "notAttemptedFiles": 0
+                }
+              ],
+              "batchExecution": {
+                "discoveredFiles": 296,
+                "eligibleFiles": 295,
+                "excludedFiles": 1,
+                "admittedFiles": 250,
+                "deferredFiles": 45,
+                "scannedFiles": 250,
+                "unscannedFiles": 0,
+                "erroredFiles": 0,
+                "byEngine": {
+                  "semgrep": {
+                    "admittedFiles": 250,
+                    "completedFiles": 250,
+                    "unscannedFiles": 0,
+                    "notAttemptedFiles": 0
+                  },
+                  "cppcheck": {
+                    "admittedFiles": 250,
+                    "completedFiles": 250,
+                    "unscannedFiles": 0,
+                    "notAttemptedFiles": 0
+                  }
+                }
+              },
+              "parseCoverage": {
+                "rawDiagnostics": {
+                  "totalNotices": 163,
+                  "semgrepNotices": 163,
+                  "semgrepPartialParsingNotices": 158,
+                  "cppcheckNotices": 0
+                },
+                "initiallyRejectedFiles": 5,
+                "cleanRecoveredFiles": 1,
+                "partialRecoveredFiles": 3,
+                "stillRejectedFiles": 1,
+                "recoveryNotAttemptedFiles": 0,
+                "partialParseOnlyFiles": 158,
+                "rawCleanFiles": 87,
+                "cleanCompleteParseFiles": 88,
+                "incompleteParseFiles": 162,
+                "legacyRecoveredFiles": 4,
+                "unrecoveredFiles": 1,
+                "rawPartialParseFiles": 158,
+                "historicalCoverageUnknown": false
+              }
+            }
+          ]
+        }
+      },
+      "audit": {
+        "status": "unrun",
+        "exitCode": null,
+        "reason": "Blocked by unseen",
+        "coverage": null,
+        "failure": null
+      },
+      "matrix": {
+        "status": "unrun",
+        "exitCode": null,
+        "reason": "Blocked by unseen",
+        "coverage": null,
+        "failure": null
+      },
+      "large": {
+        "status": "unrun",
+        "exitCode": null,
+        "reason": "Blocked by unseen",
+        "coverage": null,
+        "failure": null
+      },
+      "snapshot": {
+        "status": "unrun",
+        "exitCode": null,
+        "reason": "Blocked by unseen",
+        "coverage": null,
+        "failure": null
+      },
+      "comparison": {
+        "status": "unrun",
+        "exitCode": null,
+        "reason": "Blocked by unseen",
+        "coverage": null,
+        "failure": null
+      }
+    }
+  },
+  "separateDownstreamDiagnostics": {
+    "note": "Executed offline against completed unseen scan outside the gated campaign solely to quantify downstream gate readiness without relaxing release gates.",
+    "realFindingsAudit": {
+      "path": ".codex-cloud-evidence/large-repo-completion-20261127T152245Z/eval-downstream/real-findings-audit.json",
+      "sha256": "72f0a23cfb7c1a89f9655adb7ea7801042039c0dd829c180a7eab60a2a98ce52",
+      "summary": {
+        "held": 3
+      }
+    },
+    "soundnessCoverageMatrix": {
+      "path": ".codex-cloud-evidence/large-repo-completion-20261127T152245Z/eval-downstream/soundness-coverage-matrix.json",
+      "sha256": "f8341ad2834839b753d82cde38a0680ed5551b6d9e840b3fdbdeb1ff40d70ded",
+      "realCodeCoveredCells": null,
+      "fullyCoveredCells": null,
+      "gapCount": 32,
+      "gaps": [
+        {
+          "pack": "extent-range",
+          "outcome": "bounded-safety-evidenced",
+          "gap": "realCode:lost-base-verdicts(197) — sink anchor is stale: supplied sink anchor location does not match the alert location"
+        },
+        {
+          "pack": "extent-range",
+          "outcome": "violation-supported",
+          "gap": "fixture:unit-only-no-adversarial-audit"
+        },
+        {
+          "pack": "extent-range",
+          "outcome": "violation-supported",
+          "gap": "counter:unit-counter-only-no-adversarial-audit"
+        },
+        {
+          "pack": "extent-range",
+          "outcome": "violation-supported",
+          "gap": "realCode:gap-missing-real-inputs"
+        },
+        {
+          "pack": "extent-range",
+          "outcome": "violation-supported",
+          "gap": "human:gap-unreviewed-cell"
+        },
+        {
+          "pack": "null-dereference",
+          "outcome": "bounded-safety-evidenced",
+          "gap": "realCode:lost-base-verdicts(3) — sink anchor is ambiguous: column span covers multiple statements without isolating a single sink"
+        },
+        {
+          "pack": "null-dereference",
+          "outcome": "bounded-safety-evidenced",
+          "gap": "human:gap-withdrawn-in-replay"
+        },
+        {
+          "pack": "null-dereference",
+          "outcome": "violation-supported",
+          "gap": "fixture:unit-only-no-adversarial-audit"
+        },
+        {
+          "pack": "null-dereference",
+          "outcome": "violation-supported",
+          "gap": "counter:unit-counter-only-no-adversarial-audit"
+        },
+        {
+          "pack": "null-dereference",
+          "outcome": "violation-supported",
+          "gap": "realCode:lost-base-verdicts(41) — sink anchor is stale: supplied sink anchor location does not match the alert location"
+        },
+        {
+          "pack": "format-provenance",
+          "outcome": "bounded-safety-evidenced",
+          "gap": "fixture:gap-no-adversarial-audit-operators"
+        },
+        {
+          "pack": "format-provenance",
+          "outcome": "bounded-safety-evidenced",
+          "gap": "realCode:lost-base-verdicts(15) — sink anchor is stale: supplied sink anchor location does not match the alert location"
+        },
+        {
+          "pack": "format-provenance",
+          "outcome": "bounded-safety-evidenced",
+          "gap": "human:gap-unreviewed-cell"
+        },
+        {
+          "pack": "format-provenance",
+          "outcome": "violation-supported",
+          "gap": "fixture:unit-only-no-adversarial-audit"
+        },
+        {
+          "pack": "format-provenance",
+          "outcome": "violation-supported",
+          "gap": "counter:unit-counter-only-no-adversarial-audit"
+        },
+        {
+          "pack": "format-provenance",
+          "outcome": "violation-supported",
+          "gap": "realCode:gap-missing-real-inputs"
+        },
+        {
+          "pack": "format-provenance",
+          "outcome": "violation-supported",
+          "gap": "human:gap-unreviewed-cell"
+        },
+        {
+          "pack": "format-argument-type",
+          "outcome": "bounded-safety-evidenced",
+          "gap": "fixture:unit-only-no-adversarial-audit"
+        },
+        {
+          "pack": "format-argument-type",
+          "outcome": "bounded-safety-evidenced",
+          "gap": "counter:gap-no-counter-fixtures"
+        },
+        {
+          "pack": "format-argument-type",
+          "outcome": "bounded-safety-evidenced",
+          "gap": "realCode:gap-missing-real-inputs"
+        },
+        {
+          "pack": "format-argument-type",
+          "outcome": "bounded-safety-evidenced",
+          "gap": "human:gap-unreviewed-cell"
+        },
+        {
+          "pack": "format-argument-type",
+          "outcome": "violation-supported",
+          "gap": "fixture:unit-only-no-adversarial-audit"
+        },
+        {
+          "pack": "format-argument-type",
+          "outcome": "violation-supported",
+          "gap": "counter:unit-counter-only-no-adversarial-audit"
+        },
+        {
+          "pack": "allocation-arithmetic",
+          "outcome": "bounded-safety-evidenced",
+          "gap": "realCode:lost-base-verdicts(1) — sink anchor is stale: supplied sink anchor location does not match the alert location"
+        },
+        {
+          "pack": "allocation-arithmetic",
+          "outcome": "violation-supported",
+          "gap": "fixture:unit-only-no-adversarial-audit"
+        },
+        {
+          "pack": "allocation-arithmetic",
+          "outcome": "violation-supported",
+          "gap": "counter:unit-counter-only-no-adversarial-audit"
+        },
+        {
+          "pack": "allocation-arithmetic",
+          "outcome": "violation-supported",
+          "gap": "realCode:gap-missing-real-inputs"
+        },
+        {
+          "pack": "allocation-arithmetic",
+          "outcome": "violation-supported",
+          "gap": "human:gap-unreviewed-cell"
+        },
+        {
+          "pack": "pointer-lifetime",
+          "outcome": "violation-supported",
+          "gap": "fixture:unit-only-no-adversarial-audit"
+        },
+        {
+          "pack": "pointer-lifetime",
+          "outcome": "violation-supported",
+          "gap": "counter:unit-counter-only-no-adversarial-audit"
+        },
+        {
+          "pack": "pointer-lifetime",
+          "outcome": "violation-supported",
+          "gap": "realCode:gap-missing-real-inputs"
+        },
+        {
+          "pack": "pointer-lifetime",
+          "outcome": "violation-supported",
+          "gap": "human:gap-unreviewed-cell"
+        }
+      ]
+    }
+  }
+}

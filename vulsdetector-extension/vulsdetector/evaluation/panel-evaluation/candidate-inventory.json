@@ -1,0 +1,1026 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-27T18:35:27.451624+00:00",
+  "scannerTooling": {
+    "semgrep": "1.168.0",
+    "semgrepRules": "vulsdetector-extension/vulsdetector/rules/vulsdetector-semgrep-rules-v2.yaml",
+    "cppcheck": "2.20.0",
+    "cppcheckFlags": "--enable=warning --inconclusive --check-level=normal --inline-suppr --output-format=sarif"
+  },
+  "priorBenchmarksAndSpentCohorts": {
+    "corpus": {
+      "path": "corpus/",
+      "alerts": 344,
+      "reviews": 639,
+      "labels": 344,
+      "gateStatus": {
+        "caveat": 60,
+        "accepted": 244,
+        "retracted": 40
+      },
+      "tiersNonRetracted": {
+        "uncertain": 119,
+        "silver_contested": 32,
+        "gold_unanimous": 142,
+        "silver": 7,
+        "disputed": 4
+      },
+      "duplicateFingerprintGroups": 6,
+      "duplicateExtraRows": 6,
+      "namedRepositories": 138,
+      "syntheticJulietRecords": 30,
+      "provenance": "Codex-generated + Codex-audited (dev/internal calibration only)"
+    },
+    "historical100Dev": {
+      "path": "vulsdetector-extension/vulsdetector/evaluation/results/reviewed-alert-ranking.context-on.json",
+      "records": 100,
+      "uniqueRepoFileLineRule": 73,
+      "distinctNamedRepositories": 48,
+      "julietRecords": 9,
+      "preFixVsPostFixRevisions": {
+        "vulnerable": 74,
+        "null": 9,
+        "fixed": 17
+      },
+      "cwe476Count": 33,
+      "historicalUnsupportedCount": 23,
+      "policy": "Development-only; contains pre/post-fix twin rows and repeated sink families; never used for held-out accuracy claims."
+    },
+    "humanValidationBatches": {
+      "batch_v1": {
+        "rows": 37,
+        "cohensKappa": 1.0,
+        "notes": "37 corpus alerts across 27 repos; 8/37 contract-decisive (31.2% 95% UB)"
+      },
+      "batch_v2": {
+        "rows": 37,
+        "notes": "37 decisive alerts (15 corpus + 22 unseen jansson/libpng/toybox); 2 contradicted on toybox (16.1% 95% UB; historical snapshot predates self-sizeof fix)"
+      },
+      "phase2_probe": {
+        "rows": 50,
+        "notes": "50 unresolved alerts across toybox, libpng, jansson (seed 20260826)"
+      }
+    },
+    "pilotAndPublicFixes": {
+      "pilot": [
+        "arduinojson",
+        "assimp",
+        "jsoncpp",
+        "leveldb",
+        "libarchive",
+        "libwebsockets",
+        "memcached"
+      ],
+      "pilotPreflighted": [
+        "botan",
+        "hiredis",
+        "libssh2",
+        "nginx"
+      ],
+      "publicFixes": [
+        "assimp",
+        "curl",
+        "libexpat",
+        "libsndfile"
+      ],
+      "note": "assimp, memcached, libarchive, arduinojson, curl, libsndfile overlap historical identities; pilot primary labels were AI-assisted (libwebsockets 9/10 dual-AI kappa 0.750, 0 TPs detected)."
+    },
+    "unseenEvaluation": {
+      "cppRepos": [
+        "cpp-httplib",
+        "tinyxml2",
+        "yaml-cpp"
+      ],
+      "cRepos": [
+        "jansson",
+        "libpng",
+        "toybox"
+      ],
+      "largeRepoMeasurement": [
+        "micropython"
+      ],
+      "notes": "C unseen heavily inspected in Cycles 4-7 and parse recovery; C++ unseen yielded 80 alerts with 0 decisive contracts."
+    },
+    "recallCoverageV3": {
+      "newCorpusTouchedInS7": [
+        "uriparser/uriparser",
+        "zlib-ng/minizip-ng",
+        "zeux/pugixml"
+      ],
+      "corpusCompletionTouchedInS7": [
+        "WebAssembly/wabt"
+      ],
+      "corpusCompletionUntouchedArchiveHits": [
+        "jemalloc/jemalloc",
+        "Cyan4973/xxHash"
+      ],
+      "corpusCompletionZeroPriorOverlap": [
+        "libsdl-org/SDL_image",
+        "libsdl-org/SDL_ttf",
+        "libical/libical",
+        "simdjson/simdjson"
+      ],
+      "historicalIdentitiesCount": [
+        "academysoftwarefoundation/openexr",
+        "academysoftwarefoundation/openimageio",
+        "accel-ppp",
+        "adaptivecomputing/torque",
+        "admesh",
+        "adplug",
+        "aenbleidd/find",
+        "akrennmair/newsbeuter",
+        "android",
+        "antirez/kilo",
+        "antlarr/audiofile",
+        "apache/httpd",
+        "apache/openoffice",
+        "appneta/tcpreplay",
+        "armmbed/mbed-os",
+        "artifexsoftware/ghostpdl",
+        "artifexsoftware/mujs",
+        "artifexsoftware/mupdf",
+        "arvidn/libtorrent",
+        "assimp",
+        "atheme",
+        "aubio",
+        "axiomatic-systems/bento4",
+        "babelouest/glewlwyd",
+        "bash",
+        "bblanchon/arduinojson",
+        "bfabiszewski/libmobi",
+        "binutils-gdb",
+        "bitlbee",
+        "bittorrent/bootstrap-dht",
+        "blueness/sthttpd",
+        "bluez",
+        "bonzini/qemu",
+        "brackeen/ok-file-formats",
+        "bro",
+        "capstone-engine/capstone",
+        "caryll/otfcc",
+        "ccxvii/mujs",
+        "cesanta/mongoose",
+        "cesanta/mongoose-os",
+        "chakra-core/chakracore",
+        "cherokee/webserver",
+        "chromium",
+        "cisco-talos/clamav",
+        "cisco/libsrtp",
+        "cisco/openh264",
+        "ckolivas/cgminer",
+        "cloudbase/ovs",
+        "colinbourassa/crasm",
+        "collectd",
+        "contiki-ng",
+        "crowcpp/crow",
+        "curl",
+        "danbloomberg/leptonica",
+        "darold/squidclamav",
+        "davea42/libdwarf-code",
+        "davegamble/cjson",
+        "dbry/wavpack",
+        "dcmtk/dcmtk",
+        "devttys0/sasquatch",
+        "dinhvh/libetpan",
+        "diplib/diplib",
+        "dosfstools",
+        "dpdk/dpdk",
+        "drm/drm-misc",
+        "dropbox/lepton",
+        "electron",
+        "elric1/knc",
+        "emacs",
+        "envoyproxy/envoy",
+        "erlang/otp",
+        "esnet/iperf",
+        "espruino/espruino",
+        "ethereum/solidity",
+        "ettercap/ettercap",
+        "evan/ccsv",
+        "exempi",
+        "exiv2/exiv2",
+        "ext2/e2fsprogs",
+        "facebook/folly",
+        "facebook/hermes",
+        "facebook/hhvm",
+        "fbb-git/yodl",
+        "ffmpeg",
+        "file",
+        "fillzpp/sys-info-rs",
+        "fisco-bcos",
+        "fluent/fluent-bit",
+        "fontconfig",
+        "fontforge",
+        "fragglet/lhasa",
+        "freeradius/freeradius-server",
+        "freerdp",
+        "freetype/freetype2",
+        "freetype/freetype2-demos",
+        "fribidi",
+        "frrouting/frr",
+        "fwdillema/totd",
+        "gdraheim/zziplib",
+        "git",
+        "glibc",
+        "gluster/glusterfs",
+        "gnome/balsa",
+        "gnome/evince",
+        "gnome/evolution-data-server",
+        "gnome/gimp",
+        "gnome/gnumeric",
+        "gnome/gvdb",
+        "gnome/libgsf",
+        "gnome/libsoup",
+        "gnome/libxml2",
+        "gnome/libxslt",
+        "gnome/networkmanager-vpnc",
+        "gnuaspell/aspell",
+        "gnulib",
+        "gnutls",
+        "google/asylo",
+        "googlefonts/sfntly",
+        "gost-engine/engine",
+        "gpac",
+        "gpg/boa",
+        "grep",
+        "grub",
+        "gsliepen/tinc",
+        "gssapi/gss-ntlmssp",
+        "gstreamer/gst-plugins-bad",
+        "h2o",
+        "haproxy",
+        "harfbuzz",
+        "heimdal",
+        "hfiref0x/lightftp",
+        "hpjansson/chafa",
+        "htacg/tidy-html5",
+        "hzeller/timg",
+        "igraph",
+        "illumos/illumos-gate",
+        "imagemagick",
+        "imagemagick/imagemagick6",
+        "inspircd",
+        "irssi",
+        "jasper-software/jasper",
+        "jcupitt/libvips",
+        "jedisct1/pure-ftpd",
+        "jerryscript-project/jerryscript",
+        "jfisteus/html2xhtml",
+        "jmacd/xdelta-gpl",
+        "jqlang/jq",
+        "json-c",
+        "jsummers/imageworsener",
+        "julianhille/muhammarajs",
+        "juliet:cwe121_stack_based_buffer_overflow",
+        "juliet:cwe122_heap_based_buffer_overflow",
+        "juliet:cwe134_uncontrolled_format_string",
+        "juliet:cwe415_double_free",
+        "juliet:cwe416_use_after_free",
+        "juliet:cwe476_null_pointer_dereference",
+        "juliet:cwe78_os_command_injection",
+        "justdan96/tsmuxer",
+        "k-takata/onigmo",
+        "kamailio",
+        "kernel/git/bluetooth/bluetooth-next",
+        "kernel/git/bpf/bpf",
+        "kernel/git/bpf/bpf-next",
+        "kernel/git/davem/sparc",
+        "kernel/git/jberg/mac80211",
+        "kernel/git/klassert/ipsec-next",
+        "kernel/git/mkp/scsi",
+        "kernel/git/mszeredi/fuse",
+        "kernel/git/netdev/net",
+        "kernel/git/pabeni/net-next",
+        "kernel/git/powerpc/linux",
+        "kernel/git/sunxi/linux",
+        "kernel/git/tip/tip",
+        "kernel/git/tiwai/sound",
+        "kernel/git/wireless/wireless",
+        "kkos/oniguruma",
+        "kmatheussen/das_watchdog",
+        "knik0/faad2",
+        "kohler/gifsicle",
+        "kohler/t1utils",
+        "koral--/android-gif-drawable",
+        "kornelski/pngquant",
+        "krb5",
+        "kvm/qemu-kvm",
+        "kyz/libmspack",
+        "labapart/gattlib",
+        "lawngnome/php-radius",
+        "lewdlime/abcm2ps",
+        "lexborisov/myhtml",
+        "libarchive",
+        "libav",
+        "libbsd",
+        "libcdio",
+        "libconfuse",
+        "libevent",
+        "libexif",
+        "libexpat",
+        "libgd",
+        "libgit2",
+        "libguestfs/hivex",
+        "libidn",
+        "libimobiledevice/libplist",
+        "libjpeg-turbo",
+        "libming",
+        "libofx",
+        "libraw",
+        "libraw/libraw-demosaic-pack-gpl2",
+        "libredwg/libredwg",
+        "libreoffice/core",
+        "libreoffice/filters",
+        "libreswan",
+        "libsixel",
+        "libsndfile",
+        "libssh2",
+        "libtasn1",
+        "libtiff",
+        "libtom/libtomcrypt",
+        "libtom/libtommath",
+        "libvips",
+        "libvirt",
+        "libvnc/libvncserver",
+        "libxsmm",
+        "lief-project/lief",
+        "locutusofborg/ettercap",
+        "lua",
+        "luke-jr/bfgminer",
+        "lurcher/unixodbc",
+        "m6w6/ext-http",
+        "mandovinnie/lute-tab",
+        "mapserver",
+        "marcobambini/gravity",
+        "mariadb/server",
+        "matroska-org/libebml",
+        "matroska-org/libmatroska",
+        "matthias-wandel/jhead",
+        "mbed-tls/mbedtls",
+        "mediaarea/mediainfolib",
+        "memcached",
+        "mhammond/pywin32",
+        "michaelrsweet/htmldoc",
+        "mindwerks/wildmidi",
+        "miniupnp",
+        "miniupnp/ngiflib",
+        "mistertea/eternalterminal",
+        "mksdev/podofo",
+        "moby/hyperkit",
+        "moddable-opensource/moddable",
+        "mooltipass/moolticute",
+        "mruby",
+        "muttmua/mutt",
+        "mz-automation/libiec61850",
+        "neomutt",
+        "neovim",
+        "networkblockdevice/nbd",
+        "neutrinolabs/xrdp",
+        "nginx/njs",
+        "nixos/patchelf",
+        "nmap",
+        "nothings/stb",
+        "ntop/ntopng",
+        "nvidia-genomics-research/genomeworks",
+        "obgm/libcoap",
+        "ocaml",
+        "op-tee/optee_os",
+        "open-iscsi/tcmu-runner",
+        "open5gs",
+        "openbsd/src",
+        "opencontainers/runc",
+        "opencv",
+        "openmpt/openmpt",
+        "openrazer",
+        "opensc",
+        "opensc/pam_p11",
+        "openscad",
+        "openssh/openssh-portable",
+        "openssl",
+        "openvswitch/ovs",
+        "osgeo/gdal",
+        "osgeo/shapelib",
+        "owasp-modsecurity/modsecurity",
+        "owntone/owntone-server",
+        "pcmacdon/jsish",
+        "pcre2project/pcre2",
+        "pdfium",
+        "pediapress/pyfribidi",
+        "perl5-dbi/dbd-mysql",
+        "pgbouncer",
+        "phaag/nfdump",
+        "php/php-src",
+        "pixman",
+        "pjsip/pjproject",
+        "pnggroup/libpng",
+        "polkit",
+        "poppler",
+        "postgres",
+        "projectacrn/acrn-hypervisor",
+        "protobuf-c",
+        "px4/px4-autopilot",
+        "python-pillow/pillow",
+        "python/cpython",
+        "qbittorrent/qbittorrent",
+        "qemu",
+        "qemu-project/qemu",
+        "qpdf",
+        "quassel",
+        "radareorg/radare2",
+        "redis",
+        "redis/hiredis",
+        "relan/exfat",
+        "resiprocate",
+        "riot-os/riot",
+        "rizinorg/rizin",
+        "robotis-git/dynamixelsdk",
+        "rockcarry/ffjpeg",
+        "root-project/root",
+        "ros/ros_comm",
+        "rpm-software-management/libcomps",
+        "ruby",
+        "ruby/cgi",
+        "ruven/iipsrv",
+        "saitoha/libsixel",
+        "samsung/mtower",
+        "samtools/htslib",
+        "sass/libsass",
+        "schismtracker",
+        "scipy",
+        "sctplab/usrsctp",
+        "sektioneins/suhosin",
+        "selinuxproject/selinux",
+        "serenityos/serenity",
+        "sgminer-dev/sgminer",
+        "shadowsocks/shadowsocks-libev",
+        "skia",
+        "sleuthkit",
+        "spice",
+        "spice/linux/vd_agent",
+        "spice/usbredir",
+        "sqlite",
+        "squid-cache/squid",
+        "stefanberger/swtpm",
+        "stephane/libmodbus",
+        "stmicroelectronics/stm32_mw_usb_host",
+        "stoth68000/media-tree",
+        "strukturag/libde265",
+        "strukturag/libheif",
+        "sudo-project/sudo",
+        "svgpp",
+        "syoyo/tinyexr",
+        "sysstat",
+        "systemd",
+        "szukw000/openjpeg",
+        "tar",
+        "tats/w3m",
+        "tatsh/pngdefry",
+        "tbeu/matio",
+        "teeworlds",
+        "teknoraver/aacplusenc",
+        "tensorflow",
+        "tensorflow/tflite-micro",
+        "the-tcpdump-group/libpcap",
+        "the-tcpdump-group/tcpdump",
+        "thomasdickey/lynx-snapshots",
+        "thorfdbg/libjpeg",
+        "tigervnc/tigervnc",
+        "torproject/tor",
+        "torvalds/linux",
+        "tpm2-software/tpm2-tss",
+        "u-boot",
+        "uclouvain/openjpeg",
+        "unicode-org/icu",
+        "unicorn-engine/unicorn",
+        "uninett/mod_auth_mellon",
+        "upx",
+        "util-linux",
+        "vadz/libtiff",
+        "varnishcache/varnish-cache",
+        "vgropp/bwm-ng",
+        "vim",
+        "virglrenderer",
+        "virtualsquare/picotcp",
+        "virustotal/yara",
+        "wayland",
+        "webassembly/binaryen",
+        "weechat",
+        "weidai11/cryptopp",
+        "wget",
+        "wireshark",
+        "wolfssl/wolfssl",
+        "xen-project/xen",
+        "xfs/xfs-linux",
+        "xiph/opusfile",
+        "xorg/lib/libxcursor",
+        "xorg/lib/libxfixes",
+        "xorg/lib/libxfont",
+        "xorg/lib/libxi",
+        "xorg/lib/libxtst",
+        "xorg/lib/libxv",
+        "xorg/lib/libxvmc",
+        "xorg/xserver",
+        "xrootd",
+        "yasm",
+        "yeraze/ytnef",
+        "zephyrproject-rtos/zephyr",
+        "zeromq/libzmq",
+        "zherczeg/jerryscript"
+      ]
+    }
+  },
+  "candidateRepositories": [
+    {
+      "name": "SDL_image",
+      "slug": "libsdl-org/SDL_image",
+      "url": "https://github.com/libsdl-org/SDL_image.git",
+      "pinnedCommit": "0ccb3db669b3a3b217fd01682b5c9924bc574fda",
+      "gitDescribe": "0ccb3db",
+      "language": "c",
+      "role": "held_out_final",
+      "plannedAlertQuota": 25,
+      "priorVulsDetectorOverlap": false,
+      "cmakeCompileCommandsGenerated": false,
+      "cmakeCompileCommandsEntries": null,
+      "counts": {
+        "rawTotal": 59,
+        "supportedTotal": 54,
+        "unsupportedTotal": 5,
+        "firstPartySupportedTotal": 54,
+        "dedupFileLineRule": 54,
+        "dedupFileLinePack": 51,
+        "byEngine": {
+          "semgrep": 54
+        },
+        "byPack": {
+          "extent-range": 53,
+          "allocation-arithmetic": 1
+        }
+      },
+      "publishedEvidence": {
+        "corpusCompletionPairs": 8,
+        "splitInCorpusCompletion": "final",
+        "githubAdvisories": [
+          "CVE-2026-35444 (GHSA-gq8w-x74c-h6p7)"
+        ]
+      }
+    },
+    {
+      "name": "SDL_ttf",
+      "slug": "libsdl-org/SDL_ttf",
+      "url": "https://github.com/libsdl-org/SDL_ttf.git",
+      "pinnedCommit": "4063008d4dd36fe1f23cab46249b45e21c901278",
+      "gitDescribe": "4063008",
+      "language": "c",
+      "role": "held_out_final",
+      "plannedAlertQuota": 25,
+      "priorVulsDetectorOverlap": false,
+      "cmakeCompileCommandsGenerated": false,
+      "cmakeCompileCommandsEntries": null,
+      "counts": {
+        "rawTotal": 59,
+        "supportedTotal": 59,
+        "unsupportedTotal": 0,
+        "firstPartySupportedTotal": 59,
+        "dedupFileLineRule": 54,
+        "dedupFileLinePack": 54,
+        "byEngine": {
+          "semgrep": 59
+        },
+        "byPack": {
+          "extent-range": 55,
+          "pointer-lifetime": 4
+        }
+      },
+      "publishedEvidence": {
+        "corpusCompletionPairs": 2,
+        "splitInCorpusCompletion": "final",
+        "githubAdvisories": []
+      }
+    },
+    {
+      "name": "check",
+      "slug": "libcheck/check",
+      "url": "https://github.com/libcheck/check.git",
+      "pinnedCommit": "35d9cc011faa0545bf56d5062ae90bbc2688eba7",
+      "gitDescribe": "0.15.2-71-g35d9cc0",
+      "language": "c",
+      "role": "reserve_expansion",
+      "plannedAlertQuota": 0,
+      "priorVulsDetectorOverlap": false,
+      "cmakeCompileCommandsGenerated": true,
+      "cmakeCompileCommandsEntries": 55,
+      "counts": {
+        "rawTotal": 18,
+        "supportedTotal": 17,
+        "unsupportedTotal": 1,
+        "firstPartySupportedTotal": 17,
+        "dedupFileLineRule": 17,
+        "dedupFileLinePack": 15,
+        "byEngine": {
+          "semgrep": 15,
+          "cppcheck": 2
+        },
+        "byPack": {
+          "allocation-arithmetic": 1,
+          "extent-range": 14,
+          "null-dereference": 2
+        }
+      },
+      "publishedEvidence": {
+        "corpusCompletionPairs": 0,
+        "splitInCorpusCompletion": null,
+        "githubAdvisories": []
+      }
+    },
+    {
+      "name": "czmq",
+      "slug": "zeromq/czmq",
+      "url": "https://github.com/zeromq/czmq.git",
+      "pinnedCommit": "549762f7d003ed881d0c528ce097d0115ca90c2f",
+      "gitDescribe": "549762f",
+      "language": "c_and_cpp",
+      "role": "held_out_final",
+      "plannedAlertQuota": 25,
+      "priorVulsDetectorOverlap": false,
+      "cmakeCompileCommandsGenerated": false,
+      "cmakeCompileCommandsEntries": null,
+      "counts": {
+        "rawTotal": 335,
+        "supportedTotal": 309,
+        "unsupportedTotal": 26,
+        "firstPartySupportedTotal": 309,
+        "dedupFileLineRule": 302,
+        "dedupFileLinePack": 223,
+        "byEngine": {
+          "semgrep": 309
+        },
+        "byPack": {
+          "extent-range": 270,
+          "allocation-arithmetic": 23,
+          "null-dereference": 11,
+          "format-provenance": 1,
+          "pointer-lifetime": 4
+        }
+      },
+      "publishedEvidence": {
+        "corpusCompletionPairs": 0,
+        "splitInCorpusCompletion": null,
+        "githubAdvisories": []
+      }
+    },
+    {
+      "name": "flex",
+      "slug": "westes/flex",
+      "url": "https://github.com/westes/flex.git",
+      "pinnedCommit": "04de0f728f21295cd9eb217f285e4961afb1eb2c",
+      "gitDescribe": "v2.7.11-5-g04de0f7",
+      "language": "c",
+      "role": "calibration_pilot",
+      "plannedAlertQuota": 25,
+      "priorVulsDetectorOverlap": false,
+      "cmakeCompileCommandsGenerated": false,
+      "cmakeCompileCommandsEntries": null,
+      "counts": {
+        "rawTotal": 299,
+        "supportedTotal": 292,
+        "unsupportedTotal": 7,
+        "firstPartySupportedTotal": 292,
+        "dedupFileLineRule": 176,
+        "dedupFileLinePack": 148,
+        "byEngine": {
+          "semgrep": 195,
+          "cppcheck": 97
+        },
+        "byPack": {
+          "format-provenance": 40,
+          "extent-range": 66,
+          "null-dereference": 146,
+          "allocation-arithmetic": 35,
+          "pointer-lifetime": 5
+        }
+      },
+      "publishedEvidence": {
+        "corpusCompletionPairs": 0,
+        "splitInCorpusCompletion": null,
+        "githubAdvisories": []
+      }
+    },
+    {
+      "name": "libcbor",
+      "slug": "PJK/libcbor",
+      "url": "https://github.com/PJK/libcbor.git",
+      "pinnedCommit": "cf5bd4bd293ce730b9455fa9cd822166c3dc4599",
+      "gitDescribe": "v0.15.0",
+      "language": "c_and_cpp",
+      "role": "held_out_final",
+      "plannedAlertQuota": 18,
+      "priorVulsDetectorOverlap": false,
+      "cmakeCompileCommandsGenerated": true,
+      "cmakeCompileCommandsEntries": 29,
+      "counts": {
+        "rawTotal": 38,
+        "supportedTotal": 34,
+        "unsupportedTotal": 4,
+        "firstPartySupportedTotal": 32,
+        "dedupFileLineRule": 32,
+        "dedupFileLinePack": 18,
+        "byEngine": {
+          "semgrep": 32
+        },
+        "byPack": {
+          "extent-range": 32
+        }
+      },
+      "publishedEvidence": {
+        "corpusCompletionPairs": 0,
+        "splitInCorpusCompletion": null,
+        "githubAdvisories": [
+          "GHSA-pj89-8hch-p7vp",
+          "GHSA-frh9-3gqx-pqg2"
+        ]
+      }
+    },
+    {
+      "name": "libical",
+      "slug": "libical/libical",
+      "url": "https://github.com/libical/libical.git",
+      "pinnedCommit": "f21eef35f4b4e325db7334fc84ca3243755dd52f",
+      "gitDescribe": "v4.0.8-120-gf21eef3",
+      "language": "c",
+      "role": "reserve_external_comparator_overlap",
+      "plannedAlertQuota": 0,
+      "priorVulsDetectorOverlap": false,
+      "cmakeCompileCommandsGenerated": false,
+      "cmakeCompileCommandsEntries": null,
+      "counts": {
+        "rawTotal": 389,
+        "supportedTotal": 202,
+        "unsupportedTotal": 187,
+        "firstPartySupportedTotal": 136,
+        "dedupFileLineRule": 132,
+        "dedupFileLinePack": 120,
+        "byEngine": {
+          "semgrep": 135,
+          "cppcheck": 1
+        },
+        "byPack": {
+          "extent-range": 125,
+          "allocation-arithmetic": 7,
+          "null-dereference": 4
+        }
+      },
+      "publishedEvidence": {
+        "corpusCompletionPairs": 2,
+        "splitInCorpusCompletion": "validation",
+        "githubAdvisories": [
+          "CVE-2026-111269 (GHSA-7m37-jcw4-mgw5)"
+        ],
+        "externalBenchmarkOverlap": [
+          "Sifting the Noise (ISSTA 2026) OSS-Fuzz RQ3"
+        ]
+      }
+    },
+    {
+      "name": "libsodium",
+      "slug": "jedisct1/libsodium",
+      "url": "https://github.com/jedisct1/libsodium.git",
+      "pinnedCommit": "8524e1f3129409416e66cb27c921d44fb70b4c87",
+      "gitDescribe": "8524e1f",
+      "language": "c",
+      "role": "held_out_final",
+      "plannedAlertQuota": 25,
+      "priorVulsDetectorOverlap": false,
+      "cmakeCompileCommandsGenerated": false,
+      "cmakeCompileCommandsEntries": null,
+      "counts": {
+        "rawTotal": 580,
+        "supportedTotal": 577,
+        "unsupportedTotal": 3,
+        "firstPartySupportedTotal": 574,
+        "dedupFileLineRule": 572,
+        "dedupFileLinePack": 421,
+        "byEngine": {
+          "semgrep": 570,
+          "cppcheck": 4
+        },
+        "byPack": {
+          "extent-range": 550,
+          "allocation-arithmetic": 23,
+          "pointer-lifetime": 1
+        }
+      },
+      "publishedEvidence": {
+        "corpusCompletionPairs": 0,
+        "splitInCorpusCompletion": null,
+        "githubAdvisories": []
+      }
+    },
+    {
+      "name": "liburing",
+      "slug": "axboe/liburing",
+      "url": "https://github.com/axboe/liburing.git",
+      "pinnedCommit": "a10946dc51eeababc48ee10baf0d17489f647a80",
+      "gitDescribe": "liburing-2.15-75-ga10946d",
+      "language": "c",
+      "role": "deferred_sparse_yield",
+      "plannedAlertQuota": 0,
+      "priorVulsDetectorOverlap": false,
+      "cmakeCompileCommandsGenerated": false,
+      "cmakeCompileCommandsEntries": null,
+      "counts": {
+        "rawTotal": 7,
+        "supportedTotal": 6,
+        "unsupportedTotal": 1,
+        "firstPartySupportedTotal": 6,
+        "dedupFileLineRule": 6,
+        "dedupFileLinePack": 6,
+        "byEngine": {
+          "semgrep": 6
+        },
+        "byPack": {
+          "extent-range": 6
+        }
+      },
+      "publishedEvidence": {
+        "corpusCompletionPairs": 0,
+        "splitInCorpusCompletion": null,
+        "githubAdvisories": []
+      }
+    },
+    {
+      "name": "libyaml",
+      "slug": "yaml/libyaml",
+      "url": "https://github.com/yaml/libyaml.git",
+      "pinnedCommit": "1ebd83d894d4fc476a23977e85a2164c28aadf6b",
+      "gitDescribe": "0.2.7",
+      "language": "c",
+      "role": "held_out_final",
+      "plannedAlertQuota": 22,
+      "priorVulsDetectorOverlap": false,
+      "cmakeCompileCommandsGenerated": true,
+      "cmakeCompileCommandsEntries": 22,
+      "counts": {
+        "rawTotal": 93,
+        "supportedTotal": 93,
+        "unsupportedTotal": 0,
+        "firstPartySupportedTotal": 93,
+        "dedupFileLineRule": 93,
+        "dedupFileLinePack": 84,
+        "byEngine": {
+          "semgrep": 93
+        },
+        "byPack": {
+          "allocation-arithmetic": 6,
+          "extent-range": 86,
+          "format-provenance": 1
+        }
+      },
+      "publishedEvidence": {
+        "corpusCompletionPairs": 0,
+        "splitInCorpusCompletion": null,
+        "githubAdvisories": []
+      }
+    },
+    {
+      "name": "recastnavigation",
+      "slug": "recastnavigation/recastnavigation",
+      "url": "https://github.com/recastnavigation/recastnavigation.git",
+      "pinnedCommit": "9f4ce64458dfae86e1239c525ddc219c4e9e06f1",
+      "gitDescribe": "9f4ce64",
+      "language": "cpp",
+      "role": "held_out_final",
+      "plannedAlertQuota": 25,
+      "priorVulsDetectorOverlap": false,
+      "cmakeCompileCommandsGenerated": true,
+      "cmakeCompileCommandsEntries": 30,
+      "counts": {
+        "rawTotal": 488,
+        "supportedTotal": 480,
+        "unsupportedTotal": 8,
+        "firstPartySupportedTotal": 252,
+        "dedupFileLineRule": 252,
+        "dedupFileLinePack": 214,
+        "byEngine": {
+          "semgrep": 252
+        },
+        "byPack": {
+          "extent-range": 252
+        }
+      },
+      "publishedEvidence": {
+        "corpusCompletionPairs": 0,
+        "splitInCorpusCompletion": null,
+        "githubAdvisories": []
+      }
+    },
+    {
+      "name": "simdjson",
+      "slug": "simdjson/simdjson",
+      "url": "https://github.com/simdjson/simdjson.git",
+      "pinnedCommit": "4ba1cb3aee235c06ce7a372f0c31a1e3219870ce",
+      "gitDescribe": "v5.3.0-10-g4ba1cb3",
+      "language": "cpp",
+      "role": "calibration_pilot",
+      "plannedAlertQuota": 25,
+      "priorVulsDetectorOverlap": false,
+      "cmakeCompileCommandsGenerated": true,
+      "cmakeCompileCommandsEntries": 2,
+      "counts": {
+        "rawTotal": 200,
+        "supportedTotal": 167,
+        "unsupportedTotal": 33,
+        "firstPartySupportedTotal": 73,
+        "dedupFileLineRule": 73,
+        "dedupFileLinePack": 48,
+        "byEngine": {
+          "semgrep": 73
+        },
+        "byPack": {
+          "extent-range": 72,
+          "allocation-arithmetic": 1
+        }
+      },
+      "publishedEvidence": {
+        "corpusCompletionPairs": 1,
+        "splitInCorpusCompletion": "validation",
+        "githubAdvisories": []
+      }
+    },
+    {
+      "name": "spdlog",
+      "slug": "gabime/spdlog",
+      "url": "https://github.com/gabime/spdlog.git",
+      "pinnedCommit": "f0636fea62095dad5aaf564d567264b7859d4676",
+      "gitDescribe": "f0636fe",
+      "language": "cpp",
+      "role": "deferred_vendored_only",
+      "plannedAlertQuota": 0,
+      "priorVulsDetectorOverlap": false,
+      "cmakeCompileCommandsGenerated": true,
+      "cmakeCompileCommandsEntries": 8,
+      "counts": {
+        "rawTotal": 87,
+        "supportedTotal": 79,
+        "unsupportedTotal": 8,
+        "firstPartySupportedTotal": 3,
+        "dedupFileLineRule": 3,
+        "dedupFileLinePack": 2,
+        "byEngine": {
+          "semgrep": 3
+        },
+        "byPack": {
+          "extent-range": 1,
+          "pointer-lifetime": 2
+        }
+      },
+      "publishedEvidence": {
+        "corpusCompletionPairs": 0,
+        "splitInCorpusCompletion": null,
+        "githubAdvisories": []
+      }
+    },
+    {
+      "name": "zip",
+      "slug": "kuba--/zip",
+      "url": "https://github.com/kuba--/zip.git",
+      "pinnedCommit": "36eb729fc9d8674c9575fdc8a84972dcdb995bd7",
+      "gitDescribe": "36eb729",
+      "language": "c",
+      "role": "held_out_final",
+      "plannedAlertQuota": 20,
+      "priorVulsDetectorOverlap": false,
+      "cmakeCompileCommandsGenerated": true,
+      "cmakeCompileCommandsEntries": 13,
+      "counts": {
+        "rawTotal": 59,
+        "supportedTotal": 57,
+        "unsupportedTotal": 2,
+        "firstPartySupportedTotal": 54,
+        "dedupFileLineRule": 52,
+        "dedupFileLinePack": 42,
+        "byEngine": {
+          "semgrep": 54
+        },
+        "byPack": {
+          "extent-range": 40,
+          "null-dereference": 7,
+          "allocation-arithmetic": 2,
+          "pointer-lifetime": 5
+        }
+      },
+      "publishedEvidence": {
+        "corpusCompletionPairs": 0,
+        "splitInCorpusCompletion": null,
+        "githubAdvisories": []
+      }
+    }
+  ],
+  "shortfallsAndGaps": [
+    "format-argument-type (CWE-686) yielded 0 first-party alerts across all 14 scanned repositories (1 hit in simdjson benchmark/, excluded).",
+    "Cppcheck 2.20.0 emitted substantial findings in unsupported CWEs (e.g., 187 in libical, 26 in czmq, 33 in simdjson under CWE-398/457/561/563/758/775) while supported Cppcheck yield was sparse outside westes/flex (97 supported Cppcheck findings vs 0-7 elsewhere; 1 timeout at 45-60s each in SDL_ttf and zip).",
+    "pointer-lifetime (CWE-401/415/416) and format-provenance (CWE-134) remain low-prevalence outside westes/flex (40 format, 5 lifetime), zip (5 lifetime, 0 format), and SDL_ttf (4 lifetime).",
+    "Genuine C++ alert yield required filtering out third-party vendored headers/demos: spdlog dropped from 79 to 3 first-party alerts after removing include/spdlog/fmt/bundled; simdjson dropped from 167 to 73 after removing benchmark/ and windows/; recastnavigation dropped from 480 to 252 after removing RecastDemo/ and Tests/.",
+    "CMake compile_commands.json succeeded natively on 6 repos (check, libcbor, libyaml, recastnavigation, simdjson, zip, plus libical with -DICAL_GLIB=False); SDL_image, SDL_ttf, czmq, libsodium, and flex require external system SDK headers (SDL3, libzmq) or autotools configuration for full translation-unit header compilation."
+  ]
+}

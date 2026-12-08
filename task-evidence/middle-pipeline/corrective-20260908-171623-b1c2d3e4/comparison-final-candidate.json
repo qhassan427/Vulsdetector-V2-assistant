@@ -1,0 +1,329 @@
+{
+  "phase2_representative_reassessment": {
+    "timestamp": "2026-09-08T14:00:42.690Z",
+    "inspectedSiteCount": 10,
+    "eligibleSoleBlockerCount": 0,
+    "missingSourceCount": 0,
+    "decision": "REPRESENTATIVE_SAMPLE_NO_ELIGIBLE_RESOLVER",
+    "rationale": "Execution of the paired production assessment pipeline against this representative sample found no alert whose exact pending premise was solely discharged by one independently recovered capacity fact. This is not a population-wide claim.",
+    "siteEvaluations": [
+      {
+        "index": 1,
+        "siteId": "SITE_01_TOYBOX_CRONTAB",
+        "repository": "toybox",
+        "sourceFile": "toys/pending/crontab.c",
+        "line": 79,
+        "cwe": "CWE-787",
+        "ruleId": "rules.cwe-787-out-of-bounds-write",
+        "sourceAvailable": true,
+        "status": "evaluated",
+        "exactPremise": "decisive extent-range facts for the reported sink",
+        "candidateSourceFact": null,
+        "resolverOutput": "WorkspaceContext found no independently injectable destination capacity",
+        "contractTransition": "none (outcome remains unresolved)",
+        "remainingBlockers": [
+          "decisive extent-range facts for the reported sink",
+          "structured control-flow coverage up to the sink (unbalanced conditional/preprocessor structure)"
+        ],
+        "isEligibleSoleBlocker": false,
+        "exactPremiseDischarged": false,
+        "sourceManifestSha256": "0be321e7bb3c423d953b603eb3c91ecb67786c589548cbead2032c555bb308d1",
+        "sourceFileCount": 304,
+        "workspaceContextStats": {
+          "files": 304,
+          "macros": 2173,
+          "declarations": 2977,
+          "types": 261,
+          "buildMs": 819,
+          "truncated": false
+        }
+      },
+      {
+        "index": 2,
+        "siteId": "SITE_02_TOYBOX_MODPROBE",
+        "repository": "toybox",
+        "sourceFile": "toys/pending/modprobe.c",
+        "line": 79,
+        "cwe": "CWE-119",
+        "ruleId": "rules.cwe-119-sprintf-bounds",
+        "sourceAvailable": true,
+        "status": "evaluated",
+        "exactPremise": "'optlen' plus the bytes it writes stays within the extent of 'opts'",
+        "candidateSourceFact": null,
+        "resolverOutput": "WorkspaceContext found no independently injectable destination capacity",
+        "contractTransition": "none (outcome remains unresolved)",
+        "remainingBlockers": [
+          "'opts' is a pointer, so it has no intrinsic capacity",
+          "structured control-flow coverage up to the sink (unbalanced conditional/preprocessor structure)"
+        ],
+        "isEligibleSoleBlocker": false,
+        "exactPremiseDischarged": false,
+        "sourceManifestSha256": "0be321e7bb3c423d953b603eb3c91ecb67786c589548cbead2032c555bb308d1",
+        "sourceFileCount": 304,
+        "workspaceContextStats": {
+          "files": 304,
+          "macros": 2173,
+          "declarations": 2977,
+          "types": 261,
+          "buildMs": 819,
+          "truncated": false
+        }
+      },
+      {
+        "index": 3,
+        "siteId": "SITE_03_TOYBOX_SH",
+        "repository": "toybox",
+        "sourceFile": "toys/pending/sh.c",
+        "line": 4001,
+        "cwe": "CWE-416",
+        "ruleId": "rules.cwe-416-use-after-free-call-arg",
+        "sourceAvailable": true,
+        "status": "evaluated",
+        "exactPremise": "decisive pointer-lifetime facts for the reported sink",
+        "candidateSourceFact": null,
+        "resolverOutput": "WorkspaceContext found no independently injectable destination capacity",
+        "contractTransition": "none (outcome remains unresolved)",
+        "remainingBlockers": [
+          "decisive pointer-lifetime facts for the reported sink",
+          "structured control-flow coverage up to the sink (unbalanced conditional/preprocessor structure)"
+        ],
+        "isEligibleSoleBlocker": false,
+        "exactPremiseDischarged": false,
+        "sourceManifestSha256": "0be321e7bb3c423d953b603eb3c91ecb67786c589548cbead2032c555bb308d1",
+        "sourceFileCount": 304,
+        "workspaceContextStats": {
+          "files": 304,
+          "macros": 2173,
+          "declarations": 2977,
+          "types": 261,
+          "buildMs": 819,
+          "truncated": false
+        }
+      },
+      {
+        "index": 4,
+        "siteId": "SITE_04_TOYBOX_PMAP",
+        "repository": "toybox",
+        "sourceFile": "toys/other/pmap.c",
+        "line": 46,
+        "cwe": "CWE-416",
+        "ruleId": "rules.cwe-416-use-after-free-call-arg",
+        "sourceAvailable": true,
+        "status": "evaluated",
+        "exactPremise": "decisive pointer-lifetime facts for the reported sink",
+        "candidateSourceFact": null,
+        "resolverOutput": "WorkspaceContext found no independently injectable destination capacity",
+        "contractTransition": "none (outcome remains unresolved)",
+        "remainingBlockers": [
+          "decisive pointer-lifetime facts for the reported sink"
+        ],
+        "isEligibleSoleBlocker": false,
+        "exactPremiseDischarged": false,
+        "sourceManifestSha256": "0be321e7bb3c423d953b603eb3c91ecb67786c589548cbead2032c555bb308d1",
+        "sourceFileCount": 304,
+        "workspaceContextStats": {
+          "files": 304,
+          "macros": 2173,
+          "declarations": 2977,
+          "types": 261,
+          "buildMs": 819,
+          "truncated": false
+        }
+      },
+      {
+        "index": 5,
+        "siteId": "SITE_05_TOYBOX_NETCAT",
+        "repository": "toybox",
+        "sourceFile": "toys/net/netcat.c",
+        "line": 72,
+        "cwe": "CWE-787",
+        "ruleId": "rules.cwe-787-out-of-bounds-write",
+        "sourceAvailable": true,
+        "status": "evaluated",
+        "exactPremise": "no array extent on the declaration of 'sockaddr'",
+        "candidateSourceFact": null,
+        "resolverOutput": "WorkspaceContext found no independently injectable destination capacity",
+        "contractTransition": "none (outcome remains unresolved)",
+        "remainingBlockers": [
+          "no array extent on the declaration of 'sockaddr'",
+          "structured control-flow coverage up to the sink (unbalanced conditional/preprocessor structure)"
+        ],
+        "isEligibleSoleBlocker": false,
+        "exactPremiseDischarged": false,
+        "sourceManifestSha256": "0be321e7bb3c423d953b603eb3c91ecb67786c589548cbead2032c555bb308d1",
+        "sourceFileCount": 304,
+        "workspaceContextStats": {
+          "files": 304,
+          "macros": 2173,
+          "declarations": 2977,
+          "types": 261,
+          "buildMs": 819,
+          "truncated": false
+        }
+      },
+      {
+        "index": 6,
+        "siteId": "SITE_06_TOYBOX_I2CTOOLS",
+        "repository": "toybox",
+        "sourceFile": "toys/other/i2ctools.c",
+        "line": 167,
+        "cwe": "CWE-120",
+        "ruleId": "rules.cwe-120-strcat-buffer-overflow",
+        "sourceAvailable": true,
+        "status": "evaluated",
+        "exactPremise": "'fname' is a pointer, so it has no intrinsic capacity",
+        "candidateSourceFact": null,
+        "resolverOutput": "WorkspaceContext found no independently injectable destination capacity",
+        "contractTransition": "none (outcome remains unresolved)",
+        "remainingBlockers": [
+          "'fname' is a pointer, so it has no intrinsic capacity",
+          "a concrete counterexample or proven capacity/extent contradiction",
+          "structured control-flow coverage up to the sink (unbalanced conditional/preprocessor structure)"
+        ],
+        "isEligibleSoleBlocker": false,
+        "exactPremiseDischarged": false,
+        "sourceManifestSha256": "0be321e7bb3c423d953b603eb3c91ecb67786c589548cbead2032c555bb308d1",
+        "sourceFileCount": 304,
+        "workspaceContextStats": {
+          "files": 304,
+          "macros": 2173,
+          "declarations": 2977,
+          "types": 261,
+          "buildMs": 819,
+          "truncated": false
+        }
+      },
+      {
+        "index": 7,
+        "siteId": "SITE_07_LIBPNG_PNGRUTIL",
+        "repository": "libpng",
+        "sourceFile": "pngrutil.c",
+        "line": 397,
+        "cwe": "CWE-787",
+        "ruleId": "rules.cwe-787-out-of-bounds-write",
+        "sourceAvailable": true,
+        "status": "evaluated",
+        "exactPremise": "'buffer' is a pointer, so it has no intrinsic capacity",
+        "candidateSourceFact": null,
+        "resolverOutput": "WorkspaceContext found no independently injectable destination capacity",
+        "contractTransition": "none (outcome remains unresolved)",
+        "remainingBlockers": [
+          "'buffer' has 7 declarations in the indexed workspace that disagree about extent or pointer depth",
+          "structured control-flow coverage up to the sink (unbalanced conditional/preprocessor structure)"
+        ],
+        "isEligibleSoleBlocker": false,
+        "exactPremiseDischarged": false,
+        "sourceManifestSha256": "159807e05667c87bd050571e1afff3bac557d57e42f2c7128f70820dccfbcdfa",
+        "sourceFileCount": 102,
+        "workspaceContextStats": {
+          "files": 102,
+          "macros": 1321,
+          "declarations": 2151,
+          "types": 90,
+          "buildMs": 997,
+          "truncated": false
+        }
+      },
+      {
+        "index": 8,
+        "siteId": "SITE_08_LIBPNG_PNGWUTIL",
+        "repository": "libpng",
+        "sourceFile": "pngwutil.c",
+        "line": 1309,
+        "cwe": "CWE-787",
+        "ruleId": "rules.cwe-787-out-of-bounds-write",
+        "sourceAvailable": true,
+        "status": "evaluated",
+        "exactPremise": "a concrete counterexample or proven capacity/extent contradiction",
+        "candidateSourceFact": null,
+        "resolverOutput": "WorkspaceContext found no independently injectable destination capacity",
+        "contractTransition": "none (outcome remains unresolved)",
+        "remainingBlockers": [
+          "a concrete counterexample or proven capacity/extent contradiction",
+          "structured control-flow coverage up to the sink (unbalanced conditional/preprocessor structure)"
+        ],
+        "isEligibleSoleBlocker": false,
+        "exactPremiseDischarged": false,
+        "sourceManifestSha256": "159807e05667c87bd050571e1afff3bac557d57e42f2c7128f70820dccfbcdfa",
+        "sourceFileCount": 102,
+        "workspaceContextStats": {
+          "files": 102,
+          "macros": 1321,
+          "declarations": 2151,
+          "types": 90,
+          "buildMs": 997,
+          "truncated": false
+        }
+      },
+      {
+        "index": 9,
+        "siteId": "SITE_09_JANSSON_LOAD",
+        "repository": "jansson",
+        "sourceFile": "src/load.c",
+        "line": 448,
+        "cwe": "CWE-787",
+        "ruleId": "rules.cwe-787-out-of-bounds-write",
+        "sourceAvailable": true,
+        "status": "evaluated",
+        "exactPremise": "decisive extent-range facts for the reported sink",
+        "candidateSourceFact": null,
+        "resolverOutput": "WorkspaceContext found no independently injectable destination capacity",
+        "contractTransition": "none (outcome remains unresolved)",
+        "remainingBlockers": [
+          "decisive extent-range facts for the reported sink",
+          "structured control-flow coverage up to the sink (unbalanced conditional/preprocessor structure)"
+        ],
+        "isEligibleSoleBlocker": false,
+        "exactPremiseDischarged": false,
+        "sourceManifestSha256": "3c1b6e143cc0f32093d17a9453a5a16ece90b2430bf9773a1235675b8435e083",
+        "sourceFileCount": 50,
+        "workspaceContextStats": {
+          "files": 50,
+          "macros": 220,
+          "declarations": 493,
+          "types": 34,
+          "buildMs": 155,
+          "truncated": false
+        }
+      },
+      {
+        "index": 10,
+        "siteId": "SITE_10_JANSSON_DUMP",
+        "repository": "jansson",
+        "sourceFile": "src/dump.c",
+        "line": 46,
+        "cwe": "CWE-119",
+        "ruleId": "rules.cwe-119-memcpy-no-bounds",
+        "sourceAvailable": true,
+        "status": "evaluated",
+        "exactPremise": "'buf->used' plus the bytes it writes stays within the extent of 'buf->data'",
+        "candidateSourceFact": null,
+        "resolverOutput": "WorkspaceContext found no independently injectable destination capacity",
+        "contractTransition": "none (outcome remains unresolved)",
+        "remainingBlockers": [
+          "type 'char' is not defined in the indexed workspace"
+        ],
+        "isEligibleSoleBlocker": false,
+        "exactPremiseDischarged": false,
+        "sourceManifestSha256": "3c1b6e143cc0f32093d17a9453a5a16ece90b2430bf9773a1235675b8435e083",
+        "sourceFileCount": 50,
+        "workspaceContextStats": {
+          "files": 50,
+          "macros": 220,
+          "declarations": 493,
+          "types": 34,
+          "buildMs": 155,
+          "truncated": false
+        }
+      }
+    ]
+  },
+  "phase2_decision": {
+    "status": "COMPLETED",
+    "decision": "REPRESENTATIVE_SAMPLE_NO_ELIGIBLE_RESOLVER",
+    "rationale": "Execution of the paired production assessment pipeline against this representative sample found no alert whose exact pending premise was solely discharged by one independently recovered capacity fact. This is not a population-wide claim.",
+    "inspectedSites": 10,
+    "eligibleSoleBlockers": 0
+  },
+  "lastUpdated": "2026-09-08T14:00:42.691Z"
+}

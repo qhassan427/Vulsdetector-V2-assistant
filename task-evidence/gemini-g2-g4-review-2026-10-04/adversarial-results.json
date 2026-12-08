@@ -1,0 +1,110 @@
+[
+  {
+    "test": "unknown-code:future-unknown-code",
+    "pass": true,
+    "actual": {
+      "code": "future-unknown-code",
+      "severity": "warning",
+      "message": "An unrecognized analysis issue was reported. Basic scanning remains available, but compiler-assisted analysis may be limited. (Future diagnostic)",
+      "nextAction": "Review extension diagnostic logs and project build configuration for details regarding this issue.",
+      "documentationLink": "docs/BUILD_AWARE_ANALYSIS.md"
+    }
+  },
+  {
+    "test": "unknown-code:constructor",
+    "pass": false,
+    "actual": {
+      "code": "constructor",
+      "message": "undefined (Future diagnostic)",
+      "documentationLink": "docs/BUILD_AWARE_ANALYSIS.mdundefined"
+    }
+  },
+  {
+    "test": "unknown-code:toString",
+    "pass": false,
+    "actual": {
+      "code": "toString",
+      "message": "undefined (Future diagnostic)",
+      "documentationLink": "docs/BUILD_AWARE_ANALYSIS.mdundefined"
+    }
+  },
+  {
+    "test": "unknown-code:__proto__",
+    "pass": false,
+    "actual": {
+      "code": "__proto__",
+      "message": "undefined (Future diagnostic)",
+      "documentationLink": "docs/BUILD_AWARE_ANALYSIS.mdundefined"
+    }
+  },
+  {
+    "test": "unknown-code:hasOwnProperty",
+    "pass": false,
+    "actual": {
+      "code": "hasOwnProperty",
+      "message": "undefined (Future diagnostic)",
+      "documentationLink": "docs/BUILD_AWARE_ANALYSIS.mdundefined"
+    }
+  },
+  {
+    "test": "distinct-issues-containing-delimiters",
+    "pass": false,
+    "actual": [
+      {
+        "code": "source-unavailable",
+        "severity": "error",
+        "message": "[/workspace/a|b] The source file cannot be read from disk for compiler preprocessing or AST extraction. Basic scanning of available files continues. (c)",
+        "nextAction": "Verify that the source file exists on disk and has appropriate read permissions.",
+        "documentationLink": "docs/BUILD_AWARE_ANALYSIS.md#file-access"
+      }
+    ]
+  },
+  {
+    "test": "explicit-selection-does-not-claim-default",
+    "pass": false,
+    "actual": {
+      "code": "multiple-build-profiles",
+      "severity": "info",
+      "message": "Multiple build profiles matched this file. One stable default profile was selected for analysis. (Available configurations: debug, release. Selected: release. Other configurations are not automatically analyzed.)",
+      "nextAction": "Set 'vulsdetector.analysis.configurationIds' in settings if you wish to analyze a specific build configuration.",
+      "documentationLink": "docs/BUILD_AWARE_ANALYSIS.md#configuration-selection"
+    }
+  },
+  {
+    "test": "no-nonexistent-language-setting",
+    "pass": false,
+    "actual": {
+      "code": "header-language-unknown",
+      "severity": "error",
+      "message": "The language of this header file (.h) cannot be determined without an owning translation unit. (No unambiguous language context. Explicit owning TU required.)",
+      "nextAction": "Associate the header with a source file (.c or .cpp) or configure fallback language in settings.",
+      "documentationLink": "docs/BUILD_AWARE_ANALYSIS.md#header-analysis"
+    }
+  },
+  {
+    "test": "no-nonexistent-tool-allowlist-setting",
+    "pass": false,
+    "actual": {
+      "code": "compiler-not-allowed",
+      "severity": "error",
+      "message": "The compiler executable path is not permitted by workspace security policy. Basic scanning remains available. (Tool path denied.)",
+      "nextAction": "Add the compiler path to allowed compilers in settings or use standard system compiler installations.",
+      "documentationLink": "docs/BUILD_AWARE_ANALYSIS.md#compiler-security"
+    }
+  },
+  {
+    "test": "claimed-tool-and-language-settings-actually-exist",
+    "pass": false,
+    "actual": []
+  },
+  {
+    "test": "frozen-source-hashes",
+    "pass": true,
+    "actual": []
+  },
+  {
+    "test": "settings-numeric-boundaries-64-cases",
+    "pass": true,
+    "actual": []
+  }
+]

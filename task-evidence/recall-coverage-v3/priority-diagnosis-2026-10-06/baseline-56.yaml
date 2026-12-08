@@ -1,0 +1,1434 @@
+rules:
+
+  # ============================================================
+  # CWE-120 / CWE-119: Buffer Copy / Buffer Overflow (Generic)
+  # ============================================================
+
+  - id: cwe-120-strcpy-unsafe
+    languages: [c, cpp]
+    message: |
+      CWE-120: Unsafe use of strcpy() --- no bounds checking. Use strncpy(), strlcpy(), or std::string instead.
+    severity: ERROR
+    patterns:
+      - pattern: strcpy($DST, $SRC)
+    metadata:
+      cwe: CWE-120
+      confidence: HIGH
+      category: buffer-overflow
+
+  - id: cwe-120-strcat-unsafe
+    languages: [c, cpp]
+    message: |
+      CWE-120: Unsafe use of strcat() --- no bounds checking. Use strncat() or std::string append.
+    severity: ERROR
+    patterns:
+      - pattern: strcat($DST, $SRC)
+    metadata:
+      cwe: CWE-120
+      confidence: HIGH
+      category: buffer-overflow
+
+  - id: cwe-120-gets-unsafe
+    languages: [c, cpp]
+    message: |
+      CWE-120: gets() is unconditionally unsafe --- no length limit. Use fgets() instead.
+    severity: ERROR
+    patterns:
+      - pattern: gets($BUF)
+    metadata:
+      cwe: CWE-120
+      confidence: HIGH
+      category: buffer-overflow
+
+  - id: cwe-120-scanf-unbounded-string
+    languages: [c, cpp]
+    message: |
+      CWE-120: scanf() with unbounded %s reads arbitrary length into fixed buffer. Use width specifier (e.g. %255s).
+    severity: ERROR
+    pattern-either:
+      - pattern: scanf("%s", ...)
+      - pattern: fscanf($FD, "%s", ...)
+      - pattern: sscanf($SRC, "%s", ...)
+    metadata:
+      cwe: CWE-120
+      confidence: HIGH
+      category: buffer-overflow
+
+  - id: cwe-119-memcpy-no-bounds
+    languages: [c, cpp]
+    message: |
+      CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.
+    severity: WARNING
+    patterns:
+      - pattern-either:
+          - pattern: memcpy($DST, $SRC, $SIZE)
+          - pattern: ::memcpy($DST, $SRC, $SIZE)
+      - pattern-not: memcpy($DST, $SRC, sizeof($DST))
+      - pattern-not: memcpy($DST, $SRC, sizeof($DST) - 1)
+      - pattern-not: memcpy($DST, $SRC, sizeof($DST) - $X)
+      - pattern-not: memcpy($DST, $SRC, $N * sizeof(...))
+    metadata:
+      cwe: CWE-119
+      confidence: MEDIUM
+      category: buffer-overflow
+
+  - id: cwe-119-sprintf-unsafe
+    languages: [c, cpp]
+    message: |
+      CWE-119: sprintf() writes without bounds. Use snprintf() with explicit size limit.
+    severity: ERROR
+    patterns:
+      - pattern: sprintf($BUF, ...)
+    metadata:
+      cwe: CWE-119
+      confidence: HIGH
+      category: buffer-overflow
+
+  - id: cwe-119-vsprintf-unsafe
+    languages: [c, cpp]
+    message: |
+      CWE-119: vsprintf() writes without bounds. Use vsnprintf() instead.
+    severity: ERROR
+    patterns:
+      - pattern: vsprintf($BUF, $FMT, $ARGS)
+    metadata:
+      cwe: CWE-119
+      confidence: HIGH
+      category: buffer-overflow
+
+  # ============================================================
+  # CWE-121: Stack-Based Buffer Overflow
+  # ============================================================
+
+  - id: cwe-121-alloca-unbounded
+    languages: [c, cpp]
+    message: |
+      CWE-121: alloca() allocates on the stack with no bounds --- stack overflow risk with user-controlled size.
+    severity: ERROR
+    patterns:
+      - pattern: alloca($SIZE)
+    metadata:
+      cwe: CWE-121
+      confidence: MEDIUM
+      category: stack-buffer-overflow
+
+  - id: cwe-121-variable-length-stack-array
+    languages: [c, cpp]
+    message: |
+      CWE-121: Stack array uses a non-constant size expression. Validate the size or use bounded heap allocation.
+    severity: WARNING
+    patterns:
+      - pattern: int $ARR[$SIZE];
+      - pattern-inside: |
+          int $SIZE = $INIT;
+          ...
+    metadata:
+      cwe: CWE-121
+      confidence: MEDIUM
+      category: stack-buffer-overflow
+
+  # ============================================================
+  # Allocation failure checks
+  # ============================================================
+
+  - id: cwe-122-malloc-no-check
+    languages: [c, cpp]
+    message: |
+      CWE-476: malloc() return value not checked for NULL before dereference --- potential NULL pointer dereference on allocation failure.
+    severity: WARNING
+    patterns:
+      - pattern: |
+          $PTR = malloc($SIZE);
+          ...
+          *$PTR = ...;
+      - pattern-not: |
+          $PTR = malloc($SIZE);
+          ...
+          if ($PTR == NULL) { ... }
+          ...
+          *$PTR = ...;
+      - pattern-not: |
+          $PTR = malloc($SIZE);
+          ...
+          if (!$PTR) { ... }
+          ...
+          *$PTR = ...;
+    metadata:
+      cwe: CWE-476
+      confidence: MEDIUM
+      category: null-dereference
+
+  - id: cwe-122-realloc-overwrite
+    languages: [c, cpp]
+    message: |
+      CWE-122: realloc() result assigned to same pointer --- original pointer lost on failure (memory leak + potential overflow). Use a temporary.
+    severity: ERROR
+    patterns:
+      - pattern: $PTR = realloc($PTR, $SIZE)
+    metadata:
+      cwe: CWE-122
+      confidence: HIGH
+      category: heap-buffer-overflow
+
+  # ============================================================
+  # CWE-125: Out-of-Bounds Read
+  # ============================================================
+
+  # NOTE: The generic "$ARR[$IDX] without bounds check" rule from v1 was removed.
+  # It generated false positives on essentially every array access. The
+  # Classifier handles bounds-check inference far better than pattern matching.
+
+  - id: cwe-125-nul-pointer-lookahead
+    languages: [c, cpp]
+    message: |
+      CWE-125: Reading pointer[1] after checking only *pointer can read past the terminating NUL byte.
+    severity: WARNING
+    patterns:
+      - pattern-either:
+          - pattern-inside: |
+              if ($CHAR == *$PTR) {
+                ...
+              }
+          - pattern-inside: |
+              if (*$PTR == $CHAR) {
+                ...
+              }
+      - pattern: $PTR[1]
+    metadata:
+      cwe: CWE-125
+      confidence: MEDIUM
+      category: out-of-bounds-read
+
+  - id: cwe-125-nonconverging-countdown
+    languages: [c, cpp]
+    message: |
+      CWE-125: Countdown loop uses inequality as its stop condition; decrementing can move away from termination.
+    severity: WARNING
+    pattern: |
+      for (; $LEFT != $RIGHT; --$RIGHT) {
+        ...
+      }
+    metadata:
+      cwe: CWE-125
+      confidence: MEDIUM
+      category: out-of-bounds-read
+
+  - id: cwe-125-memcpy-src-unbounded
+    languages: [c, cpp]
+    message: |
+      CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.
+    severity: WARNING
+    patterns:
+      - pattern-either:
+          - pattern: memcpy($DST, $SRC, $LEN)
+          - pattern: ::memcpy($DST, $SRC, $LEN)
+      - pattern-not: memcpy($DST, $SRC, sizeof($SRC))
+      - pattern-not: memcpy($DST, $SRC, sizeof($DST))
+      - pattern-not: memcpy($DST, $SRC, $N * sizeof(...))
+    metadata:
+      cwe: CWE-125
+      confidence: MEDIUM
+      category: oob-read
+
+  - id: cwe-125-memmove-unbounded
+    languages: [c, cpp]
+    message: |
+      CWE-125 / CWE-787: memmove() length not bounded by buffer size --- potential OOB read or write.
+    severity: WARNING
+    patterns:
+      - pattern: memmove($DST, $SRC, $LEN)
+      - pattern-not: memmove($DST, $SRC, sizeof($DST))
+      - pattern-not: memmove($DST, $SRC, sizeof($SRC))
+    metadata:
+      cwe: CWE-125
+      confidence: MEDIUM
+      category: oob-read
+
+  # ============================================================
+  # CWE-787: Out-of-Bounds Write
+  # ============================================================
+
+  - id: cwe-787-memset-overflow
+    languages: [c, cpp]
+    message: |
+      CWE-787: memset() count is not bounded by sizeof(destination) --- out-of-bounds write.
+    severity: ERROR
+    patterns:
+      - pattern: memset($BUF, $VAL, $SIZE)
+      - pattern-not: memset($BUF, $VAL, sizeof($BUF))
+      - pattern-not: memset($BUF, $VAL, sizeof(*$BUF))
+      - pattern-not: memset($BUF, $VAL, $N * sizeof(...))
+      - pattern-not-inside: |
+          $BUF = malloc($SIZE);
+          ...
+          memset($BUF, $VAL, $SIZE);
+      - pattern-not-inside: |
+          $BUF = ($T)malloc($SIZE);
+          ...
+          memset($BUF, $VAL, $SIZE);
+      - pattern-not-inside: |
+          $BUF = calloc($N, $SIZE);
+          ...
+          memset($BUF, $VAL, $N * $SIZE);
+      - pattern-not-inside: |
+          $BUF = ($T)calloc($N, $SIZE);
+          ...
+          memset($BUF, $VAL, $N * $SIZE);
+    metadata:
+      cwe: CWE-787
+      confidence: MEDIUM
+      category: oob-write
+
+  - id: cwe-170-strncpy-no-null-term
+    languages: [c, cpp]
+    message: |
+      CWE-170: strncpy() with a sizeof-based limit may not null-terminate when the source fills the limit. Reserve a byte for '\0' or terminate the destination explicitly.
+    severity: WARNING
+    patterns:
+      - pattern: strncpy($DST, $SRC, $LIMIT)
+      - metavariable-regex:
+          metavariable: $LIMIT
+          regex: ^sizeof\s*\(
+    metadata:
+      cwe: CWE-170
+      confidence: MEDIUM
+      category: improper-null-termination
+
+  - id: cwe-787-unbounded-indexed-write-increment
+    languages: [c, cpp]
+    message: |
+      CWE-787: Indexed write increments the index without an obvious destination bounds check.
+    severity: WARNING
+    patterns:
+      - pattern: $BUF[$IDX++] = $VALUE;
+      - pattern-not-inside: |
+          if ($IDX < $LIMIT) {
+            ...
+            $BUF[$IDX++] = $VALUE;
+            ...
+          }
+      - pattern-not-inside: |
+          if ($IDX < sizeof($BUF)) {
+            ...
+            $BUF[$IDX++] = $VALUE;
+            ...
+          }
+    metadata:
+      cwe: CWE-787
+      confidence: MEDIUM
+      category: oob-write
+
+  - id: cwe-787-stale-bounds-indexed-write
+    languages: [c, cpp]
+    message: |
+      CWE-787: The index is reassigned after its bounds check and then used for an indexed write.
+    severity: ERROR
+    patterns:
+      - pattern-inside: |
+          if ($IDX < $LIMIT) {
+            ...
+            $IDX = ...;
+            ...
+            $BUF[$IDX++] = $VALUE;
+            ...
+          }
+      - pattern: $BUF[$IDX++] = $VALUE;
+    metadata:
+      cwe: CWE-787
+      confidence: HIGH
+      category: oob-write
+
+  - id: cwe-787-direct-indexed-write
+    languages: [c, cpp]
+    message: |
+      CWE-787: Direct array indexing with an unconstrained variable index. Verify destination buffer bounds.
+    severity: WARNING
+    patterns:
+      - pattern-either:
+          - pattern-inside: |
+              $TYPE $BUF[$LEN] = ...;
+              ...
+          - pattern-inside: |
+              $TYPE $BUF[$LEN];
+              ...
+      - pattern: $BUF[$IDX] = $VALUE;
+      - metavariable-regex:
+          metavariable: $IDX
+          regex: ^[A-Za-z_]\w*$
+      - pattern-not-inside: |
+          $TYPE $IDX = $LIT;
+          ...
+          $BUF[$IDX] = $VALUE;
+    metadata:
+      cwe: CWE-787
+      confidence: MEDIUM
+      category: oob-write
+
+  - id: cwe-787-pointer-increment-write
+    languages: [c, cpp]
+    message: |
+      CWE-787: Pointer-increment write can run past the destination buffer if the destination limit is not enforced.
+    severity: WARNING
+    patterns:
+      - pattern: "*$DST++ = $VALUE;"
+      - pattern-not-inside: |
+          if ($DST < $END) {
+            ...
+            *$DST++ = $VALUE;
+            ...
+          }
+    metadata:
+      cwe: CWE-787
+      confidence: MEDIUM
+      category: oob-write
+
+  # ============================================================
+  # CWE-416: Use After Free
+  # ============================================================
+
+  - id: cwe-416-use-after-free-deref
+    languages: [c, cpp]
+    message: |
+      CWE-416: Pointer dereferenced after free() --- use-after-free.
+    severity: ERROR
+    patterns:
+      - pattern-either:
+          - pattern: |
+              free($PTR);
+              ...
+              $X = *$PTR;
+          - pattern: |
+              free($PTR);
+              ...
+              *$PTR = $X;
+          - pattern: |
+              free($PTR);
+              ...
+              *$PTR;
+      - pattern-not: |
+          free($PTR);
+          ...
+          $PTR = ...;
+          ...
+          $X = *$PTR;
+      - pattern-not: |
+          free($PTR);
+          ...
+          $PTR = ...;
+          ...
+          *$PTR = $X;
+      - pattern-not: |
+          free($PTR);
+          ...
+          $PTR = ...;
+          ...
+          *$PTR;
+    metadata:
+      cwe: CWE-416
+      confidence: HIGH
+      category: use-after-free
+
+  - id: cwe-416-use-after-free-member
+    languages: [c, cpp]
+    message: |
+      CWE-416: Member access on pointer after free() --- use-after-free.
+    severity: ERROR
+    patterns:
+      - pattern-either:
+          - pattern: |
+              free($PTR);
+              ...
+              $X = $PTR->$FIELD;
+          - pattern: |
+              free($PTR);
+              ...
+              $PTR->$FIELD = $X;
+          - pattern: |
+              free($PTR);
+              ...
+              $PTR->$FIELD;
+    metadata:
+      cwe: CWE-416
+      confidence: HIGH
+      category: use-after-free
+
+  - id: cwe-416-use-after-delete
+    languages: [c, cpp]
+    message: |
+      CWE-416: Pointer dereferenced after delete --- use-after-free.
+    severity: ERROR
+    patterns:
+      - pattern-either:
+          - pattern: |
+              delete $PTR;
+              ...
+              $X = *$PTR;
+          - pattern: |
+              delete $PTR;
+              ...
+              *$PTR = $X;
+          - pattern: |
+              delete $PTR;
+              ...
+              $PTR->$FIELD;
+    metadata:
+      cwe: CWE-416
+      confidence: HIGH
+      category: use-after-free
+
+  - id: cwe-416-use-after-free-call
+    languages: [c, cpp]
+    message: |
+      CWE-416: Pointer passed to function after free() --- possible use-after-free.
+    severity: WARNING
+    patterns:
+      - pattern: |
+          free($PTR);
+          ...
+          $FUNC($PTR);
+      - pattern-not: |
+          free($PTR);
+          ...
+          free($PTR);
+    metadata:
+      cwe: CWE-416
+      confidence: MEDIUM
+      category: use-after-free
+
+  - id: cwe-416-use-after-free-call-arg
+    languages: [c, cpp]
+    message: |
+      CWE-416: Freed pointer passed as a function argument - possible use-after-free.
+    severity: WARNING
+    patterns:
+      - pattern: |
+          free($PTR);
+          ...
+          $FUNC(..., $PTR, ...);
+      - pattern-not: |
+          free($PTR);
+          ...
+          free($PTR);
+    metadata:
+      cwe: CWE-416
+      confidence: MEDIUM
+      category: use-after-free
+
+  - id: cwe-416-use-after-release-helper-member
+    languages: [c, cpp]
+    message: |
+      CWE-416: Pointer passed to a release/free helper and then dereferenced through a member access.
+    severity: WARNING
+    patterns:
+      - pattern: |
+          $FREE($PTR);
+          ...
+          $FUNC(..., $PTR->$FIELD, ...);
+      - metavariable-regex:
+          metavariable: $FREE
+          regex: (?i).*(free|release|destroy|delete|cleanup).*
+    metadata:
+      cwe: CWE-416
+      confidence: MEDIUM
+      category: use-after-free
+
+  # ============================================================
+  # CWE-415: Double Free
+  # ============================================================
+
+  - id: cwe-415-double-free
+    languages: [c, cpp]
+    message: |
+      CWE-415: Pointer freed twice without being set to NULL or reassigned in between --- double free.
+    severity: ERROR
+    patterns:
+      - pattern: |
+          free($PTR);
+          ...
+          free($PTR);
+      - pattern-not: |
+          free($PTR);
+          $PTR = NULL;
+          ...
+          free($PTR);
+      - pattern-not: |
+          free($PTR);
+          ...
+          $PTR = ...;
+          ...
+          free($PTR);
+    metadata:
+      cwe: CWE-415
+      confidence: HIGH
+      category: double-free
+
+  - id: cwe-415-double-delete
+    languages: [c, cpp]
+    message: |
+      CWE-415: Object deleted twice --- set pointer to nullptr after first delete.
+    severity: ERROR
+    patterns:
+      - pattern: |
+          delete $PTR;
+          ...
+          delete $PTR;
+      - pattern-not: |
+          delete $PTR;
+          $PTR = nullptr;
+          ...
+          delete $PTR;
+      - pattern-not: |
+          delete $PTR;
+          ...
+          $PTR = ...;
+          ...
+          delete $PTR;
+    metadata:
+      cwe: CWE-415
+      confidence: HIGH
+      category: double-free
+
+  - id: cwe-415-double-cleanup-same-object
+    languages: [c, cpp]
+    message: |
+      CWE-415: Same cleanup/release helper is called twice on the same object without clearing ownership.
+    severity: ERROR
+    patterns:
+      - pattern: |
+          $CLEANUP($PTR, $ARG, ...);
+          ...
+          $CLEANUP($PTR, $ARG, ...);
+      - pattern-not: |
+          $CLEANUP(&$PTR, $ARG, ...);
+          ...
+          $CLEANUP(&$PTR, $ARG, ...);
+      - metavariable-regex:
+          metavariable: $CLEANUP
+          regex: (?i).*(cleanup|free|release|destroy|delete).*
+    metadata:
+      cwe: CWE-415
+      confidence: HIGH
+      category: double-free
+
+  # ============================================================
+  # CWE-476: NULL Pointer Dereference
+  # ============================================================
+
+  - id: cwe-476-malloc-reassigned-untrusted
+    languages: [c, cpp]
+    message: |
+      CWE-476: Pointer reassigned to potential null source inside an allocation guard before dereference without re-checking for null.
+    severity: ERROR
+    patterns:
+      - pattern-either:
+          - pattern: |
+              if ($PTR) {
+                  ...
+                  $PTR = $FUNC(...);
+                  ...
+                  *$PTR = $VAL;
+              }
+          - pattern: |
+              if ($PTR != NULL) {
+                  ...
+                  $PTR = $FUNC(...);
+                  ...
+                  *$PTR = $VAL;
+              }
+          - pattern: |
+              if ($PTR != nullptr) {
+                  ...
+                  $PTR = $FUNC(...);
+                  ...
+                  *$PTR = $VAL;
+              }
+      - pattern-not: |
+          if ($PTR) {
+              ...
+              $PTR = & $VAR;
+              ...
+          }
+      - pattern-not: |
+          if ($PTR) {
+              ...
+              $PTR = $FUNC(...);
+              ...
+              if ($PTR) {
+                  ...
+              }
+          }
+    metadata:
+      cwe: CWE-476
+      confidence: HIGH
+      category: null-dereference
+
+
+  - id: cwe-476-malloc-deref-star
+    languages: [c, cpp]
+    message: |
+      CWE-476: malloc() result dereferenced via * without NULL check.
+    severity: ERROR
+    patterns:
+      - pattern-either:
+          - pattern: |
+              $PTR = malloc($SIZE);
+              ...
+              *$PTR = $X;
+          - pattern: |
+              $PTR = ($T)malloc($SIZE);
+              ...
+              *$PTR = $X;
+          - pattern: |
+              $PTR = static_cast<$T*>(malloc($SIZE));
+              ...
+              *$PTR = $X;
+      - pattern-not: |
+          $PTR = malloc(...);
+          ...
+          if (!$PTR) { ... }
+      - pattern-not: |
+          $PTR = malloc(...);
+          ...
+          if ($PTR == NULL) { ... }
+      - pattern-not: |
+          $PTR = ($T)malloc(...);
+          ...
+          if (!$PTR) { ... }
+      - pattern-not: |
+          $PTR = ($T)malloc(...);
+          ...
+          $PTR = ...;
+          ...
+          if (!$PTR) return ...;
+      - pattern-not: |
+          $PTR = ...;
+          ...
+          if (!$PTR) { ... }
+      - pattern-not: |
+          $PTR = ...;
+          ...
+          if ($PTR == NULL) { ... }
+      - pattern-not: |
+          $PTR = ...;
+          ...
+          if ($PTR != NULL) { ... }
+      - pattern-not: |
+          $PTR = ...;
+          ...
+          if ($PTR != nullptr) { ... }
+      - pattern-not: |
+          $PTR = ...;
+          ...
+          if ($PTR) { ... }
+      - pattern-not: |
+          $PTR = ...;
+          ...
+          if (!$PTR) return ...;
+    metadata:
+      cwe: CWE-476
+      confidence: HIGH
+      category: null-deref
+
+  - id: cwe-415-double-free-alias
+    languages: [c, cpp]
+    message: |
+      CWE-415: Pointer alias freed twice --- $ALIAS is assigned from $PTR and both are freed without intervening reassignment.
+    severity: ERROR
+    patterns:
+      - pattern-either:
+          - pattern: |
+              $ALIAS = $PTR;
+              ...
+              free($PTR);
+              ...
+              free($ALIAS);
+          - pattern: |
+              $ALIAS = $PTR;
+              ...
+              free($ALIAS);
+              ...
+              free($PTR);
+      - pattern-not: |
+          $ALIAS = $PTR;
+          ...
+          free($PTR);
+          ...
+          $ALIAS = ...;
+          ...
+          free($ALIAS);
+      - pattern-not: |
+          $ALIAS = $PTR;
+          ...
+          free($ALIAS);
+          ...
+          $PTR = ...;
+          ...
+          free($PTR);
+    metadata:
+      cwe: CWE-415
+      confidence: HIGH
+  - id: cwe-476-malloc-deref-index
+    languages: [c, cpp]
+    message: |
+      CWE-476: malloc() result dereferenced via array index [] without NULL check.
+    severity: ERROR
+    patterns:
+      - pattern-either:
+          - pattern: |
+              $PTR = malloc($SIZE);
+              ...
+              $PTR[$IDX] = $X;
+          - pattern: |
+              $PTR = ($T)malloc($SIZE);
+              ...
+              $PTR[$IDX] = $X;
+          - pattern: |
+              $PTR = static_cast<$T*>(malloc($SIZE));
+              ...
+              $PTR[$IDX] = $X;
+      - pattern-not: |
+          $PTR = malloc(...);
+          ...
+          if (!$PTR) { ... }
+      - pattern-not: |
+          $PTR = malloc(...);
+          ...
+          if ($PTR == NULL) { ... }
+      - pattern-not: |
+          $PTR = ($T)malloc(...);
+          ...
+          if (!$PTR) { ... }
+      - pattern-not: |
+          $PTR = ($T)malloc(...);
+          ...
+          if ($PTR == NULL) { ... }
+      - pattern-not: |
+          $PTR = ...;
+          ...
+          if (!$PTR) return ...;
+    metadata:
+      cwe: CWE-476
+      confidence: HIGH
+      category: null-deref
+
+  - id: cwe-476-calloc-no-null-check
+    languages: [c, cpp]
+    message: |
+      CWE-476: calloc() result dereferenced without NULL check.
+    severity: ERROR
+    patterns:
+      - pattern-either:
+          - pattern: |
+              $PTR = calloc($N, $SIZE);
+              ...
+              $PTR->$FIELD = $X;
+          - pattern: |
+              $PTR = calloc($N, $SIZE);
+              ...
+              *$PTR = $X;
+          - pattern: |
+              $PTR = ($T)calloc($N, $SIZE);
+              ...
+              $PTR->$FIELD = $X;
+          - pattern: |
+              $PTR = ($T)calloc($N, $SIZE);
+              ...
+              *$PTR = $X;
+      - pattern-not: |
+          $PTR = calloc(...);
+          ...
+          if (!$PTR) { ... }
+      - pattern-not: |
+          $PTR = calloc(...);
+          ...
+          if ($PTR == NULL) { ... }
+      - pattern-not: |
+          $PTR = ($T)calloc(...);
+          ...
+          if (!$PTR) { ... }
+      - pattern-not: |
+          $PTR = ($T)calloc(...);
+          ...
+          if ($PTR == NULL) { ... }
+    metadata:
+      cwe: CWE-476
+      confidence: HIGH
+      category: null-deref
+
+  - id: cwe-476-new-nothrow-no-check
+    languages: [c, cpp]
+    message: |
+      CWE-476: new(std::nothrow) result dereferenced without NULL check.
+    severity: ERROR
+    patterns:
+      - pattern-either:
+          - pattern: |
+              $PTR = new(std::nothrow) $TYPE;
+              ...
+              $PTR->$FIELD = $X;
+          - pattern: |
+              $PTR = new(std::nothrow) $TYPE;
+              ...
+              $X = $PTR->$FIELD;
+      - pattern-not: |
+          $PTR = new(std::nothrow) $TYPE;
+          ...
+          if (!$PTR) { ... }
+      - pattern-not: |
+          $PTR = new(std::nothrow) $TYPE;
+          ...
+          if ($PTR == NULL) { ... }
+    metadata:
+      cwe: CWE-476
+      confidence: HIGH
+      category: null-deref
+
+  - id: cwe-476-conditional-allocation-deref
+    languages: [c, cpp]
+    message: |
+      CWE-476: Pointer initialized to NULL is only conditionally allocated, then used unconditionally.
+    severity: ERROR
+    patterns:
+      - pattern-either:
+          - pattern: |
+              $PTR = NULL;
+              ...
+              if ($COND) {
+                ...
+                $PTR = malloc(...);
+                ...
+              }
+              ...
+              strcpy($PTR, ...);
+          - pattern: |
+              $PTR = NULL;
+              ...
+              if ($COND) {
+                ...
+                $PTR = ($T)malloc(...);
+                ...
+              }
+              ...
+              strcpy($PTR, ...);
+          - pattern: |
+              $PTR = nullptr;
+              ...
+              if ($COND) {
+                ...
+                $PTR = malloc(...);
+                ...
+              }
+              ...
+              strcpy($PTR, ...);
+          - pattern: |
+              $PTR = nullptr;
+              ...
+              if ($COND) {
+                ...
+                $PTR = ($T)malloc(...);
+                ...
+              }
+              ...
+              strcpy($PTR, ...);
+    metadata:
+      cwe: CWE-476
+      confidence: HIGH
+      category: null-deref
+
+
+
+
+  # ============================================================
+  # CWE-190: Integer Overflow
+  # ============================================================
+
+  - id: cwe-190-malloc-multiplication
+    languages: [c, cpp]
+    message: |
+      CWE-190: Multiplication in allocation size may overflow before being passed --- attacker can trigger undersized allocation.
+    severity: ERROR
+    patterns:
+      - pattern-either:
+          - pattern: malloc($A * $B)
+          - pattern: malloc($A * $B * $C)
+          - pattern: realloc($PTR, $A * $B)
+          - pattern: alloca($A * $B)
+      # A product of compile-time constants cannot overflow at an
+      # attacker's control --- malloc(1024*1024) or malloc(64*sizeof(int))
+      # is a fixed size the compiler computes, not the CWE-190 threat, which
+      # is a runtime multiplication with an attacker-influenced operand. Only
+      # both operands being constant is excluded; n*sizeof(T) still fires.
+      - pattern-not:
+          patterns:
+            - pattern-either:
+                - pattern: malloc($A * $B)
+                - pattern: realloc($PTR, $A * $B)
+                - pattern: alloca($A * $B)
+            - metavariable-regex:
+                metavariable: $A
+                regex: '^([0-9]+[uUlL]*|0[xX][0-9a-fA-F]+[uUlL]*|sizeof\s*\(.*\))$'
+            - metavariable-regex:
+                metavariable: $B
+                regex: '^([0-9]+[uUlL]*|0[xX][0-9a-fA-F]+[uUlL]*|sizeof\s*\(.*\))$'
+      - pattern-not-inside: |
+          if (<... $MAX / $A ...>) { ... }
+          ...
+      - pattern-not-inside: |
+          if (<... $MAX / $B ...>) { ... }
+          ...
+    metadata:
+      cwe: CWE-190
+      confidence: HIGH
+      category: integer-overflow
+
+  - id: cwe-190-wrapper-allocation-multiplication
+    languages: [c, cpp]
+    message: |
+      CWE-190: Multiplication in a project allocation wrapper may overflow before allocation.
+    severity: ERROR
+    patterns:
+      - pattern-either:
+          - pattern: MALLOC(..., $A * $B)
+          - pattern: REALLOC(..., $A * $B)
+          - pattern: $ALLOC->malloc_fcn($A * $B)
+          - pattern: $ALLOC->realloc_fcn(..., $A * $B)
+      - pattern-not-inside: |
+          if (<... $A > $MAX / $B ...>) {
+            ...
+            return ...;
+          }
+          ...
+      - pattern-not-inside: |
+          if (<... $B > $MAX / $A ...>) {
+            ...
+            return ...;
+          }
+          ...
+      - pattern-not-inside: |
+          if (<... $A > (size_t)(-1) / $B ...>) {
+            ...
+            return ...;
+          }
+          ...
+      - pattern-not-inside: |
+          if (<... $B > (size_t)(-1) / $A ...>) {
+            ...
+            return ...;
+          }
+          ...
+    metadata:
+      cwe: CWE-190
+      confidence: HIGH
+      category: integer-overflow
+
+  - id: cwe-190-stale-allocation-size-guard
+    languages: [c, cpp]
+    message: |
+      CWE-190: An allocation operand is reassigned after its overflow guard and then used in multiplication.
+    severity: ERROR
+    patterns:
+      - pattern-inside: |
+          if (<... $MAX / $B ...>) {
+            ...
+            $A = ...;
+            ...
+            malloc($A * $B);
+            ...
+          }
+      - pattern: malloc($A * $B)
+    metadata:
+      cwe: CWE-190
+      confidence: HIGH
+      category: integer-overflow
+
+  - id: cwe-190-malloc-addition
+    languages: [c, cpp]
+    message: |
+      CWE-190: Addition in allocation size may overflow --- particularly with attacker-controlled length values.
+    severity: WARNING
+    pattern-either:
+      - pattern: malloc($A + $B)
+      - pattern: malloc($A + $B + $C)
+      - pattern: realloc($PTR, $A + $B)
+    metadata:
+      cwe: CWE-190
+      confidence: MEDIUM
+      category: integer-overflow
+
+  - id: cwe-190-shift-as-size
+    languages: [c, cpp]
+    message: |
+      CWE-190: Left-shift in allocation size --- large shifts overflow silently. Use SIZE_MAX bounds check.
+    severity: WARNING
+    pattern-either:
+      - pattern: malloc($A << $B)
+      - pattern: malloc(1 << $B)
+    metadata:
+      cwe: CWE-190
+      confidence: MEDIUM
+      category: integer-overflow
+
+  # ============================================================
+  # CWE-191: Integer Underflow
+  # ============================================================
+
+  - id: cwe-191-length-subtraction-as-size
+    languages: [c, cpp]
+    message: |
+      CWE-191: Subtraction result used as size/length --- if subtrahend > minuend, unsigned underflow yields huge value passed to memory operation.
+    severity: ERROR
+    pattern-either:
+      - pattern: memcpy($DST, $SRC, $A - $B)
+      - pattern: memmove($DST, $SRC, $A - $B)
+      - pattern: memset($BUF, $VAL, $A - $B)
+      - pattern: malloc($A - $B)
+      - pattern: read($FD, $BUF, $A - $B)
+      - pattern: write($FD, $BUF, $A - $B)
+    metadata:
+      cwe: CWE-191
+      confidence: HIGH
+      category: integer-underflow
+
+  - id: cwe-191-len-decrement-no-check
+    languages: [c, cpp]
+    message: |
+      CWE-191: Length variable decremented then used in size context --- possible underflow.
+    severity: WARNING
+    patterns:
+      - pattern: |
+          $LEN--;
+          ...
+          $FUNC($LEN);
+    metadata:
+      cwe: CWE-191
+      confidence: LOW
+      category: integer-underflow
+
+  # ============================================================
+  # CWE-134: Uncontrolled Format String
+  # ============================================================
+
+  - id: cwe-134-printf-non-literal-format
+    languages: [c, cpp]
+    message: |
+      CWE-134: Non-literal format string in printf-family function --- use printf("%s", input) for arbitrary strings.
+    severity: ERROR
+    pattern-either:
+      - patterns:
+          - pattern: printf($FMT, ...)
+          - pattern-not: printf("...", ...)
+      - patterns:
+          - pattern: fprintf($FD, $FMT, ...)
+          - pattern-not: fprintf($FD, "...", ...)
+      - patterns:
+          - pattern: sprintf($BUF, $FMT, ...)
+          - pattern-not: sprintf($BUF, "...", ...)
+      - patterns:
+          - pattern: snprintf($BUF, $SIZE, $FMT, ...)
+          - pattern-not: snprintf($BUF, $SIZE, "...", ...)
+      - patterns:
+          - pattern: vprintf($FMT, ...)
+          - pattern-not: vprintf("...", ...)
+    metadata:
+      cwe: CWE-134
+      confidence: HIGH
+      category: format-string
+
+  - id: cwe-134-syslog-non-literal-format
+    languages: [c, cpp]
+    message: |
+      CWE-134: Non-literal format string in syslog() --- potential format string attack.
+    severity: ERROR
+    patterns:
+      - pattern: syslog($PRIORITY, $FMT, ...)
+      - pattern-not: syslog($PRIORITY, "...", ...)
+      - pattern-not: syslog($PRIORITY, "...")
+    metadata:
+      cwe: CWE-134
+      confidence: HIGH
+      category: format-string
+
+  - id: cwe-22-fopen-non-literal-path
+    languages: [c, cpp]
+    message: |
+      CWE-22: fopen() called with non-literal path. If path contains user input, validate against base directory and reject "../" sequences.
+    severity: WARNING
+    patterns:
+      - pattern: fopen($PATH, $MODE)
+      - pattern-not: fopen("...", $MODE)
+    metadata:
+      cwe: CWE-22
+      confidence: LOW
+      category: path-traversal
+
+  - id: cwe-22-open-non-literal-path
+    languages: [c, cpp]
+    message: |
+      CWE-22: open() called with non-literal path. Validate path stays within an allowed base directory.
+    severity: WARNING
+    patterns:
+      - pattern-either:
+          - pattern: open($PATH, $FLAGS)
+          - pattern: open($PATH, $FLAGS, $MODE)
+      - pattern-not: open("...", ...)
+    metadata:
+      cwe: CWE-22
+      confidence: LOW
+      category: path-traversal
+
+  - id: cwe-78-system-non-literal
+    languages: [c, cpp]
+    message: |
+      CWE-78: system() / exec() called with non-literal argument --- command injection risk.
+    severity: ERROR
+    pattern-either:
+      - patterns:
+          - pattern: system($CMD)
+          - pattern-not: system("...")
+      - patterns:
+          - pattern: popen($CMD, $MODE)
+          - pattern-not: popen("...", $MODE)
+      - patterns:
+          - pattern: execl($PATH, ...)
+          - pattern-not: execl("...", ...)
+      - patterns:
+          - pattern: execlp($FILE, ...)
+          - pattern-not: execlp("...", ...)
+    metadata:
+      cwe: CWE-78
+      confidence: MEDIUM
+      category: command-injection
+
+
+  # ============================================================
+  # ============================================================
+  # VulsDetector Custom Generics
+  # ============================================================
+
+  - id: vulsdetector-separated-allocation-multiplication
+    languages: [c, cpp]
+    message: |
+      CWE-190: Separated multiplication used for allocation size without apparent bounds checking.
+    severity: ERROR
+    metadata:
+      cwe: CWE-190
+      confidence: MEDIUM
+      category: integer-overflow
+    patterns:
+      - pattern-either:
+          - pattern: |
+              $SIZE = $A * $B;
+              ...
+              <... $ALLOC(..., $SIZE, ...) ...>;
+          - pattern: |
+              $TYPE $SIZE = $A * $B;
+              ...
+              <... $ALLOC(..., $SIZE, ...) ...>;
+          - pattern: <... $ALLOC(..., $A * $B, ...) ...>
+          - pattern: |
+              $SIZE = $A * $B;
+              ...
+              new $T[$SIZE];
+          - pattern: |
+              $TYPE $SIZE = $A * $B;
+              ...
+              new $T[$SIZE];
+          - pattern: new $T[$A * $B];
+      - metavariable-regex:
+          metavariable: $ALLOC
+          regex: '^(?i)(std::malloc|malloc|calloc|realloc|::malloc|::calloc|::realloc)$'
+      # Both multiplicands compile-time constants cannot overflow at runtime;
+      # a runtime operand on either side still fires. $A and $B are the
+      # multiplicands bound by every form above, so constraining them here
+      # covers the direct-in-allocation and the assign-then-allocate shapes.
+      - pattern-not:
+          patterns:
+            - pattern-either:
+                - pattern: <... $ALLOC(..., $A * $B, ...) ...>
+                - pattern: $SIZE = $A * $B; ...
+                - pattern: $TYPE $SIZE = $A * $B; ...
+                - pattern: new $T[$A * $B]
+            - metavariable-regex:
+                metavariable: $A
+                regex: '^([0-9]+[uUlL]*|0[xX][0-9a-fA-F]+[uUlL]*|sizeof\s*\(.*\))$'
+            - metavariable-regex:
+                metavariable: $B
+                regex: '^([0-9]+[uUlL]*|0[xX][0-9a-fA-F]+[uUlL]*|sizeof\s*\(.*\))$'
+      - pattern-not-inside: |
+          if (<... $MAX / $A ...>) { ... }
+          ...
+      - pattern-not-inside: |
+          if (<... $MAX / $B ...>) { ... }
+          ...
+
+  - id: vulsdetector-pointer-arithmetic-offset
+    languages: [c, cpp]
+    message: |
+      CWE-119: Pointer advanced by an offset before write. Ensure offset is bounds-checked.
+    severity: WARNING
+    metadata:
+      cwe: CWE-119
+      confidence: LOW
+      category: memory-corruption
+    patterns:
+      - pattern-either:
+          - pattern: |
+              $OFFSET += $SIZE;
+              $PTR = $BASE + $OFFSET;
+          - pattern: |
+              $OFFSET = $OFFSET + $SIZE;
+              $PTR = $BASE + $OFFSET;
+
+  - id: vulsdetector-call-site-double-free
+    languages: [c, cpp]
+    message: |
+      CWE-415: Double free detected on exactly the same pointer via standard deallocators.
+    severity: ERROR
+    metadata:
+      cwe: CWE-415
+      confidence: HIGH
+      category: memory-corruption
+    patterns:
+      - pattern-either:
+          - pattern: |
+              free($PTR);
+              ...
+              free($PTR);
+          - pattern: |
+              delete $PTR;
+              ...
+              delete $PTR;
+          - pattern: |
+              delete[] $PTR;
+              ...
+              delete[] $PTR;
+      - pattern-not: |
+          free($PTR);
+          $PTR = NULL;
+          ...
+          free($PTR);
+      - pattern-not: |
+          free($PTR);
+          ...
+          $PTR = ...;
+          ...
+          free($PTR);
+
+
+  - id: cpp-path-injection-ifstream
+    languages: [c, cpp]
+    message: |
+      CWE-22: Non-literal passed to std::ifstream constructor.
+    severity: WARNING
+    patterns:
+      - pattern-either:
+          - pattern: std::ifstream $F($PATH);
+          - pattern: std::ifstream $F($PATH, ...);
+      - pattern-not: std::ifstream $F("...", ...);
+    metadata:
+      cwe: CWE-22
+      confidence: LOW
+      category: path-traversal
+
+  - id: cpp-indexed-use-after-free
+    languages: [c, cpp]
+    message: |
+      CWE-416: Indexed use of a pointer after it was freed.
+    severity: ERROR
+    patterns:
+      - pattern-inside: |
+          free($PTR);
+          ...
+      - pattern: $PTR[$IDX]
+      - pattern-not-inside: |
+          free($PTR);
+          ...
+          $PTR = $X;
+          ...
+          $PTR[$IDX] = $Y;
+      - pattern-not-inside: |
+          free($PTR);
+          ...
+          $PTR = $X;
+          ...
+          $PTR[$IDX];
+      - pattern-not-inside: |
+          free($PTR);
+          ...
+          $PTR = $X;
+          ...
+          $Y = $PTR[$IDX];
+      - pattern-not-inside: |
+          free($PTR);
+          ...
+          $PTR = $X;
+          ...
+          $FUNC(..., $PTR[$IDX], ...);
+    metadata:
+      cwe: CWE-416
+      confidence: HIGH
+      category: use-after-free
+
+  # A destination-sized copy does not bound the readable source extent.
+  # Restrict this candidate to complete initialized char arrays with decimal bounds.
+  - id: cwe-125-memcpy-source-capacity
+    languages: [c, cpp]
+    message: |
+      CWE-125: memcpy() copies sizeof(destination), but the declared char source array is smaller. Review the source extent and call context.
+    severity: WARNING
+    patterns:
+      - pattern-either:
+          - pattern: memcpy($DST, $SRC, sizeof($DST))
+          - pattern: ::memcpy($DST, $SRC, sizeof($DST))
+      - pattern-inside: |
+          char $SRC[$SCAP] = $SINIT;
+          ...
+      - pattern-inside: |
+          char $DST[$DCAP] = $DINIT;
+          ...
+      - metavariable-regex:
+          metavariable: $SCAP
+          regex: '^[1-9][0-9]*$'
+      - metavariable-regex:
+          metavariable: $DCAP
+          regex: '^[1-9][0-9]*$'
+      - metavariable-comparison:
+          metavariable: $DCAP
+          comparison: $DCAP > $SCAP
+    metadata:
+      cwe: CWE-125
+      confidence: MEDIUM
+      category: oob-read
+
+  # Remaining source capacity excludes a literal displacement into its char array.
+  - id: cwe-125-memcpy-source-offset-capacity
+    languages: [c, cpp]
+    message: |
+      CWE-125: memcpy() copies sizeof(destination) from a displaced char source pointer with insufficient remaining declared capacity. Review the source extent and call context.
+    severity: WARNING
+    patterns:
+      - pattern-either:
+          - pattern: memcpy($DST, $SRC + $OFFSET, sizeof($DST))
+          - pattern: ::memcpy($DST, $SRC + $OFFSET, sizeof($DST))
+      - pattern-inside: |
+          char $SRC[$SCAP] = $SINIT;
+          ...
+      - pattern-inside: |
+          char $DST[$DCAP] = $DINIT;
+          ...
+      - metavariable-regex:
+          metavariable: $SCAP
+          regex: '^[1-9][0-9]*$'
+      - metavariable-regex:
+          metavariable: $DCAP
+          regex: '^[1-9][0-9]*$'
+      - metavariable-regex:
+          metavariable: $OFFSET
+          regex: '^[0-9]+$'
+      - metavariable-comparison:
+          metavariable: $DCAP
+          comparison: $DCAP > $SCAP - $OFFSET
+    metadata:
+      cwe: CWE-125
+      confidence: MEDIUM
+      category: oob-read

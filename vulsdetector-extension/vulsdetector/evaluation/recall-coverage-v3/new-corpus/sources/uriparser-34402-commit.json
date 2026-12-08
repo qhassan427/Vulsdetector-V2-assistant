@@ -1,0 +1,101 @@
+{
+  "sha": "760ade2947415dbb100053cf793c2f96fe257386",
+  "node_id": "C_kwDOBvId6NoAKDc2MGFkZTI5NDc0MTVkYmIxMDAwNTNjZjc5M2MyZjk2ZmUyNTczODY",
+  "commit": {
+    "author": {
+      "name": "Sebastian Pipping",
+      "email": "sebastian@pipping.org",
+      "date": "2024-04-28T19:26:45Z"
+    },
+    "committer": {
+      "name": "Sebastian Pipping",
+      "email": "sebastian@pipping.org",
+      "date": "2024-04-28T19:41:24Z"
+    },
+    "message": "Protect against integer overflow in ComposeQueryEngine\n\nRequires string input that is longer than INT_MAX to exploit.",
+    "tree": {
+      "sha": "533df23cf1a0f3409604b7f8dd1c003217e11953",
+      "url": "https://api.github.com/repos/uriparser/uriparser/git/trees/533df23cf1a0f3409604b7f8dd1c003217e11953"
+    },
+    "url": "https://api.github.com/repos/uriparser/uriparser/git/commits/760ade2947415dbb100053cf793c2f96fe257386",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/uriparser/uriparser/commits/760ade2947415dbb100053cf793c2f96fe257386",
+  "html_url": "https://github.com/uriparser/uriparser/commit/760ade2947415dbb100053cf793c2f96fe257386",
+  "comments_url": "https://api.github.com/repos/uriparser/uriparser/commits/760ade2947415dbb100053cf793c2f96fe257386/comments",
+  "author": {
+    "login": "hartwork",
+    "id": 1577132,
+    "node_id": "MDQ6VXNlcjE1NzcxMzI=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/1577132?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/hartwork",
+    "html_url": "https://github.com/hartwork",
+    "followers_url": "https://api.github.com/users/hartwork/followers",
+    "following_url": "https://api.github.com/users/hartwork/following{/other_user}",
+    "gists_url": "https://api.github.com/users/hartwork/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/hartwork/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/hartwork/subscriptions",
+    "organizations_url": "https://api.github.com/users/hartwork/orgs",
+    "repos_url": "https://api.github.com/users/hartwork/repos",
+    "events_url": "https://api.github.com/users/hartwork/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/hartwork/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "hartwork",
+    "id": 1577132,
+    "node_id": "MDQ6VXNlcjE1NzcxMzI=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/1577132?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/hartwork",
+    "html_url": "https://github.com/hartwork",
+    "followers_url": "https://api.github.com/users/hartwork/followers",
+    "following_url": "https://api.github.com/users/hartwork/following{/other_user}",
+    "gists_url": "https://api.github.com/users/hartwork/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/hartwork/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/hartwork/subscriptions",
+    "organizations_url": "https://api.github.com/users/hartwork/orgs",
+    "repos_url": "https://api.github.com/users/hartwork/repos",
+    "events_url": "https://api.github.com/users/hartwork/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/hartwork/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "a532d840260072ef6b13c39e3e391240ceacfb52",
+      "url": "https://api.github.com/repos/uriparser/uriparser/commits/a532d840260072ef6b13c39e3e391240ceacfb52",
+      "html_url": "https://github.com/uriparser/uriparser/commit/a532d840260072ef6b13c39e3e391240ceacfb52"
+    }
+  ],
+  "stats": {
+    "total": 11,
+    "additions": 6,
+    "deletions": 5
+  },
+  "files": [
+    {
+      "sha": "29c6f473e5d414cdd635b1e8f2db421eced6cf50",
+      "filename": "src/UriQuery.c",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 5,
+      "changes": 11,
+      "blob_url": "https://github.com/uriparser/uriparser/blob/760ade2947415dbb100053cf793c2f96fe257386/src%2FUriQuery.c",
+      "raw_url": "https://github.com/uriparser/uriparser/raw/760ade2947415dbb100053cf793c2f96fe257386/src%2FUriQuery.c",
+      "contents_url": "https://api.github.com/repos/uriparser/uriparser/contents/src%2FUriQuery.c?ref=760ade2947415dbb100053cf793c2f96fe257386",
+      "patch": "@@ -70,6 +70,7 @@\n \n \n #include <limits.h>\n+#include <stddef.h> /* size_t */\n \n \n \n@@ -218,16 +219,16 @@ int URI_FUNC(ComposeQueryEngine)(URI_CHAR * dest,\n \t\tconst URI_CHAR * const key = queryList->key;\n \t\tconst URI_CHAR * const value = queryList->value;\n \t\tconst int worstCase = (normalizeBreaks == URI_TRUE ? 6 : 3);\n-\t\tconst int keyLen = (key == NULL) ? 0 : (int)URI_STRLEN(key);\n+\t\tconst size_t keyLen = (key == NULL) ? 0 : URI_STRLEN(key);\n \t\tint keyRequiredChars;\n-\t\tconst int valueLen = (value == NULL) ? 0 : (int)URI_STRLEN(value);\n+\t\tconst size_t valueLen = (value == NULL) ? 0 : URI_STRLEN(value);\n \t\tint valueRequiredChars;\n \n-\t\tif ((keyLen >= INT_MAX / worstCase) || (valueLen >= INT_MAX / worstCase)) {\n+\t\tif ((keyLen >= (size_t)INT_MAX / worstCase) || (valueLen >= (size_t)INT_MAX / worstCase)) {\n \t\t\treturn URI_ERROR_OUTPUT_TOO_LARGE;\n \t\t}\n-\t\tkeyRequiredChars = worstCase * keyLen;\n-\t\tvalueRequiredChars = worstCase * valueLen;\n+\t\tkeyRequiredChars = worstCase * (int)keyLen;\n+\t\tvalueRequiredChars = worstCase * (int)valueLen;\n \n \t\tif (dest == NULL) {\n \t\t\t(*charsRequired) += ampersandLen + keyRequiredChars + ((value == NULL)"
+    }
+  ]
+}

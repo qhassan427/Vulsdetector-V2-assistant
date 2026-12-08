@@ -1,0 +1,20 @@
+C++ reserved-word rename
+  ok   renames an ordinary C++ keyword used as an identifier
+  ok   renames the alternative operator tokens -- the class that broke portability.c
+  ok   does NOT rewrite inside a string literal
+  ok   does NOT rewrite inside a character constant
+  ok   does NOT rewrite inside comments
+  ok   an apostrophe in a comment does not swallow the code after it
+  ok   leaves a file with no reserved words byte-for-byte identical
+  ok   line count never changes -- findings map back by line number
+  ok   every renamed line keeps its original index
+  ok   does not touch identifiers that merely contain a reserved word
+  ok   renames every occurrence, not just the first
+  ok   fresh names do not collide with an existing identifier
+  ok   an escaped quote does not run the string past its end
+  ok   refuses C++ sources outright -- there `new` is a real keyword
+  ok   allows plain C sources
+  ok   refuses a .h that is really a C++ header
+  ok   a C file mentioning "class" in a comment is still renameable
+
+all C++ keyword rename tests passed

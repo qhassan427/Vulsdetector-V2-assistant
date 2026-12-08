@@ -1,0 +1,49 @@
+
+> vulsdetector@0.1.0 compile-tests
+> tsc -p . --outDir out && node scripts/abstention_guard.cjs
+
+abstention guard: ok
+Semgrep cwd tests passed.
+PASS partial regions contribute recovered multi-statement candidates without clearing raw gaps
+PASS total parse failures are eligible but a still-partial zero-result retry stays partial
+PASS unrelated timeout/error outcomes do not trigger rewriting or preprocessing
+PASS rewritten and preprocessed strategies retain different bugs, original identifiers and selected context
+PASS duplicate occurrences merge provenance but same-line occurrences and configurations remain distinct
+PASS header-only matches and malformed line markers remain issues without editor findings
+PASS generated macro code needs an explicit expansion range
+PASS findings cannot bridge a header boundary or disjoint original regions
+PASS empty preprocessing never becomes a clean coverage receipt
+PASS C++ and ownerless headers are not rewritten, and untrusted workspaces execute nothing
+PASS per-file deadlines terminate an ignoring adapter without losing raw findings
+PASS cancellation and exhausted campaign budgets disclose skipped recovery
+PASS source and output limits are bounded and leave original bytes untouched
+PASS CRLF mappings and evidence preserve the original variable names
+PASS object scanner output respects the byte budget
+PASS campaign concurrency is bounded and clean files resolve no build profiles
+PASS recovery refuses changed raw source receipts
+PASS synchronous work cannot publish a complete result after its wall deadline
+PASS pathological lexical work stops with an explicit limitation and retains raw findings
+PASS build-profile lookup shares the campaign deadline
+20 recovery coordinator scenarios passed
+PASS collision-safe names preserve two distinct C variables and reverse evidence
+PASS continued literals and comments keep their bytes and physical lines
+PASS ambiguous headers are not guessed to be C
+PASS equal basenames in different directories never share an origin
+PASS unmapped legacy positions do not invent original lines
+PASS full translation-unit mapping preserves header context and region boundaries
+PASS invalid line markers disable attribution until a valid marker
+PASS physical line splices cannot hide collisions in generated identifiers
+PASS C++ scope syntax is rejected even with a misdeclared C header profile
+9 passed, 0 failed
+recovery process output/cancellation budgets passed
+PASS partial empty originating-rule output is rejected explicitly
+PASS certificate issuance binds previously verified identities and cannot adopt edited source, rules or settings
+PASS explanation cache does not persist source or model output by default
+PASS passed scalar statuses without exact complete scanner receipts cannot mint a certificate
+PASS Problems quick fix uses the guarded host transaction and exposes no WorkspaceEdit
+PASS a new occurrence of an existing rule is a repair regression
+PASS post-Apply replay rejects empty partial scans and build settings changed during replay
+Explainer timing: model response for cwe-134-printf-non-literal-format took 1ms.
+Explainer timing: initial fix verification for cwe-134-printf-non-literal-format took 22085ms.
+Explainer timing: total for cwe-134-printf-non-literal-format was 22092ms.
+Repair certification: reproduced overflow blocked, valid format repair applicable, pre-policy certificate rejected.

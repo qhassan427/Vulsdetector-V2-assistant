@@ -1,0 +1,40 @@
+{
+  "control": {
+    "abstain_reasons": {
+      "capacity unresolved": 24,
+      "length '--ReadIndex' not constant": 2,
+      "length 'ReadIndex' not constant": 2,
+      "length 'len' not constant": 1,
+      "no length rule for sprintf": 3,
+      "rule does not ask a bounds question": 94
+    },
+    "abstained": 130,
+    "accuracy": 1.0,
+    "alerts": 133,
+    "correct": 3,
+    "coverage": 0.0226,
+    "decided": 3,
+    "errors": [],
+    "scored": 3,
+    "verdicts": {
+      "false_positive": 3
+    }
+  },
+  "target": {
+    "abstain_reasons": {
+      "capacity unresolved": 51,
+      "length 'l_data_size' not constant": 1,
+      "length 'lto_length' not constant": 2,
+      "no length rule for sprintf": 3,
+      "rule does not ask a bounds question": 36,
+      "source is not a string literal": 3
+    },
+    "abstained": 102,
+    "alerts": 110,
+    "coverage": 0.0727,
+    "decided": 8,
+    "verdicts": {
+      "false_positive": 8
+    }
+  }
+}

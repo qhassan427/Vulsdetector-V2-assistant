@@ -1,0 +1,475 @@
+{
+  "schemaVersion": 1,
+  "split": "development",
+  "exploratory": true,
+  "manifestSha256": "b9092781fe098650d5a1e70f5341f17d76c254acb15a04c626d6b3fe2eb5e09b",
+  "profilesSha256": "11852d3a9a94c15b73fd054fe157b52515778bf8396fa76f5013aa6e15c0fd25",
+  "reviewSha256": "3464dbaa1aa646a8cad3fb882f170363ed55c4f9a5ea7d67356d81fc5e7f8216",
+  "moduleHashes": {
+    "buildConfiguration": "266c08b66157a5bba55f5f3854836184320de542cecda426052a4367da50c4c1",
+    "scanSnapshot": "a0997f4a12cfd6b5c6af5a32229ace6b2703d3b5eba9a2e63f6f4bdd6248c1ca",
+    "scanOutcome": "628ba6e80886ea0aa42db211af265cd96b29fa7570d7438b7b347184d665ce9e",
+    "semgrepOutcome": "d91d2c7e8aa09a2ae2e2195279f6083bc0e01b680a6e0f94049d70c10bcff9a1",
+    "semgrepProcess": "3b5f29dcff928c443caa03db0f62e9212591c783c017d6a68e829db772730941",
+    "recoveryCoordinator": "9a220e5db8fb5620f02e84b7b9fe4ed1d46136703cd251af970a994c17ba0217",
+    "compilerFacts": "38d9f670052a8451ed0043eefc69ae82fc9e4fd21652f8fdfe3473512c4d5ea4",
+    "compilerStructure": "8e088365f0dad3ecd7cb3f4b9e6f658e87313ef7f3e818927e0a0af026335017",
+    "structuralAnalysis": "cf092eb494452e6f1360843ecd691b624b555e5c5cc30321541a89f495a3db75",
+    "recallEvaluation": "97e0e6bb87b44b95c55c1a06013035935284d28cec0fd26c287bb36309b3fc04"
+  },
+  "counts": {
+    "vulnerable": 5,
+    "safe": 5,
+    "projects": 3
+  },
+  "review": {
+    "schemaVersion": 1,
+    "reviewer": "Sol parent; separate from corpus preparation agent",
+    "date": "2026-10-05",
+    "candidateManifestSha256": "b9092781fe098650d5a1e70f5341f17d76c254acb15a04c626d6b3fe2eb5e09b",
+    "status": "target-defect source labels reviewed; build and ancestry admission pending",
+    "sourceHashesAndRegionBoundsChecked": 10,
+    "sourceReviewedVulnerable": 5,
+    "sourceReviewedScopedSafe": 5,
+    "wholeTranslationUnitsCertifiedSafe": 0,
+    "scannerOutcomesSeenBeforeLabelReview": false,
+    "decisions": [
+      {
+        "pairId": "uriparser-34402",
+        "cwe": "CWE-190",
+        "reason": "Narrowing size_t string length to int before the bound permits values that invalidate the subsequent signed multiplication bound. Fixed size_t comparison precedes the narrowing and multiplication. CWE-197 is a related narrowing classification, not an automatically expanded scanner compatibility set."
+      },
+      {
+        "pairId": "uriparser-34403",
+        "cwe": "CWE-190",
+        "reason": "Unbounded signed charsRequired increment and allocation multiplication; fixed INT_MAX guard precedes the increment and calloc delegates checked factor allocation. Requires allocator callbacks that satisfy the documented allocation contract."
+      },
+      {
+        "pairId": "minizip-path-resolve",
+        "cwe": "CWE-125",
+        "reason": "Backwards search can decrement below output after first reaching output. The added target==output check short-circuits before dereference/decrement. Requires valid distinct source/output storage and positive declared output capacity."
+      },
+      {
+        "pairId": "minizip-empty-path",
+        "cwe": "CWE-125",
+        "reason": "Empty string has length zero and path[length-1] reads before storage. Added positive-length short-circuit protects the reviewed empty-input accesses; arbitrary oversized string-to-int conversions are outside this safe label."
+      },
+      {
+        "pairId": "pugixml-large-allocation",
+        "cwe": "CWE-190",
+        "reason": "Unchecked allocation addition/multiplication can wrap on the upstream 32-bit trigger. Fixed limits precede all four originating allocation operations. The four hunks constitute one upstream pair; wchar mode/STL and actual 32-bit target are required for relevant variant coverage."
+      }
+    ],
+    "limits": [
+      "Safe truth covers listed repaired origin operations only; sibling defects and unrelated alerts remain unlabeled.",
+      "Five pairs do not satisfy development40/40; validation20/20 and final40/40 remain unfilled.",
+      "Minizip fork ancestry exclusion remains provisional pending full spent-source identity audit.",
+      "No compiler/build or runtime witness was used as label truth; actual build/profile availability must be reported separately.",
+      "Upstream snapshots remain local ignored input caches. acquire.py and pinned source/archive/file hashes preserve reproducibility without committing 1042 copied upstream files.",
+      "The original main manifest remains unmodified; this batch is explicitly supplemental pending S1 admission."
+    ]
+  },
+  "profiles": [
+    {
+      "id": "development-probe",
+      "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c",
+      "compiler": "C:\\msys64\\ucrt64\\bin\\clang.exe",
+      "driver": "clang",
+      "cwd": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52",
+      "analysisArgs": [
+        "-std=c11",
+        "-IC:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\include"
+      ],
+      "origin": "explicit",
+      "dependencyState": "partial",
+      "dependencies": [],
+      "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "issues": [
+        {
+          "code": "dependency-closure-unknown",
+          "message": "Response and declared header hashes are recorded; transitive compiler include dependencies are not yet captured.",
+          "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\a532d840260072ef6b13c39e3e391240ceacfb52\\src\\UriQuery.c"
+        }
+      ],
+      "selected": true,
+      "workspaceTrusted": true,
+      "language": "c"
+    },
+    {
+      "id": "development-probe",
+      "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\760ade2947415dbb100053cf793c2f96fe257386\\src\\UriQuery.c",
+      "compiler": "C:\\msys64\\ucrt64\\bin\\clang.exe",
+      "driver": "clang",
+      "cwd": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\760ade2947415dbb100053cf793c2f96fe257386",
+      "analysisArgs": [
+        "-std=c11",
+        "-IC:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\760ade2947415dbb100053cf793c2f96fe257386\\include"
+      ],
+      "origin": "explicit",
+      "dependencyState": "partial",
+      "dependencies": [],
+      "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "issues": [
+        {
+          "code": "dependency-closure-unknown",
+          "message": "Response and declared header hashes are recorded; transitive compiler include dependencies are not yet captured.",
+          "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\760ade2947415dbb100053cf793c2f96fe257386\\src\\UriQuery.c"
+        }
+      ],
+      "selected": true,
+      "workspaceTrusted": true,
+      "language": "c"
+    },
+    {
+      "id": "development-probe",
+      "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\bb6b9b3f25fbafeb12dac68574d9f677b09880e3\\src\\UriQuery.c",
+      "compiler": "C:\\msys64\\ucrt64\\bin\\clang.exe",
+      "driver": "clang",
+      "cwd": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\bb6b9b3f25fbafeb12dac68574d9f677b09880e3",
+      "analysisArgs": [
+        "-std=c11",
+        "-IC:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\bb6b9b3f25fbafeb12dac68574d9f677b09880e3\\include"
+      ],
+      "origin": "explicit",
+      "dependencyState": "partial",
+      "dependencies": [],
+      "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "issues": [
+        {
+          "code": "dependency-closure-unknown",
+          "message": "Response and declared header hashes are recorded; transitive compiler include dependencies are not yet captured.",
+          "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\uriparser\\bb6b9b3f25fbafeb12dac68574d9f677b09880e3\\src\\UriQuery.c"
+        }
+      ],
+      "selected": true,
+      "workspaceTrusted": true,
+      "language": "c"
+    },
+    {
+      "id": "development-probe",
+      "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\97d8e65dc839362cb55c65b3ae71caf15e55c4bb\\mz_os.c",
+      "compiler": "C:\\msys64\\ucrt64\\bin\\clang.exe",
+      "driver": "clang",
+      "cwd": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\97d8e65dc839362cb55c65b3ae71caf15e55c4bb",
+      "analysisArgs": [
+        "-std=c11",
+        "-IC:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\97d8e65dc839362cb55c65b3ae71caf15e55c4bb\\include"
+      ],
+      "origin": "explicit",
+      "dependencyState": "partial",
+      "dependencies": [],
+      "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "issues": [
+        {
+          "code": "dependency-closure-unknown",
+          "message": "Response and declared header hashes are recorded; transitive compiler include dependencies are not yet captured.",
+          "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\97d8e65dc839362cb55c65b3ae71caf15e55c4bb\\mz_os.c"
+        }
+      ],
+      "selected": true,
+      "workspaceTrusted": true,
+      "language": "c"
+    },
+    {
+      "id": "development-probe",
+      "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\3920698d13681c35f2daf929c1c7f70f12d2ab13\\mz_os.c",
+      "compiler": "C:\\msys64\\ucrt64\\bin\\clang.exe",
+      "driver": "clang",
+      "cwd": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\3920698d13681c35f2daf929c1c7f70f12d2ab13",
+      "analysisArgs": [
+        "-std=c11",
+        "-IC:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\3920698d13681c35f2daf929c1c7f70f12d2ab13\\include"
+      ],
+      "origin": "explicit",
+      "dependencyState": "partial",
+      "dependencies": [],
+      "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "issues": [
+        {
+          "code": "dependency-closure-unknown",
+          "message": "Response and declared header hashes are recorded; transitive compiler include dependencies are not yet captured.",
+          "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\3920698d13681c35f2daf929c1c7f70f12d2ab13\\mz_os.c"
+        }
+      ],
+      "selected": true,
+      "workspaceTrusted": true,
+      "language": "c"
+    },
+    {
+      "id": "development-probe",
+      "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\42b6b8997c3e5bf27ff299d263ffa18f6f765522\\mz_os.c",
+      "compiler": "C:\\msys64\\ucrt64\\bin\\clang.exe",
+      "driver": "clang",
+      "cwd": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\42b6b8997c3e5bf27ff299d263ffa18f6f765522",
+      "analysisArgs": [
+        "-std=c11",
+        "-IC:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\42b6b8997c3e5bf27ff299d263ffa18f6f765522\\include"
+      ],
+      "origin": "explicit",
+      "dependencyState": "partial",
+      "dependencies": [],
+      "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "issues": [
+        {
+          "code": "dependency-closure-unknown",
+          "message": "Response and declared header hashes are recorded; transitive compiler include dependencies are not yet captured.",
+          "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\42b6b8997c3e5bf27ff299d263ffa18f6f765522\\mz_os.c"
+        }
+      ],
+      "selected": true,
+      "workspaceTrusted": true,
+      "language": "c"
+    },
+    {
+      "id": "development-probe",
+      "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\341760887456e78ed9b86b5b3008c3ddfbd96f97\\mz_os.c",
+      "compiler": "C:\\msys64\\ucrt64\\bin\\clang.exe",
+      "driver": "clang",
+      "cwd": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\341760887456e78ed9b86b5b3008c3ddfbd96f97",
+      "analysisArgs": [
+        "-std=c11",
+        "-IC:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\341760887456e78ed9b86b5b3008c3ddfbd96f97\\include"
+      ],
+      "origin": "explicit",
+      "dependencyState": "partial",
+      "dependencies": [],
+      "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "issues": [
+        {
+          "code": "dependency-closure-unknown",
+          "message": "Response and declared header hashes are recorded; transitive compiler include dependencies are not yet captured.",
+          "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\minizip-ng\\341760887456e78ed9b86b5b3008c3ddfbd96f97\\mz_os.c"
+        }
+      ],
+      "selected": true,
+      "workspaceTrusted": true,
+      "language": "c"
+    },
+    {
+      "id": "development-probe",
+      "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\pugixml\\05fc589176abfb84b0e25a2e3ef907395d11cec1\\src\\pugixml.cpp",
+      "compiler": "C:\\msys64\\ucrt64\\bin\\clang++.exe",
+      "driver": "clang",
+      "cwd": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\pugixml\\05fc589176abfb84b0e25a2e3ef907395d11cec1",
+      "analysisArgs": [
+        "-std=c++17",
+        "-m32",
+        "-DPUGIXML_WCHAR_MODE"
+      ],
+      "origin": "explicit",
+      "dependencyState": "partial",
+      "dependencies": [],
+      "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "issues": [
+        {
+          "code": "dependency-closure-unknown",
+          "message": "Response and declared header hashes are recorded; transitive compiler include dependencies are not yet captured.",
+          "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\pugixml\\05fc589176abfb84b0e25a2e3ef907395d11cec1\\src\\pugixml.cpp"
+        }
+      ],
+      "selected": true,
+      "workspaceTrusted": true,
+      "language": "c++"
+    },
+    {
+      "id": "development-probe",
+      "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\pugixml\\8b863f56ade659933bc4bfd3a65e3a3a368c92ea\\src\\pugixml.cpp",
+      "compiler": "C:\\msys64\\ucrt64\\bin\\clang++.exe",
+      "driver": "clang",
+      "cwd": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\pugixml\\8b863f56ade659933bc4bfd3a65e3a3a368c92ea",
+      "analysisArgs": [
+        "-std=c++17",
+        "-m32",
+        "-DPUGIXML_WCHAR_MODE"
+      ],
+      "origin": "explicit",
+      "dependencyState": "partial",
+      "dependencies": [],
+      "dependencySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "issues": [
+        {
+          "code": "dependency-closure-unknown",
+          "message": "Response and declared header hashes are recorded; transitive compiler include dependencies are not yet captured.",
+          "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\new-corpus\\snapshots\\pugixml\\8b863f56ade659933bc4bfd3a65e3a3a368c92ea\\src\\pugixml.cpp"
+        }
+      ],
+      "selected": true,
+      "workspaceTrusted": true,
+      "language": "c++"
+    }
+  ],
+  "toolIdentity": "semgrep@1.168.0",
+  "scope": "Current product Semgrep raw/recovery and Clang structural modules; baseline is raw scanning with the explicitly supplied baseline rule pack, not an archived full-product implementation. Excludes Cppcheck, CodeQL and legacy/interval engines. Arm durations include shared process caches and are not paired latency evidence.",
+  "comparisons": {
+    "raw-rule-change": {
+      "vulnerableCases": 5,
+      "safeCases": 5,
+      "baselineOriginHits": 0,
+      "candidateOriginHits": 0,
+      "baselineOriginRecall": 0,
+      "candidateOriginRecall": 0,
+      "originRecallDeltaPercentagePoints": 0,
+      "baselineFalseAlarmRate": 0,
+      "candidateFalseAlarmRate": 0,
+      "projects": [
+        {
+          "project": "uriparser/uriparser",
+          "vulnerableCases": 2,
+          "safeCases": 2,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        },
+        {
+          "project": "zeux/pugixml",
+          "vulnerableCases": 1,
+          "safeCases": 1,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        },
+        {
+          "project": "zlib-ng/minizip-ng",
+          "vulnerableCases": 2,
+          "safeCases": 2,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        }
+      ]
+    },
+    "recovery-only": {
+      "vulnerableCases": 5,
+      "safeCases": 5,
+      "baselineOriginHits": 0,
+      "candidateOriginHits": 0,
+      "baselineOriginRecall": 0,
+      "candidateOriginRecall": 0,
+      "originRecallDeltaPercentagePoints": 0,
+      "baselineFalseAlarmRate": 0,
+      "candidateFalseAlarmRate": 0,
+      "projects": [
+        {
+          "project": "uriparser/uriparser",
+          "vulnerableCases": 2,
+          "safeCases": 2,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        },
+        {
+          "project": "zeux/pugixml",
+          "vulnerableCases": 1,
+          "safeCases": 1,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        },
+        {
+          "project": "zlib-ng/minizip-ng",
+          "vulnerableCases": 2,
+          "safeCases": 2,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        }
+      ]
+    },
+    "structural-only": {
+      "vulnerableCases": 5,
+      "safeCases": 5,
+      "baselineOriginHits": 0,
+      "candidateOriginHits": 0,
+      "baselineOriginRecall": 0,
+      "candidateOriginRecall": 0,
+      "originRecallDeltaPercentagePoints": 0,
+      "baselineFalseAlarmRate": 0,
+      "candidateFalseAlarmRate": 0,
+      "projects": [
+        {
+          "project": "uriparser/uriparser",
+          "vulnerableCases": 2,
+          "safeCases": 2,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        },
+        {
+          "project": "zeux/pugixml",
+          "vulnerableCases": 1,
+          "safeCases": 1,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        },
+        {
+          "project": "zlib-ng/minizip-ng",
+          "vulnerableCases": 2,
+          "safeCases": 2,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        }
+      ]
+    },
+    "candidate-recovery": {
+      "vulnerableCases": 5,
+      "safeCases": 5,
+      "baselineOriginHits": 0,
+      "candidateOriginHits": 0,
+      "baselineOriginRecall": 0,
+      "candidateOriginRecall": 0,
+      "originRecallDeltaPercentagePoints": 0,
+      "baselineFalseAlarmRate": 0,
+      "candidateFalseAlarmRate": 0,
+      "projects": [
+        {
+          "project": "uriparser/uriparser",
+          "vulnerableCases": 2,
+          "safeCases": 2,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        },
+        {
+          "project": "zeux/pugixml",
+          "vulnerableCases": 1,
+          "safeCases": 1,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        },
+        {
+          "project": "zlib-ng/minizip-ng",
+          "vulnerableCases": 2,
+          "safeCases": 2,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        }
+      ]
+    },
+    "combined": {
+      "vulnerableCases": 5,
+      "safeCases": 5,
+      "baselineOriginHits": 0,
+      "candidateOriginHits": 0,
+      "baselineOriginRecall": 0,
+      "candidateOriginRecall": 0,
+      "originRecallDeltaPercentagePoints": 0,
+      "baselineFalseAlarmRate": 0,
+      "candidateFalseAlarmRate": 0,
+      "projects": [
+        {
+          "project": "uriparser/uriparser",
+          "vulnerableCases": 2,
+          "safeCases": 2,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        },
+        {
+          "project": "zeux/pugixml",
+          "vulnerableCases": 1,
+          "safeCases": 1,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        },
+        {
+          "project": "zlib-ng/minizip-ng",
+          "vulnerableCases": 2,
+          "safeCases": 2,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,429 @@
+{
+  "schemaVersion": 1,
+  "finalizedAt": "2026-07-28T13:38:04.729Z",
+  "claim": "Generation 2 improves deterministic evidence quality and review routing, but does not solve candidate-tool recall.",
+  "locks": {
+    "generation1Baseline": "70764297bc651c7b1e3dea57e4a80909980d3294486670d5c5a733c30e23137e",
+    "generation2Implementation": "8118d360e3beb89a801f733f7e47b75e86a440a0cf4654da7c23223d0328a82a"
+  },
+  "julietV2": {
+    "development": {
+      "selectedFiles": 45,
+      "labeledFunctions": 122,
+      "combined": {
+        "tp": 10,
+        "fp": 11,
+        "tn": 78,
+        "fn": 23,
+        "precision": 0.47619047619047616,
+        "recall": 0.30303030303030304,
+        "specificity": 0.8764044943820225,
+        "f1": 0.37037037037037035
+      },
+      "semgrep": {
+        "tp": 9,
+        "fp": 11,
+        "tn": 78,
+        "fn": 24,
+        "precision": 0.45,
+        "recall": 0.2727272727272727,
+        "specificity": 0.8764044943820225,
+        "f1": 0.339622641509434
+      },
+      "cppcheck": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 89,
+        "fn": 33,
+        "precision": null,
+        "recall": 0,
+        "specificity": 1,
+        "f1": null
+      },
+      "interval": {
+        "tp": 1,
+        "fp": 0,
+        "tn": 89,
+        "fn": 32,
+        "precision": 1,
+        "recall": 0.030303030303030304,
+        "specificity": 1,
+        "f1": 0.05882352941176471
+      },
+      "lifetime": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 89,
+        "fn": 33,
+        "precision": null,
+        "recall": 0,
+        "specificity": 1,
+        "f1": null
+      },
+      "rawFindings": {
+        "semgrep": 177,
+        "cppcheck": 9,
+        "interval": 1,
+        "lifetime": 0
+      },
+      "rawFindingDistribution": [
+        {
+          "engine": "semgrep",
+          "cwe": "CWE-190",
+          "ruleId": "rules.vulsdetector-separated-allocation-multiplication",
+          "count": 48
+        },
+        {
+          "engine": "semgrep",
+          "cwe": "CWE-787",
+          "ruleId": "rules.cwe-787-memset-overflow",
+          "count": 37
+        },
+        {
+          "engine": "semgrep",
+          "cwe": "CWE-191",
+          "ruleId": "rules.cwe-191-length-subtraction-as-size",
+          "count": 27
+        },
+        {
+          "engine": "semgrep",
+          "cwe": "CWE-476",
+          "ruleId": "rules.cwe-476-malloc-deref-index",
+          "count": 16
+        },
+        {
+          "engine": "semgrep",
+          "cwe": "CWE-190",
+          "ruleId": "rules.cwe-190-malloc-multiplication",
+          "count": 16
+        },
+        {
+          "engine": "semgrep",
+          "cwe": "CWE-787",
+          "ruleId": "rules.cwe-787-direct-indexed-write",
+          "count": 14
+        },
+        {
+          "engine": "semgrep",
+          "cwe": "CWE-125",
+          "ruleId": "rules.cwe-125-memmove-unbounded",
+          "count": 13
+        },
+        {
+          "engine": "semgrep",
+          "cwe": "CWE-119",
+          "ruleId": "rules.cwe-119-memcpy-no-bounds",
+          "count": 3
+        },
+        {
+          "engine": "semgrep",
+          "cwe": "CWE-125",
+          "ruleId": "rules.cwe-125-memcpy-src-unbounded",
+          "count": 3
+        },
+        {
+          "engine": "cppcheck",
+          "cwe": "CWE-788",
+          "ruleId": "bufferAccessOutOfBounds",
+          "count": 3
+        },
+        {
+          "engine": "cppcheck",
+          "cwe": "CWE-788",
+          "ruleId": "arrayIndexOutOfBounds",
+          "count": 2
+        },
+        {
+          "engine": "cppcheck",
+          "cwe": "CWE-476",
+          "ruleId": "nullPointer",
+          "count": 2
+        },
+        {
+          "engine": "cppcheck",
+          "cwe": "CWE-457",
+          "ruleId": "uninitvar",
+          "count": 2
+        },
+        {
+          "engine": "vulsdetector-interval",
+          "cwe": "CWE-190",
+          "ruleId": "vulsdetector-interval-overflow",
+          "count": 1
+        }
+      ],
+      "scannerErrors": {
+        "semgrep": 2,
+        "cppcheck": 0
+      },
+      "evidence": {
+        "evaluatedFindings": 21,
+        "decisiveFindings": 4,
+        "decisiveCoverage": 0.19047619047619047,
+        "violationSupported": 0,
+        "violationSupportedPrecision": null,
+        "safetyEvidenced": 4,
+        "safetyEvidencePrecision": 1,
+        "unresolved": 17,
+        "unavailable": 0
+      }
+    },
+    "validation": {
+      "selectedFiles": 30,
+      "labeledFunctions": 78,
+      "combined": {
+        "tp": 0,
+        "fp": 8,
+        "tn": 49,
+        "fn": 21,
+        "precision": 0,
+        "recall": 0,
+        "specificity": 0.8596491228070176,
+        "f1": null
+      },
+      "semgrep": {
+        "tp": 0,
+        "fp": 8,
+        "tn": 49,
+        "fn": 21,
+        "precision": 0,
+        "recall": 0,
+        "specificity": 0.8596491228070176,
+        "f1": null
+      },
+      "cppcheck": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 57,
+        "fn": 21,
+        "precision": null,
+        "recall": 0,
+        "specificity": 1,
+        "f1": null
+      },
+      "interval": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 57,
+        "fn": 21,
+        "precision": null,
+        "recall": 0,
+        "specificity": 1,
+        "f1": null
+      },
+      "lifetime": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 57,
+        "fn": 21,
+        "precision": null,
+        "recall": 0,
+        "specificity": 1,
+        "f1": null
+      },
+      "rawFindings": {
+        "semgrep": 104,
+        "cppcheck": 1,
+        "interval": 0,
+        "lifetime": 0
+      },
+      "rawFindingDistribution": [
+        {
+          "engine": "semgrep",
+          "cwe": "CWE-190",
+          "ruleId": "rules.vulsdetector-separated-allocation-multiplication",
+          "count": 24
+        },
+        {
+          "engine": "semgrep",
+          "cwe": "CWE-191",
+          "ruleId": "rules.cwe-191-length-subtraction-as-size",
+          "count": 23
+        },
+        {
+          "engine": "semgrep",
+          "cwe": "CWE-787",
+          "ruleId": "rules.cwe-787-memset-overflow",
+          "count": 23
+        },
+        {
+          "engine": "semgrep",
+          "cwe": "CWE-787",
+          "ruleId": "rules.cwe-787-direct-indexed-write",
+          "count": 10
+        },
+        {
+          "engine": "semgrep",
+          "cwe": "CWE-120",
+          "ruleId": "rules.cwe-120-strcpy-unsafe",
+          "count": 8
+        },
+        {
+          "engine": "semgrep",
+          "cwe": "CWE-476",
+          "ruleId": "rules.cwe-476-malloc-deref-index",
+          "count": 8
+        },
+        {
+          "engine": "semgrep",
+          "cwe": "CWE-190",
+          "ruleId": "rules.cwe-190-malloc-multiplication",
+          "count": 8
+        },
+        {
+          "engine": "cppcheck",
+          "cwe": "CWE-788",
+          "ruleId": "bufferAccessOutOfBounds",
+          "count": 1
+        }
+      ],
+      "scannerErrors": {
+        "semgrep": 0,
+        "cppcheck": 0
+      },
+      "evidence": {
+        "evaluatedFindings": 8,
+        "decisiveFindings": 8,
+        "decisiveCoverage": 1,
+        "violationSupported": 0,
+        "violationSupportedPrecision": null,
+        "safetyEvidenced": 8,
+        "safetyEvidencePrecision": 1,
+        "unresolved": 0,
+        "unavailable": 0
+      }
+    },
+    "frozenTest": {
+      "selectedFiles": 30,
+      "labeledFunctions": 77,
+      "combined": {
+        "tp": 1,
+        "fp": 0,
+        "tn": 60,
+        "fn": 16,
+        "precision": 1,
+        "recall": 0.058823529411764705,
+        "specificity": 1,
+        "f1": 0.1111111111111111
+      },
+      "semgrep": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 60,
+        "fn": 17,
+        "precision": null,
+        "recall": 0,
+        "specificity": 1,
+        "f1": null
+      },
+      "cppcheck": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 60,
+        "fn": 17,
+        "precision": null,
+        "recall": 0,
+        "specificity": 1,
+        "f1": null
+      },
+      "interval": {
+        "tp": 1,
+        "fp": 0,
+        "tn": 60,
+        "fn": 16,
+        "precision": 1,
+        "recall": 0.058823529411764705,
+        "specificity": 1,
+        "f1": 0.1111111111111111
+      },
+      "lifetime": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 60,
+        "fn": 17,
+        "precision": null,
+        "recall": 0,
+        "specificity": 1,
+        "f1": null
+      },
+      "rawFindings": {
+        "semgrep": 8,
+        "cppcheck": 0,
+        "interval": 1,
+        "lifetime": 0
+      },
+      "rawFindingDistribution": [
+        {
+          "engine": "semgrep",
+          "cwe": "CWE-787",
+          "ruleId": "rules.cwe-787-direct-indexed-write",
+          "count": 8
+        },
+        {
+          "engine": "vulsdetector-interval",
+          "cwe": "CWE-191",
+          "ruleId": "vulsdetector-interval-underflow",
+          "count": 1
+        }
+      ],
+      "scannerErrors": {
+        "semgrep": 0,
+        "cppcheck": 0
+      },
+      "evidence": {
+        "evaluatedFindings": 1,
+        "decisiveFindings": 1,
+        "decisiveCoverage": 1,
+        "violationSupported": 1,
+        "violationSupportedPrecision": 1,
+        "safetyEvidenced": 0,
+        "safetyEvidencePrecision": null,
+        "unresolved": 0,
+        "unavailable": 0
+      }
+    },
+    "frozenTestOpenedOnce": true,
+    "frozenTestTuningProhibited": true
+  },
+  "externalBehavior": {
+    "repositories": 7,
+    "sourceFiles": 504,
+    "findings": 881,
+    "findingsByEngine": {
+      "semgrep": 832,
+      "cppcheck": 49
+    },
+    "evidenceOutcomes": {
+      "unresolved": 875,
+      "bounded-safety-evidenced": 6
+    },
+    "decisiveEvidenceCoverage": 0.00681044267877412,
+    "scannerErrors": 174,
+    "accuracyClaim": false
+  },
+  "verification": {
+    "focusedSuites": {
+      "corpus": "114/114 expectations",
+      "adjudication": "78 checks",
+      "evidenceContract": "30 checks",
+      "compilerFacts": "15 checks",
+      "intervalAnalyzer": "7 checks",
+      "functionSummaries": "8 checks",
+      "constraintSolver": "6 checks",
+      "sanitizerConfirmation": "3 checks"
+    },
+    "integration": "passed: 7 Semgrep, 5 Cppcheck, 3 CodeQL findings",
+    "packageSmoke": "passed: 6 required artifacts",
+    "vsix": "vulsdetector-0.1.0.vsix",
+    "vsixSha256": "9fc3fc01ab89b8a0000867e33458e7f4afe780c73c204cd50f956e1a096a4e61"
+  },
+  "limitations": [
+    "Frozen-v2 candidate recall is 5.9% (1/17); the target was not achieved.",
+    "The validation partition had zero true-positive candidate detections; all eight false leads were correctly safety-evidenced.",
+    "The lifetime engine abstains on structured control flow until path-sensitive control-flow modeling is implemented.",
+    "The external repository sample is unlabeled and had 174 scanner errors; it is behavioral evidence only.",
+    "ASan/UBSan confirmation remains unavailable with the current Windows GCC sanitizer runtime and never counts a clean run as safety.",
+    "CodeQL fixes remain blocked from automatic application."
+  ],
+  "manifestSha256": "6d4a93bcf457f186a224ded5cded938fbfce0e893b354b6ddd62152b15625f8c"
+}

@@ -1,0 +1,11 @@
+Running evaluate_unresolved_ranking tests...
+  ok   metric arithmetic and basic ranking
+  ok   empty input handled gracefully (reports null/na)
+  ok   no positives handled without division by zero
+  ok   k larger than n clamped to actual population size
+  ok   malformed input throws descriptive validation error
+  ok   sparse alerts with missing fields use defaults safely
+  ok   non-unresolved findings excluded from unresolved pile
+  ok   exact ties preserve stable input ordering in both arms
+
+All evaluate_unresolved_ranking checks passed.

@@ -1,0 +1,111 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "CodeQL",
+          "semanticVersion": "2.16.0",
+          "rules": [
+            {
+              "id": "cpp/unbounded-write",
+              "name": "cpp/unbounded-write",
+              "shortDescription": { "text": "Potentially unbounded write" },
+              "fullDescription": { "text": "Writing to a buffer using a length derived from unchecked input can overflow the buffer." },
+              "help": { "text": "" },
+              "properties": {
+                "tags": ["security", "external/cwe/cwe-787"],
+                "precision": "high",
+                "security-severity": "9.3"
+              }
+            },
+            {
+              "id": "cpp/unused-static-function",
+              "name": "cpp/unused-static-function",
+              "shortDescription": { "text": "Unused static function" },
+              "fullDescription": { "text": "A static function that is never called." },
+              "help": { "text": "" },
+              "properties": {
+                "tags": ["maintainability"]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "cpp/unbounded-write",
+          "message": { "text": "This write may overflow $@ using a length that flows from unchecked input." },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": { "uri": "src/vuln.c" },
+                "region": { "startLine": 12, "startColumn": 5, "endLine": 12, "endColumn": 34 }
+              }
+            }
+          ],
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": { "uri": "src/vuln.c" },
+                          "region": { "startLine": 4, "startColumn": 12, "endLine": 4, "endColumn": 24 }
+                        },
+                        "message": { "text": "len is assigned from an unchecked request field here." }
+                      }
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": { "uri": "src/vuln.c" },
+                          "region": { "startLine": 12, "startColumn": 5, "endLine": 12, "endColumn": 34 }
+                        },
+                        "message": { "text": "len reaches this memcpy call without a bounds check." }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "cpp/unused-static-function",
+          "message": { "text": "This static function 'helper' is never called." },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": { "uri": "src/other.c" },
+                "region": { "startLine": 20, "startColumn": 1, "endLine": 20, "endColumn": 1 }
+              }
+            }
+          ],
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": { "uri": "src/other.c" },
+                          "region": { "startLine": 20, "startColumn": 1, "endLine": 20, "endColumn": 1 }
+                        },
+                        "message": { "text": "helper is declared here." }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+PASS discovers build database and preserves context while stripping outputs
+PASS arguments override an unsafe command string
+PASS explicit relative and absolute database paths
+PASS multiple configurations have stable IDs and one disclosed default
+PASS unknown selection cannot run a default profile
+PASS Windows command quoting preserves backslashes and spaces
+PASS shell wrappers, expansion and compound commands never run
+PASS unsupported plugin/actions and extra inputs are blocked
+PASS an unrelated -o prefix is preserved rather than silently deleted
+PASS GCC remains GCC; AST capability is explicit
+PASS clang-cl uses its own driver grammar
+PASS MSVC does not receive GCC flags or AST switches
+PASS response files are expanded and hashed before invocation
+PASS response files enforce boundaries, cycles, size and missing input
+PASS forced/generated headers are read and hashed, never generated
+PASS ambiguous header needs an explicit owner; owner context is retained
+PASS malformed and nonmatching databases remain visible limitations
+PASS untrusted workspaces and virtual URIs cannot invoke a compiler
+PASS missing compiler and unknown drivers cannot be substituted
+PASS MSVC grammar rejects GNU context flags
+PASS forced includes follow cwd then declared include search directories
+PASS trust is checked again when preparing an invocation
+PASS an owner does not make a missing or out-of-root header eligible
+PASS output-looking context and side-effect flags are not silently discarded
+PASS cache wrappers require explicit authorization and direct compiler argv
+PASS database bytes and response nesting are bounded
+PASS compatibility wrappers use the selected profile and explicit trust
+PASS compiler facts never substitute Clang for a GCC project
+PASS missing database compiler cannot trigger automatic fallback
+PASS explicit selected configurations and generated dependency hashes
+PASS duplicate named configurations cannot silently pick different flags
+PASS invalid build working directory is never substituted
+PASS nested workspace roots resolve their own database and relative overrides
+PASS C++ drivers retain their default language for a .c input
+PASS Microsoft fallback defaults use Microsoft standard switches
+PASS declared header hashing rejects oversized files before reading contents
+36 build configuration scenarios passed
+[rtk] /!\ No hook installed — run `rtk init -g` for automatic token savings

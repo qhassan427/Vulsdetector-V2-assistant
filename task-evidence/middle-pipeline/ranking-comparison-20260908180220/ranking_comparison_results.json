@@ -1,0 +1,1202 @@
+{
+  "dataset": {
+    "totalAlerts": 30,
+    "totalTPs": 7,
+    "totalFPs": 23,
+    "splits": {
+      "development": {
+        "total": 20,
+        "tps": 5
+      },
+      "validation": {
+        "total": 10,
+        "tps": 2
+      }
+    },
+    "totalClusters": 29
+  },
+  "comparisons": {
+    "individual": {
+      "r0_risk": {
+        "metricsAtK": {
+          "k_1": {
+            "k": 1,
+            "tpCount": 1,
+            "precision": 1,
+            "recall": 0.1429
+          },
+          "k_3": {
+            "k": 3,
+            "tpCount": 3,
+            "precision": 1,
+            "recall": 0.4286
+          },
+          "k_5": {
+            "k": 5,
+            "tpCount": 5,
+            "precision": 1,
+            "recall": 0.7143
+          },
+          "k_10": {
+            "k": 10,
+            "tpCount": 5,
+            "precision": 0.5,
+            "recall": 0.7143
+          },
+          "k_20": {
+            "k": 20,
+            "tpCount": 7,
+            "precision": 0.35,
+            "recall": 1
+          }
+        },
+        "mrr": 1,
+        "firstTPRank": 1,
+        "tpRanks": [
+          {
+            "id": "ASSIMP-003-a558836335fde988",
+            "project": "assimp",
+            "cwe": "CWE-401",
+            "rank": 1
+          },
+          {
+            "id": "MEMCACHED-003-42549c114c094c64",
+            "project": "memcached",
+            "cwe": "CWE-401",
+            "rank": 2
+          },
+          {
+            "id": "MEMCACHED-004-2ec033c062d2025d",
+            "project": "memcached",
+            "cwe": "CWE-476",
+            "rank": 3
+          },
+          {
+            "id": "MEMCACHED-006-2ff080b02858b804",
+            "project": "memcached",
+            "cwe": "CWE-476",
+            "rank": 4
+          },
+          {
+            "id": "MEMCACHED-009-84a2572d241e7a50",
+            "project": "memcached",
+            "cwe": "CWE-190",
+            "rank": 5
+          },
+          {
+            "id": "LIBWEBSOCKETS-001-2ceab3308c07eb37",
+            "project": "libwebsockets",
+            "cwe": "CWE-788",
+            "rank": 15
+          },
+          {
+            "id": "LIBWEBSOCKETS-007-4dbb7bd5c3c2fa18",
+            "project": "libwebsockets",
+            "cwe": "CWE-401",
+            "rank": 20
+          }
+        ]
+      },
+      "r1_proximity_ladder": {
+        "metricsAtK": {
+          "k_1": {
+            "k": 1,
+            "tpCount": 1,
+            "precision": 1,
+            "recall": 0.1429
+          },
+          "k_3": {
+            "k": 3,
+            "tpCount": 3,
+            "precision": 1,
+            "recall": 0.4286
+          },
+          "k_5": {
+            "k": 5,
+            "tpCount": 4,
+            "precision": 0.8,
+            "recall": 0.5714
+          },
+          "k_10": {
+            "k": 10,
+            "tpCount": 5,
+            "precision": 0.5,
+            "recall": 0.7143
+          },
+          "k_20": {
+            "k": 20,
+            "tpCount": 6,
+            "precision": 0.3,
+            "recall": 0.8571
+          }
+        },
+        "mrr": 1,
+        "firstTPRank": 1,
+        "tpRanks": [
+          {
+            "id": "MEMCACHED-004-2ec033c062d2025d",
+            "project": "memcached",
+            "cwe": "CWE-476",
+            "rank": 1
+          },
+          {
+            "id": "MEMCACHED-009-84a2572d241e7a50",
+            "project": "memcached",
+            "cwe": "CWE-190",
+            "rank": 2
+          },
+          {
+            "id": "MEMCACHED-006-2ff080b02858b804",
+            "project": "memcached",
+            "cwe": "CWE-476",
+            "rank": 3
+          },
+          {
+            "id": "ASSIMP-003-a558836335fde988",
+            "project": "assimp",
+            "cwe": "CWE-401",
+            "rank": 5
+          },
+          {
+            "id": "MEMCACHED-003-42549c114c094c64",
+            "project": "memcached",
+            "cwe": "CWE-401",
+            "rank": 6
+          },
+          {
+            "id": "LIBWEBSOCKETS-001-2ceab3308c07eb37",
+            "project": "libwebsockets",
+            "cwe": "CWE-788",
+            "rank": 13
+          },
+          {
+            "id": "LIBWEBSOCKETS-007-4dbb7bd5c3c2fa18",
+            "project": "libwebsockets",
+            "cwe": "CWE-401",
+            "rank": 26
+          }
+        ]
+      },
+      "spearmanCorrelation": 0.8554,
+      "overlapAtK": {
+        "top_3": 33.3,
+        "top_5": 80,
+        "top_10": 90,
+        "top_20": 80
+      }
+    },
+    "cluster": {
+      "totalClusters": 29,
+      "r0_cluster_risk": {
+        "metricsAtK": {
+          "k_1": {
+            "k": 1,
+            "tpCount": 1,
+            "precision": 1,
+            "recall": 0.1429
+          },
+          "k_3": {
+            "k": 3,
+            "tpCount": 3,
+            "precision": 1,
+            "recall": 0.4286
+          },
+          "k_5": {
+            "k": 5,
+            "tpCount": 5,
+            "precision": 1,
+            "recall": 0.7143
+          },
+          "k_10": {
+            "k": 10,
+            "tpCount": 5,
+            "precision": 0.5,
+            "recall": 0.7143
+          },
+          "k_20": {
+            "k": 20,
+            "tpCount": 6,
+            "precision": 0.3,
+            "recall": 0.8571
+          }
+        },
+        "mrr": 1,
+        "firstTPRank": 1,
+        "tpRanks": [
+          {
+            "id": "ASSIMP-003-a558836335fde988",
+            "project": "assimp",
+            "cwe": "CWE-401",
+            "rank": 1
+          },
+          {
+            "id": "MEMCACHED-009-84a2572d241e7a50",
+            "project": "memcached",
+            "cwe": "CWE-190",
+            "rank": 2
+          },
+          {
+            "id": "MEMCACHED-004-2ec033c062d2025d",
+            "project": "memcached",
+            "cwe": "CWE-476",
+            "rank": 3
+          },
+          {
+            "id": "MEMCACHED-006-2ff080b02858b804",
+            "project": "memcached",
+            "cwe": "CWE-476",
+            "rank": 4
+          },
+          {
+            "id": "MEMCACHED-003-42549c114c094c64",
+            "project": "memcached",
+            "cwe": "CWE-401",
+            "rank": 5
+          },
+          {
+            "id": "LIBWEBSOCKETS-001-2ceab3308c07eb37",
+            "project": "libwebsockets",
+            "cwe": "CWE-788",
+            "rank": 17
+          },
+          {
+            "id": "LIBWEBSOCKETS-007-4dbb7bd5c3c2fa18",
+            "project": "libwebsockets",
+            "cwe": "CWE-401",
+            "rank": 23
+          }
+        ]
+      },
+      "r1_cluster_proximity": {
+        "metricsAtK": {
+          "k_1": {
+            "k": 1,
+            "tpCount": 1,
+            "precision": 1,
+            "recall": 0.1429
+          },
+          "k_3": {
+            "k": 3,
+            "tpCount": 3,
+            "precision": 1,
+            "recall": 0.4286
+          },
+          "k_5": {
+            "k": 5,
+            "tpCount": 4,
+            "precision": 0.8,
+            "recall": 0.5714
+          },
+          "k_10": {
+            "k": 10,
+            "tpCount": 5,
+            "precision": 0.5,
+            "recall": 0.7143
+          },
+          "k_20": {
+            "k": 20,
+            "tpCount": 6,
+            "precision": 0.3,
+            "recall": 0.8571
+          }
+        },
+        "mrr": 1,
+        "firstTPRank": 1,
+        "tpRanks": [
+          {
+            "id": "MEMCACHED-009-84a2572d241e7a50",
+            "project": "memcached",
+            "cwe": "CWE-190",
+            "rank": 1
+          },
+          {
+            "id": "MEMCACHED-004-2ec033c062d2025d",
+            "project": "memcached",
+            "cwe": "CWE-476",
+            "rank": 2
+          },
+          {
+            "id": "MEMCACHED-006-2ff080b02858b804",
+            "project": "memcached",
+            "cwe": "CWE-476",
+            "rank": 3
+          },
+          {
+            "id": "ASSIMP-003-a558836335fde988",
+            "project": "assimp",
+            "cwe": "CWE-401",
+            "rank": 5
+          },
+          {
+            "id": "MEMCACHED-003-42549c114c094c64",
+            "project": "memcached",
+            "cwe": "CWE-401",
+            "rank": 6
+          },
+          {
+            "id": "LIBWEBSOCKETS-001-2ceab3308c07eb37",
+            "project": "libwebsockets",
+            "cwe": "CWE-788",
+            "rank": 14
+          },
+          {
+            "id": "LIBWEBSOCKETS-007-4dbb7bd5c3c2fa18",
+            "project": "libwebsockets",
+            "cwe": "CWE-401",
+            "rank": 27
+          }
+        ]
+      },
+      "overlapAtKClusters": {
+        "top_3": 66.7,
+        "top_5": 80,
+        "top_10": 90,
+        "top_20": 85
+      }
+    },
+    "splitBreakdown": {
+      "development": {
+        "r0_individual": {
+          "metricsAtK": {
+            "k_1": {
+              "k": 1,
+              "tpCount": 1,
+              "precision": 1,
+              "recall": 0.2
+            },
+            "k_3": {
+              "k": 3,
+              "tpCount": 3,
+              "precision": 1,
+              "recall": 0.6
+            },
+            "k_5": {
+              "k": 5,
+              "tpCount": 5,
+              "precision": 1,
+              "recall": 1
+            },
+            "k_10": {
+              "k": 10,
+              "tpCount": 5,
+              "precision": 0.5,
+              "recall": 1
+            },
+            "k_20": {
+              "k": 20,
+              "tpCount": 5,
+              "precision": 0.25,
+              "recall": 1
+            }
+          },
+          "mrr": 1,
+          "firstTPRank": 1,
+          "tpRanks": [
+            {
+              "id": "ASSIMP-003-a558836335fde988",
+              "project": "assimp",
+              "cwe": "CWE-401",
+              "rank": 1
+            },
+            {
+              "id": "MEMCACHED-003-42549c114c094c64",
+              "project": "memcached",
+              "cwe": "CWE-401",
+              "rank": 2
+            },
+            {
+              "id": "MEMCACHED-004-2ec033c062d2025d",
+              "project": "memcached",
+              "cwe": "CWE-476",
+              "rank": 3
+            },
+            {
+              "id": "MEMCACHED-006-2ff080b02858b804",
+              "project": "memcached",
+              "cwe": "CWE-476",
+              "rank": 4
+            },
+            {
+              "id": "MEMCACHED-009-84a2572d241e7a50",
+              "project": "memcached",
+              "cwe": "CWE-190",
+              "rank": 5
+            }
+          ]
+        },
+        "r1_individual": {
+          "metricsAtK": {
+            "k_1": {
+              "k": 1,
+              "tpCount": 1,
+              "precision": 1,
+              "recall": 0.2
+            },
+            "k_3": {
+              "k": 3,
+              "tpCount": 3,
+              "precision": 1,
+              "recall": 0.6
+            },
+            "k_5": {
+              "k": 5,
+              "tpCount": 4,
+              "precision": 0.8,
+              "recall": 0.8
+            },
+            "k_10": {
+              "k": 10,
+              "tpCount": 5,
+              "precision": 0.5,
+              "recall": 1
+            },
+            "k_20": {
+              "k": 20,
+              "tpCount": 5,
+              "precision": 0.25,
+              "recall": 1
+            }
+          },
+          "mrr": 1,
+          "firstTPRank": 1,
+          "tpRanks": [
+            {
+              "id": "MEMCACHED-004-2ec033c062d2025d",
+              "project": "memcached",
+              "cwe": "CWE-476",
+              "rank": 1
+            },
+            {
+              "id": "MEMCACHED-009-84a2572d241e7a50",
+              "project": "memcached",
+              "cwe": "CWE-190",
+              "rank": 2
+            },
+            {
+              "id": "MEMCACHED-006-2ff080b02858b804",
+              "project": "memcached",
+              "cwe": "CWE-476",
+              "rank": 3
+            },
+            {
+              "id": "ASSIMP-003-a558836335fde988",
+              "project": "assimp",
+              "cwe": "CWE-401",
+              "rank": 5
+            },
+            {
+              "id": "MEMCACHED-003-42549c114c094c64",
+              "project": "memcached",
+              "cwe": "CWE-401",
+              "rank": 6
+            }
+          ]
+        }
+      },
+      "validation": {
+        "r0_individual": {
+          "metricsAtK": {
+            "k_1": {
+              "k": 1,
+              "tpCount": 0,
+              "precision": 0,
+              "recall": 0
+            },
+            "k_3": {
+              "k": 3,
+              "tpCount": 1,
+              "precision": 0.3333,
+              "recall": 0.5
+            },
+            "k_5": {
+              "k": 5,
+              "tpCount": 1,
+              "precision": 0.2,
+              "recall": 0.5
+            },
+            "k_10": {
+              "k": 10,
+              "tpCount": 2,
+              "precision": 0.2,
+              "recall": 1
+            },
+            "k_20": {
+              "k": 20,
+              "tpCount": 2,
+              "precision": 0.1,
+              "recall": 1
+            }
+          },
+          "mrr": 0.5,
+          "firstTPRank": 2,
+          "tpRanks": [
+            {
+              "id": "LIBWEBSOCKETS-001-2ceab3308c07eb37",
+              "project": "libwebsockets",
+              "cwe": "CWE-788",
+              "rank": 2
+            },
+            {
+              "id": "LIBWEBSOCKETS-007-4dbb7bd5c3c2fa18",
+              "project": "libwebsockets",
+              "cwe": "CWE-401",
+              "rank": 7
+            }
+          ]
+        },
+        "r1_individual": {
+          "metricsAtK": {
+            "k_1": {
+              "k": 1,
+              "tpCount": 0,
+              "precision": 0,
+              "recall": 0
+            },
+            "k_3": {
+              "k": 3,
+              "tpCount": 1,
+              "precision": 0.3333,
+              "recall": 0.5
+            },
+            "k_5": {
+              "k": 5,
+              "tpCount": 1,
+              "precision": 0.2,
+              "recall": 0.5
+            },
+            "k_10": {
+              "k": 10,
+              "tpCount": 2,
+              "precision": 0.2,
+              "recall": 1
+            },
+            "k_20": {
+              "k": 20,
+              "tpCount": 2,
+              "precision": 0.1,
+              "recall": 1
+            }
+          },
+          "mrr": 0.5,
+          "firstTPRank": 2,
+          "tpRanks": [
+            {
+              "id": "LIBWEBSOCKETS-001-2ceab3308c07eb37",
+              "project": "libwebsockets",
+              "cwe": "CWE-788",
+              "rank": 2
+            },
+            {
+              "id": "LIBWEBSOCKETS-007-4dbb7bd5c3c2fa18",
+              "project": "libwebsockets",
+              "cwe": "CWE-401",
+              "rank": 9
+            }
+          ]
+        }
+      }
+    }
+  },
+  "findingsComparison": [
+    {
+      "id": "ASSIMP-001-6f72e31ee0c79acf",
+      "project": "assimp",
+      "split": "development",
+      "cwe": "CWE-416",
+      "isTP": false,
+      "score": 0,
+      "r0_indiv_rank": 28,
+      "r1_indiv_rank": 30,
+      "rank_delta_r1_minus_r0": 2,
+      "ladderTier": "likely_false_positive",
+      "ladderKey": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "ASSIMP-002-df2b0e9b0c3a7fb0",
+      "project": "assimp",
+      "split": "development",
+      "cwe": "CWE-125",
+      "isTP": false,
+      "score": 0,
+      "r0_indiv_rank": 29,
+      "r1_indiv_rank": 29,
+      "rank_delta_r1_minus_r0": 0,
+      "ladderTier": "likely_false_positive",
+      "ladderKey": [
+        0,
+        1,
+        4,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "ASSIMP-003-a558836335fde988",
+      "project": "assimp",
+      "split": "development",
+      "cwe": "CWE-401",
+      "isTP": true,
+      "score": 0.7532,
+      "r0_indiv_rank": 1,
+      "r1_indiv_rank": 5,
+      "rank_delta_r1_minus_r0": 4,
+      "ladderTier": "likely",
+      "ladderKey": [
+        0,
+        3,
+        0,
+        1,
+        0.7531999999999999,
+        1
+      ]
+    },
+    {
+      "id": "ASSIMP-004-eeb74ad8ccd0e16a",
+      "project": "assimp",
+      "split": "development",
+      "cwe": "CWE-125",
+      "isTP": false,
+      "score": 0.6524,
+      "r0_indiv_rank": 6,
+      "r1_indiv_rank": 4,
+      "rank_delta_r1_minus_r0": -2,
+      "ladderTier": "likely",
+      "ladderKey": [
+        0,
+        3,
+        1,
+        1,
+        0.6524,
+        1
+      ]
+    },
+    {
+      "id": "ASSIMP-005-9e56d047affe9485",
+      "project": "assimp",
+      "split": "development",
+      "cwe": "CWE-125",
+      "isTP": false,
+      "score": 0.4,
+      "r0_indiv_rank": 8,
+      "r1_indiv_rank": 8,
+      "rank_delta_r1_minus_r0": 0,
+      "ladderTier": "uncertain",
+      "ladderKey": [
+        0,
+        2,
+        1,
+        1,
+        0.39999999999999997,
+        1
+      ]
+    },
+    {
+      "id": "ASSIMP-006-8479affffe1bde89",
+      "project": "assimp",
+      "split": "development",
+      "cwe": "CWE-415",
+      "isTP": false,
+      "score": 0.35,
+      "r0_indiv_rank": 12,
+      "r1_indiv_rank": 11,
+      "rank_delta_r1_minus_r0": -1,
+      "ladderTier": "uncertain",
+      "ladderKey": [
+        0,
+        2,
+        1,
+        1,
+        0.35,
+        1
+      ]
+    },
+    {
+      "id": "ASSIMP-007-9211ad992198dea6",
+      "project": "assimp",
+      "split": "development",
+      "cwe": "CWE-22",
+      "isTP": false,
+      "score": 0.4,
+      "r0_indiv_rank": 9,
+      "r1_indiv_rank": 23,
+      "rank_delta_r1_minus_r0": 14,
+      "ladderTier": "uncertain",
+      "ladderKey": [
+        0,
+        2,
+        0,
+        1,
+        0.39999999999999997,
+        1
+      ]
+    },
+    {
+      "id": "ASSIMP-008-6967fcd8aa00144a",
+      "project": "assimp",
+      "split": "development",
+      "cwe": "CWE-134",
+      "isTP": false,
+      "score": 0.35,
+      "r0_indiv_rank": 13,
+      "r1_indiv_rank": 12,
+      "rank_delta_r1_minus_r0": -1,
+      "ladderTier": "uncertain",
+      "ladderKey": [
+        0,
+        2,
+        1,
+        1,
+        0.35,
+        1
+      ]
+    },
+    {
+      "id": "ASSIMP-009-27ed51065413828e",
+      "project": "assimp",
+      "split": "development",
+      "cwe": "CWE-22",
+      "isTP": false,
+      "score": 0.35,
+      "r0_indiv_rank": 14,
+      "r1_indiv_rank": 24,
+      "rank_delta_r1_minus_r0": 10,
+      "ladderTier": "uncertain",
+      "ladderKey": [
+        0,
+        2,
+        0,
+        1,
+        0.35,
+        1
+      ]
+    },
+    {
+      "id": "ASSIMP-010-d6219739aea75a40",
+      "project": "assimp",
+      "split": "development",
+      "cwe": "CWE-787",
+      "isTP": false,
+      "score": 0,
+      "r0_indiv_rank": 30,
+      "r1_indiv_rank": 28,
+      "rank_delta_r1_minus_r0": -2,
+      "ladderTier": "likely_false_positive",
+      "ladderKey": [
+        0,
+        1,
+        5,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "MEMCACHED-001-f28d1694b7979f0e",
+      "project": "memcached",
+      "split": "development",
+      "cwe": "CWE-476",
+      "isTP": false,
+      "score": 0.4,
+      "r0_indiv_rank": 10,
+      "r1_indiv_rank": 9,
+      "rank_delta_r1_minus_r0": -1,
+      "ladderTier": "uncertain",
+      "ladderKey": [
+        0,
+        2,
+        1,
+        1,
+        0.39999999999999997,
+        1
+      ]
+    },
+    {
+      "id": "MEMCACHED-002-cd90a727951ffe35",
+      "project": "memcached",
+      "split": "development",
+      "cwe": "CWE-476",
+      "isTP": false,
+      "score": 0.4,
+      "r0_indiv_rank": 11,
+      "r1_indiv_rank": 10,
+      "rank_delta_r1_minus_r0": -1,
+      "ladderTier": "uncertain",
+      "ladderKey": [
+        0,
+        2,
+        1,
+        1,
+        0.39999999999999997,
+        1
+      ]
+    },
+    {
+      "id": "MEMCACHED-003-42549c114c094c64",
+      "project": "memcached",
+      "split": "development",
+      "cwe": "CWE-401",
+      "isTP": true,
+      "score": 0.728,
+      "r0_indiv_rank": 2,
+      "r1_indiv_rank": 6,
+      "rank_delta_r1_minus_r0": 4,
+      "ladderTier": "likely",
+      "ladderKey": [
+        0,
+        3,
+        0,
+        1,
+        0.728,
+        1
+      ]
+    },
+    {
+      "id": "MEMCACHED-004-2ec033c062d2025d",
+      "project": "memcached",
+      "split": "development",
+      "cwe": "CWE-476",
+      "isTP": true,
+      "score": 0.728,
+      "r0_indiv_rank": 3,
+      "r1_indiv_rank": 1,
+      "rank_delta_r1_minus_r0": -2,
+      "ladderTier": "likely",
+      "ladderKey": [
+        0,
+        3,
+        4,
+        1,
+        0.728,
+        1
+      ]
+    },
+    {
+      "id": "MEMCACHED-005-d55062e9a2955219",
+      "project": "memcached",
+      "split": "development",
+      "cwe": "CWE-119",
+      "isTP": false,
+      "score": 0.35,
+      "r0_indiv_rank": 24,
+      "r1_indiv_rank": 19,
+      "rank_delta_r1_minus_r0": -5,
+      "ladderTier": "uncertain",
+      "ladderKey": [
+        0,
+        2,
+        1,
+        1,
+        0.35,
+        1
+      ]
+    },
+    {
+      "id": "MEMCACHED-006-2ff080b02858b804",
+      "project": "memcached",
+      "split": "development",
+      "cwe": "CWE-476",
+      "isTP": true,
+      "score": 0.728,
+      "r0_indiv_rank": 4,
+      "r1_indiv_rank": 3,
+      "rank_delta_r1_minus_r0": -1,
+      "ladderTier": "likely",
+      "ladderKey": [
+        0,
+        3,
+        1,
+        1,
+        0.728,
+        1
+      ]
+    },
+    {
+      "id": "MEMCACHED-007-3444b1d4b2706b04",
+      "project": "memcached",
+      "split": "development",
+      "cwe": "CWE-119",
+      "isTP": false,
+      "score": 0.35,
+      "r0_indiv_rank": 25,
+      "r1_indiv_rank": 20,
+      "rank_delta_r1_minus_r0": -5,
+      "ladderTier": "uncertain",
+      "ladderKey": [
+        0,
+        2,
+        1,
+        1,
+        0.35,
+        1
+      ]
+    },
+    {
+      "id": "MEMCACHED-008-91a37ea1a3f6e364",
+      "project": "memcached",
+      "split": "development",
+      "cwe": "CWE-788",
+      "isTP": false,
+      "score": 0.35,
+      "r0_indiv_rank": 26,
+      "r1_indiv_rank": 21,
+      "rank_delta_r1_minus_r0": -5,
+      "ladderTier": "uncertain",
+      "ladderKey": [
+        0,
+        2,
+        1,
+        1,
+        0.35,
+        1
+      ]
+    },
+    {
+      "id": "MEMCACHED-009-84a2572d241e7a50",
+      "project": "memcached",
+      "split": "development",
+      "cwe": "CWE-190",
+      "isTP": true,
+      "score": 0.728,
+      "r0_indiv_rank": 5,
+      "r1_indiv_rank": 2,
+      "rank_delta_r1_minus_r0": -3,
+      "ladderTier": "likely",
+      "ladderKey": [
+        0,
+        3,
+        4,
+        1,
+        0.728,
+        1
+      ]
+    },
+    {
+      "id": "MEMCACHED-010-2aa3dea9c0a2e05a",
+      "project": "memcached",
+      "split": "development",
+      "cwe": "CWE-476",
+      "isTP": false,
+      "score": 0.35,
+      "r0_indiv_rank": 27,
+      "r1_indiv_rank": 22,
+      "rank_delta_r1_minus_r0": -5,
+      "ladderTier": "uncertain",
+      "ladderKey": [
+        0,
+        2,
+        1,
+        1,
+        0.35,
+        1
+      ]
+    },
+    {
+      "id": "LIBWEBSOCKETS-001-2ceab3308c07eb37",
+      "project": "libwebsockets",
+      "split": "validation",
+      "cwe": "CWE-788",
+      "isTP": true,
+      "score": 0.35,
+      "r0_indiv_rank": 15,
+      "r1_indiv_rank": 13,
+      "rank_delta_r1_minus_r0": -2,
+      "ladderTier": "uncertain",
+      "ladderKey": [
+        0,
+        2,
+        1,
+        1,
+        0.35,
+        1
+      ]
+    },
+    {
+      "id": "LIBWEBSOCKETS-002-c268faa426f07b03",
+      "project": "libwebsockets",
+      "split": "validation",
+      "cwe": "CWE-22",
+      "isTP": false,
+      "score": 0.6524,
+      "r0_indiv_rank": 7,
+      "r1_indiv_rank": 7,
+      "rank_delta_r1_minus_r0": 0,
+      "ladderTier": "likely",
+      "ladderKey": [
+        0,
+        3,
+        0,
+        1,
+        0.6524,
+        1
+      ]
+    },
+    {
+      "id": "LIBWEBSOCKETS-003-f5d55d4e29c3ac98",
+      "project": "libwebsockets",
+      "split": "validation",
+      "cwe": "CWE-787",
+      "isTP": false,
+      "score": 0.35,
+      "r0_indiv_rank": 16,
+      "r1_indiv_rank": 14,
+      "rank_delta_r1_minus_r0": -2,
+      "ladderTier": "uncertain",
+      "ladderKey": [
+        0,
+        2,
+        1,
+        1,
+        0.35,
+        1
+      ]
+    },
+    {
+      "id": "LIBWEBSOCKETS-004-d780356327dc017e",
+      "project": "libwebsockets",
+      "split": "validation",
+      "cwe": "CWE-22",
+      "isTP": false,
+      "score": 0.35,
+      "r0_indiv_rank": 17,
+      "r1_indiv_rank": 25,
+      "rank_delta_r1_minus_r0": 8,
+      "ladderTier": "uncertain",
+      "ladderKey": [
+        0,
+        2,
+        0,
+        1,
+        0.35,
+        1
+      ]
+    },
+    {
+      "id": "LIBWEBSOCKETS-005-608639fbca90bbd9",
+      "project": "libwebsockets",
+      "split": "validation",
+      "cwe": "CWE-119",
+      "isTP": false,
+      "score": 0.35,
+      "r0_indiv_rank": 18,
+      "r1_indiv_rank": 15,
+      "rank_delta_r1_minus_r0": -3,
+      "ladderTier": "uncertain",
+      "ladderKey": [
+        0,
+        2,
+        1,
+        1,
+        0.35,
+        1
+      ]
+    },
+    {
+      "id": "LIBWEBSOCKETS-006-64cc2d4ee6e9e417",
+      "project": "libwebsockets",
+      "split": "validation",
+      "cwe": "CWE-476",
+      "isTP": false,
+      "score": 0.35,
+      "r0_indiv_rank": 19,
+      "r1_indiv_rank": 16,
+      "rank_delta_r1_minus_r0": -3,
+      "ladderTier": "uncertain",
+      "ladderKey": [
+        0,
+        2,
+        1,
+        1,
+        0.35,
+        1
+      ]
+    },
+    {
+      "id": "LIBWEBSOCKETS-007-4dbb7bd5c3c2fa18",
+      "project": "libwebsockets",
+      "split": "validation",
+      "cwe": "CWE-401",
+      "isTP": true,
+      "score": 0.35,
+      "r0_indiv_rank": 20,
+      "r1_indiv_rank": 26,
+      "rank_delta_r1_minus_r0": 6,
+      "ladderTier": "uncertain",
+      "ladderKey": [
+        0,
+        2,
+        0,
+        1,
+        0.35,
+        1
+      ]
+    },
+    {
+      "id": "LIBWEBSOCKETS-008-681109f08a38fe06",
+      "project": "libwebsockets",
+      "split": "validation",
+      "cwe": "CWE-125",
+      "isTP": false,
+      "score": 0.35,
+      "r0_indiv_rank": 21,
+      "r1_indiv_rank": 17,
+      "rank_delta_r1_minus_r0": -4,
+      "ladderTier": "uncertain",
+      "ladderKey": [
+        0,
+        2,
+        1,
+        1,
+        0.35,
+        1
+      ]
+    },
+    {
+      "id": "LIBWEBSOCKETS-009-0aba1ea71a7a0bb8",
+      "project": "libwebsockets",
+      "split": "validation",
+      "cwe": "CWE-22",
+      "isTP": false,
+      "score": 0.35,
+      "r0_indiv_rank": 22,
+      "r1_indiv_rank": 27,
+      "rank_delta_r1_minus_r0": 5,
+      "ladderTier": "uncertain",
+      "ladderKey": [
+        0,
+        2,
+        0,
+        1,
+        0.35,
+        1
+      ]
+    },
+    {
+      "id": "LIBWEBSOCKETS-010-c70462eb31687e5d",
+      "project": "libwebsockets",
+      "split": "validation",
+      "cwe": "CWE-190",
+      "isTP": false,
+      "score": 0.35,
+      "r0_indiv_rank": 23,
+      "r1_indiv_rank": 18,
+      "rank_delta_r1_minus_r0": -5,
+      "ladderTier": "uncertain",
+      "ladderKey": [
+        0,
+        2,
+        1,
+        1,
+        0.35,
+        1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "project": "arduinojson",
+  "commit": "7823e4a62b17ea0ee81bdd4e79911c94e637f964",
+  "split": "expanded",
+  "eligible_candidates": 25,
+  "alerts_sampled": 10,
+  "alerts": [
+    {
+      "anonymous_review_id": "ARDUINOJSON-001-c6f5135f5df5f4c7",
+      "project": "arduinojson",
+      "commit": "7823e4a62b17ea0ee81bdd4e79911c94e637f964",
+      "engine": "semgrep",
+      "engines": [
+        "semgrep"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cwe-125-memcpy-src-unbounded",
+      "cwe": "CWE-125",
+      "file": "src/ArduinoJson/Array/Utilities.hpp",
+      "start_line": 96,
+      "end_line": 96,
+      "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.\n",
+      "code_slice": "inline size_t copyArray(JsonVariantConst src, char (&dst)[N]) {\n  JsonString s = src;\n  size_t len = N - 1;\n  if (len > s.size())\n    len = s.size();\n  memcpy(dst, s.c_str(), len);\n  dst[len] = 0;\n  return 1;\n}\n\n// Copies values from a JsonDocument to an array.",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "ARDUINOJSON-002-3d15baa1a67966e2",
+      "project": "arduinojson",
+      "commit": "7823e4a62b17ea0ee81bdd4e79911c94e637f964",
+      "engine": "semgrep",
+      "engines": [
+        "semgrep"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cwe-787-unbounded-indexed-write-increment",
+      "cwe": "CWE-787",
+      "file": "src/ArduinoJson/Memory/StringBuilder.hpp",
+      "start_line": 66,
+      "end_line": 66,
+      "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.\n",
+      "code_slice": "\n  void append(char c) {\n    if (node_ && size_ == node_->length)\n      node_ = resources_->resizeString(node_, size_ * 2U + 1);\n    if (node_)\n      node_->data[size_++] = c;\n  }\n\n  bool isValid() const {\n    return node_ != nullptr;\n  }",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "ARDUINOJSON-003-4231a3fe65f26207",
+      "project": "arduinojson",
+      "commit": "7823e4a62b17ea0ee81bdd4e79911c94e637f964",
+      "engine": "semgrep",
+      "engines": [
+        "semgrep"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cwe-125-memcpy-src-unbounded",
+      "cwe": "CWE-125",
+      "file": "src/ArduinoJson/MsgPack/MsgPackBinary.hpp",
+      "start_line": 66,
+      "end_line": 66,
+      "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.\n",
+      "code_slice": "        ptr[4] = uint8_t(src.size() & 0xff);\n        break;\n      default:\n        ARDUINOJSON_ASSERT(false);\n    }\n    memcpy(ptr + headerSize, src.data(), src.size());\n    data->setRawString(str);\n    return true;\n  }\n\n  static MsgPackBinary fromJson(JsonVariantConst src) {",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "ARDUINOJSON-004-d13d9ffb9f992c4b",
+      "project": "arduinojson",
+      "commit": "7823e4a62b17ea0ee81bdd4e79911c94e637f964",
+      "engine": "semgrep",
+      "engines": [
+        "semgrep"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cwe-787-unbounded-indexed-write-increment",
+      "cwe": "CWE-787",
+      "file": "src/ArduinoJson/Serialization/Writers/ArduinoStringWriter.hpp",
+      "start_line": 30,
+      "end_line": 30,
+      "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.\n",
+      "code_slice": "\n  size_t write(uint8_t c) {\n    if (size_ + 1 >= bufferCapacity)\n      if (flush() != 0)\n        return 0;\n    buffer_[size_++] = static_cast<char>(c);\n    return 1;\n  }\n\n  size_t write(const uint8_t* s, size_t n) {\n    for (size_t i = 0; i < n; i++) {",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "ARDUINOJSON-005-75d5c77de98ecd40",
+      "project": "arduinojson",
+      "commit": "7823e4a62b17ea0ee81bdd4e79911c94e637f964",
+      "engine": "semgrep",
+      "engines": [
+        "semgrep"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cwe-787-pointer-increment-write",
+      "cwe": "CWE-787",
+      "file": "src/ArduinoJson/Json/Utf8.hpp",
+      "start_line": 24,
+      "end_line": 24,
+      "message": "CWE-787: Pointer-increment write can run past the destination buffer if the destination limit is not enforced.\n",
+      "code_slice": "    // a buffer to store the string in reverse\n    char buf[5];\n    char* p = buf;\n\n    *(p++) = 0;\n    *(p++) = char((codepoint32 | 0x80) & 0xBF);\n    uint16_t codepoint16 = uint16_t(codepoint32 >> 6);\n    if (codepoint16 < 0x20) {  // 0x800\n      *(p++) = char(codepoint16 | 0xC0);\n    } else {\n      *(p++) = char((codepoint16 | 0x80) & 0xBF);",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "ARDUINOJSON-006-5dfb51935619be6b",
+      "project": "arduinojson",
+      "commit": "7823e4a62b17ea0ee81bdd4e79911c94e637f964",
+      "engine": "semgrep",
+      "engines": [
+        "semgrep"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cwe-787-pointer-increment-write",
+      "cwe": "CWE-787",
+      "file": "src/ArduinoJson/Json/Utf8.hpp",
+      "start_line": 23,
+      "end_line": 23,
+      "message": "CWE-787: Pointer-increment write can run past the destination buffer if the destination limit is not enforced.\n",
+      "code_slice": "  } else {\n    // a buffer to store the string in reverse\n    char buf[5];\n    char* p = buf;\n\n    *(p++) = 0;\n    *(p++) = char((codepoint32 | 0x80) & 0xBF);\n    uint16_t codepoint16 = uint16_t(codepoint32 >> 6);\n    if (codepoint16 < 0x20) {  // 0x800\n      *(p++) = char(codepoint16 | 0xC0);\n    } else {",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "ARDUINOJSON-007-84cdc02a96334ec9",
+      "project": "arduinojson",
+      "commit": "7823e4a62b17ea0ee81bdd4e79911c94e637f964",
+      "engine": "semgrep",
+      "engines": [
+        "semgrep"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cwe-119-memcpy-no-bounds",
+      "cwe": "CWE-119",
+      "file": "src/ArduinoJson/MsgPack/MsgPackBinary.hpp",
+      "start_line": 66,
+      "end_line": 66,
+      "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.\n",
+      "code_slice": "        ptr[4] = uint8_t(src.size() & 0xff);\n        break;\n      default:\n        ARDUINOJSON_ASSERT(false);\n    }\n    memcpy(ptr + headerSize, src.data(), src.size());\n    data->setRawString(str);\n    return true;\n  }\n\n  static MsgPackBinary fromJson(JsonVariantConst src) {",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "ARDUINOJSON-008-dc0db14b09992b07",
+      "project": "arduinojson",
+      "commit": "7823e4a62b17ea0ee81bdd4e79911c94e637f964",
+      "engine": "semgrep",
+      "engines": [
+        "semgrep"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cwe-125-memcpy-src-unbounded",
+      "cwe": "CWE-125",
+      "file": "src/ArduinoJson/MsgPack/MsgPackDeserializer.hpp",
+      "start_line": 331,
+      "end_line": 331,
+      "message": "CWE-125: memcpy() length not bounded by sizeof(source) --- potential out-of-bounds read.\n",
+      "code_slice": "\n    char* p = stringBuffer_.reserve(totalSize);\n    if (!p)\n      return DeserializationError::NoMemory;\n\n    memcpy(p, header, headerSize);\n\n    auto err = readBytes(p + headerSize, n);\n    if (err)\n      return err;\n",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "ARDUINOJSON-009-af52c986e6f5f1b9",
+      "project": "arduinojson",
+      "commit": "7823e4a62b17ea0ee81bdd4e79911c94e637f964",
+      "engine": "semgrep",
+      "engines": [
+        "semgrep"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cwe-119-memcpy-no-bounds",
+      "cwe": "CWE-119",
+      "file": "src/ArduinoJson/Memory/MemoryPoolList.hpp",
+      "start_line": 191,
+      "end_line": 191,
+      "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.\n",
+      "code_slice": "\n    if (pools_ == preallocatedPools_) {\n      newPools = allocator->allocate(newCapacity * sizeof(Pool));\n      if (!newPools)\n        return false;\n      memcpy(newPools, preallocatedPools_, sizeof(preallocatedPools_));\n    } else {\n      newPools = allocator->reallocate(pools_, newCapacity * sizeof(Pool));\n      if (!newPools)\n        return false;\n    }",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    },
+    {
+      "anonymous_review_id": "ARDUINOJSON-010-18170cd46e7b3d0a",
+      "project": "arduinojson",
+      "commit": "7823e4a62b17ea0ee81bdd4e79911c94e637f964",
+      "engine": "semgrep",
+      "engines": [
+        "semgrep"
+      ],
+      "engine_agreement": false,
+      "rule_id": "cwe-119-memcpy-no-bounds",
+      "cwe": "CWE-119",
+      "file": "src/ArduinoJson/Array/Utilities.hpp",
+      "start_line": 96,
+      "end_line": 96,
+      "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.\n",
+      "code_slice": "inline size_t copyArray(JsonVariantConst src, char (&dst)[N]) {\n  JsonString s = src;\n  size_t len = N - 1;\n  if (len > s.size())\n    len = s.size();\n  memcpy(dst, s.c_str(), len);\n  dst[len] = 0;\n  return 1;\n}\n\n// Copies values from a JsonDocument to an array.",
+      "reviewer_decision": null,
+      "reviewer_notes": null
+    }
+  ]
+}

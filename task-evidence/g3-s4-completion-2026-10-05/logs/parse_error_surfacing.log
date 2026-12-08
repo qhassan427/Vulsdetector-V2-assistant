@@ -1,0 +1,15 @@
+parse-error extraction
+  ok   a total syntax error is reported as an unreadable file
+  ok   PartialParsing carries its spans and is reported as partial
+  ok   a total failure outranks a partial one for the same file
+  ok   order does not matter: partial after total still yields total
+  ok   a clean scan reports nothing -- no false coverage warnings
+  ok   unrelated error kinds are ignored, not misreported as parse failures
+  ok   a pathless error still attributes to the file when scanning exactly one
+  ok   a pathless error is dropped when the batch is ambiguous
+  ok   several distinct files each get their own entry
+  ok   one PartialParsing error spanning many files reports all of them
+  ok   nested partial spans and ambiguous equal basenames never guess an owner
+
+all parse-error surfacing tests passed
+[rtk] /!\ No hook installed — run `rtk init -g` for automatic token savings

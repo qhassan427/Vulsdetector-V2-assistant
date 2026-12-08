@@ -1,0 +1,25 @@
+--- Phase 3: Gemini Flash Context-Lookup Pilot Tests ---
+  ok   selectPilotAlerts selects unresolved alerts with concrete premises and caps at 3
+  ok   buildCandidateCatalog discovers declarations and assigns deterministic IDs
+  ok   buildLookupPrompt enforces <12000 character limit and includes strict JSON schema
+  ok   assertCloudAllowed synchronously blocks cloud requests under privacy mode
+  ok   dispatchGeminiLookupProposal handles mock responses and 429 backoff
+  ok   dispatchGeminiLookupProposal respects cancellationToken
+  ok   runContextLookupPilot executes 3 alerts, validates facts, updates findings and writes evidence
+  ok   runContextLookupPilot reuses cached proposals on identical findings and inputs
+  ok   runContextLookupPilot blocks requests and returns 0 selected when privacyMode is active
+  ok   runContextLookupPilot rejects commit if source is modified before verification
+  ok   buildLookupPrompt and executeLookupAndVerify safely neutralize hostile prompt injections
+  ok   empty candidate catalog abstains immediately without dispatching network request
+  ok   runContextLookupPilot captures and verifies deterministic sourceFiles manifest
+  ok   runContextLookupPilot strictly caps maxAlerts at 3 even if higher value is passed
+  ok   buildLookupPrompt incremental budgeting preserves schema and closing delimiters under 10 long declarations
+  ok   computeDependencyHash detects byte changes when size and timestamp are identical
+  ok   getPilotGeminiApiKey reads only secretStorage and ignores process.env and config
+  ok   runContextLookupPilotCommand sends 0 requests when modal confirmation is cancelled
+  ok   runContextLookupPilotCommand aborts with 0 requests if scan generation changes during confirmation
+  ok   runContextLookupPilot tracks logical alerts vs actual HTTP attempts accurately
+  ok   runContextLookupPilotCommand aborts with 0 requests when generation changes during source discovery
+  ok   runContextLookupPilot stops before the next request when approved generation changes
+
+Results: 22 passed, 0 failed.

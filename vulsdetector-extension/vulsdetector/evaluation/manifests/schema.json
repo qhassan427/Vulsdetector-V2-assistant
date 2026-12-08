@@ -1,0 +1,64 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "VulsDetectorEvaluationManifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "project",
+    "repository",
+    "commit",
+    "split",
+    "language",
+    "license",
+    "local_directory",
+    "target_alerts",
+    "scanner_rules_sha256",
+    "collection_status"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "project": {
+      "type": "string",
+      "minLength": 1
+    },
+    "repository": {
+      "type": "string"
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{40}$"
+    },
+    "split": {
+      "type": "string",
+      "enum": ["development", "validation", "sealed_test", "expanded"]
+    },
+    "language": {
+      "type": "string",
+      "enum": ["C", "C++", "C/C++"]
+    },
+    "license": {
+      "type": "string",
+      "minLength": 1
+    },
+    "local_directory": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_alerts": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "scanner_rules_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{64}$"
+    },
+    "collection_status": {
+      "type": "string",
+      "enum": ["pending", "cloned", "scanned", "sampled", "shortfall", "completed"]
+    }
+  },
+  "additionalProperties": true
+}

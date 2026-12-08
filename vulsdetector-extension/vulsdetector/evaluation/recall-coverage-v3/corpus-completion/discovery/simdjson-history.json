@@ -1,0 +1,198 @@
+{
+  "project": "simdjson/simdjson",
+  "remote": "https://github.com/simdjson/simdjson.git",
+  "head": "7fa77b1e4ba2a21c97d97adc48e4cd8b9d1e7faa",
+  "commitsInspected": 3890,
+  "items": [
+    {
+      "project": "simdjson/simdjson",
+      "revision": "20b28712ffce8320237b75a587d35a2e89140577",
+      "parents": [
+        "d9fc0a7ca3888b3409e57ffd871711d3447e202a"
+      ],
+      "title": "fix: prevent parse_unpadded 1-byte OOB on truncated nested JSON (#2817)",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/simdjson/simdjson/commit/20b28712ffce8320237b75a587d35a2e89140577"
+    },
+    {
+      "project": "simdjson/simdjson",
+      "revision": "04c41fc7fd0cb01621b2bc4eebc4520e30d422dc",
+      "parents": [
+        "6816b847cc5682078d316aafe5bdb72ffb9d7946"
+      ],
+      "title": "Remove unused add_overflow from all architecture backends (#2790)",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/simdjson/simdjson/commit/04c41fc7fd0cb01621b2bc4eebc4520e30d422dc"
+    },
+    {
+      "project": "simdjson/simdjson",
+      "revision": "e3720ba824500473a20d095779afc129511c832f",
+      "parents": [
+        "8e6bac94877f2d3d026000d36ce81e0aaf38d26f"
+      ],
+      "title": "Treat 20-digit positive overflows as big integers (#2793)",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/simdjson/simdjson/commit/e3720ba824500473a20d095779afc129511c832f"
+    },
+    {
+      "project": "simdjson/simdjson",
+      "revision": "7d30ff25747459193cbf1c3ef7c57ca37649b4cd",
+      "parents": [
+        "42c047a927aed385dd3ca72ee07dd1d82c964015"
+      ],
+      "title": "JSON Pointer array index overflow handling (#2713)",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/simdjson/simdjson/commit/7d30ff25747459193cbf1c3ef7c57ca37649b4cd"
+    },
+    {
+      "project": "simdjson/simdjson",
+      "revision": "9803884546df49c62864c1e5628a07ca28e6ccb0",
+      "parents": [
+        "b9b20be80e9e89c77fb5e7b27d69896000da31cd"
+      ],
+      "title": "overflow patch.",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/simdjson/simdjson/commit/9803884546df49c62864c1e5628a07ca28e6ccb0"
+    },
+    {
+      "project": "simdjson/simdjson",
+      "revision": "f01641e46325261d7803de820632fe85fb6e135c",
+      "parents": [
+        "65e59ccf9b3bf47f5d9bd9d83b4098e5f5ebac57"
+      ],
+      "title": "overflow patch.",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/simdjson/simdjson/commit/f01641e46325261d7803de820632fe85fb6e135c"
+    },
+    {
+      "project": "simdjson/simdjson",
+      "revision": "c0a952687d74881427db4a657aeaac356b066d1a",
+      "parents": [
+        "307ddd44150fbe70c1a1211e2ed9dbf5212b91b9"
+      ],
+      "title": "Add overflow checks in padded_string_builder::reserve (#2653)",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/simdjson/simdjson/commit/c0a952687d74881427db4a657aeaac356b066d1a"
+    },
+    {
+      "project": "simdjson/simdjson",
+      "revision": "307ddd44150fbe70c1a1211e2ed9dbf5212b91b9",
+      "parents": [
+        "21657455eddd82867a1caa63ef19c9a5cb01212e"
+      ],
+      "title": "Avoid overflow in padded_string_builder::reserve (#2654)",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/simdjson/simdjson/commit/307ddd44150fbe70c1a1211e2ed9dbf5212b91b9"
+    },
+    {
+      "project": "simdjson/simdjson",
+      "revision": "c3d45c7758c1e9a78f074addd425bae0b22e34fe",
+      "parents": [
+        "3fda1b9c7de5a71474787aa086d26c37e812fc63"
+      ],
+      "title": "refactor process_json_path_of_child_element from recursion to loop in order to prevent stack overflow",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/simdjson/simdjson/commit/c3d45c7758c1e9a78f074addd425bae0b22e34fe"
+    },
+    {
+      "project": "simdjson/simdjson",
+      "revision": "9b67497ed0fdb65beff56fb9b6ac8f08f139d5ac",
+      "parents": [
+        "0336684df79f5794be1a5e017af9fbec024f6ea4"
+      ],
+      "title": "Allows field::unescape_key to take in a string parameter + additional dev. checks for string overflow (#2224)",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/simdjson/simdjson/commit/9b67497ed0fdb65beff56fb9b6ac8f08f139d5ac"
+    },
+    {
+      "project": "simdjson/simdjson",
+      "revision": "60b6a16edc26ce1e2f0367cd4dce8d2a7822acc0",
+      "parents": [
+        "2ceca3e510dce19b33d4c9337862e08634d6afc3"
+      ],
+      "title": "Let us stress the memory overflow in more tests.",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/simdjson/simdjson/commit/60b6a16edc26ce1e2f0367cd4dce8d2a7822acc0"
+    },
+    {
+      "project": "simdjson/simdjson",
+      "revision": "c4a312e6c3e67483f346753bb7e4dd71164f7350",
+      "parents": [
+        "06349583297b7a31daaca462dcdbb93b1db63120"
+      ],
+      "title": "Fix strict overflow warning",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/simdjson/simdjson/commit/c4a312e6c3e67483f346753bb7e4dd71164f7350"
+    },
+    {
+      "project": "simdjson/simdjson",
+      "revision": "ce678fd986a3aa3526bc9a91574c8db5e4cd104f",
+      "parents": [
+        "9d693da8529edac0df5fa2e7f4fce6d05700fe7e"
+      ],
+      "title": "Fix GCC 7 strict-overflow warning",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/simdjson/simdjson/commit/ce678fd986a3aa3526bc9a91574c8db5e4cd104f"
+    },
+    {
+      "project": "simdjson/simdjson",
+      "revision": "2ce5f69defc611bde0234922a1045bf9f195fe6c",
+      "parents": [
+        "796588900cde2df3e7d974d4250f057ff204a80f"
+      ],
+      "title": "fix recently introduced overflow (#1060)",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/simdjson/simdjson/commit/2ce5f69defc611bde0234922a1045bf9f195fe6c"
+    },
+    {
+      "project": "simdjson/simdjson",
+      "revision": "d3c089130d20dbcc148ba459593cf71112c2b07c",
+      "parents": [
+        "e0f3060527457d7b5e1d6441378ce844c79b48a3"
+      ],
+      "title": "Check overflow without reparsing integers",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/simdjson/simdjson/commit/d3c089130d20dbcc148ba459593cf71112c2b07c"
+    },
+    {
+      "project": "simdjson/simdjson",
+      "revision": "75545ff70da12574bb3f82dd7bbcd1ada510570f",
+      "parents": [
+        "3c6ef83046fa9c3b814fedb33b6a2a3f1108e095"
+      ],
+      "title": "ref qualify parser methods to avoid use of dangling objects (#703)",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/simdjson/simdjson/commit/75545ff70da12574bb3f82dd7bbcd1ada510570f"
+    },
+    {
+      "project": "simdjson/simdjson",
+      "revision": "cf493254b72e89ac01cd1a02615d8e31c07d039a",
+      "parents": [
+        "c97eb41dc6e54329a73805ce9ce3c3efdd08ab8f"
+      ],
+      "title": "fix integer overflow in subnormal_power10 (#355)",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/simdjson/simdjson/commit/cf493254b72e89ac01cd1a02615d8e31c07d039a"
+    },
+    {
+      "project": "simdjson/simdjson",
+      "revision": "4d6ed2b2c18238fce9cb92f0c2cfd9faa027e355",
+      "parents": [
+        "bda6361ca9b6fdb3a93adc2a20801f07ba0573e4"
+      ],
+      "title": "Tape capacity increase by 32 bytes to allow for expected overflow.",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/simdjson/simdjson/commit/4d6ed2b2c18238fce9cb92f0c2cfd9faa027e355"
+    },
+    {
+      "project": "simdjson/simdjson",
+      "revision": "b52bcfb84ef16242a7de5d7e51f7a7f1320c7dab",
+      "parents": [
+        "237d83885da63535bbaa3690b721b6625768af06"
+      ],
+      "title": "Avoiding stackoverflow.",
+      "status": "unreviewed-upstream-history-candidate",
+      "url": "https://github.com/simdjson/simdjson/commit/b52bcfb84ef16242a7de5d7e51f7a7f1320c7dab"
+    }
+  ]
+}

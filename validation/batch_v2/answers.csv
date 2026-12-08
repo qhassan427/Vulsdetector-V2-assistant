@@ -1,0 +1,38 @@
+id,verdict,confidence,note
+V01,false_positive,high,"dest is char buf[8] at all three call sites (vi.c:666,802,809); src scratch[8]; copy is exactly 8. Bounded both sides."
+V02,false_positive,high,"tkstr[10] takes exactly 10 bytes. keywords/builtins are 10-char space-padded fields; 19 and 27 entries, matching the tkin..tkgetline and tkatan2..tksubstr enum ranges, and tk is range-checked. Longest name is 8 chars so strchr always finds a space in-buffer."
+V03,false_positive,high,The very next line does exactly what the rule prescribes: next_command[sizeof(toybuf)-1] = toybuf[sizeof(toybuf)-1] = 0. Destination is explicitly terminated.
+V04,true_positive,high,"kconfig malloc() is unchecked and prop is dereferenced. Reported line is two lines after the first deref (the memset), but the missing-check defect is real."
+V05,true_positive,medium,"malloc((TBLN+1)*sizeof(ushort)) is unchecked and lut is dereferenced. Strictly the first deref is the earlier lut[i] write, so with lut==NULL the flagged line is not reached; the defect itself is real. Note the applied patch fixes a different bug (OOB read at lut[C.data_maximum])."
+V06,true_positive,high,malloc() unchecked; the flagged memset is the first dereference. Clean instance of the reported condition.
+V07,false_positive,high,"src prefix is u_char[16] and dst v6_prefix is u_char[16]; the copy is exactly 16. The real CVE in this function is the len<1 vs len<10 guard shown in the patch, not this memcpy."
+V08,false_positive,high,"Format is a string literal wrapped in _()/gettext(); toybox kconfig defines gettext as an identity cast when NLS is off (lkc.h:18,41). newname is passed as a %s argument, never as the format. No attacker-controlled format string."
+V09,true_positive,high,kconfig malloc() unchecked before menu-> dereferences.
+V10,false_positive,high,"inpos is 8 initially and the leading-zero loop returns 0 if it reaches 0, so inpos is in [1,8] - always one digit. ""%8X%n"" is 5 chars plus NUL = exactly sizeof(pattern)==6. Cannot overflow."
+V11,false_positive,high,100-1 is a compile-time constant 99 with no unsigned operand; no underflow is possible and the buffer is new char[100].
+V12,true_positive,high,calloc() result is dereferenced on the immediately following line with no NULL check. The applied patch addresses a different issue (DWG_OPTS_INDXF flag).
+V13,false_positive,high,"The if(!p) check is present in the flagged snippet itself and returns -1 before any -> dereference. The genuine bug here is the dangling list entry on the realloc failure path, which is a different rule."
+V14,false_positive,high,"The scan loop stops at NUL or space, and the write happens only when *ptr is non-NUL, so it is always inside the getline() buffer."
+V15,true_positive,high,"calloc() unchecked before blank->next. Build-time script so severity is low, but the reported condition holds."
+V16,false_positive,high,"sizeof(char)*64 is 1*64, both compile-time constants; nothing attacker-influenced and no overflow possible."
+V17,false_positive,high,The NULL check on the x_meta calloc is in the flagged snippet itself and returns MOBI_MALLOC_FAILED. Every calloc in this function is checked.
+V18,true_positive,high,"malloc() unchecked. When in is the empty string the copy loop does not run, so the flagged chr[len++]=0 is itself the first dereference of a possibly-NULL pointer."
+V19,false_positive,high,"psacl_padded is NULL-checked immediately after the malloc, in the flagged snippet. The real vulnerability is the unsigned short overflow of required_size (a CWE-190/787 issue), which this CWE-476 rule does not describe."
+V20,false_positive,high,"fi->type is char[10] (lsof.c:42); ""sock"" needs 5 bytes. Bounded by construction."
+V21,false_positive,high,"The flagged call writes a 7-char constant into szTmp[256]. The real overflow in this function is the later unbounded loop over pszValue, which is what the patch guards - the analyzer landed on a safe line in a genuinely vulnerable function."
+V22,true_positive,high,malloc(sizeof(struct Pair)) unchecked before pair->subnodes and the flagged pair->key. The patch targets a different bug (use of pair->added after free).
+V23,false_positive,high,"fi->type is char[10]; ""unknown"" needs 8 bytes. Bounded. (The unflagged strcpy(fi->fd, fd) on the previous line is the more interesting one.)"
+V24,false_positive,high,"dls6->lease_nip6 is char[16] and both call sites pass 16-byte buffers (static uint8_t nip6[16] at dhcpd.c:1461, and dls6->lease_nip6 at 1574). Copy is exactly 16. Note the analyzer missed the genuinely unbounded memcpy(dls6->duid, duid, duid_len) three lines earlier into a 20-byte field."
+V25,false_positive,high,"The calloc result is guarded by if(name) before any dereference, in the flagged snippet."
+V26,false_positive,high,100*sizeof(char) is a compile-time constant; no overflow and the result is NULL-checked.
+V27,true_positive,medium,"The allocation is outside the excerpt, but upstream cli/caff.c has channel_reorder = malloc(num_descriptions) immediately followed by the flagged memset with no NULL check. The same file allocates caf_channel_layout unchecked, visible in the excerpt."
+V28,false_positive,high,"sa_data in struct sockaddr is 14 bytes and the copy is 6, so the source read is in-bounds; the only caller passes uint8_t mac[7] (dhcp6.c:196)."
+V29,false_positive,high,vi_buf is char[16] and the count is 16. Exactly bounded.
+V30,false_positive,high,"The source is the literal ""..."" (4 bytes with NUL) and 3 bytes are read. In-bounds."
+V31,true_positive,high,"final_command is char*[128] and x is incremented once per non-empty strsep token over toybuf (char[4096]), with no cap. An inittab command with 128 or more tokens writes past the array, including the final_command[x]=NULL store. Requires control of inittab, so low severity, but the index really is unconstrained."
+V32,true_positive,high,malloc(menu_width+1) is unchecked before strncpy and the menu_item[...] index write.
+V33,false_positive,high,"error->source is char[JSON_ERROR_SOURCE_LENGTH] == char[80] (jansson.h:150,156) and 3 bytes are written. The following strncpy writes exactly 77 more at offset 3, filling the buffer precisely."
+V34,false_positive,high,"vis is char[16] and the worst case content is ""M-"" plus ""^X"" = 4 chars plus NUL. Cannot overflow."
+V35,false_positive,high,"address is char[256] and the memset count is 255, so no out-of-bounds write. The real bug is the unbounded sprintf(address, ""%s:%s"", url, port) below it, which this alert does not describe."
+V36,false_positive,high,"A 6-char constant into szTmp[256]. Same shape as V21: safe line, genuinely vulnerable function, overflow is in the later loop."
+V37,true_positive,high,kconfig malloc() unchecked before e->type. Same pattern as V04/V06/V09.

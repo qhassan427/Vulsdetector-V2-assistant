@@ -1,0 +1,84 @@
+diff --git a/src/libical/icalmime.c b/src/libical/icalmime.c
+index b58b58b8..26184323 100644
+--- a/src/libical/icalmime.c
++++ b/src/libical/icalmime.c
+@@ -224,7 +224,6 @@ icalcomponent *icalmime_parse(char *(*get_string)(char *s, size_t size, void *d)
+             icalcomponent_add_property(
+                 comp,
+                 icalproperty_vanew_xlicerror(temp, errParam, (void *)0));
+-            icalparameter_free(errParam);
+         }
+ 
+         if (parts[i].header.major != SSPM_NO_MAJOR_TYPE &&
+diff --git a/src/libical/icalvalue.c b/src/libical/icalvalue.c
+index a8107a83..5bbf8c8d 100644
+--- a/src/libical/icalvalue.c
++++ b/src/libical/icalvalue.c
+@@ -473,7 +473,6 @@ static icalvalue *icalvalue_new_from_string_with_error(icalvalue_kind kind,
+                      str, icalvalue_kind_to_string(kind));
+             errParam = icalparameter_new_xlicerrortype(ICAL_XLICERRORTYPE_VALUEPARSEERROR);
+             *error = icalproperty_vanew_xlicerror(temp, errParam, (void *)0);
+-            icalparameter_free(errParam);
+         }
+         break;
+     }
+@@ -618,7 +617,6 @@ static icalvalue *icalvalue_new_from_string_with_error(icalvalue_kind kind,
+                      str, icalvalue_kind_to_string(kind));
+             errParam = icalparameter_new_xlicerrortype(ICAL_XLICERRORTYPE_VALUEPARSEERROR);
+             *error = icalproperty_vanew_xlicerror(temp, errParam, (void *)0);
+-            icalparameter_free(errParam);
+         }
+     } break;
+ 
+@@ -733,7 +731,6 @@ static icalvalue *icalvalue_new_from_string_with_error(icalvalue_kind kind,
+ 
+             errParam = icalparameter_new_xlicerrortype(ICAL_XLICERRORTYPE_VALUEPARSEERROR);
+             *error = icalproperty_vanew_xlicerror(temp, errParam, (void *)0);
+-            icalparameter_free(errParam);
+         }
+ 
+         snprintf(temp, TMP_BUF_SIZE,
+@@ -756,7 +753,6 @@ static icalvalue *icalvalue_new_from_string_with_error(icalvalue_kind kind,
+ 
+         errParam = icalparameter_new_xlicerrortype(ICAL_XLICERRORTYPE_VALUEPARSEERROR);
+         *error = icalproperty_vanew_xlicerror(temp, errParam, (void *)0);
+-        icalparameter_free(errParam);
+     }
+ #if defined(__GNUC__) && !defined(__clang__)
+ #pragma GCC diagnostic pop
+diff --git a/src/libicalvcard/vcardvalue.c b/src/libicalvcard/vcardvalue.c
+index 15160b4f..8ddfa666 100644
+--- a/src/libicalvcard/vcardvalue.c
++++ b/src/libicalvcard/vcardvalue.c
+@@ -299,7 +299,6 @@ static vcardvalue *vcardvalue_new_from_string_with_error(vcardvalue_kind kind,
+                      str, vcardvalue_kind_to_string(kind));
+             errParam = vcardparameter_new_xlicerrortype(VCARD_XLICERRORTYPE_VALUEPARSEERROR);
+             *error = vcardproperty_vanew_xlicerror(temp, errParam, (void *)0);
+-            vcardparameter_free(errParam);
+         }
+         break;
+     }
+@@ -364,7 +363,6 @@ static vcardvalue *vcardvalue_new_from_string_with_error(vcardvalue_kind kind,
+                      str, vcardvalue_kind_to_string(kind));
+             errParam = vcardparameter_new_xlicerrortype(VCARD_XLICERRORTYPE_VALUEPARSEERROR);
+             *error = vcardproperty_vanew_xlicerror(temp, errParam, (void *)0);
+-            vcardparameter_free(errParam);
+         }
+         break;
+     }
+@@ -457,7 +455,6 @@ static vcardvalue *vcardvalue_new_from_string_with_error(vcardvalue_kind kind,
+ 
+             errParam = vcardparameter_new_xlicerrortype(VCARD_XLICERRORTYPE_VALUEPARSEERROR);
+             *error = vcardproperty_vanew_xlicerror(temp, errParam, (void *)0);
+-            vcardparameter_free(errParam);
+         }
+ 
+         snprintf(temp, TMP_BUF_SIZE,
+@@ -476,7 +473,6 @@ static vcardvalue *vcardvalue_new_from_string_with_error(vcardvalue_kind kind,
+ 
+         errParam = vcardparameter_new_xlicerrortype(VCARD_XLICERRORTYPE_VALUEPARSEERROR);
+         *error = vcardproperty_vanew_xlicerror(temp, errParam, (void *)0);
+-        vcardparameter_free(errParam);
+     }
+ 
+     return value;

@@ -1,0 +1,44 @@
+VulsDetector activated
+VulsDetector Live: published 1 finding(s) in 559ms.
+VulsDetector Live: published 0 finding(s) in 326ms.
+Skipping CodeQL integration: CodeQL skip flag is enabled.
+VulsDetector integration tests passed (7 Semgrep findings, 5 Cppcheck findings, 0 CodeQL findings).
+(node:18660) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+A new version of Semgrep is available. See https://semgrep.dev/docs/upgrading
+
+A new version of Semgrep is available. See https://semgrep.dev/docs/upgrading
+
+A new version of Semgrep is available. See https://semgrep.dev/docs/upgrading
+
+A new version of Semgrep is available. See https://semgrep.dev/docs/upgrading
+
+A new version of Semgrep is available. See https://semgrep.dev/docs/upgrading
+
+A new version of Semgrep is available. See https://semgrep.dev/docs/upgrading
+
+A new version of Semgrep is available. See https://semgrep.dev/docs/upgrading
+
+A new version of Semgrep is available. See https://semgrep.dev/docs/upgrading
+
+A new version of Semgrep is available. See https://semgrep.dev/docs/upgrading
+
+A new version of Semgrep is available. See https://semgrep.dev/docs/upgrading
+
+A new version of Semgrep is available. See https://semgrep.dev/docs/upgrading
+
+A new version of Semgrep is available. See https://semgrep.dev/docs/upgrading
+
+A new version of Semgrep is available. See https://semgrep.dev/docs/upgrading
+
+A new version of Semgrep is available. See https://semgrep.dev/docs/upgrading
+Semgrep error: spawn vulsdetector-definitely-missing-semgrep ENOENT
+Cppcheck error: spawn vulsdetector-definitely-missing-cppcheck ENOENT
+Cppcheck file scan failed: Error: Cppcheck failed. Check vulsdetector.cppcheckCommand and Cppcheck installation. spawn vulsdetector-definitely-missing-cppcheck ENOENT
+    at runCppcheckTargets (D:\FYP\vulsdetector-extension\vulsdetector\dist\extension.js:12905:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async D:\FYP\vulsdetector-extension\vulsdetector\dist\extension.js:17119:28
+    at async Object.scanFile (D:\FYP\vulsdetector-extension\vulsdetector\dist\extension.js:17096:3)
+    at async testFailureResilience (D:\FYP\vulsdetector-extension\vulsdetector\scripts\integration_test.cjs:1279:3)
+    at async main (D:\FYP\vulsdetector-extension\vulsdetector\scripts\integration_test.cjs:1339:3)

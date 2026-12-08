@@ -1,0 +1,37 @@
+null dereference analysis
+  ok   an unguarded dereference after malloc is proven
+  ok   an escaping negative guard evidences safety
+  ok   == NULL with exit() is a guard
+  ok   a field-qualified pointer is guarded as its own subject
+  ok   sizeof(*p) in the allocation is not the dereference
+  ok   sizeof(*p) after the guard is still not a dereference
+  ok   a positive guard protects only what its body encloses
+  ok   a non-escaping negative guard is not treated as safe
+  ok   reassignment between allocation and use abstains
+  ok   a field assignment is not read as a reassignment of the pointer
+  ok   a similarly-named variable is not mistaken for the subject
+  ok   a guard inside a string or comment does not count
+  ok   fclose counts as a dereference of a FILE*
+  ok   no allocation yields a named reason, not a verdict
+  ok   empty source abstains
+  ok   an abstention names its band
+
+subject identification (regressions from the reviewed corpus)
+  ok   the analyzer-named subject is recovered from the message
+  ok   two allocations of the same pointer abstain rather than pick one
+  ok   the reported line selects the second, unguarded acquisition
+  ok   the reported line selects the first, guarded acquisition
+  ok   a reassignment after the governing acquisition still abstains
+  ok   no acquisition before the reported line abstains
+  ok   the reported dereference is judged, not an earlier guarded one
+  ok   an unidentifiable subject among several pointers abstains
+  ok   the named subject wins over the first allocation in the function
+
+contract integration
+  ok   CWE-476 is no longer an unsupported property pack
+  ok   a guarded allocation reaches bounded-safety-evidenced
+  ok   an unguarded allocation reaches violation-supported
+  ok   an undecidable case stays unresolved with a named reason
+  ok   the cppcheck rule id routes to the pack as well
+
+all null dereference tests passed

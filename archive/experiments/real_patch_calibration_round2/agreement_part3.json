@@ -1,0 +1,43 @@
+{
+  "overlap": 13,
+  "agreements": 10,
+  "raw_agreement": 0.7692307692307693,
+  "expected_agreement": 0.38461538461538464,
+  "cohens_kappa": 0.625,
+  "primary_counts": {
+    "uncertain": 7,
+    "true_positive": 5,
+    "false_positive": 1
+  },
+  "audit_counts": {
+    "uncertain": 6,
+    "false_positive": 3,
+    "true_positive": 4
+  },
+  "passes_raw_80_percent": false,
+  "passes_kappa_0_60": true,
+  "calibration_gate_passed": false,
+  "disagreements": [
+    {
+      "review_id": "cal-real-r2-029",
+      "primary": "uncertain",
+      "audit": "false_positive",
+      "primary_reason": "`length` is `uint16_t`, giving a maximum mathematical expression value of 87,391, but its promoted arithmetic type depends on whether `int` can represent every `uint16_t` value. On a target with an `int` wider than 16 bits the expression cannot overflow, whereas on a 16-bit `int` target the unsigned promoted arithmetic can wrap. The target integer widths are absent, so the claimed arithmetic overflow cannot be decided.",
+      "audit_reason": "The input `length` is a `uint16_t`, so its maximum value is 65,535 and the mathematical allocation expression is at most 65,535 + 11 + 21,845 = 87,391. That bounded sum does not approach the normal allocation-size integer limit; replacing it with `RXPACKET_MAX_LEN` addresses a different receive-buffer sizing policy rather than establishing addition overflow."
+    },
+    {
+      "review_id": "cal-real-r2-031",
+      "primary": "uncertain",
+      "audit": "false_positive",
+      "primary_reason": "`length` is `uint16_t`, giving a maximum mathematical expression value of 87,391, but its promoted arithmetic type depends on whether `int` can represent every `uint16_t` value. On a target with an `int` wider than 16 bits the expression cannot overflow, whereas on a 16-bit `int` target the unsigned promoted arithmetic can wrap. The target integer widths are absent, so the claimed arithmetic overflow cannot be decided.",
+      "audit_reason": "Here too, `length` is a `uint16_t`, making the largest mathematical value of `length + 11 + length / 3` equal to 87,391. The supplied range therefore contradicts the reported addition-overflow condition on the ordinary target integer model, while the fixed constant reflects a different maximum-packet allocation decision."
+    },
+    {
+      "review_id": "cal-real-r2-038",
+      "primary": "true_positive",
+      "audit": "uncertain",
+      "primary_reason": "`url_address` has a fixed capacity of 256 bytes, while `url_len` may be the full `strlen(url_begin)` and is checked only for being positive. The `%.*s` conversion writes up to `url_len` characters plus a terminator, so an address segment of 256 or more characters exceeds this array. This establishes the exact unbounded `sprintf` destination write.",
+      "audit_reason": "The destination has an explicit 256-byte capacity and the output precision is `url_len`, but that length is derived from caller-provided `url`. Because the caller contract and maximum URL length are absent, the packet does not establish whether `url_len` can reach the overflowing range of 256 or more."
+    }
+  ]
+}

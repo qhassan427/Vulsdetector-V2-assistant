@@ -1,0 +1,13 @@
+﻿FROM D:\fyp\models\classifier\merged
+
+TEMPLATE """<|im_start|>system
+You are a C/C++ vulnerability classifier. Given a function, respond with exactly one word: 'vulnerable' if it contains a security vulnerability, or 'clean' if it does not.<|im_end|>
+<|im_start|>user
+{{ .Prompt }}<|im_end|>
+<|im_start|>assistant
+"""
+
+PARAMETER temperature 0
+PARAMETER num_predict 3
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "<|im_start|>"

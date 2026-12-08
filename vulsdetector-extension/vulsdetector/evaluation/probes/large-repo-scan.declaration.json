@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "probeId": "large-repo-scan-micropython-v1-24-1",
+  "populationDefinition": {
+    "description": "Full external unreviewed C/C++ repository checkout exceeding 2,000 eligible source files discovered via shipped sourceDiscovery rules without test-tree stripping",
+    "minEligibleSources": 2001
+  },
+  "targetRevisions": [
+    {
+      "repository": "micropython/micropython",
+      "origin": "https://github.com/micropython/micropython.git",
+      "tag": "v1.24.1",
+      "commit": "ecfdd5d6f9be971852003c2049600dc7b3e2a838"
+    }
+  ],
+  "exclusions": [
+    "Shipped sourceDiscovery exclusions only (VCS directories, node_modules, build outputs, non-C/C++ files)"
+  ],
+  "proofPrerequisites": [
+    "Declaration committed cleanly to git HEAD prior to executing the probe",
+    "Target revision SHA and eligible source count (> 2,000) frozen before scanner execution",
+    "Default 250-file evaluator cap preserved when --max-files is omitted; explicit --max-files=10000 supplied only for this declared large probe",
+    "Discovered, admitted, scanned, skipped, errored files, scanner versions, elapsed wall time, and memory with units & scope recorded"
+  ],
+  "settings": {
+    "maxFiles": 10000,
+    "batchSize": 250,
+    "cppcheckJobs": 2,
+    "semgrep": true,
+    "cppcheck": true,
+    "contextResolution": true
+  },
+  "threshold": {
+    "metric": "scannedFiles",
+    "operator": ">=",
+    "value": 2001
+  },
+  "onClear": {
+    "action": "ship",
+    "description": "Large-repository explicit path scanned >2,000 eligible sources with zero unscanned files and complete timing/memory provenance"
+  },
+  "onDecline": {
+    "action": "decline",
+    "description": "Measurement finished cleanly but fewer than 2,001 sources were scanned; do not claim >2,000-file readiness"
+  }
+}

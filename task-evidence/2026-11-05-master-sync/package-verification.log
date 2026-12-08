@@ -1,0 +1,60 @@
+
+> vulsdetector@0.1.0 package
+> npm run check-types && npm run lint && node esbuild.js --production && node scripts/write_build_info.cjs
+
+
+> vulsdetector@0.1.0 check-types
+> tsc --noEmit
+
+
+> vulsdetector@0.1.0 lint
+> eslint src
+
+[watch] build started
+[watch] build started
+[watch] build started
+[watch] build started
+[watch] build finished
+[watch] build finished
+[watch] build finished
+[watch] build finished
+Wrote build info to C:\Users\sfaiq\.codex\worktrees\master-sync\FYP\vulsdetector-extension\vulsdetector\dist\build-info.json (source snapshot: cb15b6024fae, 495 files)
+Executing prepublish script 'npm run vscode:prepublish'...
+(node:8384) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+> vulsdetector@0.1.0 vscode:prepublish
+> npm run package
+
+
+> vulsdetector@0.1.0 package
+> npm run check-types && npm run lint && node esbuild.js --production && node scripts/write_build_info.cjs
+
+
+> vulsdetector@0.1.0 check-types
+> tsc --noEmit
+
+
+> vulsdetector@0.1.0 lint
+> eslint src
+
+[watch] build started
+[watch] build started
+[watch] build started
+[watch] build started
+[watch] build finished
+[watch] build finished
+[watch] build finished
+[watch] build finished
+Wrote build info to C:\Users\sfaiq\.codex\worktrees\master-sync\FYP\vulsdetector-extension\vulsdetector\dist\build-info.json (source snapshot: cb15b6024fae, 495 files)
+ WARNING  LICENSE.md, LICENSE.txt or LICENSE not found
+ DONE  Packaged: C:\Users\sfaiq\.codex\visualizations\2026\11\05\01a1acc2-9362-7b42-a457-17e13a40ee52\vulsdetector-master.vsix (65 files, 496.33KB)
+Testing VSIX: C:\Users\sfaiq\.codex\visualizations\2026\11\05\01a1acc2-9362-7b42-a457-17e13a40ee52\vulsdetector-master.vsix (source: explicit CLI argument)
+  - Source snapshot bound in VSIX build-info: cb15b6024fae (495 files)
+  - Semantic provenance verified for dist/build-info.json (revision debb2c6a, builtAt drift allowed)
+VSIX smoke validation passed: vulsdetector-master.vsix
+  - Artifacts checked: 11
+  - SHA-256 verified matches: 5
+  - Defaults: liveLintEvidence='annotate', useNewReportPanel=false
+  - Z3 solver: unbundled from extension runtime (offline analysis dependency)
+  - Build info: revision debb2c6a50c24bb4fd509d4ab03cd66f3845c255 (2026-11-05T18:44:48.613Z)

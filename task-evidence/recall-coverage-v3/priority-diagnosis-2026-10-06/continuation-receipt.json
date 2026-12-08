@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-06",
+  "commit": "2e81d53abc17bc623396211faac5ab426fc010e8",
+  "branch": "codex/recall-coverage-sol",
+  "releaseDecision": "not-accepted",
+  "finalOutcomesOpened": false,
+  "scope": "bounded-development-increment",
+  "testedFiles": {
+    "docs/2026-10-06-priority-recall-investigation.md": "5e2784071183cb1a151e2154d21095a9a1853658da154b629b3d82d93d622cb3",
+    "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/development-build-contexts/README.md": "66b271ea5fad8f5f568cce3693d111709ae501f5ab2dd82452784e61b9461eab",
+    "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/development-build-contexts/build-contexts.json": "bae5adfe3072356f01b8f2ef42cd71ee55ed10c037da9f1a153b7dd84fe6d32c",
+    "vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/development-build-contexts/materialize.cjs": "75b68639ec901fd595e87a0325fae826617263f22a6dc2aa4d935dc2ebb2f564",
+    "vulsdetector-extension/vulsdetector/package.json": "cd349bcd5ddb4dfbe11c3a51be6b03abe88cf025e322f3a733e7e47d36fd7012",
+    "vulsdetector-extension/vulsdetector/rules/vulsdetector-semgrep-rules-v2.yaml": "b91a254b1308bd3b5bd1c5b79e88ffebfe28d5f9bded91ec3913bfc34ff214d8",
+    "vulsdetector-extension/vulsdetector/scripts/fixtures/rule-recall/strlen_last_read.c": "39df4a15683f0809222ef7102af99b3334671bc59f3531e230262691ab69982f",
+    "vulsdetector-extension/vulsdetector/scripts/fixtures/rule-recall/strlen_last_read.cpp": "13399201c83d402e70f918f7080f9fd73296728069262a73b28c2ca22be21c05",
+    "vulsdetector-extension/vulsdetector/scripts/rule_strlen_last_read_test.cjs": "b7164f3a9d39c5616a6f74fb644dd88e72babecb53f0d883c5f177820ab476dc"
+  },
+  "comparisons": {
+    "raw-rule-change": {
+      "vulnerableCases": 5,
+      "safeCases": 5,
+      "baselineOriginHits": 0,
+      "candidateOriginHits": 1,
+      "baselineOriginRecall": 0,
+      "candidateOriginRecall": 0.2,
+      "originRecallDeltaPercentagePoints": 20,
+      "baselineFalseAlarmRate": 0,
+      "candidateFalseAlarmRate": 0,
+      "projects": [
+        {
+          "project": "uriparser/uriparser",
+          "vulnerableCases": 2,
+          "safeCases": 2,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        },
+        {
+          "project": "zeux/pugixml",
+          "vulnerableCases": 1,
+          "safeCases": 1,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        },
+        {
+          "project": "zlib-ng/minizip-ng",
+          "vulnerableCases": 2,
+          "safeCases": 2,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 1
+        }
+      ]
+    },
+    "recovery-only": {
+      "vulnerableCases": 5,
+      "safeCases": 5,
+      "baselineOriginHits": 0,
+      "candidateOriginHits": 0,
+      "baselineOriginRecall": 0,
+      "candidateOriginRecall": 0,
+      "originRecallDeltaPercentagePoints": 0,
+      "baselineFalseAlarmRate": 0,
+      "candidateFalseAlarmRate": 0,
+      "projects": [
+        {
+          "project": "uriparser/uriparser",
+          "vulnerableCases": 2,
+          "safeCases": 2,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        },
+        {
+          "project": "zeux/pugixml",
+          "vulnerableCases": 1,
+          "safeCases": 1,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        },
+        {
+          "project": "zlib-ng/minizip-ng",
+          "vulnerableCases": 2,
+          "safeCases": 2,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        }
+      ]
+    },
+    "structural-only": {
+      "vulnerableCases": 5,
+      "safeCases": 5,
+      "baselineOriginHits": 0,
+      "candidateOriginHits": 0,
+      "baselineOriginRecall": 0,
+      "candidateOriginRecall": 0,
+      "originRecallDeltaPercentagePoints": 0,
+      "baselineFalseAlarmRate": 0,
+      "candidateFalseAlarmRate": 0,
+      "projects": [
+        {
+          "project": "uriparser/uriparser",
+          "vulnerableCases": 2,
+          "safeCases": 2,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        },
+        {
+          "project": "zeux/pugixml",
+          "vulnerableCases": 1,
+          "safeCases": 1,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        },
+        {
+          "project": "zlib-ng/minizip-ng",
+          "vulnerableCases": 2,
+          "safeCases": 2,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        }
+      ]
+    },
+    "candidate-recovery": {
+      "vulnerableCases": 5,
+      "safeCases": 5,
+      "baselineOriginHits": 0,
+      "candidateOriginHits": 1,
+      "baselineOriginRecall": 0,
+      "candidateOriginRecall": 0.2,
+      "originRecallDeltaPercentagePoints": 20,
+      "baselineFalseAlarmRate": 0,
+      "candidateFalseAlarmRate": 0,
+      "projects": [
+        {
+          "project": "uriparser/uriparser",
+          "vulnerableCases": 2,
+          "safeCases": 2,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        },
+        {
+          "project": "zeux/pugixml",
+          "vulnerableCases": 1,
+          "safeCases": 1,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        },
+        {
+          "project": "zlib-ng/minizip-ng",
+          "vulnerableCases": 2,
+          "safeCases": 2,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 1
+        }
+      ]
+    },
+    "combined": {
+      "vulnerableCases": 5,
+      "safeCases": 5,
+      "baselineOriginHits": 0,
+      "candidateOriginHits": 1,
+      "baselineOriginRecall": 0,
+      "candidateOriginRecall": 0.2,
+      "originRecallDeltaPercentagePoints": 20,
+      "baselineFalseAlarmRate": 0,
+      "candidateFalseAlarmRate": 0,
+      "projects": [
+        {
+          "project": "uriparser/uriparser",
+          "vulnerableCases": 2,
+          "safeCases": 2,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        },
+        {
+          "project": "zeux/pugixml",
+          "vulnerableCases": 1,
+          "safeCases": 1,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 0
+        },
+        {
+          "project": "zlib-ng/minizip-ng",
+          "vulnerableCases": 2,
+          "safeCases": 2,
+          "baselineOriginHits": 0,
+          "candidateOriginHits": 1
+        }
+      ]
+    }
+  },
+  "tests": [
+    {
+      "test": "rule_strlen_last_read_test",
+      "exitCode": 0,
+      "durationMs": 10954
+    },
+    {
+      "test": "rule_recall_regression_test",
+      "exitCode": 0,
+      "durationMs": 10803
+    },
+    {
+      "test": "rule_source_offset_test",
+      "exitCode": 0,
+      "durationMs": 11006
+    },
+    {
+      "test": "corpus_test",
+      "exitCode": 0,
+      "durationMs": 80250
+    },
+    {
+      "test": "adjudication_test",
+      "exitCode": 0,
+      "durationMs": 263
+    },
+    {
+      "test": "evidence_contract_test",
+      "exitCode": 0,
+      "durationMs": 306
+    },
+    {
+      "test": "soundness_audit",
+      "exitCode": 0,
+      "durationMs": 1970
+    }
+  ],
+  "package": {
+    "file": "D:/FYP/task-evidence/recall-coverage-v3/priority-diagnosis-2026-10-06/vulsdetector-0.1.0-priority-recall.vsix",
+    "sha256": "92b55f2ec049c71dc6b018659968bba1b9abfaf52b317a0e205b6323eac6b950",
+    "bytes": 499979,
+    "buildInfo": {
+      "name": "vulsdetector",
+      "version": "0.1.0",
+      "revision": "2e81d53abc17bc623396211faac5ab426fc010e8",
+      "isDirty": false,
+      "builtAt": "2026-10-06T07:39:54.358Z",
+      "rulesSha256": "b91a254b1308bd3b5bd1c5b79e88ffebfe28d5f9bded91ec3913bfc34ff214d8",
+      "sourceSnapshotSha256": "f0a999cf0247e92c1746bf0d7ec8da6f7b7eabdc489591b48bfe098cf00cbbad",
+      "sourceFileCount": 427,
+      "buildMode": "production"
+    },
+    "sourceSnapshotSha256": "f0a999cf0247e92c1746bf0d7ec8da6f7b7eabdc489591b48bfe098cf00cbbad"
+  },
+  "artifacts": {
+    "report": {
+      "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\docs\\2026-10-06-priority-recall-investigation.md",
+      "sha256": "5e2784071183cb1a151e2154d21095a9a1853658da154b629b3d82d93d622cb3"
+    },
+    "campaign": {
+      "file": "D:/FYP/task-evidence/recall-coverage-v3/priority-diagnosis-2026-10-06/named-arms-flow/summary.json",
+      "sha256": "776a1accc8e96c32cde842ab86a298ece38c5db05bfd40bd94ec20a6af5028b4"
+    },
+    "buildContextsParentReview": {
+      "file": "D:/FYP/task-evidence/recall-coverage-v3/priority-build-2026-10-06/parent-review.json",
+      "sha256": "bac2cc765afaf68b3f3dddfbcfde4150d2100ea34c5f3f4510b3fa34cc011386"
+    }
+  },
+  "preservation": {
+    "originalProduct": {
+      "checked": 64,
+      "changed": []
+    },
+    "geminiClean": true,
+    "solClean": true,
+    "oldReportsAndPlansUnmodified": true
+  },
+  "limitations": {
+    "nativeUi": "not-completed",
+    "parsingCoverageImproved": false,
+    "remainingReviewedMisses": 4,
+    "admittedCorpusMinimaMet": false,
+    "latestFullLatencyAcceptance": false
+  }
+}

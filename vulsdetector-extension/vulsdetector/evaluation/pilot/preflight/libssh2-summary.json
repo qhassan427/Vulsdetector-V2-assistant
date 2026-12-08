@@ -1,0 +1,30 @@
+{
+  "project": "libssh2",
+  "repository": "https://github.com/libssh2/libssh2.git",
+  "commit": "fe667c60b1630ecf6df13f30ca1c1e58f6583d11",
+  "license": "MIT",
+  "timestamp": "2026-07-26T23:44:34.381588+00:00",
+  "scan_duration_seconds": 41.62,
+  "eligible_source_files": 67,
+  "raw_security_findings": 0,
+  "deduped_candidate_locations": 0,
+  "after_three_per_rule_cap": 0,
+  "semgrep_candidates": 0,
+  "cppcheck_candidates": 0,
+  "cwe_families_count": 0,
+  "cwe_counts": {},
+  "rule_counts": {},
+  "excluded_path_counts": 0,
+  "scanner_parse_errors": [
+    "{'code': 2, 'level': 'warn', 'type': 'Other syntax error', 'message': 'Other syntax error at line include\\\\libssh2.h:1:\\n Failure: unallowed declarator as RHS to scope resolution', 'path': 'include\\\\libssh2.h'}",
+    "{'code': 2, 'level': 'warn', 'type': 'Other syntax error', 'message': 'Other syntax error at line include\\\\libssh2_publickey.h:1:\\n Failure: unallowed declarator as RHS to scope resolution', 'path': 'include\\\\libssh2_publickey.h'}",
+    "{'code': 2, 'level': 'warn', 'type': 'Other syntax error', 'message': 'Other syntax error at line include\\\\libssh2_sftp.h:1:\\n Failure: unallowed declarator as RHS to scope resolution', 'path': 'include\\\\libssh2_sftp.h'}",
+    "{'code': 2, 'level': 'warn', 'type': 'Other syntax error', 'message': 'Other syntax error at line os400\\\\macros.h:1:\\n Failure: unallowed declarator as RHS to scope resolution', 'path': 'os400\\\\macros.h'}",
+    "{'code': 3, 'level': 'warn', 'type': ['PartialParsing', [{'path': 'os400\\\\include\\\\sys\\\\socket.h', 'start': {'line': 52, 'col': 21, 'offset': 0}, 'end': {'line': 52, 'col': 56, 'offset': 35}}]], 'message': 'Syntax error at line os400\\\\include\\\\sys\\\\socket.h:52:\\n `QADRT_SYSINC/sys/socket.h _QADRT_GT` was unexpected', 'path': 'os400\\\\include\\\\sys\\\\socket.h', 'spans': [{'file': 'os400\\\\include\\\\sys\\\\socket.h', 'start': {'line': 52, 'col': 21, 'offset': 0}, 'end': {'line': 52, 'col': 56, 'offset': 35}}]}",
+    "{'code': 3, 'level': 'warn', 'type': ['PartialParsing', [{'path': 'os400\\\\libssh2_ccsid.h', 'start': {'line': 43, 'col': 13, 'offset': 0}, 'end': {'line': 43, 'col': 17, 'offset': 4}}, {'path': 'os400\\\\libssh2_ccsid.h', 'start': {'line': 47, 'col': 13, 'offset': 0}, 'end': {'line': 47, 'col': 17, 'offset': 4}}, {'path': 'os400\\\\libssh2_ccsid.h', 'start': {'line': 51, 'col': 13, 'offset': 0}, 'end': {'line': 51, 'col': 17, 'offset': 4}}]], 'message': 'Syntax error at line os400\\\\libssh2_ccsid.h:43:\\n `char` was unexpected', 'path': 'os400\\\\libssh2_ccsid.h', 'spans': [{'file': 'os400\\\\libssh2_ccsid.h', 'start': {'line': 43, 'col': 13, 'offset': 0}, 'end': {'line': 43, 'col': 17, 'offset': 4}}, {'file': 'os400\\\\libssh2_ccsid.h', 'start': {'line': 47, 'col': 13, 'offset': 0}, 'end': {'line': 47, 'col': 17, 'offset': 4}}, {'file': 'os400\\\\libssh2_ccsid.h', 'start': {'line': 51, 'col': 13, 'offset': 0}, 'end': {'line': 51, 'col': 17, 'offset': 4}}]}",
+    "{'code': 3, 'level': 'warn', 'type': ['PartialParsing', [{'path': 'src\\\\mbedtls.h', 'start': {'line': 170, 'col': 49, 'offset': 0}, 'end': {'line': 170, 'col': 50, 'offset': 1}}]], 'message': 'Syntax error at line src\\\\mbedtls.h:170:\\n `,` was unexpected', 'path': 'src\\\\mbedtls.h', 'spans': [{'file': 'src\\\\mbedtls.h', 'start': {'line': 170, 'col': 49, 'offset': 0}, 'end': {'line': 170, 'col': 50, 'offset': 1}}]}",
+    "{'code': 3, 'level': 'warn', 'type': ['PartialParsing', [{'path': 'src\\\\session.h', 'start': {'line': 58, 'col': 9, 'offset': 0}, 'end': {'line': 58, 'col': 10, 'offset': 1}}, {'path': 'src\\\\session.h', 'start': {'line': 59, 'col': 5, 'offset': 0}, 'end': {'line': 59, 'col': 6, 'offset': 1}}, {'path': 'src\\\\session.h', 'start': {'line': 67, 'col': 1, 'offset': 0}, 'end': {'line': 67, 'col': 44, 'offset': 43}}]], 'message': 'Syntax error at line src\\\\session.h:58:\\n `}` was unexpected', 'path': 'src\\\\session.h', 'spans': [{'file': 'src\\\\session.h', 'start': {'line': 58, 'col': 9, 'offset': 0}, 'end': {'line': 58, 'col': 10, 'offset': 1}}, {'file': 'src\\\\session.h', 'start': {'line': 59, 'col': 5, 'offset': 0}, 'end': {'line': 59, 'col': 6, 'offset': 1}}, {'file': 'src\\\\session.h', 'start': {'line': 67, 'col': 1, 'offset': 0}, 'end': {'line': 67, 'col': 44, 'offset': 43}}]}",
+    "{'code': 3, 'level': 'warn', 'type': ['PartialParsing', [{'path': 'src\\\\wincng.h', 'start': {'line': 261, 'col': 1, 'offset': 0}, 'end': {'line': 261, 'col': 62, 'offset': 61}}]], 'message': 'Syntax error at line src\\\\wincng.h:261:\\n `#define ssh2_cipher_chacha20  { NULL /* unused */, 24, 1, 0 }` was unexpected', 'path': 'src\\\\wincng.h', 'spans': [{'file': 'src\\\\wincng.h', 'start': {'line': 261, 'col': 1, 'offset': 0}, 'end': {'line': 261, 'col': 62, 'offset': 61}}]}"
+  ],
+  "gate_pass": false
+}

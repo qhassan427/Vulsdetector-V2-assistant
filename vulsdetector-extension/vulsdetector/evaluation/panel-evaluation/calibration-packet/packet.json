@@ -1,0 +1,1393 @@
+{
+  "schemaVersion": 1,
+  "packetId": "panel-calibration-pilot-v1",
+  "samplingSeed": 20261127,
+  "blindingPolicy": "Neutral IDs; zero tool adjudication verdicts, scores, prior labels, CVE IDs, or fix patches.",
+  "repositories": [
+    {
+      "repository": "westes/flex",
+      "url": "https://github.com/westes/flex.git",
+      "revision": "04de0f728f21295cd9eb217f285e4961afb1eb2c",
+      "gitDescribe": "v2.7.11-5-g04de0f7",
+      "language": "c",
+      "buildProvenance": "Autotools C build (configure.ac / src/Makefile.am)"
+    },
+    {
+      "repository": "simdjson/simdjson",
+      "url": "https://github.com/simdjson/simdjson.git",
+      "revision": "4ba1cb3aee235c06ce7a372f0c31a1e3219870ce",
+      "gitDescribe": "v5.3.0-10-g4ba1cb3",
+      "language": "cpp",
+      "buildProvenance": "CMake compile_commands.json (C++17)"
+    }
+  ],
+  "totalAlerts": 25,
+  "alerts": [
+    {
+      "id": "CAL-01",
+      "split": "calibration_pilot",
+      "repository": "simdjson/simdjson",
+      "revision": "4ba1cb3aee235c06ce7a372f0c31a1e3219870ce",
+      "language": "cpp",
+      "file": "src/fallback.cpp",
+      "startLine": 514,
+      "endLine": 514,
+      "startColumn": 7,
+      "endColumn": 48,
+      "enclosingFunction": "validate_utf8",
+      "engine": "semgrep",
+      "corroboratingEngines": [
+        "semgrep"
+      ],
+      "ruleId": "rules.cwe-119-memcpy-no-bounds",
+      "cwe": "CWE-119",
+      "propertyPack": "extent-range",
+      "severity": "WARNING",
+      "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.\n",
+      "findingCode": "      memcpy(&v1, data + pos, sizeof(uint64_t));",
+      "code": "simdjson_warn_unused bool implementation::validate_utf8(const char *buf, size_t len) const noexcept {\n  const uint8_t *data = reinterpret_cast<const uint8_t *>(buf);\n  uint64_t pos = 0;\n  uint32_t code_point = 0;\n  while (pos < len) {\n    // check of the next 8 bytes are ascii.\n    uint64_t next_pos = pos + 16;\n    if (next_pos <= len) { // if it is safe to read 8 more bytes, check that they are ascii\n      uint64_t v1;\n      memcpy(&v1, data + pos, sizeof(uint64_t));\n      uint64_t v2;\n      memcpy(&v2, data + pos + sizeof(uint64_t), sizeof(uint64_t));\n      uint64_t v{v1 | v2};\n      if ((v & 0x8080808080808080) == 0) {\n        pos = next_pos;\n        continue;\n      }\n    }\n    unsigned char byte = data[pos];\n    if (byte < 0x80) {\n      pos++;\n      continue;\n    } else if ((byte & 0xe0) == 0xc0) {\n      next_pos = pos + 2;\n      if (next_pos > len) { return false; }\n      if ((data[pos + 1] & 0xc0) != 0x80) { return false; }\n      // range check\n      code_point = (byte & 0x1f) << 6 | (data[pos + 1] & 0x3f);\n      if (code_point < 0x80 || 0x7ff < code_point) { return false; }\n    } else if ((byte & 0xf0) == 0xe0) {\n      next_pos = pos + 3;\n      if (next_pos > len) { return false; }\n      if ((data[pos + 1] & 0xc0) != 0x80) { return false; }\n      if ((data[pos + 2] & 0xc0) != 0x80) { return false; }\n      // range check\n      code_point = (byte & 0x0f) << 12 |\n                   (data[pos + 1] & 0x3f) << 6 |\n                   (data[pos + 2] & 0x3f);\n      if (code_point < 0x800 || 0xffff < code_point ||\n          (0xd7ff < code_point && code_point < 0xe000)) {\n        return false;\n      }\n    } else if ((byte & 0xf8) == 0xf0) { // 0b11110000\n      next_pos = pos + 4;\n      if (next_pos > len) { return false; }\n      if ((data[pos + 1] & 0xc0) != 0x80) { return false; }\n      if ((data[pos + 2] & 0xc0) != 0x80) { return false; }\n      if ((data[pos + 3] & 0xc0) != 0x80) { return false; }\n      // range check\n      code_point =\n          (byte & 0x07) << 18 | (data[pos + 1] & 0x3f) << 12 |\n          (data[pos + 2] & 0x3f) << 6 | (data[pos + 3] & 0x3f);\n      if (code_point <= 0xffff || 0x10ffff < code_point) { return false; }\n    } else {\n      // we may have a continuation\n      return false;\n    }\n    pos = next_pos;\n  }\n  return true;\n}",
+      "codeStartLine": 505,
+      "codeEndLine": 565,
+      "sourceSha256": "3499951b8c14f63a590e0139ff81ad16eadf3ba40d90ca7020ec0d9648f1ff5b",
+      "familyKey": "simdjson/simdjson|src/fallback.cpp|validate_utf8|extent-range",
+      "buildContext": "Header/TU inherited flags (CMake sample TU cmake_pch.hxx.cxx): /usr/bin/c++ -DSIMDJSON_AVX512_ALLOWED=1 -DSIMDJSON_THREADS_ENABLED=1 -DSIMDJSON_UTF8VALIDATION=1 -I<repo>/include -I<repo>/src -O3 -DNDEBUG -std=c++17 -mno-avx256-split-unaligned-load -mno-avx256-split-unaligned-store -Winvalid-pch -x c++-header -include <build>/CMakeFiles/simdjson.dir/cmake_pch.hxx -o CMakeFiles/simdjson.dir/cmake_pch.hxx.gch -c <build>/CMakeFiles/simdjson.dir/cmake_pch.hxx.cxx",
+      "includes": [
+        "#include <base.h>",
+        "#include <simdjson/fallback.h>",
+        "#include <simdjson/fallback/implementation.h>",
+        "#include <simdjson/fallback/begin.h>",
+        "#include <generic/stage1/find_next_document_index.h>",
+        "#include <generic/stage2/stringparsing.h>",
+        "#include <generic/stage2/logger.h>",
+        "#include <generic/stage2/json_iterator.h>",
+        "#include <generic/stage2/tape_writer.h>",
+        "#include <generic/stage2/tape_builder.h>"
+      ],
+      "macroDefinitions": [],
+      "relatedSymbolContext": []
+    },
+    {
+      "id": "CAL-02",
+      "split": "calibration_pilot",
+      "repository": "westes/flex",
+      "revision": "04de0f728f21295cd9eb217f285e4961afb1eb2c",
+      "language": "c",
+      "file": "src/scanopt.c",
+      "startLine": 162,
+      "endLine": 162,
+      "startColumn": 2,
+      "endColumn": 58,
+      "enclosingFunction": "scanopt_init",
+      "engine": "semgrep",
+      "corroboratingEngines": [
+        "semgrep"
+      ],
+      "ruleId": "rules.vulsdetector-separated-allocation-multiplication",
+      "cwe": "CWE-190",
+      "propertyPack": "allocation-arithmetic",
+      "severity": "ERROR",
+      "message": "CWE-190: Separated multiplication used for allocation size without apparent bounds checking.\n",
+      "findingCode": "\ts->aux = malloc((size_t) s->optc * sizeof (struct _aux));",
+      "code": "scanopt_t *scanopt_init (const optspec_t *options, int argc, char **argv, int flags)\n{\n\tint     i;\n\tstruct _scanopt_t *s;\n\ts = malloc(sizeof (struct _scanopt_t));\n\n\ts->options = options;\n\ts->optc = 0;\n\ts->argc = argc;\n\ts->argv = (char **) argv;\n\ts->index = 1;\n\ts->subscript = 0;\n\ts->no_err_msg = (flags & SCANOPT_NO_ERR_MSG);\n\ts->has_long = 0;\n\ts->has_short = 0;\n\n\t/* Determine option count. (Find entry with all zeros). */\n\ts->optc = 0;\n\twhile (options[s->optc].opt_fmt\n\t       || options[s->optc].r_val || options[s->optc].desc)\n\t\ts->optc++;\n\n\t/* Build auxiliary data */\n\ts->aux = malloc((size_t) s->optc * sizeof (struct _aux));\n\n\tfor (i = 0; i < s->optc; i++) {\n\t\tconst unsigned char *p, *pname;\n\t\tconst struct optspec_t *opt;\n\t\tstruct _aux *aux;\n\n\t\topt = s->options + i;\n\t\taux = s->aux + i;\n\n\t\taux->flags = ARG_NONE;\n\n\t\tif (opt->opt_fmt[0] == '-' && opt->opt_fmt[1] == '-') {\n\t\t\taux->flags |= IS_LONG;\n\t\t\tpname = (const unsigned char *)(opt->opt_fmt + 2);\n\t\t\ts->has_long = 1;\n\t\t}\n\t\telse {\n\t\t\tpname = (const unsigned char *)(opt->opt_fmt + 1);\n\t\t\ts->has_short = 1;\n\t\t}\n\t\taux->printlen = (int) strlen (opt->opt_fmt);\n\n\t\taux->namelen = 0;\n\t\tfor (p = pname + 1; *p; p++) {\n\t\t\t/* detect required arg */\n\t\t\tif (*p == '=' || isspace ((unsigned char)*p)\n\t\t\t    || !(aux->flags & IS_LONG)) {\n\t\t\t\tif (aux->namelen == 0)\n\t\t\t\t\taux->namelen = (int) (p - pname);\n\t\t\t\taux->flags |= ARG_REQ;\n\t\t\t\taux->flags &= ~ARG_NONE;\n\t\t\t}\n\t\t\t/* detect optional arg. This overrides required arg. */\n\t\t\tif (*p == '[') {\n\t\t\t\tif (aux->namelen == 0)\n\t\t\t\t\taux->namelen = (int) (p - pname);\n\t\t\t\taux->flags &= ~(ARG_REQ | ARG_NONE);\n\t\t\t\taux->flags |= ARG_OPT;\n\t\t\t\tbreak;\n\t\t\t}\n\t\t}\n\t\tif (aux->namelen == 0)\n\t\t\taux->namelen = (int) (p - pname);\n\t}\n\treturn (scanopt_t *) s;\n}",
+      "codeStartLine": 139,
+      "codeEndLine": 208,
+      "sourceSha256": "00ccecd8a77241555a3208887c3f2283b2a88e4eddd38b86dc702948935acc1d",
+      "familyKey": "westes/flex|src/scanopt.c|scanopt_init|allocation-arithmetic",
+      "buildContext": "Autotools C build: gcc -DHAVE_CONFIG_H -Isrc (see src/Makefile.am & configure.ac)",
+      "includes": [
+        "#include \"flexdef.h\"",
+        "#include \"scanopt.h\""
+      ],
+      "macroDefinitions": [
+        {
+          "symbol": "ARG_NONE",
+          "file": "src/scanopt.c",
+          "line": 42,
+          "snippet": "#define ARG_NONE 0x01\n#define ARG_REQ  0x02\n#define ARG_OPT  0x04"
+        },
+        {
+          "symbol": "IS_LONG",
+          "file": "src/scanopt.c",
+          "line": 45,
+          "snippet": "#define IS_LONG  0x08\n\nstruct _aux {"
+        },
+        {
+          "symbol": "ARG_REQ",
+          "file": "src/scanopt.c",
+          "line": 43,
+          "snippet": "#define ARG_REQ  0x02\n#define ARG_OPT  0x04\n#define IS_LONG  0x08"
+        },
+        {
+          "symbol": "ARG_OPT",
+          "file": "src/scanopt.c",
+          "line": 44,
+          "snippet": "#define ARG_OPT  0x04\n#define IS_LONG  0x08\n"
+        }
+      ],
+      "relatedSymbolContext": []
+    },
+    {
+      "id": "CAL-03",
+      "split": "calibration_pilot",
+      "repository": "simdjson/simdjson",
+      "revision": "4ba1cb3aee235c06ce7a372f0c31a1e3219870ce",
+      "language": "cpp",
+      "file": "src/generic/stage2/tape_builder.h",
+      "startLine": 456,
+      "endLine": 456,
+      "startColumn": 3,
+      "endColumn": 64,
+      "enclosingFunction": "on_end_string",
+      "engine": "semgrep",
+      "corroboratingEngines": [
+        "semgrep"
+      ],
+      "ruleId": "rules.cwe-119-memcpy-no-bounds",
+      "cwe": "CWE-119",
+      "propertyPack": "extent-range",
+      "severity": "WARNING",
+      "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.\n",
+      "findingCode": "  memcpy(current_string_buf_loc, &str_length, sizeof(uint32_t));",
+      "code": "template <bool UNPADDED>\nsimdjson_inline void tape_builder_impl<UNPADDED>::on_end_string(uint8_t *dst) noexcept {\n  uint32_t str_length = uint32_t(dst - (current_string_buf_loc + sizeof(uint32_t)));\n  // TODO check for overflow in case someone has a crazy string (>=4GB?)\n  // But only add the overflow check when the document itself exceeds 4GB\n  // Currently unneeded because we refuse to parse docs larger or equal to 4GB.\n  memcpy(current_string_buf_loc, &str_length, sizeof(uint32_t));\n  // NULL termination is still handy if you expect all your strings to\n  // be NULL terminated? It comes at a small cost\n  *dst = 0;\n  current_string_buf_loc = dst + 1;\n}",
+      "codeStartLine": 450,
+      "codeEndLine": 461,
+      "sourceSha256": "bdf879c9d735d6cc5b2dc11cdb84815ffbdc268c6908a8ad77a71cb21df96b04",
+      "familyKey": "simdjson/simdjson|src/generic/stage2/tape_builder.h|on_end_string|extent-range",
+      "buildContext": "Header/TU inherited flags (CMake sample TU cmake_pch.hxx.cxx): /usr/bin/c++ -DSIMDJSON_AVX512_ALLOWED=1 -DSIMDJSON_THREADS_ENABLED=1 -DSIMDJSON_UTF8VALIDATION=1 -I<repo>/include -I<repo>/src -O3 -DNDEBUG -std=c++17 -mno-avx256-split-unaligned-load -mno-avx256-split-unaligned-store -Winvalid-pch -x c++-header -include <build>/CMakeFiles/simdjson.dir/cmake_pch.hxx -o CMakeFiles/simdjson.dir/cmake_pch.hxx.gch -c <build>/CMakeFiles/simdjson.dir/cmake_pch.hxx.cxx",
+      "includes": [
+        "#include <generic/stage2/base.h>",
+        "#include <generic/stage2/json_iterator.h>",
+        "#include <generic/stage2/stringparsing.h>",
+        "#include <generic/stage2/tape_writer.h>",
+        "#include <simdjson/dom/document.h>",
+        "#include <simdjson/generic/atomparsing.h>",
+        "#include <simdjson/generic/dom_parser_implementation.h>",
+        "#include <simdjson/generic/numberparsing.h>"
+      ],
+      "macroDefinitions": [],
+      "relatedSymbolContext": [
+        {
+          "symbol": "string",
+          "file": "include/simdjson/dom/serialization-inl.h",
+          "startLine": 194,
+          "snippet": "base_formatter<formatter>::string(std::string_view unescaped) {\n  one_char('\\\"');\n  // Each input byte becomes at most 6 output bytes. Escaping the string in\n  // pieces bounds the room reserved ahead of a long string.\n  constexpr size_t piece = 4096;\n  for (size_t i = 0; i < unescaped.size(); i += piece) {\n    const std::string_view part = unescaped.substr(i, piece);\n    char *out = buffer.reserve(6 * part.size());"
+        }
+      ]
+    },
+    {
+      "id": "CAL-04",
+      "split": "calibration_pilot",
+      "repository": "westes/flex",
+      "revision": "04de0f728f21295cd9eb217f285e4961afb1eb2c",
+      "language": "c",
+      "file": "src/misc.c",
+      "startLine": 324,
+      "endLine": 324,
+      "startColumn": 2,
+      "endColumn": 38,
+      "enclosingFunction": "mark_defs1",
+      "engine": "semgrep",
+      "corroboratingEngines": [
+        "semgrep"
+      ],
+      "ruleId": "rules.cwe-787-unbounded-indexed-write-increment",
+      "cwe": "CWE-787",
+      "propertyPack": "extent-range",
+      "severity": "WARNING",
+      "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.\n",
+      "findingCode": "\taction_array[action_index++] = '\\0';",
+      "code": "void mark_defs1 (void)\n{\n\tdefs1_offset = 0;\n\taction_array[action_index++] = '\\0';\n\taction_offset = prolog_offset = action_index;\n\taction_array[action_index] = '\\0';\n}",
+      "codeStartLine": 321,
+      "codeEndLine": 327,
+      "sourceSha256": "7e19b8148b016ac5962b0eef8e947ad298f650a9393f42aa6612a3bf47d2f968",
+      "familyKey": "westes/flex|src/misc.c|mark_defs1|extent-range",
+      "buildContext": "Autotools C build: gcc -DHAVE_CONFIG_H -Isrc (see src/Makefile.am & configure.ac)",
+      "includes": [
+        "#include \"flexdef.h\"",
+        "#include \"tables.h\""
+      ],
+      "macroDefinitions": [],
+      "relatedSymbolContext": []
+    },
+    {
+      "id": "CAL-05",
+      "split": "calibration_pilot",
+      "repository": "simdjson/simdjson",
+      "revision": "4ba1cb3aee235c06ce7a372f0c31a1e3219870ce",
+      "language": "cpp",
+      "file": "include/simdjson/generic/ondemand/key_selector.h",
+      "startLine": 1078,
+      "endLine": 1078,
+      "startColumn": 21,
+      "endColumn": 66,
+      "enclosingFunction": "append_uint",
+      "engine": "semgrep",
+      "corroboratingEngines": [
+        "semgrep"
+      ],
+      "ruleId": "rules.cwe-787-unbounded-indexed-write-increment",
+      "cwe": "CWE-787",
+      "propertyPack": "extent-range",
+      "severity": "WARNING",
+      "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.\n",
+      "findingCode": "    while (v > 0) { buf[n++] = static_cast<char>('0' + (v % 10)); v /= 10; }",
+      "code": "inline SIMDJSON_CONSTEXPR_STRING void append_uint(std::string& s, std::size_t v) {\n    if (v == 0) { s.push_back('0'); return; }\n    char buf[20];\n    std::size_t n = 0;\n    while (v > 0) { buf[n++] = static_cast<char>('0' + (v % 10)); v /= 10; }\n    while (n > 0) { s.push_back(buf[--n]); }\n}",
+      "codeStartLine": 1074,
+      "codeEndLine": 1080,
+      "sourceSha256": "90d4b3db430f3299f986c9828ee0cc67ba37489883f5f4df52a93593e4f8e649",
+      "familyKey": "simdjson/simdjson|include/simdjson/generic/ondemand/key_selector.h|append_uint|extent-range",
+      "buildContext": "Header/TU inherited flags (CMake sample TU cmake_pch.hxx.cxx): /usr/bin/c++ -DSIMDJSON_AVX512_ALLOWED=1 -DSIMDJSON_THREADS_ENABLED=1 -DSIMDJSON_UTF8VALIDATION=1 -I<repo>/include -I<repo>/src -O3 -DNDEBUG -std=c++17 -mno-avx256-split-unaligned-load -mno-avx256-split-unaligned-store -Winvalid-pch -x c++-header -include <build>/CMakeFiles/simdjson.dir/cmake_pch.hxx -o CMakeFiles/simdjson.dir/cmake_pch.hxx.gch -c <build>/CMakeFiles/simdjson.dir/cmake_pch.hxx.cxx",
+      "includes": [
+        "#include \"simdjson/base.h\"",
+        "#include \"simdjson/common_defs.h\"",
+        "#include \"simdjson/constevalutil.h\"",
+        "#include \"simdjson/generic/ondemand/raw_json_string.h\"",
+        "#include <array>",
+        "#include <string>      // std::string (key_selector::describe)",
+        "#include <string_view>",
+        "#include <cstddef>",
+        "#include <cstdint>",
+        "#include <cstring>     // std::memcpy (portable unaligned window load)",
+        "#include <utility>     // std::index_sequence (window candidate dispatch)",
+        "#include <type_traits> // std::integral_constant (window candidate dispatch)"
+      ],
+      "macroDefinitions": [
+        {
+          "symbol": "SIMDJSON_CONSTEXPR_STRING",
+          "file": "include/simdjson/compiler_check.h",
+          "line": 224,
+          "snippet": "#define SIMDJSON_CONSTEXPR_STRING constexpr\n#else\n#define SIMDJSON_CONSTEXPR_STRING"
+        }
+      ],
+      "relatedSymbolContext": []
+    },
+    {
+      "id": "CAL-06",
+      "split": "calibration_pilot",
+      "repository": "westes/flex",
+      "revision": "04de0f728f21295cd9eb217f285e4961afb1eb2c",
+      "language": "c",
+      "file": "src/main.c",
+      "startLine": 1272,
+      "endLine": 1272,
+      "startColumn": 4,
+      "endColumn": 71,
+      "enclosingFunction": "readin",
+      "engine": "semgrep",
+      "corroboratingEngines": [
+        "semgrep"
+      ],
+      "ruleId": "rules.cwe-134-printf-non-literal-format",
+      "cwe": "CWE-134",
+      "propertyPack": "format-provenance",
+      "severity": "ERROR",
+      "message": "CWE-134: Non-literal format string in printf-family function --- use printf(\"%s\", input) for arbitrary strings.\n",
+      "findingCode": "\t\t\tsnprintf (tablesfilename, nbytes, tablesfile_template, ctrl.prefix);",
+      "code": "void readin (void)\n{\n\tchar buf[256];\n\n\tline_directive_out(NULL, infilename, linenum);\n\n\tif (yyparse ()) {\n\t\tpinpoint_message (_(\"fatal parse error\"));\n\t\tflexend (1);\n\t}\n\n\tif (syntaxerror)\n\t\tflexend (1);\n\n\t/* On --emit, -e, or change backends This is where backend\n\t * properties are collected, which means they can't be set\n\t * from a custom skelfile.  Note: might have been called sooner\n\t * when %option emit was evaluated; this catches command-line\n\t * optiins and the default case.\n\t */\n\tbackend_by_name(ctrl.emit);\n\n\t/* These values are written into the m4 input, so check them before\n\t * anything is sent to m4.  The parser has checked the ones that came\n\t * from %option; this catches the ones from the command line.\n\t */\n\treject_brackets_in_option_value(\"prefix\", ctrl.prefix);\n\treject_brackets_in_option_value(\"outfile\", env.outfilename);\n\treject_brackets_in_option_value(\"header-file\", env.headerfilename);\n\treject_brackets_in_option_value(\"yyclass\", ctrl.yyclass);\n\n\tinitialize_output_filters();\n\n\tyyout = stdout;\n\n\tif (tablesext)\n\t\tgentables = false;\n\n\tif (tablesverify)\n\t\t/* force generation of C tables. */\n\t\tgentables = true;\n\n\n\tif (tablesext) {\n\t\tFILE   *tablesout;\n\t\tstruct yytbl_hdr hdr;\n\t\tsize_t  nbytes = 0;\n\n\t\tif (!tablesfilename) {\n\t\t\tnbytes = strlen (ctrl.prefix) + strlen (tablesfile_template) + 2;\n\t\t\ttablesfilename = calloc(nbytes, 1);\n\t\t\tsnprintf (tablesfilename, nbytes, tablesfile_template, ctrl.prefix);\n\t\t}\n\n\t\tif ((tablesout = fopen (tablesfilename, \"w\")) == NULL)\n\t\t\tlerr (_(\"could not create %s\"), tablesfilename);\n\t\tfree(tablesfilename);\n\t\ttablesfilename = 0;\n\n\t\tyytbl_writer_init (&tableswr, tablesout);\n\n\t\tnbytes = strlen (ctrl.prefix) + strlen (\"tables\") + 2;\n\t\ttablesname = calloc(nbytes, 1);\n\t\tsnprintf (tablesname, nbytes, \"%stables\", ctrl.prefix);\n\t\tyytbl_hdr_init (&hdr, flex_version, tablesname);\n\t\tfree(tablesname);\n\t\ttablesname = NULL;\n\n\t\tif (yytbl_hdr_fwrite (&tableswr, &hdr) <= 0)\n\t\t\tflexerror (_(\"could not write tables header\"));\n\t\tfree(hdr.th_version);\n\t\tfree(hdr.th_name);\n\t}\n\n\tif (env.skelname && (env.skelfile = fopen (env.skelname, \"r\")) == NULL)\n\t\tlerr (_(\"can't open skeleton file %s\"), env.skelname);\n\n\tif (env.did_outfilename)\n\t\tline_directive_out (stdout, NULL, linenum);\n\n\t/* This is where we begin writing to the file. */\n\n\tskelout(false);\t/* [0.0] Make hook macros available, silently */\n\n\tcomment(\"A lexical scanner generated by flex\\n\");\n\n\t/* Dump the %top code. */\n\tif( top_buf.elts)\n\t\toutn((char*) top_buf.elts);\n\n\t/* Place a bogus line directive, it will be fixed in the filter. */\n\tline_directive_out(NULL, NULL, 0);\n\n\t/* User may want to set the scanner prototype */\n\tif (ctrl.yydecl != NULL) {\n\t\tout_str (\"M4_HOOK_SET_YY_DECL([[[[%s]]]])\\n\", ctrl.yydecl);\n\t}\n\n\tif (ctrl.userinit != NULL) {\n\t\tout_str (\"M4_HOOK_SET_USERINIT([[[[%s]]]])\\n\", ctrl.userinit);\n\t}\n\tif (ctrl.preaction != NULL) {\n\t\tout_str (\"M4_HOOK_SET_PREACTION([[[[%s]]]])\\n\", ctrl.preaction);\n\t}\n\tif (ctrl.postaction != NULL) {\n\t\tout_str (\"M4_HOOK_SET_POSTACTION([[[[%s]]]])\\n\", ctrl.postaction);\n\t}\n\n\t/* This has to be a straight textual substitution rather\n\t * than a constant declaration because in C a const is\n\t * not const enough to be a static array bound.\n\t */\n\tout_dec (\"m4_define([[YYLMAX]], [[%d]])\\n\", ctrl.yylmax);\n\n\t/* Dump the user defined preproc directives. */\n\tif (userdef_buf.elts)\n\t\toutn ((char *) (userdef_buf.elts));\n\n\t/* If the user explicitly requested posix compatibility by specifying the\n\t * posix-compat option, then we check for conflicting options. However, if\n\t * the POSIXLY_CORRECT variable is set, then we quietly make flex as\n\t * posix-compatible as possible.  This is the recommended behavior\n\t * according to the GNU Coding Standards.\n\t *\n\t * Note: The posix option was added to flex to provide the posix behavior\n\t * of the repeat operator in regular expressions, e.g., `ab{3}'\n\t */\n\tif (ctrl.posix_compat) {\n\t\t/* TODO: This is where we try to make flex behave according to\n\t\t * POSIX, *and* check for conflicting ctrl. How far should we go\n\t\t * with this? Should we disable all the neat-o flex features?\n\t\t */\n\t\t/* Update: Estes says no, since other flex features don't violate posix. */\n\t}\n\n\tif (getenv (\"POSIXLY_CORRECT\")) {\n\t\tctrl.posix_compat = true;\n\t}\n\n\tif (env.backing_up_report) {\n\t\tctrl.backing_up_file = fopen (backing_name, \"w\");\n\t\tif (ctrl.backing_up_file == NULL)\n\t\t\tlerr (_\n\t\t\t\t(\"could not create backing-up info file %s\"),\n\t\t\t\tbacking_name);\n\t}\n\n\telse\n\t\tctrl.backing_up_file = NULL;\n\n\tif (ctrl.yymore_really_used == true)\n\t\tyymore_used = true;\n\telse if (ctrl.yymore_really_used == false)\n\t\tyymore_used = false;\n\n\tif (ctrl.reject_really_used == true)\n\t\treject = true;\n\telse if (ctrl.reject_really_used == false)\n\t\treject = false;\n\n\tif (env.performance_hint > 0) {\n\t\tif (ctrl.lex_compat) {\n\t\t\tfprintf (stderr,\n\t\t\t\t _(\"%s AT&T lex compatibility option entails a large performance penalty\\n and may be the actual source of other reported performance penalties\\n\"),\n\t\t\t\t \"-l\");\n\t\t}\n\n\t\telse if (ctrl.do_yylineno) {\n\t\t\tfprintf (stderr,\n\t\t\t\t _(\"%s entails a performance penalty ONLY on rules that can match newline characters\\n\"),\n\t\t\t\t \"%option yylineno\");\n\t\t}\n\n\t\tif (env.performance_hint > 1) {\n\t\t\tif (ctrl.interactive == trit_true)\n\t\t\t\tfprintf (stderr,\n\t\t\t\t\t _(\"%s (interactive) entails a minor performance penalty\\n\"),\n\t\t\t\t\t \"-I\");\n\n\t\t\tif (yymore_used)\n\t\t\t\tfprintf (stderr,\n\t\t\t\t\t _(\"%s entails a minor performance penalty\\n\"),\n\t\t\t\t\t \"yymore()\");\n\t\t}\n\n\t\tif (reject)\n\t\t\tfprintf (stderr,\n\t\t\t\t _(\"%s entails a large performance penalty\\n\"),\n\t\t\t\t \"REJECT\");\n\n\t\tif (variable_trailing_context_rules)\n\t\t\tfprintf (stderr,\n\t\t\t\t /* TRANSLATORS: A rule has \"variable\n\t\t\t\t    trailing context\" when neither the text\n\t\t\t\t    before the trailing context nor the\n\t\t\t\t    trailing context itself has a fixed\n\t\t\t\t    length. */\n\t\t\t\t _(\"Variable trailing context rules entail a large performance penalty\\n\"));\n\t}\n\n\tif (reject)\n\t\treal_reject = true;\n\n\tif (variable_trailing_context_rules)\n\t\treject = true;\n\n\tif ((ctrl.fulltbl || ctrl.fullspd) && reject) {\n\t\tif (real_reject)\n\t\t\tlerr (_(\"%s cannot be used with %s or %s\"),\n\t\t\t      \"REJECT\", \"-f\", \"-F\");\n\t\telse if (ctrl.do_yylineno)\n\t\t\tlerr (_(\"%s cannot be used with %s\"),\n\t\t\t\t\"%option yylineno\", \"REJECT\");\n\t\telse\n\t\t\tlerr (_(\"variable trailing context rules cannot be used with %s or %s\"),\n\t\t\t      \"-f\", \"-F\");\n\t}\n\n\tif (ctrl.useecs)\n\t\tnumecs = cre8ecs (nextecm, ecgroup, ctrl.csize);\n\telse\n\t\tnumecs = ctrl.csize;\n\n\t/* Now map the equivalence class for NUL to its expected place. */\n\tecgroup[0] = ecgroup[ctrl.csize];\n\tNUL_ec = ABS (ecgroup[0]);\n\n\tif (ctrl.useecs)\n\t\tccl2ecl ();\n\n\t// These are used to conditionalize code in the lex skeleton\n\t// that historically used to be generated by C code in flex\n\t// itself; by shoving all this stuff out to the skeleton file\n\t// we make it easier to retarget the code generation.\n\tsnprintf(buf, sizeof(buf), \"Target: %s\\n\", ctrl.backend_name);\n\tcomment(buf);\n\tcomment(\"START of m4 controls\\n\");\n\n\t/* Define the start condition macros. */\n\t{\n\t\tstruct Buf tmpbuf;\n\t\tint i;\n\t\tbuf_init(&tmpbuf, sizeof(char));\n\t\tfor (i = 1; i <= lastsc; i++) {\n\t\t\tchar *str, *fmt = \"M4_HOOK_CONST_DEFINE_STATE(%s, %d)\";\n\t\t\tsize_t strsz;\n\n\t\t\tstrsz = strlen(fmt) + strlen(scname[i]) + (size_t)(1 + ceil (log10(i))) + 2;\n\t\t\tstr = malloc(strsz);\n\t\t\tif (!str)\n\t\t\t\tflexfatal(_(\"allocation of macro definition failed\"));\n\t\t\tsnprintf(str, strsz, fmt, scname[i], i - 1);\n\t\t\tbuf_strappend(&tmpbuf, str);\n\t\t\tfree(str);\n\t\t}\n\t\t// FIXME: Not dumped visibly because we plan to do away with the indirection\n\t\tout_m4_define(\"M4_YY_SC_DEFS\", tmpbuf.elts);\n\t\tbuf_destroy(&tmpbuf);\n\t}\n\n\tif (ctrl.bison_bridge_lval)\n\t\tvisible_define(\"M4_YY_BISON_LVAL\");\n\n\tif (ctrl.bison_bridge_lloc)\n\t\tvisible_define(\"<M4_YY_BISON_LLOC>\");\n\n\tif (extra_type != NULL)\n\t\tvisible_define_str (\"M4_MODE_EXTRA_TYPE\", extra_type);\n\n\t/* always generate the tablesverify flag. */\n\tvisible_define_str (\"M4_YY_TABLES_VERIFY\", tablesverify ? \"1\" : \"0\");\n\n\tif (ctrl.reentrant) {\n\t\tvisible_define (\"M4_YY_REENTRANT\");\n\t\tif (ctrl.yytext_is_array)\n\t\t\tvisible_define (\"M4_MODE_REENTRANT_TEXT_IS_ARRAY\");\n\t}\n\n\tif (ctrl.do_main == trit_true)\n\t\tvisible_define_str ( \"YY_MAIN\", \"1\");\n\telse if (ctrl.do_main == trit_false)\n\t\tvisible_define_str ( \"YY_MAIN\", \"0\");\n\n\tif (ctrl.do_stdinit)\n\t\tvisible_define ( \"M4_MODE_DO_STDINIT\");\n\telse\n\t\tvisible_define ( \"M4_MODE_NO_DO_STDINIT\");\n\n\t// mode switches for YY_DO_BEFORE_ACTION code generation\n\tif (ctrl.yytext_is_array)\n\t\tvisible_define ( \"M4_MODE_YYTEXT_IS_ARRAY\");\n\telse\n\t\tvisible_define ( \"M4_MODE_NO_YYTEXT_IS_ARRAY\");\n\tif (yymore_used)\n\t\tvisible_define ( \"M4_MODE_YYMORE_USED\");\n\telse\n\t\tvisible_define ( \"M4_MODE_NO_YYMORE_USED\");\n\n\tif (ctrl.fullspd)\n\t\tvisible_define ( \"M4_MODE_REAL_FULLSPD\");\n\telse\n\t\tvisible_define ( \"M4_MODE_NO_REAL_FULLSPD\");\n\n\tif (ctrl.fulltbl)\n\t\tvisible_define ( \"M4_MODE_REAL_FULLTBL\");\n\telse\n\t\tvisible_define ( \"M4_MODE_NO_REAL_FULLTBL\");\n\n\t// niode switches for YYINPUT code generation\n\tif (ctrl.use_read)\n\t\tvisible_define ( \"M4_MODE_CPP_USE_READ\");\n\telse\n\t\tvisible_define ( \"M4_MODE_NO_CPP_USE_READ\");\n\n\t// mode switches for next-action code\n\tif (variable_trailing_context_rules) {\n\t\tvisible_define ( \"M4_MODE_VARIABLE_TRAILING_CONTEXT_RULES\");\n\t} else {\n\t\tvisible_define ( \"M4_MODE_NO_VARIABLE_TRAILING_CONTEXT_RULES\");\n\t}\n\tif (real_reject)\n\t\tvisible_define ( \"M4_MODE_REAL_REJECT\");\n\tif (ctrl.reject_really_used)\n\t\tvisible_define ( \"M4_MODE_FIND_ACTION_REJECT_REALLY_USED\");\n\tif (reject)\n\t\tvisible_define ( \"M4_MODE_USES_REJECT\");\n\telse\n\t\tvisible_define ( \"M4_MODE_NO_USES_REJECT\");\n\n\t// mode switches for computing next compressed state\n\tif (ctrl.usemecs)\n\t\tvisible_define ( \"M4_MODE_USEMECS\");\n\n\t// mode switches for find-action code\n\tif (ctrl.fullspd)\n\t\tvisible_define ( \"M4_MODE_FULLSPD\");\n\telse if (ctrl.fulltbl)\n\t    visible_define ( \"M4_MODE_FIND_ACTION_FULLTBL\");\n\telse if (reject)\n\t    visible_define ( \"M4_MODE_FIND_ACTION_REJECT\");\n\telse\n\t    visible_define ( \"M4_MODE_FIND_ACTION_COMPRESSED\");\n\n\t// mode switches for backup generation and gen_start_state\n\tif (!ctrl.fullspd)\n\t\tvisible_define ( \"M4_MODE_NO_FULLSPD\");\n\tif (bol_needed)\n\t\tvisible_define ( \"M4_MODE_BOL_NEEDED\");\n\telse\n\t\tvisible_define ( \"M4_MODE_NO_BOL_NEEDED\");\n\n\t// yylineno\n\tif (ctrl.do_yylineno)\n\t\tvisible_define ( \"M4_MODE_YYLINENO\");\n\n\t// Equivalence classes\n\tif (ctrl.useecs)\n\t\tvisible_define ( \"M4_MODE_USEECS\");\n\telse\n\t\tvisible_define ( \"M4_MODE_NO_USEECS\");\n\n\t// mode switches for getting next action\n\tif (gentables)\n\t\tvisible_define ( \"M4_MODE_GENTABLES\");\n\telse\n\t\tvisible_define ( \"M4_MODE_NO_GENTABLES\");\n\tif (ctrl.interactive == trit_true)\n\t\tvisible_define ( \"M4_MODE_INTERACTIVE\");\n\telse\n\t\tvisible_define ( \"M4_MODE_NO_INTERACTIVE\");\n\tif (!(ctrl.fullspd || ctrl.fulltbl))\n\t\tvisible_define ( \"M4_MODE_NO_FULLSPD_OR_FULLTBL\");\n\tif (reject || ctrl.interactive == trit_true)\n\t\tvisible_define ( \"M4_MODE_FIND_ACTION_REJECT_OR_INTERACTIVE\");\n\n\tif (ctrl.yyclass != NULL) {\n\t\tvisible_define ( \"M4_MODE_YYCLASS\");\n\t\tout_m4_define(\"M4_YY_CLASS_NAME\", ctrl.yyclass);\n\t}\n\n\tif (ctrl.ddebug)\n\t\tvisible_define ( \"M4_MODE_DEBUG\");\n\n\tif (ctrl.lex_compat)\n\t\tvisible_define ( \"M4_MODE_OPTIONS.LEX_COMPAT\");\n\n\tif (ctrl.do_yywrap)\n\t\tvisible_define ( \"M4_MODE_YYWRAP\");\n\telse\n\t\tvisible_define ( \"M4_MODE_NO_YYWRAP\");\n\n\tif (ctrl.interactive == trit_true)\n\t\tvisible_define ( \"M4_MODE_INTERACTIVE\");\n\n\tif (ctrl.noyyread)\n\t\tvisible_define(\"M4_MODE_USER_YYREAD\");\n\n\tif (is_default_backend()) {\n\t\tif (ctrl.C_plus_plus) {\n\t\t\tvisible_define ( \"M4_MODE_CXX_ONLY\");\n\t\t} else {\n\t\t\tvisible_define ( \"M4_MODE_C_ONLY\");\n\t\t}\n\t}\n\n\tif (tablesext)\n\t\tvisible_define ( \"M4_MODE_TABLESEXT\");\n\tif (ctrl.prefix != NULL)\n\t    visible_define_str ( \"M4_MODE_PREFIX\", ctrl.prefix);\n\n\tif (ctrl.no_yyinput)\n\t\tvisible_define(\"M4_MODE_NO_YYINPUT\");\n\n\tif (ctrl.bufsize != 0)\n\t    visible_define_int(\"M4_MODE_YY_BUFSIZE\", ctrl.bufsize);\n\n\tif (ctrl.yyterminate != NULL)\n\t    visible_define_str(\"M4_MODE_YYTERMINATE\", ctrl.yyterminate);\n\t\n\tif (ctrl.no_yypanic)\n\t\tvisible_define(\"M4_YY_NO_YYPANIC\");\n\tif (ctrl.no_yy_push_state)\n\t\tvisible_define(\"M4_YY_NO_PUSH_STATE\");\n\tif (ctrl.no_yy_pop_state)\n\t\tvisible_define(\"M4_YY_NO_POP_STATE\");\n\tif (ctrl.no_yy_top_state)\n\t\tvisible_define(\"M4_YY_NO_TOP_STATE\");\n\tif (ctrl.no_yyunput)\n\t\tvisible_define(\"M4_YY_NO_YYUNPUT\");\n\tif (ctrl.no_yy_scan_buffer)\n\t\tvisible_define(\"M4_YY_NO_SCAN_BUFFER\");\n\tif (ctrl.no_yy_scan_bytes)\n\t\tvisible_define(\"M4_YY_NO_SCAN_BYTES\");\n\tif (ctrl.no_yy_scan_string)\n\t\tvisible_define(\"M4_YY_NO_SCAN_STRING\");\n\tif (ctrl.no_yyget_extra)\n\t\tvisible_define(\"M4_YY_NO_GET_EXTRA\");\n\tif (ctrl.no_yyset_extra)\n\t\tvisible_define(\"M4_YY_NO_SET_EXTRA\");\n\tif (ctrl.no_yyget_leng)\n\t\tvisible_define(\"M4_YY_NO_GET_LENG\");\n\tif (ctrl.no_yyget_text)\n\t\tvisible_define(\"M4_YY_NO_GET_TEXT\");\n\tif (ctrl.no_yyget_lineno)\n\t\tvisible_define(\"M4_YY_NO_GET_LINENO\");\n\tif (ctrl.no_yyset_lineno)\n\t\tvisible_define(\"M4_YY_NO_SET_LINENO\");\n\tif (ctrl.no_yyget_column)\n\t\tvisible_define(\"M4_YY_NO_GET_COLUMN\");\n\tif (ctrl.no_yyset_column)\n\t\tvisible_define(\"M4_YY_NO_SET_COLUMN\");\n\tif (ctrl.no_yyget_in)\n\t\tvisible_define(\"M4_YY_NO_GET_IN\");\n\tif (ctrl.no_yyset_in)\n\t\tvisible_define(\"M4_YY_NO_SET_IN\");\n\tif (ctrl.no_yyget_out)\n\t\tvisible_define(\"M4_YY_NO_GET_OUT\");\n\tif (ctrl.no_yyset_out)\n\t\tvisible_define(\"M4_YY_NO_SET_OUT\");\n\tif (ctrl.no_yyget_lval)\n\t\tvisible_define(\"M4_YY_NO_GET_LVAL\");\n\tif (ctrl.no_yyset_lval)\n\t\tvisible_define(\"M4_YY_NO_SET_LVAL\");\n\tif (ctrl.no_yyget_lloc)\n\t\tvisible_define(\"M4_YY_NO_GET_LLOC\");\n\tif (ctrl.no_yyset_lloc)\n\t\tvisible_define(\"M4_YY_NO_SET_LLOC\");\n\tif (ctrl.no_flex_alloc)\n\t\tvisible_define(\"M4_YY_NO_FLEX_ALLOC\");\n\tif (ctrl.no_flex_realloc)\n\t\tvisible_define(\"M4_YY_NO_FLEX_REALLOC\");\n\tif (ctrl.no_flex_free)\n\t\tvisible_define(\"M4_YY_NO_FLEX_FREE\");\n\tif (ctrl.no_get_debug)\n\t\tvisible_define(\"M4_YY_NO_GET_DEBUG\");\n\tif (ctrl.no_set_debug)\n\t\tvisible_define(\"M4_YY_NO_SET_DEBUG\");\n\n\tif (ctrl.no_unistd)\n\t\tvisible_define(\"M4_YY_NO_UNISTD_H\");\n\n\tif (ctrl.always_interactive)\n\t\tvisible_define(\"M4_YY_ALWAYS_INTERACTIVE\");\n\tif (ctrl.never_interactive)\n\t\tvisible_define(\"M4_YY_NEVER_INTERACTIVE\");\n\tif (ctrl.stack_used)\n\t\tvisible_define(\"M4_YY_STACK_USED\");\n\n\tif (ctrl.rewrite)\n\t\tvisible_define ( \"M4_MODE_REWRITE\");\n\telse\n\t\tvisible_define ( \"M4_MODE_NO_REWRITE\");\n\n\tcomment(\"END of m4 controls\\n\");\n\tout (\"\\n\");\n}",
+      "codeStartLine": 1221,
+      "codeEndLine": 1716,
+      "sourceSha256": "792b99becd95811dcd1b9fc73538bd7aa7cd04570b10636c0b6e9d2b70e1d851",
+      "familyKey": "westes/flex|src/main.c|readin|format-provenance",
+      "buildContext": "Autotools C build: gcc -DHAVE_CONFIG_H -Isrc (see src/Makefile.am & configure.ac)",
+      "includes": [
+        "#include \"flexdef.h\"",
+        "#include <errno.h>",
+        "#include \"version.h\"",
+        "#include \"options.h\"",
+        "#include \"tables.h\"",
+        "#include \"parse.h\""
+      ],
+      "macroDefinitions": [],
+      "relatedSymbolContext": [
+        {
+          "symbol": "line_directive_out",
+          "file": "src/flexdef.h",
+          "startLine": 903,
+          "snippet": "extern void line_directive_out(FILE *, char *, int);\n\n/* Mark the current position in the action array as the end of the section 1\n * user defs.\n */\nextern void mark_defs1(void);\n\n/* Mark the current position in the action array as the end of the prolog. */"
+        },
+        {
+          "symbol": "yyparse",
+          "file": "src/flexdef.h",
+          "startLine": 1012,
+          "snippet": "extern int yyparse(void);\t\t/* the YACC parser */\n\n/* Ship a comment to the generated output */\nextern void comment(const char *);\n\n/* from file scan.l */\n\n/* The Flex-generated scanner for flex. */"
+        },
+        {
+          "symbol": "pinpoint_message",
+          "file": "src/flexdef.h",
+          "startLine": 998,
+          "snippet": "extern void pinpoint_message(const char *);\n\n/* Write out a warning, pinpointing it at the given line. */\nextern void line_warning(const char *, int);\n\n/* Write out a message, pinpointing it at the given line. */\nextern void line_pinpoint(const char *, int);\n"
+        },
+        {
+          "symbol": "flexend",
+          "file": "src/main.c",
+          "startLine": 466,
+          "snippet": "void flexend (int exit_status)\n{\n\tstatic int called_before = -1;\t/* prevent infinite recursion. */\n\tint     tblsiz;\n\n\tif (++called_before)\n\t\tFLEX_EXIT (exit_status);\n"
+        }
+      ]
+    },
+    {
+      "id": "CAL-07",
+      "split": "calibration_pilot",
+      "repository": "westes/flex",
+      "revision": "04de0f728f21295cd9eb217f285e4961afb1eb2c",
+      "language": "c",
+      "file": "src/main.c",
+      "startLine": 311,
+      "endLine": 311,
+      "startColumn": 20,
+      "endColumn": 20,
+      "enclosingFunction": "initialize_output_filters",
+      "engine": "cppcheck",
+      "corroboratingEngines": [
+        "cppcheck"
+      ],
+      "ruleId": "nullPointerOutOfResources",
+      "cwe": "CWE-476",
+      "propertyPack": "null-dereference",
+      "severity": "error",
+      "message": "If resource allocation fails, then there is a possible null pointer dereference: hf",
+      "findingCode": "\t\tFILE *hf = fopen (env.headerfilename, \"w\");",
+      "code": "void initialize_output_filters(void)\n{\n\tconst char * m4 = NULL;\n\n\t/* The header file is opened later, in a forked child, where a failure\n\t * cannot be reported cleanly. Check here that we can write it.\n\t */\n\tif (env.headerfilename != NULL) {\n\t\tFILE *hf = fopen (env.headerfilename, \"w\");\n\n\t\tif (hf == NULL)\n\t\t\tlerr (_(\"can't open %s: %s\"),\n\t\t\t      env.headerfilename, strerror (errno));\n\t\tfclose (hf);\n\t}\n\n\toutput_chain = filter_create_int(NULL, filter_tee_header, env.headerfilename);\n\tif ( !(m4 = getenv(\"M4\"))) {\n\t\tm4 = M4;\n\t}\n\tfilter_create_ext(output_chain, m4, \"-P\", (char *) 0);\n\tfilter_create_int(output_chain, filter_fix_linedirs, NULL);\n\n\t/* For debugging, only run the requested number of filters. */\n\tif (preproc_level > 0) {\n\t\tfilter_truncate(output_chain, preproc_level);\n\t\tfilter_apply_chain(output_chain);\n\t}\n}",
+      "codeStartLine": 303,
+      "codeEndLine": 331,
+      "sourceSha256": "792b99becd95811dcd1b9fc73538bd7aa7cd04570b10636c0b6e9d2b70e1d851",
+      "familyKey": "westes/flex|src/main.c|initialize_output_filters|null-dereference",
+      "buildContext": "Autotools C build: gcc -DHAVE_CONFIG_H -Isrc (see src/Makefile.am & configure.ac)",
+      "includes": [
+        "#include \"flexdef.h\"",
+        "#include <errno.h>",
+        "#include \"version.h\"",
+        "#include \"options.h\"",
+        "#include \"tables.h\"",
+        "#include \"parse.h\""
+      ],
+      "macroDefinitions": [],
+      "relatedSymbolContext": [
+        {
+          "symbol": "lerr",
+          "file": "src/flexdef.h",
+          "startLine": 889,
+          "snippet": "extern void lerr(const char *, ...)\n#if defined(__GNUC__) && __GNUC__ >= 3\n    __attribute__((__format__(__printf__, 1, 2)))\n#endif\n;\n\n/* Like lerr, but also exit after displaying message. */\nextern void lerr_fatal(const char *, ...)"
+        },
+        {
+          "symbol": "filter_create_int",
+          "file": "src/flexdef.h",
+          "startLine": 1167,
+          "snippet": "struct filter *filter_create_int(struct filter *chain,\n\t\t\t\t  int (*filter_func) (struct filter *),\n                  void *extra);\nextern bool filter_apply_chain(struct filter * chain);\nextern int filter_truncate(struct filter * chain, int max_len);\nextern int filter_tee_header(struct filter *chain);\nextern int filter_fix_linedirs(struct filter *chain);\n"
+        },
+        {
+          "symbol": "filter_create_ext",
+          "file": "src/flexdef.h",
+          "startLine": 1166,
+          "snippet": "extern struct filter *filter_create_ext (struct filter * chain, const char *cmd, ...);\nstruct filter *filter_create_int(struct filter *chain,\n\t\t\t\t  int (*filter_func) (struct filter *),\n                  void *extra);\nextern bool filter_apply_chain(struct filter * chain);\nextern int filter_truncate(struct filter * chain, int max_len);\nextern int filter_tee_header(struct filter *chain);\nextern int filter_fix_linedirs(struct filter *chain);"
+        },
+        {
+          "symbol": "filter_truncate",
+          "file": "src/flexdef.h",
+          "startLine": 1171,
+          "snippet": "extern int filter_truncate(struct filter * chain, int max_len);\nextern int filter_tee_header(struct filter *chain);\nextern int filter_fix_linedirs(struct filter *chain);\n\n\n/*\n * From \"regex.c\"\n */"
+        }
+      ]
+    },
+    {
+      "id": "CAL-08",
+      "split": "calibration_pilot",
+      "repository": "westes/flex",
+      "revision": "04de0f728f21295cd9eb217f285e4961afb1eb2c",
+      "language": "c",
+      "file": "src/scanopt.c",
+      "startLine": 207,
+      "endLine": 207,
+      "startColumn": 2,
+      "endColumn": 2,
+      "enclosingFunction": "scanopt_init",
+      "engine": "cppcheck",
+      "corroboratingEngines": [
+        "cppcheck"
+      ],
+      "ruleId": "memleak",
+      "cwe": "CWE-401",
+      "propertyPack": "pointer-lifetime",
+      "severity": "error",
+      "message": "Memory leak: s.aux",
+      "findingCode": "\treturn (scanopt_t *) s;",
+      "code": "scanopt_t *scanopt_init (const optspec_t *options, int argc, char **argv, int flags)\n{\n\tint     i;\n\tstruct _scanopt_t *s;\n\ts = malloc(sizeof (struct _scanopt_t));\n\n\ts->options = options;\n\ts->optc = 0;\n\ts->argc = argc;\n\ts->argv = (char **) argv;\n\ts->index = 1;\n\ts->subscript = 0;\n\ts->no_err_msg = (flags & SCANOPT_NO_ERR_MSG);\n\ts->has_long = 0;\n\ts->has_short = 0;\n\n\t/* Determine option count. (Find entry with all zeros). */\n\ts->optc = 0;\n\twhile (options[s->optc].opt_fmt\n\t       || options[s->optc].r_val || options[s->optc].desc)\n\t\ts->optc++;\n\n\t/* Build auxiliary data */\n\ts->aux = malloc((size_t) s->optc * sizeof (struct _aux));\n\n\tfor (i = 0; i < s->optc; i++) {\n\t\tconst unsigned char *p, *pname;\n\t\tconst struct optspec_t *opt;\n\t\tstruct _aux *aux;\n\n\t\topt = s->options + i;\n\t\taux = s->aux + i;\n\n\t\taux->flags = ARG_NONE;\n\n\t\tif (opt->opt_fmt[0] == '-' && opt->opt_fmt[1] == '-') {\n\t\t\taux->flags |= IS_LONG;\n\t\t\tpname = (const unsigned char *)(opt->opt_fmt + 2);\n\t\t\ts->has_long = 1;\n\t\t}\n\t\telse {\n\t\t\tpname = (const unsigned char *)(opt->opt_fmt + 1);\n\t\t\ts->has_short = 1;\n\t\t}\n\t\taux->printlen = (int) strlen (opt->opt_fmt);\n\n\t\taux->namelen = 0;\n\t\tfor (p = pname + 1; *p; p++) {\n\t\t\t/* detect required arg */\n\t\t\tif (*p == '=' || isspace ((unsigned char)*p)\n\t\t\t    || !(aux->flags & IS_LONG)) {\n\t\t\t\tif (aux->namelen == 0)\n\t\t\t\t\taux->namelen = (int) (p - pname);\n\t\t\t\taux->flags |= ARG_REQ;\n\t\t\t\taux->flags &= ~ARG_NONE;\n\t\t\t}\n\t\t\t/* detect optional arg. This overrides required arg. */\n\t\t\tif (*p == '[') {\n\t\t\t\tif (aux->namelen == 0)\n\t\t\t\t\taux->namelen = (int) (p - pname);\n\t\t\t\taux->flags &= ~(ARG_REQ | ARG_NONE);\n\t\t\t\taux->flags |= ARG_OPT;\n\t\t\t\tbreak;\n\t\t\t}\n\t\t}\n\t\tif (aux->namelen == 0)\n\t\t\taux->namelen = (int) (p - pname);\n\t}\n\treturn (scanopt_t *) s;\n}",
+      "codeStartLine": 139,
+      "codeEndLine": 208,
+      "sourceSha256": "00ccecd8a77241555a3208887c3f2283b2a88e4eddd38b86dc702948935acc1d",
+      "familyKey": "westes/flex|src/scanopt.c|scanopt_init|pointer-lifetime",
+      "buildContext": "Autotools C build: gcc -DHAVE_CONFIG_H -Isrc (see src/Makefile.am & configure.ac)",
+      "includes": [
+        "#include \"flexdef.h\"",
+        "#include \"scanopt.h\""
+      ],
+      "macroDefinitions": [
+        {
+          "symbol": "ARG_NONE",
+          "file": "src/scanopt.c",
+          "line": 42,
+          "snippet": "#define ARG_NONE 0x01\n#define ARG_REQ  0x02\n#define ARG_OPT  0x04"
+        },
+        {
+          "symbol": "IS_LONG",
+          "file": "src/scanopt.c",
+          "line": 45,
+          "snippet": "#define IS_LONG  0x08\n\nstruct _aux {"
+        },
+        {
+          "symbol": "ARG_REQ",
+          "file": "src/scanopt.c",
+          "line": 43,
+          "snippet": "#define ARG_REQ  0x02\n#define ARG_OPT  0x04\n#define IS_LONG  0x08"
+        },
+        {
+          "symbol": "ARG_OPT",
+          "file": "src/scanopt.c",
+          "line": 44,
+          "snippet": "#define ARG_OPT  0x04\n#define IS_LONG  0x08\n"
+        }
+      ],
+      "relatedSymbolContext": []
+    },
+    {
+      "id": "CAL-09",
+      "split": "calibration_pilot",
+      "repository": "westes/flex",
+      "revision": "04de0f728f21295cd9eb217f285e4961afb1eb2c",
+      "language": "c",
+      "file": "src/skeletons.c",
+      "startLine": 123,
+      "endLine": 134,
+      "startColumn": 2,
+      "endColumn": 37,
+      "enclosingFunction": "backend_by_name",
+      "engine": "semgrep",
+      "corroboratingEngines": [
+        "semgrep"
+      ],
+      "ruleId": "rules.cwe-416-use-after-free-call",
+      "cwe": "CWE-416",
+      "propertyPack": "pointer-lifetime",
+      "severity": "WARNING",
+      "message": "CWE-416: Pointer passed to function after free() --- possible use-after-free.\n",
+      "findingCode": "\tfree((void *) ctrl.traceline_re);\n\tfree((void *) ctrl.traceline_template);\n\tctrl.backend_name = xstrdup(skel_property(\"M4_PROPERTY_BACKEND_NAME\"));\n\tctrl.traceline_re = xstrdup(skel_property(\"M4_PROPERTY_TRACE_LINE_REGEXP\"));\n\tctrl.traceline_template = xstrdup(skel_property(\"M4_PROPERTY_TRACE_LINE_TEMPLATE\"));\n\tctrl.have_state_entry_format = boneseeker(\"m4_define([[M4_HOOK_STATE_ENTRY_FORMAT]]\");\n\tprefix_property = skel_property(\"M4_PROPERTY_PREFIX\");\n\tif (prefix_property != NULL) {\n\t\tfree(ctrl.prefix);\n\t\tctrl.prefix = xstrdup(prefix_property);\n\t}\n\tflex_init_regex(ctrl.traceline_re);",
+      "code": "void backend_by_name(const char *name)\n{\n\tconst char *prefix_property;\n\tif (name != NULL) {\n\t\tif (strcmp(name, \"nr\") == 0) {\n\t\t\tbackend = &backends[0];\n\t\t\tctrl.reentrant = false;\n\t\t\tgoto backend_ok;\n\t\t}\n\t\tif (strcmp(name, \"r\") == 0) {\n\t\t\tbackend = &backends[0];\n\t\t\tctrl.reentrant = true;\n\t\t\tgoto backend_ok;\n\t\t}\n\t\tfor (backend = &backends[0]; backend->skel != NULL; backend++) {\n\t\t\tif (strcasecmp(skel_property(\"M4_PROPERTY_BACKEND_NAME\"), name) == 0)\n\t\t\t\tgoto backend_ok;\n\t\t}\n\t\tflexerror(_(\"no such back end\"));\n\t}\n  backend_ok:\n\tctrl.rewrite = !is_default_backend();\n\tfree((void *) ctrl.backend_name);\n\tfree((void *) ctrl.traceline_re);\n\tfree((void *) ctrl.traceline_template);\n\tctrl.backend_name = xstrdup(skel_property(\"M4_PROPERTY_BACKEND_NAME\"));\n\tctrl.traceline_re = xstrdup(skel_property(\"M4_PROPERTY_TRACE_LINE_REGEXP\"));\n\tctrl.traceline_template = xstrdup(skel_property(\"M4_PROPERTY_TRACE_LINE_TEMPLATE\"));\n\tctrl.have_state_entry_format = boneseeker(\"m4_define([[M4_HOOK_STATE_ENTRY_FORMAT]]\");\n\tprefix_property = skel_property(\"M4_PROPERTY_PREFIX\");\n\tif (prefix_property != NULL) {\n\t\tfree(ctrl.prefix);\n\t\tctrl.prefix = xstrdup(prefix_property);\n\t}\n\tflex_init_regex(ctrl.traceline_re);\n}",
+      "codeStartLine": 100,
+      "codeEndLine": 135,
+      "sourceSha256": "6c654664ccd936713cffc9e3487456793a31159ba3dbd1a58574c978c3e9a9f9",
+      "familyKey": "westes/flex|src/skeletons.c|backend_by_name|pointer-lifetime",
+      "buildContext": "Autotools C build: gcc -DHAVE_CONFIG_H -Isrc (see src/Makefile.am & configure.ac)",
+      "includes": [
+        "#include \"flexdef.h\"",
+        "#include \"tables.h\"",
+        "#include \"cpp-flex.h\"",
+        "#include \"c99-flex.h\"",
+        "#include \"go-flex.h\""
+      ],
+      "macroDefinitions": [],
+      "relatedSymbolContext": [
+        {
+          "symbol": "skel_property",
+          "file": "src/skeletons.c",
+          "startLine": 157,
+          "snippet": "const char *skel_property(const char *propname)\n{\n\tint i;\n\tstatic char name[256], value[256], *np, *vp;;\n\tconst char *cp;\n\n\tfor (i = 0; backend->skel[i] != NULL; i++) {\n\t\tconst char *line = backend->skel[i];"
+        },
+        {
+          "symbol": "flexerror",
+          "file": "src/flexdef.h",
+          "startLine": 858,
+          "snippet": "extern void flexerror(const char *);\n\n/* Reject `[` / `]` in a %option= value to prevent m4-quote injection. */\nextern void reject_brackets_in_option_value(const char *opt_name,\n\t\t\t\t\t     const char *val);\n\n/* Report a fatal error message and terminate. */\nextern void flexfatal(const char *);"
+        },
+        {
+          "symbol": "is_default_backend",
+          "file": "src/skeletons.c",
+          "startLine": 79,
+          "snippet": "bool is_default_backend(void)\n{\n    return backend == &backends[0];\n}\n\n/* Search for a string in the skeleton prolog, where macros are defined.\n */\nstatic bool boneseeker(const char *bone)"
+        },
+        {
+          "symbol": "xstrdup",
+          "file": "src/flexdef.h",
+          "startLine": 846,
+          "snippet": "extern char *xstrdup(const char *);\n\n/* Compare two characters for use by qsort with '\\0' sorting last. */\nextern int cclcmp(const void *, const void *);\n\n/* Finish up a block of data declarations. */\nextern void dataend(const char *);\n"
+        }
+      ]
+    },
+    {
+      "id": "CAL-10",
+      "split": "calibration_pilot",
+      "repository": "simdjson/simdjson",
+      "revision": "4ba1cb3aee235c06ce7a372f0c31a1e3219870ce",
+      "language": "cpp",
+      "file": "src/generic/stage1/find_next_document_index.h",
+      "startLine": 235,
+      "endLine": 235,
+      "startColumn": 11,
+      "endColumn": 64,
+      "enclosingFunction": "find_next_document_index_json_sequence",
+      "engine": "semgrep",
+      "corroboratingEngines": [
+        "semgrep"
+      ],
+      "ruleId": "rules.cwe-787-unbounded-indexed-write-increment",
+      "cwe": "CWE-787",
+      "propertyPack": "extent-range",
+      "severity": "WARNING",
+      "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.\n",
+      "findingCode": "          parser.structural_indexes[write_idx++] = value_start;",
+      "code": "simdjson_inline uint32_t find_next_document_index_json_sequence(\n    dom_parser_implementation &parser,\n    size_t len,\n    bool is_final,\n    uint32_t &next_batch_start,\n    size_t scan_len) {\n  // Default: next batch starts at end of buffer\n  next_batch_start = uint32_t(len);\n\n  if (parser.n_structural_indexes == 0) { return 0; }\n\n  // Phase 1: Scan structural_indexes to find RS positions and handle them.\n  // RS marks the start of a JSON text. For objects/arrays, the '{' or '[' after RS\n  // is already in structural_indexes (it's an operator). For scalars like numbers,\n  // the digit following RS is NOT in structural_indexes because the scanner sees\n  // RS as a scalar, making the digit a scalar continuation, not a start.\n  // We must: (1) remove RS from structural_indexes, and (2) for scalars, add the\n  // actual value start position.\n  // The EOF sentinel: len, or where a discarded unclosed string starts.\n  const uint32_t sentinel = parser.structural_indexes[parser.n_structural_indexes];\n  uint32_t write_idx = 0;\n  uint32_t last_rs_pos = 0;\n  uint32_t rs_count = 0;\n\n  for (uint32_t read_idx = 0; read_idx < parser.n_structural_indexes; read_idx++) {\n    const uint32_t pos = parser.structural_indexes[read_idx];\n    if (parser.buf[pos] == 0x1E) {\n      // This is an RS character - find the actual JSON value start.\n      last_rs_pos = pos;\n      rs_count++;\n      // Skip past this RS and any whitespace *and any additional RSes*\n      // to locate the real value. Consecutive RSes are degenerate\n      // \"empty records\" per RFC 7464; we collapse them here. They do\n      // not always appear as separate entries in structural_indexes\n      // because the scanner groups runs of adjacent non-whitespace\n      // scalar bytes (including RS) into a single scalar start.\n      uint32_t value_start = pos + 1;\n      while (value_start < scan_len) {\n        const uint8_t c = parser.buf[value_start];\n        if (c == ' ' || c == '\\t' || c == '\\n' || c == '\\r') {\n          value_start++;\n        } else if (c == 0x1E) {\n          // Collapsed empty record. Still count it so rs_count reflects\n          // the true number of record markers and last_rs_pos tracks\n          // the final one.\n          last_rs_pos = value_start;\n          rs_count++;\n          value_start++;\n        } else {\n          break;\n        }\n      }\n      // If the scanner emitted additional structurals inside the\n      // whitespace+RS run we just walked over (i.e., isolated RSes\n      // separated by whitespace), skip past them so we do not\n      // double-count or double-emit.\n      while (read_idx + 1 < parser.n_structural_indexes &&\n             parser.structural_indexes[read_idx + 1] < value_start) {\n        read_idx++;\n      }\n      // Check if the value start is an operator (always present in\n      // scanner structural_indexes) or a scalar-like start (which may\n      // be missing from structural_indexes and must be added here).\n      // Note: '\"' is NOT always in structural_indexes. The scanner\n      // classifies '\"' as a scalar character and emits it as a\n      // structural only when it is a *scalar start* (preceded by\n      // whitespace or an operator). When '\"' immediately follows an\n      // RS (which the scanner also classifies as scalar), it is\n      // treated as a scalar continuation and not emitted - so we\n      // must add it here just like any other scalar value.\n      if (value_start < scan_len) {\n        const uint8_t c = parser.buf[value_start];\n        const bool is_operator =\n            (c == '{' || c == '}' || c == '[' || c == ']' ||\n             c == ':' || c == ',');\n        // If the next scanner structural is exactly at value_start,\n        // the scanner already emitted it (it followed whitespace) and\n        // we must not add a duplicate - a subsequent iteration will\n        // copy it into write_idx.\n        const bool already_emitted =\n            (read_idx + 1 < parser.n_structural_indexes &&\n             parser.structural_indexes[read_idx + 1] == value_start);\n        if (!is_operator && !already_emitted) {\n          // Scalar value (number/true/false/null/string) - add its\n          // position since scanner missed it.\n          parser.structural_indexes[write_idx++] = value_start;\n        }\n      }\n    } else {\n      // Not RS, copy to output\n      parser.structural_indexes[write_idx++] = pos;\n    }\n  }\n\n  // Update structural index count. Compaction left a stale index in the slot\n  // past the end: restore the EOF sentinel that stage 1 had planted there, which\n  // document_stream::truncated_bytes() reads after a final batch.\n  parser.n_structural_indexes = write_idx;\n  parser.structural_indexes[write_idx] = sentinel;\n\n  if (parser.n_structural_indexes == 0) {\n    // Only RS markers here: the last one opens a record continuing past the\n    // window, so that is where the next batch resumes.\n    if (!is_final && rs_count > 0) { next_batch_start = last_rs_pos; }\n    return 0;\n  }\n  if (rs_count == 0) {\n    // No RS found; for final batch, try generic boundary detection\n    return is_final ? find_next_document_index(parser) : 0;\n  }\n\n  // Phase 2: Determine batch boundaries based on RS positions\n\n  if (is_final) {\n    // A cut number must not be parsed into padding the caller does not\n    // initialize. Leave that record to truncated_bytes(), as streaming_final does.\n    return find_next_document_index(parser);\n  }\n\n  // Partial batch: need to find complete documents only.\n  // A document starting at an RS is complete if there is another RS after it.\n  next_batch_start = last_rs_pos;\n\n  if (rs_count < 2) {\n    // Only one RS, so we have at most one document that may be incomplete.\n    // We cannot confirm it is complete without another RS.\n    // Return DOCUMENT_TOO_LARGE if content was found (write_idx > 0), 0 if only separators.\n    return (parser.n_structural_indexes > 0) ? DOCUMENT_TOO_LARGE : 0;\n  }\n\n  // We have at least 2 RS markers. The last complete document ends before last_rs_pos.\n\n  // Find the structural index cutoff: keep only structurals < last_rs_pos.\n  // Since we already filtered RS, all remaining structurals are valid.\n  // We iterate backward to find the last structural before last_rs_pos.\n  uint32_t keep_count = 0;\n  for (uint32_t i = parser.n_structural_indexes; i > 0; i--) {\n    if (parser.structural_indexes[i - 1] < last_rs_pos) {\n      keep_count = i;\n      break;\n    }\n  }\n\n  // No structurals before the last RS - no complete documents\n  if (keep_count == 0) { return 0; }\n\n  // All documents before the last RS are complete by definition (the next RS\n  // confirms their end). No need to call find_next_document_index() which\n  // would fail for scalar documents like `1` or `\"hello\"`.\n  return keep_count;\n}",
+      "codeStartLine": 150,
+      "codeEndLine": 300,
+      "sourceSha256": "039c1f92e90a6975087af5196e1f95b1648b4c59109dba43cffddadfccfc2fea",
+      "familyKey": "simdjson/simdjson|src/generic/stage1/find_next_document_index.h|find_next_document_index_json_sequence|extent-range",
+      "buildContext": "Header/TU inherited flags (CMake sample TU cmake_pch.hxx.cxx): /usr/bin/c++ -DSIMDJSON_AVX512_ALLOWED=1 -DSIMDJSON_THREADS_ENABLED=1 -DSIMDJSON_UTF8VALIDATION=1 -I<repo>/include -I<repo>/src -O3 -DNDEBUG -std=c++17 -mno-avx256-split-unaligned-load -mno-avx256-split-unaligned-store -Winvalid-pch -x c++-header -include <build>/CMakeFiles/simdjson.dir/cmake_pch.hxx -o CMakeFiles/simdjson.dir/cmake_pch.hxx.gch -c <build>/CMakeFiles/simdjson.dir/cmake_pch.hxx.cxx",
+      "includes": [
+        "#include <generic/stage1/base.h>",
+        "#include <simdjson/generic/dom_parser_implementation.h>"
+      ],
+      "macroDefinitions": [],
+      "relatedSymbolContext": [
+        {
+          "symbol": "operator",
+          "file": "include/simdjson/convert-inl.h",
+          "startLine": 181,
+          "snippet": "inline T to_adaptor<T>::operator()(simdjson_result<ondemand::value> &val) const noexcept {\n  return val.get<T>();\n}\n\ntemplate <typename T>\ninline auto to_adaptor<T>::operator()(padded_string_view const str) const noexcept {\n  return auto_parser<ondemand::parser *>{str};\n}"
+        }
+      ]
+    },
+    {
+      "id": "CAL-11",
+      "split": "calibration_pilot",
+      "repository": "westes/flex",
+      "revision": "04de0f728f21295cd9eb217f285e4961afb1eb2c",
+      "language": "c",
+      "file": "src/dfa.c",
+      "startLine": 1011,
+      "endLine": 1011,
+      "startColumn": 3,
+      "endColumn": 21,
+      "enclosingFunction": "sympartition",
+      "engine": "semgrep",
+      "corroboratingEngines": [
+        "semgrep"
+      ],
+      "ruleId": "rules.cwe-787-direct-indexed-write",
+      "cwe": "CWE-787",
+      "propertyPack": "extent-range",
+      "severity": "WARNING",
+      "message": "CWE-787: Direct array indexing with an unconstrained variable index. Verify destination buffer bounds.\n",
+      "findingCode": "\t\tdupfwd[i] = i + 1;",
+      "code": "static void sympartition(int ds[], int numstates, int symlist[], int duplist[])\n{\n\tint     tch, i, j, k, ns, dupfwd[CSIZE + 1], lenccl, cclp, ich;\n\n\t/* Partitioning is done by creating equivalence classes for those\n\t * characters which have out-transitions from the given state.  Thus\n\t * we are really creating equivalence classes of equivalence classes.\n\t */\n\n\tfor (i = 1; i <= numecs; ++i) {\t/* initialize equivalence class list */\n\t\tduplist[i] = i - 1;\n\t\tdupfwd[i] = i + 1;\n\t}\n\n\tduplist[1] = NIL;\n\tdupfwd[numecs] = NIL;\n\n\tfor (i = 1; i <= numstates; ++i) {\n\t\tns = ds[i];\n\t\ttch = transchar[ns];\n\n\t\tif (tch != SYM_EPSILON) {\n\t\t\tif (tch < -lastccl || tch >= ctrl.csize) {\n\t\t\t\tlerr_fatal (_(\"bad transition character detected in %s()\"),\n\t\t\t\t\t    \"sympartition\");\n\t\t\t}\n\n\t\t\tif (tch >= 0) {\t/* character transition */\n\t\t\t\tint     ec = ecgroup[tch];\n\n\t\t\t\tmkechar (ec, dupfwd, duplist);\n\t\t\t\tsymlist[ec] = 1;\n\t\t\t}\n\n\t\t\telse {\t/* character class */\n\t\t\t\ttch = -tch;\n\n\t\t\t\tlenccl = ccllen[tch];\n\t\t\t\tcclp = cclmap[tch];\n\t\t\t\tmkeccl (ccltbl + cclp, lenccl, dupfwd,\n\t\t\t\t\tduplist, numecs, NUL_ec);\n\n\t\t\t\tif (cclng[tch]) {\n\t\t\t\t\tj = 0;\n\n\t\t\t\t\tfor (k = 0; k < lenccl; ++k) {\n\t\t\t\t\t\tich = ccltbl[cclp + k];\n\n\t\t\t\t\t\tif (ich == 0)\n\t\t\t\t\t\t\tich = NUL_ec;\n\n\t\t\t\t\t\tfor (++j; j < ich; ++j)\n\t\t\t\t\t\t\tsymlist[j] = 1;\n\t\t\t\t\t}\n\n\t\t\t\t\tfor (++j; j <= numecs; ++j)\n\t\t\t\t\t\tsymlist[j] = 1;\n\t\t\t\t}\n\n\t\t\t\telse\n\t\t\t\t\tfor (k = 0; k < lenccl; ++k) {\n\t\t\t\t\t\tich = ccltbl[cclp + k];\n\n\t\t\t\t\t\tif (ich == 0)\n\t\t\t\t\t\t\tich = NUL_ec;\n\n\t\t\t\t\t\tsymlist[ich] = 1;\n\t\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n}",
+      "codeStartLine": 1000,
+      "codeEndLine": 1071,
+      "sourceSha256": "ff76ab25880c3a47795108c3a62ebcd1a99ff1c8a8129ff9bf030e856b8441d5",
+      "familyKey": "westes/flex|src/dfa.c|sympartition|extent-range",
+      "buildContext": "Autotools C build: gcc -DHAVE_CONFIG_H -Isrc (see src/Makefile.am & configure.ac)",
+      "includes": [
+        "#include \"flexdef.h\"",
+        "#include \"tables.h\""
+      ],
+      "macroDefinitions": [
+        {
+          "symbol": "CSIZE",
+          "file": "src/flexdef.h",
+          "line": 110,
+          "snippet": "#define CSIZE 256\n\n/* Size of the input alphabet for -Cf and -CF scanners when neither -7 nor"
+        },
+        {
+          "symbol": "NIL",
+          "file": "src/flexdef.h",
+          "line": 200,
+          "snippet": "#define NIL 0\n\n#define JAM -1\t\t\t/* to mark a missing DFA transition */"
+        },
+        {
+          "symbol": "SYM_EPSILON",
+          "file": "src/flexdef.h",
+          "line": 242,
+          "snippet": "#define SYM_EPSILON (CSIZE + 1)\t/* to mark transitions on the symbol epsilon */\n\n#define INITIAL_MAX_SCS 40\t/* maximum number of start conditions */"
+        }
+      ],
+      "relatedSymbolContext": [
+        {
+          "symbol": "lerr_fatal",
+          "file": "src/flexdef.h",
+          "startLine": 896,
+          "snippet": "extern void lerr_fatal(const char *, ...)\n#if defined(__GNUC__) && __GNUC__ >= 3\n    __attribute__((__format__(__printf__, 1, 2)))\n#endif\n;\n\n/* Spit out a \"#line\" statement. */\nextern void line_directive_out(FILE *, char *, int);"
+        },
+        {
+          "symbol": "mkechar",
+          "file": "src/flexdef.h",
+          "startLine": 798,
+          "snippet": "extern void mkechar(int, int[], int[]);\n\n\n/* from file gen.c */\n\n/* Set a conditional amd make it visible in generated code */\nextern void visible_define (const char *);\n"
+        },
+        {
+          "symbol": "mkeccl",
+          "file": "src/flexdef.h",
+          "startLine": 795,
+          "snippet": "extern void mkeccl(unsigned char[], int, int[], int[], int, int);\n\n/* Create equivalence class for single character. */\nextern void mkechar(int, int[], int[]);\n\n\n/* from file gen.c */\n"
+        }
+      ]
+    },
+    {
+      "id": "CAL-12",
+      "split": "calibration_pilot",
+      "repository": "westes/flex",
+      "revision": "04de0f728f21295cd9eb217f285e4961afb1eb2c",
+      "language": "c",
+      "file": "src/dfa.c",
+      "startLine": 520,
+      "endLine": 523,
+      "startColumn": 3,
+      "endColumn": 29,
+      "enclosingFunction": "ntod",
+      "engine": "semgrep",
+      "corroboratingEngines": [
+        "semgrep"
+      ],
+      "ruleId": "rules.vulsdetector-separated-allocation-multiplication",
+      "cwe": "CWE-190",
+      "propertyPack": "allocation-arithmetic",
+      "severity": "ERROR",
+      "message": "CWE-190: Separated multiplication used for allocation size without apparent bounds checking.\n",
+      "findingCode": "\t\tyynxt_tbl->td_data = yynxt_data =\n\t\t    calloc(yynxt_tbl->td_lolen *\n\t\t\t   yynxt_tbl->td_hilen,\n\t\t\t   sizeof (flex_int32_t));",
+      "code": "size_t ntod (void)\n{\n\tint    *accset, ds, nacc, newds;\n\tint     sym, hashval, numstates, dsize;\n\tint     num_full_table_rows=0;\t/* used only for -f */\n\tint    *nset, *dset;\n\tint     targptr, totaltrans, i, comstate, comfreq, targ;\n\tint     symlist[CSIZE + 1];\n\tint     num_start_states;\n\tint     todo_head, todo_next;\n\n\tstruct yytbl_data *yynxt_tbl = 0;\n\tflex_int32_t *yynxt_data = 0, yynxt_curr = 0;\n\n\t/* Note that the following are indexed by *equivalence classes*\n\t * and not by characters.  Since equivalence classes are indexed\n\t * beginning with 1, even if the scanner accepts NUL's, this\n\t * means that (since every character is potentially in its own\n\t * equivalence class) these arrays must have room for indices\n\t * from 1 to CSIZE, so their size must be CSIZE + 1.\n\t */\n\tint     duplist[CSIZE + 1], state[CSIZE + 1];\n\tint     targfreq[CSIZE + 1] = {0}, targstate[CSIZE + 1];\n\n\t/* accset needs to be large enough to hold all of the rules present\n\t * in the input, *plus* their YY_TRAILING_HEAD_MASK variants.\n\t */\n\taccset = allocate_integer_array ((num_rules + 1) * 2);\n\tnset = allocate_integer_array (current_max_dfa_size);\n\n\t/* The \"todo\" queue is represented by the head, which is the DFA\n\t * state currently being processed, and the \"next\", which is the\n\t * next DFA state number available (not in use).  We depend on the\n\t * fact that snstods() returns DFA's \\in increasing order/, and thus\n\t * need only know the bounds of the dfas to be processed.\n\t */\n\ttodo_head = todo_next = 0;\n\n\tfor (i = 0; i <= ctrl.csize; ++i) {\n\t\tduplist[i] = NIL;\n\t\tsymlist[i] = false;\n\t}\n\n\tfor (i = 0; i <= num_rules; ++i)\n\t\taccset[i] = NIL;\n\n\tif (env.trace) {\n\t\tdumpnfa (scset[1]);\n\t\tfputs (\"\\n\\nDFA Dump:\\n\\n\", stderr);\n\t}\n\n\tinittbl ();\n\n\t/* Check to see whether we should build a separate table for\n\t * transitions on NUL characters.  We don't do this for full-speed\n\t * (-F) scanners, since for them we don't have a simple state\n\t * number lying around with which to index the table.  We also\n\t * don't bother doing it for scanners unless (1) NUL is in its own\n\t * equivalence class (indicated by a positive value of\n\t * ecgroup[NUL]), (2) NUL's equivalence class is the last\n\t * equivalence class, and (3) the number of equivalence classes is\n\t * the same as the number of characters.  This latter case comes\n\t * about when useecs is false or when it's true but every character\n\t * still manages to land in its own class (unlikely, but it's\n\t * cheap to check for).  If all these things are true then the\n\t * character code needed to represent NUL's equivalence class for\n\t * indexing the tables is going to take one more bit than the\n\t * number of characters, and therefore we won't be assured of\n\t * being able to fit it into a YY_CHAR variable.  This rules out\n\t * storing the transitions in a compressed table, since the code\n\t * for interpreting them uses a YY_CHAR variable (perhaps it\n\t * should just use an integer, though; this is worth pondering ...\n\t * ###).\n\t *\n\t * Finally, for full tables, we want the number of entries in the\n\t * table to be a power of two so the array references go fast (it\n\t * will just take a shift to compute the major index).  If\n\t * encoding NUL's transitions in the table will spoil this, we\n\t * give it its own table (note that this will be the case if we're\n\t * not using equivalence classes).\n\t */\n\n\t/* Note that the test for ecgroup[0] == numecs below accomplishes\n\t * both (1) and (2) above\n\t *\n\t * New way: we will only use NUL table for fulltbl, because the\n\t * scanner will use an integer instead of YY_CHAR as noted above\n\t */\n\tif (ctrl.fulltbl && ecgroup[0] == numecs && is_power_of_2(numecs))\n\t\tnultrans = allocate_integer_array (current_max_dfas);\n\n\tif (ctrl.fullspd) {\n\t\tfor (i = 0; i <= numecs; ++i)\n\t\t\tstate[i] = 0;\n\n\t\tplace_state (state, 0, 0);\n\t\tdfaacc[0].dfaacc_state = 0;\n\t}\n\n\telse if (ctrl.fulltbl) {\n\t\tif (nultrans)\n\t\t\t/* We won't be including NUL's transitions in the\n\t\t\t * table, so build it for entries from 0 .. numecs - 1.\n\t\t\t */\n\t\t\tnum_full_table_rows = numecs;\n\n\t\telse\n\t\t\t/* Take into account the fact that we'll be including\n\t\t\t * the NUL entries in the transition table.  Build it\n\t\t\t * from 0 .. numecs.\n\t\t\t */\n\t\t\tnum_full_table_rows = numecs + 1;\n\n\t\t/* Begin generating yy_nxt[][]\n\t\t * This spans the entire LONG function.\n\t\t * This table is tricky because we don't know how big it will be.\n\t\t * So we'll have to realloc() on the way...\n\t\t * we'll wait until we can calculate yynxt_tbl->td_hilen.\n\t\t */\n\t\tyynxt_tbl = calloc(1, sizeof (struct yytbl_data));\n     \n\t\tyytbl_data_init (yynxt_tbl, YYTD_ID_NXT);\n\t\tyynxt_tbl->td_hilen = 1;\n\t\tyynxt_tbl->td_lolen = (flex_uint32_t) num_full_table_rows;\n\t\tyynxt_tbl->td_data = yynxt_data =\n\t\t    calloc(yynxt_tbl->td_lolen *\n\t\t\t   yynxt_tbl->td_hilen,\n\t\t\t   sizeof (flex_int32_t));\n\t\tyynxt_curr = 0;\n\n\t\tstruct packtype_t *ptype = optimize_pack(0);\n\t\t/* Note: Used when ctrl.fulltbl is on. Alternately defined elsewhere */\n\t\tout_str (\"m4_define([[M4_HOOK_NXT_TYPE]], [[%s]])\", ptype->name);\n\t\tout_dec (\"m4_define([[M4_HOOK_NXT_ROWS]], [[%d]])\", num_full_table_rows);\n\t\toutn (\"m4_define([[M4_HOOK_NXT_BODY]], [[m4_dnl\");\n\t\toutn (\"M4_HOOK_TABLE_OPENER\");\n\t\tif (gentables)\n\t\t\toutn (\"M4_HOOK_TABLE_OPENER\");\n\n\t\t/* Generate 0 entries for state #0. */\n\t\tfor (i = 0; i < num_full_table_rows; ++i) {\n\t\t\tmk2data (0);\n\t\t\tyynxt_data[yynxt_curr++] = 0;\n\t\t}\n\n\t\tif (gentables) {\n\t\t\tdataflush ();\n\t\t\toutn (\"M4_HOOK_TABLE_CONTINUE\");\n\t\t}\n\t}\n\n\t/* Create the first states. */\n\n\tnum_start_states = lastsc * 2;\n\n\tfor (i = 1; i <= num_start_states; ++i) {\n\t\tnumstates = 1;\n\n\t\t/* For each start condition, make one state for the case when\n\t\t * we're at the beginning of the line (the '^' operator) and\n\t\t * one for the case when we're not.\n\t\t */\n\t\tif (i % 2 == 1)\n\t\t\tnset[numstates] = scset[(i / 2) + 1];\n\t\telse\n\t\t\tnset[numstates] =\n\t\t\t\tmkbranch (scbol[i / 2], scset[i / 2]);\n\n\t\tnset = epsclosure (nset, &numstates, accset, &nacc,\n\t\t\t\t   &hashval);\n\n\t\tif (snstods (nset, numstates, accset, nacc, hashval, &ds)) {\n\t\t\tnumas += nacc;\n\t\t\ttotnst += numstates;\n\t\t\t++todo_next;\n\n\t\t\tif (variable_trailing_context_rules && nacc > 0)\n\t\t\t\tcheck_trailing_context (nset, numstates,\n\t\t\t\t\t\t\taccset, nacc);\n\t\t}\n\t}\n\n\tif (!ctrl.fullspd) {\n\t\tif (!snstods (nset, 0, accset, 0, 0, &end_of_buffer_state))\n\t\t\tflexfatal (_\n\t\t\t\t   (\"could not create unique end-of-buffer state\"));\n\n\t\t++numas;\n\t\t++num_start_states;\n\t\t++todo_next;\n\t}\n\n\n\twhile (todo_head < todo_next) {\n\t\ttargptr = 0;\n\t\ttotaltrans = 0;\n\n\t\tfor (i = 1; i <= numecs; ++i)\n\t\t\tstate[i] = 0;\n\n\t\tds = ++todo_head;\n\n\t\tdset = dss[ds];\n\t\tdsize = dfasiz[ds];\n\n\t\tif (env.trace)\n\t\t\tfprintf (stderr, \"state # %d:\\n\", ds);\n\n\t\tsympartition (dset, dsize, symlist, duplist);\n\n\t\tfor (sym = 1; sym <= numecs; ++sym) {\n\t\t\tif (symlist[sym]) {\n\t\t\t\tsymlist[sym] = 0;\n\n\t\t\t\tif (duplist[sym] == NIL) {\n\t\t\t\t\t/* Symbol has unique out-transitions. */\n\t\t\t\t\tnumstates =\n\t\t\t\t\t\tsymfollowset (dset, dsize,\n\t\t\t\t\t\t\t      sym, nset);\n\t\t\t\t\tnset = epsclosure (nset,\n\t\t\t\t\t\t\t   &numstates,\n\t\t\t\t\t\t\t   accset, &nacc,\n\t\t\t\t\t\t\t   &hashval);\n\n\t\t\t\t\tif (snstods\n\t\t\t\t\t    (nset, numstates, accset, nacc,\n\t\t\t\t\t     hashval, &newds)) {\n\t\t\t\t\t\ttotnst = totnst +\n\t\t\t\t\t\t\tnumstates;\n\t\t\t\t\t\t++todo_next;\n\t\t\t\t\t\tnumas += nacc;\n\n\t\t\t\t\t\tif (variable_trailing_context_rules && nacc > 0)\n\t\t\t\t\t\t\tcheck_trailing_context\n\t\t\t\t\t\t\t\t(nset,\n\t\t\t\t\t\t\t\t numstates,\n\t\t\t\t\t\t\t\t accset,\n\t\t\t\t\t\t\t\t nacc);\n\t\t\t\t\t}\n\n\t\t\t\t\tstate[sym] = newds;\n\n\t\t\t\t\tif (env.trace)\n\t\t\t\t\t\tfprintf (stderr,\n\t\t\t\t\t\t\t \"\\t%d\\t%d\\n\", sym,\n\t\t\t\t\t\t\t newds);\n\n\t\t\t\t\ttargfreq[++targptr] = 1;\n\t\t\t\t\ttargstate[targptr] = newds;\n\t\t\t\t\t++numuniq;\n\t\t\t\t}\n\n\t\t\t\telse {\n\t\t\t\t\t/* sym's equivalence class has the same\n\t\t\t\t\t * transitions as duplist(sym)'s\n\t\t\t\t\t * equivalence class.\n\t\t\t\t\t */\n\t\t\t\t\ttarg = state[duplist[sym]];\n\t\t\t\t\tstate[sym] = targ;\n\n\t\t\t\t\tif (env.trace)\n\t\t\t\t\t\tfprintf (stderr,\n\t\t\t\t\t\t\t \"\\t%d\\t%d\\n\", sym,\n\t\t\t\t\t\t\t targ);\n\n\t\t\t\t\t/* Update frequency count for\n\t\t\t\t\t * destination state.\n\t\t\t\t\t */\n\n\t\t\t\t\ti = 0;\n\t\t\t\t\twhile (targstate[++i] != targ) ;\n\n\t\t\t\t\t++targfreq[i];\n\t\t\t\t\t++numdup;\n\t\t\t\t}\n\n\t\t\t\t++totaltrans;\n\t\t\t\tduplist[sym] = NIL;\n\t\t\t}\n\t\t}\n\n\n\t\tnumsnpairs += totaltrans;\n\n\t\tif (ds > num_start_states)\n\t\t\tcheck_for_backing_up (ds, state);\n\n\t\tif (nultrans) {\n\t\t\tnultrans[ds] = state[NUL_ec];\n\t\t\tstate[NUL_ec] = 0;\t/* remove transition */\n\t\t}\n\n\t\tif (ctrl.fulltbl) {\n\n\t\t\t/* Each time we hit here, it's another td_hilen, so we realloc. */\n\t\t\tyynxt_tbl->td_hilen++;\n\t\t\tyynxt_tbl->td_data = yynxt_data =\n\t\t\t\trealloc (yynxt_data,\n\t\t\t\t\t\t     yynxt_tbl->td_hilen *\n\t\t\t\t\t\t     yynxt_tbl->td_lolen *\n\t\t\t\t\t\t     sizeof (flex_int32_t));\n\t\t\tif (gentables)\n\t\t\t\toutn (\"M4_HOOK_TABLE_OPENER\");\n\n\t\t\t/* Supply array's 0-element. */\n\t\t\tif (ds == end_of_buffer_state) {\n\t\t\t\tmk2data (-end_of_buffer_state);\n\t\t\t\tyynxt_data[yynxt_curr++] =\n\t\t\t\t\t-end_of_buffer_state;\n\t\t\t}\n\t\t\telse {\n\t\t\t\tmk2data (end_of_buffer_state);\n\t\t\t\tyynxt_data[yynxt_curr++] =\n\t\t\t\t\tend_of_buffer_state;\n\t\t\t}\n\n\t\t\tfor (i = 1; i < num_full_table_rows; ++i) {\n\t\t\t\t/* Jams are marked by negative of state\n\t\t\t\t * number.\n\t\t\t\t */\n\t\t\t\tmk2data (state[i] ? state[i] : -ds);\n\t\t\t\tyynxt_data[yynxt_curr++] =\n\t\t\t\t\tstate[i] ? state[i] : -ds;\n\t\t\t}\n\n\t\t\tif (gentables) {\n\t\t\t\tdataflush ();\n\t\t\t\toutn (\"M4_HOOK_TABLE_CONTINUE\");\n\t\t\t}\n\t\t}\n\n\t\telse if (ctrl.fullspd)\n\t\t\tplace_state (state, ds, totaltrans);\n\n\t\telse if (ds == end_of_buffer_state)\n\t\t\t/* Special case this state to make sure it does what\n\t\t\t * it's supposed to, i.e., jam on end-of-buffer.\n\t\t\t */\n\t\t\tstack1 (ds, 0, 0, JAMSTATE);\n\n\t\telse {\t\t/* normal, compressed state */\n\n\t\t\t/* Determine which destination state is the most\n\t\t\t * common, and how many transitions to it there are.\n\t\t\t */\n\n\t\t\tcomfreq = 0;\n\t\t\tcomstate = 0;\n\n\t\t\tfor (i = 1; i <= targptr; ++i)\n\t\t\t\tif (targfreq[i] > comfreq) {\n\t\t\t\t\tcomfreq = targfreq[i];\n\t\t\t\t\tcomstate = targstate[i];\n\t\t\t\t}\n\n\t\t\tbldtbl (state, ds, totaltrans, comstate, comfreq);\n\t\t}\n\t}\n\n\tif (ctrl.fulltbl) {\n\t\tdataend (\"M4_HOOK_TABLE_CLOSER\");\n\t\toutn(\"/* body */]])\");\n\t\tif (tablesext) {\n\t\t\tyytbl_data_compress (yynxt_tbl);\n\t\t\tif (yytbl_data_fwrite (&tableswr, yynxt_tbl) < 0)\n\t\t\t\tlerr (_(\"Could not write %s\"), \"yynxt_tbl[][]\");\n\t\t}\n\t\tif (yynxt_tbl) {\n\t\t\tyytbl_data_destroy (yynxt_tbl);\n\t\t\tyynxt_tbl = 0;\n\t\t}\n\t}\n\n\telse if (!ctrl.fullspd) {\n\t\tcmptmps ();\t/* create compressed template entries */\n\n\t\t/* Create tables for all the states with only one\n\t\t * out-transition.\n\t\t */\n\t\twhile (onesp > 0) {\n\t\t\tmk1tbl (onestate[onesp], onesym[onesp],\n\t\t\t\tonenext[onesp], onedef[onesp]);\n\t\t\t--onesp;\n\t\t}\n\n\t\tmkdeftbl ();\n\t}\n\n\n\tfree(accset);\n\tfree(nset);\n\n\treturn (yynxt_tbl != NULL) ? (yynxt_tbl->td_hilen * sizeof(int32_t)) : 0;\n}",
+      "codeStartLine": 396,
+      "codeEndLine": 789,
+      "sourceSha256": "ff76ab25880c3a47795108c3a62ebcd1a99ff1c8a8129ff9bf030e856b8441d5",
+      "familyKey": "westes/flex|src/dfa.c|ntod|allocation-arithmetic",
+      "buildContext": "Autotools C build: gcc -DHAVE_CONFIG_H -Isrc (see src/Makefile.am & configure.ac)",
+      "includes": [
+        "#include \"flexdef.h\"",
+        "#include \"tables.h\""
+      ],
+      "macroDefinitions": [
+        {
+          "symbol": "CSIZE",
+          "file": "src/flexdef.h",
+          "line": 110,
+          "snippet": "#define CSIZE 256\n\n/* Size of the input alphabet for -Cf and -CF scanners when neither -7 nor"
+        },
+        {
+          "symbol": "YY_TRAILING_HEAD_MASK",
+          "file": "src/flexdef.h",
+          "line": 191,
+          "snippet": "#define YY_TRAILING_HEAD_MASK 0x4000\n\n/* Maximum number of rules, as outlined in the above note. */"
+        },
+        {
+          "symbol": "NIL",
+          "file": "src/flexdef.h",
+          "line": 200,
+          "snippet": "#define NIL 0\n\n#define JAM -1\t\t\t/* to mark a missing DFA transition */"
+        }
+      ],
+      "relatedSymbolContext": [
+        {
+          "symbol": "snstods",
+          "file": "src/dfa.c",
+          "startLine": 41,
+          "snippet": "static int  snstods(int[], int, int[], int, int, int *);\nstatic void sympartition(int[], int, int[], int[]);\nstatic int  symfollowset(int[], int, int, int[]);\n\n\n/* check_for_backing_up - check a DFA state for backing up\n *\n * synopsis"
+        },
+        {
+          "symbol": "dumpnfa",
+          "file": "src/flexdef.h",
+          "startLine": 956,
+          "snippet": "extern void dumpnfa(int);\n\n/* Finish up the processing for a rule. */\nextern void finish_rule(int, bool, int, int, int);\n\n/* Connect two machines together. */\nextern int link_machines(int, int);\n"
+        }
+      ]
+    },
+    {
+      "id": "CAL-13",
+      "split": "calibration_pilot",
+      "repository": "westes/flex",
+      "revision": "04de0f728f21295cd9eb217f285e4961afb1eb2c",
+      "language": "c",
+      "file": "src/misc.c",
+      "startLine": 335,
+      "endLine": 335,
+      "startColumn": 2,
+      "endColumn": 38,
+      "enclosingFunction": "mark_prolog",
+      "engine": "semgrep",
+      "corroboratingEngines": [
+        "semgrep"
+      ],
+      "ruleId": "rules.cwe-787-unbounded-indexed-write-increment",
+      "cwe": "CWE-787",
+      "propertyPack": "extent-range",
+      "severity": "WARNING",
+      "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check.\n",
+      "findingCode": "\taction_array[action_index++] = '\\0';",
+      "code": "void mark_prolog (void)\n{\n\taction_array[action_index++] = '\\0';\n\taction_offset = action_index;\n\taction_array[action_index] = '\\0';\n}",
+      "codeStartLine": 333,
+      "codeEndLine": 338,
+      "sourceSha256": "7e19b8148b016ac5962b0eef8e947ad298f650a9393f42aa6612a3bf47d2f968",
+      "familyKey": "westes/flex|src/misc.c|mark_prolog|extent-range",
+      "buildContext": "Autotools C build: gcc -DHAVE_CONFIG_H -Isrc (see src/Makefile.am & configure.ac)",
+      "includes": [
+        "#include \"flexdef.h\"",
+        "#include \"tables.h\""
+      ],
+      "macroDefinitions": [],
+      "relatedSymbolContext": []
+    },
+    {
+      "id": "CAL-14",
+      "split": "calibration_pilot",
+      "repository": "westes/flex",
+      "revision": "04de0f728f21295cd9eb217f285e4961afb1eb2c",
+      "language": "c",
+      "file": "src/scanopt.c",
+      "startLine": 484,
+      "endLine": 487,
+      "startColumn": 4,
+      "endColumn": 14,
+      "enclosingFunction": "scanopt_err",
+      "engine": "semgrep",
+      "corroboratingEngines": [
+        "semgrep"
+      ],
+      "ruleId": "rules.cwe-134-printf-non-literal-format",
+      "cwe": "CWE-134",
+      "propertyPack": "format-provenance",
+      "severity": "ERROR",
+      "message": "CWE-134: Non-literal format string in printf-family function --- use printf(\"%s\", input) for arbitrary strings.\n",
+      "findingCode": "\t\t\tfprintf (stderr,\n\t\t\t\t _\n\t\t\t\t (\"option `%s' doesn't allow an argument\\n\"),\n\t\t\t\t optname);",
+      "code": "static void scanopt_err(struct _scanopt_t *s, int is_short, int err)\n{\n\tconst char *optname = \"\";\n\tchar    optchar[2];\n\n\tif (!s->no_err_msg) {\n\n\t\tif (s->index > 0 && s->index < s->argc) {\n\t\t\tif (is_short) {\n\t\t\t\toptchar[0] =\n\t\t\t\t\ts->argv[s->index][s->subscript];\n\t\t\t\toptchar[1] = '\\0';\n\t\t\t\toptname = optchar;\n\t\t\t}\n\t\t\telse {\n\t\t\t\toptname = s->argv[s->index];\n\t\t\t}\n\t\t}\n\n\t\tfprintf (stderr, \"%s: \", s->argv[0]);\n\t\tswitch (err) {\n\t\tcase SCANOPT_ERR_ARG_NOT_ALLOWED:\n\t\t\tfprintf (stderr,\n\t\t\t\t _\n\t\t\t\t (\"option `%s' doesn't allow an argument\\n\"),\n\t\t\t\t optname);\n\t\t\tbreak;\n\t\tcase SCANOPT_ERR_ARG_NOT_FOUND:\n\t\t\tfprintf (stderr,\n\t\t\t\t _(\"option `%s' requires an argument\\n\"),\n\t\t\t\t optname);\n\t\t\tbreak;\n\t\tcase SCANOPT_ERR_OPT_AMBIGUOUS:\n\t\t\tfprintf (stderr, _(\"option `%s' is ambiguous\\n\"),\n\t\t\t\t optname);\n\t\t\tbreak;\n\t\tcase SCANOPT_ERR_OPT_UNRECOGNIZED:\n\t\t\tfprintf (stderr, _(\"Unrecognized option `%s'\\n\"),\n\t\t\t\t optname);\n\t\t\tbreak;\n\t\tdefault:\n\t\t\tfprintf (stderr, _(\"Unknown error=(%d)\\n\"), err);\n\t\t\tbreak;\n\t\t}\n\t}\n}",
+      "codeStartLine": 462,
+      "codeEndLine": 507,
+      "sourceSha256": "00ccecd8a77241555a3208887c3f2283b2a88e4eddd38b86dc702948935acc1d",
+      "familyKey": "westes/flex|src/scanopt.c|scanopt_err|format-provenance",
+      "buildContext": "Autotools C build: gcc -DHAVE_CONFIG_H -Isrc (see src/Makefile.am & configure.ac)",
+      "includes": [
+        "#include \"flexdef.h\"",
+        "#include \"scanopt.h\""
+      ],
+      "macroDefinitions": [],
+      "relatedSymbolContext": []
+    },
+    {
+      "id": "CAL-15",
+      "split": "calibration_pilot",
+      "repository": "simdjson/simdjson",
+      "revision": "4ba1cb3aee235c06ce7a372f0c31a1e3219870ce",
+      "language": "cpp",
+      "file": "src/generic/stage2/tape_builder.h",
+      "startLine": 272,
+      "endLine": 272,
+      "startColumn": 5,
+      "endColumn": 26,
+      "enclosingFunction": "visit_number",
+      "engine": "semgrep",
+      "corroboratingEngines": [
+        "semgrep"
+      ],
+      "ruleId": "rules.cwe-119-memcpy-no-bounds",
+      "cwe": "CWE-119",
+      "propertyPack": "extent-range",
+      "severity": "WARNING",
+      "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.\n",
+      "findingCode": "    memcpy(dst, num, len);",
+      "code": "template <bool UNPADDED>\nsimdjson_warn_unused simdjson_inline error_code tape_builder_impl<UNPADDED>::visit_number(json_iterator &iter, const uint8_t *value) noexcept {\n  iter.log_value(\"number\");\n  const uint8_t *num = value;\n  std::unique_ptr<uint8_t[]> copy{}; // keeps a padded copy of the tail alive when used\n  SIMDJSON_IF_CONSTEXPR (UNPADDED) {\n    // numberparsing reads ahead in 8-byte blocks for floats\n    // (is_made_of_eight_digits_fast reads up to 7 bytes past the digits), so a\n    // number whose digits reach the final bytes of an unpadded buffer would read\n    // past it. *(next_structural) is the offset of the token following this\n    // number, hence an upper bound on where the digits end; when that is within\n    // SIMDJSON_PADDING of the end we parse from a space-padded copy of the tail\n    // (mirroring visit_root_number). This fires only for numbers near the end.\n    if (simdjson_unlikely(*(iter.next_structural) + SIMDJSON_PADDING > iter.dom_parser.len)) {\n      const size_t rl = iter.remaining_len(); // bytes from `value` to the end of the document\n      copy.reset(new (std::nothrow) uint8_t[rl + SIMDJSON_PADDING]);\n      if (copy.get() == nullptr) { return MEMALLOC; }\n      std::memcpy(copy.get(), value, rl);\n      std::memset(copy.get() + rl, ' ', SIMDJSON_PADDING);\n      num = copy.get();\n    }\n  }\n  error_code err = numberparsing::parse_number(num, tape);\n  if (simdjson_unlikely(err == BIGINT_ERROR &&\n      iter.dom_parser._number_as_string)) {\n    // Write big integer to string buffer using the same format as strings.\n    // Scan digits the same way parse_number does (skip optional '-', then digits).\n    const uint8_t *p = num;\n    if (*p == '-') p++;\n    while (numberparsing::is_digit(*p)) p++;\n    // The digit run must be terminated by a structural or whitespace character; otherwise the\n    // token is malformed (e.g. \"123456789123456789123x\").\n    if (jsoncharutils::is_not_structural_or_whitespace(*p)) { return NUMBER_ERROR; }\n    size_t len = size_t(p - num);\n    tape.append(current_string_buf_loc - iter.dom_parser.doc->string_buf.get(), internal::tape_type::BIGINT);\n    uint8_t *dst = current_string_buf_loc + sizeof(uint32_t);\n    memcpy(dst, num, len);\n    dst += len;\n    on_end_string(dst);\n    return SUCCESS;\n  }\n  return err;\n}",
+      "codeStartLine": 236,
+      "codeEndLine": 278,
+      "sourceSha256": "bdf879c9d735d6cc5b2dc11cdb84815ffbdc268c6908a8ad77a71cb21df96b04",
+      "familyKey": "simdjson/simdjson|src/generic/stage2/tape_builder.h|visit_number|extent-range",
+      "buildContext": "Header/TU inherited flags (CMake sample TU cmake_pch.hxx.cxx): /usr/bin/c++ -DSIMDJSON_AVX512_ALLOWED=1 -DSIMDJSON_THREADS_ENABLED=1 -DSIMDJSON_UTF8VALIDATION=1 -I<repo>/include -I<repo>/src -O3 -DNDEBUG -std=c++17 -mno-avx256-split-unaligned-load -mno-avx256-split-unaligned-store -Winvalid-pch -x c++-header -include <build>/CMakeFiles/simdjson.dir/cmake_pch.hxx -o CMakeFiles/simdjson.dir/cmake_pch.hxx.gch -c <build>/CMakeFiles/simdjson.dir/cmake_pch.hxx.cxx",
+      "includes": [
+        "#include <generic/stage2/base.h>",
+        "#include <generic/stage2/json_iterator.h>",
+        "#include <generic/stage2/stringparsing.h>",
+        "#include <generic/stage2/tape_writer.h>",
+        "#include <simdjson/dom/document.h>",
+        "#include <simdjson/generic/atomparsing.h>",
+        "#include <simdjson/generic/dom_parser_implementation.h>",
+        "#include <simdjson/generic/numberparsing.h>"
+      ],
+      "macroDefinitions": [
+        {
+          "symbol": "SIMDJSON_IF_CONSTEXPR",
+          "file": "include/simdjson/compiler_check.h",
+          "line": 54,
+          "snippet": "#define SIMDJSON_IF_CONSTEXPR if constexpr\n#else\n#define SIMDJSON_IF_CONSTEXPR if"
+        }
+      ],
+      "relatedSymbolContext": [
+        {
+          "symbol": "log_value",
+          "file": "include/simdjson/generic/ondemand/logger-inl.h",
+          "startLine": 72,
+          "snippet": "inline void log_value(const json_iterator &iter, token_position index, depth_t depth, const char *type, std::string_view detail) noexcept {\n  log_line(iter, index, depth, \"\", type, detail, log_level::info);\n}\ninline void log_value(const json_iterator &iter, const char *type, std::string_view detail, int delta, int depth_delta) noexcept {\n  log_line(iter, \"\", type, detail, delta, depth_delta, log_level::info);\n}\n\ninline void log_start_value(const json_iterator &iter, token_position index, depth_t depth, const char *type, std::string_view detail) noexcept {"
+        },
+        {
+          "symbol": "remaining_len",
+          "file": "src/generic/stage2/json_iterator.h",
+          "startLine": 295,
+          "snippet": "simdjson_inline size_t json_iterator::remaining_len() const noexcept {\n  return dom_parser.len - *(next_structural-1);\n}\n\nsimdjson_inline bool json_iterator::at_eof() const noexcept {\n  return next_structural == &dom_parser.structural_indexes[dom_parser.n_structural_indexes];\n}\nsimdjson_inline bool json_iterator::at_beginning() const noexcept {"
+        },
+        {
+          "symbol": "reset",
+          "file": "include/simdjson/generic/ondemand/array-inl.h",
+          "startLine": 140,
+          "snippet": "inline simdjson_result<bool> array::reset() & noexcept {\n#if SIMDJSON_DEVELOPMENT_CHECKS\n  if (locked) return OUT_OF_ORDER_ITERATION;\n#endif\n  return iter.reset_array();\n}\n\n#if SIMDJSON_DEVELOPMENT_CHECKS"
+        },
+        {
+          "symbol": "get",
+          "file": "include/simdjson/error-inl.h",
+          "startLine": 169,
+          "snippet": "simdjson_result<T>::get(T &value) && noexcept {\n  return std::forward<internal::simdjson_result_base<T>>(*this).get(value);\n}\n\ntemplate<typename T>\nsimdjson_warn_unused simdjson_inline simdjson_result<T>\nsimdjson_result<T>::default_if_missing(T default_value) && noexcept {\n  if (error() == NO_SUCH_FIELD) { return simdjson_result<T>(std::move(default_value)); }"
+        }
+      ]
+    },
+    {
+      "id": "CAL-16",
+      "split": "calibration_pilot",
+      "repository": "simdjson/simdjson",
+      "revision": "4ba1cb3aee235c06ce7a372f0c31a1e3219870ce",
+      "language": "cpp",
+      "file": "include/simdjson/internal/json_escape.h",
+      "startLine": 224,
+      "endLine": 224,
+      "startColumn": 5,
+      "endColumn": 65,
+      "enclosingFunction": "write_string_escaped_with",
+      "engine": "semgrep",
+      "corroboratingEngines": [
+        "semgrep"
+      ],
+      "ruleId": "rules.cwe-191-length-subtraction-as-size",
+      "cwe": "CWE-191",
+      "propertyPack": "allocation-arithmetic",
+      "severity": "ERROR",
+      "message": "CWE-191: Subtraction result used as size/length --- if subtrahend > minuend, unsigned underflow yields huge value passed to memory operation.\n",
+      "findingCode": "    memcpy(out, input.data() + location, newlocation - location);",
+      "code": "template <typename Finder>\ninline size_t write_string_escaped_with(const std::string_view input, char *out) {\n  size_t mysize = input.size();\n  if (mysize == 0) {\n    return 0;\n  }\n\n  // Use SIMD position finder directly - it returns mysize if no escape needed\n  size_t location = Finder::find(input, 0);\n  if (location == mysize) {\n    // Fast path: no escaping needed\n    memcpy(out, input.data(), input.size());\n    return input.size();\n  }\n\n  const char *const initout = out;\n  memcpy(out, input.data(), location);\n  out += location;\n  escape_json_char(input[location], out);\n  location += 1;\n  while (location < mysize) {\n    size_t newlocation = Finder::find(input, location);\n    memcpy(out, input.data() + location, newlocation - location);\n    out += newlocation - location;\n    location = newlocation;\n    if (location == mysize) {\n      break;\n    }\n    escape_json_char(input[location], out);\n    location += 1;\n  }\n  return size_t(out - initout);\n}",
+      "codeStartLine": 202,
+      "codeEndLine": 234,
+      "sourceSha256": "597ba0c0bf2b4ce5290974add4f4f2a137444df61400aad3e0c58847bb60c26b",
+      "familyKey": "simdjson/simdjson|include/simdjson/internal/json_escape.h|write_string_escaped_with|allocation-arithmetic",
+      "buildContext": "Header/TU inherited flags (CMake sample TU cmake_pch.hxx.cxx): /usr/bin/c++ -DSIMDJSON_AVX512_ALLOWED=1 -DSIMDJSON_THREADS_ENABLED=1 -DSIMDJSON_UTF8VALIDATION=1 -I<repo>/include -I<repo>/src -O3 -DNDEBUG -std=c++17 -mno-avx256-split-unaligned-load -mno-avx256-split-unaligned-store -Winvalid-pch -x c++-header -include <build>/CMakeFiles/simdjson.dir/cmake_pch.hxx -o CMakeFiles/simdjson.dir/cmake_pch.hxx.gch -c <build>/CMakeFiles/simdjson.dir/cmake_pch.hxx.cxx",
+      "includes": [
+        "#include \"simdjson/base.h\"",
+        "#include <array>",
+        "#include <cstdint>",
+        "#include <cstring>",
+        "#include <string_view>",
+        "#include <intrin.h>",
+        "#include <arm_neon.h>",
+        "#include <intrin.h>",
+        "#include <emmintrin.h>",
+        "#include <immintrin.h>",
+        "#include <intrin.h>",
+        "#include <lsxintrin.h>"
+      ],
+      "macroDefinitions": [],
+      "relatedSymbolContext": [
+        {
+          "symbol": "size",
+          "file": "include/simdjson/dom/array-inl.h",
+          "startLine": 37,
+          "snippet": "inline size_t simdjson_result<dom::array>::size() const noexcept(false) {\n  if (error()) { throw simdjson_error(error()); }\n  return first.size();\n}\ninline dom::array::reverse_iterator simdjson_result<dom::array>::rbegin() const noexcept(false) {\n  if (error()) { throw simdjson_error(error()); }\n  return first.rbegin();\n}"
+        },
+        {
+          "symbol": "data",
+          "file": "include/simdjson/padded_string-inl.h",
+          "startLine": 139,
+          "snippet": "inline const char *padded_string::data() const noexcept { return data_ptr; }\n\ninline char *padded_string::data() noexcept { return data_ptr; }\n\ninline bool padded_string::append(const char *data, size_t length) noexcept {\n  if (length == 0) {\n    return true; // Nothing to append\n  }"
+        },
+        {
+          "symbol": "escape_json_char",
+          "file": "include/simdjson/internal/json_escape.h",
+          "startLine": 149,
+          "snippet": "simdjson_inline void escape_json_char(char c, char *&out) {\n  if (c == '\"') {\n    memcpy(out, \"\\\\\\\"\", 2);\n    out += 2;\n  } else if (c == '\\\\') {\n    memcpy(out, \"\\\\\\\\\", 2);\n    out += 2;\n  } else {"
+        }
+      ]
+    },
+    {
+      "id": "CAL-17",
+      "split": "calibration_pilot",
+      "repository": "simdjson/simdjson",
+      "revision": "4ba1cb3aee235c06ce7a372f0c31a1e3219870ce",
+      "language": "cpp",
+      "file": "src/generic/stage2/tape_writer.h",
+      "startLine": 107,
+      "endLine": 107,
+      "startColumn": 3,
+      "endColumn": 45,
+      "enclosingFunction": "append2",
+      "engine": "semgrep",
+      "corroboratingEngines": [
+        "semgrep"
+      ],
+      "ruleId": "rules.cwe-119-memcpy-no-bounds",
+      "cwe": "CWE-119",
+      "propertyPack": "extent-range",
+      "severity": "WARNING",
+      "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity.\n",
+      "findingCode": "  memcpy(next_tape_loc, &val2, sizeof(val2));",
+      "code": "template<typename T>\nsimdjson_inline void tape_writer::append2(uint64_t val, T val2, internal::tape_type t) noexcept {\n  append(val, t);\n  static_assert(sizeof(val2) == sizeof(*next_tape_loc), \"Type is not 64 bits!\");\n  memcpy(next_tape_loc, &val2, sizeof(val2));\n  next_tape_loc++;\n}",
+      "codeStartLine": 103,
+      "codeEndLine": 109,
+      "sourceSha256": "ea50aacd0c5d1582146927384a2e51ef289c1ae1a567f17c48059a195a4108e7",
+      "familyKey": "simdjson/simdjson|src/generic/stage2/tape_writer.h|append2|extent-range",
+      "buildContext": "Header/TU inherited flags (CMake sample TU cmake_pch.hxx.cxx): /usr/bin/c++ -DSIMDJSON_AVX512_ALLOWED=1 -DSIMDJSON_THREADS_ENABLED=1 -DSIMDJSON_UTF8VALIDATION=1 -I<repo>/include -I<repo>/src -O3 -DNDEBUG -std=c++17 -mno-avx256-split-unaligned-load -mno-avx256-split-unaligned-store -Winvalid-pch -x c++-header -include <build>/CMakeFiles/simdjson.dir/cmake_pch.hxx -o CMakeFiles/simdjson.dir/cmake_pch.hxx.gch -c <build>/CMakeFiles/simdjson.dir/cmake_pch.hxx.cxx",
+      "includes": [
+        "#include <generic/stage2/base.h>",
+        "#include <simdjson/internal/tape_type.h>",
+        "#include <cstring>"
+      ],
+      "macroDefinitions": [],
+      "relatedSymbolContext": [
+        {
+          "symbol": "append",
+          "file": "src/generic/stage2/tape_writer.h",
+          "startLine": 98,
+          "snippet": "simdjson_inline void tape_writer::append(uint64_t val, internal::tape_type t) noexcept {\n  *next_tape_loc = val | ((uint64_t(char(t))) << 56);\n  next_tape_loc++;\n}\n\ntemplate<typename T>\nsimdjson_inline void tape_writer::append2(uint64_t val, T val2, internal::tape_type t) noexcept {\n  append(val, t);"
+        }
+      ]
+    },
+    {
+      "id": "CAL-18",
+      "split": "calibration_pilot",
+      "repository": "westes/flex",
+      "revision": "04de0f728f21295cd9eb217f285e4961afb1eb2c",
+      "language": "c",
+      "file": "src/scanflags.c",
+      "startLine": 46,
+      "endLine": 46,
+      "startColumn": 9,
+      "endColumn": 9,
+      "enclosingFunction": "sf_push",
+      "engine": "cppcheck",
+      "corroboratingEngines": [
+        "cppcheck"
+      ],
+      "ruleId": "memleakOnRealloc",
+      "cwe": "CWE-401",
+      "propertyPack": "pointer-lifetime",
+      "severity": "error",
+      "message": "Common realloc mistake: '_sf_stk' nulled but not freed upon failure",
+      "findingCode": "        _sf_stk = realloc(_sf_stk, sizeof(scanflags_t) * _sf_max);",
+      "code": "void\nsf_push (void)\n{\n    if (_sf_top_ix + 1 >= _sf_max) {\n        _sf_max += 32;\n        _sf_stk = realloc(_sf_stk, sizeof(scanflags_t) * _sf_max);\n    }\n\n    // copy the top element\n    _sf_stk[_sf_top_ix + 1] = _sf_stk[_sf_top_ix];\n    ++_sf_top_ix;\n}",
+      "codeStartLine": 41,
+      "codeEndLine": 52,
+      "sourceSha256": "21b41a96730b9176100fef9e039c053bbe0cad688ccd51ae005311e8fa214c2d",
+      "familyKey": "westes/flex|src/scanflags.c|sf_push|pointer-lifetime",
+      "buildContext": "Autotools C build: gcc -DHAVE_CONFIG_H -Isrc (see src/Makefile.am & configure.ac)",
+      "includes": [
+        "#include \"flexdef.h\""
+      ],
+      "macroDefinitions": [],
+      "relatedSymbolContext": []
+    },
+    {
+      "id": "CAL-19",
+      "split": "calibration_pilot",
+      "repository": "westes/flex",
+      "revision": "04de0f728f21295cd9eb217f285e4961afb1eb2c",
+      "language": "c",
+      "file": "src/gen.c",
+      "startLine": 239,
+      "endLine": 241,
+      "startColumn": 2,
+      "endColumn": 44,
+      "enclosingFunction": "mkssltbl",
+      "engine": "semgrep",
+      "corroboratingEngines": [
+        "semgrep",
+        "cppcheck"
+      ],
+      "ruleId": "rules.cwe-476-calloc-no-null-check",
+      "cwe": "CWE-476",
+      "propertyPack": "null-dereference",
+      "severity": "ERROR",
+      "message": "CWE-476: calloc() result dereferenced without NULL check.\n",
+      "findingCode": "\ttbl = calloc(1, sizeof (struct yytbl_data));\n\tyytbl_data_init (tbl, YYTD_ID_START_STATE_LIST);\n\ttbl->td_flags = YYTD_DATA32 | YYTD_PTRANS;",
+      "code": "static struct yytbl_data *mkssltbl (void)\n{\n\tstruct yytbl_data *tbl = 0;\n\tflex_int32_t *tdata = 0;\n\tflex_int32_t i;\n\n\ttbl = calloc(1, sizeof (struct yytbl_data));\n\tyytbl_data_init (tbl, YYTD_ID_START_STATE_LIST);\n\ttbl->td_flags = YYTD_DATA32 | YYTD_PTRANS;\n\ttbl->td_hilen = 0;\n\ttbl->td_lolen = (flex_uint32_t) (lastsc * 2 + 1);\n\n\ttbl->td_data = tdata =\n\t\tcalloc(tbl->td_lolen, sizeof (flex_int32_t));\n\n\tfor (i = 0; i <= lastsc * 2; ++i)\n\t\ttdata[i] = base[i];\n\n\treturn tbl;\n}",
+      "codeStartLine": 233,
+      "codeEndLine": 252,
+      "sourceSha256": "63f195238ab99ac430fbdecb6dd5edf105278ce68ca8123facad3a6d994119da",
+      "familyKey": "westes/flex|src/gen.c|mkssltbl|null-dereference",
+      "buildContext": "Autotools C build: gcc -DHAVE_CONFIG_H -Isrc (see src/Makefile.am & configure.ac)",
+      "includes": [
+        "#include \"flexdef.h\"",
+        "#include \"tables.h\""
+      ],
+      "macroDefinitions": [],
+      "relatedSymbolContext": [
+        {
+          "symbol": "yytbl_data_init",
+          "file": "src/tables.h",
+          "startLine": 69,
+          "snippet": "int     yytbl_data_init (struct yytbl_data *tbl, enum yytbl_id id);\nint     yytbl_data_destroy (struct yytbl_data *td);\nint     yytbl_hdr_fwrite (struct yytbl_writer *wr,\n\t\t\t  const struct yytbl_hdr *th);\nint     yytbl_data_fwrite (struct yytbl_writer *wr, struct yytbl_data *td);\nvoid    yytbl_data_compress (struct yytbl_data *tbl);\n\n"
+        }
+      ]
+    },
+    {
+      "id": "CAL-20",
+      "split": "calibration_pilot",
+      "repository": "westes/flex",
+      "revision": "04de0f728f21295cd9eb217f285e4961afb1eb2c",
+      "language": "c",
+      "file": "src/regex.c",
+      "startLine": 65,
+      "endLine": 65,
+      "startColumn": 18,
+      "endColumn": 18,
+      "enclosingFunction": "flex_regcomp",
+      "engine": "cppcheck",
+      "corroboratingEngines": [
+        "cppcheck"
+      ],
+      "ruleId": "nullPointerOutOfMemory",
+      "cwe": "CWE-476",
+      "propertyPack": "null-dereference",
+      "severity": "error",
+      "message": "If memory allocation fails, then there is a possible null pointer dereference: errbuf",
+      "findingCode": "\t\terrbuf = malloc(errbuf_sz * sizeof(char));",
+      "code": "void flex_regcomp(regex_t *preg, const char *regex, int cflags)\n{\n\tint err;\n\n\tmemset (preg, 0, sizeof (regex_t));\n\n\tif ((err = regcomp (preg, regex, cflags)) != 0) {\n\t\tconst size_t errbuf_sz = 200;\n\t\tchar *errbuf;\n\t\tint n;\n\n\t\terrbuf = malloc(errbuf_sz * sizeof(char));\n\t\tif (!errbuf)\n\t\t\tlerr_fatal (_(\"Unable to allocate buffer to report %s\"), \"regcomp\");\n\t\tn = snprintf(errbuf, errbuf_sz, \"regcomp for \\\"%s\\\" failed: \", regex);\n\t\tregerror(err, preg, errbuf+n, errbuf_sz-(size_t)n);\n\n\t\tflexfatal (errbuf); /* never returns - no need to free(errbuf) */\n\t}\n}",
+      "codeStartLine": 54,
+      "codeEndLine": 73,
+      "sourceSha256": "00fe9396b8dda8c3163cd0345e68a70518308752ff9e7bd93792fef60dd16ab2",
+      "familyKey": "westes/flex|src/regex.c|flex_regcomp|null-dereference",
+      "buildContext": "Autotools C build: gcc -DHAVE_CONFIG_H -Isrc (see src/Makefile.am & configure.ac)",
+      "includes": [
+        "#include \"flexdef.h\""
+      ],
+      "macroDefinitions": [],
+      "relatedSymbolContext": [
+        {
+          "symbol": "lerr_fatal",
+          "file": "src/flexdef.h",
+          "startLine": 896,
+          "snippet": "extern void lerr_fatal(const char *, ...)\n#if defined(__GNUC__) && __GNUC__ >= 3\n    __attribute__((__format__(__printf__, 1, 2)))\n#endif\n;\n\n/* Spit out a \"#line\" statement. */\nextern void line_directive_out(FILE *, char *, int);"
+        },
+        {
+          "symbol": "flexfatal",
+          "file": "src/flexdef.h",
+          "startLine": 865,
+          "snippet": "extern void flexfatal(const char *);\n\n/* Report a fatal error with a pinpoint, and terminate */\n#ifdef HAVE_DECL___FUNC__\n#define flex_die(msg) \\\n    do{ \\\n        fprintf (stderr,\\\n                _(\"%s: fatal internal error at %s:%d (%s): %s\\n\"),\\"
+        }
+      ]
+    },
+    {
+      "id": "CAL-21",
+      "split": "calibration_pilot",
+      "repository": "westes/flex",
+      "revision": "04de0f728f21295cd9eb217f285e4961afb1eb2c",
+      "language": "c",
+      "file": "src/filter.c",
+      "startLine": 52,
+      "endLine": 56,
+      "startColumn": 2,
+      "endColumn": 24,
+      "enclosingFunction": "filter_create_ext",
+      "engine": "semgrep",
+      "corroboratingEngines": [
+        "semgrep",
+        "cppcheck"
+      ],
+      "ruleId": "rules.cwe-476-calloc-no-null-check",
+      "cwe": "CWE-476",
+      "propertyPack": "null-dereference",
+      "severity": "ERROR",
+      "message": "CWE-476: calloc() result dereferenced without NULL check.\n",
+      "findingCode": "\tf = calloc(sizeof(struct filter), 1);\n\tif (!f)\n\t\tlerr_fatal (_(\"memory allocation failed in %s()\"),\n\t\t\t    \"filter_create_ext\");\n\tf->filter_func = NULL;",
+      "code": "struct filter *filter_create_ext (struct filter *chain, const char *cmd,\n\t\t\t\t  ...)\n{\n\tstruct filter *f;\n\tint     max_args;\n\tconst char *s;\n\tva_list ap;\n\n\t/* allocate and initialize new filter */\n\tf = calloc(sizeof(struct filter), 1);\n\tif (!f)\n\t\tlerr_fatal (_(\"memory allocation failed in %s()\"),\n\t\t\t    \"filter_create_ext\");\n\tf->filter_func = NULL;\n\tf->extra = NULL;\n\tf->next = NULL;\n\tf->argc = 0;\n\n\tif (chain != NULL) {\n\t\t/* append f to end of chain */\n\t\twhile (chain->next)\n\t\t\tchain = chain->next;\n\t\tchain->next = f;\n\t}\n\n\n\t/* allocate argv, and populate it with the argument list. */\n\tmax_args = 8;\n\tf->argv = malloc(sizeof(char *) * (size_t) (max_args + 1));\n\tif (!f->argv)\n\t\tlerr_fatal (_(\"memory allocation failed in %s()\"),\n\t\t\t    \"filter_create_ext\");\n\tf->argv[f->argc++] = cmd;\n\n\tva_start (ap, cmd);\n\twhile ((s = va_arg (ap, const char *)) != NULL) {\n\t\tif (f->argc >= max_args) {\n\t\t\tmax_args += 8;\n\t\t\tf->argv = realloc(f->argv, sizeof(char*) * (size_t) (max_args + 1));\n\t\t}\n\t\tf->argv[f->argc++] = s;\n\t}\n\tf->argv[f->argc] = NULL;\n\n\tva_end (ap);\n\treturn f;\n}",
+      "codeStartLine": 43,
+      "codeEndLine": 89,
+      "sourceSha256": "bfab92d0fcfd9c05abca737ec9d00056c639f709dc7d831514e61aeb233908c6",
+      "familyKey": "westes/flex|src/filter.c|filter_create_ext|null-dereference",
+      "buildContext": "Autotools C build: gcc -DHAVE_CONFIG_H -Isrc (see src/Makefile.am & configure.ac)",
+      "includes": [
+        "#include \"flexdef.h\""
+      ],
+      "macroDefinitions": [],
+      "relatedSymbolContext": [
+        {
+          "symbol": "lerr_fatal",
+          "file": "src/flexdef.h",
+          "startLine": 896,
+          "snippet": "extern void lerr_fatal(const char *, ...)\n#if defined(__GNUC__) && __GNUC__ >= 3\n    __attribute__((__format__(__printf__, 1, 2)))\n#endif\n;\n\n/* Spit out a \"#line\" statement. */\nextern void line_directive_out(FILE *, char *, int);"
+        }
+      ]
+    },
+    {
+      "id": "CAL-22",
+      "split": "calibration_pilot",
+      "repository": "westes/flex",
+      "revision": "04de0f728f21295cd9eb217f285e4961afb1eb2c",
+      "language": "c",
+      "file": "src/misc.c",
+      "startLine": 293,
+      "endLine": 293,
+      "startColumn": 4,
+      "endColumn": 17,
+      "enclosingFunction": "line_directive_out",
+      "engine": "semgrep",
+      "corroboratingEngines": [
+        "semgrep"
+      ],
+      "ruleId": "rules.cwe-787-pointer-increment-write",
+      "cwe": "CWE-787",
+      "propertyPack": "extent-range",
+      "severity": "WARNING",
+      "message": "CWE-787: Pointer-increment write can run past the destination buffer if the destination limit is not enforced.\n",
+      "findingCode": "\t\t\t*s2++ = '\\\\';",
+      "code": "void line_directive_out (FILE *output_file, char *path, int linenum)\n{\n\tchar\t*trace_fmt = \"m4_ifdef([[M4_HOOK_TRACE_LINE_FORMAT]], [[M4_HOOK_TRACE_LINE_FORMAT([[%d]], [[%s]])]])\";\n\tchar    directive[MAXLINE*2], filename[MAXLINE];\n\tchar   *s1, *s2, *s3;\n\n\tif (!ctrl.gen_line_dirs)\n\t\treturn;\n\n\ts1 = (path != NULL) ? path : \"M4_YY_OUTFILE_NAME\";\n\n\tif ((path != NULL) && !s1)\n\t\ts1 = \"<stdin>\";\n    \n\ts2 = filename;\n\ts3 = &filename[sizeof (filename) - 2];\n\n\twhile (s2 < s3 && *s1) {\n\t\tif (*s1 == '\\\\' || *s1 == '\"')\n\t\t\t/* Escape the '\\' or '\"' */\n\t\t\t*s2++ = '\\\\';\n\n\t\t*s2++ = *s1++;\n\t}\n\n\t*s2 = '\\0';\n\n\tif (path != NULL)\n\t\tsnprintf (directive, sizeof(directive), trace_fmt, linenum, filename);\n\telse {\n\t\tsnprintf (directive, sizeof(directive), trace_fmt, 0, filename);\n\t}\n\n\t/* If output_file is nil then we should put the directive in\n\t * the accumulated actions.\n\t */\n\tif (output_file) {\n\t\tfputs (directive, output_file);\n\t}\n\telse\n\t\tadd_action (directive);\n}",
+      "codeStartLine": 273,
+      "codeEndLine": 314,
+      "sourceSha256": "7e19b8148b016ac5962b0eef8e947ad298f650a9393f42aa6612a3bf47d2f968",
+      "familyKey": "westes/flex|src/misc.c|line_directive_out|extent-range",
+      "buildContext": "Autotools C build: gcc -DHAVE_CONFIG_H -Isrc (see src/Makefile.am & configure.ac)",
+      "includes": [
+        "#include \"flexdef.h\"",
+        "#include \"tables.h\""
+      ],
+      "macroDefinitions": [
+        {
+          "symbol": "MAXLINE",
+          "file": "src/flexdef.h",
+          "line": 122,
+          "snippet": "#define MAXLINE 2048\n\n#ifndef MIN"
+        }
+      ],
+      "relatedSymbolContext": [
+        {
+          "symbol": "add_action",
+          "file": "src/misc.c",
+          "startLine": 39,
+          "snippet": "void add_action (const char *new_text)\n{\n\tint     len = (int) strlen (new_text);\n\n\twhile (len + action_index >= action_size - 10 /* slop */ ) {\n\n\t\tif (action_size > INT_MAX / 2)\n\t\t\t/* Increase just a little, to try to avoid overflow"
+        }
+      ]
+    },
+    {
+      "id": "CAL-23",
+      "split": "calibration_pilot",
+      "repository": "simdjson/simdjson",
+      "revision": "4ba1cb3aee235c06ce7a372f0c31a1e3219870ce",
+      "language": "cpp",
+      "file": "include/simdjson/generic/ondemand/parser-inl.h",
+      "startLine": 376,
+      "endLine": 376,
+      "startColumn": 3,
+      "endColumn": 20,
+      "enclosingFunction": "visit_one_pass",
+      "engine": "semgrep",
+      "corroboratingEngines": [
+        "semgrep"
+      ],
+      "ruleId": "rules.cwe-787-direct-indexed-write",
+      "cwe": "CWE-787",
+      "propertyPack": "extent-range",
+      "severity": "WARNING",
+      "message": "CWE-787: Direct array indexing with an unconstrained variable index. Verify destination buffer bounds.\n",
+      "findingCode": "  stack[depth] = 1;",
+      "code": "template <typename V>\nsimdjson_warn_unused simdjson_inline error_code parser::visit_one_pass(const uint8_t *const buf, const size_t len, V &visitor, bool &visitor_failed) {\n  const auto is_whitespace = [](uint8_t c) { return c == ' ' || c == '\\n' || c == '\\r' || c == '\\t'; };\n  if (len == 0 || len > MAX_ONE_PASS_VISIT) { return UNINITIALIZED; }\n  const uint8_t *p = buf;\n  const uint8_t *last = buf + len - 1;\n  while (p < last && is_whitespace(*p)) { p++; }\n  while (last > p && is_whitespace(*last)) { last--; }\n  if ((*p != '{' && *p != '[') || (*last != '}' && *last != ']')) { return UNINITIALIZED; }\n  const uint8_t *const end = last + 1;\n  uint8_t *dst = string_buf.get();\n  bool non_ascii = false;\n  // For each open container, the number of its elements so far, with the top bit set for an\n  // array. Each container opens at a distinct byte before the last one, so that the depth stays\n  // below MAX_ONE_PASS_VISIT.\n  constexpr uint32_t ARRAY_BIT = uint32_t(1) << 31;\n  uint32_t stack[MAX_ONE_PASS_VISIT];\n  size_t depth = 0;\n  uint8_t c = *p;\n\n#define SIMDJSON_ONE_PASS_CALL(EXPR) \\\n  do { \\\n    const error_code one_pass_error = (EXPR); \\\n    if (simdjson_unlikely(one_pass_error != SUCCESS)) { visitor_failed = true; return one_pass_error; } \\\n  } while (0)\n#define SIMDJSON_ONE_PASS_WHITESPACE() while (is_whitespace(*p)) { p++; }\n// The string at p, which is left past the closing quote.\n#define SIMDJSON_ONE_PASS_STRING(METHOD) \\\n  do { \\\n    const uint8_t *const start = ++p; \\\n    bool escaped = false; \\\n    for (;; p++) { \\\n      if (simdjson_unlikely(p >= end)) { return TAPE_ERROR; } \\\n      if (*p == '\"') { break; } \\\n      if (*p == '\\\\') { \\\n        escaped = true; \\\n        p++; \\\n      } else if (simdjson_unlikely(*p < 0x20)) { \\\n        return TAPE_ERROR; \\\n      } else if (*p >= 0x80) { \\\n        non_ascii = true; \\\n      } \\\n    } \\\n    std::string_view text(reinterpret_cast<const char *>(start), size_t(p - start)); \\\n    p++; \\\n    if (escaped) { \\\n      uint8_t *const unescaped_end = implementation->parse_string(start, dst, false); \\\n      if (unescaped_end == nullptr) { return TAPE_ERROR; } \\\n      text = std::string_view(reinterpret_cast<const char *>(dst), size_t(unescaped_end - dst)); \\\n      dst = unescaped_end; \\\n    } \\\n    SIMDJSON_ONE_PASS_CALL(visitor.METHOD(text)); \\\n  } while (0)\n\n  goto container_start;\n\nvalue:\n  switch (*p) {\n    case '{': case '[':\n      c = *p;\n      goto container_start;\n    case '\"':\n      SIMDJSON_ONE_PASS_STRING(on_string);\n      goto value_end;\n    case 't':\n      if (!atomparsing::is_valid_true_atom(p)) { return TAPE_ERROR; }\n      SIMDJSON_ONE_PASS_CALL(visitor.on_bool(true));\n      p += 4;\n      goto value_end;\n    case 'f':\n      if (!atomparsing::is_valid_false_atom(p)) { return TAPE_ERROR; }\n      SIMDJSON_ONE_PASS_CALL(visitor.on_bool(false));\n      p += 5;\n      goto value_end;\n    case 'n':\n      if (!atomparsing::is_valid_null_atom(p)) { return TAPE_ERROR; }\n      SIMDJSON_ONE_PASS_CALL(visitor.on_null());\n      p += 4;\n      goto value_end;\n    default: {\n      number value;\n      if (numberparsing::parse_number(p, value) != SUCCESS) { return TAPE_ERROR; }\n      SIMDJSON_ONE_PASS_CALL(json_iterator::visit_number(value, reinterpret_cast<const char *>(p), visitor));\n      while (jsoncharutils::is_not_structural_or_whitespace(*p)) { p++; }\n      goto value_end;\n    }\n  }\n\ncontainer_start:\n  p++;\n  SIMDJSON_ONE_PASS_WHITESPACE();\n  // As in DOM, an empty container does not count toward the maximal depth.\n  if (*p == c + 2) {\n    p++;\n    if (c == '[') {\n      SIMDJSON_ONE_PASS_CALL(visitor.on_array_start());\n      SIMDJSON_ONE_PASS_CALL(visitor.on_array_end(0));\n    } else {\n      SIMDJSON_ONE_PASS_CALL(visitor.on_object_start());\n      SIMDJSON_ONE_PASS_CALL(visitor.on_object_end(0));\n    }\n    if (depth == 0) { goto document_end; }\n    if (p == end) { return TAPE_ERROR; }\n    goto value_end;\n  }\n  if (++depth >= max_depth()) { return TAPE_ERROR; }\n  stack[depth] = 1;\n  if (c == '[') {\n    stack[depth] |= ARRAY_BIT;\n    SIMDJSON_ONE_PASS_CALL(visitor.on_array_start());\n    goto value;\n  }\n  SIMDJSON_ONE_PASS_CALL(visitor.on_object_start());\n\nkey:\n  if (*p != '\"') { return TAPE_ERROR; }\n  SIMDJSON_ONE_PASS_STRING(on_key);\n  SIMDJSON_ONE_PASS_WHITESPACE();\n  if (*p != ':') { return TAPE_ERROR; }\n  p++;\n  SIMDJSON_ONE_PASS_WHITESPACE();\n  goto value;\n\nvalue_end:\n  SIMDJSON_ONE_PASS_WHITESPACE();\n  c = *p++;\n  if (c == ',') {\n    stack[depth]++;\n    SIMDJSON_ONE_PASS_WHITESPACE();\n    if (stack[depth] & ARRAY_BIT) { goto value; }\n    goto key;\n  }\n  if (stack[depth] & ARRAY_BIT) {\n    if (c != ']') { return TAPE_ERROR; }\n    SIMDJSON_ONE_PASS_CALL(visitor.on_array_end(stack[depth] & ~ARRAY_BIT));\n  } else {\n    if (c != '}') { return TAPE_ERROR; }\n    SIMDJSON_ONE_PASS_CALL(visitor.on_object_end(stack[depth]));\n  }\n  if (--depth > 0) {\n    if (p == end) { return TAPE_ERROR; }\n    goto value_end;\n  }\n\ndocument_end:\n#undef SIMDJSON_ONE_PASS_CALL\n#undef SIMDJSON_ONE_PASS_WHITESPACE\n#undef SIMDJSON_ONE_PASS_STRING\n  if (p != end) { return TAPE_ERROR; }\n  if (non_ascii && !simdjson::validate_utf8(reinterpret_cast<const char *>(buf), len)) { return TAPE_ERROR; }\n  return SUCCESS;\n}",
+      "codeStartLine": 270,
+      "codeEndLine": 421,
+      "sourceSha256": "c927d2c996e9255b2b8e730516d8355daaad151e3f27bcc12b193398b3bfa60e",
+      "familyKey": "simdjson/simdjson|include/simdjson/generic/ondemand/parser-inl.h|visit_one_pass|extent-range",
+      "buildContext": "Header/TU inherited flags (CMake sample TU cmake_pch.hxx.cxx): /usr/bin/c++ -DSIMDJSON_AVX512_ALLOWED=1 -DSIMDJSON_THREADS_ENABLED=1 -DSIMDJSON_UTF8VALIDATION=1 -I<repo>/include -I<repo>/src -O3 -DNDEBUG -std=c++17 -mno-avx256-split-unaligned-load -mno-avx256-split-unaligned-store -Winvalid-pch -x c++-header -include <build>/CMakeFiles/simdjson.dir/cmake_pch.hxx -o CMakeFiles/simdjson.dir/cmake_pch.hxx.gch -c <build>/CMakeFiles/simdjson.dir/cmake_pch.hxx.cxx",
+      "includes": [
+        "#include \"simdjson/padded_string.h\"",
+        "#include \"simdjson/padded_string_view.h\"",
+        "#include \"simdjson/implementation.h\"",
+        "#include \"simdjson/internal/dom_parser_implementation.h\"",
+        "#include \"simdjson/dom/base.h\" // for MINIMAL_DOCUMENT_CAPACITY",
+        "#include \"simdjson/generic/ondemand/base.h\"",
+        "#include \"simdjson/generic/ondemand/document_stream.h\"",
+        "#include \"simdjson/generic/ondemand/parser.h\"",
+        "#include \"simdjson/generic/ondemand/raw_json_string.h\""
+      ],
+      "macroDefinitions": [
+        {
+          "symbol": "SIMDJSON_ONE_PASS_CALL",
+          "file": "include/simdjson/generic/ondemand/parser-inl.h",
+          "line": 290,
+          "snippet": "#define SIMDJSON_ONE_PASS_CALL(EXPR) \\\n  do { \\\n    const error_code one_pass_error = (EXPR); \\"
+        },
+        {
+          "symbol": "SIMDJSON_ONE_PASS_WHITESPACE",
+          "file": "include/simdjson/generic/ondemand/parser-inl.h",
+          "line": 295,
+          "snippet": "#define SIMDJSON_ONE_PASS_WHITESPACE() while (is_whitespace(*p)) { p++; }\n// The string at p, which is left past the closing quote.\n#define SIMDJSON_ONE_PASS_STRING(METHOD) \\"
+        },
+        {
+          "symbol": "SIMDJSON_ONE_PASS_STRING",
+          "file": "include/simdjson/generic/ondemand/parser-inl.h",
+          "line": 297,
+          "snippet": "#define SIMDJSON_ONE_PASS_STRING(METHOD) \\\n  do { \\\n    const uint8_t *const start = ++p; \\"
+        }
+      ],
+      "relatedSymbolContext": [
+        {
+          "symbol": "get",
+          "file": "include/simdjson/error-inl.h",
+          "startLine": 169,
+          "snippet": "simdjson_result<T>::get(T &value) && noexcept {\n  return std::forward<internal::simdjson_result_base<T>>(*this).get(value);\n}\n\ntemplate<typename T>\nsimdjson_warn_unused simdjson_inline simdjson_result<T>\nsimdjson_result<T>::default_if_missing(T default_value) && noexcept {\n  if (error() == NO_SUCH_FIELD) { return simdjson_result<T>(std::move(default_value)); }"
+        }
+      ]
+    },
+    {
+      "id": "CAL-24",
+      "split": "calibration_pilot",
+      "repository": "westes/flex",
+      "revision": "04de0f728f21295cd9eb217f285e4961afb1eb2c",
+      "language": "c",
+      "file": "src/gen.c",
+      "startLine": 140,
+      "endLine": 141,
+      "startColumn": 2,
+      "endColumn": 51,
+      "enclosingFunction": "mkctbl",
+      "engine": "semgrep",
+      "corroboratingEngines": [
+        "semgrep"
+      ],
+      "ruleId": "rules.vulsdetector-separated-allocation-multiplication",
+      "cwe": "CWE-190",
+      "propertyPack": "allocation-arithmetic",
+      "severity": "ERROR",
+      "message": "CWE-190: Separated multiplication used for allocation size without apparent bounds checking.\n",
+      "findingCode": "\ttbl->td_data = tdata =\n\t\tcalloc(tbl->td_lolen * 2, sizeof (flex_int32_t));",
+      "code": "static struct yytbl_data *mkctbl (void)\n{\n\tint i;\n\tstruct yytbl_data *tbl = 0;\n\tflex_int32_t *tdata = 0, curr = 0;\n\tint     end_of_buffer_action = num_rules + 1;\n\n\tstruct packtype_t *ptype = optimize_pack(tblend + 2 + 1);\n\tout_str (\"m4_define([[M4_HOOK_MKCTBL_TYPE]], [[%s]])\", ptype->name);\n\n\ttbl = calloc(1, sizeof (struct yytbl_data));\n\tyytbl_data_init (tbl, YYTD_ID_TRANSITION);\n\ttbl->td_flags = YYTD_DATA32 | YYTD_STRUCT;\n\ttbl->td_hilen = 0;\n\ttbl->td_lolen = (flex_uint32_t) (tblend + 2 + 1 + numecs);\t/* number of structs */\n\n\ttbl->td_data = tdata =\n\t\tcalloc(tbl->td_lolen * 2, sizeof (flex_int32_t));\n\n\t/* We want the transition to be represented as the offset to the\n\t * next state, not the actual state number, which is what it currently\n\t * is.  The offset is base[nxt[i]] - (base of current state)].  That's\n\t * just the difference between the starting points of the two involved\n\t * states (to - from).\n\t *\n\t * First, though, we need to find some way to put in our end-of-buffer\n\t * flags and states.  We do this by making a state with absolutely no\n\t * transitions.  We put it at the end of the table.\n\t */\n\n\t/* We need to have room in nxt/chk for two more slots: One for the\n\t * action and one for the end-of-buffer transition.  The scanning\n\t * loop indexes a state once more after it has taken a transition,\n\t * with the equivalence class of the next character, and a NUL in\n\t * the input has the same class as the end-of-buffer character, so\n\t * the character after the one that reached the end-of-buffer state\n\t * is not always another end-of-buffer character.  That state\n\t * therefore needs a jam entry for every class as well, which is\n\t * emitted after it rather than through nxt/chk.\n\t */\n\n\twhile (tblend + 2 >= current_max_xpairs)\n\t\texpand_nxt_chk ();\n\n\twhile (lastdfa + 1 >= current_max_dfas)\n\t\tincrease_max_dfas ();\n\n\tbase[lastdfa + 1] = tblend + 2;\n\tnxt[tblend + 1] = end_of_buffer_action;\n\tchk[tblend + 1] = numecs + 1;\n\tchk[tblend + 2] = 1;\t/* anything but EOB */\n\n\t/* So that \"make test\" won't show arb. differences. */\n\tnxt[tblend + 2] = 0;\n\n\t/* Make sure every state has an end-of-buffer transition and an\n\t * action #.\n\t */\n\tfor (i = 0; i <= lastdfa; ++i) {\n\t\tint     anum = dfaacc[i].dfaacc_state;\n\t\tint     offset = base[i];\n\n\t\tchk[offset] = EOB_POSITION;\n\t\tchk[offset - 1] = ACTION_POSITION;\n\t\tnxt[offset - 1] = anum;\t/* action number */\n\t}\n\n\tfor (i = 0; i <= tblend; ++i) {\n\t\tif (chk[i] == EOB_POSITION) {\n\t\t\ttdata[curr++] = 0;\n\t\t\ttdata[curr++] = base[lastdfa + 1] - i;\n\t\t}\n\n\t\telse if (chk[i] == ACTION_POSITION) {\n\t\t\ttdata[curr++] = 0;\n\t\t\ttdata[curr++] = nxt[i];\n\t\t}\n\n\t\telse if (chk[i] > numecs || chk[i] == 0) {\n\t\t\ttdata[curr++] = 0;\n\t\t\ttdata[curr++] = 0;\n\t\t}\n\t\telse {\t\t/* verify, transition */\n\n\t\t\ttdata[curr++] = chk[i];\n\t\t\ttdata[curr++] = base[nxt[i]] - (i - chk[i]);\n\t\t}\n\t}\n\n\t/* Here's the final, end-of-buffer state. */\n\ttdata[curr++] = chk[tblend + 1];\n\ttdata[curr++] = nxt[tblend + 1];\n\n\ttdata[curr++] = chk[tblend + 2];\n\ttdata[curr++] = nxt[tblend + 2];\n\n\t/* A jam for every equivalence class after the end-of-buffer state. */\n\tfor (i = 1; i <= numecs; ++i) {\n\t\ttdata[curr++] = 0;\n\t\ttdata[curr++] = 0;\n\t}\n\n\treturn tbl;\n}",
+      "codeStartLine": 124,
+      "codeEndLine": 227,
+      "sourceSha256": "63f195238ab99ac430fbdecb6dd5edf105278ce68ca8123facad3a6d994119da",
+      "familyKey": "westes/flex|src/gen.c|mkctbl|allocation-arithmetic",
+      "buildContext": "Autotools C build: gcc -DHAVE_CONFIG_H -Isrc (see src/Makefile.am & configure.ac)",
+      "includes": [
+        "#include \"flexdef.h\"",
+        "#include \"tables.h\""
+      ],
+      "macroDefinitions": [
+        {
+          "symbol": "EOB_POSITION",
+          "file": "src/flexdef.h",
+          "line": 140,
+          "snippet": "#define EOB_POSITION -1\n#define ACTION_POSITION -2\n"
+        },
+        {
+          "symbol": "ACTION_POSITION",
+          "file": "src/flexdef.h",
+          "line": 141,
+          "snippet": "#define ACTION_POSITION -2\n\n/* Number of data items per line for -f output. */"
+        }
+      ],
+      "relatedSymbolContext": [
+        {
+          "symbol": "optimize_pack",
+          "file": "src/gen.c",
+          "startLine": 50,
+          "snippet": "struct packtype_t *optimize_pack(size_t sz)\n{\n\t/* FIXME: There's a 32-bit assumption lurking here */\n\tstatic struct packtype_t out;\n\tif (sz == 0) {\n\t\tout.name  = ctrl.long_align ? \"M4_HOOK_INT32\" : \"M4_HOOK_INT16\";\n\t\tout.width = ctrl.long_align ? 32 : 16;\n\t} else {"
+        },
+        {
+          "symbol": "out_str",
+          "file": "src/flexdef.h",
+          "startLine": 929,
+          "snippet": "extern void out_str(const char *, const char *);\nextern void out_str_dec(const char *, const char *, int);\nextern void outc(int);\nextern void outn(const char *);\nextern void out_m4_define(const char* def, const char* val);\n\n/* Return a printable version of the given character, which might be\n * 8-bit."
+        },
+        {
+          "symbol": "yytbl_data_init",
+          "file": "src/tables.h",
+          "startLine": 69,
+          "snippet": "int     yytbl_data_init (struct yytbl_data *tbl, enum yytbl_id id);\nint     yytbl_data_destroy (struct yytbl_data *td);\nint     yytbl_hdr_fwrite (struct yytbl_writer *wr,\n\t\t\t  const struct yytbl_hdr *th);\nint     yytbl_data_fwrite (struct yytbl_writer *wr, struct yytbl_data *td);\nvoid    yytbl_data_compress (struct yytbl_data *tbl);\n\n"
+        },
+        {
+          "symbol": "expand_nxt_chk",
+          "file": "src/flexdef.h",
+          "startLine": 1069,
+          "snippet": "extern void expand_nxt_chk(void);\t/* increase nxt/chk arrays */\n\n/* Finds a space in the table for a state to be placed. */\nextern int find_table_space(int *, int);\nextern void inittbl(void);\t/* initialize transition tables */\n\n/* Make the default, \"jam\" table entries. */\nextern void mkdeftbl(void);"
+        }
+      ]
+    },
+    {
+      "id": "CAL-25",
+      "split": "calibration_pilot",
+      "repository": "westes/flex",
+      "revision": "04de0f728f21295cd9eb217f285e4961afb1eb2c",
+      "language": "c",
+      "file": "src/main.c",
+      "startLine": 404,
+      "endLine": 405,
+      "startColumn": 3,
+      "endColumn": 21,
+      "enclosingFunction": "check_options",
+      "engine": "semgrep",
+      "corroboratingEngines": [
+        "semgrep"
+      ],
+      "ruleId": "rules.cwe-134-printf-non-literal-format",
+      "cwe": "CWE-134",
+      "propertyPack": "format-provenance",
+      "severity": "ERROR",
+      "message": "CWE-134: Non-literal format string in printf-family function --- use printf(\"%s\", input) for arbitrary strings.\n",
+      "findingCode": "\t\tsnprintf (msg, sizeof msg, _(\"%s incompatible with %s option\"),\n\t\t\t  \"%array\", \"-+\");",
+      "code": "void check_options (void)\n{\n\tint     i;\n\n\tif (ctrl.lex_compat) {\n\t\tif (ctrl.C_plus_plus)\n\t\t\tlerr (_(\"Can't use %s with %s option\"), \"-+\", \"-l\");\n\n\t\tif (ctrl.fulltbl || ctrl.fullspd)\n\t\t\tlerr (_(\"Can't use %s or %s with %s option\"),\n\t\t\t      \"-f\", \"-F\", \"-l\");\n\n\t\tif (ctrl.reentrant || ctrl.bison_bridge_lval)\n\t\t\tlerr (_(\"Can't use %s or %s with %s option\"),\n\t\t\t      \"--reentrant\", \"--bison-bridge\", \"-l\");\n\n\t\tctrl.yytext_is_array = true;\n\t\tctrl.do_yylineno = true;\n\t\tctrl.use_read = false;\n\t}\n\n\n#if 0\n\t/* This makes no sense whatsoever. I'm removing it. */\n\tif (ctrl.do_yylineno)\n\t\t/* This should really be \"maintain_backup_tables = true\" */\n\t\tctrl.reject_really_used = true;\n#endif\n\n\tif (ctrl.csize == trit_unspecified) {\n\t\tif ((ctrl.fulltbl || ctrl.fullspd) && !ctrl.useecs)\n\t\t\tctrl.csize = DEFAULT_CSIZE;\n\t\telse\n\t\t\tctrl.csize = CSIZE;\n\t}\n\n\tif (ctrl.interactive == trit_unspecified) {\n\t\tif (ctrl.fulltbl || ctrl.fullspd)\n\t\t\tctrl.interactive = trit_false;\n\t\telse\n\t\t\tctrl.interactive = trit_true;\n\t}\n\n\tif (ctrl.fulltbl || ctrl.fullspd) {\n\t\tif (ctrl.usemecs)\n\t\t\tlerr (_(\"%s and %s don't make sense together\"),\n\t\t\t      \"-Cf/-CF\", \"-Cm\");\n\n\t\tif (ctrl.interactive != trit_false)\n\t\t\tlerr (_(\"%s and %s are incompatible\"),\n\t\t\t      \"-Cf/-CF\", \"-I\");\n\n\t\tif (ctrl.lex_compat)\n\t\t\tlerr (_(\"%s are incompatible with lex-compatibility mode\"),\n\t\t\t      \"-Cf/-CF\");\n\n\n\t\tif (ctrl.fulltbl && ctrl.fullspd)\n\t\t\tlerr (_(\"Options %s and %s are mutually exclusive.\"),\n\t\t\t      \"-Cf\", \"-CF\");\n\t}\n\n\tif (ctrl.C_plus_plus && ctrl.fullspd)\n\t\tlerr (_(\"Can't use %s with %s option\"), \"-+\", \"-CF\");\n\n\tif (ctrl.C_plus_plus && ctrl.yytext_is_array) {\n\t\tchar    msg[MAXLINE];\n\n\t\tsnprintf (msg, sizeof msg, _(\"%s incompatible with %s option\"),\n\t\t\t  \"%array\", \"-+\");\n\t\tlwarn (msg);\n\t\tctrl.yytext_is_array = false;\n\t}\n\n\tif (ctrl.C_plus_plus && (ctrl.reentrant))\n\t\tlerr (_(\"Options %s and %s are mutually exclusive.\"),\n\t\t      \"-+\", \"--reentrant\");\n\n\tif (ctrl.C_plus_plus && ctrl.bison_bridge_lval)\n\t\tflexerror (_(\"bison bridge not supported for the C++ scanner.\"));\n\n\n\tif (ctrl.useecs) {\t\t/* Set up doubly-linked equivalence classes. */\n\n\t\t/* We loop all the way up to ctrl.csize, since ecgroup[ctrl.csize] is\n\t\t * the position used for NUL characters.\n\t\t */\n\t\tecgroup[1] = NIL;\n\n\t\tfor (i = 2; i <= ctrl.csize; ++i) {\n\t\t\tecgroup[i] = i - 1;\n\t\t\tnextecm[i - 1] = i;\n\t\t}\n\n\t\tnextecm[ctrl.csize] = NIL;\n\t}\n\n\telse {\n\t\t/* Put everything in its own equivalence class. */\n\t\tfor (i = 1; i <= ctrl.csize; ++i) {\n\t\t\tecgroup[i] = i;\n\t\t\tnextecm[i] = BAD_SUBSCRIPT;\t/* to catch errors */\n\t\t}\n\t}\n\n\tif (!env.use_stdout) {\n\t\tFILE   *prev_stdout;\n\n\t\tif (!env.did_outfilename) {\n\t\t\tsnprintf (outfile_path, sizeof(outfile_path), outfile_template,\n\t\t\t\t  ctrl.prefix, suffix());\n\n\t\t\tenv.outfilename = outfile_path;\n\t\t}\n\n\t\tprev_stdout = freopen (env.outfilename, \"w+\", stdout);\n\n\t\tif (prev_stdout == NULL)\n\t\t\tlerr (_(\"could not create %s\"), env.outfilename);\n\n\t\toutfile_created = 1;\n\t}\n}",
+      "codeStartLine": 336,
+      "codeEndLine": 458,
+      "sourceSha256": "792b99becd95811dcd1b9fc73538bd7aa7cd04570b10636c0b6e9d2b70e1d851",
+      "familyKey": "westes/flex|src/main.c|check_options|format-provenance",
+      "buildContext": "Autotools C build: gcc -DHAVE_CONFIG_H -Isrc (see src/Makefile.am & configure.ac)",
+      "includes": [
+        "#include \"flexdef.h\"",
+        "#include <errno.h>",
+        "#include \"version.h\"",
+        "#include \"options.h\"",
+        "#include \"tables.h\"",
+        "#include \"parse.h\""
+      ],
+      "macroDefinitions": [
+        {
+          "symbol": "DEFAULT_CSIZE",
+          "file": "src/flexdef.h",
+          "line": 118,
+          "snippet": "#define DEFAULT_CSIZE 256\n#endif\n"
+        },
+        {
+          "symbol": "CSIZE",
+          "file": "src/flexdef.h",
+          "line": 110,
+          "snippet": "#define CSIZE 256\n\n/* Size of the input alphabet for -Cf and -CF scanners when neither -7 nor"
+        },
+        {
+          "symbol": "MAXLINE",
+          "file": "src/flexdef.h",
+          "line": 122,
+          "snippet": "#define MAXLINE 2048\n\n#ifndef MIN"
+        },
+        {
+          "symbol": "NIL",
+          "file": "src/flexdef.h",
+          "line": 200,
+          "snippet": "#define NIL 0\n\n#define JAM -1\t\t\t/* to mark a missing DFA transition */"
+        }
+      ],
+      "relatedSymbolContext": [
+        {
+          "symbol": "lerr",
+          "file": "src/flexdef.h",
+          "startLine": 889,
+          "snippet": "extern void lerr(const char *, ...)\n#if defined(__GNUC__) && __GNUC__ >= 3\n    __attribute__((__format__(__printf__, 1, 2)))\n#endif\n;\n\n/* Like lerr, but also exit after displaying message. */\nextern void lerr_fatal(const char *, ...)"
+        },
+        {
+          "symbol": "lwarn",
+          "file": "src/flexdef.h",
+          "startLine": 1010,
+          "snippet": "extern void lwarn(const char *);\t/* report a warning */\nextern void yyerror(const char *);\t/* report a parse error */\nextern int yyparse(void);\t\t/* the YACC parser */\n\n/* Ship a comment to the generated output */\nextern void comment(const char *);\n\n/* from file scan.l */"
+        },
+        {
+          "symbol": "flexerror",
+          "file": "src/flexdef.h",
+          "startLine": 858,
+          "snippet": "extern void flexerror(const char *);\n\n/* Reject `[` / `]` in a %option= value to prevent m4-quote injection. */\nextern void reject_brackets_in_option_value(const char *opt_name,\n\t\t\t\t\t     const char *val);\n\n/* Report a fatal error message and terminate. */\nextern void flexfatal(const char *);"
+        },
+        {
+          "symbol": "suffix",
+          "file": "src/flexdef.h",
+          "startLine": 1028,
+          "snippet": "const char *suffix (void);\n\n/* Mine a text-valued property out of the skeleton file */\nextern const char *skel_property(const char *);\n\n/* Is the default back end selected?*/\nextern bool is_default_backend(void);\n"
+        }
+      ]
+    }
+  ]
+}

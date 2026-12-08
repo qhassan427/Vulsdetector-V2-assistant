@@ -1,0 +1,46 @@
+{
+  "status": "complete",
+  "input": "D:\\FYP\\megavul.json",
+  "rules": "D:\\FYP\\vulsdetector-semgrep-rules-v2.yaml",
+  "pairs_extracted": 100,
+  "offset": 0,
+  "selected_cwes": [
+    "CWE-119",
+    "CWE-120",
+    "CWE-125",
+    "CWE-22",
+    "CWE-415",
+    "CWE-416",
+    "CWE-476",
+    "CWE-78"
+  ],
+  "vulnerable_alerts": 4,
+  "fixed_alerts": 4,
+  "auto_true_positives": 0,
+  "needs_review": 4,
+  "pairs_with_vulnerable_alerts": 2,
+  "pairs_with_fixed_alerts": 2,
+  "labels": {
+    "needs_review": 4
+  },
+  "rules_before": {
+    "cwe-119-sprintf-unsafe": 1,
+    "cwe-119-memcpy-no-bounds": 1,
+    "cwe-125-memcpy-src-unbounded": 1,
+    "cwe-787-pointer-increment-write": 1
+  },
+  "dataset_cwes": {
+    "CWE-119": 2,
+    "CWE-476": 37,
+    "CWE-125": 21,
+    "CWE-416": 31,
+    "CWE-415": 8,
+    "CWE-401": 4,
+    "CWE-362": 3,
+    "CWE-787": 7,
+    "CWE-617": 1,
+    "CWE-78": 2
+  },
+  "semgrep_error_count_before": 3,
+  "semgrep_error_count_after": 3
+}

@@ -1,0 +1,64 @@
+{
+  "overlap": 20,
+  "agreements": 14,
+  "raw_agreement": 0.7,
+  "expected_agreement": 0.33749999999999997,
+  "cohens_kappa": 0.5471698113207546,
+  "primary_counts": {
+    "uncertain": 13,
+    "true_positive": 5,
+    "false_positive": 2
+  },
+  "audit_counts": {
+    "uncertain": 7,
+    "false_positive": 7,
+    "true_positive": 6
+  },
+  "passes_raw_80_percent": false,
+  "passes_kappa_0_60": false,
+  "calibration_gate_passed": false,
+  "disagreements": [
+    {
+      "review_id": "eval-real-r1-002",
+      "primary": "uncertain",
+      "audit": "false_positive",
+      "primary_reason": "The old-style cast converts headptr before passing it to snprintf, but the packet omits the uchar typedef and the project type/layout assumptions needed to judge the conversion. If uchar is the expected byte-character type, the conversion may be intentional; a different definition could change that conclusion. The claimed dangerous conversion therefore depends on unavailable type information.",
+      "audit_reason": "The destination is an unsigned-byte array used to hold textual bytes, and the cast supplies snprintf with the character-pointer view its API requires. The write is separately bounded by the remaining size of the same heading array. The packet shows no invalid object conversion or incompatible pointee access, so the generic dangerous-cast claim is unsupported."
+    },
+    {
+      "review_id": "eval-real-r1-005",
+      "primary": "uncertain",
+      "audit": "false_positive",
+      "primary_reason": "For the usual contract where length describes all accessible input bytes, the allocation and loop counter bound the number of output writes. But the function can also receive a nonzero explicit length smaller than the accessible percent-escape sequence, in which case alloc -= 2 can underflow and invalidate that bound. Whether such argument combinations are permitted depends on the unavailable caller contract, so the indexed-write claim cannot be decided.",
+      "audit_reason": "ns is allocated to the input length plus one, and each loop iteration can emit at most one output byte while decrementing alloc. Percent decoding consumes two additional input bytes and also subtracts two additional units from alloc, so it cannot increase the output-to-capacity ratio. The final terminator fits in the reserved extra byte, refuting the claimed unbounded destination index."
+    },
+    {
+      "review_id": "eval-real-r1-006",
+      "primary": "uncertain",
+      "audit": "false_positive",
+      "primary_reason": "The cast converts a string literal to uchar * and therefore may alter character signedness and discard constness. The packet omits both the uchar definition and the htmlGetVariable parameter/behavior contract, so it cannot show whether the callee writes through that pointer or merely reads it. The intrinsic validity of the dangerous-cast warning is consequently uncertain.",
+      "audit_reason": "The cast converts a string literal to the byte-string pointer type expected by htmlGetVariable; no object reinterpretation or narrowing conversion is shown. The literal remains read-only in the displayed use, and the returned value is stored in an unsigned-byte pointer. Thus the packet does not establish an invalid type conversion."
+    },
+    {
+      "review_id": "eval-real-r1-007",
+      "primary": "uncertain",
+      "audit": "false_positive",
+      "primary_reason": "The copy length and the temporary source capacity are explicit, and the decoding loop suggests output is no longer than input. The packet does not provide the allocation capacity represented by buf->buf or the cherokee_buffer_t invariant connecting that capacity to buf->len. Without the destination capacity, the exact CWE-119 claim cannot be established or refuted.",
+      "audit_reason": "The function decodes in place, reading exactly buf->len input bytes and producing no more than three output bytes per four valid Base64 characters. Each 127-byte chunk is written at the accumulated decoded offset, so the total written range cannot exceed the already readable input range in buf->buf. The final partial copy likewise stays within that range, refuting a destination overflow."
+    },
+    {
+      "review_id": "eval-real-r1-010",
+      "primary": "uncertain",
+      "audit": "false_positive",
+      "primary_reason": "The old-style cast reinterprets an address following an upx_uint64_t array as an unsigned pointer while parsing a packed table. The packet does not supply the typedef widths, object-layout provenance, or lifetime and aliasing contract for the memory returned by elf_find_dynamic. Those missing type and object facts prevent a decisive dangerous-cast judgment.",
+      "audit_reason": "The code first treats the GNU-hash bitmask region as 64-bit entries and then computes the following bucket region, which consists of unsigned entries. The cast changes the pointer view at that format-defined boundary and does not itself perform a narrowing value conversion or access. No concrete invalid alignment or object-range condition is established by the packet, so the generic cast warning is unsupported."
+    },
+    {
+      "review_id": "eval-real-r1-015",
+      "primary": "uncertain",
+      "audit": "true_positive",
+      "primary_reason": "filename_dtd has a 255-byte capacity and strncpy copies 255 bytes without adding an explicit terminator before the array is consumed as a string. Whether termination is missing depends on whether find_dtd can return a string of at least 255 bytes. The helper contract and return-length bound are unavailable, so the CWE-170 claim cannot be decided.",
+      "audit_reason": "filename_dtd has exactly 255 bytes, and strncpy is called with a count of 255. If find_dtd returns a string of at least that length, strncpy does not append a NUL. The buffer is then converted to std::string as a C string, so the missing-termination condition is established."
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "overlap": 60,
+  "agreements": 46,
+  "raw_agreement": 0.7666666666666667,
+  "expected_agreement": 0.35,
+  "cohens_kappa": 0.6410256410256411,
+  "primary_counts": {
+    "uncertain": 30,
+    "true_positive": 16,
+    "false_positive": 14
+  },
+  "audit_counts": {
+    "uncertain": 24,
+    "false_positive": 18,
+    "true_positive": 18
+  },
+  "passes_raw_80_percent": false,
+  "passes_kappa_0_60": true,
+  "calibration_gate_passed": false,
+  "disagreements": [
+    {
+      "review_id": "eval-real-r1-002",
+      "primary": "uncertain",
+      "audit": "false_positive",
+      "primary_reason": "The old-style cast converts headptr before passing it to snprintf, but the packet omits the uchar typedef and the project type/layout assumptions needed to judge the conversion. If uchar is the expected byte-character type, the conversion may be intentional; a different definition could change that conclusion. The claimed dangerous conversion therefore depends on unavailable type information.",
+      "audit_reason": "The destination is an unsigned-byte array used to hold textual bytes, and the cast supplies snprintf with the character-pointer view its API requires. The write is separately bounded by the remaining size of the same heading array. The packet shows no invalid object conversion or incompatible pointee access, so the generic dangerous-cast claim is unsupported."
+    },
+    {
+      "review_id": "eval-real-r1-005",
+      "primary": "uncertain",
+      "audit": "false_positive",
+      "primary_reason": "For the usual contract where length describes all accessible input bytes, the allocation and loop counter bound the number of output writes. But the function can also receive a nonzero explicit length smaller than the accessible percent-escape sequence, in which case alloc -= 2 can underflow and invalidate that bound. Whether such argument combinations are permitted depends on the unavailable caller contract, so the indexed-write claim cannot be decided.",
+      "audit_reason": "ns is allocated to the input length plus one, and each loop iteration can emit at most one output byte while decrementing alloc. Percent decoding consumes two additional input bytes and also subtracts two additional units from alloc, so it cannot increase the output-to-capacity ratio. The final terminator fits in the reserved extra byte, refuting the claimed unbounded destination index."
+    },
+    {
+      "review_id": "eval-real-r1-006",
+      "primary": "uncertain",
+      "audit": "false_positive",
+      "primary_reason": "The cast converts a string literal to uchar * and therefore may alter character signedness and discard constness. The packet omits both the uchar definition and the htmlGetVariable parameter/behavior contract, so it cannot show whether the callee writes through that pointer or merely reads it. The intrinsic validity of the dangerous-cast warning is consequently uncertain.",
+      "audit_reason": "The cast converts a string literal to the byte-string pointer type expected by htmlGetVariable; no object reinterpretation or narrowing conversion is shown. The literal remains read-only in the displayed use, and the returned value is stored in an unsigned-byte pointer. Thus the packet does not establish an invalid type conversion."
+    },
+    {
+      "review_id": "eval-real-r1-007",
+      "primary": "uncertain",
+      "audit": "false_positive",
+      "primary_reason": "The copy length and the temporary source capacity are explicit, and the decoding loop suggests output is no longer than input. The packet does not provide the allocation capacity represented by buf->buf or the cherokee_buffer_t invariant connecting that capacity to buf->len. Without the destination capacity, the exact CWE-119 claim cannot be established or refuted.",
+      "audit_reason": "The function decodes in place, reading exactly buf->len input bytes and producing no more than three output bytes per four valid Base64 characters. Each 127-byte chunk is written at the accumulated decoded offset, so the total written range cannot exceed the already readable input range in buf->buf. The final partial copy likewise stays within that range, refuting a destination overflow."
+    },
+    {
+      "review_id": "eval-real-r1-010",
+      "primary": "uncertain",
+      "audit": "false_positive",
+      "primary_reason": "The old-style cast reinterprets an address following an upx_uint64_t array as an unsigned pointer while parsing a packed table. The packet does not supply the typedef widths, object-layout provenance, or lifetime and aliasing contract for the memory returned by elf_find_dynamic. Those missing type and object facts prevent a decisive dangerous-cast judgment.",
+      "audit_reason": "The code first treats the GNU-hash bitmask region as 64-bit entries and then computes the following bucket region, which consists of unsigned entries. The cast changes the pointer view at that format-defined boundary and does not itself perform a narrowing value conversion or access. No concrete invalid alignment or object-range condition is established by the packet, so the generic cast warning is unsupported."
+    },
+    {
+      "review_id": "eval-real-r1-015",
+      "primary": "uncertain",
+      "audit": "true_positive",
+      "primary_reason": "filename_dtd has a 255-byte capacity and strncpy copies 255 bytes without adding an explicit terminator before the array is consumed as a string. Whether termination is missing depends on whether find_dtd can return a string of at least 255 bytes. The helper contract and return-length bound are unavailable, so the CWE-170 claim cannot be decided.",
+      "audit_reason": "filename_dtd has exactly 255 bytes, and strncpy is called with a count of 255. If find_dtd returns a string of at least that length, strncpy does not append a NUL. The buffer is then converted to std::string as a C string, so the missing-termination condition is established."
+    },
+    {
+      "review_id": "eval-real-r1-023",
+      "primary": "uncertain",
+      "audit": "false_positive",
+      "primary_reason": "The cast positions a `char **` immediately after `CDatafile` inside a larger raw allocation, which can be an intentional trailing-storage layout. Whether that address has the required alignment and object lifetime depends on the absent definitions of `CDatafile` and `mem_alloc`. The packet therefore does not establish that this exact conversion is invalid.",
+      "audit_reason": "The allocation deliberately places a CDatafile object first and reserves additional bytes for Header.m_NumRawData pointer entries immediately afterward. pTmpDataFile + 1 denotes that reserved trailing region, and the cast assigns its start to the pointer-table member. The patch addresses unchecked allocation-size arithmetic, a different issue, while the packet establishes no invalidity in this placement cast itself."
+    },
+    {
+      "review_id": "eval-real-r1-026",
+      "primary": "uncertain",
+      "audit": "true_positive",
+      "primary_reason": "The decoded source length is `clen`, but the preliminary guard uses macro-defined domain and nonce offsets while the flagged read requires `NTLM_CHALLENGE_DOMAIN_STRING_OFFSET + sizeof(domain)` bytes. The packet omits the macro values, so the nonce check may or may not already imply enough space for the domain structure. That missing relationship prevents a decisive source-overread label.",
+      "audit_reason": "The initial length check only requires clen to reach NTLM_CHALLENGE_DOMAIN_STRING_OFFSET, not that a complete NTLMString remains there. The subsequent memcpy reads sizeof(domain) bytes from that offset before any stronger domain-range validation. Thus a truncated decoded challenge can cause the exact out-of-bounds source read reported."
+    },
+    {
+      "review_id": "eval-real-r1-029",
+      "primary": "uncertain",
+      "audit": "false_positive",
+      "primary_reason": "Converting an object pointer to `char *` is a defined way to perform byte-address calculations, but the validity of the subsequent offset depends on the raw allocation boundary and `CDatafile` layout. The contracts of `mem_alloc` and the relevant type definitions are absent. The packet therefore cannot establish that this exact old-style conversion is invalid rather than intentional trailing-storage arithmetic.",
+      "audit_reason": "The code reserves the CDatafile object, a pointer table, and the remaining data in one allocation. Converting the address just after the object to char * permits byte-wise offsetting past the reserved pointer table to locate the data region. The shown patch concerns integer validation in the allocation calculation, not an invalidity of this intentional byte-address cast."
+    },
+    {
+      "review_id": "eval-real-r1-033",
+      "primary": "false_positive",
+      "audit": "uncertain",
+      "primary_reason": "`tmp` has 255 bytes, and `len` is explicitly clamped to `sizeof(tmp) - 1`, at most 254, before the copy. The following write places the terminator at `tmp[len]`, still inside the array. These exact bounds contradict the reported destination overflow.",
+      "audit_reason": "The destination tmp is protected by a sizeof(tmp) clamp, but the alert alleges a source over-read. Deciding that claim requires the unavailable msgpack object contract that relates v->via.str.size to the readable storage at v->via.str.ptr. Without that source-capacity invariant, the exact CWE-125 claim cannot be confirmed or refuted."
+    },
+    {
+      "review_id": "eval-real-r1-044",
+      "primary": "uncertain",
+      "audit": "true_positive",
+      "primary_reason": "The code overwrites the caller-supplied size with psession.size and consequently compares psession.size with itself, so the shown check cannot reject a short buffer. However, the packet does not supply the caller contract or the actual capacity of session_data, which the bounds rubric requires for a decisive label. The alert is therefore suspicious but not fully established from the evidence.",
+      "audit_reason": "The code overwrites the caller-provided `*session_data_size` with `psession.size` before checking whether the packed session fits. The subsequent comparison is therefore always false, so a non-NULL caller buffer smaller than `psession.size` reaches `memcpy` with an excessive count. This establishes the missing destination-capacity enforcement at the flagged copy."
+    },
+    {
+      "review_id": "eval-real-r1-046",
+      "primary": "false_positive",
+      "audit": "uncertain",
+      "primary_reason": "Incrementing p_data changes the local cursor used by every subsequent opj_write_bytes call, so it has a concrete effect within the function. The warning's observation that assigning a by-value pointer parameter does not update the caller is irrelevant because the code never attempts to return the cursor through p_data. The displayed increments are intentional traversal, not useless assignments.",
+      "audit_reason": "The context contains two identical `++p_data` statements: the first advances the pointer for the following write, while the second occurs after the final write and has no later use. The packet provides no diagnostic line number to distinguish which occurrence was reported. Because one occurrence is useful and the other is not, the exact claim cannot be assigned decisively."
+    },
+    {
+      "review_id": "eval-real-r1-054",
+      "primary": "false_positive",
+      "audit": "uncertain",
+      "primary_reason": "Immediately before the pointer-increment write, the code compares ptr against limit. If the table is full it calls the dedicated table-growth helper, with an assertion confirming the full-table state. The destination limit is therefore visibly enforced, so the analyzer's stated absence of a limit check is false absent evidence that the helper violates its contract.",
+      "audit_reason": "Before the incrementing write, the code detects `ptr >= limit` and calls `caml_realloc_ref_table`. Safety therefore depends on whether that helper always expands the table or terminates on failure before returning. Its contract is absent, so the post-call writable range cannot be established or refuted."
+    },
+    {
+      "review_id": "eval-real-r1-058",
+      "primary": "true_positive",
+      "audit": "uncertain",
+      "primary_reason": "buf is an exact 4096-byte local array, while optstr is a caller-provided string with no shown length bound. sprintf copies all of optstr plus the fixed suffix into that array without a size limit. This establishes that the write can exceed the destination capacity.",
+      "audit_reason": "`buf` has a known 4096-byte capacity, while the formatted output includes the entire caller-provided `optstr`. The packet supplies no caller contract bounding `optstr`, so arbitrary input could overflow the array but an enforced upstream limit could make it safe. That unavailable contract requires an uncertain label."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+findingToExportRowPure -- field mapping and fallbacks
+  ok   required fields pass through the workspace/rule-id deps
+  ok   every optional field defaults to its documented fallback when absent
+  ok   adjudicationScore of exactly 0 is preserved, not treated as falsy-absent (?? not ||)
+  ok   array-valued fields are joined with " | ", not comma or JSON
+  ok   verificationToolVersions is JSON.stringify'd ahead of csvCell, not left as a raw object
+
+findingsToCsv -- header shape and CSV-escaping edge cases
+  ok   the header row lists every column, in the fixed declared order, each cell quoted
+  ok   zero findings produces just the header line, no trailing blank row
+  ok   every cell is quoted, including numeric and boolean ones -- not just ones that need it
+  ok   an embedded double quote is doubled per RFC 4180, not backslash-escaped
+  ok   an embedded comma does not split the cell -- it is safe inside the quotes
+  ok   an embedded LF and an embedded CRLF both collapse to a single space
+  ok   a value with no special characters needs no escaping beyond the wrapping quotes
+  ok   a raw object reaching csvCell (via a deps-injected field) is JSON.stringify'd, not "[object Object]"
+  ok   multiple findings produce one row per finding, in input order
+
+findingsToMarkdown -- report structure
+  ok   the header block reports title, target, and the findings/evidence/uncertain counts independently derived from the fixture
+  ok   the dashboard section renders exactly what the injected buildScanDashboard mock returned
+  ok   a finding with no confidenceTier headlines as "Ranked by risk", capitalization applied to a tier that IS set
+  ok   optional sections (cluster members, evidence ledger, AI triage, analyzer path, explanation) render only when present
+
+all finding-export tests passed
+[rtk] /!\ No hook installed — run `rtk init -g` for automatic token savings

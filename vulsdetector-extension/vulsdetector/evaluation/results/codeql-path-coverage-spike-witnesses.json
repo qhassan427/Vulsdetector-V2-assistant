@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-08-28T07:26:59.282Z",
+  "note": "The +/-N-line match tolerance lets one CodeQL result be credited to more than one alert, so pathFoundAlerts overstates the number of independent path witnesses. distinctResults is the honest witness count.",
+  "lineTolerance": 3,
+  "sarifsRead": 84,
+  "pathFoundAlerts": 16,
+  "distinctResults": 11,
+  "distinctQueries": 4,
+  "byQuery": {
+    "cpp/non-constant-format": {
+      "results": 3,
+      "alertsCredited": 3
+    },
+    "cpp/double-free": {
+      "results": 2,
+      "alertsCredited": 3
+    },
+    "cpp/use-after-free": {
+      "results": 2,
+      "alertsCredited": 2
+    },
+    "cpp/redundant-null-check-simple": {
+      "results": 4,
+      "alertsCredited": 8
+    }
+  },
+  "resultsCreditedToMultipleAlerts": [
+    {
+      "ruleId": "cpp/double-free",
+      "result": "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__new_delete_array_int_01.cpp:36",
+      "creditedTo": [
+        "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__new_delete_array_int_01.cpp:34",
+        "testcases/CWE415_Double_Free/s01/CWE415_Double_Free__new_delete_array_int_01.cpp:36"
+      ]
+    },
+    {
+      "ruleId": "cpp/redundant-null-check-simple",
+      "result": "testcases/CWE476_NULL_Pointer_Dereference/CWE476_NULL_Pointer_Dereference__null_check_after_deref_06.c:35",
+      "creditedTo": [
+        "testcases/CWE476_NULL_Pointer_Dereference/CWE476_NULL_Pointer_Dereference__null_check_after_deref_06.c:32",
+        "testcases/CWE476_NULL_Pointer_Dereference/CWE476_NULL_Pointer_Dereference__null_check_after_deref_06.c:33"
+      ]
+    },
+    {
+      "ruleId": "cpp/redundant-null-check-simple",
+      "result": "testcases/CWE476_NULL_Pointer_Dereference/CWE476_NULL_Pointer_Dereference__null_check_after_deref_07.c:35",
+      "creditedTo": [
+        "testcases/CWE476_NULL_Pointer_Dereference/CWE476_NULL_Pointer_Dereference__null_check_after_deref_07.c:32",
+        "testcases/CWE476_NULL_Pointer_Dereference/CWE476_NULL_Pointer_Dereference__null_check_after_deref_07.c:33"
+      ]
+    },
+    {
+      "ruleId": "cpp/redundant-null-check-simple",
+      "result": "testcases/CWE476_NULL_Pointer_Dereference/CWE476_NULL_Pointer_Dereference__null_check_after_deref_14.c:30",
+      "creditedTo": [
+        "testcases/CWE476_NULL_Pointer_Dereference/CWE476_NULL_Pointer_Dereference__null_check_after_deref_14.c:27",
+        "testcases/CWE476_NULL_Pointer_Dereference/CWE476_NULL_Pointer_Dereference__null_check_after_deref_14.c:28"
+      ]
+    },
+    {
+      "ruleId": "cpp/redundant-null-check-simple",
+      "result": "testcases/CWE476_NULL_Pointer_Dereference/CWE476_NULL_Pointer_Dereference__null_check_after_deref_11.c:30",
+      "creditedTo": [
+        "testcases/CWE476_NULL_Pointer_Dereference/CWE476_NULL_Pointer_Dereference__null_check_after_deref_11.c:27",
+        "testcases/CWE476_NULL_Pointer_Dereference/CWE476_NULL_Pointer_Dereference__null_check_after_deref_11.c:28"
+      ]
+    }
+  ]
+}

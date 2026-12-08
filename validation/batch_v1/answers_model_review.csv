@@ -1,0 +1,38 @@
+id,verdict,confidence,note
+R01,true_positive,,malloc(num_descriptions) then memset with no NULL check between
+R02,true_positive,,malloc result written via chr[len] with no NULL check
+R03,true_positive,,sizeof(Renode)*strlen(pattern)*2 unbounded; overflow on 32-bit size_t
+R04,true_positive,,"malloc then pair->subnodes dereference, unchecked"
+R05,false_positive,,(char*)&so_error is the standard getsockopt idiom; conversion is valid
+R06,false_positive,,memset writes 99 into new char[100]; in bounds
+R07,true_positive,,s = &utf8[pos] with pos possibly -1; patch adds exactly that guard
+R08,true_positive,,"*session_data_size assigned before the check, so bound compares to itself; patch reorders"
+R09,false_positive,,"memset(&sfinfo,0,sizeof(sfinfo)) is exactly bounded by its destination"
+R10,uncertain,,p's initialisation is beyond the truncated function window
+R11,false_positive,,"size is sizeof(*sig8), i.e. exactly the destination size"
+R12,true_positive,,malloc(lut) then lut[i] written with no NULL check
+R13,true_positive,,if (c==0) nested inside while(c!=0) is genuinely unreachable
+R14,true_positive,,8*num_strings read from file; patch adds an explicit overflow check
+R15,true_positive,,"malloc then pair->subnodes dereference, unchecked"
+R16,false_positive,,if (!jfif || !buf) goto done appears two lines after the calloc
+R17,false_positive,,same NULL check present immediately after allocation
+R18,false_positive,,memset count is sizeof(p->u[n]); n bounded by TEE_NUM_PARAMS
+R19,false_positive,,pass_value_p - pass_value_list_p is a pointer difference that only grows
+R20,false_positive,,same standard getsockopt cast as R05
+R21,true_positive,,malloc then fread into it with no NULL check
+R22,true_positive,,malloc then chr[len] written with no NULL check
+R23,false_positive,,downcast guarded by getType()==jbig2SegCodeTable before push
+R24,true_positive,,(long)rep->length<<2 passed to %lu; genuine signed/unsigned mismatch
+R25,true_positive,,1 << 31 on signed int is undefined behaviour
+R26,true_positive,,"malloc then pair->subnodes dereference, unchecked"
+R27,true_positive,,out[j++] unguarded while both sibling writes check j<outLen; patch adds the guard
+R28,false_positive,,same guarded downcast as R23
+R29,false_positive,,NULL check on dc_meta present immediately after the calloc
+R30,uncertain,,same stb_vorbis case as R10; initialisation not visible
+R31,true_positive,,width*height overflow; patch adds negative and max-size checks
+R32,true_positive,,rxpacket leaked on the early COMM_NOT_AVAILABLE return
+R33,false_positive,,(uint8_t*)(p_resp+1) is the standard header-then-payload idiom
+R34,true_positive,,"malloc then pair->subnodes dereference, unchecked"
+R35,false_positive,,sprintf of a pid into char[500] cannot overflow; the real bug is a different line
+R36,uncertain,,whether n is assigned from sscanf is beyond the truncated window
+R37,false_positive,,same NULL check present immediately after allocation

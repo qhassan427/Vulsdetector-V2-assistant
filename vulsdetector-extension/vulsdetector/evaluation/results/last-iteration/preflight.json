@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-16T14:40:00Z",
+  "repository": {
+    "root": "/home/antigravity/i221581/Vulsdetector-V2",
+    "extensionRoot": "/home/antigravity/i221581/Vulsdetector-V2/vulsdetector-extension/vulsdetector",
+    "branch": "codex/last-iteration-implementation",
+    "headSha": "1443af0d0c0840bd6e6e2c2bb88e82efb5f40527",
+    "originMasterSha": "1443af0d0c0840bd6e6e2c2bb88e82efb5f40527",
+    "dirtyPathsBeforePreflightCommit": [
+      "vulsdetector-extension/vulsdetector/scripts/evaluate_reviewed_alerts.cjs"
+    ],
+    "evaluateReviewedAlertsFix": "Replaced hardcoded 'D:\\\\FYP' fallback with portable path.resolve(__dirname, '..', '..', '..') when VULSDETECTOR_DATA_ROOT is unset; verified by npm run accuracy:gate exit 0.",
+    "runtimeDependenciesCount": 0
+  },
+  "environment": {
+    "os": "Debian GNU/Linux 12 (bookworm)",
+    "kernel": "Linux sandbox 6.12.105+ #1 SMP Sat Sep 19 19:37:41 UTC 2026 x86_64 GNU/Linux",
+    "tools": {
+      "node": "v24.22.2",
+      "npm": "11.21.2",
+      "python": "Python 3.11.2",
+      "semgrep": "1.168.0",
+      "cppcheck": "Cppcheck 2.20.0",
+      "codeql": "2.25.6",
+      "codeqlCppQueries": "1.6.4",
+      "gpp": "g++ (Debian 12.2.0-14+deb12u1) 12.2.0",
+      "git": "git version 2.39.5"
+    }
+  },
+  "priorCloudReceipt": {
+    "manifestPath": ".codex-cloud-evidence/fast-20261116T134923Z-933/run-manifest.json",
+    "runId": "rc-2026-11-16T13-49-23-940Z",
+    "profile": "fast",
+    "status": "passed",
+    "revision": "998bcc1f506d12e8258f827120f24a5ccab0c41f",
+    "commandCount": 41,
+    "capabilities": {
+      "sanitizerDynamicExecution": "pending",
+      "codeqlFullScan": "skipped-by-profile-flag",
+      "installedExtensionVerification": "externally-unverified",
+      "visualVerification": "externally-unverified"
+    }
+  },
+  "relocatedOwningModules": {
+    "src/sourceDiscovery.ts": ["discoverSources@L44"],
+    "src/analysisSettings.ts": ["readAnalysisSettings@L154"],
+    "src/scanOutcome.ts": ["AnalysisState@L3", "DiscoveryManifest@L19", "canReportNoFindings@L86"],
+    "src/scanCampaign.ts": ["createScanReceipt@L8", "buildScanCampaign@L28", "singleFileDiscovery@L71"],
+    "src/coverageExport.ts": ["CoverageExportRecord@L4", "coverageToExport@L14", "renderCoverageMarkdown@L28", "coverageToCsv@L72"],
+    "src/scanSnapshot.ts": ["snapshotHash@L12", "captureScanReceipt@L27", "ScanResultCache@L35", "AnalysisRequestPool@L72", "ScanAdmissions@L102"],
+    "src/extension.ts": ["captureHostScan@L419", "runSemgrepBatched@L802", "runCppcheckBatched@L970", "ensureRepoCodeQLDatabase@L1495", "scanRepository@L6781", "generateThreatModel@L8187"],
+    "src/recoveryCoordinator.ts": ["runProjectAnalysis@L38", "mergeRecoveredFindings@L183"],
+    "src/localEngineCoverage.ts": ["runCapturedLocalEngines@L11"],
+    "src/workspaceContext.ts": ["WorkspaceContextStats@L47", "WorkspaceContext@L60"],
+    "src/buildConfiguration.ts": ["BuildProfile@L8", "resolveBuildProfilesSync@L212", "resolveBuildProfiles@L306", "prepareAnalysisInvocation@L311"],
+    "src/compilerFacts.ts": ["collectCompilerFacts@L642"],
+    "src/repoBuildCommand.ts": ["getDefaultRepoBuildCommand@L23", "createHeaderOnlyCodeQLStubs@L52"],
+    "src/aiTriage.ts": ["evidenceIdsOf@L150", "parseAiTriageDecision@L156", "AiTriageCoordinator@L197"],
+    "src/explainerContract.ts": ["parseExplainerResponse@L152", "isRepairEligible@L260"],
+    "src/contextLookup.ts": ["validateProposal@L123", "executeLookupAndVerify@L271", "runContextLookupPilot@L1039"],
+    "src/adjudication.ts": ["adjudicateAlert@L1765"],
+    "src/evidenceContract.ts": ["classifyPropertyPack@L411", "buildVulnerabilityEvidenceContract@L1461"],
+    "src/witnessHarness.ts": ["GUARD_PAGE_SUPPORT@L124", "buildHarness@L153", "isFault@L197", "runWitness@L209"],
+    "src/reportRender.ts": ["renderFindingCardPure@L93", "renderSummaryBreakdown@L355", "renderCoverageWarning@L399"]
+  },
+  "baselineGates": {
+    "accuracyGate": {
+      "command": "npm run accuracy:gate",
+      "exitCode": 0,
+      "logPath": ".codex-cloud-evidence/preflight/accuracy-gate-after-fix.log",
+      "corpusTest": {
+        "passed": 114,
+        "total": 114,
+        "tp": 59,
+        "tn": 36,
+        "fp": 11,
+        "fn": 2
+      },
+      "adjudicationEvaluation": {
+        "artifact": ".codex-cloud-evidence/results/adjudication-results.json",
+        "sha256": "a87012961099cd499276a6b45dcf4aa879d8aa15bcaeb4c0e583c1ce36007360",
+        "validationDecisiveCoverage": 0.25,
+        "validationSelectiveAccuracy": 1,
+        "frozenTestDecisiveCoverage": 0.125,
+        "frozenTestSafetyPrecision": 1,
+        "frozenTestMetrics": {
+          "tp": 4,
+          "fp": 0,
+          "tn": 4,
+          "fn": 0,
+          "selectiveAccuracy": 1
+        }
+      },
+      "reviewedEvaluation": {
+        "artifact": ".codex-cloud-evidence/results/reviewed-alert-ranking.json",
+        "sha256": "69af5488195ad4618b74154444ee0df5ba7e362f1dbd4dfa79fe6709a1de25e0",
+        "decisiveDoubleReviewedRecords": 100,
+        "decisiveCoverage": 0.36,
+        "decisiveRecords": 36,
+        "supportedRecords": 17,
+        "supportedPrecision": 1,
+        "safetyEvidenceRecords": 19,
+        "safetyEvidencePrecision": 1,
+        "unsafeRefutations": 0,
+        "unresolvedRecords": 64,
+        "conditionalRecords": 7,
+        "conditionalCoverage": 0.07,
+        "unavailableRecords": 0,
+        "humanValidationQualification": "95% upper bound on decisive error rate 16.1% (FINDINGS.md §6.2)",
+        "contextResolution": {
+          "enabled": true,
+          "recordsWithCheckout": 90,
+          "recordsWithoutCheckout": 10,
+          "recordsWithResolvedCapacity": 7,
+          "resolvedCapacityFacts": 7,
+          "indexedCheckouts": 62
+        }
+      },
+      "subSuitesWithPlatformSkips": [
+        {
+          "suite": "witness_harness_test.cjs",
+          "status": "passed",
+          "skippedSubCases": 4,
+          "reason": "Missing windows.h on Linux during standalone compile of Windows witness fixtures."
+        }
+      ]
+    },
+    "soundnessAudit": {
+      "command": "npm run soundness:audit",
+      "exitCode": 0,
+      "logPath": ".codex-cloud-evidence/preflight/soundness-audit-standalone.log",
+      "artifact": ".codex-cloud-evidence/results/soundness-audit.json",
+      "sha256": "1006e3cc5ccfa93467431bf78d7114d9013cd1d0ecf8f46d109cb61acfb0e314",
+      "held": 137,
+      "counterFixtures": {
+        "checked": 86,
+        "written": 12,
+        "generated": 74
+      },
+      "soundnessFailures": 0,
+      "recallRegressions": 0,
+      "notApplicable": 1117,
+      "baseRegressions": 0
+    }
+  },
+  "capabilityChecksAndPending": {
+    "phase0Checkouts": {
+      "populated": 62,
+      "declared": 63,
+      "missing": [
+        {
+          "checkoutId": "freetype_freetype2-demos@4f36897cb8a9",
+          "reason": "Savannah upstream reset connection; GitHub repo not found; GitLab endpoint requires interactive auth in non-interactive sandbox."
+        }
+      ]
+    },
+    "unseenRepositories": {
+      "status": "pending-task-1",
+      "reason": "Pinned unseen C repositories (jansson, libpng, toybox) will be restored in Task 1."
+    },
+    "headerOnlyPowerShellCodeQL": {
+      "status": "pending-windows",
+      "reason": "integration_test.cjs testHeaderOnlyCodeQLAutoBuild skips on Linux because powershell is absent."
+    },
+    "windowsWitnessGuardPages": {
+      "status": "pending-windows",
+      "reason": "4 windows.h standalone fixtures skipped in witness_harness_test.cjs on Linux; VirtualAlloc+SEH execution requires Windows."
+    },
+    "windowsNativeUiAndInstalledVsix": {
+      "status": "pending-windows",
+      "reason": "Native VS Code UI cancellation, 300+ report usability, and installed-VSIX acceptance require Windows desktop."
+    },
+    "liveLlmProviders": {
+      "status": "unconfigured",
+      "reason": "Groq, Gemini, and Ollama live inference endpoints/credentials are unconfigured in this cloud environment."
+    }
+  }
+}

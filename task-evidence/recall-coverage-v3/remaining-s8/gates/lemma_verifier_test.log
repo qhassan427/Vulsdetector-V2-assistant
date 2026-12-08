@@ -1,0 +1,33 @@
+lemma verification (a proposal only matters if it re-derives)
+  ok   an escaping guard re-derives the claimed bound
+  ok   a bound tighter than the guard proves is refused
+  ok   a guard that does not escape proves nothing
+  ok   a guard nested deeper than the sink does not govern it
+  ok   a declared fixed-width type bounds the value
+  ok   constant assignments re-derive their largest value
+  ok   an unfoldable assignment refuses rather than assumes
+  ok   a parameter assigned only on one branch is NOT bounded by that constant
+  ok   a global assigned in this function is likewise not bounded
+
+escape hatches that must defeat verification
+  ok   an address escape defeats an otherwise valid bound
+  ok   an increment defeats it
+  ok   a compound assignment defeats it
+  ok   a malformed proposal is rejected before any analysis
+
+string-length lemmas
+  ok   literal assignments re-derive a length bound
+  ok   a non-literal assignment refuses
+
+deterministic proposer
+  ok   candidates are read out of guards, assignments and declared widths
+  ok   the strongest verified bound is the tightest one that re-derives
+  ok   a proposer suggesting an unverifiable bound changes nothing
+
+contract integration
+  ok   a verified bound supplies the write length a constant would have
+  ok   a type-derived ceiling above the capacity must NOT assert a violation
+  ok   a ceiling within the capacity still evidences safety
+  ok   an unbounded length still abstains
+
+all lemma verifier tests passed

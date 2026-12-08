@@ -1,0 +1,21 @@
+handleClientMessage
+  ok   ready request replies with the full model
+  ok   detail request replies with only that row detail
+  ok   unknown id yields no reply rather than throwing
+  ok   unknown message type yields no reply
+
+toViewModelFinding
+  ok   shipped ledger entry keeps its reason as evidence text
+  ok   bridged evidence reaches DetailModel.evidence end to end
+  ok   an explicit text field wins over reason
+  ok   a ledger entry with no usable text does not throw or invent one
+  ok   a missing ledger bridges to an empty one
+
+postUpdatedModel
+  ok   posts a report/model envelope carrying a full model
+  ok   bridges shipped ledger entries on the way out
+  ok   an empty finding list still posts a well-formed model
+
+12 passed
+[rtk] /!\ No hook installed — run `rtk init -g` for automatic token savings
+rtk: Failed to resolve 'node' via PATH, falling back to direct exec: Binary 'node' not found on PATH

@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "CodeChecker",
+          "version": "6.24.0",
+          "rules": [
+            {
+              "id": "alpha.security.ArrayBoundV2",
+              "shortDescription": {
+                "text": "Out-of-bound array access"
+              },
+              "relationships": [
+                {
+                  "kinds": ["superset"],
+                  "target": {
+                    "id": "CWE-787",
+                    "toolComponent": {
+                      "name": "CWE"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "taxonomies": [
+        {
+          "name": "CWE",
+          "taxa": [
+            {
+              "id": "CWE-787",
+              "shortDescription": {
+                "text": "Out-of-bounds Write"
+              }
+            }
+          ]
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "results": [
+        {
+          "ruleId": "alpha.security.ArrayBoundV2",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Out of bound access to memory after the end of buffer 'arr'."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/bounds_check.c"
+                },
+                "region": {
+                  "startLine": 5,
+                  "endLine": 5,
+                  "startColumn": 5,
+                  "endColumn": 20
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

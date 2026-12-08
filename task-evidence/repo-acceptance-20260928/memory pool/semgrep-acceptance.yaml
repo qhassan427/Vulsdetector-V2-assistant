@@ -1,0 +1,6 @@
+rules:
+  - id: memory-pool-delete-call
+    languages: [cpp]
+    severity: ERROR
+    message: delete expression in memory pool
+    pattern: delete $VALUE;

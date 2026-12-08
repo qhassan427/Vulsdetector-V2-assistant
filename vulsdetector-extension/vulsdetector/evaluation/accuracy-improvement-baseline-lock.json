@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Immutable pre-improvement baseline. This lock is verification evidence, never a tuning input.",
+  "createdAt": "2026-07-28T11:40:08.663Z",
+  "files": {
+    "src/evidenceContract.ts": "a3497ea59c2e11ee37bcdc7afdab5acda2c6ccc49d208e0232e9bf2e39ca91a7",
+    "src/adjudication.ts": "69f356dbcb917e7dbbfb67ff354cecf0dc64806c6cd53cf2458b4a74270b8878",
+    "src/extension.ts": "ec0aa5625c0ee9ca42b4aca95ce37991ff6f28b40e1f2fe22e2f0971a642de25",
+    "rules/vulsdetector-semgrep-rules-v2.yaml": "3abf78c9f94eeeb921c347cf1d5118317f84cc644be157bc322b7eabcd4cafb9",
+    "package.json": "429102cdcc9ab53395e23ca927fd64c14fd91adc401c6b401d962d6a3b481124",
+    "scripts/evaluate_external_repositories.cjs": "8ea26d68b2f219d6da2308382e6f1a928ad987ae8cbb3b30351c3c5a55a977e2",
+    "scripts/evaluate_juliet.cjs": "a10664beced9b63c14ac8011a33df8cf44873679cf26d7dc5f6dfe56ae2e0dc4",
+    "evaluation/results/external-repository-scan.json": "0874dee4ad35648e2ea364462f992383e8bab98c520ed90a0848d7676c344c1d",
+    "evaluation/results/external-repository-scan.md": "9a12e5ca184cc49ccb9da60775d7137aad3896a1c52f2f4a6dd2c56ee1c4147b",
+    "evaluation/results/external-repository-decisive-review.md": "6a68175f37ac9f81038f16d53e7b8042d154167f8339b11a13d81d9914b472d4",
+    "evaluation/juliet-static-tools-manifest.json": "119aa4197652ab491b8571fa8d45dadbfb74cdb152d9bd235002a95906c4682d",
+    "evaluation/results/juliet-static-tools.json": "d3dd8d10908cafb3948396efae94da71399b5eba43327f1b2df60b537aec9023",
+    "evaluation/results/juliet-static-tools.md": "3b2a3361ac6ecf7efe657ad94ee51550e18aecefd47e0d19e127186fbb6f5273",
+    "evaluation/evidence-pipeline-implementation-lock.json": "f7bee75876dd7ebf92df7fb572d032601dd68040696ac8e7931a97e21cf533c1",
+    "evaluation/baselines/accuracy-improvement-pre-source.zip": "c63e37e340ba8795ae48f1b428493d61a0724bddf07774dba636c3ff4d4ef55b",
+    "evaluation/baselines/vulsdetector-0.1.0-pre-improvement.vsix": "28677a981d60f6ff34f95c06d2b311e189bed42528484d8aa5f9775a7487f90e"
+  },
+  "juliet": {
+    "source": "https://github.com/arichardson/juliet-test-suite-c.git",
+    "commit": "f88433e3443648a17671398797a04ea1f8e1a274",
+    "manifestSha256": "dd8a0222002bcaeb076d614e356a6450a9374891fd4a9575a42ffa4399127d0a",
+    "selectedSourceFiles": 300,
+    "metrics": {
+      "selectedFiles": 300,
+      "labeledFunctions": 1185,
+      "combined": {
+        "tp": 82,
+        "fp": 68,
+        "tn": 797,
+        "fn": 238,
+        "precision": 0.5466666666666666,
+        "recall": 0.25625,
+        "specificity": 0.9213872832369943,
+        "f1": 0.3489361702127659
+      },
+      "semgrep": {
+        "tp": 43,
+        "fp": 64,
+        "tn": 801,
+        "fn": 277,
+        "precision": 0.40186915887850466,
+        "recall": 0.134375,
+        "specificity": 0.9260115606936417,
+        "f1": 0.20140515222482436
+      },
+      "cppcheck": {
+        "tp": 44,
+        "fp": 12,
+        "tn": 853,
+        "fn": 276,
+        "precision": 0.7857142857142857,
+        "recall": 0.1375,
+        "specificity": 0.9861271676300578,
+        "f1": 0.23404255319148937
+      },
+      "rawFindings": {
+        "semgrep": 1124,
+        "cppcheck": 158
+      },
+      "scannerErrors": {
+        "semgrep": 4,
+        "cppcheck": 0
+      },
+      "evidence": {
+        "evaluatedFindings": 206,
+        "decisiveFindings": 0,
+        "decisiveCoverage": 0,
+        "violationSupported": 0,
+        "violationSupportedPrecision": null,
+        "safetyEvidenced": 0,
+        "safetyEvidencePrecision": null,
+        "unresolved": 206,
+        "unavailable": 0
+      }
+    }
+  },
+  "externalRepositories": {
+    "selection": {
+      "kind": "fixed-seed convenience sample",
+      "seed": 20260728,
+      "tuningPolicy": "No rules, thresholds, or property packs were changed after repository selection.",
+      "sourceFileCapPerRepository": 250,
+      "accuracyPolicy": "Unlabeled findings measure behavior and evidence coverage, not vulnerability precision or recall."
+    },
+    "commits": {
+      "check": "35d9cc011faa0545bf56d5062ae90bbc2688eba7",
+      "cJSON": "fb16e5cf358798aabb049655975cde8427101056",
+      "clib": "ebc642f6c6fc2b3920e8898df8f680b86db9e71e",
+      "doctest": "d44d4f6e66232d716af82f00a063759e9d0e50d6",
+      "jsmn": "25647e692c7906b96ffd2b05ca54c097948e879c",
+      "log.c": "f9ea34994bd58ed342d2245cd4110bb5c6790153",
+      "mongoose": "2db7119080116757293ff800309decb99b32f127"
+    },
+    "metrics": {
+      "repositories": 7,
+      "sourceFiles": 504,
+      "findings": 867,
+      "findingsByEngine": {
+        "semgrep": 818,
+        "cppcheck": 49
+      },
+      "evidenceOutcomes": {
+        "unresolved": 853,
+        "violation-supported": 7,
+        "bounded-safety-evidenced": 7
+      },
+      "propertyPacks": {
+        "extent-range": 668,
+        "unsupported": 164,
+        "allocation-arithmetic": 35
+      },
+      "decisiveEvidenceCoverage": 0.016147635524798153,
+      "scannerErrors": 174
+    }
+  },
+  "compilerFactEnvironment": {
+    "clangAvailable": false,
+    "clangProbe": "clang.exe and clang-cl.exe were not present on PATH or standard Visual Studio/LLVM paths.",
+    "availableFallback": "C:\\msys64\\ucrt64\\bin\\g++.exe"
+  },
+  "lockSha256": "5d9d1b343fb802ff7c024172e1b71192515053d9ed033c670439ee2ae2db8d29"
+}

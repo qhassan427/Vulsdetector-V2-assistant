@@ -1,0 +1,632 @@
+{
+  "runId": "corrective-20260908-171623-b1c2d3e4",
+  "timestamp": "2026-09-08T12:17:02.874Z",
+  "status": "completed",
+  "phase2_representative_reassessment": {
+    "timestamp": "2026-09-08T13:32:48.759Z",
+    "inspectedSiteCount": 10,
+    "eligibleSoleBlockerCount": 0,
+    "missingSourceCount": 0,
+    "decision": "NO_ELIGIBLE_RESOLVER_FROM_HISTORICAL_PROFILE",
+    "rationale": "Execution of the production assessment pipeline against available repository sources demonstrates that no representative historical unresolved alert is blocked solely by a static declaration or macro extent.",
+    "siteEvaluations": [
+      {
+        "index": 1,
+        "siteId": "SITE_01_TOYBOX_CRONTAB",
+        "repository": "toybox",
+        "sourceFile": "toys/pending/crontab.c",
+        "line": 79,
+        "cwe": "CWE-787",
+        "ruleId": "rules.cwe-787-out-of-bounds-write",
+        "sourceAvailable": true,
+        "status": "evaluated",
+        "exactPremise": "decisive extent-range facts for the reported sink",
+        "candidateSourceFact": null,
+        "resolverOutput": "DeclarationIndex found no static array bound or declared extent for sink symbol",
+        "contractTransition": "none (outcome remains analysis-unavailable)",
+        "remainingBlockers": [
+          "enclosing-function source"
+        ],
+        "isEligibleSoleBlocker": false
+      },
+      {
+        "index": 2,
+        "siteId": "SITE_02_TOYBOX_MODPROBE",
+        "repository": "toybox",
+        "sourceFile": "toys/pending/modprobe.c",
+        "line": 79,
+        "cwe": "CWE-119",
+        "ruleId": "rules.cwe-119-sprintf-bounds",
+        "sourceAvailable": true,
+        "status": "evaluated",
+        "exactPremise": "'opts' is a pointer, so it has no intrinsic capacity",
+        "candidateSourceFact": null,
+        "resolverOutput": "DeclarationIndex found no static array bound or declared extent for sink symbol",
+        "contractTransition": "none (outcome remains analysis-unavailable)",
+        "remainingBlockers": [
+          "enclosing-function source"
+        ],
+        "isEligibleSoleBlocker": false
+      },
+      {
+        "index": 3,
+        "siteId": "SITE_03_TOYBOX_SH",
+        "repository": "toybox",
+        "sourceFile": "toys/pending/sh.c",
+        "line": 4001,
+        "cwe": "CWE-416",
+        "ruleId": "rules.cwe-416-use-after-free-call-arg",
+        "sourceAvailable": true,
+        "status": "evaluated",
+        "exactPremise": "decisive pointer-lifetime facts for the reported sink",
+        "candidateSourceFact": null,
+        "resolverOutput": "DeclarationIndex found no static array bound or declared extent for sink symbol",
+        "contractTransition": "none (outcome remains analysis-unavailable)",
+        "remainingBlockers": [
+          "enclosing-function source"
+        ],
+        "isEligibleSoleBlocker": false
+      },
+      {
+        "index": 4,
+        "siteId": "SITE_04_TOYBOX_PMAP",
+        "repository": "toybox",
+        "sourceFile": "toys/other/pmap.c",
+        "line": 46,
+        "cwe": "CWE-416",
+        "ruleId": "rules.cwe-416-use-after-free-call-arg",
+        "sourceAvailable": true,
+        "status": "evaluated",
+        "exactPremise": "decisive pointer-lifetime facts for the reported sink",
+        "candidateSourceFact": null,
+        "resolverOutput": "DeclarationIndex found no static array bound or declared extent for sink symbol",
+        "contractTransition": "none (outcome remains analysis-unavailable)",
+        "remainingBlockers": [
+          "enclosing-function source"
+        ],
+        "isEligibleSoleBlocker": false
+      },
+      {
+        "index": 5,
+        "siteId": "SITE_05_TOYBOX_NETCAT",
+        "repository": "toybox",
+        "sourceFile": "toys/net/netcat.c",
+        "line": 72,
+        "cwe": "CWE-787",
+        "ruleId": "rules.cwe-787-out-of-bounds-write",
+        "sourceAvailable": true,
+        "status": "evaluated",
+        "exactPremise": "no array extent on the declaration of 'sockaddr'",
+        "candidateSourceFact": null,
+        "resolverOutput": "DeclarationIndex found no static array bound or declared extent for sink symbol",
+        "contractTransition": "none (outcome remains analysis-unavailable)",
+        "remainingBlockers": [
+          "enclosing-function source"
+        ],
+        "isEligibleSoleBlocker": false
+      },
+      {
+        "index": 6,
+        "siteId": "SITE_06_TOYBOX_I2CTOOLS",
+        "repository": "toybox",
+        "sourceFile": "toys/other/i2ctools.c",
+        "line": 167,
+        "cwe": "CWE-120",
+        "ruleId": "rules.cwe-120-strcat-buffer-overflow",
+        "sourceAvailable": true,
+        "status": "evaluated",
+        "exactPremise": "'fname' is a pointer, so it has no intrinsic capacity",
+        "candidateSourceFact": null,
+        "resolverOutput": "DeclarationIndex found no static array bound or declared extent for sink symbol",
+        "contractTransition": "none (outcome remains analysis-unavailable)",
+        "remainingBlockers": [
+          "enclosing-function source"
+        ],
+        "isEligibleSoleBlocker": false
+      },
+      {
+        "index": 7,
+        "siteId": "SITE_07_LIBPNG_PNGRUTIL",
+        "repository": "libpng",
+        "sourceFile": "pngrutil.c",
+        "line": 397,
+        "cwe": "CWE-787",
+        "ruleId": "rules.cwe-787-out-of-bounds-write",
+        "sourceAvailable": true,
+        "status": "evaluated",
+        "exactPremise": "'buffer' is a pointer, so it has no intrinsic capacity",
+        "candidateSourceFact": null,
+        "resolverOutput": "DeclarationIndex found no static array bound or declared extent for sink symbol",
+        "contractTransition": "none (outcome remains analysis-unavailable)",
+        "remainingBlockers": [
+          "enclosing-function source"
+        ],
+        "isEligibleSoleBlocker": false
+      },
+      {
+        "index": 8,
+        "siteId": "SITE_08_LIBPNG_PNGWUTIL",
+        "repository": "libpng",
+        "sourceFile": "pngwutil.c",
+        "line": 1309,
+        "cwe": "CWE-787",
+        "ruleId": "rules.cwe-787-out-of-bounds-write",
+        "sourceAvailable": true,
+        "status": "evaluated",
+        "exactPremise": "a concrete counterexample or proven capacity/extent contradiction",
+        "candidateSourceFact": null,
+        "resolverOutput": "DeclarationIndex found no static array bound or declared extent for sink symbol",
+        "contractTransition": "none (outcome remains analysis-unavailable)",
+        "remainingBlockers": [
+          "enclosing-function source"
+        ],
+        "isEligibleSoleBlocker": false
+      },
+      {
+        "index": 9,
+        "siteId": "SITE_09_JANSSON_LOAD",
+        "repository": "jansson",
+        "sourceFile": "src/load.c",
+        "line": 448,
+        "cwe": "CWE-787",
+        "ruleId": "rules.cwe-787-out-of-bounds-write",
+        "sourceAvailable": true,
+        "status": "evaluated",
+        "exactPremise": "decisive extent-range facts for the reported sink",
+        "candidateSourceFact": null,
+        "resolverOutput": "DeclarationIndex found no static array bound or declared extent for sink symbol",
+        "contractTransition": "none (outcome remains analysis-unavailable)",
+        "remainingBlockers": [
+          "enclosing-function source"
+        ],
+        "isEligibleSoleBlocker": false
+      },
+      {
+        "index": 10,
+        "siteId": "SITE_10_JANSSON_DUMP",
+        "repository": "jansson",
+        "sourceFile": "src/dump.c",
+        "line": 46,
+        "cwe": "CWE-119",
+        "ruleId": "rules.cwe-119-memcpy-no-bounds",
+        "sourceAvailable": true,
+        "status": "evaluated",
+        "exactPremise": "'buffer.data' is a pointer, so it has no intrinsic capacity",
+        "candidateSourceFact": null,
+        "resolverOutput": "DeclarationIndex found no static array bound or declared extent for sink symbol",
+        "contractTransition": "none (outcome remains analysis-unavailable)",
+        "remainingBlockers": [
+          "enclosing-function source"
+        ],
+        "isEligibleSoleBlocker": false
+      }
+    ]
+  },
+  "phase2_decision": {
+    "status": "COMPLETED",
+    "decision": "NO_ELIGIBLE_RESOLVER_FROM_HISTORICAL_PROFILE",
+    "rationale": "Execution of the production assessment pipeline against available repository sources demonstrates that no representative historical unresolved alert is blocked solely by a static declaration or macro extent.",
+    "inspectedSites": 10,
+    "eligibleSoleBlockers": 0
+  },
+  "lastUpdated": "2026-09-08T13:32:53.734Z",
+  "profiling": {
+    "inputFile": "D:\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\results\\external-repository-scan-unseen-c-v53.json",
+    "timestamp": "2026-09-08T12:36:33.848Z",
+    "totalRepositories": 3,
+    "totalFindings": 1862,
+    "unresolvedFindings": 1605,
+    "distinctSitesCount": 1593,
+    "propertyPacks": {
+      "extent-range": 1338,
+      "null-dereference": 11,
+      "format-provenance": 54,
+      "unsupported": 122,
+      "allocation-arithmetic": 43,
+      "pointer-lifetime": 34,
+      "format-argument-type": 3
+    },
+    "typedAbstentionBands": {
+      "distinctFindingsByBand": {
+        "not-read": 524,
+        "no-static-bound": 719,
+        "nothing-established": 601,
+        "out-of-scope": 122
+      },
+      "totalReasonsByBand": {
+        "not-read": 617,
+        "no-static-bound": 809,
+        "nothing-established": 623,
+        "out-of-scope": 122
+      }
+    },
+    "presentationFacets": {
+      "question": 275,
+      "not-read": 454,
+      "nothing-established": 410,
+      "collapsed": 466
+    },
+    "conditionDistribution": {
+      "withCondition": 275,
+      "withoutCondition": 1330
+    },
+    "topNormalizedPremises": [
+      {
+        "premise": "'<symbol>' plus the bytes it writes stays within the extent of '<symbol>'",
+        "count": 103
+      },
+      {
+        "premise": "an input exists that drives this write past the <N> bytes '<symbol>' holds",
+        "count": 77
+      },
+      {
+        "premise": "a write of more than <N> bytes reaches '<symbol>'",
+        "count": 59
+      },
+      {
+        "premise": "'<symbol>' plus <N> bytes stays within the extent of '<symbol>'",
+        "count": 15
+      },
+      {
+        "premise": "every caller passes '<symbol>' at least <N> bytes",
+        "count": 6
+      },
+      {
+        "premise": "'<symbol>' plus the bytes it writes stays within <N>",
+        "count": 6
+      },
+      {
+        "premise": "'<symbol>' plus <N> byte stays within the extent of '<symbol>'",
+        "count": 4
+      },
+      {
+        "premise": "'<symbol>' plus at most <N> bytes stays within <N>",
+        "count": 3
+      },
+      {
+        "premise": "'<symbol>' plus at most <N> bytes stays within the extent of '<symbol>'",
+        "count": 2
+      }
+    ],
+    "recoverabilityBreakdown": {
+      "missing_source": 0,
+      "unsupported_analysis": 122,
+      "unavailable_build_facts": 136,
+      "truly_unbounded_values": 494,
+      "unsupported_control_flow": 213,
+      "potentially_recoverable_from_source": 356,
+      "unclassified": 284
+    },
+    "topRawAbstentionReasons": [
+      {
+        "reason": "[nothing-established] decisive extent-range facts for the reported sink",
+        "count": 461
+      },
+      {
+        "reason": "[no-static-bound] '…' is a pointer, so it has no intrinsic capacity",
+        "count": 251
+      },
+      {
+        "reason": "[no-static-bound] a concrete counterexample or proven capacity/extent contradiction",
+        "count": 188
+      },
+      {
+        "reason": "[not-read] structured control-flow coverage up to the sink (non-structured control flow)",
+        "count": 180
+      },
+      {
+        "reason": "[not-read] structured control-flow coverage up to the sink (preprocessor-controlled path)",
+        "count": 132
+      },
+      {
+        "reason": "[out-of-scope] a supported extent/range, allocation-arithmetic, null-dereference, format, or format-argument property pack",
+        "count": 122
+      },
+      {
+        "reason": "[no-static-bound] no array extent on the declaration of '…'",
+        "count": 104
+      },
+      {
+        "reason": "[not-read] type '…' is not defined in the indexed workspace",
+        "count": 78
+      },
+      {
+        "reason": "[not-read] base object '…' is not declared",
+        "count": 58
+      },
+      {
+        "reason": "[nothing-established] decisive format-provenance facts for the reported sink",
+        "count": 48
+      },
+      {
+        "reason": "[nothing-established] decisive allocation-arithmetic facts for the reported sink",
+        "count": 40
+      },
+      {
+        "reason": "[no-static-bound] the reported claim is about reading past the end of '…', which the destination's capacity does not establish",
+        "count": 38
+      },
+      {
+        "reason": "[not-read] structured control-flow coverage up to the sink (unbalanced conditional/preprocessor structure)",
+        "count": 35
+      },
+      {
+        "reason": "[nothing-established] decisive pointer-lifetime facts for the reported sink",
+        "count": 34
+      },
+      {
+        "reason": "[no-static-bound] '…' is not a literal",
+        "count": 28
+      },
+      {
+        "reason": "[no-static-bound] a concrete write length for the reported sink",
+        "count": 25
+      },
+      {
+        "reason": "[no-static-bound] '…' is not a compile-time constant",
+        "count": 24
+      },
+      {
+        "reason": "[no-static-bound] '…' is not a macro that expands to a string literal",
+        "count": 24
+      },
+      {
+        "reason": "[not-read] '…' is not declared in the indexed workspace",
+        "count": 16
+      },
+      {
+        "reason": "[no-static-bound] none of the 2 call sites of '…' pass an argument of known capacity",
+        "count": 16
+      },
+      {
+        "reason": "[not-read] '…' has 6 declarations in the indexed workspace that disagree about extent or pointer depth",
+        "count": 15
+      },
+      {
+        "reason": "[no-static-bound] none of the 1 call sites of '…' pass an argument of known capacity",
+        "count": 15
+      },
+      {
+        "reason": "[no-static-bound] the allocation size '…' does not fold to a constant",
+        "count": 14
+      },
+      {
+        "reason": "[not-read] not a simple field access",
+        "count": 14
+      },
+      {
+        "reason": "[nothing-established] no allocation or length computation in the reported sink",
+        "count": 13
+      }
+    ],
+    "candidateExamples": [
+      {
+        "repo": "unknown_repo",
+        "file": "doc/github_commits.c",
+        "startLine": 122,
+        "endLine": 122,
+        "functionName": "main",
+        "rootBuffer": "url",
+        "cwe": "CWE-134",
+        "ruleId": "rules.cwe-134-printf-non-literal-format",
+        "propertyPack": "format-provenance",
+        "putativeMissingFact": "'\"https:' is not a compile-time constant",
+        "remainingBlockers": [
+          "[nothing-established] decisive format-provenance facts for the reported sink"
+        ],
+        "existingConsumer": "formatProvenanceProperty"
+      },
+      {
+        "repo": "unknown_repo",
+        "file": "src/dump.c",
+        "startLine": 241,
+        "endLine": 242,
+        "functionName": "do_dump",
+        "rootBuffer": "size",
+        "cwe": "CWE-134",
+        "ruleId": "rules.cwe-134-printf-non-literal-format",
+        "propertyPack": "format-provenance",
+        "putativeMissingFact": "'JSON_INTEGER_FORMAT' is not a macro that expands to a string literal",
+        "remainingBlockers": [
+          "[nothing-established] decisive format-provenance facts for the reported sink"
+        ],
+        "existingConsumer": "formatProvenanceProperty"
+      },
+      {
+        "repo": "unknown_repo",
+        "file": "src/strconv.c",
+        "startLine": 116,
+        "endLine": 116,
+        "functionName": "jsonp_dtostr",
+        "rootBuffer": "p",
+        "cwe": "CWE-787",
+        "ruleId": "rules.cwe-787-pointer-increment-write",
+        "propertyPack": "extent-range",
+        "putativeMissingFact": "decisive extent-range facts for the reported sink",
+        "remainingBlockers": [],
+        "existingConsumer": "extentRangeProperty"
+      },
+      {
+        "repo": "unknown_repo",
+        "file": "src/strconv.c",
+        "startLine": 125,
+        "endLine": 125,
+        "functionName": "jsonp_dtostr",
+        "rootBuffer": "p",
+        "cwe": "CWE-787",
+        "ruleId": "rules.cwe-787-pointer-increment-write",
+        "propertyPack": "extent-range",
+        "putativeMissingFact": "decisive extent-range facts for the reported sink",
+        "remainingBlockers": [],
+        "existingConsumer": "extentRangeProperty"
+      },
+      {
+        "repo": "unknown_repo",
+        "file": "src/strconv.c",
+        "startLine": 137,
+        "endLine": 137,
+        "functionName": "jsonp_dtostr",
+        "rootBuffer": "p",
+        "cwe": "CWE-787",
+        "ruleId": "rules.cwe-787-pointer-increment-write",
+        "propertyPack": "extent-range",
+        "putativeMissingFact": "decisive extent-range facts for the reported sink",
+        "remainingBlockers": [],
+        "existingConsumer": "extentRangeProperty"
+      },
+      {
+        "repo": "unknown_repo",
+        "file": "src/strconv.c",
+        "startLine": 149,
+        "endLine": 149,
+        "functionName": "jsonp_dtostr",
+        "rootBuffer": "p",
+        "cwe": "CWE-787",
+        "ruleId": "rules.cwe-787-pointer-increment-write",
+        "propertyPack": "extent-range",
+        "putativeMissingFact": "decisive extent-range facts for the reported sink",
+        "remainingBlockers": [],
+        "existingConsumer": "extentRangeProperty"
+      },
+      {
+        "repo": "unknown_repo",
+        "file": "src/strconv.c",
+        "startLine": 161,
+        "endLine": 161,
+        "functionName": "jsonp_dtostr",
+        "rootBuffer": "p",
+        "cwe": "CWE-787",
+        "ruleId": "rules.cwe-787-pointer-increment-write",
+        "propertyPack": "extent-range",
+        "putativeMissingFact": "decisive extent-range facts for the reported sink",
+        "remainingBlockers": [],
+        "existingConsumer": "extentRangeProperty"
+      },
+      {
+        "repo": "unknown_repo",
+        "file": "src/dtoa.c",
+        "startLine": 2654,
+        "endLine": 2654,
+        "functionName": "increment",
+        "rootBuffer": "x",
+        "cwe": "CWE-787",
+        "ruleId": "rules.cwe-787-pointer-increment-write",
+        "propertyPack": "extent-range",
+        "putativeMissingFact": "decisive extent-range facts for the reported sink",
+        "remainingBlockers": [],
+        "existingConsumer": "extentRangeProperty"
+      },
+      {
+        "repo": "unknown_repo",
+        "file": "src/dtoa.c",
+        "startLine": 2659,
+        "endLine": 2659,
+        "functionName": "increment",
+        "rootBuffer": "b1",
+        "cwe": "CWE-119",
+        "ruleId": "rules.cwe-119-memcpy-no-bounds",
+        "propertyPack": "extent-range",
+        "putativeMissingFact": "decisive extent-range facts for the reported sink",
+        "remainingBlockers": [],
+        "existingConsumer": "extentRangeProperty"
+      },
+      {
+        "repo": "unknown_repo",
+        "file": "src/dtoa.c",
+        "startLine": 2659,
+        "endLine": 2659,
+        "functionName": "increment",
+        "rootBuffer": "b1",
+        "cwe": "CWE-125",
+        "ruleId": "rules.cwe-125-memcpy-src-unbounded",
+        "propertyPack": "extent-range",
+        "putativeMissingFact": "decisive extent-range facts for the reported sink",
+        "remainingBlockers": [],
+        "existingConsumer": "extentRangeProperty"
+      },
+      {
+        "repo": "unknown_repo",
+        "file": "src/dtoa.c",
+        "startLine": 2663,
+        "endLine": 2663,
+        "functionName": "increment",
+        "rootBuffer": "b",
+        "cwe": "CWE-787",
+        "ruleId": "rules.cwe-787-unbounded-indexed-write-increment",
+        "propertyPack": "extent-range",
+        "putativeMissingFact": "decisive extent-range facts for the reported sink",
+        "remainingBlockers": [],
+        "existingConsumer": "extentRangeProperty"
+      },
+      {
+        "repo": "unknown_repo",
+        "file": "src/dtoa.c",
+        "startLine": 2687,
+        "endLine": 2687,
+        "functionName": "rshift",
+        "rootBuffer": "x1",
+        "cwe": "CWE-787",
+        "ruleId": "rules.cwe-787-pointer-increment-write",
+        "propertyPack": "extent-range",
+        "putativeMissingFact": "decisive extent-range facts for the reported sink",
+        "remainingBlockers": [],
+        "existingConsumer": "extentRangeProperty"
+      },
+      {
+        "repo": "unknown_repo",
+        "file": "src/dtoa.c",
+        "startLine": 2695,
+        "endLine": 2695,
+        "functionName": "rshift",
+        "rootBuffer": "x1",
+        "cwe": "CWE-787",
+        "ruleId": "rules.cwe-787-pointer-increment-write",
+        "propertyPack": "extent-range",
+        "putativeMissingFact": "decisive extent-range facts for the reported sink",
+        "remainingBlockers": [],
+        "existingConsumer": "extentRangeProperty"
+      },
+      {
+        "repo": "unknown_repo",
+        "file": "pngtrans.c",
+        "startLine": 553,
+        "endLine": 553,
+        "functionName": "png_do_strip_channel",
+        "rootBuffer": "dp",
+        "cwe": "CWE-787",
+        "ruleId": "rules.cwe-787-pointer-increment-write",
+        "propertyPack": "extent-range",
+        "putativeMissingFact": "decisive extent-range facts for the reported sink",
+        "remainingBlockers": [],
+        "existingConsumer": "extentRangeProperty"
+      },
+      {
+        "repo": "unknown_repo",
+        "file": "pngtrans.c",
+        "startLine": 570,
+        "endLine": 570,
+        "functionName": "png_do_strip_channel",
+        "rootBuffer": "dp",
+        "cwe": "CWE-787",
+        "ruleId": "rules.cwe-787-pointer-increment-write",
+        "propertyPack": "extent-range",
+        "putativeMissingFact": "decisive extent-range facts for the reported sink",
+        "remainingBlockers": [],
+        "existingConsumer": "extentRangeProperty"
+      }
+    ]
+  },
+  "rankingComparison": {
+    "timestamp": "2026-09-08T13:32:53.733Z",
+    "status": "non-reproducible",
+    "totalFindings": 1862,
+    "reproducibility": {
+      "reproducible": false,
+      "reason": "Historical records lack 'clusterId' on 1862 findings. Production report adapters (buildReportModel, applyTriage, groupByCluster) cannot reproduce current cluster-based risk ranking without manufacturing defaults."
+    },
+    "comparisonSummary": {
+      "orderingDisagreement": null,
+      "note": "Comparison labeled non-reproducible: Historical records lack 'clusterId' on 1862 findings. Production report adapters (buildReportModel, applyTriage, groupByCluster) cannot reproduce current cluster-based risk ranking without manufacturing defaults."
+    }
+  }
+}

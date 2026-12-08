@@ -1,0 +1,14 @@
+# Independent review before admission or scanning
+
+- [ ] Reviewer records their identity/date and freezes labels before opening any scanner observations; preparation author does not sign their own independent review.
+- [ ] Verify each full SHA, first-parent relationship, immutable archive receipt, original target-TU SHA256 and fixed Git blob SHA1; use sources/pairs.json and sources/*-commit.json.
+- [ ] Confirm each exact vulnerable origin region, its corresponding fixed region, function boundaries and source-backed CWE. Resolve narrowing CWE197 versus selected CWE190 for uriparser34402 from semantics, not detector labels.
+- [ ] Confirm source/allocator/lifetime/platform preconditions. For pugixml use a pinned 32-bit profile plus WCHAR/STL selection; for uriparser pin char/wchar macro configuration and checked allocator behavior.
+- [ ] Review the scoped safe labels and known surviving sibling defects. The preparation-time evaluator marked any same-TU/same-CWE alert as a safe-case claim; parent reports this corrected to origin overlap with retained observation counts/function hits. Verify that correction and independently approve origin-scoped truth/admission before computing safe false-alarm rate; do not discard unrelated true alerts.
+- [ ] Deduplicate shared source/ancestry/CVEs across splits. Shared uriparser before-file and minizip fixed/vulnerable bytes are intentional same-development overlap; neither creates an extra independent project/sample. Four pugixml hunks count one pair.
+- [ ] Complete historical exclusion beyond the available archived/public metadata if additional spent corpora are known. Inspect identity metadata only; preserve historical labels/results/locks. minizip-ng is a fork; check ancestry against any separately spent original minizip/zlib sources before admission.
+- [ ] Establish actual safe BuildProfile/compile-database/compiler/dependency receipts for unchanged upstream TUs. Full project snapshots and CMake option evidence exist; no configure/build has been run and no compile_commands.json is claimed.
+- [ ] Add35 more independent vulnerable and35 safe candidates to reach40/40, then complete reviews. Add genuinely separate development projects if ancestry exclusion removes one of these3.
+- [ ] Select validation20/20 across2 different projects and final40/40 across3 further projects, without implementer access to final outcomes. This batch reserves only development identities.
+- [ ] Cover missing lifetime aliases, two/three-hop bugs, safe struct capacities and varied arithmetic cases without renaming one template many times.
+- [ ] Run the approved product baseline against frozen pre-tuning rules/tool identities before using development results to tune. Preserve final blinding; no accuracy baseline or miss taxonomy is measured in this preparation.

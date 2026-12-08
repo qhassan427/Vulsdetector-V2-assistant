@@ -1,0 +1,264 @@
+\chapter{Experiments and Results}
+\label{ch:experiments}
+This chapter reports the FYP-II experiments in the order of the research questions in Chapter~2. Each experiment has its own unit of measurement: an alert for triage and adjudication, a labelled source region for detection, a function from a vulnerability dataset for the judge comparison, and a paired repair attempt for repair. Results measured in different units are not combined.
+
+\section{Experimental Setup}
+Table~\ref{tab:exp_overview} lists the experiments, their data and primary outcome measures; exact repository artifact paths for every experiment are indexed in Appendix~\ref{app:records}. All scans used the extension's own scanning core; the research experiments for RQ1 and RQ4 used the repository index and resolvers from the project's research pipeline.
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Overview of the FYP-II experiments. Artifact paths are listed in Appendix~\ref{app:records}.}
+\label{tab:exp_overview}
+\begin{tabular}{@{}p{.07\linewidth}p{.25\linewidth}p{.33\linewidth}p{.25\linewidth}@{}}
+\toprule
+RQ & Experiment & Data and unit & Primary measure\\
+\midrule
+RQ1 & Repository context for triage & 243 reviewed alerts (110 unresolved, 133 controls) & Fact recovery and paired decisive coverage\\
+RQ2 & Held-out detection & 120 positive regions in 4 Juliet CWEs & Region detection and alert precision\\
+RQ2 & Adjudication on project code & 100 reviewed alerts; 1,862 findings in 3 C projects; 80 findings in 3 C++ projects & Decisive coverage and corpus precision\\
+RQ2 & Error analysis & 37 decisive verdicts reviewed blind; mutation and perturbation audit & Error-rate upper bound and unsafe refutations\\
+RQ3 & Sound judge vs.\ LLM judge & Alerts in PrimeVul (433 pairs), DiverseVul (500) and SecVulEval (500) functions & Decisive coverage and confirmed unsafe refutations\\
+RQ4 & Grounded vs.\ ungrounded repair & 94 reproducible alerts, paired & Verified repair pass rate\\
+RQ4 & IDE demonstration & 9 files, 5 repair requests & End-to-end gate behaviour\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Hardware and software.} The FYP-II scans, evaluation scripts and editor runs were carried out on a laptop with an Intel Core Ultra~7 155U processor (12 cores) and 16\,GB of RAM, running Windows~11 Home, Node.js 24.18, Python 3.14 and VS Code 1.149. No experiment needed a local GPU: model calls went to hosted APIs (Gemini and Groq) or to the remote Ollama instance described below. The FYP-I classifiers were fine-tuned on Kaggle T4 GPUs (Appendix~\ref{app:prototype}).
+
+\textbf{Tools and models.} The held-out detection study pinned Semgrep 1.168.0 and Cppcheck 2.21.0. The retrieval and repair experiments used \texttt{gemini-3.5-flash-lite} at temperature 0 with \texttt{openai/gpt-oss-120b} as fallback. The LLM judge in the RQ3 comparison used \texttt{gemini-3.1-flash-lite} through the extension's own AI-triage path. The IDE demonstration used \texttt{qwen3.8:27b-q4\_K\_M} served by a remote Ollama instance. Each experiment used a single model, so none of the model-dependent results has been replicated with a second model family.
+
+\textbf{Labels.} The labels of the reviewed alert corpus were produced by an LLM reviewer and checked in two ways: a different model family agreed on 34 of 34 decisive records, and two blind reviews of 37 alerts each were carried out (Section~\ref{sec:rq2_review}). Juliet labels come from the published test suite. The open-source scans are unlabelled. Appendix~\ref{app:records} lists the repository record behind each result.
+
+\subsection{Evaluation Metrics}
+\begin{itemize}
+    \item \textbf{Decisive coverage}: the proportion of alerts for which a judge returns a verdict (violation or safety) instead of abstaining. It measures how much a judge decides, not whether it is right.
+    \item \textbf{Precision among decisive verdicts}: correct verdicts divided by all verdicts, counted only where a label exists.
+    \item \textbf{Unsafe refutation}: a safety verdict on an alert that is a real vulnerability. This is the error a developer cannot see, because it removes a real problem from the review queue. A \emph{false violation} is the opposite error.
+    \item \textbf{Detection}: the number of labelled positive regions matched by at least one compatible scanner alert.
+    \item \textbf{Repair pass}: a patch that changes the code, parses, removes the originating alert and introduces no new rule match.
+\end{itemize}
+\textbf{Statistical tests.} Where two conditions were run on the same alerts (with and without retrieval, grounded and ungrounded repair, the original and revised rule bundles on Juliet), the difference is tested with an exact two-sided McNemar test on the alerts whose outcome changed. Proportions are reported with 95\% Wilson score intervals, and the error rate of the blind review with a one-sided Clopper--Pearson bound. Findings from the same file are correlated, so for the repository scan the interval comes from a bootstrap that resamples files rather than findings (10,000 replicates); the other intervals treat alerts as independent.
+
+\section{FYP-I Baseline}
+A reproduction of IRIS on one Java benchmark produced an F1 score of 0.75 in the Groq-hosted run, compared with 0.40 for vanilla CodeQL. On C/C++, the prototype classifier reached 77.5\% validation accuracy. The batch harness detected 13 of 14 synthetic CWE classes and four of eight CVE-derived files, and flagged one of eight clean controls. The explainer returned parseable JSON for 40 of 42 findings. These measurements established a working pipeline but left open whether source context could resolve a genuinely ambiguous alert and whether a proposed repair would survive independent checks. Appendix~\ref{app:prototype} gives the detailed record.
+
+\section{RQ1: Why Alerts Are Hard to Decide}
+\label{sec:rq1}
+\subsection{Which facts are missing}
+The reviewed corpus contained 344 alerts and 639 review events. All 119 abstentions were coded by the fact the reviewer said was missing; one abstention could name several facts. The most frequent were an unknown callee contract (54) and an unknown destination capacity (53).
+
+A deterministic resolver experiment then measured whether each requested fact could be found in the repository at the alert's recorded revision. Across 110 unresolved alerts the reviewers had requested 174 facts, and the resolvers recovered 115 (66.1\%) with a source citation. Every requested fact was recovered for 58 alerts, at least one for 89, and none for 21. Table~\ref{tab:fyp2_fact_recovery} shows that symbol lookups such as callee contracts and macro values were mostly recovered, whereas destination capacity was recovered for only 20 of 50 requests. In 16 of the 30 failures the destination was a pointer with no known array size, so no declaration in the repository could supply the bound.
+
+\begin{table}[ht]
+\centering\small
+\caption{Recovery of requested source facts in the resolver experiment. One alert could require several facts.}
+\label{tab:fyp2_fact_recovery}
+\begin{tabular}{lrr}
+\toprule
+Requested fact & Recovered & Requested\\
+\midrule
+Callee contract & 44 & 50\\
+Macro or constant value & 28 & 32\\
+Caller contract & 14 & 17\\
+Type size or range & 5 & 7\\
+Reachability & 2 & 3\\
+Destination capacity & 20 & 50\\
+Source extent & 2 & 11\\
+Structure field invariant & 0 & 1\\
+Platform model & 0 & 3\\
+\midrule
+Total & 115 & 174\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Does access to those facts change decisions?}
+To isolate the effect of context, we used a language model as an experimental reviewer and ran it twice on the same 243 alerts: once with the function and alert only, and once with the ability to request facts from the resolvers. The model chose which facts to ask for; every fact it received came from the resolvers with a file and line, never from the model. This experiment studies the problem; it is not the product's decision procedure, in which no model decides a verdict.
+
+\begin{figure}[ht]
+\centering
+\input{ThesisFigs/rq1-ablation.tex}
+\caption[Retrieval ablation for RQ1]{Decisive coverage of the experimental model reviewer on the same alerts, with the function and alert only and with repository retrieval. Error bars are 95\% Wilson intervals; counts of decided alerts are in parentheses. The paired changes and exact McNemar $p$-values are given under each group.}
+\label{fig:retrieval_coverage}
+\end{figure}
+
+On the 110 alerts that had defeated the reviewers, coverage rose from 60.0\% without retrieval to 83.6\% with it, a gain of 23.6 percentage points: 33 alerts gained a decision and 7 lost one (exact McNemar test, $p < 0.001$). On the 133 controls, which were decidable from the snippet by construction, the gain was only 6.8 points (86.5\% to 93.2\%; 12 gained and 3 lost, $p = 0.035$). Retrieval therefore helped most where the deciding fact was missing. Accuracy on the decided controls was similar in both conditions (103/115 and 109/124). The unresolved alerts have no reference label, so the experiment cannot show whether the additional verdicts on them were correct.
+
+The model's errors were not symmetric. On the controls it missed 13 true positives and raised 2 spurious ones, and it dismissed real defects at a reported confidence of 1.0. This result is one reason the product does not let a model's confidence decide whether an alert is kept.
+
+\section{RQ2: Detection and Adjudication}
+\label{sec:rq2}
+\subsection{Detection on held-out Juliet cases}
+We compared the original and revised rule bundles on 120 held-out Juliet \cite{boland2012juliet} cases, 30 positive regions in each of four weakness categories. The cohort covered 33 template groups, 158 source files and 374 mapped safe spans. Both runs used the same evaluator, labels and pinned scanner versions, and a positive region counted as detected once when a compatible alert matched it.
+
+\begin{table}[ht]
+\centering
+\caption{Held-out positive regions detected by each rule bundle (30 per category).}
+\label{tab:fyp2_juliet}
+\begin{tabular}{lrr}
+\toprule
+Weakness & Original & Revised\\
+\midrule
+CWE-126: buffer over-read & 10 & 13\\
+CWE-467: size of a pointer used in a calculation & 30 & 30\\
+CWE-690: unchecked return leading to null dereference & 11 & 11\\
+CWE-789: uncontrolled memory allocation & 0 & 3\\
+\midrule
+Total out of 120 & 51 & 57\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Detection rose from 42.5\% to 47.5\%. The revised bundle kept all 51 regions found by the original and found six more (exact McNemar test on the six discordant regions, $p = 0.031$); both missed the same 63. Cppcheck detected 40 regions in both runs, and the gain came from Semgrep (12 to 18). The revised bundle produced 1,001 raw alerts, of which 62 matched positive regions and 17 fell in mapped safe regions, a judged alert precision of 62/79 (78.5\%). On these 79 alerts the evidence judge reached a verdict for 6 (7.6\%), all violations and all correct, made no safety claims, and left 73 unresolved.
+
+\subsection{Adjudication on project code}
+Table~\ref{tab:rq2_adjudication} summarizes how much the evidence judge decided on code that was not written for testing.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Decisive coverage of the evidence judge on project code. The reviewed corpus is labelled; the external scans are not.}
+\label{tab:rq2_adjudication}
+\begin{tabular}{@{}p{.40\linewidth}rrr@{}}
+\toprule
+Cohort & Findings & Decisive & Coverage\\
+\midrule
+Reviewed alert corpus (labelled) & 100 & 36 & 36.0\%\\
+C projects: jansson, libpng, toybox (v53, 319 files) & 1,862 & 257 & 13.8\%\\
+C++ projects: cpp-httplib, tinyxml2, yaml-cpp (v4, 96 files) & 80 & 0 & 0.0\%\\
+TinyKV published labels (eligible binary alerts) & 9 & 0 & 0.0\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On the reviewed corpus, the 36 decisive verdicts agreed with the corpus labels in both directions (violation and safety precision 1.00) with no unsafe refutation against those labels. Section~\ref{sec:rq2_review} shows why agreement with these labels is not sufficient evidence of correctness.
+
+On the three unseen C projects, the judge issued 44 violation and 213 safety verdicts among 1,862 findings (13.8\%; 95\% interval 10.6--17.5\% when the 187 files are resampled as clusters) and left the rest unresolved. Coverage was strongly concentrated in \texttt{toybox} (253 of 1,505 findings, 16.8\%; 44 violations and 209 safety verdicts, accounting for 98.4\% of all decisive verdicts), whereas \texttt{jansson} yielded 3 of 87 (3.4\%, all safety) and \texttt{libpng} yielded 1 of 270 (0.4\%, safety). The scan recorded 195 analysis errors (164 in \texttt{toybox}, 23 in \texttt{libpng}, 8 in \texttt{jansson}), which the report lists rather than discards. The C++ sample is the clearest limitation: none of its 80 findings was decided. The property packs were developed and tested on C code, and this result shows that the method does not yet transfer to C++. The TinyKV pilot used 33 published alert labels from a third-party demonstration project; nine supported binary alerts were eligible, and all nine remained unresolved, so precision among decisive verdicts is undefined there. Both external scans are unlabelled samples taken at fixed revisions (C scan generated 26 August 2026, C++ scan 9 August 2026), and they measure coverage, not accuracy.
+
+\paragraph{Reading the whole repository.} These counts depend on work that made the scanners read large real files. In the first scan of the three C projects (v46), Semgrep could not parse 15 translation units at all, about 38,500 lines. They were mostly the largest files, such as \texttt{pngrtran.c} and \texttt{pngread.c} in libpng and \texttt{sh.c} in toybox, so no weakness in them could be reported. Two causes accounted for all 15. The toybox files use C++ reserved words such as \texttt{new}, \texttt{template} and \texttt{not} as ordinary C identifiers, which the parser rejects. The jansson and libpng files parse only after preprocessing with headers that their builds generate. VulsDetector now retries such files with a parse-recovery step: it renames the reserved-word identifiers, or preprocesses the file with a selected compiler profile, and maps every finding back to its line in the original source. For the evaluation, the generated headers and a compilation database for jansson and libpng were written to a separate folder inside each checkout, leaving every tracked file at its pinned commit; toybox needed only the renaming. Recovery raised the findings from 1,520 to 1,866 (+22.8\%: jansson 46 to 87, libpng 91 to 270, toybox 1,383 to 1,509); the later v53 scan in Table~\ref{tab:rq2_adjudication} has 1,862. None of the 346 recovered findings received a violation verdict. Violations stayed at 44, 17 recovered findings received safety verdicts and the rest were unresolved, so decisive coverage fell from 14.9\% to 13.0\%. Recovery widens what the scanners find but does not widen what the judge can decide. Two files still fail to parse, correctly, because neither is a translation unit: one is a fragment included by another file and the other is a macro list. The count of 195 scanner errors is the same before and after recovery; in the first scan, 178 of them were partial parses in which only some regions of a file were skipped.
+
+\subsection{Independent review of decisive verdicts}
+\label{sec:rq2_review}
+Two blind reviews tested the verdicts against a reader rather than against the corpus labels. The first sampled 37 alerts by engine and label; it agreed with the labels on all 37 (Cohen's $\kappa = 1.00$) but contained only eight decisive verdicts, so it said little about wrong safety decisions. The second deliberately selected 37 decisive verdicts, increased the share of safety verdicts and drew 22 of them from previously unlabelled repositories. The reviewer could inspect the surrounding source but was not shown the system's verdict.
+
+The reviewer contradicted two of the 37 verdicts, giving a one-sided 95\% Clopper--Pearson upper bound of 16.1\% on the decisive error rate. Both contradictions were confirmed in source as defects in VulsDetector:
+\begin{itemize}
+    \item \textbf{An unsafe refutation} in toybox \texttt{init.c}: a write into a 128-element array was declared safe because a validator found a bounded \texttt{snprintf} in the \emph{other} branch of the same \texttt{if}. The write was in fact unbounded.
+    \item \textbf{A false violation} in toybox \texttt{cpio.c}: an \texttt{sprintf} into a six-byte buffer was reported as overflowing because the analyzer used a type's maximum value as the write length, although the output always fits exactly.
+\end{itemize}
+Both defects were fixed, and the class each belonged to was swept for further instances. The verdicts were not re-scored after the fixes, so 2 of 37 stands as the measured result. The sample was selected by outcome, so the rate does not describe all findings.
+
+\subsection{Mutation testing of safety verdicts}
+A passing regression fixture shows what the judge did on one version of a function. To test whether a safety verdict is withdrawn when its premise changes, the project mutated the conditions behind verdicts and checked that unsupported safety verdicts disappeared. Over five development rounds this process exposed 45 unsafe refutations in the judge, all of which had passed the existing test gate and all of which were fixed without loss of coverage. These are defects found during testing, not vulnerabilities in deployed software. The current regression gate holds 137 mutation cells, 86 counter-example fixtures and 240 perturbations of real findings with no surviving unsafe refutation. Mutation testing needs a correct verdict to perturb, so it could not reach the defect the reviewer found; the two methods complement each other.
+
+\section{RQ3: Sound Judge versus LLM Judge}
+\label{sec:rq3}
+\subsection{Setup}
+This experiment asks what the conservative judge costs and what it buys. Each function from three real-CVE datasets was written to a standalone C file and scanned with Semgrep, and the evidence judge adjudicated every alert. PrimeVul \cite{ding2025primevul} supplied 433 vulnerable and patched function pairs, and DiverseVul \cite{chen2023diversevul} and SecVulEval \cite{ahmed2025secvuleval} supplied 500 vulnerable functions each. Because a single function has no surrounding repository, the judge could not resolve facts from other files, which lowers its coverage by construction.
+
+For the comparison, the first 300 alerts from the vulnerable functions of each dataset were also sent to an LLM judge: the extension's own AI-triage path, with its grounding checks active, but allowed to decide. Failed requests were counted as non-decisive. A refutation on a vulnerable function is only a \emph{candidate} unsafe refutation, because such a function contains many alerts and only those at the vulnerability's location are the real bug. Candidates were therefore checked by hand against the actual CVE fix.
+
+\subsection{Results}
+Table~\ref{tab:rq3_full} reports the evidence judge on the full datasets, and Table~\ref{tab:rq3_pair} compares the two judges on the same 300 alerts per dataset.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Evidence judge on the full dataset audits (vulnerable functions).}
+\label{tab:rq3_full}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Dataset & Functions & Alerts & Violations & Safety verdicts & Coverage\\
+\midrule
+PrimeVul (vulnerable half) & 433 & 627 & 0 & 57 & 9.1\%\\
+PrimeVul (patched half) & 433 & 610 & 0 & 58 & 9.5\%\\
+DiverseVul & 500 & 621 & 3 & 49 & 8.4\%\\
+SecVulEval & 500 & 384 & 0 & 17 & 4.4\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Both judges on the same 300 alerts from vulnerable functions in each dataset.}
+\label{tab:rq3_pair}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Evidence judge} & \multicolumn{2}{c}{LLM judge}\\
+Dataset & Decisive & Coverage & Decisive (refutes) & Coverage\\
+\midrule
+PrimeVul & 19 & 6.3\% & 280 (214) & 93.3\%\\
+DiverseVul & 9 & 3.0\% & 240 (184) & 80.0\%\\
+SecVulEval & 10 & 3.3\% & 265 (218) & 88.3\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The 95\% Wilson intervals do not overlap on any dataset (evidence judge at most 9.7\%, LLM judge at least 75.1\%). The LLM judge decided 15 to 27 times as many alerts as the evidence judge, and most of its verdicts were refutations of alerts on functions known to contain a vulnerability. Coverage alone does not show whether those refutations were right, so both judges' refutations were checked against the CVE fixes.
+
+\begin{itemize}
+    \item \textbf{Evidence judge, PrimeVul.} All 57 candidate refutations were read: 36 were writes of the form \texttt{memset(\&x, 0, sizeof(x))}, 11 were dereferences dominated by a null check, 7 were constant writes that fit the declared capacity, 1 was a literal source extent, and 2 were verified directly in source. None was the CVE's vulnerability. The paired control supports this: the judge issued 57 safety verdicts on the vulnerable half and 58 on the patched half, so its verdicts concern code that the fixes did not change.
+    \item \textbf{Evidence judge, DiverseVul and SecVulEval.} In an earlier pass on a smaller sample, all 25 candidates (17 and 8) were checked and none was an unsafe refutation. At the full scale the candidates grew to 49 and 17; the additional 41 have not yet been checked individually.
+    \item \textbf{LLM judge.} In the same earlier pass, its 171 refutations on vulnerable functions (49 in DiverseVul and 122 in SecVulEval) were traced to 21 distinct locations that could be compared with a real fix. The assistant's check marked eight of them as unsafe refutations, in which the model dismissed the function's actual bug. A project member then re-checked those eight against their fix commits and confirmed five: an unbounded indexed write in vim (CVE-2021-3770), an unguarded write in Android's base64 decoder (CVE-2017-0809), a \texttt{memcpy} in \texttt{file} protected only by an always-true guard, a check-after-multiply allocation size in Pillow, and a call in the Linux KVM teardown that the fix reordered. The other three (in libebml, a second vim function and libxsmm) were not confirmed and are not counted. In the remaining cases the model was right, including several real guards that the evidence judge had conservatively declined to rely on.
+\end{itemize}
+
+Across the checked candidates, the evidence judge recorded 0 confirmed unsafe refutations and the LLM judge 5. The LLM judge's correct and incorrect refutations look the same from the outside; only checking each one against the fix separates them, and that is the work a guarantee is meant to remove. Figure~\ref{fig:rq3_judges} shows both results together.
+
+\begin{figure}[ht]
+\centering
+\input{ThesisFigs/rq3-judges.tex}
+\caption[Evidence judge versus LLM judge (RQ3)]{Decisive coverage of the two judges on the same 300 alerts from vulnerable functions in each dataset. Error bars are 95\% Wilson intervals; counts of decided alerts are in parentheses. The legend gives the confirmed unsafe refutations among the checked refutations: the LLM judge's extra coverage came with errors that only a check against the fix revealed.}
+\label{fig:rq3_judges}
+\end{figure}
+
+\subsection{Limitations of the comparison}
+The first pass of hand checks was carried out by the AI assistant used during development. Only its eight positive calls were re-checked by a project member, who confirmed five; the refutations the assistant judged correct were not re-checked, and no reviewer outside the project took part. The checked LLM refutations come from an earlier run than the counts in Table~\ref{tab:rq3_pair}; the later run's 616 refutations have not been checked individually. Only one LLM was tested, with the product's own prompt and grounding checks rather than a prompt tuned for maximum accuracy, and 20, 59 and 31 of the 300 requests failed on the three datasets. Finally, the zero for the evidence judge holds for these audits only: the independent review in Section~\ref{sec:rq2_review} did find one unsafe refutation by the judge on repository code.
+
+\subsection{An advisory opinion that failed its acceptance criterion}
+A separate experiment tested a narrower use of a model: ranking unresolved findings by asking for a safety opinion, without letting the opinion hide a finding or change a verdict. The acceptance criterion was set before any model call: at least 80\% agreement with hand labels within a group of at least 200 alerts. Fifty unresolved alerts from the frozen C scan were sampled across four groups and labelled before the model saw them. Agreement was 2/15, 3/15, 4/10 and 3/10, so no group passed and the feature was not built. The model asked for more context on 43 of the 50 alerts, while the labeller judged 39 of them safe; the model declined to commit rather than contradicting the labels.
+
+\section{RQ4: Evidence and Repair}
+\label{sec:rq4}
+\subsection{Grounded versus ungrounded repair}
+Of 95 candidate alerts, 94 reproduced on the original function and entered a paired experiment. In both conditions the model received the function and the alert; in the grounded condition it also received source-linked facts such as capacities, macro values and caller arguments. A repair passed when the code changed, the rewritten function parsed, the originating alert disappeared and no new rule fired.
+
+\begin{table}[ht]
+\centering
+\caption{Paired repair results on 94 reproducible alerts. Each alert contributes to one cell.}
+\label{tab:rq4_repair}
+\begin{tabular}{lrr}
+\toprule
+ & Ungrounded passed & Ungrounded failed\\
+\midrule
+Grounded passed & 46 & 4\\
+Grounded failed & 2 & 42\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Grounded repairs passed on 50/94 cases and ungrounded repairs on 48/94. Only six alerts changed outcome, four in favour of grounding and two against, a difference that is not statistically significant (exact McNemar test, $p = 0.69$); of the 83 pairs where both conditions produced a patch, 37 patches were byte-identical. Supplying facts that helped explain an alert did not measurably change the generated repair. The checks capture parser and scanner behaviour; they do not show that a change preserves the program's intended behaviour.
+
+\subsection{Verification in the IDE}
+In a Windows demonstration with the installed extension, a Semgrep-only repository scan analysed 9 of 9 files and showed 14 alerts, with nothing hidden; the panel reported that some supporting engines had only partial coverage, and CodeQL was skipped. Explain-and-fix was requested for four vulnerable fixtures and one guarded control. All four vulnerable cases received a correct explanation, and all four proposed repairs were blocked by verification: for example, the originating rule still fired after a range guard was added to an unchecked array index, and bounds evidence was unavailable for a proposed \texttt{snprintf} replacement. For the guarded control the model cited the guard and the four-element capacity and proposed no change. Each request completed within 55 to 128 seconds, but these times include interface polling and are not latency measurements.
+
+These cases show the verification gate behaving conservatively: none of the four repairs could be certified, including some that a developer might accept. A verified repair is therefore a strong claim, and the extension keeps a manual path for changes it cannot certify, labelled as unverified.
+
+\subsection{Parity across interfaces}
+\label{sec:parity}
+The command-line tool and MCP server (Section~\ref{sec:interfaces}) are only useful if they report what the editor reports. The headless-interface verification record checks this on the project's reference fixtures. A parity test ran the command-line scan against the golden reference and matched all 123 findings. The MCP server was started as a separate process and accepted both protocol lifecycles, listed its four tools and returned a scan with its coverage marked incomplete. A four-tier end-to-end suite passed all six active cases; three cases for deferred features (witness synthesis and the adversarial patch challenger) were skipped explicitly. The workflow definition was checked locally for its events, permissions and pinned versions. The headless-interface layer (CLI, CI workflow and MCP server) was implemented by a coding agent from a specification and then reviewed, and the review reran every check independently on the final branch: compilation and the core import guard, the unchanged goldens, the six interface parity and sandbox tests and the end-to-end suite, the 61-command fast release profile, the full VS Code test suite (twice, three of three tests each time) and the fast integration run with real Semgrep and Cppcheck (7 and 5 findings). The review also caught a regression that had first been dismissed as a flaky test: registering the MCP provider when the extension started moved editor focus and broke a VS Code UI test. On \texttt{master} the full suite passed three of three runs, on the branch it failed three of four, and with only the registration removed it passed two of two. The provider is now registered only while the bridge is enabled and the workspace is trusted.
+
+These checks show agreement on fixtures, not on real projects. The workflow has not yet run on GitHub Actions, CodeQL was not exercised through the headless interfaces, and the MCP bridge was tested in Windows VS Code only with a mocked API, not interactively.
+
+\section{Analysis and Discussion}
+\textbf{RQ1.} Many alerts are hard because the deciding fact is elsewhere in the repository. Two-thirds of the requested facts could be recovered, and access to them raised an experimental reviewer's coverage on hard alerts by 23.6 points. The facts that could not be recovered were mostly buffer capacities behind pointers, which no declaration supplies.
+
+\textbf{RQ2.} The evidence judge decides a minority of findings: 36\% of the reviewed corpus, 13.8\% of the unseen C findings and none of the C++ sample. Its decisions agreed with every label, yet a blind reviewer still found 2 errors in 37 selected verdicts, and mutation testing had found 45 defects before that. The judge is conservative by design, but conservative is not the same as correct, and its claim of soundness rests on a testing process rather than a proof.
+
+\textbf{RQ3.} On the same alerts, an LLM judge decided 80--93\% of alerts against 3--6\% for the evidence judge, and among the checked refutations it dismissed 5 real vulnerabilities (confirmed by a project member's re-check) while the evidence judge dismissed none. The evidence judge's low coverage is the price of that difference; it is also lower on single functions than on repositories because no surrounding facts are available.
+
+\textbf{RQ4.} Supplying evidence improved triage more than repair: a net two additional passing repairs in 94. Verification in the IDE blocked every repair in the demonstration, which protects the code but also shows that verified repair will often be unavailable.
+
+Together, these results support the FYP-II design choice. A tool that keeps every finding visible and decides only with evidence will leave most findings for the developer, so its value lies in telling the developer which questions remain open and in never silently dismissing a finding.

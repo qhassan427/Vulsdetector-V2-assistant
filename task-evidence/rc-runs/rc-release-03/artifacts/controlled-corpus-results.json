@@ -1,0 +1,4592 @@
+{
+  "generatedAt": "2026-09-07T04:10:47.493Z",
+  "scope": "Controlled synthetic C/C++ corpus; scanner and synthetic ranking metrics reported separately.",
+  "scannerMetrics": {
+    "total": 108,
+    "vulnerableTP": 59,
+    "safeTN": 36,
+    "scannerFP": 11,
+    "scannerFN": 2
+  },
+  "scannerStrata": {
+    "byEngine": {
+      "semgrep": {
+        "vulnerable": 57,
+        "detected": 55,
+        "safe": 45,
+        "falsePositives": 11,
+        "recall": 0.9649122807017544,
+        "falsePositiveRate": 0.24444444444444444
+      },
+      "cppcheck": {
+        "vulnerable": 4,
+        "detected": 4,
+        "safe": 2,
+        "falsePositives": 0,
+        "recall": 1,
+        "falsePositiveRate": 0
+      }
+    },
+    "byRule": {
+      "use-after-free": {
+        "vulnerable": 1,
+        "detected": 1,
+        "safe": 0,
+        "falsePositives": 0,
+        "recall": 1,
+        "falsePositiveRate": null
+      },
+      "unspecified": {
+        "vulnerable": 0,
+        "detected": 0,
+        "safe": 34,
+        "falsePositives": 0,
+        "recall": null,
+        "falsePositiveRate": 0
+      },
+      "system-non-literal": {
+        "vulnerable": 1,
+        "detected": 1,
+        "safe": 0,
+        "falsePositives": 0,
+        "recall": 1,
+        "falsePositiveRate": null
+      },
+      "cwe-78-system-non-literal": {
+        "vulnerable": 0,
+        "detected": 0,
+        "safe": 1,
+        "falsePositives": 0,
+        "recall": null,
+        "falsePositiveRate": 0
+      },
+      "unbounded-indexed-write": {
+        "vulnerable": 1,
+        "detected": 1,
+        "safe": 1,
+        "falsePositives": 0,
+        "recall": 1,
+        "falsePositiveRate": 0
+      },
+      "stale-bounds": {
+        "vulnerable": 1,
+        "detected": 1,
+        "safe": 0,
+        "falsePositives": 0,
+        "recall": 1,
+        "falsePositiveRate": null
+      },
+      "cwe-787-direct-indexed-write": {
+        "vulnerable": 7,
+        "detected": 7,
+        "safe": 3,
+        "falsePositives": 3,
+        "recall": 1,
+        "falsePositiveRate": 1
+      },
+      "malloc-multiplication": {
+        "vulnerable": 1,
+        "detected": 1,
+        "safe": 0,
+        "falsePositives": 0,
+        "recall": 1,
+        "falsePositiveRate": null
+      },
+      "stale-allocation-size": {
+        "vulnerable": 1,
+        "detected": 1,
+        "safe": 0,
+        "falsePositives": 0,
+        "recall": 1,
+        "falsePositiveRate": null
+      },
+      "printf-non-literal": {
+        "vulnerable": 2,
+        "detected": 2,
+        "safe": 0,
+        "falsePositives": 0,
+        "recall": 1,
+        "falsePositiveRate": null
+      },
+      "fopen-non-literal": {
+        "vulnerable": 1,
+        "detected": 1,
+        "safe": 0,
+        "falsePositives": 0,
+        "recall": 1,
+        "falsePositiveRate": null
+      },
+      "cpp-path-injection-ifstream": {
+        "vulnerable": 3,
+        "detected": 3,
+        "safe": 1,
+        "falsePositives": 1,
+        "recall": 1,
+        "falsePositiveRate": 1
+      },
+      "memleak": {
+        "vulnerable": 1,
+        "detected": 1,
+        "safe": 0,
+        "falsePositives": 0,
+        "recall": 1,
+        "falsePositiveRate": null
+      },
+      "stale-allocation-size-guard": {
+        "vulnerable": 1,
+        "detected": 1,
+        "safe": 0,
+        "falsePositives": 0,
+        "recall": 1,
+        "falsePositiveRate": null
+      },
+      "wrapper-allocation-multiplication": {
+        "vulnerable": 2,
+        "detected": 2,
+        "safe": 0,
+        "falsePositives": 0,
+        "recall": 1,
+        "falsePositiveRate": null
+      },
+      "nul-pointer-lookahead": {
+        "vulnerable": 2,
+        "detected": 2,
+        "safe": 0,
+        "falsePositives": 0,
+        "recall": 1,
+        "falsePositiveRate": null
+      },
+      "nonconverging-countdown": {
+        "vulnerable": 1,
+        "detected": 1,
+        "safe": 0,
+        "falsePositives": 0,
+        "recall": 1,
+        "falsePositiveRate": null
+      },
+      "indexed-use-after-free": {
+        "vulnerable": 3,
+        "detected": 3,
+        "safe": 0,
+        "falsePositives": 0,
+        "recall": 1,
+        "falsePositiveRate": null
+      },
+      "cwe-415-double-free": {
+        "vulnerable": 4,
+        "detected": 4,
+        "safe": 0,
+        "falsePositives": 0,
+        "recall": 1,
+        "falsePositiveRate": null
+      },
+      "cwe-415-double-free-alias": {
+        "vulnerable": 1,
+        "detected": 1,
+        "safe": 1,
+        "falsePositives": 1,
+        "recall": 1,
+        "falsePositiveRate": 1
+      },
+      "cwe-476-malloc-deref-star": {
+        "vulnerable": 7,
+        "detected": 5,
+        "safe": 1,
+        "falsePositives": 1,
+        "recall": 0.7142857142857143,
+        "falsePositiveRate": 1
+      },
+      "cwe-476-malloc-reassigned-untrusted": {
+        "vulnerable": 2,
+        "detected": 2,
+        "safe": 0,
+        "falsePositives": 0,
+        "recall": 1,
+        "falsePositiveRate": null
+      },
+      "nullPointer": {
+        "vulnerable": 1,
+        "detected": 1,
+        "safe": 0,
+        "falsePositives": 0,
+        "recall": 1,
+        "falsePositiveRate": null
+      },
+      "cwe-476-malloc-deref-index": {
+        "vulnerable": 1,
+        "detected": 1,
+        "safe": 1,
+        "falsePositives": 1,
+        "recall": 1,
+        "falsePositiveRate": 1
+      },
+      "nullPointerRedundantCheck": {
+        "vulnerable": 1,
+        "detected": 1,
+        "safe": 0,
+        "falsePositives": 0,
+        "recall": 1,
+        "falsePositiveRate": null
+      },
+      "cwe-119-memcpy-no-bounds": {
+        "vulnerable": 10,
+        "detected": 10,
+        "safe": 2,
+        "falsePositives": 2,
+        "recall": 1,
+        "falsePositiveRate": 1
+      },
+      "cwe-120-strcpy-unsafe": {
+        "vulnerable": 1,
+        "detected": 1,
+        "safe": 0,
+        "falsePositives": 0,
+        "recall": 1,
+        "falsePositiveRate": null
+      },
+      "cwe-120-strcat-unsafe": {
+        "vulnerable": 1,
+        "detected": 1,
+        "safe": 0,
+        "falsePositives": 0,
+        "recall": 1,
+        "falsePositiveRate": null
+      },
+      "cwe-119-sprintf-unsafe": {
+        "vulnerable": 1,
+        "detected": 1,
+        "safe": 0,
+        "falsePositives": 0,
+        "recall": 1,
+        "falsePositiveRate": null
+      },
+      "pointerSize": {
+        "vulnerable": 1,
+        "detected": 1,
+        "safe": 0,
+        "falsePositives": 0,
+        "recall": 1,
+        "falsePositiveRate": null
+      },
+      "cwe-170-strncpy-no-null-term": {
+        "vulnerable": 1,
+        "detected": 1,
+        "safe": 2,
+        "falsePositives": 2,
+        "recall": 1,
+        "falsePositiveRate": 1
+      }
+    },
+    "byPropertyFamily": {
+      "lifetime": {
+        "vulnerable": 4,
+        "detected": 4,
+        "safe": 1,
+        "falsePositives": 0,
+        "recall": 1,
+        "falsePositiveRate": 0
+      },
+      "command-injection": {
+        "vulnerable": 1,
+        "detected": 1,
+        "safe": 2,
+        "falsePositives": 0,
+        "recall": 1,
+        "falsePositiveRate": 0
+      },
+      "out-of-bounds-write": {
+        "vulnerable": 9,
+        "detected": 9,
+        "safe": 6,
+        "falsePositives": 3,
+        "recall": 1,
+        "falsePositiveRate": 0.5
+      },
+      "integer-allocation-size": {
+        "vulnerable": 5,
+        "detected": 5,
+        "safe": 3,
+        "falsePositives": 0,
+        "recall": 1,
+        "falsePositiveRate": 0
+      },
+      "format-string": {
+        "vulnerable": 2,
+        "detected": 2,
+        "safe": 3,
+        "falsePositives": 0,
+        "recall": 1,
+        "falsePositiveRate": 0
+      },
+      "path-traversal": {
+        "vulnerable": 4,
+        "detected": 4,
+        "safe": 1,
+        "falsePositives": 1,
+        "recall": 1,
+        "falsePositiveRate": 1
+      },
+      "memory-leak": {
+        "vulnerable": 1,
+        "detected": 1,
+        "safe": 2,
+        "falsePositives": 0,
+        "recall": 1,
+        "falsePositiveRate": 0
+      },
+      "out-of-bounds-read": {
+        "vulnerable": 3,
+        "detected": 3,
+        "safe": 2,
+        "falsePositives": 0,
+        "recall": 1,
+        "falsePositiveRate": 0
+      },
+      "double-free": {
+        "vulnerable": 5,
+        "detected": 5,
+        "safe": 12,
+        "falsePositives": 1,
+        "recall": 1,
+        "falsePositiveRate": 0.08333333333333333
+      },
+      "null-dereference": {
+        "vulnerable": 12,
+        "detected": 10,
+        "safe": 8,
+        "falsePositives": 2,
+        "recall": 0.8333333333333334,
+        "falsePositiveRate": 0.25
+      },
+      "unsafe-memory-copy": {
+        "vulnerable": 15,
+        "detected": 15,
+        "safe": 7,
+        "falsePositives": 4,
+        "recall": 1,
+        "falsePositiveRate": 0.5714285714285714
+      }
+    }
+  },
+  "syntheticMetrics": {
+    "total": 4,
+    "passed": 4
+  },
+  "rankingMetrics": {
+    "verdictFailures": 0,
+    "supports": 53,
+    "refutes": 12,
+    "inconclusive": 13
+  },
+  "unsupportedScannerLimitations": [
+    {
+      "id": "null-vuln-member",
+      "family": "null-dereference",
+      "file": "null_dereference.cpp",
+      "reason": "Synthetic ranking probe (scanner miss)"
+    },
+    {
+      "id": "null-deceptive-unrelated-branch",
+      "family": "null-dereference",
+      "file": "null_dereference.cpp",
+      "reason": "Synthetic ranking probe (scanner miss)"
+    }
+  ],
+  "totals": {
+    "cases": 114,
+    "passed": 114,
+    "failed": 0
+  },
+  "cases": [
+    {
+      "id": "lifetime-vulnerable",
+      "family": "lifetime",
+      "engine": "semgrep",
+      "ruleId": "use-after-free",
+      "kind": "vulnerable",
+      "securityTruth": "vulnerable",
+      "file": "lifetime_use_after_free.cpp",
+      "lines": [
+        4,
+        8
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-416",
+        "ruleContains": "use-after-free",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-416-use-after-free-deref",
+            "cwe": "CWE-416",
+            "startLine": 6,
+            "endLine": 7,
+            "message": "CWE-416: Pointer dereferenced after free() --- use-after-free."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.7615999999999999,
+          "verdict": "supports",
+          "reason": "value is dereferenced after release"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "lifetime-safe",
+      "family": "lifetime",
+      "engine": "semgrep",
+      "ruleId": "unspecified",
+      "kind": "safe",
+      "securityTruth": "safe",
+      "file": "lifetime_use_after_free.cpp",
+      "lines": [
+        10,
+        16
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": false,
+        "cwe": "CWE-416",
+        "ruleContains": null,
+        "rankingVerdict": null
+      },
+      "actual": {
+        "alert": false,
+        "findings": [],
+        "ranking": null,
+        "rankingMode": "not-applicable"
+      },
+      "pass": true
+    },
+    {
+      "id": "lifetime-reassigned",
+      "family": "lifetime",
+      "engine": "semgrep",
+      "ruleId": "unspecified",
+      "kind": "deceptive",
+      "securityTruth": "ambiguous",
+      "file": "lifetime_use_after_free.cpp",
+      "lines": [
+        18,
+        29
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": false,
+        "cwe": "CWE-416",
+        "ruleContains": null,
+        "rankingVerdict": null
+      },
+      "actual": {
+        "alert": false,
+        "findings": [],
+        "ranking": null,
+        "rankingMode": "not-applicable"
+      },
+      "pass": true
+    },
+    {
+      "id": "command-external",
+      "family": "command-injection",
+      "engine": "semgrep",
+      "ruleId": "system-non-literal",
+      "kind": "vulnerable",
+      "securityTruth": "vulnerable",
+      "file": "command_injection.cpp",
+      "lines": [
+        3,
+        5
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-78",
+        "ruleContains": "system-non-literal",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-78-system-non-literal",
+            "cwe": "CWE-78",
+            "startLine": 4,
+            "endLine": 4,
+            "message": "CWE-78: system() / exec() called with non-literal argument --- command injection risk."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.8031999999999999,
+          "verdict": "supports",
+          "reason": "a non-literal value reaches a shell-interpreting process API without an evident strict allowlist"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "command-literal",
+      "family": "command-injection",
+      "engine": "semgrep",
+      "ruleId": "unspecified",
+      "kind": "safe",
+      "securityTruth": "safe",
+      "file": "command_injection.cpp",
+      "lines": [
+        7,
+        9
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": false,
+        "cwe": "CWE-78",
+        "ruleContains": null,
+        "rankingVerdict": null
+      },
+      "actual": {
+        "alert": false,
+        "findings": [],
+        "ranking": null,
+        "rankingMode": "not-applicable"
+      },
+      "pass": true
+    },
+    {
+      "id": "command-fixed-local",
+      "family": "command-injection",
+      "engine": "semgrep",
+      "ruleId": "cwe-78-system-non-literal",
+      "kind": "deceptive",
+      "securityTruth": "safe",
+      "file": "command_injection.cpp",
+      "lines": [
+        11,
+        14
+      ],
+      "rankingOnly": true,
+      "expected": {
+        "alert": false,
+        "cwe": "CWE-78",
+        "ruleContains": "cwe-78-system-non-literal",
+        "rankingVerdict": "refutes"
+      },
+      "actual": {
+        "alert": false,
+        "findings": [],
+        "ranking": {
+          "tier": "likely_false_positive",
+          "score": 0.021999999999999978,
+          "verdict": "refutes",
+          "reason": "shell sink receives a local const string initialized from a fixed literal"
+        },
+        "rankingMode": "synthetic-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "bounds-unchecked",
+      "family": "out-of-bounds-write",
+      "engine": "semgrep",
+      "ruleId": "unbounded-indexed-write",
+      "kind": "vulnerable",
+      "securityTruth": "vulnerable",
+      "file": "out_of_bounds_index.cpp",
+      "lines": [
+        5,
+        8
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-787",
+        "ruleContains": "unbounded-indexed-write",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-787-unbounded-indexed-write-increment",
+            "cwe": "CWE-787",
+            "startLine": 7,
+            "endLine": 7,
+            "message": "CWE-787: Indexed write increments the index without an obvious destination bounds check."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.7196,
+          "verdict": "supports",
+          "reason": "indexed memory write using index occurs without a preceding bounds guard"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "bounds-valid-guard",
+      "family": "out-of-bounds-write",
+      "engine": "semgrep",
+      "ruleId": "unbounded-indexed-write",
+      "kind": "safe",
+      "securityTruth": "safe",
+      "file": "out_of_bounds_index.cpp",
+      "lines": [
+        10,
+        15
+      ],
+      "rankingOnly": true,
+      "expected": {
+        "alert": false,
+        "cwe": "CWE-787",
+        "ruleContains": "unbounded-indexed-write",
+        "rankingVerdict": "refutes"
+      },
+      "actual": {
+        "alert": false,
+        "findings": [],
+        "ranking": {
+          "tier": "likely_false_positive",
+          "score": 0,
+          "verdict": "refutes",
+          "reason": "memory access is protected by an active upper-bounds guard on index"
+        },
+        "rankingMode": "synthetic-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "bounds-stale-guard",
+      "family": "out-of-bounds-write",
+      "engine": "semgrep",
+      "ruleId": "stale-bounds",
+      "kind": "deceptive",
+      "securityTruth": "vulnerable",
+      "file": "out_of_bounds_index.cpp",
+      "lines": [
+        17,
+        23
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-787",
+        "ruleContains": "stale-bounds",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-787-stale-bounds-indexed-write",
+            "cwe": "CWE-787",
+            "startLine": 21,
+            "endLine": 21,
+            "message": "CWE-787: The index is reassigned after its bounds check and then used for an indexed write."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.7447999999999999,
+          "verdict": "supports",
+          "reason": "the bounds guard checked index, but index is reassigned before a memory access uses it"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "bounds-unchecked-direct",
+      "family": "out-of-bounds-write",
+      "engine": "semgrep",
+      "ruleId": "cwe-787-direct-indexed-write",
+      "kind": "vulnerable",
+      "securityTruth": "vulnerable",
+      "file": "out_of_bounds_index.cpp",
+      "lines": [
+        25,
+        28
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-787",
+        "ruleContains": "cwe-787-direct-indexed-write",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-787-direct-indexed-write",
+            "cwe": "CWE-787",
+            "startLine": 27,
+            "endLine": 27,
+            "message": "CWE-787: Direct array indexing with an unconstrained variable index. Verify destination buffer bounds."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.7196,
+          "verdict": "supports",
+          "reason": "indexed memory write using index occurs without a preceding bounds guard"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "bounds-valid-guard-direct",
+      "family": "out-of-bounds-write",
+      "engine": "semgrep",
+      "ruleId": "cwe-787-direct-indexed-write",
+      "kind": "safe",
+      "securityTruth": "safe",
+      "file": "out_of_bounds_index.cpp",
+      "lines": [
+        30,
+        35
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-787",
+        "ruleContains": "cwe-787-direct-indexed-write",
+        "rankingVerdict": "refutes"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-787-direct-indexed-write",
+            "cwe": "CWE-787",
+            "startLine": 33,
+            "endLine": 33,
+            "message": "CWE-787: Direct array indexing with an unconstrained variable index. Verify destination buffer bounds."
+          }
+        ],
+        "ranking": {
+          "tier": "likely_false_positive",
+          "score": 0,
+          "verdict": "refutes",
+          "reason": "memory access is protected by an active upper-bounds guard on index"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "bounds-stale-guard-direct",
+      "family": "out-of-bounds-write",
+      "engine": "semgrep",
+      "ruleId": "cwe-787-direct-indexed-write",
+      "kind": "deceptive",
+      "securityTruth": "vulnerable",
+      "file": "out_of_bounds_index.cpp",
+      "lines": [
+        37,
+        43
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-787",
+        "ruleContains": "cwe-787-direct-indexed-write",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-787-direct-indexed-write",
+            "cwe": "CWE-787",
+            "startLine": 41,
+            "endLine": 41,
+            "message": "CWE-787: Direct array indexing with an unconstrained variable index. Verify destination buffer bounds."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.7447999999999999,
+          "verdict": "supports",
+          "reason": "the bounds guard checked index, but index is reassigned before a memory access uses it"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "bounds-safe-const-index",
+      "family": "out-of-bounds-write",
+      "engine": "semgrep",
+      "ruleId": "unspecified",
+      "kind": "safe",
+      "securityTruth": "safe",
+      "file": "out_of_bounds_index.cpp",
+      "lines": [
+        44,
+        47
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": false,
+        "cwe": "CWE-787",
+        "ruleContains": null,
+        "rankingVerdict": null
+      },
+      "actual": {
+        "alert": false,
+        "findings": [],
+        "ranking": null,
+        "rankingMode": "not-applicable"
+      },
+      "pass": true
+    },
+    {
+      "id": "bounds-safe-unsigned-guard",
+      "family": "out-of-bounds-write",
+      "engine": "semgrep",
+      "ruleId": "cwe-787-direct-indexed-write",
+      "kind": "safe",
+      "securityTruth": "safe",
+      "file": "out_of_bounds_index.cpp",
+      "lines": [
+        49,
+        54
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-787",
+        "ruleContains": "cwe-787-direct-indexed-write",
+        "rankingVerdict": "refutes"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-787-direct-indexed-write",
+            "cwe": "CWE-787",
+            "startLine": 52,
+            "endLine": 52,
+            "message": "CWE-787: Direct array indexing with an unconstrained variable index. Verify destination buffer bounds."
+          }
+        ],
+        "ranking": {
+          "tier": "likely_false_positive",
+          "score": 0,
+          "verdict": "refutes",
+          "reason": "memory access is protected by an active upper-bounds guard on index"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "bounds-safe-signed-guard",
+      "family": "out-of-bounds-write",
+      "engine": "semgrep",
+      "ruleId": "cwe-787-direct-indexed-write",
+      "kind": "safe",
+      "securityTruth": "safe",
+      "file": "out_of_bounds_index.cpp",
+      "lines": [
+        56,
+        61
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-787",
+        "ruleContains": "cwe-787-direct-indexed-write",
+        "rankingVerdict": "refutes"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-787-direct-indexed-write",
+            "cwe": "CWE-787",
+            "startLine": 59,
+            "endLine": 59,
+            "message": "CWE-787: Direct array indexing with an unconstrained variable index. Verify destination buffer bounds."
+          }
+        ],
+        "ranking": {
+          "tier": "likely_false_positive",
+          "score": 0,
+          "verdict": "refutes",
+          "reason": "dominating lower and upper index guards fit the proven array element count"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "bounds-deceptive-wrong-cap",
+      "family": "out-of-bounds-write",
+      "engine": "semgrep",
+      "ruleId": "cwe-787-direct-indexed-write",
+      "kind": "deceptive",
+      "securityTruth": "vulnerable",
+      "file": "out_of_bounds_index.cpp",
+      "lines": [
+        63,
+        68
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-787",
+        "ruleContains": "cwe-787-direct-indexed-write",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-787-direct-indexed-write",
+            "cwe": "CWE-787",
+            "startLine": 66,
+            "endLine": 66,
+            "message": "CWE-787: Direct array indexing with an unconstrained variable index. Verify destination buffer bounds."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.7196,
+          "verdict": "supports",
+          "reason": "indexed memory write using index occurs without a preceding bounds guard"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "bounds-deceptive-wrong-var",
+      "family": "out-of-bounds-write",
+      "engine": "semgrep",
+      "ruleId": "cwe-787-direct-indexed-write",
+      "kind": "deceptive",
+      "securityTruth": "vulnerable",
+      "file": "out_of_bounds_index.cpp",
+      "lines": [
+        70,
+        75
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-787",
+        "ruleContains": "cwe-787-direct-indexed-write",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-787-direct-indexed-write",
+            "cwe": "CWE-787",
+            "startLine": 73,
+            "endLine": 73,
+            "message": "CWE-787: Direct array indexing with an unconstrained variable index. Verify destination buffer bounds."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.7196,
+          "verdict": "supports",
+          "reason": "indexed memory write using idx2 occurs without a preceding bounds guard"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "bounds-deceptive-after-sink",
+      "family": "out-of-bounds-write",
+      "engine": "semgrep",
+      "ruleId": "cwe-787-direct-indexed-write",
+      "kind": "deceptive",
+      "securityTruth": "vulnerable",
+      "file": "out_of_bounds_index.cpp",
+      "lines": [
+        77,
+        83
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-787",
+        "ruleContains": "cwe-787-direct-indexed-write",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-787-direct-indexed-write",
+            "cwe": "CWE-787",
+            "startLine": 79,
+            "endLine": 79,
+            "message": "CWE-787: Direct array indexing with an unconstrained variable index. Verify destination buffer bounds."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.7196,
+          "verdict": "supports",
+          "reason": "indexed memory write using index occurs without a preceding bounds guard"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "bounds-vuln-write-before-reassign",
+      "family": "out-of-bounds-write",
+      "engine": "semgrep",
+      "ruleId": "cwe-787-direct-indexed-write",
+      "kind": "vulnerable",
+      "securityTruth": "vulnerable",
+      "file": "out_of_bounds_index.cpp",
+      "lines": [
+        85,
+        89
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-787",
+        "ruleContains": "cwe-787-direct-indexed-write",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-787-direct-indexed-write",
+            "cwe": "CWE-787",
+            "startLine": 87,
+            "endLine": 87,
+            "message": "CWE-787: Direct array indexing with an unconstrained variable index. Verify destination buffer bounds."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.7196,
+          "verdict": "supports",
+          "reason": "indexed memory write using index occurs without a preceding bounds guard"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "bounds-safe-nested-shadowed",
+      "family": "out-of-bounds-write",
+      "engine": "semgrep",
+      "ruleId": "unspecified",
+      "kind": "safe",
+      "securityTruth": "safe",
+      "file": "out_of_bounds_index.cpp",
+      "lines": [
+        91,
+        98
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": false,
+        "cwe": "CWE-787",
+        "ruleContains": null,
+        "rankingVerdict": null
+      },
+      "actual": {
+        "alert": false,
+        "findings": [],
+        "ranking": null,
+        "rankingMode": "not-applicable"
+      },
+      "pass": true
+    },
+    {
+      "id": "bounds-multiple-writes",
+      "family": "out-of-bounds-write",
+      "engine": "semgrep",
+      "ruleId": "cwe-787-direct-indexed-write",
+      "kind": "vulnerable",
+      "securityTruth": "vulnerable",
+      "file": "out_of_bounds_index.cpp",
+      "lines": [
+        100,
+        106
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-787",
+        "ruleContains": "cwe-787-direct-indexed-write",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-787-direct-indexed-write",
+            "cwe": "CWE-787",
+            "startLine": 103,
+            "endLine": 103,
+            "message": "CWE-787: Direct array indexing with an unconstrained variable index. Verify destination buffer bounds."
+          },
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-787-direct-indexed-write",
+            "cwe": "CWE-787",
+            "startLine": 105,
+            "endLine": 105,
+            "message": "CWE-787: Direct array indexing with an unconstrained variable index. Verify destination buffer bounds."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.7196,
+          "verdict": "supports",
+          "reason": "indexed memory write using i2 occurs without a preceding bounds guard"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "integer-unchecked",
+      "family": "integer-allocation-size",
+      "engine": "semgrep",
+      "ruleId": "malloc-multiplication",
+      "kind": "vulnerable",
+      "securityTruth": "vulnerable",
+      "file": "integer_allocation_size.cpp",
+      "lines": [
+        6,
+        8
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-190",
+        "ruleContains": "malloc-multiplication",
+        "rankingVerdict": null
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-190-malloc-multiplication",
+            "cwe": "CWE-190",
+            "startLine": 7,
+            "endLine": 7,
+            "message": "CWE-190: Multiplication in allocation size may overflow before being passed --- attacker can trigger undersized allocation."
+          },
+          {
+            "engine": "semgrep",
+            "ruleId": "vulsdetector-separated-allocation-multiplication",
+            "cwe": "CWE-190",
+            "startLine": 7,
+            "endLine": 7,
+            "message": "CWE-190: Separated multiplication used for allocation size without apparent bounds checking."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.7196,
+          "verdict": "supports",
+          "reason": "allocation multiplies count by element_size without a preceding maximum-division overflow guard"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "integer-valid-guard",
+      "family": "integer-allocation-size",
+      "engine": "semgrep",
+      "ruleId": "unspecified",
+      "kind": "safe",
+      "securityTruth": "safe",
+      "file": "integer_allocation_size.cpp",
+      "lines": [
+        10,
+        15
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": false,
+        "cwe": "CWE-190",
+        "ruleContains": null,
+        "rankingVerdict": null
+      },
+      "actual": {
+        "alert": false,
+        "findings": [],
+        "ranking": null,
+        "rankingMode": "not-applicable"
+      },
+      "pass": true
+    },
+    {
+      "id": "integer-stale-guard",
+      "family": "integer-allocation-size",
+      "engine": "semgrep",
+      "ruleId": "stale-allocation-size",
+      "kind": "deceptive",
+      "securityTruth": "vulnerable",
+      "file": "integer_allocation_size.cpp",
+      "lines": [
+        17,
+        23
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-190",
+        "ruleContains": "stale-allocation-size",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-190-stale-allocation-size-guard",
+            "cwe": "CWE-190",
+            "startLine": 20,
+            "endLine": 20,
+            "message": "CWE-190: An allocation operand is reassigned after its overflow guard and then used in multiplication."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.728,
+          "verdict": "supports",
+          "reason": "the allocation guard checked count, but count is reassigned before allocation"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "format-external",
+      "family": "format-string",
+      "engine": "semgrep",
+      "ruleId": "printf-non-literal",
+      "kind": "vulnerable",
+      "securityTruth": "vulnerable",
+      "file": "format_string.cpp",
+      "lines": [
+        3,
+        5
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-134",
+        "ruleContains": "printf-non-literal",
+        "rankingVerdict": null
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-134-printf-non-literal-format",
+            "cwe": "CWE-134",
+            "startLine": 4,
+            "endLine": 4,
+            "message": "CWE-134: Non-literal format string in printf-family function --- use printf(\"%s\", input) for arbitrary strings."
+          }
+        ],
+        "ranking": {
+          "tier": "uncertain",
+          "score": 0.39999999999999997,
+          "verdict": "inconclusive",
+          "reason": "no specialized validator is available for this alert family"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "format-external-varargs",
+      "family": "format-string",
+      "engine": "semgrep",
+      "ruleId": "printf-non-literal",
+      "kind": "vulnerable",
+      "securityTruth": "vulnerable",
+      "file": "format_string.cpp",
+      "lines": [
+        7,
+        9
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-134",
+        "ruleContains": "printf-non-literal",
+        "rankingVerdict": null
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-134-printf-non-literal-format",
+            "cwe": "CWE-134",
+            "startLine": 8,
+            "endLine": 8,
+            "message": "CWE-134: Non-literal format string in printf-family function --- use printf(\"%s\", input) for arbitrary strings."
+          }
+        ],
+        "ranking": {
+          "tier": "uncertain",
+          "score": 0.39999999999999997,
+          "verdict": "inconclusive",
+          "reason": "no specialized validator is available for this alert family"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "format-literal",
+      "family": "format-string",
+      "engine": "semgrep",
+      "ruleId": "unspecified",
+      "kind": "safe",
+      "securityTruth": "safe",
+      "file": "format_string.cpp",
+      "lines": [
+        11,
+        13
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": false,
+        "cwe": "CWE-134",
+        "ruleContains": null,
+        "rankingVerdict": null
+      },
+      "actual": {
+        "alert": false,
+        "findings": [],
+        "ranking": null,
+        "rankingMode": "not-applicable"
+      },
+      "pass": true
+    },
+    {
+      "id": "format-literal-varargs",
+      "family": "format-string",
+      "engine": "semgrep",
+      "ruleId": "unspecified",
+      "kind": "safe",
+      "securityTruth": "safe",
+      "file": "format_string.cpp",
+      "lines": [
+        15,
+        17
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": false,
+        "cwe": "CWE-134",
+        "ruleContains": null,
+        "rankingVerdict": null
+      },
+      "actual": {
+        "alert": false,
+        "findings": [],
+        "ranking": null,
+        "rankingMode": "not-applicable"
+      },
+      "pass": true
+    },
+    {
+      "id": "format-fixed-local",
+      "family": "format-string",
+      "engine": "semgrep",
+      "ruleId": "unspecified",
+      "kind": "deceptive",
+      "securityTruth": "safe",
+      "file": "format_string.cpp",
+      "lines": [
+        19,
+        22
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": false,
+        "cwe": "CWE-134",
+        "ruleContains": null,
+        "rankingVerdict": null
+      },
+      "actual": {
+        "alert": false,
+        "findings": [],
+        "ranking": null,
+        "rankingMode": "not-applicable"
+      },
+      "pass": true
+    },
+    {
+      "id": "path-external",
+      "family": "path-traversal",
+      "engine": "semgrep",
+      "ruleId": "fopen-non-literal",
+      "kind": "vulnerable",
+      "securityTruth": "vulnerable",
+      "file": "path_traversal.cpp",
+      "lines": [
+        9,
+        11
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-22",
+        "ruleContains": "fopen-non-literal",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-22-fopen-non-literal-path",
+            "cwe": "CWE-22",
+            "startLine": 10,
+            "endLine": 10,
+            "message": "CWE-22: fopen() called with non-literal path. If path contains user input, validate against base directory and reject \"../\" sequences."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.6524,
+          "verdict": "supports",
+          "reason": "externally influenced path reaches file access without evident canonical containment"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "path-relative-contained",
+      "family": "path-traversal",
+      "engine": "semgrep",
+      "ruleId": "cpp-path-injection-ifstream",
+      "kind": "safe",
+      "securityTruth": "safe",
+      "file": "path_traversal.cpp",
+      "lines": [
+        13,
+        23
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-22",
+        "ruleContains": "cpp-path-injection-ifstream",
+        "rankingVerdict": "refutes"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cpp-path-injection-ifstream",
+            "cwe": "CWE-22",
+            "startLine": 22,
+            "endLine": 22,
+            "message": "CWE-22: Non-literal passed to std::ifstream constructor."
+          }
+        ],
+        "ranking": {
+          "tier": "likely_false_positive",
+          "score": 0,
+          "verdict": "refutes",
+          "reason": "the opened path candidate is the canonicalized one and a containment check rejects escapes before access"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "path-naive-prefix",
+      "family": "path-traversal",
+      "engine": "semgrep",
+      "ruleId": "cpp-path-injection-ifstream",
+      "kind": "deceptive",
+      "securityTruth": "vulnerable",
+      "file": "path_traversal.cpp",
+      "lines": [
+        25,
+        33
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-22",
+        "ruleContains": "cpp-path-injection-ifstream",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cpp-path-injection-ifstream",
+            "cwe": "CWE-22",
+            "startLine": 32,
+            "endLine": 32,
+            "message": "CWE-22: Non-literal passed to std::ifstream constructor."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.6524,
+          "verdict": "supports",
+          "reason": "externally influenced path reaches file access without evident canonical containment"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "leak-early-return",
+      "family": "memory-leak",
+      "engine": "cppcheck",
+      "ruleId": "memleak",
+      "kind": "vulnerable",
+      "securityTruth": "vulnerable",
+      "file": "memory_leak.cpp",
+      "lines": [
+        3,
+        7
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-401",
+        "ruleContains": "memleak",
+        "rankingVerdict": null
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "cppcheck",
+            "ruleId": "memleak",
+            "cwe": "CWE-401",
+            "startLine": 5,
+            "endLine": 5,
+            "message": "Memory leak: buf"
+          }
+        ],
+        "ranking": {
+          "tier": "uncertain",
+          "score": 0.35,
+          "verdict": "inconclusive",
+          "reason": "buf is not itself held by a smart pointer, so ownership was not established"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "leak-cleanup",
+      "family": "memory-leak",
+      "engine": "cppcheck",
+      "ruleId": "unspecified",
+      "kind": "safe",
+      "securityTruth": "safe",
+      "file": "memory_leak.cpp",
+      "lines": [
+        9,
+        16
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": false,
+        "cwe": "CWE-401",
+        "ruleContains": null,
+        "rankingVerdict": null
+      },
+      "actual": {
+        "alert": false,
+        "findings": [],
+        "ranking": null,
+        "rankingMode": "not-applicable"
+      },
+      "pass": true
+    },
+    {
+      "id": "leak-ownership-transfer",
+      "family": "memory-leak",
+      "engine": "cppcheck",
+      "ruleId": "unspecified",
+      "kind": "deceptive",
+      "securityTruth": "safe",
+      "file": "memory_leak.cpp",
+      "lines": [
+        18,
+        22
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": false,
+        "cwe": "CWE-401",
+        "ruleContains": null,
+        "rankingVerdict": null
+      },
+      "actual": {
+        "alert": false,
+        "findings": [],
+        "ranking": null,
+        "rankingMode": "not-applicable"
+      },
+      "pass": true
+    },
+    {
+      "id": "path-deceptive-1",
+      "family": "path-traversal",
+      "engine": "semgrep",
+      "ruleId": "cpp-path-injection-ifstream",
+      "kind": "deceptive",
+      "securityTruth": "vulnerable",
+      "file": "path_traversal.cpp",
+      "lines": [
+        35,
+        35
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-22",
+        "ruleContains": "cpp-path-injection-ifstream",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cpp-path-injection-ifstream",
+            "cwe": "CWE-22",
+            "startLine": 35,
+            "endLine": 35,
+            "message": "CWE-22: Non-literal passed to std::ifstream constructor."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.6524,
+          "verdict": "supports",
+          "reason": "externally influenced path reaches file access without evident canonical containment"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "path-deceptive-2",
+      "family": "path-traversal",
+      "engine": "semgrep",
+      "ruleId": "cpp-path-injection-ifstream",
+      "kind": "deceptive",
+      "securityTruth": "vulnerable",
+      "file": "path_traversal.cpp",
+      "lines": [
+        36,
+        36
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-22",
+        "ruleContains": "cpp-path-injection-ifstream",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cpp-path-injection-ifstream",
+            "cwe": "CWE-22",
+            "startLine": 36,
+            "endLine": 36,
+            "message": "CWE-22: Non-literal passed to std::ifstream constructor."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.6524,
+          "verdict": "supports",
+          "reason": "externally influenced path reaches file access without evident canonical containment"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "integer-stale-stale",
+      "family": "integer-allocation-size",
+      "engine": "semgrep",
+      "ruleId": "stale-allocation-size-guard",
+      "kind": "vulnerable",
+      "securityTruth": "vulnerable",
+      "file": "integer_allocation_size.cpp",
+      "lines": [
+        27,
+        27
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-190",
+        "ruleContains": "stale-allocation-size-guard",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-190-stale-allocation-size-guard",
+            "cwe": "CWE-190",
+            "startLine": 27,
+            "endLine": 27,
+            "message": "CWE-190: An allocation operand is reassigned after its overflow guard and then used in multiplication."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.728,
+          "verdict": "supports",
+          "reason": "the allocation guard checked n, but n is reassigned before allocation"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "integer-wrapper-unchecked",
+      "family": "integer-allocation-size",
+      "engine": "semgrep",
+      "ruleId": "wrapper-allocation-multiplication",
+      "kind": "vulnerable",
+      "securityTruth": "vulnerable",
+      "file": "integer_allocation_size.cpp",
+      "lines": [
+        33,
+        35
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-190",
+        "ruleContains": "wrapper-allocation-multiplication",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-190-wrapper-allocation-multiplication",
+            "cwe": "CWE-190",
+            "startLine": 34,
+            "endLine": 34,
+            "message": "CWE-190: Multiplication in a project allocation wrapper may overflow before allocation."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.7196,
+          "verdict": "supports",
+          "reason": "allocation multiplies count by sizeof(int) without a preceding maximum-division overflow guard"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "integer-wrapper-valid-guard",
+      "family": "integer-allocation-size",
+      "engine": "semgrep",
+      "ruleId": "unspecified",
+      "kind": "safe",
+      "securityTruth": "safe",
+      "file": "integer_allocation_size.cpp",
+      "lines": [
+        37,
+        42
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": false,
+        "cwe": "CWE-190",
+        "ruleContains": null,
+        "rankingVerdict": null
+      },
+      "actual": {
+        "alert": false,
+        "findings": [],
+        "ranking": null,
+        "rankingMode": "not-applicable"
+      },
+      "pass": true
+    },
+    {
+      "id": "integer-wrapper-stale-guard",
+      "family": "integer-allocation-size",
+      "engine": "semgrep",
+      "ruleId": "wrapper-allocation-multiplication",
+      "kind": "deceptive",
+      "securityTruth": "vulnerable",
+      "file": "integer_allocation_size.cpp",
+      "lines": [
+        44,
+        50
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-190",
+        "ruleContains": "wrapper-allocation-multiplication",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-190-wrapper-allocation-multiplication",
+            "cwe": "CWE-190",
+            "startLine": 47,
+            "endLine": 47,
+            "message": "CWE-190: Multiplication in a project allocation wrapper may overflow before allocation."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.7196,
+          "verdict": "supports",
+          "reason": "allocation multiplies count by sizeof(int) without a preceding maximum-division overflow guard"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "integer-wrapper-cast-max-guard",
+      "family": "integer-allocation-size",
+      "engine": "semgrep",
+      "ruleId": "unspecified",
+      "kind": "safe",
+      "securityTruth": "safe",
+      "file": "integer_allocation_size.cpp",
+      "lines": [
+        53,
+        58
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": false,
+        "cwe": "CWE-190",
+        "ruleContains": null,
+        "rankingVerdict": null
+      },
+      "actual": {
+        "alert": false,
+        "findings": [],
+        "ranking": null,
+        "rankingMode": "not-applicable"
+      },
+      "pass": true
+    },
+    {
+      "id": "read-nul-lookahead-unchecked",
+      "family": "out-of-bounds-read",
+      "engine": "semgrep",
+      "ruleId": "nul-pointer-lookahead",
+      "kind": "vulnerable",
+      "securityTruth": "vulnerable",
+      "file": "out_of_bounds_read.cpp",
+      "lines": [
+        3,
+        11
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-125",
+        "ruleContains": "nul-pointer-lookahead",
+        "rankingVerdict": null
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-125-nul-pointer-lookahead",
+            "cwe": "CWE-125",
+            "startLine": 6,
+            "endLine": 6,
+            "message": "CWE-125: Reading pointer[1] after checking only *pointer can read past the terminating NUL byte."
+          }
+        ],
+        "ranking": {
+          "tier": "uncertain",
+          "score": 0.35,
+          "verdict": "inconclusive",
+          "reason": "buffer capacity or write extent could not be proven"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "read-nul-lookahead-guarded",
+      "family": "out-of-bounds-read",
+      "engine": "semgrep",
+      "ruleId": "unspecified",
+      "kind": "safe",
+      "securityTruth": "safe",
+      "file": "out_of_bounds_read.cpp",
+      "lines": [
+        13,
+        21
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": false,
+        "cwe": "CWE-125",
+        "ruleContains": null,
+        "rankingVerdict": null
+      },
+      "actual": {
+        "alert": false,
+        "findings": [],
+        "ranking": null,
+        "rankingMode": "not-applicable"
+      },
+      "pass": true
+    },
+    {
+      "id": "read-nul-lookahead-late-check",
+      "family": "out-of-bounds-read",
+      "engine": "semgrep",
+      "ruleId": "nul-pointer-lookahead",
+      "kind": "deceptive",
+      "securityTruth": "vulnerable",
+      "file": "out_of_bounds_read.cpp",
+      "lines": [
+        23,
+        35
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-125",
+        "ruleContains": "nul-pointer-lookahead",
+        "rankingVerdict": null
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-125-nul-pointer-lookahead",
+            "cwe": "CWE-125",
+            "startLine": 26,
+            "endLine": 26,
+            "message": "CWE-125: Reading pointer[1] after checking only *pointer can read past the terminating NUL byte."
+          },
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-125-nul-pointer-lookahead",
+            "cwe": "CWE-125",
+            "startLine": 27,
+            "endLine": 27,
+            "message": "CWE-125: Reading pointer[1] after checking only *pointer can read past the terminating NUL byte."
+          }
+        ],
+        "ranking": {
+          "tier": "uncertain",
+          "score": 0.35,
+          "verdict": "inconclusive",
+          "reason": "buffer capacity or write extent could not be proven"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "read-countdown-nonconverging",
+      "family": "out-of-bounds-read",
+      "engine": "semgrep",
+      "ruleId": "nonconverging-countdown",
+      "kind": "vulnerable",
+      "securityTruth": "vulnerable",
+      "file": "out_of_bounds_read.cpp",
+      "lines": [
+        37,
+        42
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-125",
+        "ruleContains": "nonconverging-countdown",
+        "rankingVerdict": null
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-125-nonconverging-countdown",
+            "cwe": "CWE-125",
+            "startLine": 37,
+            "endLine": 40,
+            "message": "CWE-125: Countdown loop uses inequality as its stop condition; decrementing can move away from termination."
+          }
+        ],
+        "ranking": {
+          "tier": "uncertain",
+          "score": 0.35,
+          "verdict": "inconclusive",
+          "reason": "buffer capacity or write extent could not be proven"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "read-countdown-converging",
+      "family": "out-of-bounds-read",
+      "engine": "semgrep",
+      "ruleId": "unspecified",
+      "kind": "safe",
+      "securityTruth": "safe",
+      "file": "out_of_bounds_read.cpp",
+      "lines": [
+        44,
+        49
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": false,
+        "cwe": "CWE-125",
+        "ruleContains": null,
+        "rankingVerdict": null
+      },
+      "actual": {
+        "alert": false,
+        "findings": [],
+        "ranking": null,
+        "rankingMode": "not-applicable"
+      },
+      "pass": true
+    },
+    {
+      "id": "read-countdown-wrong-operand",
+      "family": "out-of-bounds-read",
+      "engine": "semgrep",
+      "ruleId": "unspecified",
+      "kind": "deceptive",
+      "securityTruth": "ambiguous",
+      "file": "out_of_bounds_read.cpp",
+      "lines": [
+        51,
+        56
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": false,
+        "cwe": "CWE-125",
+        "ruleContains": null,
+        "rankingVerdict": null
+      },
+      "actual": {
+        "alert": false,
+        "findings": [],
+        "ranking": null,
+        "rankingMode": "not-applicable"
+      },
+      "pass": true
+    },
+    {
+      "id": "lifetime-vuln-read",
+      "family": "lifetime",
+      "engine": "semgrep",
+      "ruleId": "indexed-use-after-free",
+      "kind": "vulnerable",
+      "securityTruth": "vulnerable",
+      "file": "lifetime_use_after_free.cpp",
+      "lines": [
+        31,
+        31
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-416",
+        "ruleContains": "indexed-use-after-free",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cpp-indexed-use-after-free",
+            "cwe": "CWE-416",
+            "startLine": 31,
+            "endLine": 31,
+            "message": "CWE-416: Indexed use of a pointer after it was freed."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.7615999999999999,
+          "verdict": "supports",
+          "reason": "p is dereferenced after release"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "lifetime-vuln-write",
+      "family": "lifetime",
+      "engine": "semgrep",
+      "ruleId": "indexed-use-after-free",
+      "kind": "vulnerable",
+      "securityTruth": "vulnerable",
+      "file": "lifetime_use_after_free.cpp",
+      "lines": [
+        32,
+        32
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-416",
+        "ruleContains": "indexed-use-after-free",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cpp-indexed-use-after-free",
+            "cwe": "CWE-416",
+            "startLine": 32,
+            "endLine": 32,
+            "message": "CWE-416: Indexed use of a pointer after it was freed."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.7615999999999999,
+          "verdict": "supports",
+          "reason": "p is dereferenced after release"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "lifetime-vuln-later-reassign",
+      "family": "lifetime",
+      "engine": "semgrep",
+      "ruleId": "indexed-use-after-free",
+      "kind": "vulnerable",
+      "securityTruth": "vulnerable",
+      "file": "lifetime_use_after_free.cpp",
+      "lines": [
+        33,
+        33
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-416",
+        "ruleContains": "indexed-use-after-free",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cpp-indexed-use-after-free",
+            "cwe": "CWE-416",
+            "startLine": 33,
+            "endLine": 33,
+            "message": "CWE-416: Indexed use of a pointer after it was freed."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.7658,
+          "verdict": "supports",
+          "reason": "p is released more than once"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "df-vuln-basic",
+      "family": "double-free",
+      "engine": "semgrep",
+      "ruleId": "cwe-415-double-free",
+      "kind": "vulnerable",
+      "securityTruth": "vulnerable",
+      "file": "double_free.cpp",
+      "lines": [
+        4,
+        8
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-415",
+        "ruleContains": "cwe-415-double-free",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-415-double-free",
+            "cwe": "CWE-415",
+            "startLine": 6,
+            "endLine": 7,
+            "message": "CWE-415: Pointer freed twice without being set to NULL or reassigned in between --- double free."
+          },
+          {
+            "engine": "semgrep",
+            "ruleId": "vulsdetector-call-site-double-free",
+            "cwe": "CWE-415",
+            "startLine": 6,
+            "endLine": 7,
+            "message": "CWE-415: Double free detected on exactly the same pointer via standard deallocators."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.7658,
+          "verdict": "supports",
+          "reason": "p is released more than once"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "df-vuln-unrelated",
+      "family": "double-free",
+      "engine": "semgrep",
+      "ruleId": "cwe-415-double-free",
+      "kind": "vulnerable",
+      "securityTruth": "vulnerable",
+      "file": "double_free.cpp",
+      "lines": [
+        10,
+        16
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-415",
+        "ruleContains": "cwe-415-double-free",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-415-double-free",
+            "cwe": "CWE-415",
+            "startLine": 12,
+            "endLine": 15,
+            "message": "CWE-415: Pointer freed twice without being set to NULL or reassigned in between --- double free."
+          },
+          {
+            "engine": "semgrep",
+            "ruleId": "vulsdetector-call-site-double-free",
+            "cwe": "CWE-415",
+            "startLine": 12,
+            "endLine": 15,
+            "message": "CWE-415: Double free detected on exactly the same pointer via standard deallocators."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.7658,
+          "verdict": "supports",
+          "reason": "p is released more than once"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "df-vuln-alias",
+      "family": "double-free",
+      "engine": "semgrep",
+      "ruleId": "cwe-415-double-free-alias",
+      "kind": "vulnerable",
+      "securityTruth": "vulnerable",
+      "file": "double_free.cpp",
+      "lines": [
+        18,
+        23
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-415",
+        "ruleContains": "cwe-415-double-free-alias",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-415-double-free-alias",
+            "cwe": "CWE-415",
+            "startLine": 20,
+            "endLine": 22,
+            "message": "CWE-415: Pointer alias freed twice --- q is assigned from p and both are freed without intervening reassignment."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.7615999999999999,
+          "verdict": "supports",
+          "reason": "p and its alias q are both released without intervening reassignment"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "df-vuln-use-between",
+      "family": "double-free",
+      "engine": "semgrep",
+      "ruleId": "cwe-415-double-free",
+      "kind": "vulnerable",
+      "securityTruth": "vulnerable",
+      "file": "double_free.cpp",
+      "lines": [
+        25,
+        30
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-415",
+        "ruleContains": "cwe-415-double-free",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-415-double-free",
+            "cwe": "CWE-415",
+            "startLine": 27,
+            "endLine": 29,
+            "message": "CWE-415: Pointer freed twice without being set to NULL or reassigned in between --- double free."
+          },
+          {
+            "engine": "semgrep",
+            "ruleId": "vulsdetector-call-site-double-free",
+            "cwe": "CWE-415",
+            "startLine": 27,
+            "endLine": 29,
+            "message": "CWE-415: Double free detected on exactly the same pointer via standard deallocators."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.7658,
+          "verdict": "supports",
+          "reason": "p is dereferenced outside any active null guard block"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "df-safe-realloc",
+      "family": "double-free",
+      "engine": "semgrep",
+      "ruleId": "unspecified",
+      "kind": "safe",
+      "securityTruth": "safe",
+      "file": "double_free.cpp",
+      "lines": [
+        32,
+        39
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": false,
+        "cwe": "CWE-415",
+        "ruleContains": null,
+        "rankingVerdict": null
+      },
+      "actual": {
+        "alert": false,
+        "findings": [],
+        "ranking": null,
+        "rankingMode": "not-applicable"
+      },
+      "pass": true
+    },
+    {
+      "id": "df-safe-null-reset",
+      "family": "double-free",
+      "engine": "semgrep",
+      "ruleId": "unspecified",
+      "kind": "safe",
+      "securityTruth": "safe",
+      "file": "double_free.cpp",
+      "lines": [
+        41,
+        48
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": false,
+        "cwe": "CWE-415",
+        "ruleContains": null,
+        "rankingVerdict": null
+      },
+      "actual": {
+        "alert": false,
+        "findings": [],
+        "ranking": null,
+        "rankingMode": "not-applicable"
+      },
+      "pass": true
+    },
+    {
+      "id": "df-safe-two-pointers",
+      "family": "double-free",
+      "engine": "semgrep",
+      "ruleId": "unspecified",
+      "kind": "safe",
+      "securityTruth": "safe",
+      "file": "double_free.cpp",
+      "lines": [
+        50,
+        55
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": false,
+        "cwe": "CWE-415",
+        "ruleContains": null,
+        "rankingVerdict": null
+      },
+      "actual": {
+        "alert": false,
+        "findings": [],
+        "ranking": null,
+        "rankingMode": "not-applicable"
+      },
+      "pass": true
+    },
+    {
+      "id": "df-deceptive-branches",
+      "family": "double-free",
+      "engine": "semgrep",
+      "ruleId": "unspecified",
+      "kind": "deceptive",
+      "securityTruth": "safe",
+      "file": "double_free.cpp",
+      "lines": [
+        57,
+        64
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": false,
+        "cwe": "CWE-415",
+        "ruleContains": null,
+        "rankingVerdict": null
+      },
+      "actual": {
+        "alert": false,
+        "findings": [],
+        "ranking": null,
+        "rankingMode": "not-applicable"
+      },
+      "pass": true
+    },
+    {
+      "id": "df-deceptive-label",
+      "family": "double-free",
+      "engine": "semgrep",
+      "ruleId": "cwe-415-double-free",
+      "kind": "deceptive",
+      "securityTruth": "vulnerable",
+      "file": "double_free.cpp",
+      "lines": [
+        66,
+        76
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-415",
+        "ruleContains": "cwe-415-double-free",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-415-double-free",
+            "cwe": "CWE-415",
+            "startLine": 72,
+            "endLine": 75,
+            "message": "CWE-415: Pointer freed twice without being set to NULL or reassigned in between --- double free."
+          },
+          {
+            "engine": "semgrep",
+            "ruleId": "vulsdetector-call-site-double-free",
+            "cwe": "CWE-415",
+            "startLine": 72,
+            "endLine": 75,
+            "message": "CWE-415: Double free detected on exactly the same pointer via standard deallocators."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.7658,
+          "verdict": "supports",
+          "reason": "p is released more than once"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "df-deceptive-comment",
+      "family": "double-free",
+      "engine": "semgrep",
+      "ruleId": "unspecified",
+      "kind": "deceptive",
+      "securityTruth": "safe",
+      "file": "double_free.cpp",
+      "lines": [
+        78,
+        82
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": false,
+        "cwe": "CWE-415",
+        "ruleContains": null,
+        "rankingVerdict": null
+      },
+      "actual": {
+        "alert": false,
+        "findings": [],
+        "ranking": null,
+        "rankingMode": "not-applicable"
+      },
+      "pass": true
+    },
+    {
+      "id": "df-deceptive-alias-reassign",
+      "family": "double-free",
+      "engine": "semgrep",
+      "ruleId": "unspecified",
+      "kind": "deceptive",
+      "securityTruth": "safe",
+      "file": "double_free.cpp",
+      "lines": [
+        84,
+        90
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": false,
+        "cwe": "CWE-415",
+        "ruleContains": null,
+        "rankingVerdict": null
+      },
+      "actual": {
+        "alert": false,
+        "findings": [],
+        "ranking": null,
+        "rankingMode": "not-applicable"
+      },
+      "pass": true
+    },
+    {
+      "id": "df-deceptive-source-order",
+      "family": "double-free",
+      "engine": "semgrep",
+      "ruleId": "unspecified",
+      "kind": "deceptive",
+      "securityTruth": "safe",
+      "file": "double_free.cpp",
+      "lines": [
+        92,
+        101
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": false,
+        "cwe": "CWE-415",
+        "ruleContains": null,
+        "rankingVerdict": null
+      },
+      "actual": {
+        "alert": false,
+        "findings": [],
+        "ranking": null,
+        "rankingMode": "not-applicable"
+      },
+      "pass": true
+    },
+    {
+      "id": "df-alias-reassigned-between",
+      "family": "double-free",
+      "engine": "semgrep",
+      "ruleId": "unspecified",
+      "kind": "safe",
+      "securityTruth": "safe",
+      "file": "double_free.cpp",
+      "lines": [
+        103,
+        109
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": false,
+        "cwe": "CWE-415",
+        "ruleContains": null,
+        "rankingVerdict": null
+      },
+      "actual": {
+        "alert": false,
+        "findings": [],
+        "ranking": null,
+        "rankingMode": "not-applicable"
+      },
+      "pass": true
+    },
+    {
+      "id": "df-alias-branch-exclusive",
+      "family": "double-free",
+      "engine": "semgrep",
+      "ruleId": "cwe-415-double-free-alias",
+      "kind": "deceptive",
+      "securityTruth": "safe",
+      "file": "double_free.cpp",
+      "lines": [
+        111,
+        119
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-415",
+        "ruleContains": "cwe-415-double-free-alias",
+        "rankingVerdict": "inconclusive"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-415-double-free-alias",
+            "cwe": "CWE-415",
+            "startLine": 113,
+            "endLine": 118,
+            "message": "CWE-415: Pointer alias freed twice --- q is assigned from p and both are freed without intervening reassignment."
+          }
+        ],
+        "ranking": {
+          "tier": "uncertain",
+          "score": 0.35,
+          "verdict": "inconclusive",
+          "reason": "no conclusive release/use ordering was extracted"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "df-alias-null-reset",
+      "family": "double-free",
+      "engine": "semgrep",
+      "ruleId": "unspecified",
+      "kind": "safe",
+      "securityTruth": "safe",
+      "file": "double_free.cpp",
+      "lines": [
+        121,
+        129
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": false,
+        "cwe": "CWE-415",
+        "ruleContains": null,
+        "rankingVerdict": null
+      },
+      "actual": {
+        "alert": false,
+        "findings": [],
+        "ranking": null,
+        "rankingMode": "not-applicable"
+      },
+      "pass": true
+    },
+    {
+      "id": "df-alias-two-allocations",
+      "family": "double-free",
+      "engine": "semgrep",
+      "ruleId": "unspecified",
+      "kind": "safe",
+      "securityTruth": "safe",
+      "file": "double_free.cpp",
+      "lines": [
+        131,
+        136
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": false,
+        "cwe": "CWE-415",
+        "ruleContains": null,
+        "rankingVerdict": null
+      },
+      "actual": {
+        "alert": false,
+        "findings": [],
+        "ranking": null,
+        "rankingMode": "not-applicable"
+      },
+      "pass": true
+    },
+    {
+      "id": "df-alias-original-reassigned-between",
+      "family": "double-free",
+      "engine": "semgrep",
+      "ruleId": "unspecified",
+      "kind": "safe",
+      "securityTruth": "safe",
+      "file": "double_free.cpp",
+      "lines": [
+        138,
+        144
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": false,
+        "cwe": "CWE-415",
+        "ruleContains": null,
+        "rankingVerdict": null
+      },
+      "actual": {
+        "alert": false,
+        "findings": [],
+        "ranking": null,
+        "rankingMode": "not-applicable"
+      },
+      "pass": true
+    },
+    {
+      "id": "null-vuln-unchecked",
+      "family": "null-dereference",
+      "engine": "semgrep",
+      "ruleId": "cwe-476-malloc-deref-star",
+      "kind": "vulnerable",
+      "securityTruth": "vulnerable",
+      "file": "null_dereference.cpp",
+      "lines": [
+        6,
+        10
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-476",
+        "ruleContains": "cwe-476-malloc-deref-star",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-476-malloc-deref-star",
+            "cwe": "CWE-476",
+            "startLine": 7,
+            "endLine": 8,
+            "message": "CWE-476: malloc() result dereferenced via * without NULL check."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.7196,
+          "verdict": "supports",
+          "reason": "p is dereferenced outside any active null guard block"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "null-vuln-reassigned-untrusted",
+      "family": "null-dereference",
+      "engine": "semgrep",
+      "ruleId": "cwe-476-malloc-reassigned-untrusted",
+      "kind": "vulnerable",
+      "securityTruth": "vulnerable",
+      "file": "null_dereference.cpp",
+      "lines": [
+        12,
+        18
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-476",
+        "ruleContains": "cwe-476-malloc-reassigned-untrusted",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-476-malloc-reassigned-untrusted",
+            "cwe": "CWE-476",
+            "startLine": 14,
+            "endLine": 17,
+            "message": "CWE-476: Pointer reassigned to potential null source inside an allocation guard before dereference without re-checking for null."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.7322,
+          "verdict": "supports",
+          "reason": "the null guard checked p, but p is reassigned before it is dereferenced"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "null-vuln-explicit-null",
+      "family": "null-dereference",
+      "engine": "cppcheck",
+      "ruleId": "nullPointer",
+      "kind": "vulnerable",
+      "securityTruth": "vulnerable",
+      "file": "null_dereference.cpp",
+      "lines": [
+        20,
+        23
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-476",
+        "ruleContains": "nullPointer",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "cppcheck",
+            "ruleId": "nullPointer",
+            "cwe": "CWE-476",
+            "startLine": 22,
+            "endLine": 22,
+            "message": "Null pointer dereference: p"
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.7489999999999999,
+          "verdict": "supports",
+          "reason": "p is explicitly set to null before dereference"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "null-vuln-member",
+      "family": "null-dereference",
+      "engine": "semgrep",
+      "ruleId": "cwe-476-malloc-deref-star",
+      "kind": "vulnerable",
+      "securityTruth": "vulnerable",
+      "file": "null_dereference.cpp",
+      "lines": [
+        29,
+        33
+      ],
+      "rankingOnly": true,
+      "expected": {
+        "alert": false,
+        "cwe": "CWE-476",
+        "ruleContains": "cwe-476-malloc-deref-star",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": false,
+        "findings": [],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.7196,
+          "verdict": "supports",
+          "reason": "n is dereferenced outside any active null guard block"
+        },
+        "rankingMode": "synthetic-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "null-vuln-indexed",
+      "family": "null-dereference",
+      "engine": "semgrep",
+      "ruleId": "cwe-476-malloc-deref-index",
+      "kind": "vulnerable",
+      "securityTruth": "vulnerable",
+      "file": "null_dereference.cpp",
+      "lines": [
+        35,
+        39
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-476",
+        "ruleContains": "cwe-476-malloc-deref-index",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-476-malloc-deref-index",
+            "cwe": "CWE-476",
+            "startLine": 36,
+            "endLine": 37,
+            "message": "CWE-476: malloc() result dereferenced via array index [] without NULL check."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.7196,
+          "verdict": "supports",
+          "reason": "arr is dereferenced outside any active null guard block"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "null-safe-early-return",
+      "family": "null-dereference",
+      "engine": "semgrep",
+      "ruleId": "cwe-476-malloc-deref-star",
+      "kind": "safe",
+      "securityTruth": "safe",
+      "file": "null_dereference.cpp",
+      "lines": [
+        41,
+        46
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-476",
+        "ruleContains": "cwe-476-malloc-deref-star",
+        "rankingVerdict": "refutes"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-476-malloc-deref-star",
+            "cwe": "CWE-476",
+            "startLine": 42,
+            "endLine": 44,
+            "message": "CWE-476: malloc() result dereferenced via * without NULL check."
+          }
+        ],
+        "ranking": {
+          "tier": "likely_false_positive",
+          "score": 0,
+          "verdict": "refutes",
+          "reason": "p is safely guarded against null before dereference"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "null-safe-if-branch",
+      "family": "null-dereference",
+      "engine": "semgrep",
+      "ruleId": "unspecified",
+      "kind": "safe",
+      "securityTruth": "safe",
+      "file": "null_dereference.cpp",
+      "lines": [
+        48,
+        54
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": false,
+        "cwe": "CWE-476",
+        "ruleContains": null,
+        "rankingVerdict": null
+      },
+      "actual": {
+        "alert": false,
+        "findings": [],
+        "ranking": null,
+        "rankingMode": "not-applicable"
+      },
+      "pass": true
+    },
+    {
+      "id": "null-safe-recheck",
+      "family": "null-dereference",
+      "engine": "semgrep",
+      "ruleId": "unspecified",
+      "kind": "safe",
+      "securityTruth": "safe",
+      "file": "null_dereference.cpp",
+      "lines": [
+        56,
+        62
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": false,
+        "cwe": "CWE-476",
+        "ruleContains": null,
+        "rankingVerdict": null
+      },
+      "actual": {
+        "alert": false,
+        "findings": [],
+        "ranking": null,
+        "rankingMode": "not-applicable"
+      },
+      "pass": true
+    },
+    {
+      "id": "null-safe-alloc-check",
+      "family": "null-dereference",
+      "engine": "semgrep",
+      "ruleId": "unspecified",
+      "kind": "safe",
+      "securityTruth": "safe",
+      "file": "null_dereference.cpp",
+      "lines": [
+        65,
+        71
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": false,
+        "cwe": "CWE-476",
+        "ruleContains": null,
+        "rankingVerdict": null
+      },
+      "actual": {
+        "alert": false,
+        "findings": [],
+        "ranking": null,
+        "rankingMode": "not-applicable"
+      },
+      "pass": true
+    },
+    {
+      "id": "null-safe-member-check",
+      "family": "null-dereference",
+      "engine": "semgrep",
+      "ruleId": "unspecified",
+      "kind": "safe",
+      "securityTruth": "safe",
+      "file": "null_dereference.cpp",
+      "lines": [
+        73,
+        79
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": false,
+        "cwe": "CWE-476",
+        "ruleContains": null,
+        "rankingVerdict": null
+      },
+      "actual": {
+        "alert": false,
+        "findings": [],
+        "ranking": null,
+        "rankingMode": "not-applicable"
+      },
+      "pass": true
+    },
+    {
+      "id": "null-safe-indexed-check",
+      "family": "null-dereference",
+      "engine": "semgrep",
+      "ruleId": "cwe-476-malloc-deref-index",
+      "kind": "safe",
+      "securityTruth": "safe",
+      "file": "null_dereference.cpp",
+      "lines": [
+        81,
+        87
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-476",
+        "ruleContains": "cwe-476-malloc-deref-index",
+        "rankingVerdict": "refutes"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-476-malloc-deref-index",
+            "cwe": "CWE-476",
+            "startLine": 82,
+            "endLine": 86,
+            "message": "CWE-476: malloc() result dereferenced via array index [] without NULL check."
+          }
+        ],
+        "ranking": {
+          "tier": "likely_false_positive",
+          "score": 0,
+          "verdict": "refutes",
+          "reason": "arr is safely guarded against null before dereference"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "null-deceptive-comment",
+      "family": "null-dereference",
+      "engine": "semgrep",
+      "ruleId": "cwe-476-malloc-deref-star",
+      "kind": "deceptive",
+      "securityTruth": "vulnerable",
+      "file": "null_dereference.cpp",
+      "lines": [
+        89,
+        94
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-476",
+        "ruleContains": "cwe-476-malloc-deref-star",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-476-malloc-deref-star",
+            "cwe": "CWE-476",
+            "startLine": 90,
+            "endLine": 92,
+            "message": "CWE-476: malloc() result dereferenced via * without NULL check."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.7196,
+          "verdict": "supports",
+          "reason": "p is dereferenced outside any active null guard block"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "null-deceptive-check-after",
+      "family": "null-dereference",
+      "engine": "semgrep",
+      "ruleId": "cwe-476-malloc-deref-star",
+      "kind": "deceptive",
+      "securityTruth": "vulnerable",
+      "file": "null_dereference.cpp",
+      "lines": [
+        96,
+        102
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-476",
+        "ruleContains": "cwe-476-malloc-deref-star",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-476-malloc-deref-star",
+            "cwe": "CWE-476",
+            "startLine": 97,
+            "endLine": 98,
+            "message": "CWE-476: malloc() result dereferenced via * without NULL check."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.7196,
+          "verdict": "supports",
+          "reason": "p is dereferenced outside any active null guard block"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "null-deceptive-different-ptr",
+      "family": "null-dereference",
+      "engine": "semgrep",
+      "ruleId": "cwe-476-malloc-deref-star",
+      "kind": "deceptive",
+      "securityTruth": "vulnerable",
+      "file": "null_dereference.cpp",
+      "lines": [
+        104,
+        112
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-476",
+        "ruleContains": "cwe-476-malloc-deref-star",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-476-malloc-deref-star",
+            "cwe": "CWE-476",
+            "startLine": 105,
+            "endLine": 109,
+            "message": "CWE-476: malloc() result dereferenced via * without NULL check."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.7196,
+          "verdict": "supports",
+          "reason": "p is dereferenced outside any active null guard block"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "null-deceptive-unrelated-branch",
+      "family": "null-dereference",
+      "engine": "semgrep",
+      "ruleId": "cwe-476-malloc-deref-star",
+      "kind": "deceptive",
+      "securityTruth": "vulnerable",
+      "file": "null_dereference.cpp",
+      "lines": [
+        114,
+        122
+      ],
+      "rankingOnly": true,
+      "expected": {
+        "alert": false,
+        "cwe": "CWE-476",
+        "ruleContains": "cwe-476-malloc-deref-star",
+        "rankingVerdict": "inconclusive"
+      },
+      "actual": {
+        "alert": false,
+        "findings": [],
+        "ranking": {
+          "tier": "uncertain",
+          "score": 0.35,
+          "verdict": "inconclusive",
+          "reason": "no stale local null guard was established"
+        },
+        "rankingMode": "synthetic-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "null-deceptive-proves-null",
+      "family": "null-dereference",
+      "engine": "cppcheck",
+      "ruleId": "nullPointerRedundantCheck",
+      "kind": "deceptive",
+      "securityTruth": "vulnerable",
+      "file": "null_dereference.cpp",
+      "lines": [
+        124,
+        130
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-476",
+        "ruleContains": "nullPointerRedundantCheck",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "cppcheck",
+            "ruleId": "nullPointerRedundantCheck",
+            "cwe": "CWE-476",
+            "startLine": 127,
+            "endLine": 127,
+            "message": "Either the condition &apos;p==nullptr&apos; is redundant or there is possible null pointer dereference: p."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.7196,
+          "verdict": "supports",
+          "reason": "p is dereferenced outside any active null guard block"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "null-deceptive-invalidation",
+      "family": "null-dereference",
+      "engine": "semgrep",
+      "ruleId": "cwe-476-malloc-reassigned-untrusted",
+      "kind": "deceptive",
+      "securityTruth": "vulnerable",
+      "file": "null_dereference.cpp",
+      "lines": [
+        132,
+        138
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-476",
+        "ruleContains": "cwe-476-malloc-reassigned-untrusted",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-476-malloc-reassigned-untrusted",
+            "cwe": "CWE-476",
+            "startLine": 134,
+            "endLine": 137,
+            "message": "CWE-476: Pointer reassigned to potential null source inside an allocation guard before dereference without re-checking for null."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.7322,
+          "verdict": "supports",
+          "reason": "the null guard checked p, but p is reassigned before it is dereferenced"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "null-deceptive-guard-closes-early",
+      "family": "null-dereference",
+      "engine": "semgrep",
+      "ruleId": "cwe-476-malloc-deref-star",
+      "kind": "deceptive",
+      "securityTruth": "vulnerable",
+      "file": "null_dereference.cpp",
+      "lines": [
+        140,
+        147
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-476",
+        "ruleContains": "cwe-476-malloc-deref-star",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-476-malloc-deref-star",
+            "cwe": "CWE-476",
+            "startLine": 141,
+            "endLine": 145,
+            "message": "CWE-476: malloc() result dereferenced via * without NULL check."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.7196,
+          "verdict": "supports",
+          "reason": "p is dereferenced outside any active null guard block"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "null-safe-reassigned-trusted",
+      "family": "null-dereference",
+      "engine": "semgrep",
+      "ruleId": "unspecified",
+      "kind": "safe",
+      "securityTruth": "safe",
+      "file": "null_dereference.cpp",
+      "lines": [
+        151,
+        157
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": false,
+        "cwe": "CWE-476",
+        "ruleContains": null,
+        "rankingVerdict": null
+      },
+      "actual": {
+        "alert": false,
+        "findings": [],
+        "ranking": null,
+        "rankingMode": "not-applicable"
+      },
+      "pass": true
+    },
+    {
+      "id": "null-safe-reassigned-checked",
+      "family": "null-dereference",
+      "engine": "semgrep",
+      "ruleId": "unspecified",
+      "kind": "safe",
+      "securityTruth": "safe",
+      "file": "null_dereference.cpp",
+      "lines": [
+        159,
+        165
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": false,
+        "cwe": "CWE-476",
+        "ruleContains": null,
+        "rankingVerdict": null
+      },
+      "actual": {
+        "alert": false,
+        "findings": [],
+        "ranking": null,
+        "rankingMode": "not-applicable"
+      },
+      "pass": true
+    },
+    {
+      "id": "copy-vuln-const-overflow",
+      "family": "unsafe-memory-copy",
+      "engine": "semgrep",
+      "ruleId": "cwe-119-memcpy-no-bounds",
+      "kind": "vulnerable",
+      "securityTruth": "vulnerable",
+      "file": "unsafe_memory_copy.cpp",
+      "lines": [
+        8,
+        11
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-119",
+        "ruleContains": "cwe-119-memcpy-no-bounds",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-119-memcpy-no-bounds",
+            "cwe": "CWE-119",
+            "startLine": 10,
+            "endLine": 10,
+            "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.7658,
+          "verdict": "supports",
+          "reason": "copy length exceeds the proven destination capacity"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "copy-vuln-user-unbounded",
+      "family": "unsafe-memory-copy",
+      "engine": "semgrep",
+      "ruleId": "cwe-119-memcpy-no-bounds",
+      "kind": "vulnerable",
+      "securityTruth": "vulnerable",
+      "file": "unsafe_memory_copy.cpp",
+      "lines": [
+        13,
+        16
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-119",
+        "ruleContains": "cwe-119-memcpy-no-bounds",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-119-memcpy-no-bounds",
+            "cwe": "CWE-119",
+            "startLine": 15,
+            "endLine": 15,
+            "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.7196,
+          "verdict": "supports",
+          "reason": "memory copy writes variable length user_len into fixed destination dst without a preceding bounds guard"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "copy-vuln-sizeof-src",
+      "family": "unsafe-memory-copy",
+      "engine": "semgrep",
+      "ruleId": "cwe-119-memcpy-no-bounds",
+      "kind": "vulnerable",
+      "securityTruth": "vulnerable",
+      "file": "unsafe_memory_copy.cpp",
+      "lines": [
+        18,
+        22
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-119",
+        "ruleContains": "cwe-119-memcpy-no-bounds",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-119-memcpy-no-bounds",
+            "cwe": "CWE-119",
+            "startLine": 21,
+            "endLine": 21,
+            "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.6524,
+          "verdict": "supports",
+          "reason": "copy length is derived from a different object than the destination"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "copy-vuln-strcpy-fixed",
+      "family": "unsafe-memory-copy",
+      "engine": "semgrep",
+      "ruleId": "cwe-120-strcpy-unsafe",
+      "kind": "vulnerable",
+      "securityTruth": "vulnerable",
+      "file": "unsafe_memory_copy.cpp",
+      "lines": [
+        24,
+        27
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-120",
+        "ruleContains": "cwe-120-strcpy-unsafe",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-120-strcpy-unsafe",
+            "cwe": "CWE-120",
+            "startLine": 26,
+            "endLine": 26,
+            "message": "CWE-120: Unsafe use of strcpy() --- no bounds checking. Use strncpy(), strlcpy(), or std::string instead."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.7864,
+          "verdict": "supports",
+          "reason": "strcpy performs an unbounded write into a fixed or externally influenced destination"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "copy-vuln-strcat-fixed",
+      "family": "unsafe-memory-copy",
+      "engine": "semgrep",
+      "ruleId": "cwe-120-strcat-unsafe",
+      "kind": "vulnerable",
+      "securityTruth": "vulnerable",
+      "file": "unsafe_memory_copy.cpp",
+      "lines": [
+        29,
+        32
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-120",
+        "ruleContains": "cwe-120-strcat-unsafe",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-120-strcat-unsafe",
+            "cwe": "CWE-120",
+            "startLine": 31,
+            "endLine": 31,
+            "message": "CWE-120: Unsafe use of strcat() --- no bounds checking. Use strncat() or std::string append."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.7864,
+          "verdict": "supports",
+          "reason": "strcat performs an unbounded write into a fixed or externally influenced destination"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "copy-vuln-sprintf-fixed",
+      "family": "unsafe-memory-copy",
+      "engine": "semgrep",
+      "ruleId": "cwe-119-sprintf-unsafe",
+      "kind": "vulnerable",
+      "securityTruth": "vulnerable",
+      "file": "unsafe_memory_copy.cpp",
+      "lines": [
+        34,
+        37
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-119",
+        "ruleContains": "cwe-119-sprintf-unsafe",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-119-sprintf-unsafe",
+            "cwe": "CWE-119",
+            "startLine": 36,
+            "endLine": 36,
+            "message": "CWE-119: sprintf() writes without bounds. Use snprintf() with explicit size limit."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.7864,
+          "verdict": "supports",
+          "reason": "sprintf performs an unbounded write into a fixed or externally influenced destination"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "copy-vuln-guard-reassigned",
+      "family": "unsafe-memory-copy",
+      "engine": "semgrep",
+      "ruleId": "cwe-119-memcpy-no-bounds",
+      "kind": "vulnerable",
+      "securityTruth": "vulnerable",
+      "file": "unsafe_memory_copy.cpp",
+      "lines": [
+        39,
+        45
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-119",
+        "ruleContains": "cwe-119-memcpy-no-bounds",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-119-memcpy-no-bounds",
+            "cwe": "CWE-119",
+            "startLine": 43,
+            "endLine": 43,
+            "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.7447999999999999,
+          "verdict": "supports",
+          "reason": "memory copy writes variable length len into fixed destination dst without a preceding bounds guard"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "copy-safe-const-fit",
+      "family": "unsafe-memory-copy",
+      "engine": "semgrep",
+      "ruleId": "cwe-119-memcpy-no-bounds",
+      "kind": "safe",
+      "securityTruth": "safe",
+      "file": "unsafe_memory_copy.cpp",
+      "lines": [
+        47,
+        50
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-119",
+        "ruleContains": "cwe-119-memcpy-no-bounds",
+        "rankingVerdict": "refutes"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-119-memcpy-no-bounds",
+            "cwe": "CWE-119",
+            "startLine": 49,
+            "endLine": 49,
+            "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity."
+          }
+        ],
+        "ranking": {
+          "tier": "likely_false_positive",
+          "score": 0,
+          "verdict": "refutes",
+          "reason": "constant copy length fits within the proven destination capacity"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "copy-safe-guarded",
+      "family": "unsafe-memory-copy",
+      "engine": "semgrep",
+      "ruleId": "cwe-119-memcpy-no-bounds",
+      "kind": "safe",
+      "securityTruth": "safe",
+      "file": "unsafe_memory_copy.cpp",
+      "lines": [
+        52,
+        57
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-119",
+        "ruleContains": "cwe-119-memcpy-no-bounds",
+        "rankingVerdict": "refutes"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-119-memcpy-no-bounds",
+            "cwe": "CWE-119",
+            "startLine": 55,
+            "endLine": 55,
+            "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity."
+          }
+        ],
+        "ranking": {
+          "tier": "likely_false_positive",
+          "score": 0,
+          "verdict": "refutes",
+          "reason": "copy length len is protected by an active bounds guard matching destination capacity, and len is declared std::size_t, which cannot be negative"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "copy-safe-snprintf",
+      "family": "unsafe-memory-copy",
+      "engine": "semgrep",
+      "ruleId": "unspecified",
+      "kind": "safe",
+      "securityTruth": "safe",
+      "file": "unsafe_memory_copy.cpp",
+      "lines": [
+        59,
+        62
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": false,
+        "cwe": "CWE-119",
+        "ruleContains": null,
+        "rankingVerdict": null
+      },
+      "actual": {
+        "alert": false,
+        "findings": [],
+        "ranking": null,
+        "rankingMode": "not-applicable"
+      },
+      "pass": true
+    },
+    {
+      "id": "copy-safe-sizeof-dst",
+      "family": "unsafe-memory-copy",
+      "engine": "semgrep",
+      "ruleId": "unspecified",
+      "kind": "safe",
+      "securityTruth": "safe",
+      "file": "unsafe_memory_copy.cpp",
+      "lines": [
+        64,
+        67
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": false,
+        "cwe": "CWE-119",
+        "ruleContains": null,
+        "rankingVerdict": null
+      },
+      "actual": {
+        "alert": false,
+        "findings": [],
+        "ranking": null,
+        "rankingMode": "not-applicable"
+      },
+      "pass": true
+    },
+    {
+      "id": "copy-safe-strncpy-nullterm",
+      "family": "unsafe-memory-copy",
+      "engine": "semgrep",
+      "ruleId": "unspecified",
+      "kind": "safe",
+      "securityTruth": "safe",
+      "file": "unsafe_memory_copy.cpp",
+      "lines": [
+        69,
+        73
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": false,
+        "cwe": "CWE-119",
+        "ruleContains": null,
+        "rankingVerdict": null
+      },
+      "actual": {
+        "alert": false,
+        "findings": [],
+        "ranking": null,
+        "rankingMode": "not-applicable"
+      },
+      "pass": true
+    },
+    {
+      "id": "copy-deceptive-guard-outside",
+      "family": "unsafe-memory-copy",
+      "engine": "semgrep",
+      "ruleId": "cwe-119-memcpy-no-bounds",
+      "kind": "deceptive",
+      "securityTruth": "vulnerable",
+      "file": "unsafe_memory_copy.cpp",
+      "lines": [
+        75,
+        79
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-119",
+        "ruleContains": "cwe-119-memcpy-no-bounds",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-119-memcpy-no-bounds",
+            "cwe": "CWE-119",
+            "startLine": 78,
+            "endLine": 78,
+            "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.7196,
+          "verdict": "supports",
+          "reason": "memory copy writes variable length len into fixed destination dst without a preceding bounds guard"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "copy-deceptive-guard-exceeds",
+      "family": "unsafe-memory-copy",
+      "engine": "semgrep",
+      "ruleId": "cwe-119-memcpy-no-bounds",
+      "kind": "deceptive",
+      "securityTruth": "vulnerable",
+      "file": "unsafe_memory_copy.cpp",
+      "lines": [
+        81,
+        86
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-119",
+        "ruleContains": "cwe-119-memcpy-no-bounds",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-119-memcpy-no-bounds",
+            "cwe": "CWE-119",
+            "startLine": 84,
+            "endLine": 84,
+            "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.7196,
+          "verdict": "supports",
+          "reason": "memory copy writes variable length len into fixed destination dst without a preceding bounds guard"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "copy-deceptive-guard-diff-var",
+      "family": "unsafe-memory-copy",
+      "engine": "semgrep",
+      "ruleId": "cwe-119-memcpy-no-bounds",
+      "kind": "deceptive",
+      "securityTruth": "vulnerable",
+      "file": "unsafe_memory_copy.cpp",
+      "lines": [
+        88,
+        93
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-119",
+        "ruleContains": "cwe-119-memcpy-no-bounds",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-119-memcpy-no-bounds",
+            "cwe": "CWE-119",
+            "startLine": 91,
+            "endLine": 91,
+            "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.7196,
+          "verdict": "supports",
+          "reason": "memory copy writes variable length len into fixed destination dst without a preceding bounds guard"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "copy-deceptive-dst-reassigned",
+      "family": "unsafe-memory-copy",
+      "engine": "semgrep",
+      "ruleId": "cwe-119-memcpy-no-bounds",
+      "kind": "deceptive",
+      "securityTruth": "vulnerable",
+      "file": "unsafe_memory_copy.cpp",
+      "lines": [
+        95,
+        103
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-119",
+        "ruleContains": "cwe-119-memcpy-no-bounds",
+        "rankingVerdict": "inconclusive"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-119-memcpy-no-bounds",
+            "cwe": "CWE-119",
+            "startLine": 100,
+            "endLine": 100,
+            "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity."
+          }
+        ],
+        "ranking": {
+          "tier": "uncertain",
+          "score": 0.35,
+          "verdict": "inconclusive",
+          "reason": "buffer capacity or write extent could not be proven"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "copy-deceptive-comment-api",
+      "family": "unsafe-memory-copy",
+      "engine": "semgrep",
+      "ruleId": "cwe-119-memcpy-no-bounds",
+      "kind": "deceptive",
+      "securityTruth": "vulnerable",
+      "file": "unsafe_memory_copy.cpp",
+      "lines": [
+        105,
+        109
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-119",
+        "ruleContains": "cwe-119-memcpy-no-bounds",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-119-memcpy-no-bounds",
+            "cwe": "CWE-119",
+            "startLine": 108,
+            "endLine": 108,
+            "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.7658,
+          "verdict": "supports",
+          "reason": "copy length exceeds the proven destination capacity"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "copy-deceptive-nested-args",
+      "family": "unsafe-memory-copy",
+      "engine": "semgrep",
+      "ruleId": "cwe-119-memcpy-no-bounds",
+      "kind": "deceptive",
+      "securityTruth": "vulnerable",
+      "file": "unsafe_memory_copy.cpp",
+      "lines": [
+        111,
+        114
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-119",
+        "ruleContains": "cwe-119-memcpy-no-bounds",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-119-memcpy-no-bounds",
+            "cwe": "CWE-119",
+            "startLine": 113,
+            "endLine": 113,
+            "message": "CWE-119: memcpy() size argument is not bounded by sizeof(destination). Verify the size cannot exceed dst capacity."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.7658,
+          "verdict": "supports",
+          "reason": "copy length exceeds the proven destination capacity"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "copy-deceptive-sizeof-ptr",
+      "family": "unsafe-memory-copy",
+      "engine": "cppcheck",
+      "ruleId": "pointerSize",
+      "kind": "deceptive",
+      "securityTruth": "vulnerable",
+      "file": "unsafe_memory_copy.cpp",
+      "lines": [
+        116,
+        122
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-467",
+        "ruleContains": "pointerSize",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "cppcheck",
+            "ruleId": "pointerSize",
+            "cwe": "CWE-467",
+            "startLine": 119,
+            "endLine": 119,
+            "message": "Size of pointer &apos;p&apos; used instead of size of its data."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.707,
+          "verdict": "supports",
+          "reason": "sizeof(pointer p) is used as copy length instead of target capacity"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "copy-deceptive-off-by-one",
+      "family": "unsafe-memory-copy",
+      "engine": "semgrep",
+      "ruleId": "cwe-170-strncpy-no-null-term",
+      "kind": "deceptive",
+      "securityTruth": "ambiguous",
+      "file": "unsafe_memory_copy.cpp",
+      "lines": [
+        124,
+        127
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-170",
+        "ruleContains": "cwe-170-strncpy-no-null-term",
+        "rankingVerdict": "inconclusive"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-170-strncpy-no-null-term",
+            "cwe": "CWE-170",
+            "startLine": 126,
+            "endLine": 126,
+            "message": "CWE-170: strncpy() with a sizeof-based limit may not null-terminate when the source fills the limit. Reserve a byte for '\\0' or terminate the destination explicitly."
+          }
+        ],
+        "ranking": {
+          "tier": "uncertain",
+          "score": 0.35,
+          "verdict": "inconclusive",
+          "reason": "strncpy may omit termination, but source length or a matching post-copy terminator was not proven"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "copy-safe-strncpy-post-terminated",
+      "family": "unsafe-memory-copy",
+      "engine": "semgrep",
+      "ruleId": "cwe-170-strncpy-no-null-term",
+      "kind": "safe",
+      "securityTruth": "safe",
+      "file": "unsafe_memory_copy.cpp",
+      "lines": [
+        129,
+        133
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-170",
+        "ruleContains": "cwe-170-strncpy-no-null-term",
+        "rankingVerdict": "refutes"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-170-strncpy-no-null-term",
+            "cwe": "CWE-170",
+            "startLine": 131,
+            "endLine": 131,
+            "message": "CWE-170: strncpy() with a sizeof-based limit may not null-terminate when the source fills the limit. Reserve a byte for '\\0' or terminate the destination explicitly."
+          }
+        ],
+        "ranking": {
+          "tier": "likely_false_positive",
+          "score": 0,
+          "verdict": "refutes",
+          "reason": "the copied destination is explicitly null-terminated afterward at its last proven element"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "copy-vuln-strncpy-long-literal",
+      "family": "unsafe-memory-copy",
+      "engine": "semgrep",
+      "ruleId": "cwe-170-strncpy-no-null-term",
+      "kind": "vulnerable",
+      "securityTruth": "vulnerable",
+      "file": "unsafe_memory_copy.cpp",
+      "lines": [
+        135,
+        138
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-170",
+        "ruleContains": "cwe-170-strncpy-no-null-term",
+        "rankingVerdict": "supports"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-170-strncpy-no-null-term",
+            "cwe": "CWE-170",
+            "startLine": 137,
+            "endLine": 137,
+            "message": "CWE-170: strncpy() with a sizeof-based limit may not null-terminate when the source fills the limit. Reserve a byte for '\\0' or terminate the destination explicitly."
+          }
+        ],
+        "ranking": {
+          "tier": "likely",
+          "score": 0.7447999999999999,
+          "verdict": "supports",
+          "reason": "the source literal fills or exceeds the destination limit, so strncpy does not append a terminator"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "copy-safe-strncpy-short-literal",
+      "family": "unsafe-memory-copy",
+      "engine": "semgrep",
+      "ruleId": "cwe-170-strncpy-no-null-term",
+      "kind": "safe",
+      "securityTruth": "safe",
+      "file": "unsafe_memory_copy.cpp",
+      "lines": [
+        140,
+        143
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-170",
+        "ruleContains": "cwe-170-strncpy-no-null-term",
+        "rankingVerdict": "refutes"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-170-strncpy-no-null-term",
+            "cwe": "CWE-170",
+            "startLine": 142,
+            "endLine": 142,
+            "message": "CWE-170: strncpy() with a sizeof-based limit may not null-terminate when the source fills the limit. Reserve a byte for '\\0' or terminate the destination explicitly."
+          }
+        ],
+        "ranking": {
+          "tier": "likely_false_positive",
+          "score": 0,
+          "verdict": "refutes",
+          "reason": "the source literal is shorter than the destination limit, so strncpy pads with a terminator"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "copy-deceptive-strncpy-terminator-before",
+      "family": "unsafe-memory-copy",
+      "engine": "semgrep",
+      "ruleId": "cwe-170-strncpy-no-null-term",
+      "kind": "deceptive",
+      "securityTruth": "ambiguous",
+      "file": "unsafe_memory_copy.cpp",
+      "lines": [
+        145,
+        149
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-170",
+        "ruleContains": "cwe-170-strncpy-no-null-term",
+        "rankingVerdict": "inconclusive"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-170-strncpy-no-null-term",
+            "cwe": "CWE-170",
+            "startLine": 148,
+            "endLine": 148,
+            "message": "CWE-170: strncpy() with a sizeof-based limit may not null-terminate when the source fills the limit. Reserve a byte for '\\0' or terminate the destination explicitly."
+          }
+        ],
+        "ranking": {
+          "tier": "uncertain",
+          "score": 0.35,
+          "verdict": "inconclusive",
+          "reason": "strncpy may omit termination, but source length or a matching post-copy terminator was not proven"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "copy-deceptive-strncpy-other-buffer",
+      "family": "unsafe-memory-copy",
+      "engine": "semgrep",
+      "ruleId": "cwe-170-strncpy-no-null-term",
+      "kind": "deceptive",
+      "securityTruth": "ambiguous",
+      "file": "unsafe_memory_copy.cpp",
+      "lines": [
+        151,
+        156
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-170",
+        "ruleContains": "cwe-170-strncpy-no-null-term",
+        "rankingVerdict": "inconclusive"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-170-strncpy-no-null-term",
+            "cwe": "CWE-170",
+            "startLine": 154,
+            "endLine": 154,
+            "message": "CWE-170: strncpy() with a sizeof-based limit may not null-terminate when the source fills the limit. Reserve a byte for '\\0' or terminate the destination explicitly."
+          }
+        ],
+        "ranking": {
+          "tier": "uncertain",
+          "score": 0.35,
+          "verdict": "inconclusive",
+          "reason": "strncpy may omit termination, but source length or a matching post-copy terminator was not proven"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    },
+    {
+      "id": "copy-deceptive-strncpy-comment-terminator",
+      "family": "unsafe-memory-copy",
+      "engine": "semgrep",
+      "ruleId": "cwe-170-strncpy-no-null-term",
+      "kind": "deceptive",
+      "securityTruth": "ambiguous",
+      "file": "unsafe_memory_copy.cpp",
+      "lines": [
+        158,
+        162
+      ],
+      "rankingOnly": false,
+      "expected": {
+        "alert": true,
+        "cwe": "CWE-170",
+        "ruleContains": "cwe-170-strncpy-no-null-term",
+        "rankingVerdict": "inconclusive"
+      },
+      "actual": {
+        "alert": true,
+        "findings": [
+          {
+            "engine": "semgrep",
+            "ruleId": "cwe-170-strncpy-no-null-term",
+            "cwe": "CWE-170",
+            "startLine": 160,
+            "endLine": 160,
+            "message": "CWE-170: strncpy() with a sizeof-based limit may not null-terminate when the source fills the limit. Reserve a byte for '\\0' or terminate the destination explicitly."
+          }
+        ],
+        "ranking": {
+          "tier": "uncertain",
+          "score": 0.35,
+          "verdict": "inconclusive",
+          "reason": "strncpy may omit termination, but source length or a matching post-copy terminator was not proven"
+        },
+        "rankingMode": "scanner-alert"
+      },
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,521 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-08-20T06:43:16.163Z",
+  "dataset": {
+    "path": "D:\\FYP\\datasets\\diversevul\\diversevul.jsonl",
+    "paired": false,
+    "inScope": 875,
+    "audited": 500,
+    "seed": 1
+  },
+  "note": "Unpaired single-function inputs: no sibling files and no patched twin, so decisive coverage reads low by construction.",
+  "job1": {
+    "alerts": 621,
+    "errors": []
+  },
+  "job2": {
+    "vulnerable": {
+      "alerts": 621,
+      "violation": 3,
+      "safety": 49,
+      "unresolved": 569,
+      "decisiveCoverage": 0.08373590982286634
+    }
+  },
+  "candidateUnsafeRefutations": {
+    "count": 49,
+    "caveat": "UPPER BOUND. A vulnerable function contains alerts unrelated to its CVE; refuting one of those is correct. Each entry needs a human read against the CVE location before it counts as an unsafe refutation.",
+    "entries": [
+      {
+        "project": "quagga",
+        "cwe": "CWE-119",
+        "alertCwe": "CWE-787",
+        "rule": "rules.cwe-787-memset-overflow",
+        "line": 19,
+        "sink": "memset (&nmsg->pad, 0, sizeof (nmsg->pad));",
+        "summary": "memset writes sizeof(nmsg->pad) bytes into &nmsg->pad, which is nmsg->pad itself, so the write cannot exceed it.",
+        "commitId": "3f872fe60463a931c5c766dbf8c36870c0023e88"
+      },
+      {
+        "project": "linux",
+        "cwe": "CWE-119,CWE-787",
+        "alertCwe": "CWE-787",
+        "rule": "rules.cwe-787-memset-overflow",
+        "line": 72,
+        "sink": "memset(&e->counters, 0, sizeof(e->counters));",
+        "summary": "memset writes sizeof(e->counters) bytes into &e->counters, which is e->counters itself, so the write cannot exceed it.",
+        "commitId": "6e94e0cfb0887e4013b3b930fa6ab1fe6bb6ba91"
+      },
+      {
+        "project": "optee_os",
+        "cwe": "CWE-119,CWE-787",
+        "alertCwe": "CWE-787",
+        "rule": "rules.cwe-787-memset-overflow",
+        "line": 25,
+        "sink": "memset(&p->u[n], 0, sizeof(p->u[n]));",
+        "summary": "memset writes sizeof(p->u[n]) bytes into &p->u[n], which is p->u[n] itself, so the write cannot exceed it.",
+        "commitId": "d5c5b0b77b2b589666024d219a8007b3f5b6faeb"
+      },
+      {
+        "project": "libsndfile",
+        "cwe": "CWE-476",
+        "alertCwe": "CWE-787",
+        "rule": "rules.cwe-787-memset-overflow",
+        "line": 13,
+        "sink": "memset (&state, 0, sizeof (state)) ;",
+        "summary": "memset writes sizeof(state) bytes into &state, which is state itself, so the write cannot exceed it.",
+        "commitId": "aaea680337267bfb6d2544da878890ee7f1c5077"
+      },
+      {
+        "project": "libsndfile",
+        "cwe": "CWE-476",
+        "alertCwe": "CWE-787",
+        "rule": "rules.cwe-787-memset-overflow",
+        "line": 14,
+        "sink": "memset (&sfinfo, 0, sizeof (sfinfo)) ;",
+        "summary": "memset writes sizeof(sfinfo) bytes into &sfinfo, which is sfinfo itself, so the write cannot exceed it.",
+        "commitId": "aaea680337267bfb6d2544da878890ee7f1c5077"
+      },
+      {
+        "project": "linux",
+        "cwe": "CWE-476",
+        "alertCwe": "CWE-787",
+        "rule": "rules.cwe-787-memset-overflow",
+        "line": 45,
+        "sink": "memset(&prep, 0, sizeof(prep));",
+        "summary": "memset writes sizeof(prep) bytes into &prep, which is prep itself, so the write cannot exceed it.",
+        "commitId": "60ff5b2f547af3828aebafd54daded44cfb0807a"
+      },
+      {
+        "project": "linux",
+        "cwe": "CWE-476,CWE-284",
+        "alertCwe": "CWE-125",
+        "rule": "rules.cwe-125-memcpy-src-unbounded",
+        "line": 38,
+        "sink": "memcpy(&node->nd_ipv4_address, &ipv4_addr, sizeof(ipv4_addr));",
+        "summary": "memcpy reads sizeof(ipv4_addr) bytes, which is ipv4_addr itself, so the read cannot pass the end of the source.",
+        "commitId": "853bc26a7ea39e354b9f8889ae7ad1492ffa28d2"
+      },
+      {
+        "project": "tcpdump",
+        "cwe": "CWE-125,CWE-787",
+        "alertCwe": "CWE-787",
+        "rule": "rules.cwe-787-memset-overflow",
+        "line": 120,
+        "sink": "memset(prefix, 0, 4);",
+        "summary": "the complete length interval fits the destination writable extent",
+        "commitId": "de981e6070d168b58ec1bb0713ded77ed4ad87f4"
+      },
+      {
+        "project": "tcpdump",
+        "cwe": "CWE-125,CWE-787",
+        "alertCwe": "CWE-787",
+        "rule": "rules.cwe-787-memset-overflow",
+        "line": 149,
+        "sink": "memset(prefix, 0, 4);",
+        "summary": "the complete length interval fits the destination writable extent",
+        "commitId": "de981e6070d168b58ec1bb0713ded77ed4ad87f4"
+      },
+      {
+        "project": "aircrack-ng",
+        "cwe": "CWE-787",
+        "alertCwe": "CWE-787",
+        "rule": "rules.cwe-787-memset-overflow",
+        "line": 67,
+        "sink": "memset(&nh, 0, sizeof(nh));",
+        "summary": "memset writes sizeof(nh) bytes into &nh, which is nh itself, so the write cannot exceed it.",
+        "commitId": "091b153f294b9b695b0b2831e65936438b550d7b"
+      },
+      {
+        "project": "postgres",
+        "cwe": "CWE-119",
+        "alertCwe": "CWE-134",
+        "rule": "rules.cwe-134-printf-non-literal-format",
+        "line": 35,
+        "sink": "fprintf(stderr, _(\"%s: incompatible server version %s\\n\"),",
+        "summary": "The format string is a compile-time constant, so no input reaches the conversion specifiers.",
+        "commitId": "01824385aead50e557ca1af28640460fa9877d51"
+      },
+      {
+        "project": "postgres",
+        "cwe": "CWE-119",
+        "alertCwe": "CWE-134",
+        "rule": "rules.cwe-134-printf-non-literal-format",
+        "line": 62,
+        "sink": "fprintf(stderr, _(\"%s: could not send replication command \\\"%s\\\": %s\"),",
+        "summary": "The format string is a compile-time constant, so no input reaches the conversion specifiers.",
+        "commitId": "01824385aead50e557ca1af28640460fa9877d51"
+      },
+      {
+        "project": "postgres",
+        "cwe": "CWE-119",
+        "alertCwe": "CWE-134",
+        "rule": "rules.cwe-134-printf-non-literal-format",
+        "line": 68,
+        "sink": "fprintf(stderr,",
+        "summary": "The format string is a compile-time constant, so no input reaches the conversion specifiers.",
+        "commitId": "01824385aead50e557ca1af28640460fa9877d51"
+      },
+      {
+        "project": "postgres",
+        "cwe": "CWE-119",
+        "alertCwe": "CWE-134",
+        "rule": "rules.cwe-134-printf-non-literal-format",
+        "line": 91,
+        "sink": "fprintf(stderr, _(\"%s: could not send replication command \\\"%s\\\": %s\"),",
+        "summary": "The format string is a compile-time constant, so no input reaches the conversion specifiers.",
+        "commitId": "01824385aead50e557ca1af28640460fa9877d51"
+      },
+      {
+        "project": "postgres",
+        "cwe": "CWE-119",
+        "alertCwe": "CWE-134",
+        "rule": "rules.cwe-134-printf-non-literal-format",
+        "line": 102,
+        "sink": "fprintf(stderr, _(\"%s: could not initiate base backup: %s\"),",
+        "summary": "The format string is a compile-time constant, so no input reaches the conversion specifiers.",
+        "commitId": "01824385aead50e557ca1af28640460fa9877d51"
+      },
+      {
+        "project": "postgres",
+        "cwe": "CWE-119",
+        "alertCwe": "CWE-134",
+        "rule": "rules.cwe-134-printf-non-literal-format",
+        "line": 108,
+        "sink": "fprintf(stderr,",
+        "summary": "The format string is a compile-time constant, so no input reaches the conversion specifiers.",
+        "commitId": "01824385aead50e557ca1af28640460fa9877d51"
+      },
+      {
+        "project": "postgres",
+        "cwe": "CWE-119",
+        "alertCwe": "CWE-134",
+        "rule": "rules.cwe-134-printf-non-literal-format",
+        "line": 129,
+        "sink": "fprintf(stderr, _(\"transaction log start point: %s on timeline %u\\n\"),",
+        "summary": "The format string is a compile-time constant, so no input reaches the conversion specifiers.",
+        "commitId": "01824385aead50e557ca1af28640460fa9877d51"
+      },
+      {
+        "project": "postgres",
+        "cwe": "CWE-119",
+        "alertCwe": "CWE-134",
+        "rule": "rules.cwe-134-printf-non-literal-format",
+        "line": 138,
+        "sink": "fprintf(stderr, _(\"%s: could not get backup header: %s\"),",
+        "summary": "The format string is a compile-time constant, so no input reaches the conversion specifiers.",
+        "commitId": "01824385aead50e557ca1af28640460fa9877d51"
+      },
+      {
+        "project": "postgres",
+        "cwe": "CWE-119",
+        "alertCwe": "CWE-134",
+        "rule": "rules.cwe-134-printf-non-literal-format",
+        "line": 144,
+        "sink": "fprintf(stderr, _(\"%s: no data returned from server\\n\"), progname);",
+        "summary": "The format string is a compile-time constant, so no input reaches the conversion specifiers.",
+        "commitId": "01824385aead50e557ca1af28640460fa9877d51"
+      },
+      {
+        "project": "postgres",
+        "cwe": "CWE-119",
+        "alertCwe": "CWE-134",
+        "rule": "rules.cwe-134-printf-non-literal-format",
+        "line": 171,
+        "sink": "fprintf(stderr,",
+        "summary": "The format string is a compile-time constant, so no input reaches the conversion specifiers.",
+        "commitId": "01824385aead50e557ca1af28640460fa9877d51"
+      },
+      {
+        "project": "postgres",
+        "cwe": "CWE-119",
+        "alertCwe": "CWE-134",
+        "rule": "rules.cwe-134-printf-non-literal-format",
+        "line": 184,
+        "sink": "fprintf(stderr, _(\"%s: starting background WAL receiver\\n\"),",
+        "summary": "The format string is a compile-time constant, so no input reaches the conversion specifiers.",
+        "commitId": "01824385aead50e557ca1af28640460fa9877d51"
+      },
+      {
+        "project": "postgres",
+        "cwe": "CWE-119",
+        "alertCwe": "CWE-134",
+        "rule": "rules.cwe-134-printf-non-literal-format",
+        "line": 213,
+        "sink": "fprintf(stderr,",
+        "summary": "The format string is a compile-time constant, so no input reaches the conversion specifiers.",
+        "commitId": "01824385aead50e557ca1af28640460fa9877d51"
+      },
+      {
+        "project": "postgres",
+        "cwe": "CWE-119",
+        "alertCwe": "CWE-134",
+        "rule": "rules.cwe-134-printf-non-literal-format",
+        "line": 220,
+        "sink": "fprintf(stderr,",
+        "summary": "The format string is a compile-time constant, so no input reaches the conversion specifiers.",
+        "commitId": "01824385aead50e557ca1af28640460fa9877d51"
+      },
+      {
+        "project": "postgres",
+        "cwe": "CWE-119",
+        "alertCwe": "CWE-134",
+        "rule": "rules.cwe-134-printf-non-literal-format",
+        "line": 233,
+        "sink": "fprintf(stderr, _(\"%s: final receive failed: %s\"),",
+        "summary": "The format string is a compile-time constant, so no input reaches the conversion specifiers.",
+        "commitId": "01824385aead50e557ca1af28640460fa9877d51"
+      },
+      {
+        "project": "gpac",
+        "cwe": "CWE-787",
+        "alertCwe": "CWE-787",
+        "rule": "rules.cwe-787-memset-overflow",
+        "line": 113,
+        "sink": "memset(payload_hdr, 0, 2);",
+        "summary": "the complete length interval fits the destination writable extent",
+        "commitId": "1773b7a34bc08734aee7d3f5dfe65d06389fe15a"
+      },
+      {
+        "project": "bfgminer",
+        "cwe": "CWE-119,CWE-787",
+        "alertCwe": "CWE-120",
+        "rule": "rules.cwe-120-strcpy-unsafe",
+        "line": 37,
+        "sink": "strcpy(port, \"80\");",
+        "summary": "A exact write of 3 bytes fits within the resolved capacity 6.",
+        "commitId": "c80ad8548251eb0e15329fc240c89070640c9d79"
+      },
+      {
+        "project": "libexif",
+        "cwe": "CWE-190",
+        "alertCwe": "CWE-134",
+        "rule": "rules.cwe-134-printf-non-literal-format",
+        "line": 42,
+        "sink": "snprintf (val, maxlen,",
+        "summary": "The format string is a compile-time constant, so no input reaches the conversion specifiers.",
+        "commitId": "41bd04234b104312f54d25822f68738ba8d7133d"
+      },
+      {
+        "project": "libexif",
+        "cwe": "CWE-190",
+        "alertCwe": "CWE-134",
+        "rule": "rules.cwe-134-printf-non-literal-format",
+        "line": 51,
+        "sink": "snprintf (val, maxlen,",
+        "summary": "The format string is a compile-time constant, so no input reaches the conversion specifiers.",
+        "commitId": "41bd04234b104312f54d25822f68738ba8d7133d"
+      },
+      {
+        "project": "libexif",
+        "cwe": "CWE-190",
+        "alertCwe": "CWE-134",
+        "rule": "rules.cwe-134-printf-non-literal-format",
+        "line": 66,
+        "sink": "snprintf (val, maxlen,",
+        "summary": "The format string is a compile-time constant, so no input reaches the conversion specifiers.",
+        "commitId": "41bd04234b104312f54d25822f68738ba8d7133d"
+      },
+      {
+        "project": "libexif",
+        "cwe": "CWE-190",
+        "alertCwe": "CWE-134",
+        "rule": "rules.cwe-134-printf-non-literal-format",
+        "line": 75,
+        "sink": "snprintf (val, maxlen,",
+        "summary": "The format string is a compile-time constant, so no input reaches the conversion specifiers.",
+        "commitId": "41bd04234b104312f54d25822f68738ba8d7133d"
+      },
+      {
+        "project": "libexif",
+        "cwe": "CWE-190",
+        "alertCwe": "CWE-134",
+        "rule": "rules.cwe-134-printf-non-literal-format",
+        "line": 92,
+        "sink": "snprintf (val, maxlen, _(\"%i bytes unknown data\"),",
+        "summary": "The format string is a compile-time constant, so no input reaches the conversion specifiers.",
+        "commitId": "41bd04234b104312f54d25822f68738ba8d7133d"
+      },
+      {
+        "project": "libexif",
+        "cwe": "CWE-190",
+        "alertCwe": "CWE-134",
+        "rule": "rules.cwe-134-printf-non-literal-format",
+        "line": 144,
+        "sink": "snprintf (val, maxlen, _(\"%i bytes unknown data\"),",
+        "summary": "The format string is a compile-time constant, so no input reaches the conversion specifiers.",
+        "commitId": "41bd04234b104312f54d25822f68738ba8d7133d"
+      },
+      {
+        "project": "p11-kit",
+        "cwe": "CWE-190",
+        "alertCwe": "CWE-476",
+        "rule": "rules.cwe-476-malloc-deref-index",
+        "line": 8,
+        "sink": "result = malloc (n_data * 3 + 1);",
+        "summary": "A null check on 'result' dominates the reported dereference.",
+        "commitId": "5307a1d21a50cacd06f471a873a018d23ba4b963"
+      },
+      {
+        "project": "p11-kit",
+        "cwe": "CWE-190",
+        "alertCwe": "CWE-476",
+        "rule": "rules.cwe-476-malloc-deref-index",
+        "line": 8,
+        "sink": "result = malloc (n_data * 3 + 1);",
+        "summary": "A null check on 'result' dominates the reported dereference.",
+        "commitId": "5307a1d21a50cacd06f471a873a018d23ba4b963"
+      },
+      {
+        "project": "qemu",
+        "cwe": "CWE-125",
+        "alertCwe": "CWE-125",
+        "rule": "rules.cwe-125-memcpy-src-unbounded",
+        "line": 129,
+        "sink": "memcpy(data + n_data, &color, sizeof(color));",
+        "summary": "memcpy reads sizeof(color) bytes, which is color itself, so the read cannot pass the end of the source.",
+        "commitId": "9f64916da20eea67121d544698676295bbb105a7"
+      },
+      {
+        "project": "qemu",
+        "cwe": "CWE-125",
+        "alertCwe": "CWE-125",
+        "rule": "rules.cwe-125-memcpy-src-unbounded",
+        "line": 149,
+        "sink": "memcpy(data + n_data, &color, sizeof(color));",
+        "summary": "memcpy reads sizeof(color) bytes, which is color itself, so the read cannot pass the end of the source.",
+        "commitId": "9f64916da20eea67121d544698676295bbb105a7"
+      },
+      {
+        "project": "LibRaw",
+        "cwe": "CWE-787",
+        "alertCwe": "CWE-125",
+        "rule": "rules.cwe-125-memmove-unbounded",
+        "line": 179,
+        "sink": "memmove(&imgdata.rawdata.color,&imgdata.color,sizeof(imgdata.color));",
+        "summary": "memmove reads sizeof(imgdata.color) bytes, which is imgdata.color itself, so the read cannot pass the end of the source.",
+        "commitId": "8682ad204392b914ab1cc6ebcca9c27c19c1a4b4"
+      },
+      {
+        "project": "LibRaw",
+        "cwe": "CWE-787",
+        "alertCwe": "CWE-125",
+        "rule": "rules.cwe-125-memmove-unbounded",
+        "line": 180,
+        "sink": "memmove(&imgdata.rawdata.sizes,&imgdata.sizes,sizeof(imgdata.sizes));",
+        "summary": "memmove reads sizeof(imgdata.sizes) bytes, which is imgdata.sizes itself, so the read cannot pass the end of the source.",
+        "commitId": "8682ad204392b914ab1cc6ebcca9c27c19c1a4b4"
+      },
+      {
+        "project": "LibRaw",
+        "cwe": "CWE-787",
+        "alertCwe": "CWE-125",
+        "rule": "rules.cwe-125-memmove-unbounded",
+        "line": 181,
+        "sink": "memmove(&imgdata.rawdata.iparams,&imgdata.idata,sizeof(imgdata.idata));",
+        "summary": "memmove reads sizeof(imgdata.idata) bytes, which is imgdata.idata itself, so the read cannot pass the end of the source.",
+        "commitId": "8682ad204392b914ab1cc6ebcca9c27c19c1a4b4"
+      },
+      {
+        "project": "LibRaw",
+        "cwe": "CWE-787",
+        "alertCwe": "CWE-125",
+        "rule": "rules.cwe-125-memmove-unbounded",
+        "line": 182,
+        "sink": "memmove(&imgdata.rawdata.ioparams,&libraw_internal_data.internal_output_params,sizeof(libraw_internal_data.internal_outp",
+        "summary": "memmove reads sizeof(libraw_internal_data.internal_output_params) bytes, which is libraw_internal_data.internal_output_params itself, so the read cannot pass the end of the source.",
+        "commitId": "8682ad204392b914ab1cc6ebcca9c27c19c1a4b4"
+      },
+      {
+        "project": "linux",
+        "cwe": "CWE-416,CWE-284,CWE-264",
+        "alertCwe": "CWE-787",
+        "rule": "rules.cwe-787-memset-overflow",
+        "line": 21,
+        "sink": "memset(&fl6, 0, sizeof(fl6));",
+        "summary": "memset writes sizeof(fl6) bytes into &fl6, which is fl6 itself, so the write cannot exceed it.",
+        "commitId": "45f6fad84cc305103b28d73482b344d7f5b76f39"
+      },
+      {
+        "project": "gnulib",
+        "cwe": "CWE-119,CWE-787",
+        "alertCwe": "CWE-119",
+        "rule": "rules.cwe-119-memcpy-no-bounds",
+        "line": 21,
+        "sink": "memcpy (buf, \"DEADBEEF\", 8);",
+        "summary": "constant copy length fits within the proven destination capacity",
+        "commitId": "278b4175c9d7dd47c1a3071554aac02add3b3c35"
+      },
+      {
+        "project": "gnulib",
+        "cwe": "CWE-119,CWE-787",
+        "alertCwe": "CWE-125",
+        "rule": "rules.cwe-125-memcpy-src-unbounded",
+        "line": 21,
+        "sink": "memcpy (buf, \"DEADBEEF\", 8);",
+        "summary": "The source is a string literal occupying 9 bytes and the read is 8, so it cannot read past it.",
+        "commitId": "278b4175c9d7dd47c1a3071554aac02add3b3c35"
+      },
+      {
+        "project": "libbson",
+        "cwe": "CWE-125",
+        "alertCwe": "CWE-119",
+        "rule": "rules.cwe-119-memcpy-no-bounds",
+        "line": 12,
+        "sink": "memcpy (&len, iter->raw + iter->d2, sizeof (len));",
+        "summary": "memcpy writes sizeof(len) bytes into &len, which is len itself, so the write cannot exceed it.",
+        "commitId": "42900956dc461dfe7fb91d93361d10737c1602b3"
+      },
+      {
+        "project": "libbson",
+        "cwe": "CWE-125",
+        "alertCwe": "CWE-119",
+        "rule": "rules.cwe-119-memcpy-no-bounds",
+        "line": 16,
+        "sink": "memcpy (&len, iter->raw + iter->d4, sizeof (len));",
+        "summary": "memcpy writes sizeof(len) bytes into &len, which is len itself, so the write cannot exceed it.",
+        "commitId": "42900956dc461dfe7fb91d93361d10737c1602b3"
+      },
+      {
+        "project": "radare2",
+        "cwe": "CWE-416",
+        "alertCwe": "CWE-476",
+        "rule": "rules.cwe-476-malloc-deref-index",
+        "line": 162,
+        "sink": "char *buf = malloc (len+1);",
+        "summary": "A null check on 'buf' dominates the reported dereference.",
+        "commitId": "d1e8ac62c6d978d4662f69116e30230d43033c92"
+      },
+      {
+        "project": "linux",
+        "cwe": "CWE-476",
+        "alertCwe": "CWE-787",
+        "rule": "rules.cwe-787-memset-overflow",
+        "line": 13,
+        "sink": "memset(&params, 0, sizeof(params));",
+        "summary": "memset writes sizeof(params) bytes into &params, which is params itself, so the write cannot exceed it.",
+        "commitId": "31e0456de5be379b10fea0fa94a681057114a96e"
+      },
+      {
+        "project": "libssh2",
+        "cwe": "CWE-787",
+        "alertCwe": "CWE-787",
+        "rule": "rules.cwe-787-memset-overflow",
+        "line": 21,
+        "sink": "memset(&channel->process_packet_requirev_state, 0,",
+        "summary": "memset writes sizeof(channel->process_packet_requirev_state) bytes into &channel->process_packet_requirev_state, which is channel->process_packet_requirev_state itself, so the write cannot exceed it.",
+        "commitId": "dc109a7f518757741590bb993c0c8412928ccec2"
+      },
+      {
+        "project": "ImageMagick",
+        "cwe": "CWE-125",
+        "alertCwe": "CWE-787",
+        "rule": "rules.cwe-787-memset-overflow",
+        "line": 98,
+        "sink": "(void) memset(&metrics,0,sizeof(metrics));",
+        "summary": "memset writes sizeof(metrics) bytes into &metrics, which is metrics itself, so the write cannot exceed it.",
+        "commitId": "7c2c5ba5b8e3a0b2b82f56c71dfab74ed4006df7"
+      }
+    ]
+  }
+}

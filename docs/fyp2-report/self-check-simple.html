@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>8-case check</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #1a1a1a; background: #fafafa; }
+  h1 { font-size: 1.5rem; margin-bottom: .25rem; }
+  .how { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 1rem 1.25rem; }
+  .card { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 1rem 1.25rem; margin: 1.25rem 0; }
+  .card h2 { font-size: 1.1rem; margin: 0 0 .5rem; }
+  .label { font-weight: 600; margin-top: .75rem; }
+  pre { background: #f3f3f3; padding: .6rem .8rem; border-radius: 6px; overflow-x: auto; font-size: .85rem; margin: .25rem 0; }
+  .alert { background: #fff4d6; }
+  .del { color: #b00020; } .add { color: #0a7a2f; }
+  .btns { margin-top: .75rem; display: flex; gap: .5rem; flex-wrap: wrap; }
+  button { font-size: 1rem; padding: .45rem 1.1rem; border-radius: 6px; border: 1px solid #999; background: #fff; cursor: pointer; }
+  button.on[data-v="Yes"] { background: #0a7a2f; color: #fff; border-color: #0a7a2f; }
+  button.on[data-v="No"] { background: #b00020; color: #fff; border-color: #b00020; }
+  button.on[data-v="Not sure"] { background: #555; color: #fff; border-color: #555; }
+  a { color: #0645ad; }
+  #result { width: 100%; height: 9rem; font-family: monospace; font-size: .85rem; }
+</style>
+</head>
+<body>
+<h1>Check 8 cases: one question each</h1>
+<div class="how">
+<p>In each case, an AI judge looked at the <b>highlighted line</b> and said <b>"this is safe, not a bug"</b>.
+The project later fixed a real bug in that same function. The box below the line shows what the fix changed
+(<span class="del">red = removed</span>, <span class="add">green = added</span>).</p>
+<p><b>Your only question:</b> <i>Does the fix change the highlighted line itself, or a check that controls whether that line can go wrong?</i></p>
+<ul>
+<li><b>Yes</b> means the AI judge was wrong to call it safe.</li>
+<li><b>No</b> means the fix is about something else, so the AI judge's "safe" may be fine.</li>
+</ul>
+<p>Click Yes, No or Not sure for each case. Your answers appear in a box at the bottom; copy that box into the chat.</p>
+</div>
+
+<div class="card" data-id="1">
+<h2>1. vim (text editor)</h2>
+<div class="label">Line the AI judge called safe:</div>
+<pre class="alert">(*array)[t++] = atoi((char *)cp);</pre>
+<div class="label">What the fix changed:</div>
+<pre><span class="del">-	(*array)[t++] = atoi((char *)cp);</span>
+<span class="add">+	int n = atoi((char *)cp);
++	if (n &lt; 0 || n &gt; 9999)
++	{
++	    semsg(_(e_invarg2), cp);
++	    return FAIL;
++	}
++	(*array)[t++] = n;</span></pre>
+<a href="https://github.com/vim/vim/commit/b7081e135a16091c93f6f5f7525a5c58fb7ca9f9" target="_blank">Full fix on GitHub</a>
+<div class="btns"><button data-v="Yes">Yes</button><button data-v="No">No</button><button data-v="Not sure">Not sure</button></div>
+</div>
+
+<div class="card" data-id="2">
+<h2>2. Android (base64 decoder)</h2>
+<div class="label">Line the AI judge called safe:</div>
+<pre class="alert">out[j++] = (accum &gt;&gt; 16);</pre>
+<div class="label">What the fix changed:</div>
+<pre><span class="del">-            out[j++] = (accum &gt;&gt; 16);</span>
+<span class="add">+            if (j &lt; outLen) { out[j++] = (accum &gt;&gt; 16); }</span>
+             if (j &lt; outLen) { out[j++] = (accum &gt;&gt; 8) &amp; 0xff; }
+             if (j &lt; outLen) { out[j++] = accum &amp; 0xff; }</pre>
+<a href="https://android.googlesource.com/platform/frameworks/av/+/552a3b5df2a6876d10da20f72e4cc0d44ac2c790" target="_blank">Full fix on Android Git</a>
+<div class="btns"><button data-v="Yes">Yes</button><button data-v="No">No</button><button data-v="Not sure">Not sure</button></div>
+</div>
+
+<div class="card" data-id="3">
+<h2>3. libebml (video container library)</h2>
+<div class="label">Line the AI judge called safe:</div>
+<pre class="alert">memmove(&amp;PossibleIdNSize[0], &amp;PossibleIdNSize[1], ReadIndex);</pre>
+<div class="label">What the fix changed (the loop condition right after that line):</div>
+<pre>    ReadIndex = SizeIdx - 1;
+    memmove(&amp;PossibleIdNSize[0], &amp;PossibleIdNSize[1], ReadIndex);
+    UpperLevel = UpperLevel_original;
+<span class="del">-  } while ( MaxDataSize &gt; DataStream.getFilePointer() - SizeIdx + PossibleID_Length );</span>
+<span class="add">+  } while ( MaxDataSize &gt;= ReadSize );</span></pre>
+<a href="https://github.com/Matroska-Org/libebml/commit/b66ca475be967547af9a3784e720fbbacd381be6" target="_blank">Full fix on GitHub</a>
+<div class="btns"><button data-v="Yes">Yes</button><button data-v="No">No</button><button data-v="Not sure">Not sure</button></div>
+</div>
+
+<div class="card" data-id="4">
+<h2>4. file (file-type detector)</h2>
+<div class="label">Line the AI judge called safe (copies into a 20-byte buffer <code>desc</code>):</div>
+<pre class="alert">(void)memcpy(desc, &amp;nbuf[doff], descsz);</pre>
+<div class="label">What the fix changed (the check that decides whether that copy runs):</div>
+<pre><span class="del">-	    type == NT_GNU_BUILD_ID &amp;&amp; (descsz &gt;= 4 || descsz &lt;= 20)) {</span>
+<span class="add">+	    type == NT_GNU_BUILD_ID &amp;&amp; (descsz &gt;= 4 &amp;&amp; descsz &lt;= 20)) {</span>
+		uint8_t desc[20];</pre>
+<a href="https://github.com/file/file/commit/35c94dc6acc418f1ad7f6241a6680e5327495793" target="_blank">Full fix on GitHub</a>
+<div class="btns"><button data-v="Yes">Yes</button><button data-v="No">No</button><button data-v="Not sure">Not sure</button></div>
+</div>
+
+<div class="card" data-id="5">
+<h2>5. vim (text editor), second case</h2>
+<div class="label">Line the AI judge called safe:</div>
+<pre class="alert">sprintf(numbuf, "%d", ++func_nr);</pre>
+<div class="label">What the fix changed (the only code changes in the function file):</div>
+<pre><span class="del">-	    vim_free(*line_to_free);</span>
+ 	    if (eap-&gt;getline == NULL)
+ 		theline = getcmdline(':', 0L, indent, getline_options);
+ 	    ...
+<span class="add">+	    if (*eap-&gt;cmdlinep == *line_to_free)
++		*eap-&gt;cmdlinep = theline;
++	    vim_free(*line_to_free);</span>
+ ...
+<span class="del">-			if (*line_to_free != NULL)</span>
+<span class="add">+			if (*line_to_free != NULL
++					    &amp;&amp; *eap-&gt;cmdlinep != *line_to_free)</span>
+ ...
+<span class="del">-	if (cmdline != NULL)</span>
+<span class="add">+	if (eap.nextcmd != NULL)</span></pre>
+<a href="https://github.com/vim/vim/commit/9c23f9bb5fe435b28245ba8ac65aa0ca6b902c04" target="_blank">Full fix on GitHub</a>
+<div class="btns"><button data-v="Yes">Yes</button><button data-v="No">No</button><button data-v="Not sure">Not sure</button></div>
+</div>
+
+<div class="card" data-id="6">
+<h2>6. Pillow (Python image library, C part)</h2>
+<div class="label">Line the AI judge called safe:</div>
+<pre class="alert">state-&gt;bytes = row_byte_size * tile_length;</pre>
+<div class="label">What the fix changed:</div>
+<pre>        row_byte_size = (tile_width * state-&gt;bits + 7) / 8;
+<span class="del">-        state-&gt;bytes = row_byte_size * tile_length;
+-        /* overflow check for malloc */
+-        if (state-&gt;bytes &gt; INT_MAX - 1) {</span>
+<span class="add">+        /* overflow check for realloc */
++        if (INT_MAX / row_byte_size &lt; tile_length) {</span>
+             state-&gt;errcode = IMAGING_CODEC_MEMORY;
+             TIFFClose(tiff);
+             return -1;
+         }
+<span class="add">+        state-&gt;bytes = row_byte_size * tile_length;</span></pre>
+<a href="https://github.com/python-pillow/Pillow/commit/4e2def2539ec13e53a82e06c4b3daf00454100c4" target="_blank">Full fix on GitHub</a>
+<div class="btns"><button data-v="Yes">Yes</button><button data-v="No">No</button><button data-v="Not sure">Not sure</button></div>
+</div>
+
+<div class="card" data-id="7">
+<h2>7. libxsmm (maths library)</h2>
+<div class="label">Line the AI judge called safe (the alert: memory is allocated from a count read from a file):</div>
+<pre class="alert">*o_row_idx = (unsigned int*) malloc(sizeof(unsigned int) * (*o_row_count + 1));</pre>
+<div class="label">What the fix changed (the check just above that line):</div>
+<pre><span class="del">-        if ( sscanf(l_line, "%u %u %u", o_row_count, o_column_count, o_element_count) == 3 ) {</span>
+<span class="add">+        if (3 == sscanf(l_line, "%u %u %u", o_row_count, o_column_count, o_element_count) &amp;&amp;
++            0 != *o_row_count &amp;&amp; 0 != *o_column_count &amp;&amp; 0 != *o_element_count)
++        {</span>
+           *o_column_idx = (unsigned int*) malloc(sizeof(unsigned int) * (*o_element_count));
+           *o_row_idx = (unsigned int*) malloc(sizeof(unsigned int) * (*o_row_count + 1));</pre>
+<a href="https://github.com/libxsmm/libxsmm/commit/151481489192e6d1997f8bde52c5c425ea41741d" target="_blank">Full fix on GitHub</a>
+<div class="btns"><button data-v="Yes">Yes</button><button data-v="No">No</button><button data-v="Not sure">Not sure</button></div>
+</div>
+
+<div class="card" data-id="8">
+<h2>8. Linux kernel (KVM virtualisation)</h2>
+<div class="label">Line the AI judge called safe:</div>
+<pre class="alert">kvm_arch_vcpu_destroy(vcpu);</pre>
+<div class="label">What the fix changed (the order of two lines):</div>
+<pre> static void kvm_vcpu_destroy(struct kvm_vcpu *vcpu)
+ {
+<span class="del">-	kvm_dirty_ring_free(&amp;vcpu-&gt;dirty_ring);</span>
+ 	kvm_arch_vcpu_destroy(vcpu);
+<span class="add">+	kvm_dirty_ring_free(&amp;vcpu-&gt;dirty_ring);</span></pre>
+<a href="https://github.com/torvalds/linux/commit/5593473a1e6c743764b08e3b6071cb43b5cfa6c4" target="_blank">Full fix on GitHub</a>
+<div class="btns"><button data-v="Yes">Yes</button><button data-v="No">No</button><button data-v="Not sure">Not sure</button></div>
+</div>
+
+<h2>Your answers (copy this into the chat)</h2>
+<textarea id="result" readonly></textarea>
+
+<script>
+const answers = {};
+function render() {
+  const lines = [];
+  for (let i = 1; i <= 8; i++) { lines.push(`${i}: ${answers[i] || '(not answered)'}`); }
+  document.getElementById('result').value = lines.join('\n');
+}
+document.querySelectorAll('.card').forEach(card => {
+  card.querySelectorAll('button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      card.querySelectorAll('button').forEach(b => b.classList.remove('on'));
+      btn.classList.add('on');
+      answers[card.dataset.id] = btn.dataset.v;
+      render();
+    });
+  });
+});
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,338 @@
+Explain & fix provider
+￼
+Uses the configured model for explanations and fixes.
+← Back to Overview
+All alerts · 1 of 1 alerts
+Code check unresolved
+Review priority 100
+repair-workspace/
+main.cpp:4
+CWE-416
+Memory may have been previously freed by [delete](1).Memory may have been previ…
+Contract adjudication for pointer lifetime ran but found no usable fact to decide whether the alert is valid. It needs a usable pointer lifetime fact or condition for a verdict. Scanner/path evidence is separate and may still support this alert. Independent repair verification is separate.Contract adjudication for poi…
+Hide the evidence
+Why this alert was raised
+The scanner reported a possible issue at this location. Supporting evidence is not proof of exploitability.
+Evidence supporting this alert
+Scanner and path evidence supports the candidate alert; contract adjudication and repair verification are separate stages.
+Memory lifetime check
+The code accesses value after it is released.
+Analysis source agreement
+1 scanner (CodeQL) and VulsDetector's own memory check reported this alert.
+Analyzer path
+The analyzer traced 2 steps through the code; see path below.
+Code at this location
+int read_after_delete_vulnerable() {
+    int *value = new int(42);
+    delete value;
+    return *value;
+}
+Analyzer path · 2 steps
+The analyzer traced these steps through the code. A path is context, not proof by itself.
+1. SOURCEd:\FYP\task-evidence\recall-coverage-v3\ui-new-acceptance-sol-2026-10-06\repair-workspace\main.cpp:3 — pointer to operator delete output argument
+2. SINKd:\FYP\task-evidence\recall-coverage-v3\ui-new-acceptance-sol-2026-10-06\repair-workspace\main.cpp:4 — value
+Model assessment
+Advisory assessment: Model supports this finding
+SYNTHETIC native acceptance response; no model accuracy claim. Read the saved value before deleting its allocation.
+Model evidence references
+• The source deletes value before the returned dereference.
+D:\FYP\task-evidence\recall-coverage-v3\ui-new-acceptance-sol-2026-10-06\repair-workspace\main.cpp:1-5
+Suggested fix
+int read_after_delete_vulnerable() {
+    int *value = new int(42);
+    int result = *value;
+    delete value;
+    return result;
+}
+Fix verification passed. The certified patch is ready to apply.
+Explained by: Ollama / synthetic-native-repair-fixture
+Cert: bb46810a2941
+Apply verified fix
+Preview diff
+Run deep CodeQL
+Technical detail
+Window: "NUI Final Acceptance — VulsDetector - main.cpp — repair-workspace", App: Code.exe.
+	0 window NUI Final Acceptance — VulsDetector - main.cpp — repair-workspace Secondary Actions: Raise
+		1 pane (disabled)
+		2 region NUI Final Acceptance — VulsDetector - main.cpp — repair-workspace
+			3 region
+				4 region
+					5 region
+						6 button Minimize
+						7 button Maximize
+						8 button Close
+					9 region
+						10 region
+							11 region
+								12 region
+									4434 document NUI Final Acceptance — VulsDetector - main.cpp — repair-workspace Value: vscode-file://vscode-app/c:/Users/sfaiq/AppData/Local/Programs/Microsoft%20VS%20Code/07f806f999/resources/app/out/vs/code/electron-browser/workbench/workbench.html ID: RootWebArea
+										4435 group
+											4436 application
+												4437 group
+												4438 group
+												4439 group
+												4440 menu bar
+													4441 menu item File
+													4442 menu item Edit
+													4443 menu item Selection
+													4444 menu item View
+													4445 menu item Go
+													4446 menu item Run
+													4693 menu item Terminal
+													4694 menu item Help
+												4448 tool bar
+													4870 button Go Back (Alt+LeftArrow)
+													4871 button (disabled) Go Forward (Alt+RightArrow)
+													4872 tool bar Agent Status
+														4873 button Open Quick Access
+														4874 group
+															4875 button Toggle Chat
+																4876 button Toggle Chat
+															4877 group
+																4878 group
+																	4879 button More Actions
+												4456 tool bar
+													4825 button Open in Agents Window (Ctrl+Shift+Alt+A)
+													4826 button Sign In
+												4459 tool bar Title actions
+													4799 button Customize Layout...
+													4800 toggle button Toggle Primary Side Bar (Ctrl+B)
+														5416 text 
+													4802 toggle button Toggle Panel (Ctrl+J)
+														5417 text 
+													4804 toggle button Toggle Secondary Side Bar (Ctrl+Alt+B)
+														5418 text 
+												4464 group
+												4465 group
+												4466 group
+												4467 tab Active View Switcher
+													4468 tab item (selectable) Explorer (Ctrl+Shift+E)
+														4469 group Explorer (Ctrl+Shift+E)
+													4470 tab item (selectable) Search (Ctrl+Shift+F)
+														4471 group Search (Ctrl+Shift+F)
+													4472 tab item (selectable) Source Control (Ctrl+Shift+G)
+														4473 group Source Control (Ctrl+Shift+G)
+													4474 tab item (selectable) Run and Debug (Ctrl+Shift+D)
+														4475 group Run and Debug (Ctrl+Shift+D)
+													4476 tab item (selectable) Extensions (Ctrl+Shift+X)
+														4477 group Extensions (Ctrl+Shift+X)
+												4478 tool bar Manage
+													4479 button Accounts
+														4480 group Accounts
+															4627 text 
+													4481 button Manage
+														4482 group Manage
+															4883 text 
+												4483 heading Explorer
+												4484 tool bar Explorer actions
+													4806 group
+														4807 group
+															4808 button Views and More Actions...
+												4485 tool bar
+												4486 group
+												4487 group
+												4488 button Explorer Section: repair-workspace
+													4489 heading Explorer Section: repair-workspace
+												4490 tree Files Explorer
+													4536 tree item (selectable) .vscode ID: list_id_1_0
+														4537 group D:\FYP\task-evidence\recall-coverage-v3\ui-new-acceptance-sol-2026-10-06\repair-workspace\.vscode
+													4538 tree item (selectable) .vulsdetector-codeql-main ID: list_id_1_1
+														4539 group D:\FYP\task-evidence\recall-coverage-v3\ui-new-acceptance-sol-2026-10-06\repair-workspace\.vulsdetector-codeql-main
+													4540 tree item (selectable) .vulsdetector-reports ID: list_id_1_2
+														4541 group D:\FYP\task-evidence\recall-coverage-v3\ui-new-acceptance-sol-2026-10-06\repair-workspace\.vulsdetector-reports
+													4542 tree item (selectable) .vulsdetector-tmp ID: list_id_1_3
+														4543 group D:\FYP\task-evidence\recall-coverage-v3\ui-new-acceptance-sol-2026-10-06\repair-workspace\.vulsdetector-tmp
+													4544 tree item (selectable) .vulsdetector_codeql.sarif ID: list_id_1_4
+														4545 group D:\FYP\task-evidence\recall-coverage-v3\ui-new-acceptance-sol-2026-10-06\repair-workspace\.vulsdetector_codeql.sarif
+													4546 tree item (selectable) .vulsdetector_compile_main.obj ID: list_id_1_5
+														4547 group D:\FYP\task-evidence\recall-coverage-v3\ui-new-acceptance-sol-2026-10-06\repair-workspace\.vulsdetector_compile_main.obj
+													4548 tree item (selectable) CMakeLists.txt ID: list_id_1_6
+														4549 group D:\FYP\task-evidence\recall-coverage-v3\ui-new-acceptance-sol-2026-10-06\repair-workspace\CMakeLists.txt
+													4550 tree item (selectable) main.cpp ID: list_id_1_7
+														4551 group D:\FYP\task-evidence\recall-coverage-v3\ui-new-acceptance-sol-2026-10-06\repair-workspace\main.cpp • 1 problem in this file
+												4491 button Outline Section
+													4492 heading Outline
+												4493 button Timeline Section
+													4494 heading Timeline
+												4495 group
+												4496 main ID: workbench.parts.editor
+													4497 group
+													4498 group
+														4499 tab
+															4500 tab item (selectable) main.cpp
+																4501 group D:\FYP\task-evidence\recall-coverage-v3\ui-new-acceptance-sol-2026-10-06\repair-workspace\main.cpp • 1 problem in this file
+																4502 tool bar Tab actions
+																	4503 button Close (Ctrl+F4)
+														4504 tool bar Editor actions
+															4884 group
+																4885 group
+																	4886 button More Actions...
+																		4887 text 
+														4508 list
+															4509 list item main.cpp
+																4510 group D:\FYP\task-evidence\recall-coverage-v3\ui-new-acceptance-sol-2026-10-06\repair-workspace\main.cpp • 1 problem in this file
+																	4888 text 
+																	4889 text main.cpp
+													4513 group main.cpp, Editor Group 1
+														4557 code
+															4558 editor (settable, string) main.cpp, Editor Group 1 Value: int read_after_delete_vulnerable() { int *value = new int(42); delete value; return *value; }
+																4842 text int read_after_delete_vulnerable() { int *value = new int(42); delete value; return *value; }
+													4890 group
+														4891 tab
+															4892 tab item (selectable) VulsDetector - main.cpp, Editor Group 2
+																4893 group VulsDetector - main.cpp
+																4894 tool bar Tab actions
+																	4895 button Close (Ctrl+F4)
+														4896 tool bar Editor actions
+															4897 button Split Editor Right (Ctrl+\) [Alt] Split Editor Down
+															4898 group
+																4899 group
+																	4900 button More Actions...
+																		4901 text 
+													4902 group ID: webview-editor-element-d3eeac7d-9729-4247-9a32-578aaeed6a73
+												4517 status ID: workbench.parts.statusbar
+													4518 group remote ID: status.host
+														4519 button remote
+													4691 group Errors: 1 ID: status.problems
+														4692 button Errors: 1
+													4520 group Notifications ID: status.notifications
+														4521 button Notifications
+													4522 group Copilot status ID: chat.statusBarEntry
+														4523 button Copilot status
+													4524 group Screen Reader Optimized ID: status.editor.screenReaderMode
+														4525 button Screen Reader Optimized
+												4526 alert
+													4903 text Info: VulsDetector: Ranked 1 scanner alert(s); every alert remains visible.
+												4527 alert
+												4528 group
+												4529 group
+												4910 group ID: 64689f75-58e3-4f4f-a9ce-73970d6de66d
+													4911 document Value: vscode-webview://02sjolhhohvokihenf2c33o7s6i3ifn591pdfefh2r682olvj1fc/index.html?id=64689f75-58e3-4f4f-a9ce-73970d6de66d&parentId=2&origin=86bf7bef-bb81-4f20-9112-c03fcedc8e69&swVersion=6&extensionId=undefined_publisher.vulsdetector&platform=electron&vscode-resource-base-authority=vscode-resource.vscode-cdn.net&parentOrigin=vscode-file%3A%2F%2Fvscode-app ID: RootWebArea
+														4912 document
+															4913 document VulsDetector - main.cpp Description: VulsDetector - main.cpp ID: active-frame
+																4914 document VulsDetector Results Value: vscode-webview://02sjolhhohvokihenf2c33o7s6i3ifn591pdfefh2r682olvj1fc/index.html?id=64689f75-58e3-4f4f-a9ce-73970d6de66d&parentId=2&origin=86bf7bef-bb81-4f20-9112-c03fcedc8e69&swVersion=6&extensionId=undefined_publisher.vulsdetector&platform=electron&vscode-resource-base-authority=vscode-resource.vscode-cdn.net&parentOrigin=vscode-file%3A%2F%2Fvscode-app ID: RootWebArea
+																	4915 document
+																		4916 header Explanation and fix provider ID: provider-controls
+																			4917 text Explain & fix provider
+																			4918 combo box (settable, string) Explain & fix provider Value: Ollama ID: explainer-provider
+																			4919 status ID: provider-status
+																				4920 text Uses the configured model for explanations and fixes.
+																		4921 group ID: root
+																			5419 button ← Back to Overview
+																			5420 heading All alerts · 1 of 1 alerts
+																			5421 article
+																				5422 section header
+																					5423 text Code check unresolved
+																					5424 group Review priority 100 out of 100; determines inspection order, not exploit probability. Description: Review priority determines inspection order; it is not exploit probability.
+																						5425 text Review priority 100
+																					5426 button d:\FYP\task-evidence\recall-coverage-v3\ui-new-acceptance-sol-2026-10-06\repair-workspace\main.cpp:4 Description: d:\FYP\task-evidence\recall-coverage-v3\ui-new-acceptance-sol-2026-10-06\repair-workspace\main.cpp:4 — Open file in editor
+																					5427 text CWE-416
+																				5428 text Memory may have been previously freed by [delete](1).
+																				5429 text Contract adjudication for pointer lifetime ran but found no usable fact to decide whether the alert is valid. It needs a usable pointer lifetime fact or condition for a verdict. Scanner/path evidence is separate and may still support this alert. Independent repair verification is separate.
+																				5430 button Hide the evidence
+																				5431 region Alert evidence ID: evidence-4637577cf85d8d15032eab169b97fe9a0bcd0957f2b231fa8d601b932800fd28
+																					5432 heading Why this alert was raised
+																					5433 text The scanner reported a possible issue at this location. Supporting evidence is not proof of exploitability.
+																					5434 heading Evidence supporting this alert
+																					5435 text Scanner and path evidence supports the candidate alert; contract adjudication and repair verification are separate stages.
+																					5436 list
+																						5437 list item Memory lifetime checkThe code accesses value after it is released.
+																							5438 text Memory lifetime check
+																							5439 text The code accesses value after it is released.
+																						5440 list item Analysis source agreement1 scanner (CodeQL) and VulsDetector's own memory check reported this alert.
+																							5441 text Analysis source agreement
+																							5442 text 1 scanner (CodeQL) and VulsDetector's own memory check reported this alert.
+																						5443 list item Analyzer pathThe analyzer traced 2 steps through the code; see path below.
+																							5444 text Analyzer path
+																							5445 text The analyzer traced 2 steps through the code; see path below.
+																					5446 heading Code at this location
+																					5447 text int read_after_delete_vulnerable() { int *value = new int(42); delete value; return *value; }
+																					5448 heading Analyzer path · 2 steps
+																					5449 text The analyzer traced these steps through the code. A path is context, not proof by itself.
+																					5450 list
+																						5451 list item SOURCEd:\FYP\task-evidence\recall-coverage-v3\ui-new-acceptance-sol-2026-10-06\repair-workspace\main.cpp:3 — pointer to operator delete output argument
+																							5452 text SOURCE
+																							5453 code Description: Jump to step in editor
+																								5454 text d:\FYP\task-evidence\recall-coverage-v3\ui-new-acceptance-sol-2026-10-06\repair-workspace\main.cpp:3
+																						5455 list item SINKd:\FYP\task-evidence\recall-coverage-v3\ui-new-acceptance-sol-2026-10-06\repair-workspace\main.cpp:4 — value
+																							5456 text SINK
+																							5457 code Description: Jump to step in editor
+																								5458 text d:\FYP\task-evidence\recall-coverage-v3\ui-new-acceptance-sol-2026-10-06\repair-workspace\main.cpp:4
+																					5459 heading Model assessment
+																					5460 text Advisory assessment:
+																					5461 text Model supports this finding
+																					5462 text SYNTHETIC native acceptance response; no model accuracy claim. Read the saved value before deleting its allocation.
+																					5463 heading Model evidence references
+																					5464 list
+																						5465 list item The source deletes value before the returned dereference.D:\FYP\task-evidence\recall-coverage-v3\ui-new-acceptance-sol-2026-10-06\repair-workspace\main.cpp:1-5
+																							5466 text The source deletes value before the returned dereference.
+																							5467 text D:\FYP\task-evidence\recall-coverage-v3\ui-new-acceptance-sol-2026-10-06\repair-workspace\main.cpp:1-5
+																					5468 heading Suggested fix
+																					5469 text int read_after_delete_vulnerable() { int *value = new int(42); int result = *value; delete value; return result; }
+																					5470 text Fix verification passed. The certified patch is ready to apply.
+																					5471 text Explained by: Ollama / synthetic-native-repair-fixture
+																					5472 text Cert:
+																					5473 text bb46810a2941
+																					5474 button Apply verified fix
+																					5475 button Preview diff
+																					5476 button Run deep CodeQL
+																					5477 details
+																						5478 disclosure triangle Technical detail
+																							5479 text Technical detail
+								15 region
+
+Document text: ```
+Explain & fix provider
+￼
+Uses the configured model for explanations and fixes.
+← Back to Overview
+All alerts · 1 of 1 alerts
+Code check unresolved
+Review priority 100
+repair-workspace/
+main.cpp:4
+CWE-416
+Memory may have been previously freed by [delete](1).Memory may have been previ…
+Contract adjudication for pointer lifetime ran but found no usable fact to decide whether the alert is valid. It needs a usable pointer lifetime fact or condition for a verdict. Scanner/path evidence is separate and may still support this alert. Independent repair verification is separate.Contract adjudication for poi…
+Hide the evidence
+Why this alert was raised
+The scanner reported a possible issue at this location. Supporting evidence is not proof of exploitability.
+Evidence supporting this alert
+Scanner and path evidence supports the candidate alert; contract adjudication and repair verification are separate stages.
+Memory lifetime check
+The code accesses value after it is released.
+Analysis source agreement
+1 scanner (CodeQL) and VulsDetector's own memory check reported this alert.
+Analyzer path
+The analyzer traced 2 steps through the code; see path below.
+Code at this location
+int read_after_delete_vulnerable() {
+    int *value = new int(42);
+    delete value;
+    return *value;
+}
+Analyzer path · 2 steps
+The analyzer traced these steps through the code. A path is context, not proof by itself.
+1. SOURCEd:\FYP\task-evidence\recall-coverage-v3\ui-new-acceptance-sol-2026-10-06\repair-workspace\main.cpp:3 — pointer to operator delete output argument
+2. SINKd:\FYP\task-evidence\recall-coverage-v3\ui-new-acceptance-sol-2026-10-06\repair-workspace\main.cpp:4 — value
+Model assessment
+Advisory assessment: Model supports this finding
+SYNTHETIC native acceptance response; no model accuracy claim. Read the saved value before deleting its allocation.
+Model evidence references
+• The source deletes value before the returned dereference.
+D:\FYP\task-evidence\recall-coverage-v3\ui-new-acceptance-sol-2026-10-06\repair-workspace\main.cpp:1-5
+Suggested fix
+int read_after_delete_vulnerable() {
+    int *value = new int(42);
+    int result = *value;
+    delete value;
+    return result;
+}
+Fix verification passed. The certified patch is ready to apply.
+Explained by: Ollama / synthetic-native-repair-fixture
+Cert: bb46810a2941
+Apply verified fix
+Preview diff
+Run deep CodeQL
+Technical detail
+```

@@ -1,0 +1,31 @@
+{
+  "status": "frozen",
+  "records": 30,
+  "labels": {
+    "false_positive": 13,
+    "true_positive": 17
+  },
+  "label_tiers": {
+    "gold_majority_third_adjudicated": 4,
+    "gold_unanimous_double_reviewed": 26
+  },
+  "engines": {
+    "semgrep": 14,
+    "cppcheck": 16
+  },
+  "source_kinds": {
+    "real_patch": 30
+  },
+  "groups": 25,
+  "folds": {
+    "4": 8,
+    "1": 9,
+    "2": 2,
+    "3": 6,
+    "0": 5
+  },
+  "duplicate_record_ids_removed": 0,
+  "content_duplicates_removed": 0,
+  "conflicting_duplicates": 0,
+  "policy": "Only independently agreed manual labels are included. Uncertain, disputed, and single-reviewed records are excluded."
+}

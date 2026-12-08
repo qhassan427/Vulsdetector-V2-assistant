@@ -1,0 +1,91 @@
+\documentclass{fast-nuces-bs}
+%\documentclass{article}
+
+\usepackage{mathptmx}% Times Roman font
+\usepackage[T1]{fontenc}
+\usepackage{sectsty}
+\usepackage{titlesec}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{pdflscape}
+\usepackage{multirow}
+
+\setlength{\emergencystretch}{2em}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\-\do\_}
+\RestyleAlgo{ruled}
+\hypersetup{
+    pdftitle={VulsDetector: A Neuro-Symbolic Framework for C/C++ Vulnerability Detection and Review},
+    pdfauthor={Maham Munir, Faiq Imtiaz, Hassan Ali},
+    pdfsubject={FAST-NUCES BS-FYP Final Report}
+}
+
+% Information about the Thesis 
+% -----------------------------------------------------------------------------
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\department{Department of Computer Science}
+\faculty{Computer Science}
+\degreeyear{2026}
+\degreemonth{December}
+\degreename{Computer Science}
+\campuscity{Islamabad}
+\authorone{Maham Munir}{21I-1231}
+\authortwo{Faiq Imtiaz}{22I-1581}
+\authorthree{Hassan Ali}{22I-7423}
+\supervisor{Mr. Arslan Aslam}
+\sessionduration{2022-2026}
+\deanname{Dr. Dean Computing}
+\directorname{Dr. Director of the Campus}
+\hodname{Dr. Head of Computer Science Department}
+\fypcoordinatorname{Name of FYP Coordinator}
+\title{VulsDetector: A Neuro-Symbolic Framework for C/C++ Vulnerability Detection and Review}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Former document starts below this
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{pgfplots}
+\usepackage{placeins}
+\pgfplotsset{compat=1.18}
+% let large figures share a page with text instead of floating to half-empty pages
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+\usetikzlibrary{positioning,calc,shapes.geometric}
+% chart colours (categorical slots 1 and 2, validated for colour-vision deficiency)
+\definecolor{vdBlue}{HTML}{257DE0}
+\definecolor{vdOrange}{HTML}{F47230}
+\definecolor{vdText}{HTML}{191919}
+\definecolor{vdMuted}{HTML}{666666}
+
+
+\acknowledgements{\begin{center}{\Large\bfseries Acknowledgements}\end{center}\vspace{1em}
+
+We would like to express our sincere gratitude to our supervisor, Mr. Arslan Aslam, for his guidance, feedback, and consistent support throughout both phases of this project.
+
+We thank the authors of the IRIS framework --- Ziyang Li, Saikat Dutta, and Mayur Naik --- for releasing their code and benchmark, which made the FYP-I base-paper reproduction feasible. We also thank the teams behind Semgrep, Cppcheck, CodeQL, and Ollama for the open-source tools that VulsDetector is built on.
+
+Finally, we acknowledge the NIST Juliet test suite and the MegaVul, DiverseVul, PrimeVul, and SecVulEval datasets used in our evaluations, the NVD REST API for CVE enrichment, and the Groq, Gemini, and Kaggle platforms for model access and compute.}
+
+\setabstract{Static analyzers for C/C++ report many warnings that cannot be settled from the flagged code alone, and recent tools ask a language model to decide them. VulsDetector, a VS Code extension that also runs as a CI command-line tool and an MCP server, separates the two jobs: scanners find candidate weaknesses, and a symbolic evidence judge decides a finding only when it can cite the source facts that settle it, abstaining otherwise. Language models explain findings and draft repairs, but never hide a finding, and a repair is applied only after independent compilation, scanner, regression and property checks. Repository facts raised an experimental reviewer's coverage on 110 hard alerts from 60.0\% to 83.6\%. The judge decided 13.8\% of 1,862 findings from unseen C repositories and none of 80 C++ findings; a blind review found two errors in 37 decisive verdicts. On three real-vulnerability datasets an LLM judge decided 80--93\% of alerts against 3--6\% for the evidence judge, but checked samples found five unsafe refutations by the LLM judge and none by the evidence judge. Evidence barely changed repair success (50 versus 48 of 94). A judge that abstains covers less but makes its errors visible and checkable.}
+
+\begin{document}
+
+\include{sections/chapter1}
+\include{sections/chapter2}
+\include{sections/chapter3}
+\include{sections/chapter4}
+\include{sections/conclusions}
+
+\appendix
+\include{sections/appendix1}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{References}
+\bibliographystyle{plain}
+{\sloppy\bibliography{bib}}
+
+\end{document}

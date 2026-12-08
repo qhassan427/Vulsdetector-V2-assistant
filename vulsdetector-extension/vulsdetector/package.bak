@@ -1,0 +1,271 @@
+{
+  "name": "vulsdetector",
+  "displayName": "VulsDetector",
+  "description": "C++ Vulnerability Detection - Semgrep + CodeQL + Local LLM",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:c",
+    "onLanguage:cpp",
+    "onCommand:vulsdetector.scanFile",
+    "onCommand:vulsdetector.scanRepository",
+    "onCommand:vulsdetector.rebuildCodeQLDb",
+    "onCommand:vulsdetector.setGroqApiKey",
+    "onCommand:vulsdetector.setGeminiApiKey",
+    "onCommand:vulsdetector.selectClassifier",
+    "onCommand:vulsdetector.checkOllamaStatus",
+    "onCommand:vulsdetector.checkSetup",
+    "onCommand:vulsdetector.installPreCommitHook",
+    "onCommand:vulsdetector.generateCustomRule",
+    "onCommand:vulsdetector.generateThreatModel"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "vulsdetector.scanFile",
+        "title": "VulsDetector: Scan File"
+      },
+      {
+        "command": "vulsdetector.scanRepository",
+        "title": "VulsDetector: Scan Repository"
+      },
+      {
+        "command": "vulsdetector.rebuildCodeQLDb",
+        "title": "VulsDetector: Rebuild CodeQL Database"
+      },
+      {
+        "command": "vulsdetector.setGroqApiKey",
+        "title": "VulsDetector: Set Groq API Key"
+      },
+      {
+        "command": "vulsdetector.setGeminiApiKey",
+        "title": "VulsDetector: Set Gemini API Key"
+      },
+      {
+        "command": "vulsdetector.selectClassifier",
+        "title": "VulsDetector: Select Classifier"
+      },
+      {
+        "command": "vulsdetector.checkOllamaStatus",
+        "title": "VulsDetector: Check Local Ollama Status"
+      },
+      {
+        "command": "vulsdetector.checkSetup",
+        "title": "VulsDetector: Check Setup Health"
+      },
+      {
+        "command": "vulsdetector.installPreCommitHook",
+        "title": "VulsDetector: Install Pre-Commit Hook (Secrets)"
+      },
+      {
+        "command": "vulsdetector.generateCustomRule",
+        "title": "VulsDetector: Generate Custom Semgrep Rule via AI"
+      },
+      {
+        "command": "vulsdetector.generateThreatModel",
+        "title": "VulsDetector: Generate Project Threat Model"
+      }
+    ],
+    "configuration": {
+      "title": "VulsDetector",
+      "properties": {
+        "vulsdetector.semgrepRulesPath": {
+          "type": "string",
+          "default": "",
+          "description": "Windows path to your Semgrep rules YAML file (e.g. D:\\fyp\\vulsdetector-semgrep-rules-v2.yaml)"
+        },
+        "vulsdetector.semgrepCommand": {
+          "type": "string",
+          "default": "semgrep",
+          "description": "Command or Windows path used to run Semgrep."
+        },
+        "vulsdetector.codeqlCommand": {
+          "type": "string",
+          "default": "codeql",
+          "description": "Command or absolute path used to run the CodeQL CLI."
+        },
+        "vulsdetector.cCompilerCommand": {
+          "type": "string",
+          "default": "gcc",
+          "description": "Command or Windows path used for C syntax checks and CodeQL database builds."
+        "vulsdetector.hfClassifierModelPath": {
+          "type": "string",
+          "default": "",
+          "description": "Local path to the Hugging Face vulnerability classifier model. Can also be set with VULSDETECTOR_HF_MODEL_PATH."
+        },
+        "vulsdetector.hfClassifierThreshold": {
+          "type": "number",
+          "default": 0.3,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Advisory GraphCodeBERT threshold used in model diagnostics. Final alert tiers are assigned by the evidence adjudicator, not this threshold alone."
+        },
+        "vulsdetector.hfClassifierFilterThreshold": {
+          "type": "number",
+          "default": 0.15,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Advisory lower threshold used in model diagnostics. Security alerts are not hidden solely because their model score is below this value."
+        },
+        "vulsdetector.hfClassifierTimeoutMs": {
+          "type": "number",
+          "default": 180000,
+          "minimum": 1000,
+          "description": "Timeout in milliseconds for each batched Hugging Face classifier run."
+        },
+        "vulsdetector.explainerProvider": {
+          "type": "string",
+          "enum": [
+            "ollama",
+            "groq",
+            "gemini",
+            "auto"
+          ],
+          "default": "ollama",
+          "description": "LLM backend for vulnerability explanations."
+        },
+        "vulsdetector.groqApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Groq API key. Cloud mode sends selected source-code snippets to Groq."
+        },
+        "vulsdetector.groqClassifierModel": {
+          "type": "string",
+          "default": "qwen/qwen3-32b",
+          "description": "Groq model used for classifier calls."
+        },
+        "vulsdetector.geminiClassifierModel": {
+          "type": "string",
+          "default": "gemini-3.1-flash-lite",
+          "description": "Gemini model label used when Gemini is selected for classifier display or future classifier calls."
+        },
+        "vulsdetector.groqExplainerModel": {
+          "type": "string",
+          "default": "openai/gpt-oss-120b",
+          "description": "Groq model used for explainer and repair-loop calls."
+        },
+        "vulsdetector.geminiApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Gemini API key. Prefer using VulsDetector: Set Gemini API Key so it is stored securely."
+        },
+        "vulsdetector.geminiExplainerModel": {
+          "type": "string",
+          "default": "gemini-3.1-flash-lite",
+          "description": "Gemini model used when Gemini is selected or Auto fallback reaches Gemini."
+        },
+        "vulsdetector.ollamaExplainerModel": {
+          "type": "string",
+          "default": "vulsdetector-explainer",
+          "description": "Ollama model used for explanation, custom-rule, and threat-model generation."
+        },
+        "vulsdetector.maxAutoGroqExplanations": {
+          "type": "number",
+          "default": 3,
+          "minimum": 0,
+          "description": "Maximum confirmed findings to explain automatically with Groq per scan. Use 0 for no cap."
+        },
+        "vulsdetector.maxRepoExplanations": {
+          "type": "number",
+          "default": 8,
+          "minimum": 0,
+          "description": "Maximum confirmed findings to explain automatically during repository scans. Use 0 for no cap."
+        },
+        "vulsdetector.useTemplateExplanationFallback": {
+          "type": "boolean",
+          "default": false,
+          "description": "Use a scanner-evidence fallback if the selected explainer fails or returns invalid JSON."
+        },
+        "vulsdetector.enableCache": {
+          "type": "boolean",
+          "default": true,
+          "description": "Cache LLM explanations in .vulsdetector-cache.json to save time and API costs."
+        },
+        "vulsdetector.rulesetSelection": {
+          "type": "string",
+          "enum": [
+            "default",
+            "embedded",
+            "custom"
+          ],
+          "default": "default",
+          "description": "Select the ruleset to use. Default uses vulsdetector-semgrep-rules-v2.yaml, embedded uses IoT/Embedded specific rules. Custom uses semgrepRulesPath."
+        },
+        "vulsdetector.enableLiveLinting": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable live linting in the background when you save a C/C++ file using Semgrep. CodeQL and LLM verification are skipped during live linting for performance."
+        },
+        "vulsdetector.liveLintMaxFileSizeKb": {
+          "type": "number",
+          "default": 512,
+          "minimum": 0,
+          "description": "Maximum file size in KiB for live save-time linting. Use 0 to disable the size cap."
+        },
+        "vulsdetector.privacyMode": {
+          "type": "boolean",
+          "default": false,
+          "description": "Strict Local-Only Privacy Mode. Blocks Groq and Gemini at their request boundaries, forces local providers, and requires the Ollama endpoint to use localhost, 127.0.0.1, or ::1."
+        }
+      }
+    },
+    "menus": {
+      "editor/context": [
+        {
+          "command": "vulsdetector.scanFile",
+          "when": "resourceExtname == .cpp || resourceExtname == .cc || resourceExtname == .cxx || resourceExtname == .c || resourceExtname == .h || resourceExtname == .hpp || resourceExtname == .hh || resourceExtname == .hxx",
+          "group": "navigation"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "vulsdetector.scanRepository",
+          "when": "explorerResourceIsFolder",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "npm run check-types && npm run lint && node esbuild.js",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "npm run check-types && npm run lint && node esbuild.js --production",
+    "smoke": "npm run compile && node scripts/smoke_test.cjs",
+    "integration": "npm run compile && node scripts/integration_test.cjs",
+    "integration:fast": "npm run compile && node scripts/integration_test.cjs --skip-codeql",
+    "adjudication:test": "npm run compile-tests && node scripts/adjudication_test.cjs",
+    "dynamic:test": "node scripts/dynamic_test.cjs",
+    "evaluation": "npm run compile-tests && node scripts/evaluate_adjudication.cjs",
+    "evaluation:hf": "npm run compile-tests && node scripts/evaluate_adjudication.cjs --with-hf",
+    "selftest": "npm run smoke && npm run integration",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.7",
+    "@types/node": "^20.19.39",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^8.3.0",
+    "@typescript-eslint/parser": "^8.3.0",
+    "@vscode/test-cli": "^0.0.10",
+    "@vscode/test-electron": "^2.4.1",
+    "esbuild": "^0.23.0",
+    "eslint": "^9.9.1",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^5.5.4",
+    "typescript-eslint": "^8.59.1"
+  }
+}

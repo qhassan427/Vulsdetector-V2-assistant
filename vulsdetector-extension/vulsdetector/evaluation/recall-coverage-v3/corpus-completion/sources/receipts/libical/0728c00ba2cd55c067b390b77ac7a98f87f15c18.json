@@ -1,0 +1,5514 @@
+{
+  "project": "libical/libical",
+  "revision": "0728c00ba2cd55c067b390b77ac7a98f87f15c18",
+  "archiveUrl": "https://codeload.github.com/libical/libical/zip/0728c00ba2cd55c067b390b77ac7a98f87f15c18",
+  "archiveSha256": "2477b74d0cea792e3385d7906333dd8f4aa979cbdce4715149895827eb6d0c03",
+  "archiveBytes": 1591302,
+  "snapshot": "snapshots/libical/0728c00ba2cd55c067b390b77ac7a98f87f15c18",
+  "extractedBytes": 10815874,
+  "files": [
+    {
+      "file": ".clang-format",
+      "sha256": "a5d538a0d1e58e3cc8b631242ff7b0c0d22796f67c5b0dfd4b8ed15404574a94",
+      "bytes": 8470
+    },
+    {
+      "file": ".clang-tidy",
+      "sha256": "0d73005540c3abc4ac4c1048d79dd89fbe8a835f7b9173e5761973191192f93e",
+      "bytes": 50
+    },
+    {
+      "file": ".codespellrc",
+      "sha256": "1aa7d27b8d3833e2d00f6df8ed017d9bb80b11e4ead1df2c217850ac47b0e1e2",
+      "bytes": 154
+    },
+    {
+      "file": ".dir-locals.el",
+      "sha256": "ad984e0411e73207a03115d1d1a2c087b3256771915bddac910380c31e4ca67c",
+      "bytes": 124
+    },
+    {
+      "file": ".editorconfig",
+      "sha256": "0f2a3cfb724640bf88dc6ca9c8d7af74929929aaf71c6f50eec63e3a8ad24fd2",
+      "bytes": 131
+    },
+    {
+      "file": ".gersemirc",
+      "sha256": "97e81751ce63db1485c84914e0e563002da3429487691b4e17242e8c5b87fbd7",
+      "bytes": 101
+    },
+    {
+      "file": ".gitattributes",
+      "sha256": "4ba73110453ed3ec36f469d3593187328676aa91c98cd1ab3976b50d97b682f2",
+      "bytes": 15
+    },
+    {
+      "file": ".github/workflows/build.yml",
+      "sha256": "f1ac98a0c46de21894f8be491bfb08799610e8fb869fd27bdf4a17cbfa245810",
+      "bytes": 2669
+    },
+    {
+      "file": ".gitignore",
+      "sha256": "d8d748dc7040fcb0768157b0db7dc56db67fa05e191ab746f300b7174bedb174",
+      "bytes": 19
+    },
+    {
+      "file": ".krazy",
+      "sha256": "a507c7cda2f52c9ba83566f4be4baf909305362274d9be409854aefdd7157d2c",
+      "bytes": 906
+    },
+    {
+      "file": ".markdownlint.json",
+      "sha256": "a5f3bd4dfbbb13c2b19674d1944c21c0fa902397cab3ba86e7dddfd09d1413dd",
+      "bytes": 272
+    },
+    {
+      "file": ".pre-commit-config.yaml",
+      "sha256": "50da164ba57269de3f939918b1a8714af13ba2f144f7d950a739e1eba33b73c1",
+      "bytes": 1792
+    },
+    {
+      "file": ".ruff.toml",
+      "sha256": "6e61ff8deb2459e57ea7331edde95af14800e03e2212d88031fdaa37107c58b0",
+      "bytes": 68
+    },
+    {
+      "file": ".shellcheckrc",
+      "sha256": "e0a4cf9daceb9ad08c20fedbd17566069aecc80cd033213aa5c51968897109b7",
+      "bytes": 31
+    },
+    {
+      "file": "3RDPARTY.md",
+      "sha256": "74c6762d9b21355c6769c81d0fd3dab8f23722530c34240c19a0ac5ed5910579",
+      "bytes": 377
+    },
+    {
+      "file": "CHANGELOG.md",
+      "sha256": "6ebdc9aa0c599958a4af3b7b8ff7f37ff51d40cd9612e7515bf25d6d7ab9908a",
+      "bytes": 14054
+    },
+    {
+      "file": "CMakeLists.txt",
+      "sha256": "140f04d9fbf4f02ee94ba0b4e019918526af0ec569dc0f0b3157041917150c34",
+      "bytes": 36210
+    },
+    {
+      "file": "CONTRIBUTORS.md",
+      "sha256": "db92c49ec6fbc61d18f8cb6e625119ccaf0e1d3446b4dd56781e5fd409a2a24d",
+      "bytes": 3210
+    },
+    {
+      "file": "COPYING.LESSER.txt",
+      "sha256": "b05582ea97007616dbbecbc9b8e3d1ddf79ec25280c28abf9e5dd201de082134",
+      "bytes": 43
+    },
+    {
+      "file": "ConfigureChecks.cmake",
+      "sha256": "5356167bd87e380252509a4272186d8b6cdda66e443ba35c76ddba41dffafecd",
+      "bytes": 5120
+    },
+    {
+      "file": "INSTALL.md",
+      "sha256": "1d35b9866b86373f9882dceb26240a89d84070f2e749f3e1d08d8c711de23e4b",
+      "bytes": 7855
+    },
+    {
+      "file": "LICENSE.txt",
+      "sha256": "0194edbd1fa0f7d7d97776ad796f046766215e0c668c83e4c5ed1c84c1655b42",
+      "bytes": 865
+    },
+    {
+      "file": "LICENSES/BSD-3-Clause.txt",
+      "sha256": "3cf06aba3588c41c514f6946bb2d757b413ff6491647d474800f55edca75dcb4",
+      "bytes": 1459
+    },
+    {
+      "file": "LICENSES/CC0-1.0.txt",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "bytes": 7048
+    },
+    {
+      "file": "LICENSES/LGPL-2.1-only.txt",
+      "sha256": "fa6f36630bb1e0c571d34b2bbdf188d08495c9dbf58f28cac112f303fc1f58fb",
+      "bytes": 25967
+    },
+    {
+      "file": "LICENSES/LicenseRef-APPLEMIT.txt",
+      "sha256": "87e24cc49b33d9d5e2819cdb390cfb7dcaa1fdf8d320782fdd5d6cdd0ee5585a",
+      "bytes": 1308
+    },
+    {
+      "file": "LICENSES/LicenseRef-CISST.txt",
+      "sha256": "bff3c4c98162d750b5eb55a474f41dd3d710f10a4af1817396ad85e9ed309742",
+      "bytes": 8397
+    },
+    {
+      "file": "LICENSES/MIT.txt",
+      "sha256": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5",
+      "bytes": 1078
+    },
+    {
+      "file": "LICENSES/MPL-2.0.txt",
+      "sha256": "3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04",
+      "bytes": 16726
+    },
+    {
+      "file": "LICENSES/Unlicense.txt",
+      "sha256": "0bdebfeda07d45dada625ae1317c6f833186e798b171d0db640bcf32e92a8240",
+      "bytes": 1211
+    },
+    {
+      "file": "LibIcalConfig.cmake.in",
+      "sha256": "de12d722e1d25c6679e2298e5a88b3447d88685b20482faa4e11c4949a237be0",
+      "bytes": 504
+    },
+    {
+      "file": "README.md",
+      "sha256": "9ccf5055e6cb1d77909c53f4068147caf74df7c6459adef5c11bf62d07f57998",
+      "bytes": 3956
+    },
+    {
+      "file": "REUSE.toml",
+      "sha256": "44e4e609e1b93c2bfa692fa57b4c7b751cf9aca0c8da2265b3c53820b84b5ad8",
+      "bytes": 2520
+    },
+    {
+      "file": "book.toml",
+      "sha256": "6a13c005b6f47bf1859ebb76d1986236d7efe18bc3177ca7f780b8aa39dc505e",
+      "bytes": 110
+    },
+    {
+      "file": "cmake/Toolchain-Linux-GCC-i686.cmake",
+      "sha256": "26016b31f06f4142733a56a7777acb956be147027244cad26d49379ee22e570c",
+      "bytes": 461
+    },
+    {
+      "file": "cmake/Toolchain-OSX-GCC-i686.cmake",
+      "sha256": "f6da671727821510c6c8d33ce95fbb4f625b969469526350293305c7c48d034a",
+      "bytes": 460
+    },
+    {
+      "file": "cmake/Toolchain-QNX-common.cmake",
+      "sha256": "d326e453f7a0fedc050a4e7decb10dc77d71e1baf3bf7e8f861493a6c1bfd8fc",
+      "bytes": 3571
+    },
+    {
+      "file": "cmake/Toolchain-QNX650-armv7.cmake",
+      "sha256": "0e32f4bbb1469fea55eb05b992be55cf277687f88f8a9efa1d40b9d1c9e0ea26",
+      "bytes": 3532
+    },
+    {
+      "file": "cmake/Toolchain-QNX650-x86.cmake",
+      "sha256": "ab3eb191ed7d140d1a4015c88aae17336d469c2ee5befc072663e368aa633cf0",
+      "bytes": 3522
+    },
+    {
+      "file": "cmake/Toolchain-QNX660-armv7.cmake",
+      "sha256": "d41adfd25bb8b5b500d29a4fed5b54db04567426d4bd2b1ee7dc605dc8a9b756",
+      "bytes": 727
+    },
+    {
+      "file": "cmake/Toolchain-QNX660-common.cmake",
+      "sha256": "73f21bcd12518da34f85a26325744b0f9d1c9dea7bf5432bcfbcde775a781326",
+      "bytes": 2531
+    },
+    {
+      "file": "cmake/Toolchain-QNX660-x86.cmake",
+      "sha256": "a61d78292148c832acfdec32fe19073e2da9bb0d3d199ea2f6155e700c920b2f",
+      "bytes": 717
+    },
+    {
+      "file": "cmake/Toolchain-QNX700-aarch64.cmake",
+      "sha256": "a7585d0ec9c7f77ac6394049f4dd3f4cd66e8c6dbe50bb10eec7d6e7c2dcc982",
+      "bytes": 837
+    },
+    {
+      "file": "cmake/Toolchain-QNX700-armv7.cmake",
+      "sha256": "286dd3c254a60347a33e579dd2fcc1f6e06a27641a30383c37a0d8cd8e823e7a",
+      "bytes": 831
+    },
+    {
+      "file": "cmake/Toolchain-QNX700-common.cmake",
+      "sha256": "eec0df926250ab55673dad92c514a963a14a219ba40e880479f36b72b459cd9b",
+      "bytes": 3735
+    },
+    {
+      "file": "cmake/Toolchain-QNX700-x86.cmake",
+      "sha256": "a74727f5c8e8511a49d74b67ea834b48b1e414532670632893602912abf34a6e",
+      "bytes": 821
+    },
+    {
+      "file": "cmake/Toolchain-QNX700-x86_64.cmake",
+      "sha256": "e02e6e3515bc4bb3913dfbb984b119d2ad1da2302dfe525f51f1dd2fc32e5e42",
+      "bytes": 830
+    },
+    {
+      "file": "cmake/Toolchain-RPI.cmake",
+      "sha256": "c4dda7d47f041abefd67b32b55e92f37297e8bcb42657c6e76e2e59b7ce3b92c",
+      "bytes": 966
+    },
+    {
+      "file": "cmake/Toolchain-Yocto.cmake",
+      "sha256": "127e7beadb512c1da54bc0eb4b8afda1660d18c8c980a39e80ab412ad047dae4",
+      "bytes": 1127
+    },
+    {
+      "file": "cmake/Toolchain-blackberry-armv7le.cmake",
+      "sha256": "8bb7102e1e1a16d834ff21a65e793bee8b8c9d8c8d85c2293ff66fd449380423",
+      "bytes": 1225
+    },
+    {
+      "file": "cmake/Toolchain-iMX6.cmake",
+      "sha256": "6b1cddb656862ee3c135592649560b41f9042ff3cbe395d494f36d4d622f1686",
+      "bytes": 1114
+    },
+    {
+      "file": "cmake/Toolchain-jetson-tk1.cmake",
+      "sha256": "e5f80205f310826df18c2436dd7b12b9337e6a9f78bd9241421dd21c11b8a05d",
+      "bytes": 1080
+    },
+    {
+      "file": "cmake/modules/FindBDB.cmake",
+      "sha256": "5fd449fbd912179616f268231c0426f029f9e3c3f496866c89ee37bd0f34533e",
+      "bytes": 1458
+    },
+    {
+      "file": "cmake/modules/FindBerkeleyDB.cmake",
+      "sha256": "b5124479959e6f004935db5829aaf1ef3d6fd1e2b700c2c868601b5661e4e65e",
+      "bytes": 7459
+    },
+    {
+      "file": "cmake/modules/FindGLib.cmake",
+      "sha256": "02140d3f49375e1bb10b0bef21902f652766af082995e428301962788aeb335f",
+      "bytes": 889
+    },
+    {
+      "file": "cmake/modules/FindGObjectIntrospection.cmake",
+      "sha256": "848c2aea33160281a32e959572fac69ad6e66af8e0fcd5ccd58c6ec88202cf8d",
+      "bytes": 2300
+    },
+    {
+      "file": "cmake/modules/FindLibXML.cmake",
+      "sha256": "1675c4d2797326c4764c0c6fea2a61962d07f82589f6825f3d745d1922165d48",
+      "bytes": 755
+    },
+    {
+      "file": "cmake/modules/FindWcecompat.cmake",
+      "sha256": "9106755c333280bf74063b7cef3db60247f8c10c66656293f6d9ec2dfa63c1df",
+      "bytes": 1175
+    },
+    {
+      "file": "cmake/modules/GIDocgen.cmake",
+      "sha256": "baaaaf564a2bdc837b063ce46b357ce0cec34fc17bed9a797ca5d0496c761f4f",
+      "bytes": 1985
+    },
+    {
+      "file": "cmake/modules/GObjectIntrospectionMacros.cmake",
+      "sha256": "e9be70c0f07af5042d054a7e922d3b6b66ca9dcf21bed42458245039a978552a",
+      "bytes": 4274
+    },
+    {
+      "file": "cmake/modules/LibIcalMacrosInternal.cmake",
+      "sha256": "afafffb3725c51eee2ac469dcf62f00c9973a8995137f93e4be7cec7059b62ff",
+      "bytes": 1930
+    },
+    {
+      "file": "cmake/modules/openssf-c.cmake",
+      "sha256": "ad2cf77de79d6fd35298507b86f2168189ac735aaf1523a293078d8e26381b44",
+      "bytes": 6407
+    },
+    {
+      "file": "cmake/modules/openssf-cpp.cmake",
+      "sha256": "23b4ec53fb96fe324d8f7e49c7af600653660a25ea1083a5da33892a6839577a",
+      "bytes": 6649
+    },
+    {
+      "file": "cmake/run_test.cmake",
+      "sha256": "0e02e6de86683c4108c43baaed7e2ce89c4daed24b4e35292ef44d922407d984",
+      "bytes": 682
+    },
+    {
+      "file": "config.h.cmake",
+      "sha256": "746203b277716039074d7390cbaa0eed8085dd33d35e5a846c0e64c8e8242f37",
+      "bytes": 16624
+    },
+    {
+      "file": "design-data/CMakeLists.txt",
+      "sha256": "231fb05a34331d4355aa09f12eb35e4d60a49c96dae0c781afcad9dfc5073fe0",
+      "bytes": 151
+    },
+    {
+      "file": "design-data/ical-components.txt",
+      "sha256": "0c4ec93b734e47e8a3ca16f7ba7a53c4d3115093f8aafd99da796e5e59142dae",
+      "bytes": 305
+    },
+    {
+      "file": "design-data/ical-parameters.csv",
+      "sha256": "9e5ab6d024592e1d646ac53628143935a18c7b316da0686fdbdb5263c4d60e31",
+      "bytes": 4936
+    },
+    {
+      "file": "design-data/ical-params-in-prop.txt",
+      "sha256": "ecb5b7ea2789a6523ae0ea5a55768e1e3b330034449e03298058591c4b5ebe0b",
+      "bytes": 3023
+    },
+    {
+      "file": "design-data/ical-properties.csv",
+      "sha256": "e32400a69eddd0bb15073b60ce70fe8f81216cc67ac251720b7a1e73179ee63b",
+      "bytes": 6201
+    },
+    {
+      "file": "design-data/ical-restrictions.csv",
+      "sha256": "a1eda6560bdc82f01b99c421fca1e1db3bff90dc9815e2b7a73eb6e0f2594106",
+      "bytes": 74870
+    },
+    {
+      "file": "design-data/ical-value-types.csv",
+      "sha256": "31d03c61de0de904d1387aae21d25e3c087bcdabd8b75cd9dd68c3f3f81ba289",
+      "bytes": 5278
+    },
+    {
+      "file": "design-data/status.txt",
+      "sha256": "386e96998eb4d7742432183c9ec48159ff9b980c8754c59dd694fc8dbd0222ad",
+      "bytes": 3668
+    },
+    {
+      "file": "design-data/vcard-parameters.csv",
+      "sha256": "380606be12a363ee50ec93a06b3f5eed2578b591adb592f1509464506e1518fe",
+      "bytes": 2875
+    },
+    {
+      "file": "design-data/vcard-properties.csv",
+      "sha256": "9733602cbcc3e6ae3c555509bf23291ef3931bf3cd66b2d11ee76dd723eb3a34",
+      "bytes": 2923
+    },
+    {
+      "file": "design-data/vcard-restrictions.csv",
+      "sha256": "1b4d3cc9c79b468451fddc42008131199e663d0c3865f2ef73f01efe801b9b8f",
+      "bytes": 865
+    },
+    {
+      "file": "design-data/vcard-value-types.csv",
+      "sha256": "5c600a7e00267a368b0557fc2861c7461db7bba8564c725c46194ccacde55640",
+      "bytes": 2021
+    },
+    {
+      "file": "docs/CMakeLists.txt",
+      "sha256": "cf8f09837cf44e9a04eb795b3f8d41da7c4b780dfce743c0aef4e849ec6a3a13",
+      "bytes": 2517
+    },
+    {
+      "file": "docs/Dependencies.md",
+      "sha256": "915fef9f388b92794de37d21cb5796b87e4c25953201a1f88219e4bc79a1994d",
+      "bytes": 706
+    },
+    {
+      "file": "docs/Doxyfile.cmake",
+      "sha256": "5f6454ac8d2e5f0b314dc03ae30c448ca1b80fe7975c40a7b484b6253dfc98cd",
+      "bytes": 127779
+    },
+    {
+      "file": "docs/KnownLimitations.md",
+      "sha256": "136e54f5e1e0be26c89fce49acfd511b32c3f0e0e11306f0584c80983a931b6c",
+      "bytes": 1348
+    },
+    {
+      "file": "docs/MigrationGuide_to_4.md",
+      "sha256": "ae8b993bffb848af5a8cfc24645c5206c0d13730c6d06b4d0156843f93211865",
+      "bytes": 8778
+    },
+    {
+      "file": "docs/SUMMARY.md",
+      "sha256": "b10ff1204ee33e03b9c26b7d71f89e89814c76fc86a4259eecb33182e091200a",
+      "bytes": 475
+    },
+    {
+      "file": "docs/UsingLibical.md",
+      "sha256": "c96178b1de3d9ec273222cd247426a1271fa7731bbc4f322c72e02f93d162ac8",
+      "bytes": 48111
+    },
+    {
+      "file": "docs/doxygen-awesome.css",
+      "sha256": "93f00a793ebf091d6815d9862614eda82c739e2b97c092979160118ea317f319",
+      "bytes": 67512
+    },
+    {
+      "file": "docs/reference/CMakeLists.txt",
+      "sha256": "a7a70a3945b0b4aeb175f874021851bada353c1e9b24d0f357e82689a84f7ec2",
+      "bytes": 175
+    },
+    {
+      "file": "docs/reference/libical-glib/CMakeLists.txt",
+      "sha256": "fd747e0f447701b6fc9ab3b4badb6c9ded904bb887913ed875971a1c9cca4e28",
+      "bytes": 349
+    },
+    {
+      "file": "docs/reference/libical-glib/libical-glib.toml.in",
+      "sha256": "c551290eac8d70a83a37829f2f6c75d94ae594b8f39762c3526a5217895dd2f6",
+      "bytes": 993
+    },
+    {
+      "file": "docs/reference/libical-glib/urlmap.js",
+      "sha256": "0478990f5ae79b7ceee29a1581f5c7ee3add35699ed671dd6051c990fb7e06d3",
+      "bytes": 257
+    },
+    {
+      "file": "docs/rfcs.md",
+      "sha256": "4fbb093def8e3031b803e6b8275f7a3455d2fd1dccee6486a2cfda5dcf01a03f",
+      "bytes": 1266
+    },
+    {
+      "file": "examples/CMakeLists.txt",
+      "sha256": "2794e0472b6e37dc44b2ea18cfda37a412bb3f713dc923df107edaa46dc048fd",
+      "bytes": 1262
+    },
+    {
+      "file": "examples/access-usecases.txt",
+      "sha256": "1db155aafef64a95a4be10d8d8c180cb4759012d17d7094447e15f8aff08bd8e",
+      "bytes": 1369
+    },
+    {
+      "file": "examples/access_components.c",
+      "sha256": "bbad762e28c1ae35438bebcd0108c3147939f858dc846e9f9f1931bd917633b8",
+      "bytes": 9340
+    },
+    {
+      "file": "examples/access_properties_and_parameters.c",
+      "sha256": "d977d488b70c7f1d7c37b3c85c5216d7b4eae98a37e2764872858aa5e2b6b35a",
+      "bytes": 4682
+    },
+    {
+      "file": "examples/errors.c",
+      "sha256": "1b05125e24704180c77842b0e60ecaf12031e4e2df48b50f69f53a3c8fda691d",
+      "bytes": 1916
+    },
+    {
+      "file": "examples/main.c",
+      "sha256": "8cbc61d4ab6122931d09e5ebe068591410203162101a6d0d26795af1b9bf3441",
+      "bytes": 313
+    },
+    {
+      "file": "examples/parse_text.c",
+      "sha256": "f434bb320b8fdc6b0e6f0c64851d6da986d6aca9176b3cab06dbaad9af0d1f7b",
+      "bytes": 1657
+    },
+    {
+      "file": "libical.pc.in",
+      "sha256": "c96192dafcfef6969c6aaea7de332bde49aeed4b0f18445be66f0b546efb50d9",
+      "bytes": 417
+    },
+    {
+      "file": "scripts/CMakeLists.txt",
+      "sha256": "231fb05a34331d4355aa09f12eb35e4d60a49c96dae0c781afcad9dfc5073fe0",
+      "bytes": 151
+    },
+    {
+      "file": "scripts/buildtests.sh",
+      "sha256": "a925473f55b35fd9e33a252fd8a3a37bc51a61f0e5605a5482a3c3b8124d1632",
+      "bytes": 28289
+    },
+    {
+      "file": "scripts/compileit.sh",
+      "sha256": "d50cf3c61279f3f2fecba7ed53099ddfb2eab68030bd89c8ff2c870f2b3e5dda",
+      "bytes": 1371
+    },
+    {
+      "file": "scripts/mkderivedcomponents.pl",
+      "sha256": "418f3abf28ba5ad9094df681fd558b7bb14246d64bdc22601e7606f479e9e638",
+      "bytes": 2934
+    },
+    {
+      "file": "scripts/mkderivedparameters.pl",
+      "sha256": "c3a27465f4bdf7e121822d796eb557130c6c2836e572c1fb5609c149506a58e9",
+      "bytes": 16237
+    },
+    {
+      "file": "scripts/mkderivedproperties.pl",
+      "sha256": "cafd22c93e4e51355ea4ccc7c6a23d48389c08fee9614860050f9ed45d88353f",
+      "bytes": 8795
+    },
+    {
+      "file": "scripts/mkderivedvalues.pl",
+      "sha256": "0ed45d893e22ebaff39cb9fd64ffdef4cf6646c2155fbce1270e0a65476dd8b7",
+      "bytes": 8143
+    },
+    {
+      "file": "scripts/mkrestrictiontable.pl",
+      "sha256": "71f8cf40fad7daa2e7d432300a2a4d6d4390f6fbd0b1332a94fa9b8e924edf41",
+      "bytes": 2682
+    },
+    {
+      "file": "scripts/readvaluesfile.pl",
+      "sha256": "629ecd98cc218e41d332ab936a9188f878378fe684fa7cfda78b4712a1d2593b",
+      "bytes": 3920
+    },
+    {
+      "file": "src/CMakeLists.txt",
+      "sha256": "73872f8e766ff835653f6049135ac66643b026ac411573b9dd2034fa6af889d5",
+      "bytes": 338
+    },
+    {
+      "file": "src/Net-ICal-Libical/MANIFEST",
+      "sha256": "58ab25549c0d0ac87dadc1230a300513e21f4f67e474e48c384b07387663bb8a",
+      "bytes": 283
+    },
+    {
+      "file": "src/Net-ICal-Libical/Makefile.PL",
+      "sha256": "1e03636ec41dd26e3758934d63bb0b0ce5d77cc35360b8c9134f1acf4d223964",
+      "bytes": 1017
+    },
+    {
+      "file": "src/Net-ICal-Libical/README.txt",
+      "sha256": "e110c3a050df10e17bb2bee2b3ef6468bea92a6412df6866b160631fdffc072e",
+      "bytes": 295
+    },
+    {
+      "file": "src/Net-ICal-Libical/lib/Net/ICal/Libical.pm",
+      "sha256": "18d17c9d5805d5231b64bf31a6e203439b50908797fb6d1efc766f0bb8415cfd",
+      "bytes": 8980
+    },
+    {
+      "file": "src/Net-ICal-Libical/lib/Net/ICal/Libical/Component.pm",
+      "sha256": "c0350009f2ca0ed23e2dbc136d266c0efe465227ed271f3ca5446f4abca676f6",
+      "bytes": 3451
+    },
+    {
+      "file": "src/Net-ICal-Libical/lib/Net/ICal/Libical/Duration.pm",
+      "sha256": "5397e3daabf4ee9ffb44385862baa7c386b0f6bee0c3550980aa3185f21e2bf5",
+      "bytes": 3327
+    },
+    {
+      "file": "src/Net-ICal-Libical/lib/Net/ICal/Libical/Period.pm",
+      "sha256": "96afadd5b2eecddd9c10ed065df646fd25a856be75c2f693ca058aae6c84ac6f",
+      "bytes": 8247
+    },
+    {
+      "file": "src/Net-ICal-Libical/lib/Net/ICal/Libical/Property.pm",
+      "sha256": "276b7efeee05fb8947d87680cfaee43cec94d06d322235d619a5550fbb0b974f",
+      "bytes": 2913
+    },
+    {
+      "file": "src/Net-ICal-Libical/lib/Net/ICal/Libical/Time.pm",
+      "sha256": "ba78103cd9afed9a9268aa3bdfe0630351aa701dd2eb255be6731a175be47d57",
+      "bytes": 8313
+    },
+    {
+      "file": "src/Net-ICal-Libical/netical.i",
+      "sha256": "d820ce1ebb475c26a484d8cf57c46692baee8c99da4afbd1e1b88c111e402ddd",
+      "bytes": 10785
+    },
+    {
+      "file": "src/Net-ICal-Libical/netical_wrap.c",
+      "sha256": "ab4e8a1144c686c91ac9d09669940d597d2759a2f98bd191393188fe2f2bd0f2",
+      "bytes": 101552
+    },
+    {
+      "file": "src/Net-ICal-Libical/netical_wrap.doc",
+      "sha256": "bae97f20e11763d87ad005e420f913205ef57c49dc35ee1936cae445ad75ddc8",
+      "bytes": 10164
+    },
+    {
+      "file": "src/Net-ICal-Libical/test-data/2446.mime",
+      "sha256": "3929ef6440e4f2094613272ede70356557661b86b6caaad45f4184918d098bad",
+      "bytes": 67944
+    },
+    {
+      "file": "src/Net-ICal-Libical/test-data/error",
+      "sha256": "cc2242ca51d0616fd972e810ca56764bff7a5aef077ee041df5eda85f74dbf7f",
+      "bytes": 1809
+    },
+    {
+      "file": "src/Net-ICal-Libical/test-data/mail-examples",
+      "sha256": "093f0786beab5183c5ee2b37b57b38cbb7de61de1dcfb74f0b0a845e1e3d7485",
+      "bytes": 7291
+    },
+    {
+      "file": "src/Net-ICal-Libical/test-data/no-error",
+      "sha256": "44fa3b01f252377864284fd4e8c4ac50446a4bbad0b3d529126464b8b57efca1",
+      "bytes": 733
+    },
+    {
+      "file": "src/Net-ICal-Libical/test-data/rfc2445.ics",
+      "sha256": "14b4f01603a1ee8b22ff9d094c996ce1fbb103a48d7d8fcf1f79dfd1e25089eb",
+      "bytes": 8150
+    },
+    {
+      "file": "src/Net-ICal-Libical/test-data/rfc2446.ics",
+      "sha256": "34f661c5f4f5584ac2e5b5b821cb380d15be79f5e2d0ddff91c1321306edc435",
+      "bytes": 25859
+    },
+    {
+      "file": "src/Net-ICal-Libical/test-data/single-with-error",
+      "sha256": "84073cdee22c1ba537de1d5a219a48df8b6d4cdb38f82a3a3cf0fcf38cda91e6",
+      "bytes": 967
+    },
+    {
+      "file": "src/Net-ICal-Libical/test/component.pl",
+      "sha256": "feb330815af043a2d6b7575eb4f92245fcd7aaa2feee48edb8479e529a477e36",
+      "bytes": 1859
+    },
+    {
+      "file": "src/Net-ICal-Libical/test/libical.pl",
+      "sha256": "d881079a350266a5e05d150a95e42d14ffe3435b52007a0ef52dc4f4c2cf916e",
+      "bytes": 2169
+    },
+    {
+      "file": "src/Net-ICal-Libical/test/swig.pl",
+      "sha256": "5fd84687d73c3f5d94c7e2864cb1f846e9f04518c4037ae4ca060e433b993acc",
+      "bytes": 852
+    },
+    {
+      "file": "src/java/CMakeLists.txt",
+      "sha256": "1881ad9c26a28d0da1cac51524b6ae98a61dfa7db76b2711baeae46fb846c886",
+      "bytes": 1306
+    },
+    {
+      "file": "src/java/ICalDurationType.java",
+      "sha256": "fdd90e50b1b3e41a106c391083c1dc7986d4b2c505ba1a0e87b5745e78306e54",
+      "bytes": 2081
+    },
+    {
+      "file": "src/java/ICalParameter.java",
+      "sha256": "52b15891f240c2a6b804a74691d8895541080e8592d842dc8a118afc658ffa0e",
+      "bytes": 6841
+    },
+    {
+      "file": "src/java/ICalPeriodType.java",
+      "sha256": "d8a87a8f909e0172b51e3855c92a655c8bd75f51f2777ea5f7d51a04470a7850",
+      "bytes": 1432
+    },
+    {
+      "file": "src/java/ICalProperty.java",
+      "sha256": "8524ce48af691b4b220917303144b34ef5bacf482a8c77f3f4ede62364ecb49f",
+      "bytes": 17923
+    },
+    {
+      "file": "src/java/ICalRecurrenceType.java",
+      "sha256": "f4f3d73ea5ec266fee76f114a04c3ee7bdd360f9cb8a52759d224f221ce16806",
+      "bytes": 6328
+    },
+    {
+      "file": "src/java/ICalTimeType.java",
+      "sha256": "f23ec4d22367bf5a734072de24b576aec9c8be4945d7f093434ce42e0d37e7b6",
+      "bytes": 2426
+    },
+    {
+      "file": "src/java/ICalTriggerType.java",
+      "sha256": "3444f4280580662b0b85265e4a498944b71030b191663f5dceb5ad1d0d926d20",
+      "bytes": 1933
+    },
+    {
+      "file": "src/java/ICalValue.java",
+      "sha256": "a442305f480fb57ce1f4775a1228cf453699402d1cf02ed374f44dc089534563",
+      "bytes": 6613
+    },
+    {
+      "file": "src/java/VAgenda.java",
+      "sha256": "74ad3393daec4cb105bc2c587b538fd9d95e5094783c0a1f3b58b0afbd11b9c3",
+      "bytes": 531
+    },
+    {
+      "file": "src/java/VAlarm.java",
+      "sha256": "9bcc79f5794b8265aeddead6eed38896ee7819c02ece01d6ec27bcb7d3eacba1",
+      "bytes": 525
+    },
+    {
+      "file": "src/java/VCalendar.java",
+      "sha256": "81b7e75c121d7afa262ef7cfe0f3a4ebe66a4f744a95d8b00298c2940caba1e7",
+      "bytes": 541
+    },
+    {
+      "file": "src/java/VComponent.java",
+      "sha256": "3a2b430878bfd5a467d68d3dc9742187ee85a3b09aee290070f5ea6b82660589",
+      "bytes": 6399
+    },
+    {
+      "file": "src/java/VEvent.java",
+      "sha256": "34c2b17619b49c381086cd343d276055080c56f9703a737985ca0ddccbee2ee1",
+      "bytes": 525
+    },
+    {
+      "file": "src/java/VFreeBusy.java",
+      "sha256": "ed97313d1477800402f4f31b448e9f0d7fc3d40d33c175fad8a3bd7922497e95",
+      "bytes": 526
+    },
+    {
+      "file": "src/java/VQuery.java",
+      "sha256": "f0731f42063546799a65ed97dbf03498d6af56a62df4a77ab85fff831a73518d",
+      "bytes": 525
+    },
+    {
+      "file": "src/java/VToDo.java",
+      "sha256": "aca79d08a9da1ace59e281a9119522ab50bc3a8fb2af99ab4aa722dd89e3da30",
+      "bytes": 519
+    },
+    {
+      "file": "src/java/jlibical_consts_cxx.h",
+      "sha256": "a998496f38b1584ab9b6be41a2a10c723dc609d8c04083874e0e6f00d2ff1770",
+      "bytes": 2354
+    },
+    {
+      "file": "src/java/jlibical_utils_cxx.cpp",
+      "sha256": "37893500aa6b902ee1fea4f91041c399544eba306e194bed9f55d36799a0bfad",
+      "bytes": 16015
+    },
+    {
+      "file": "src/java/jlibical_utils_cxx.h",
+      "sha256": "f2f4e23061aff89a22f175caee377af101536019108897a0c35c63dd82fc922e",
+      "bytes": 2373
+    },
+    {
+      "file": "src/java/jniICalDurationType_cxx.cpp",
+      "sha256": "849e69db7ea0f8324042211970f493079e41d947b1f6ea7ed7c56f042973389e",
+      "bytes": 6177
+    },
+    {
+      "file": "src/java/jniICalDurationType_cxx.h",
+      "sha256": "43c63a550d4c3b76c53086c28c2ff3fa3f83268af022fcd779ee729e6cb02843",
+      "bytes": 2689
+    },
+    {
+      "file": "src/java/jniICalPeriodType_cxx.cpp",
+      "sha256": "b01daef759b7e4b5702a2cbf7c105471f8dc5e0ab8d6b9a7405e8ab190adef70",
+      "bytes": 7533
+    },
+    {
+      "file": "src/java/jniICalPeriodType_cxx.h",
+      "sha256": "5c61d4192c7d51a15e16b72b8ecf7a253ff9ca3676c61fa6d95ee8555cf468b7",
+      "bytes": 1825
+    },
+    {
+      "file": "src/java/jniICalRecurrenceType_cxx.cpp",
+      "sha256": "052a518483b51613f0d6d7aaee800620f0eeb81a359e3ac1d7e21b7f24a9ce3b",
+      "bytes": 17804
+    },
+    {
+      "file": "src/java/jniICalRecurrenceType_cxx.h",
+      "sha256": "b743dbfe1495ef5947bbdb9cee8c9fa9df944124c420a8f1540fccf2ad609da2",
+      "bytes": 5047
+    },
+    {
+      "file": "src/java/jniICalTimeType_cxx.cpp",
+      "sha256": "bde67f007fa8ec3a14ba20a82d997b4392ca29b2b80bec511cdf197f150c07c8",
+      "bytes": 7012
+    },
+    {
+      "file": "src/java/jniICalTimeType_cxx.h",
+      "sha256": "e5695f57fcf39bbb2c1bc35a11d3fded66a0a92810325d0f0a238646bf8cc857",
+      "bytes": 2873
+    },
+    {
+      "file": "src/java/jniICalTriggerType_cxx.cpp",
+      "sha256": "228ec312eed49c2aed21070819723f0f2089899374b87633d5d4b6c0083af911",
+      "bytes": 5514
+    },
+    {
+      "file": "src/java/jniICalTriggerType_cxx.h",
+      "sha256": "ca85cb7bf6ae3d2b62b8d8c2b4bf0e99187904ce296988d38e36f1187e80c80c",
+      "bytes": 1617
+    },
+    {
+      "file": "src/java/net_cp_jlibical_ICalParameter_cxx.cpp",
+      "sha256": "408c28fb42b0fd587dad69e3bea2db27de1e8fc72535b67b3b8eb7c76fb94d43",
+      "bytes": 7485
+    },
+    {
+      "file": "src/java/net_cp_jlibical_ICalParameter_cxx.h",
+      "sha256": "ec19c16f0edbd6e290d84f3fc252abdd226767a8831995f186d9c63eeb72ca63",
+      "bytes": 3543
+    },
+    {
+      "file": "src/java/net_cp_jlibical_ICalProperty_cxx.cpp",
+      "sha256": "5201bab780d9007e6431daf9d42c2a0060d328bddab07449be80bc8b8fb56071",
+      "bytes": 42438
+    },
+    {
+      "file": "src/java/net_cp_jlibical_ICalProperty_cxx.h",
+      "sha256": "6a089974950ac7d4f242eda1e5d7e1cde1ab7b68eafff9ac109815ae7898204b",
+      "bytes": 17553
+    },
+    {
+      "file": "src/java/net_cp_jlibical_ICalValue_cxx.cpp",
+      "sha256": "8e31d03a6ce415e0b1a517bb50b00a8a9d0562d895433f43137e474a9750ba92",
+      "bytes": 10340
+    },
+    {
+      "file": "src/java/net_cp_jlibical_ICalValue_cxx.h",
+      "sha256": "55721dfe64086d074a9527f95c85bc9fe1f05af3dccf79fceb524fd7d411d453",
+      "bytes": 4526
+    },
+    {
+      "file": "src/java/net_cp_jlibical_VComponent_cxx.cpp",
+      "sha256": "3232e65534a23437077bc850b7942a5d7100a970bd0428e4dc152ae467a80f43",
+      "bytes": 27698
+    },
+    {
+      "file": "src/java/net_cp_jlibical_VComponent_cxx.h",
+      "sha256": "21c04f036f79b9d49dc369ce9c334a78d95c1dfcbb82a5675e6a89f2056359c0",
+      "bytes": 9535
+    },
+    {
+      "file": "src/java/testjni.java",
+      "sha256": "9fb2873d52dfaffbdc5c7e4bc45a68063926ae882974bf1130e62fe7e52e8880",
+      "bytes": 18619
+    },
+    {
+      "file": "src/libical-glib/CMakeLists.txt",
+      "sha256": "3e72eca31a23006c26dc19cdd754dda39aa3b4608451916947e6e79741768542",
+      "bytes": 11082
+    },
+    {
+      "file": "src/libical-glib/ICalGLib.metadata.in",
+      "sha256": "25fc3f2794bf5c771d2634b0c10fe9a868fb3f62cb36353f7f03b77523f52e6e",
+      "bytes": 2785
+    },
+    {
+      "file": "src/libical-glib/api/i-cal-array.xml",
+      "sha256": "1f8d5f69532aaf46212ff418191dde8d4246ad57efc5ac5c090d8493b05b9557",
+      "bytes": 4598
+    },
+    {
+      "file": "src/libical-glib/api/i-cal-attach.xml",
+      "sha256": "e28bbe519d11c7c188fe54dde30530d8e044041a5f70fd67402431d5b761a465",
+      "bytes": 5030
+    },
+    {
+      "file": "src/libical-glib/api/i-cal-comp-iter.xml",
+      "sha256": "e7164181f694f3f17e4a97403de6bbc3247580a5cdf14d6010738688cba81beb",
+      "bytes": 710
+    },
+    {
+      "file": "src/libical-glib/api/i-cal-component.xml",
+      "sha256": "becf48217ab2ac6a1a4e0512671915948a69d83f7482553f7946568459aa902f",
+      "bytes": 50408
+    },
+    {
+      "file": "src/libical-glib/api/i-cal-datetimeperiod.xml",
+      "sha256": "c9f5656e903eec695302bb8221231a95173a81d9e580839e5c5577456ae90618",
+      "bytes": 4014
+    },
+    {
+      "file": "src/libical-glib/api/i-cal-derived-parameter.xml",
+      "sha256": "0edf9cd52d1c1af7a740bbfb596d2daed483222591ffdd68e17de13e3c768e8e",
+      "bytes": 79166
+    },
+    {
+      "file": "src/libical-glib/api/i-cal-derived-property.xml",
+      "sha256": "a03684d79a6a06d7c8adac1c6093731f784930dc170bd11aee667bcd0b5d0464",
+      "bytes": 161248
+    },
+    {
+      "file": "src/libical-glib/api/i-cal-derived-value.xml",
+      "sha256": "2de7c19640decb7f88eaa07c96b15b68ef235b897826996c1b2d889c8963c5d2",
+      "bytes": 50852
+    },
+    {
+      "file": "src/libical-glib/api/i-cal-duration.xml",
+      "sha256": "aa1c0ce9747a3b5726e301707feae302ef54a29a3f4d10527bb221f935ca8ea3",
+      "bytes": 9807
+    },
+    {
+      "file": "src/libical-glib/api/i-cal-enum-array.xml",
+      "sha256": "9adcc92e6c7052c6f03a1d43bdd4945ec3a45182354e2197563bdcfcfb9f43a5",
+      "bytes": 2598
+    },
+    {
+      "file": "src/libical-glib/api/i-cal-enums.xml",
+      "sha256": "17b70bea8caee5f82a8fdaa11f3ba046c285eaf7140a53c529f02fede2d81d07",
+      "bytes": 6314
+    },
+    {
+      "file": "src/libical-glib/api/i-cal-error.xml",
+      "sha256": "9bc33e2994dbfbdfe410d41da313ee0a0989d43cf5931eb12fb7db90d7d45ee5",
+      "bytes": 4466
+    },
+    {
+      "file": "src/libical-glib/api/i-cal-geo.xml",
+      "sha256": "8f1f1c0ed261afcaf3172669aafc3dbd9c51fa52842cf8735096423abfbe4573",
+      "bytes": 4223
+    },
+    {
+      "file": "src/libical-glib/api/i-cal-memory.xml",
+      "sha256": "2dcf777f9a7eb861792257868c6920168396495c8e0d898f26f33bb7714c9d8d",
+      "bytes": 5852
+    },
+    {
+      "file": "src/libical-glib/api/i-cal-mime.xml",
+      "sha256": "02b0cab4ff285bd5e989c8f20c80c75832090d47a9e93ee770ecde41f633a30c",
+      "bytes": 1237
+    },
+    {
+      "file": "src/libical-glib/api/i-cal-param-iter.xml",
+      "sha256": "545ac501bb51d26c146a55c86a12f281fdabeb0fb52fcebfa50eb8cf7a6a3071",
+      "bytes": 730
+    },
+    {
+      "file": "src/libical-glib/api/i-cal-parameter.xml",
+      "sha256": "7c319eef1bd8e971c2e8e37c6f571321596512e124a1957e438c98df08085ec7",
+      "bytes": 9477
+    },
+    {
+      "file": "src/libical-glib/api/i-cal-parser.xml",
+      "sha256": "e883c8a0c75ba98cfecb8de0967b1990cf362688040a1e4afb64733773dd78dd",
+      "bytes": 5744
+    },
+    {
+      "file": "src/libical-glib/api/i-cal-period.xml",
+      "sha256": "81da18b25137b7b03c275103bce640a8713f1ce9ed1ec2ac2abf2967b0c23fa4",
+      "bytes": 6094
+    },
+    {
+      "file": "src/libical-glib/api/i-cal-prop-iter.xml",
+      "sha256": "29b6b161c5c70984f2da4fe27ef01ba5a4977667044acf14e9f7bba22beea4c9",
+      "bytes": 718
+    },
+    {
+      "file": "src/libical-glib/api/i-cal-property.xml",
+      "sha256": "c340b2909922ab1910c4d67e48ca4b5cef23eb0a00382ca7effe04ad4722b110",
+      "bytes": 22287
+    },
+    {
+      "file": "src/libical-glib/api/i-cal-recur-iterator.xml",
+      "sha256": "c02f19498225f10b4edb6375ff564778f8fb8037f5ebda22074718e763ad8a6a",
+      "bytes": 2735
+    },
+    {
+      "file": "src/libical-glib/api/i-cal-recur.xml",
+      "sha256": "a9fe02310dfbabff9e0ae3ac6fc5f6e4d29c245073815d53e3362751a1052d25",
+      "bytes": 4199
+    },
+    {
+      "file": "src/libical-glib/api/i-cal-recurrence.xml",
+      "sha256": "02e70399c2f00d4d66df50ef99616811c8e9b78e4f7ff237f380f9e2be106351",
+      "bytes": 20764
+    },
+    {
+      "file": "src/libical-glib/api/i-cal-reqstat.xml",
+      "sha256": "b44421c746edb80faaf3ae3168ab497c23c8e501b15ef99696d96bc4bb59058a",
+      "bytes": 3919
+    },
+    {
+      "file": "src/libical-glib/api/i-cal-restriction.xml",
+      "sha256": "3751e39e224c5754ac7ffcd2fff0dd982103e0d140731fe47d7421e401cb7b7f",
+      "bytes": 1712
+    },
+    {
+      "file": "src/libical-glib/api/i-cal-str-array.xml",
+      "sha256": "781b6318ce05d8fc1fc22c042c88480605dec64e4b01973433d434bc58301718",
+      "bytes": 2551
+    },
+    {
+      "file": "src/libical-glib/api/i-cal-time-span.xml",
+      "sha256": "e3d40bdbd8e27e683fd4ee08a6270e989264a9e4ed2aa35d282bae96b4c73f24",
+      "bytes": 4958
+    },
+    {
+      "file": "src/libical-glib/api/i-cal-time.xml",
+      "sha256": "73896307544759699a25178c857244da139c293ce52e67571c8184c23eaed60e",
+      "bytes": 30848
+    },
+    {
+      "file": "src/libical-glib/api/i-cal-timezone.xml",
+      "sha256": "f40d6f014af583a8a5f996aadd2dc5cd245b7b74b07a9859a12e417bfd85c981",
+      "bytes": 18780
+    },
+    {
+      "file": "src/libical-glib/api/i-cal-trigger.xml",
+      "sha256": "4246efe44469cd0800589b463ad0a6b59dca2905211cfb2959f6620a494f6eb7",
+      "bytes": 4312
+    },
+    {
+      "file": "src/libical-glib/api/i-cal-unknowntokenhandling.xml",
+      "sha256": "c08a59b7bcb11cd163e23e23f90e3ce47767dfb00fadf7bcff0b43774283082a",
+      "bytes": 1102
+    },
+    {
+      "file": "src/libical-glib/api/i-cal-value.xml",
+      "sha256": "3458a04a9930151dc2ef93107ae2eeb00227cf0a2a59a4c0ae046c9dff4c5e6c",
+      "bytes": 6463
+    },
+    {
+      "file": "src/libical-glib/i-cal-object.c.in",
+      "sha256": "e0ca9a7b1a3ba2c0d517e7c93b27526d181244de0d5dad316ec533b7659918c8",
+      "bytes": 19663
+    },
+    {
+      "file": "src/libical-glib/i-cal-object.h.in",
+      "sha256": "68bac614854112a9bc784d2cda553c7c79b54413d3c56646582c93f543738776",
+      "bytes": 2409
+    },
+    {
+      "file": "src/libical-glib/libical-glib.pc.in",
+      "sha256": "49a07c893edeca29b71c9f87af637e4b5f53c0ae7237cf74ee59192d33cfd550",
+      "bytes": 411
+    },
+    {
+      "file": "src/libical-glib/tools/generator.c",
+      "sha256": "a9392e5873dcbb27e9e022d286ec21df3295ec20a2ffa6de20a1d9f3f15a6dd9",
+      "bytes": 83734
+    },
+    {
+      "file": "src/libical-glib/tools/generator.h",
+      "sha256": "c3fb5d8f951575e54f04285e73d039c9b2c77e44d268577ef3a10e1ac51e1ac1",
+      "bytes": 4124
+    },
+    {
+      "file": "src/libical-glib/tools/header-forward-declarations-template",
+      "sha256": "9c96216658aa2f10f72252072a3cd753048fa2e58a52ef65fadfb4362a9e14a3",
+      "bytes": 480
+    },
+    {
+      "file": "src/libical-glib/tools/header-header-template",
+      "sha256": "0d7dc6ace0bd803a1372ef234d32a04d26916e23e651ce9693412cf7e8e07710",
+      "bytes": 403
+    },
+    {
+      "file": "src/libical-glib/tools/header-structure-boilerplate-template",
+      "sha256": "53584af78f3af0fb78b574fe08400c4506eb90c27aa916ae3c171ceed01f9a6d",
+      "bytes": 439
+    },
+    {
+      "file": "src/libical-glib/tools/header-template",
+      "sha256": "1ec3930dc32c95161ed3888225dc666bb8b19ecdc6290274e8485bed6f167b7f",
+      "bytes": 564
+    },
+    {
+      "file": "src/libical-glib/tools/source-structure-boilerplate-template",
+      "sha256": "989644bdd3d6ccfe88776d3077f8cf7c294d5e8ea3d980286e21c711593f6675",
+      "bytes": 1280
+    },
+    {
+      "file": "src/libical-glib/tools/source-template",
+      "sha256": "5d21f40104b61edabf24d9a1dc8094deebd226673cf6c634bbab5f444de3b082",
+      "bytes": 263
+    },
+    {
+      "file": "src/libical-glib/tools/xml-parser.c",
+      "sha256": "a7dbb5b2935e3eeb4f5f3a2de51c3c4bcb437e505ee8e3bdfd7ef12986663ab7",
+      "bytes": 21156
+    },
+    {
+      "file": "src/libical-glib/tools/xml-parser.h",
+      "sha256": "d83b5a471d362714b4ebfbac318d1c26623439a77490ee5f742242470a490621",
+      "bytes": 2533
+    },
+    {
+      "file": "src/libical/CMakeLists.txt",
+      "sha256": "483aac8bf98f41760cd7bbcea5b0bc03001e262549dc934da4a00d647ba29f16",
+      "bytes": 13310
+    },
+    {
+      "file": "src/libical/astime.h",
+      "sha256": "8d63219ac6c771c29ac2a48b6cb7c5e6ea355bca37920ade18ea08ab77aca572",
+      "bytes": 4542
+    },
+    {
+      "file": "src/libical/byref.c",
+      "sha256": "a103855fe7e6719d7b9605493cd0b39f6824b5201be3ef6627ff6fe6636659a3",
+      "bytes": 1261
+    },
+    {
+      "file": "src/libical/caldate.c",
+      "sha256": "b86864b35ac3711edfd066e5469c1dd9e6e5bde2685e439f9a829a84491866ef",
+      "bytes": 4409
+    },
+    {
+      "file": "src/libical/ical_file.cmake",
+      "sha256": "8a095ea10ef85fc51d3077cae48e0bb2fd33ef5cadac7c26faf906b05c373b1f",
+      "bytes": 2403
+    },
+    {
+      "file": "src/libical/icalarray.c",
+      "sha256": "4e092115f010c2a180449b69d78883dcaec32c231dffc7fb312e784676c9c1cb",
+      "bytes": 6424
+    },
+    {
+      "file": "src/libical/icalarray.h",
+      "sha256": "3a7526489f52a2df330d5cd8f7e540cc3ccd9c447cd9c8d20c8368b0b6431870",
+      "bytes": 9266
+    },
+    {
+      "file": "src/libical/icalattach.c",
+      "sha256": "522612f6e3450a7dc074bb39dca90ed5d9200faa018d9840478fecced14b246a",
+      "bytes": 3190
+    },
+    {
+      "file": "src/libical/icalattach.h",
+      "sha256": "c734215bc06463b46ffe77aea47ce1cba2f9e5c8702b0cf08d7a9a2ec0e2873a",
+      "bytes": 6847
+    },
+    {
+      "file": "src/libical/icalattachimpl.h",
+      "sha256": "87d52904cda302f55fefefc967fbf0f109c0b3fb8eee7971fcde3c2092496e83",
+      "bytes": 871
+    },
+    {
+      "file": "src/libical/icalcomponent.c",
+      "sha256": "7047d512f8235df36fa6004bf47c9b69d3593bc772db87911c7f26774a068d26",
+      "bytes": 84728
+    },
+    {
+      "file": "src/libical/icalcomponent.h",
+      "sha256": "9118d61eae5ae2fa8b3260da7ba28f55130a118ac56aa42124ec3768593b07d2",
+      "bytes": 22931
+    },
+    {
+      "file": "src/libical/icalderivedparameter.c.in",
+      "sha256": "fb7bab83b30a7d32a993c121a1a0a0707e8355cb448d615aeb4c0327148997fe",
+      "bytes": 8688
+    },
+    {
+      "file": "src/libical/icalderivedparameter.h.in",
+      "sha256": "49c30b04ab247aee159238af3cb30e586542c2d8b6250ca3b6a34ca69c929981",
+      "bytes": 761
+    },
+    {
+      "file": "src/libical/icalderivedproperty.c.in",
+      "sha256": "a504cef25e46a2e79115ed5282ca1aeba3e58b1f755e9944842483226dcfc574",
+      "bytes": 13595
+    },
+    {
+      "file": "src/libical/icalderivedproperty.h.in",
+      "sha256": "5c80805aa60e8df807b24f858c9eaab46828d78da3d4807879722e820434cafa",
+      "bytes": 589
+    },
+    {
+      "file": "src/libical/icalderivedvalue.c.in",
+      "sha256": "215704391252bce26ff5a32798510d706e7272a24673a8cc022ef4de4cdbed13",
+      "bytes": 14403
+    },
+    {
+      "file": "src/libical/icalderivedvalue.h.in",
+      "sha256": "d231d66b1b96a67392c1ffea4a3de0f209d79995d7170eb2d6e2d916bccec5f6",
+      "bytes": 4254
+    },
+    {
+      "file": "src/libical/icalduration.c",
+      "sha256": "7f8f6e9fb8e13fcbcc04f96ad43c5558987968bafadfbfbb72f2bc159078ab35",
+      "bytes": 8373
+    },
+    {
+      "file": "src/libical/icalduration.h",
+      "sha256": "2b285ae8a9bf1c0fc7ccc2e9d86c24f1a585cb3f4813d15483b964fd8c4cbf24",
+      "bytes": 7839
+    },
+    {
+      "file": "src/libical/icalenumarray.c",
+      "sha256": "7081c68339de25cd7315ae1fde0beaea616a3dcd3ee65d22332ee3ecd300b5a7",
+      "bytes": 3904
+    },
+    {
+      "file": "src/libical/icalenumarray.h",
+      "sha256": "ff4fda9ac7ae441656570f9d0a25239c4c69a8e374e3eaf4f5ef419e0fe6d8e6",
+      "bytes": 6659
+    },
+    {
+      "file": "src/libical/icalenums.c",
+      "sha256": "ff3888b5029d67bf8dc19bb26154222f6a1b839eb9653d4eccf9dc5cf4d8d759",
+      "bytes": 5755
+    },
+    {
+      "file": "src/libical/icalenums.h",
+      "sha256": "6f7ac717e6d89628e5be582f405d6641ba5a42a8e32efc1c47dd33c5992f0074",
+      "bytes": 7588
+    },
+    {
+      "file": "src/libical/icalerror.c",
+      "sha256": "490a51b36a922e074e567cc9b1f9acf3778c5e6e7133bab6374ec93d8a6905bb",
+      "bytes": 7130
+    },
+    {
+      "file": "src/libical/icalerror.h",
+      "sha256": "eef2753643683381725a92096f682a8bbd72c3945e87475b2c1070bda93d6ea8",
+      "bytes": 17588
+    },
+    {
+      "file": "src/libical/icallangbind.c",
+      "sha256": "b23d40280c0824601ebbd3d9f66ed2cd615249b8afdef7813b8f2214081242fe",
+      "bytes": 7165
+    },
+    {
+      "file": "src/libical/icallangbind.h",
+      "sha256": "40dd87d55c2e62445b66093dfbe1429fef2df6b9dabd407c2fe2b677e1bad466",
+      "bytes": 2092
+    },
+    {
+      "file": "src/libical/icalmemory.c",
+      "sha256": "cd0c7e4db7f4beb19d7afd6a2f0412d0cd3ac61117ced626e2aca18a71852149",
+      "bytes": 9877
+    },
+    {
+      "file": "src/libical/icalmemory.h",
+      "sha256": "5450e3748e05c69f0b66f055cde24355e16fc934bf6582995a5145ed56eee220",
+      "bytes": 13445
+    },
+    {
+      "file": "src/libical/icalmime.c",
+      "sha256": "4532b6f2a7750d36238ae1d49b99c8340465c44fd2d033598c9d262329478b70",
+      "bytes": 11433
+    },
+    {
+      "file": "src/libical/icalmime.h",
+      "sha256": "bef517bee4292c7b92b0c59d34c8b362da69180a6d4804a21e3e194cf56812b6",
+      "bytes": 757
+    },
+    {
+      "file": "src/libical/icalparameter.c",
+      "sha256": "b2a76e02c89e6a6e9ae97971512d58a1746f692ed66219c446e65602d2b56c06",
+      "bytes": 14226
+    },
+    {
+      "file": "src/libical/icalparameter.h",
+      "sha256": "27829edbe3d7d3824e3fad54bf12c865497bcaa4089c40168889eb44576d3582",
+      "bytes": 19535
+    },
+    {
+      "file": "src/libical/icalparameter_cxx.cpp",
+      "sha256": "f6a7ed69f6f3624cc444117b1e0937ef13111b93a059ffc103799223f7e2ac2e",
+      "bytes": 9624
+    },
+    {
+      "file": "src/libical/icalparameter_cxx.h",
+      "sha256": "9afc38c7e66dc69477dd254bf3eb3e691b2610eb8a7f5280ec578e182571baa5",
+      "bytes": 4399
+    },
+    {
+      "file": "src/libical/icalparameterimpl.h",
+      "sha256": "502b2bb1ba90ff285046b1f9360441217efcda726ec5657489b5b57daad040ed",
+      "bytes": 886
+    },
+    {
+      "file": "src/libical/icalparser.c",
+      "sha256": "5aa019ed0572c1aa4d775e4d8da8e06e3de6428f32814080bfd89cc039fb9d2b",
+      "bytes": 43957
+    },
+    {
+      "file": "src/libical/icalparser.h",
+      "sha256": "3975b97bf36b1f29be451b89b1d8b9559356e53353b531c07e178c6731ad0713",
+      "bytes": 11158
+    },
+    {
+      "file": "src/libical/icalperiod.c",
+      "sha256": "eaa8d1d318a5ad4f4cbf8f50696ce7307861043310cd78a7740b8f55da3dad90",
+      "bytes": 3508
+    },
+    {
+      "file": "src/libical/icalperiod.h",
+      "sha256": "f5298978172da3194b6dca5bfabc3262bca683a918d4a072bf6ee99e37fba714",
+      "bytes": 5596
+    },
+    {
+      "file": "src/libical/icalproperty.c",
+      "sha256": "c595ecd23fff8f0284706442f51689a521035898556b3865d51a292abafc5f0e",
+      "bytes": 30784
+    },
+    {
+      "file": "src/libical/icalproperty.h",
+      "sha256": "607e23f73c6c9e5da81ad757401b2eea2a9981553e195c4bc5ffc627f1d53f53",
+      "bytes": 9077
+    },
+    {
+      "file": "src/libical/icalproperty_cxx.cpp",
+      "sha256": "fc8a515d5d5f78bda7dfaa414275ce146da16a76f3f3c9fd1303034cf22889d5",
+      "bytes": 21618
+    },
+    {
+      "file": "src/libical/icalproperty_cxx.h",
+      "sha256": "7ecd7c92ee08e4ee23925a4a56e646e2d6a4478b2d4449e160d3a66d55c6dc82",
+      "bytes": 10665
+    },
+    {
+      "file": "src/libical/icalproperty_p.h",
+      "sha256": "dd6814031f9041d6aac66f5279bb9c1fef80147ee082c27fc2de7e30003e1e84",
+      "bytes": 1039
+    },
+    {
+      "file": "src/libical/icalrecur.c",
+      "sha256": "3654cbd6e2835537c58e25c8c8e5aeb697e64d2e517305da8beb853755b2b9c2",
+      "bytes": 121711
+    },
+    {
+      "file": "src/libical/icalrecur.h",
+      "sha256": "e712868910e19cca851d1771e346fed2712a252e590d62a28572ff341efeb5a8",
+      "bytes": 13297
+    },
+    {
+      "file": "src/libical/icalrestriction.c.in",
+      "sha256": "c68b8b38013fdec868ea3088c4a5cdaf52bedfcc70364808ab503f43a232c299",
+      "bytes": 19435
+    },
+    {
+      "file": "src/libical/icalrestriction.h",
+      "sha256": "20bf6dac9ece7d1931028995051d12a351fa31376a5ec8617071712e782ed5bc",
+      "bytes": 2673
+    },
+    {
+      "file": "src/libical/icalstrarray.c",
+      "sha256": "fc1aa864382dec47e99972baa993ff2f5ed34b3695797f3c227e2d43a55050bf",
+      "bytes": 3199
+    },
+    {
+      "file": "src/libical/icalstrarray.h",
+      "sha256": "8ba31f72b123889d7c74b501fac2ea39e1f1582502fb25ac7db1fca139e764cc",
+      "bytes": 6321
+    },
+    {
+      "file": "src/libical/icaltime.c",
+      "sha256": "a1fe8ad54b0eddb2abb205adbe79a8d238715f42619d0692a8f77e6c31318ab7",
+      "bytes": 24739
+    },
+    {
+      "file": "src/libical/icaltime.h.cmake",
+      "sha256": "4d61db53c8469f3056e4cd4b04d7f13aed838734de2e415b4035cc2d921bf2f3",
+      "bytes": 16159
+    },
+    {
+      "file": "src/libical/icaltimezone.c",
+      "sha256": "48e4177346bd8992364a2200f0dfa43ceed15d45999e81bd52e5d432e8dcf3ad",
+      "bytes": 89111
+    },
+    {
+      "file": "src/libical/icaltimezone.h",
+      "sha256": "b17e0bea7573e0381ad43d2fbe6f75f745d2265038c2fdbd3419e5289760b56d",
+      "bytes": 9013
+    },
+    {
+      "file": "src/libical/icaltimezoneimpl.h",
+      "sha256": "4196c02753411fd8be953213a896c512a7f08626455befcdc83384ec6ddbfca1",
+      "bytes": 2415
+    },
+    {
+      "file": "src/libical/icaltypes.c",
+      "sha256": "b4f86c5311509b726e845c0bb6c097739bfeae2cb1e3fd192cdf522d2d2a9f48",
+      "bytes": 5295
+    },
+    {
+      "file": "src/libical/icaltypes.h",
+      "sha256": "9567e9d27f038ba9d4c37c2bb7202ff627973ceeea7e38d059351d8cf095ba3f",
+      "bytes": 2570
+    },
+    {
+      "file": "src/libical/icaltz-util.c",
+      "sha256": "fb89da5cb9bb06d864c7520363b79249e568fa2841af9e78c9151463770db4aa",
+      "bytes": 33254
+    },
+    {
+      "file": "src/libical/icaltz-util.h",
+      "sha256": "180906075781ea185e2978901c27b85b78898cfda1b8a4a05199305ec581e592",
+      "bytes": 1609
+    },
+    {
+      "file": "src/libical/icalvalue.c",
+      "sha256": "e277e5c3ee1168c8120f19ab054380176e64218bc364b215e47e2a3f5005bfa9",
+      "bytes": 41642
+    },
+    {
+      "file": "src/libical/icalvalue.h",
+      "sha256": "d13a0042245e8921ba50ff545cf1de0ee0264dc7e3600bbb44440e951fd7877e",
+      "bytes": 3399
+    },
+    {
+      "file": "src/libical/icalvalue_cxx.cpp",
+      "sha256": "e49b878821b0f016dbca765c607064863a733030d2c97e99cf0ceda9deb5ae91",
+      "bytes": 7099
+    },
+    {
+      "file": "src/libical/icalvalue_cxx.h",
+      "sha256": "09712c5301bb3e39719e2b4aa577edcd054872d6217894db309a935ca1fb0b6d",
+      "bytes": 3960
+    },
+    {
+      "file": "src/libical/icalvalueimpl.h",
+      "sha256": "99b0c64720cdae1fb46b3cb75b72e78050d05ab61d584e46178819a9488af08a",
+      "bytes": 2283
+    },
+    {
+      "file": "src/libical/icalversion.h.cmake",
+      "sha256": "19628bb9356d7ae99fdc64205840d4ad1c97d3c64fa7855e88c927fe3f352808",
+      "bytes": 1337
+    },
+    {
+      "file": "src/libical/icptrholder_cxx.h",
+      "sha256": "8d13cb079f00e98544e2c78b70c1f2db87f12237cea6da481ead0a21ee843cbc",
+      "bytes": 2993
+    },
+    {
+      "file": "src/libical/libical_deprecated.h",
+      "sha256": "84ca0b5b371e1f290369666510499e31d51f3a303506287754e48ffe886929bd",
+      "bytes": 557
+    },
+    {
+      "file": "src/libical/libical_ical_export.h",
+      "sha256": "13e587e1f0999f30713c7f37b2f315c3620e77fb5ace97603686258bf4780972",
+      "bytes": 788
+    },
+    {
+      "file": "src/libical/libical_sentinel.h",
+      "sha256": "31d99e9e7b3bdb5cf54b27c83aa391fab25a505cc48f57e922985673d1e3438a",
+      "bytes": 499
+    },
+    {
+      "file": "src/libical/pvl.c",
+      "sha256": "aa39be5dbceefa39b58869514804a5b7a00b7c4c95077133fcae324c3527290a",
+      "bytes": 11113
+    },
+    {
+      "file": "src/libical/pvl.h",
+      "sha256": "5445b8085a0cd1313d380e48821c6a65ff58832c549a645c9413480cbbd0b7e8",
+      "bytes": 3001
+    },
+    {
+      "file": "src/libical/qsort_gen.c",
+      "sha256": "f7f14fd93cf0dfa8b401741930b7dacc5ea247abcf22e5da76590cefd600cee6",
+      "bytes": 4689
+    },
+    {
+      "file": "src/libical/qsort_gen.h",
+      "sha256": "205ece956c6fe1f6b34509ea24cd85f6649ffd8f42d3026b88e540a88a3a5c7a",
+      "bytes": 1679
+    },
+    {
+      "file": "src/libical/sspm.c",
+      "sha256": "d634756420b9f4900fc8d98107dc82876262280c6fc3c6ed3de0e230b110e514",
+      "bytes": 41046
+    },
+    {
+      "file": "src/libical/sspm.h",
+      "sha256": "178ea8d99fbb10f5f2ce27c4d9c4379ae25a849adb50b94011815973f7239996",
+      "bytes": 3303
+    },
+    {
+      "file": "src/libical/vcomponent_cxx.cpp",
+      "sha256": "256da4c039041cae6d2a8d777b0c67dc7f29362a8f09a8cc7692f2e2039156ab",
+      "bytes": 26001
+    },
+    {
+      "file": "src/libical/vcomponent_cxx.h",
+      "sha256": "6d5d2471b66e766035bae98d55bb36574de4b19982710ec6d2caa385eac65774",
+      "bytes": 9526
+    },
+    {
+      "file": "src/libicalss/CMakeLists.txt",
+      "sha256": "335b10bf7be79ca7aa5608ecd117d7b68c411ff6e7fc76cc7c3697622d97799c",
+      "bytes": 6127
+    },
+    {
+      "file": "src/libicalss/icalbdbset.c",
+      "sha256": "77fd0ef8297f411d52b9f1fd533be9f05232caf9a9decc712c3fc1ccee086860",
+      "bytes": 45400
+    },
+    {
+      "file": "src/libicalss/icalbdbset.h",
+      "sha256": "b36a2dbb90324ab866934241cdb598382687b74dd6fbcc65245b3363221cce65",
+      "bytes": 7414
+    },
+    {
+      "file": "src/libicalss/icalbdbset_cxx.h",
+      "sha256": "de9cca48040e4e4b2daebc573b3f9a9bc722ec7d57f8b0470ed5b3ba9864aff1",
+      "bytes": 1480
+    },
+    {
+      "file": "src/libicalss/icalbdbsetimpl.h",
+      "sha256": "3234e01cae4629ecfd81560cf0f0d030b342054b1fed7861a5f93da80d502f03",
+      "bytes": 823
+    },
+    {
+      "file": "src/libicalss/icalcalendar.c",
+      "sha256": "768a04d642adf008c1c80fefca797377d3ed2aadda2864d875d545816e9725c1",
+      "bytes": 5217
+    },
+    {
+      "file": "src/libicalss/icalcalendar.h",
+      "sha256": "45a9cd58f441667b44f8abc1d89b6836dbef7b02d3385a23d628a00f35e6d316",
+      "bytes": 1645
+    },
+    {
+      "file": "src/libicalss/icalclassify.c",
+      "sha256": "037d37678887f4f0f22e4f224f4839d39076942c97a1393947ef3f8f1a228f05",
+      "bytes": 20035
+    },
+    {
+      "file": "src/libicalss/icalclassify.h",
+      "sha256": "8f04db8c4dbfbcc0812b7b6813aa72d09e07467b2a24ee1089669169dc4afe5e",
+      "bytes": 824
+    },
+    {
+      "file": "src/libicalss/icalcluster.c",
+      "sha256": "b8ac5db0f61e4fedcf5ece2a8d4a3a12d03891dccf4fe73e071783f58f972b46",
+      "bytes": 5032
+    },
+    {
+      "file": "src/libicalss/icalcluster.h",
+      "sha256": "d1ccfd670e78b9dff35dd505c8e94beed27e72e881734592c5c2aa08b58e8c11",
+      "bytes": 2133
+    },
+    {
+      "file": "src/libicalss/icalclusterimpl.h",
+      "sha256": "07f14c52704ba8bbb9eece5748e1d21583c5c8cf2fea230925d0b3a35a715b4c",
+      "bytes": 660
+    },
+    {
+      "file": "src/libicalss/icaldirset.c",
+      "sha256": "fedf2979968efff39964b628da11a0dde390f2653737d021aacc075e045a856e",
+      "bytes": 17228
+    },
+    {
+      "file": "src/libicalss/icaldirset.h",
+      "sha256": "79adbb7bc93b589631920c8d507de38465a30166d9990bcfd2e676f6a650471d",
+      "bytes": 4916
+    },
+    {
+      "file": "src/libicalss/icaldirsetimpl.h",
+      "sha256": "df1c288d775b69fd0109ae0354e90d1b81e1a6db9759f32c65736575ae2c959a",
+      "bytes": 1137
+    },
+    {
+      "file": "src/libicalss/icalfileset.c",
+      "sha256": "4f4aeb8f7ede8097e4413f8a5488e71d3ec2bb1ce091cabe3ff2fc912b0e1519",
+      "bytes": 25694
+    },
+    {
+      "file": "src/libicalss/icalfileset.h",
+      "sha256": "cab7226bb0448d3b7205dd71d0bdf46eaa48b8aa938025ca77596e58fb35f90a",
+      "bytes": 4475
+    },
+    {
+      "file": "src/libicalss/icalfilesetimpl.h",
+      "sha256": "80b0ed492f1624035774e865ac40a36e1917b1468b18b5a775cf5e1df6394ff6",
+      "bytes": 975
+    },
+    {
+      "file": "src/libicalss/icalgauge.c",
+      "sha256": "e72e78fde4b3a6030d3a0c407e927a097dd0695adb3a57be85f836f192e2f2ca",
+      "bytes": 14905
+    },
+    {
+      "file": "src/libicalss/icalgauge.h",
+      "sha256": "7943de10ff3d8e1fb7c4b978af927851fa678a7657618d9538c852b7da994832",
+      "bytes": 1378
+    },
+    {
+      "file": "src/libicalss/icalgaugeimpl.h",
+      "sha256": "d53e90d3b30c5f9d42e91520faebdbd0ddcfd34224a16110138f2def33cde924",
+      "bytes": 1565
+    },
+    {
+      "file": "src/libicalss/icalmessage.c",
+      "sha256": "a45dc329da7c282d24f95c69cbf8da0c8095982d5d0fda310d344be084d204db",
+      "bytes": 8904
+    },
+    {
+      "file": "src/libicalss/icalmessage.h",
+      "sha256": "0f8270b7cb7025d248fdaf700eb6e1f3e1914bcceba1ab1aa06c344208f643f3",
+      "bytes": 2150
+    },
+    {
+      "file": "src/libicalss/icalset.c",
+      "sha256": "0c32a10801c7fb545fbbd51c2102f0df6dab821b1fa0f87ab98d9f860da78b19",
+      "bytes": 11285
+    },
+    {
+      "file": "src/libicalss/icalset.h",
+      "sha256": "40a898b07eeff3b5e3e47f05a0ead6fc3375734080d63b79e4666fc1cdc254ee",
+      "bytes": 6489
+    },
+    {
+      "file": "src/libicalss/icalspanlist.c",
+      "sha256": "2d5538c7e4c91bbdf38fdf000b47769c870170cf34a167efe14eaae61904a21d",
+      "bytes": 13021
+    },
+    {
+      "file": "src/libicalss/icalspanlist.h",
+      "sha256": "ebbee270778745ccd2d922ea0278f9f3840529b747b37304b296ed24b2f8d95e",
+      "bytes": 4206
+    },
+    {
+      "file": "src/libicalss/icalspanlist_cxx.cpp",
+      "sha256": "19d119eab2fe7c6f55df3755a4a8b44dd4c07111790d3fd5673380bfb08af50d",
+      "bytes": 2799
+    },
+    {
+      "file": "src/libicalss/icalspanlist_cxx.h",
+      "sha256": "3480c5549823dc774d2759cdb1c5b0c7bb4c5769e4b4d825820b2d419701d44c",
+      "bytes": 1771
+    },
+    {
+      "file": "src/libicalss/icalss_file.cmake",
+      "sha256": "f69eae5e6dd33367642eab048698e98fd8c206e60e8f6f44d6c6db8711b5438f",
+      "bytes": 1821
+    },
+    {
+      "file": "src/libicalss/icalsslexer.c",
+      "sha256": "39d6acc05272f5baa8723fd3f5d3e538a2f35d4577ff5fc2b94b8d29db10fb4c",
+      "bytes": 57000
+    },
+    {
+      "file": "src/libicalss/icalsslexer.l",
+      "sha256": "2988726a3337d0fd019323ad869311aa6d88dbce62a9701c34441f4efec6129b",
+      "bytes": 2732
+    },
+    {
+      "file": "src/libicalss/icalssyacc.c",
+      "sha256": "ba7c70612b11d8cf1d2374e077313a40dadd44ab295bc04e049138288ccb6660",
+      "bytes": 51789
+    },
+    {
+      "file": "src/libicalss/icalssyacc.h",
+      "sha256": "c62c510ef8b5c5b9347a4cda8f1291970292393132b76aa1a5d7e5c879b87fc0",
+      "bytes": 2845
+    },
+    {
+      "file": "src/libicalss/icalssyacc.y",
+      "sha256": "a92ed800bf4eb8051a6b0d92902aa01be65cfbd9fbbcd6969da958b2084cce3f",
+      "bytes": 7018
+    },
+    {
+      "file": "src/libicalss/libical_icalss_export.h",
+      "sha256": "c7838505380ad6678925db38071240b2473b44296e731e827bbadc070d87ae9e",
+      "bytes": 810
+    },
+    {
+      "file": "src/libicalvcal/CMakeLists.txt",
+      "sha256": "b7a422ef3406bb068e1d4be21b12d83bc3341ecd10a1ae0d2875c87ab0be2002",
+      "bytes": 2392
+    },
+    {
+      "file": "src/libicalvcal/README.txt",
+      "sha256": "b02ca18bbccbdb8f65d5806e36ca2a6f8fd8082901afa7fcca332dea6730edf0",
+      "bytes": 32854
+    },
+    {
+      "file": "src/libicalvcal/icalvcal.c",
+      "sha256": "cb3b50e8cd97941f727ab19b812580be91e2bec5598c9b7446b5fc8017afbacd",
+      "bytes": 55578
+    },
+    {
+      "file": "src/libicalvcal/icalvcal.h",
+      "sha256": "bbb84904b61a50fc0ffd5434d540a2cc2082fbd14e649c1cc570d5626df5ceb5",
+      "bytes": 1160
+    },
+    {
+      "file": "src/libicalvcal/libical_vcal_export.h",
+      "sha256": "9954e388eaea950fb021a9fa79909e0a83bb7860b22f1928cb6d11ddbc49e72d",
+      "bytes": 788
+    },
+    {
+      "file": "src/libicalvcal/vcaltmp.c",
+      "sha256": "370b0c7c324bc982ab816d8030d9019eaa20b665551efb276d45f249fe183e1c",
+      "bytes": 8269
+    },
+    {
+      "file": "src/libicalvcal/vcaltmp.h",
+      "sha256": "cfc27fad1fd466e41e362340e48c9fa60d3ecc6b74e2542d980addc1ef1f29c8",
+      "bytes": 3334
+    },
+    {
+      "file": "src/libicalvcal/vcc.c",
+      "sha256": "5400e33dfbb2fdbcc47512beab8bc2e35fc5fe307234cf8d759f7e12b26d6dd2",
+      "bytes": 48437
+    },
+    {
+      "file": "src/libicalvcal/vcc.h",
+      "sha256": "180c28af27d00066e00ddc2592cecadcb16fc07309824ed0f8fbb279ff70686e",
+      "bytes": 1730
+    },
+    {
+      "file": "src/libicalvcal/vcc.y",
+      "sha256": "f66e73d1dbbd6b645a141ca1e119e7463ed1aa7ef3ade18ab3ffa47462ab61a5",
+      "bytes": 30775
+    },
+    {
+      "file": "src/libicalvcal/vobject.c",
+      "sha256": "d0e7250f7eb5316ba42cbeedde046282149d04b04558cedc1280fd3bc486987c",
+      "bytes": 35335
+    },
+    {
+      "file": "src/libicalvcal/vobject.h",
+      "sha256": "dbd56f8fddc22490534e6ea3c83f0ae5e6350c63b1c84c7f79d8beaf67ffe5ea",
+      "bytes": 14884
+    },
+    {
+      "file": "src/libicalvcard/CMakeLists.txt",
+      "sha256": "cc906e000680e59acde466223139394faf8f57726360cf6db26b21e5124180de",
+      "bytes": 8660
+    },
+    {
+      "file": "src/libicalvcard/libical_vcard_export.h",
+      "sha256": "d18385c92d19bf1090acafce47aea952bc151c474dc65c4ab4efb67886796731",
+      "bytes": 817
+    },
+    {
+      "file": "src/libicalvcard/vcard_file.cmake",
+      "sha256": "c7fbe79ef0f7e45ac5eccb38e24bc5c2c2a9d2b79ff1d6ba49502aeef0f2d311",
+      "bytes": 2049
+    },
+    {
+      "file": "src/libicalvcard/vcardcomponent.c",
+      "sha256": "91c77720e91f323a0cb31d6ac093e7d7b661011611650429248ceb6290558c3e",
+      "bytes": 40021
+    },
+    {
+      "file": "src/libicalvcard/vcardcomponent.h",
+      "sha256": "ab2d0c3577748734e0044682c428710fd38dfbdb77c89fff064e868e30a88f25",
+      "bytes": 7218
+    },
+    {
+      "file": "src/libicalvcard/vcardderivedparameter.c.in",
+      "sha256": "ad9e550574d256643a1a758a61511da9d72244218b11c732aeb7279f954f575c",
+      "bytes": 8076
+    },
+    {
+      "file": "src/libicalvcard/vcardderivedparameter.h.in",
+      "sha256": "7bb525ddb8a5e803c52da4324d542982bc3b4e58a1363bbeec95b67994796315",
+      "bytes": 813
+    },
+    {
+      "file": "src/libicalvcard/vcardderivedproperty.c.in",
+      "sha256": "15e2ed538be32890430ba503f981b642fbdf293c88ce9cb764c02cd712f53510",
+      "bytes": 9249
+    },
+    {
+      "file": "src/libicalvcard/vcardderivedproperty.h.in",
+      "sha256": "c34a298f19fd08d391972503663baa1c7cf5f627e5d71c1b5f96e84ed889c614",
+      "bytes": 611
+    },
+    {
+      "file": "src/libicalvcard/vcardderivedvalue.c.in",
+      "sha256": "56984295294ea57a896884c97bfb5db4b2d6eb7cc99a741b7357e8fe9fea38c2",
+      "bytes": 7264
+    },
+    {
+      "file": "src/libicalvcard/vcardderivedvalue.h.in",
+      "sha256": "63a3c1791a2b191af2579d39fa4f8ec2646195a993d9d77d0e63d6262b155df8",
+      "bytes": 2833
+    },
+    {
+      "file": "src/libicalvcard/vcardenumarray.h",
+      "sha256": "05aac1cd5e511b40749b5b1d35cadab6aaa313a07ea225ec5adce403a4db4683",
+      "bytes": 1495
+    },
+    {
+      "file": "src/libicalvcard/vcardparameter.c",
+      "sha256": "0287d3aec29cc4226045766ece7117738f4e4ac13f29ee1912ae92a4da50bdeb",
+      "bytes": 14192
+    },
+    {
+      "file": "src/libicalvcard/vcardparameter.h",
+      "sha256": "4290688a53cc4bd46e8f1639c50f4991b73220d9e36e1c42d84f5e3b98f2af1c",
+      "bytes": 19929
+    },
+    {
+      "file": "src/libicalvcard/vcardparameterimpl.h",
+      "sha256": "82645e57299a12bff67c3095cde1a76b98ffdd131f59823741b06683e2ddd4a2",
+      "bytes": 994
+    },
+    {
+      "file": "src/libicalvcard/vcardparser.c",
+      "sha256": "269e6f13ad2cb09f49cf457455ee16cafbd0edc10be3b5e455890a32c1672d95",
+      "bytes": 31428
+    },
+    {
+      "file": "src/libicalvcard/vcardparser.h",
+      "sha256": "6ba4c4724a3acec84c5b8d9b62c39d1fa71e6e5430635887bf41ffbbcba41d38",
+      "bytes": 642
+    },
+    {
+      "file": "src/libicalvcard/vcardproperty.c",
+      "sha256": "11c317fa6dd3c127efae52d864aaa5d8629b001b14b392a8e584624a74c00e3a",
+      "bytes": 31329
+    },
+    {
+      "file": "src/libicalvcard/vcardproperty.h",
+      "sha256": "8a92b7bf76e68e0c4f71aab57b2e45be037325c863b2ad8760964fa1454b357c",
+      "bytes": 8041
+    },
+    {
+      "file": "src/libicalvcard/vcardproperty_p.h",
+      "sha256": "939d254f1c2c6ec05abc6a081dfc82ecf9f7c1dfee3fc0044b9897c710443576",
+      "bytes": 1078
+    },
+    {
+      "file": "src/libicalvcard/vcardrestriction.c.in",
+      "sha256": "4fdb3ccb987d48a1b21bd5cb585e20777fa144568233c3a64fbdb95d69c27bc3",
+      "bytes": 11597
+    },
+    {
+      "file": "src/libicalvcard/vcardrestriction.h",
+      "sha256": "d1c14db0a6b5096058c27a662823a4e80ef1b76ee9835339d551b37f3f2fc9db",
+      "bytes": 2514
+    },
+    {
+      "file": "src/libicalvcard/vcardstrarray.h",
+      "sha256": "4e4499f83a503ca59027f7b48b9ba73fe86e7d9e5c783327aaa2efbb0868f6de",
+      "bytes": 1572
+    },
+    {
+      "file": "src/libicalvcard/vcardstructured.c",
+      "sha256": "723d99366b7452d92a0dd5252d6f4e91c8b8b531681f2d06cc5b0e464ae7e567",
+      "bytes": 2159
+    },
+    {
+      "file": "src/libicalvcard/vcardstructured.h",
+      "sha256": "4aa3bbace926da3693bbb73f2d9faf4844c3720893eb011a0ce5fc867aa806f5",
+      "bytes": 1119
+    },
+    {
+      "file": "src/libicalvcard/vcardtime.c",
+      "sha256": "80e2ca1e1a0655a157be465329c3a639ece75b6b2f49b75f4671882919939dd4",
+      "bytes": 12819
+    },
+    {
+      "file": "src/libicalvcard/vcardtime.h",
+      "sha256": "9aa7038a3bdd422588132f3983de2862e5406ddc3aad35a12698b0e70d5dfdd2",
+      "bytes": 2388
+    },
+    {
+      "file": "src/libicalvcard/vcardtypes.h",
+      "sha256": "0482a4a83f01ada3723ef850a7889c325fc4c4c92d0200f70394030d5619271b",
+      "bytes": 688
+    },
+    {
+      "file": "src/libicalvcard/vcardvalue.c",
+      "sha256": "eb837b10dc8f3591a9994c0e9fe3fc1a48fe04950129ade3e9948f14b96acc3a",
+      "bytes": 29142
+    },
+    {
+      "file": "src/libicalvcard/vcardvalue.h",
+      "sha256": "30e2917bb3c9f52888cfb3cd30def41c15ea8b98bb90a1d2f7e3ff6c1f0377f3",
+      "bytes": 2413
+    },
+    {
+      "file": "src/libicalvcard/vcardvalueimpl.h",
+      "sha256": "88f9f5d4eedec506114304bc9929f055a48aca97f5bb459a062b466f0bae5dd4",
+      "bytes": 2172
+    },
+    {
+      "file": "src/php/Makefile",
+      "sha256": "2d957bb6a6a1272d1a974f420b36c16c3299a911d7ae87ef592d03cfe2b906a2",
+      "bytes": 600
+    },
+    {
+      "file": "src/php/README.txt",
+      "sha256": "aa1a3239e9d99ddd932aaf08e2fb55619213a6aad322bfa02c9eb2e7a1b5394c",
+      "bytes": 779
+    },
+    {
+      "file": "src/php/test.php",
+      "sha256": "d34b73a837cd8522c420c2423221b9693985f8288ca236126b24de8d44b775b3",
+      "bytes": 658
+    },
+    {
+      "file": "src/test/2445.ics",
+      "sha256": "ddd79254c760ea7d213fe5b4ba16efae9de101462bcd8c3f5c143ba6823e5adf",
+      "bytes": 8201
+    },
+    {
+      "file": "src/test/2446.ics",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "src/test/CMakeLists.txt",
+      "sha256": "eb2cda19043149ddd5f78bdfabf5b4afbcc948078fe367f1b58d11056a768270",
+      "bytes": 9061
+    },
+    {
+      "file": "src/test/builtin_timezones.c",
+      "sha256": "133f9455d456a09667beb735ae331d15f2c999651db417ee881ed670857c7abe",
+      "bytes": 4144
+    },
+    {
+      "file": "src/test/copycluster.c",
+      "sha256": "922400bf8d954401e17b8ac74c94c46a9644c96548533edb7df4884ad56474df",
+      "bytes": 2999
+    },
+    {
+      "file": "src/test/icalattach-leak.c",
+      "sha256": "440cfb252954e6e7a6e93a3ffb4cd1040cd7c621ea589a007c91b17b37cbf1d5",
+      "bytes": 2503
+    },
+    {
+      "file": "src/test/icalcomponent_fuzz1.c",
+      "sha256": "5358ba062768c9be1ca3afe75476cc38938eee3b5d42d7e15b1cedda84fdea56",
+      "bytes": 1893
+    },
+    {
+      "file": "src/test/icalcomponent_fuzz2.c",
+      "sha256": "15da1daadcf3a6b57f928c9c38ce705b90bf3857e3770fa6ab4d77bf7c821877",
+      "bytes": 1976
+    },
+    {
+      "file": "src/test/icalcomponent_timefuzz.c",
+      "sha256": "73cd4e0ccd53161f896faebd0224acb4d56dd599cd175f86eed1f3d6b5ed22cd",
+      "bytes": 1924
+    },
+    {
+      "file": "src/test/icalparser_ctrl_test.c",
+      "sha256": "72c95f35743c05244e82eed6ade4798acab4f358a694776110964a345b3e9cc6",
+      "bytes": 2668
+    },
+    {
+      "file": "src/test/icalrecur_test.c",
+      "sha256": "4846a1bf8f942263959127c6b7e2b6132eceef0615fb141212f9f07ac7af80dc",
+      "bytes": 9260
+    },
+    {
+      "file": "src/test/icalrecur_test.txt",
+      "sha256": "1cac246528006d7744c244182d23178d1504a078ab498d84d6309aff8d494751",
+      "bytes": 28824
+    },
+    {
+      "file": "src/test/icalrecur_test_rscale.txt",
+      "sha256": "2bc92669ca897c905aab1b93700d4399364a14c6cb88546748073a8197dc0b65",
+      "bytes": 3493
+    },
+    {
+      "file": "src/test/icalrecur_test_rscale_withicu.txt",
+      "sha256": "379fc127c3c9db00c1d813f7498f59c9b964ef7cd3e2fdf300703d8c45c13c08",
+      "bytes": 3167
+    },
+    {
+      "file": "src/test/icalrecur_test_rscale_withicu_dangi.txt",
+      "sha256": "da26748222370e93ad0acada9cfcb985fbb046a700bc67c79872570d11b6f414",
+      "bytes": 140
+    },
+    {
+      "file": "src/test/icaltestparser.c",
+      "sha256": "bc99fd945c5b2d08ae34749f46c800e07a97217de644daddb56a6884cacb934d",
+      "bytes": 2444
+    },
+    {
+      "file": "src/test/icaltime_fuzz.c",
+      "sha256": "62c17fbe7b8db312acfd2f02b35f09f5cef17347cd0321044280e9399f836ab7",
+      "bytes": 1347
+    },
+    {
+      "file": "src/test/icaltimezone_fuzz.c",
+      "sha256": "beeac99e77d0a0387cf2ade05d876ce654fd6745c99592cc1a009f27ff389de0",
+      "bytes": 4271
+    },
+    {
+      "file": "src/test/icaltm_test.c",
+      "sha256": "0717c61492c045d1f528df72c9212a1174b61678ad5ed8498a514dfb7630efc9",
+      "bytes": 1713
+    },
+    {
+      "file": "src/test/itip.ics",
+      "sha256": "b97a82ed105e30c647a5d44b3c77d2fbd554a15cf0b5be641066f4bb39c02709",
+      "bytes": 321
+    },
+    {
+      "file": "src/test/libical-glib/CMakeLists.txt",
+      "sha256": "b0643cd5de39d26e6e6b86d095d0bcf1a4df34b36c0aceb749b84c29b140ea87",
+      "bytes": 1996
+    },
+    {
+      "file": "src/test/libical-glib/array.py",
+      "sha256": "71b5f7c3d94bf833bf709755f727d66d87d006239ac27e823c80f0787491ecc8",
+      "bytes": 3220
+    },
+    {
+      "file": "src/test/libical-glib/attach.py",
+      "sha256": "602d6d2628f20e7daacba3959f4bfbfd39159920d20fe8b3202291fb9aa510a2",
+      "bytes": 974
+    },
+    {
+      "file": "src/test/libical-glib/component.py",
+      "sha256": "967a239262e46cdb30f1de86309ff1dfdfca129ba122e139bfd43df221521218",
+      "bytes": 12173
+    },
+    {
+      "file": "src/test/libical-glib/comprehensive.py",
+      "sha256": "c0f2d5ac0b66006401f7728ba7fd55b4f1faf74917aa5624741f0fc3b2ba8f26",
+      "bytes": 7639
+    },
+    {
+      "file": "src/test/libical-glib/duration.py",
+      "sha256": "8537b1b4402123cd28b0f6a88bf675d0e0ff428384cd0f1c045e9074140a4d8c",
+      "bytes": 1172
+    },
+    {
+      "file": "src/test/libical-glib/error.py",
+      "sha256": "e64a972c9513e3277e0cfc90e58a8804d5aebd8511ccc70c0e2775e2cceb880d",
+      "bytes": 1238
+    },
+    {
+      "file": "src/test/libical-glib/misc.py",
+      "sha256": "9d3878716a9b857a61464fae0cb883c4eeb46fa0b32344740da8d4edb10df6bc",
+      "bytes": 2256
+    },
+    {
+      "file": "src/test/libical-glib/parameter.py",
+      "sha256": "c65ef0d615452ecc0b1720532213386e08a6b596c1b429cf5cb29043f4e2c4f7",
+      "bytes": 2102
+    },
+    {
+      "file": "src/test/libical-glib/period.py",
+      "sha256": "2b31616e952a7a4cccc081fc5b3da9d57cd39f0cb1986190cda304f78ad07c07",
+      "bytes": 2006
+    },
+    {
+      "file": "src/test/libical-glib/property.py",
+      "sha256": "425fc615eadac2abfab5da245957a4f572ce8c3379cdbdd1e1d3157590d55ca3",
+      "bytes": 4595
+    },
+    {
+      "file": "src/test/libical-glib/recurrence.py",
+      "sha256": "919b9a9a82e57e571f7422417d933822d7f0728812adec597fc54c5d5d0e111a",
+      "bytes": 10117
+    },
+    {
+      "file": "src/test/libical-glib/timezone.py",
+      "sha256": "2c5a1e9a14b895db8c99b520dd3195dac0badbbe78ce8e95e472ca452ab9104d",
+      "bytes": 4851
+    },
+    {
+      "file": "src/test/libical-glib/value.py",
+      "sha256": "33b748af1f982d99e249b331cd42fe5503fb09e32014b3fe98ed99dac9c31b3c",
+      "bytes": 2697
+    },
+    {
+      "file": "src/test/libicalvcard/CMakeLists.txt",
+      "sha256": "e724bc809533690a5fa85c259e7e29683840f2e2b7dd835ead70ca4565317b21",
+      "bytes": 709
+    },
+    {
+      "file": "src/test/libicalvcard/vcard_test.c",
+      "sha256": "4f2d979aadc6ba2f3409877a40770e51c6c376d6bacd93ecffaecea92fe88864",
+      "bytes": 15636
+    },
+    {
+      "file": "src/test/libicalvcard/vcard_test_encode.c",
+      "sha256": "e9e8881ccb664763320f0f8bac0af3e25f0e47efc1008776d132533da9177d19",
+      "bytes": 6112
+    },
+    {
+      "file": "src/test/outgoing.ics",
+      "sha256": "c50868a25a602d1cbd844a8a290b8c16531eab0e6b0067e38f5567305754ddd0",
+      "bytes": 9010
+    },
+    {
+      "file": "src/test/process.c",
+      "sha256": "57ed961275671a31d60e1827e1af6cd00b0fd04305201f66ed9bd2e3f2aeec60",
+      "bytes": 12071
+    },
+    {
+      "file": "src/test/recur.c",
+      "sha256": "d38172f838cbde2e0d5d5a4466fe5fc43d22374887156f8a95271473a34d5daf",
+      "bytes": 3832
+    },
+    {
+      "file": "src/test/regression-classify.c",
+      "sha256": "e67127c814907c89c53edc32494395911f5b01ef968a2ce18962bb36d21d0a18",
+      "bytes": 5578
+    },
+    {
+      "file": "src/test/regression-component.c",
+      "sha256": "286333f3fd1b13226fdfaadc8deb6d7285b70f620de4d7e939a79db2f3850699",
+      "bytes": 17997
+    },
+    {
+      "file": "src/test/regression-cxx.cpp",
+      "sha256": "f848794daf911b9c5d1cd3bd7bde29c70d0563a21fa87045f1315a8fd42f4600",
+      "bytes": 5352
+    },
+    {
+      "file": "src/test/regression-recur.c",
+      "sha256": "0d98b282b8774458a8e4bd5b069bcefa73c0bb3e49bef65cef66ca5f5f834015",
+      "bytes": 5044
+    },
+    {
+      "file": "src/test/regression-storage.c",
+      "sha256": "38e7c42d89ca776a8677d46252e4a8042de380779f531415d73a530a66601aaf",
+      "bytes": 21098
+    },
+    {
+      "file": "src/test/regression-utils.c",
+      "sha256": "9c6baf315e7d874205894a957981dafe35bd428dc26223d66a33d591a5ec1156",
+      "bytes": 6399
+    },
+    {
+      "file": "src/test/regression.c",
+      "sha256": "87f860c8e8db18b79b8d8f72ab2b24f3a63bbc81428c26c8d7b92df24afe052e",
+      "bytes": 229778
+    },
+    {
+      "file": "src/test/regression.h",
+      "sha256": "7574b80e4c7ed626e2ec80daf301dfd426514834f5706f7987b4e6f90f2114a4",
+      "bytes": 1896
+    },
+    {
+      "file": "src/test/stow.c",
+      "sha256": "3244e09714f78416b239ba5c351ac707eee3d6982347d299abed434315df162c",
+      "bytes": 23538
+    },
+    {
+      "file": "src/test/test-malloc.c",
+      "sha256": "bb652d94c2874f05883217dc1ade92ceb4e659612144b72fc635a51ebd4f00d5",
+      "bytes": 5627
+    },
+    {
+      "file": "src/test/test-malloc.h",
+      "sha256": "0f015dc93b1a064a7000caea2264f53479ef40fd4d14f5a65dcc7b586ca87387",
+      "bytes": 1830
+    },
+    {
+      "file": "src/test/testmime.c",
+      "sha256": "656a61b6863aeac6d9ccbf50995c23abcf48c67b48bc1835d8f3d7fbc0f14b91",
+      "bytes": 7301
+    },
+    {
+      "file": "src/test/testvcal.c",
+      "sha256": "6e3c12903b43da5dff6c02829c59eb5e723e86ecbd93f11572c25864fcce8983",
+      "bytes": 1140
+    },
+    {
+      "file": "src/test/timezones.c",
+      "sha256": "bf796dc18dd85776902924a1131f4fadf333bf51c2adf7fbdf734d07afc97e2f",
+      "bytes": 5828
+    },
+    {
+      "file": "src/test/vcf_leak.cpp",
+      "sha256": "78506a106c779d491da2ddba5c40e02a85b6a9c6369ec2aac6666f3674953115",
+      "bytes": 1198
+    },
+    {
+      "file": "test-data/0.ics",
+      "sha256": "2ba859fb197787ab78060180ff768795714c6211596dfedf50c03043a0e8d98c",
+      "bytes": 311
+    },
+    {
+      "file": "test-data/1-1.ics",
+      "sha256": "9c2319664b3f7d41beac4b0012ca613eb71d6d41896f95b8cb0b200270007d9e",
+      "bytes": 440
+    },
+    {
+      "file": "test-data/1.ics",
+      "sha256": "a8e300232b19c90f3d4da37ae1157514d74cb1bc6599f069bfc9571a3901c72d",
+      "bytes": 966
+    },
+    {
+      "file": "test-data/2.ics",
+      "sha256": "fbdbecc0105b33e659f0b473432d7cf103f26325f2fea7e2090d2d391a4d0970",
+      "bytes": 594
+    },
+    {
+      "file": "test-data/2445.ics",
+      "sha256": "99fdbb849e222d8b32d4889ee37b50cc74491445386519a02541b88dd0d791ee",
+      "bytes": 8210
+    },
+    {
+      "file": "test-data/2446.ics",
+      "sha256": "809dd579e5e5925adb28bfc7e7db2dfff0aba4723be29e62201064817294494a",
+      "bytes": 25858
+    },
+    {
+      "file": "test-data/3.ics",
+      "sha256": "092df4e02535e9c1a4f8b61844772f79de7cf324aba7e48d9a4cc9cf2dd89c6e",
+      "bytes": 494
+    },
+    {
+      "file": "test-data/4.ics",
+      "sha256": "6ab79829a2387775866310c8a326d5821d9e4a819f0fddf5804b9d7642eb2ef7",
+      "bytes": 848
+    },
+    {
+      "file": "test-data/5.ics",
+      "sha256": "3eb8851736509a8ddef47b65cbf9c4d89024079f500db6fff4ffbf629f63363e",
+      "bytes": 408
+    },
+    {
+      "file": "test-data/6.ics",
+      "sha256": "da2b9bc8ef82aa2be960780344cb4d164a062d275d728c14ed0f01fc5805ca32",
+      "bytes": 283
+    },
+    {
+      "file": "test-data/7.ics",
+      "sha256": "52c8f70e115ea5acabd1089d9ee9d50a6885a629b33fc7c5ade5403129dc0933",
+      "bytes": 317
+    },
+    {
+      "file": "test-data/8.ics",
+      "sha256": "39988e875d2228a6d665106bac9c864d1897ea22702eabb01fa407cebd8e9168",
+      "bytes": 97
+    },
+    {
+      "file": "test-data/CMakeLists.txt",
+      "sha256": "231fb05a34331d4355aa09f12eb35e4d60a49c96dae0c781afcad9dfc5073fe0",
+      "bytes": 151
+    },
+    {
+      "file": "test-data/calendar.ics",
+      "sha256": "6a2ffd028a5df8b04a4f182709e7f7b0160672904bbe3777c1fa146ca60be37a",
+      "bytes": 1836
+    },
+    {
+      "file": "test-data/caltime.ics",
+      "sha256": "b1966ed3ca4b840832f18332a86643a7d066dad15047becf67a584a66b9a5cdd",
+      "bytes": 5105
+    },
+    {
+      "file": "test-data/classify.ics",
+      "sha256": "3b67e7f3d3a60f8cfcc9db2e75aef159c96724f2ff8c210a80277496d1bd69d5",
+      "bytes": 1397
+    },
+    {
+      "file": "test-data/complex-mime-error.txt",
+      "sha256": "78a7cfda993bd5a662241b8e70bc402351325b193ea2f6824943a7618ff9135a",
+      "bytes": 1762
+    },
+    {
+      "file": "test-data/complex-mime.txt",
+      "sha256": "34ea6f3c676895ea7d66694b1536491d390dc4f6e1d26a098be45fc43b5ac513",
+      "bytes": 2817
+    },
+    {
+      "file": "test-data/crash.ics",
+      "sha256": "1be5da0b6d138068d1a035403a91536313c797de7934d67c8789b076b45c068b",
+      "bytes": 8203
+    },
+    {
+      "file": "test-data/fuzz42536390",
+      "sha256": "33c6fc13ffc58af1a497f07e69fe2149af1675e1e6a1dbf69f4211d88b9f8764",
+      "bytes": 1965
+    },
+    {
+      "file": "test-data/fuzz42536507",
+      "sha256": "2a701114b031e7c9f9b00719092fe2867e052f09e62d031bb700d76774996080",
+      "bytes": 635682
+    },
+    {
+      "file": "test-data/fuzz52787",
+      "sha256": "d566c91119f5e87a36fbc4e38ae2782a96eebda3c2679b602f437b0865102762",
+      "bytes": 284418
+    },
+    {
+      "file": "test-data/fuzz56171",
+      "sha256": "a453050ab22f17a46197682701fe9bfd1a9cbe62d2fed1a0f2808dbcfbd8a135",
+      "bytes": 4677
+    },
+    {
+      "file": "test-data/fuzz56539",
+      "sha256": "5a461fcb0dd40cfd10a56f2f3f9e1327bdac98691be0c46d092041de42c5da6f",
+      "bytes": 323151
+    },
+    {
+      "file": "test-data/fuzz69341",
+      "sha256": "40908ce529aec4d997bfbcc7870834e521e22dbc234a77c44c13e435a680adf0",
+      "bytes": 459897
+    },
+    {
+      "file": "test-data/fuzz69344",
+      "sha256": "92827bb507389c7487bebb96758575909e45e819c4a699e1e48268e5fe367ac5",
+      "bytes": 490458
+    },
+    {
+      "file": "test-data/fuzz69527",
+      "sha256": "18a4d1e90db93c516b8c59db310e2f87191b06dff130e504679c2ede0927fd80",
+      "bytes": 1690
+    },
+    {
+      "file": "test-data/fuzz69888",
+      "sha256": "bb686d20a9ad2af0be83ebcc78fcde744cb64fbeada0959e1f1932db216fb9ee",
+      "bytes": 868196
+    },
+    {
+      "file": "test-data/fuzzusban",
+      "sha256": "f8bb283e5c4dd275680f6eb9c8faf35d427c231b6dba0f9d64499956338b734d",
+      "bytes": 457597
+    },
+    {
+      "file": "test-data/fuzzusban2",
+      "sha256": "4bd5cd1f189a9cefca50ccaee66241db25bbb4a27162dd8df291a38b729a40b6",
+      "bytes": 820703
+    },
+    {
+      "file": "test-data/fuzzusban3",
+      "sha256": "4d1f714de5886f345af34de860a635bef66b951a7e33c7c3f012ea2e7fe0868a",
+      "bytes": 2294
+    },
+    {
+      "file": "test-data/fuzzusban4",
+      "sha256": "df6f0132fdcaf4162d1771888f98f91e2eb3dc376f8e3179c5bcfa4d30c02495",
+      "bytes": 647573
+    },
+    {
+      "file": "test-data/get_char_test.ics",
+      "sha256": "56031fb135af61cb21d9e6bf53e9d0e274668456aee59ad11229523fd5532463",
+      "bytes": 26482
+    },
+    {
+      "file": "test-data/hist.data",
+      "sha256": "f80e855e76d30f31b4512a5b84584c0f4983885aabda8e3992dbcea2e0eb2ea1",
+      "bytes": 1612
+    },
+    {
+      "file": "test-data/incoming.ics",
+      "sha256": "5571bfae497c0443e897a1bef81d4818512f6720cbbb1d0b3a522bcc2faca430",
+      "bytes": 8062
+    },
+    {
+      "file": "test-data/issue250.ics",
+      "sha256": "f655371a33ef45d9c318636ec752504286a730b3a95ff58ebd1d16ef3a705a00",
+      "bytes": 102
+    },
+    {
+      "file": "test-data/issue251.ics",
+      "sha256": "409ef4de81d713deb2605f9f74b8a4a920759d3482e6754ee081c26c85e5cbfc",
+      "bytes": 269
+    },
+    {
+      "file": "test-data/issue252.ics",
+      "sha256": "ab4936baf4cb0f82552e3bdacfba202523f512d2bde3d97bf19cf87a8fbdf577",
+      "bytes": 5571
+    },
+    {
+      "file": "test-data/issue253.ics",
+      "sha256": "f3b65dab5b5c61ef2c35c4af1033149ba36be2f68eb1e75ca63d63f9b15cbbfa",
+      "bytes": 7198
+    },
+    {
+      "file": "test-data/issue339.ics",
+      "sha256": "33aa7990a8d41d0d48ebf5ccc20dc31391853f9847c157b256d81d5b3fd3089c",
+      "bytes": 3760
+    },
+    {
+      "file": "test-data/large.ics",
+      "sha256": "4fa2225e02a13516232a81193eb72918889b7d85b8c6e399a4bfa21fc1d5f8e8",
+      "bytes": 1044540
+    },
+    {
+      "file": "test-data/leaktest.vcf",
+      "sha256": "b24029636550c5dd29eb34b59c7e8835b4ed432edfef4afb83a1948ce06264c3",
+      "bytes": 691
+    },
+    {
+      "file": "test-data/malloc.ics",
+      "sha256": "3e485f9c2806309840bff296575b9913eb497721183643a6f5557da796446cee",
+      "bytes": 9313
+    },
+    {
+      "file": "test-data/overlaps.ics",
+      "sha256": "951665b909f4c90248203e2cdfa8df4a148d180000328c90a3ab4d0a8b58496f",
+      "bytes": 371
+    },
+    {
+      "file": "test-data/poc-01",
+      "sha256": "e60018f3455adb8ea27a4ef08ad0781569b8ffa954f0d148c23b76a6c1163f0f",
+      "bytes": 8192
+    },
+    {
+      "file": "test-data/poc-05",
+      "sha256": "c4da3f54b5d35dcb19d15a4cf577536a73a8226086de4283233fe145f0f3a253",
+      "bytes": 245
+    },
+    {
+      "file": "test-data/process-calendar.ics",
+      "sha256": "bcdb1e8f21d3d94f3d76d013fb4c8c3406feccdd89121639a397c786d82da6b8",
+      "bytes": 1528
+    },
+    {
+      "file": "test-data/process-incoming.ics",
+      "sha256": "70a71cb9afaa15004056ace2c29e775f00adf4bd6996ae975153ef5203279aa5",
+      "bytes": 1646
+    },
+    {
+      "file": "test-data/recur-errors.ics",
+      "sha256": "97b70ba0f235fd66f3bc3f824dbfe322c67c6c46c16c79313ce0049820072644",
+      "bytes": 918
+    },
+    {
+      "file": "test-data/recur.txt",
+      "sha256": "c1b0b4c42c4861baa5c13d2eda92e60bb55a7a23e06542f1c31360451c9f23c8",
+      "bytes": 13053
+    },
+    {
+      "file": "test-data/restriction.ics",
+      "sha256": "06fa4d97476803580fe2953cdd464d187aec116a7faef8e883e070670d54cd0a",
+      "bytes": 959
+    },
+    {
+      "file": "test-data/simple-mime.txt",
+      "sha256": "5e22c2a35eac113ad69be318f08bc23cba57409fd6a5c79ed5c721e21af307d6",
+      "bytes": 857
+    },
+    {
+      "file": "test-data/smallcluster.ics",
+      "sha256": "59afff76e4d0214e447c785e9daecd3ec90ac73cc17789da457dd194e481e645",
+      "bytes": 496
+    },
+    {
+      "file": "test-data/spanlist.ics",
+      "sha256": "a894db8a1dbc3f305330372a4fb7b4a81555c9d26ee58e8ccd05f3d96cd7b724",
+      "bytes": 384
+    },
+    {
+      "file": "test-data/stresstest.ics",
+      "sha256": "ffb79ba2c2dc4eb1afda58cfc2a373301da6dc0198ba287eb3a4359d593d7fe7",
+      "bytes": 5981
+    },
+    {
+      "file": "test-data/test.vcf",
+      "sha256": "08e7b77cbf83916a40f59c12f5890138a3f5cbd4e8bf2c63e4bc5a188b5d1a49",
+      "bytes": 759
+    },
+    {
+      "file": "test-data/timefuzz71741",
+      "sha256": "f666e2c2151ad025c1821805d0fbbaea5a8089d6bbf4c9ea7d46978e52378514",
+      "bytes": 75
+    },
+    {
+      "file": "test-data/timezonefuzz895",
+      "sha256": "1e19434558020c54bf6d4c1f0b6ce81356fa7ef2569e835267ef491646fac149",
+      "bytes": 139
+    },
+    {
+      "file": "test-data/user-cal.vcf",
+      "sha256": "79d51d9f2b4813193d0c7763996ac43dc0f06ea77e9887a6bed75ba56f536856",
+      "bytes": 1464
+    },
+    {
+      "file": "test-data/zday.ics",
+      "sha256": "9c3607d8681adcd6ee77476d276a80bc47dac75eafa548572e03824e8caed578",
+      "bytes": 3641
+    },
+    {
+      "file": "test-data/zone.tab",
+      "sha256": "402aab42d028403c50728e9bb6432feee0d8395c1802b67df293d08fcfea4d51",
+      "bytes": 67
+    },
+    {
+      "file": "uninstall.cmake.in",
+      "sha256": "0319de5098b09c34b3a64174e604e8729c2607ea103fb955dad6dfeadbae2340",
+      "bytes": 1012
+    },
+    {
+      "file": "vcpkg.json",
+      "sha256": "d90bda899fa0b11a0a1a60786ab2ebd21efde18bae286976098da19f0f77f6e2",
+      "bytes": 238
+    },
+    {
+      "file": "zoneinfo/Africa/Abidjan.ics",
+      "sha256": "c4297b13255e903a9e14aec96e6e1a34c37511b658650b07ccd6aadc131ab7c7",
+      "bytes": 328
+    },
+    {
+      "file": "zoneinfo/Africa/Accra.ics",
+      "sha256": "d05707745acd29f69a451ba2c0b0557ae53cacfeab476d81017bdceee753db4a",
+      "bytes": 377
+    },
+    {
+      "file": "zoneinfo/Africa/Addis_Ababa.ics",
+      "sha256": "24e45a0407e24ffd1c07770375d99d3ecefefb3c756ada4221dd94db897cdfaf",
+      "bytes": 389
+    },
+    {
+      "file": "zoneinfo/Africa/Algiers.ics",
+      "sha256": "a372761620121a2620f6fce974acda3e8074573170c721a1a14945266a99ca58",
+      "bytes": 328
+    },
+    {
+      "file": "zoneinfo/Africa/Asmara.ics",
+      "sha256": "f1d93a2ef1ee159846d4b3ca233b890a64e9de8c86ae776c34726b8157187531",
+      "bytes": 379
+    },
+    {
+      "file": "zoneinfo/Africa/Asmera.ics",
+      "sha256": "1e31dbe8a2f2da763c7ddbe808124f5065c4351318d360dfa5b17d51e6af5b90",
+      "bytes": 379
+    },
+    {
+      "file": "zoneinfo/Africa/Bamako.ics",
+      "sha256": "4b038b6da70ae0b3ef6b58c8ab3249fa8a867ac1593cd7ed53ae4075bf6a1c2e",
+      "bytes": 379
+    },
+    {
+      "file": "zoneinfo/Africa/Bangui.ics",
+      "sha256": "ee3a91c78276437dc7935c56b38a607f04ab3aed45d6fcce9b1ae63c1c5a11c6",
+      "bytes": 377
+    },
+    {
+      "file": "zoneinfo/Africa/Banjul.ics",
+      "sha256": "e1fffb54025946fc50ee3a0e2ec5ed2188dd2078ffc4d34f48e4d987a3636c56",
+      "bytes": 379
+    },
+    {
+      "file": "zoneinfo/Africa/Bissau.ics",
+      "sha256": "961a0f2f67018e65d51bc749cf181a0de1b04c0b399eb10c1e9f3028c976c2f0",
+      "bytes": 326
+    },
+    {
+      "file": "zoneinfo/Africa/Blantyre.ics",
+      "sha256": "76da7df619bf6c827e0c52200a005d762c7fa6a1749a886a7c3605e50f24a4c0",
+      "bytes": 382
+    },
+    {
+      "file": "zoneinfo/Africa/Brazzaville.ics",
+      "sha256": "4e5dd519c955aa00f5627edca24f2c61af658c2e44cef062c7a827cea52a4410",
+      "bytes": 387
+    },
+    {
+      "file": "zoneinfo/Africa/Bujumbura.ics",
+      "sha256": "ef67e3c1fe836c1957f528437b0d645c704aa8ed63e34e43bd969c629505f863",
+      "bytes": 384
+    },
+    {
+      "file": "zoneinfo/Africa/Cairo.ics",
+      "sha256": "4a22afaa7246db926fa8c91a478772d3b8b5096151b0e76f7f2101eef4da641d",
+      "bytes": 503
+    },
+    {
+      "file": "zoneinfo/Africa/Casablanca.ics",
+      "sha256": "012f05ee228eeb34a9c1facb2329bd2f63a99640d8b5eb3f700c80da59f19df5",
+      "bytes": 359
+    },
+    {
+      "file": "zoneinfo/Africa/Ceuta.ics",
+      "sha256": "55a2d8bd94b420b03e541069e99ff3bddc8ea8b3508f5de5bcadf8b579c8f25c",
+      "bytes": 503
+    },
+    {
+      "file": "zoneinfo/Africa/Conakry.ics",
+      "sha256": "fcb04aa2558cf55abf0de8654aab8f8147c3d21fb55d65a52e5755d323077376",
+      "bytes": 381
+    },
+    {
+      "file": "zoneinfo/Africa/Dakar.ics",
+      "sha256": "3ccd4713e4084543e9eb2e1d970671fe161b8d3a412a04f10830ef0b111787a4",
+      "bytes": 377
+    },
+    {
+      "file": "zoneinfo/Africa/Dar_es_Salaam.ics",
+      "sha256": "24b944292ad77a4d6eb1027c4ee51989f637b442d74f975778158363cdfef779",
+      "bytes": 393
+    },
+    {
+      "file": "zoneinfo/Africa/Djibouti.ics",
+      "sha256": "3c4486c87639959040b52fd714e28fb216ccc5c046effd3c91a13adcf69f6e74",
+      "bytes": 383
+    },
+    {
+      "file": "zoneinfo/Africa/Douala.ics",
+      "sha256": "810f7e5b954c4a15e2dd536cb94c3ce40b1ea9d6127c590204db05058531f98b",
+      "bytes": 377
+    },
+    {
+      "file": "zoneinfo/Africa/El_Aaiun.ics",
+      "sha256": "04ff4ba8bc49e9a5d1effe62a66cb10fb79688b950668d9575dab641f19f943d",
+      "bytes": 355
+    },
+    {
+      "file": "zoneinfo/Africa/Freetown.ics",
+      "sha256": "430375a7bd3a510d026430a024e1545aa190593af82e9969e225901f51b91402",
+      "bytes": 383
+    },
+    {
+      "file": "zoneinfo/Africa/Gaborone.ics",
+      "sha256": "614daf6a90cc0254e437ba9a703005b6efbcf88e7c1444fcc49f06dd1dee3522",
+      "bytes": 382
+    },
+    {
+      "file": "zoneinfo/Africa/Harare.ics",
+      "sha256": "f66a0545af36f2bec1584dc4e9403eb9ca8fa699fa95058238854cea475712d2",
+      "bytes": 378
+    },
+    {
+      "file": "zoneinfo/Africa/Johannesburg.ics",
+      "sha256": "cb95d83dba1d683dcc92aab2a095c467ff3dce447fea55160ea1c3f5123171ab",
+      "bytes": 339
+    },
+    {
+      "file": "zoneinfo/Africa/Juba.ics",
+      "sha256": "183087ecb3478f4648a7e6b7a22de3d9a63c607f5de09da5cbdb3073d7c473ed",
+      "bytes": 322
+    },
+    {
+      "file": "zoneinfo/Africa/Kampala.ics",
+      "sha256": "ab1a574e0f8acdf6bd93e6e49995c67de0804856602a9615e4b36bcaf82b4df6",
+      "bytes": 381
+    },
+    {
+      "file": "zoneinfo/Africa/Khartoum.ics",
+      "sha256": "82ab7651c1cc8f2ef7102f0cc688eead37fc755f52a3ff7ccea31b0be9a18765",
+      "bytes": 330
+    },
+    {
+      "file": "zoneinfo/Africa/Kigali.ics",
+      "sha256": "0e99b736eb9bec4bbce07b5b3174524caf6e803f74bbf4c2462ec6b8c26d5632",
+      "bytes": 378
+    },
+    {
+      "file": "zoneinfo/Africa/Kinshasa.ics",
+      "sha256": "9fc423232cc25e4590d086a1ad6448ae901cf486fb5f8b2923c9600237552357",
+      "bytes": 381
+    },
+    {
+      "file": "zoneinfo/Africa/Lagos.ics",
+      "sha256": "bd91b2f3465e8691e66bd70991d13459dad85c2023a6798d8176541326752d66",
+      "bytes": 324
+    },
+    {
+      "file": "zoneinfo/Africa/Libreville.ics",
+      "sha256": "90d61e2e96da5dbe9bf5ce2f36e8e8e214fc775ed5202d47849ef4b0e38b9372",
+      "bytes": 385
+    },
+    {
+      "file": "zoneinfo/Africa/Lome.ics",
+      "sha256": "f1e1672d4fed2639255f179273dbdef69f847d169da62279cc3c5f66040f5d10",
+      "bytes": 375
+    },
+    {
+      "file": "zoneinfo/Africa/Luanda.ics",
+      "sha256": "490622a5a36d0bd9852c33cff2288a5e5fe213794a532fa753d56ce6412e85f9",
+      "bytes": 377
+    },
+    {
+      "file": "zoneinfo/Africa/Lubumbashi.ics",
+      "sha256": "8ead452d97eb77fd1e9946af3fd57f9e28d1568fc0064622920f941586125700",
+      "bytes": 386
+    },
+    {
+      "file": "zoneinfo/Africa/Lusaka.ics",
+      "sha256": "5f3cac1987a21344370a01972f7eb7659e1629b57d9fb50d97d6cf42d0e8682b",
+      "bytes": 378
+    },
+    {
+      "file": "zoneinfo/Africa/Malabo.ics",
+      "sha256": "85b0cc98b6391517c5430d5bc9b21d574db0b59c9e87c28b763a6d566913866f",
+      "bytes": 377
+    },
+    {
+      "file": "zoneinfo/Africa/Maputo.ics",
+      "sha256": "b1ceb3f542f0a8ec3c52a686ebcc84403c67e411501aa4fcb06130b54fbe93ee",
+      "bytes": 326
+    },
+    {
+      "file": "zoneinfo/Africa/Maseru.ics",
+      "sha256": "32943f6b753433793189dd6ffa39692c6664dcc691825d826064ef9ce83d3303",
+      "bytes": 385
+    },
+    {
+      "file": "zoneinfo/Africa/Mbabane.ics",
+      "sha256": "b974ca01b6b12866e0775e287a5ee13d8504426d2a77cc3bb92103ceae7e3a00",
+      "bytes": 387
+    },
+    {
+      "file": "zoneinfo/Africa/Mogadishu.ics",
+      "sha256": "e06b008dd83303aec19bc2880cea51f4f66147ec514a02f72b374d2810bdb733",
+      "bytes": 385
+    },
+    {
+      "file": "zoneinfo/Africa/Monrovia.ics",
+      "sha256": "d68ff04739e43bbd9e30de595e69fa5203f82eb955aeff08f7f8a9fc49fc5cb2",
+      "bytes": 330
+    },
+    {
+      "file": "zoneinfo/Africa/Nairobi.ics",
+      "sha256": "718d91be67a1a142a5ef0619d06922f137c4b7aa99e6faa15fc23f3f2c691235",
+      "bytes": 328
+    },
+    {
+      "file": "zoneinfo/Africa/Ndjamena.ics",
+      "sha256": "7f7675bb5c762308ee3cf8bbb692f2ec86ec5073b0a45f1b7e4e6eba56a29992",
+      "bytes": 330
+    },
+    {
+      "file": "zoneinfo/Africa/Niamey.ics",
+      "sha256": "e479ff0c4cbe03be219895c814278277e8702e99a504298e99d89ea06d9cd960",
+      "bytes": 377
+    },
+    {
+      "file": "zoneinfo/Africa/Nouakchott.ics",
+      "sha256": "b325f91e144378a795950b6804c491113539dc3e4a3c5b883f63d0b801a2392d",
+      "bytes": 387
+    },
+    {
+      "file": "zoneinfo/Africa/Ouagadougou.ics",
+      "sha256": "2b455d2346f3a631ccae3fbcf1f5900d4241d958a5b63ede98461db9a80c73cd",
+      "bytes": 389
+    },
+    {
+      "file": "zoneinfo/Africa/Porto-Novo.ics",
+      "sha256": "3da1c7bd30766406cdbb250d29321e4d47e024e59646a1d4c7254b50de326ee1",
+      "bytes": 385
+    },
+    {
+      "file": "zoneinfo/Africa/Sao_Tome.ics",
+      "sha256": "14ddcad0b865714e9af8a5a423e38952b8e4fda7d4ced54eadfc0a5eaebfb11f",
+      "bytes": 330
+    },
+    {
+      "file": "zoneinfo/Africa/Timbuktu.ics",
+      "sha256": "fd8d471ecc30854c30803038db97404bbf312848e13262228b8aba42c659aa82",
+      "bytes": 383
+    },
+    {
+      "file": "zoneinfo/Africa/Tripoli.ics",
+      "sha256": "c6316c580bb63359cd12927e5c5f21da8bbeb59803e5a4b1310f611901fef79a",
+      "bytes": 328
+    },
+    {
+      "file": "zoneinfo/Africa/Tunis.ics",
+      "sha256": "3e313b7bb871bb40e42cd6090b194de58e67033b2c575d5f5da6808a494ceeff",
+      "bytes": 324
+    },
+    {
+      "file": "zoneinfo/Africa/Windhoek.ics",
+      "sha256": "b17e8958e9f9375d3829729a6cfa38a66280e2421a4aff3710b3ebecda0a52e7",
+      "bytes": 330
+    },
+    {
+      "file": "zoneinfo/America/Adak.ics",
+      "sha256": "f7f5466f02308ee8f327420c952aa2b2e89a357b5de100cc531e1fa8fdb97941",
+      "bytes": 500
+    },
+    {
+      "file": "zoneinfo/America/Anchorage.ics",
+      "sha256": "23e8440a69fcc1f0afefb2fbabed4d69c263fda1f4dced1eb2f9bf21b2078fa4",
+      "bytes": 512
+    },
+    {
+      "file": "zoneinfo/America/Anguilla.ics",
+      "sha256": "623a82b1cb22bcf81fe06ab160518787ae15547c344a70b3018a15db651c5bf5",
+      "bytes": 390
+    },
+    {
+      "file": "zoneinfo/America/Antigua.ics",
+      "sha256": "d44de456116a13915ebd40e387e80e96265235d6c65f9ff587e7aa9a2c011fb6",
+      "bytes": 388
+    },
+    {
+      "file": "zoneinfo/America/Araguaina.ics",
+      "sha256": "278ccb7817e8d14616c60e823f49944c4508ec42e8bed7617d13eea06796e559",
+      "bytes": 334
+    },
+    {
+      "file": "zoneinfo/America/Argentina/Buenos_Aires.ics",
+      "sha256": "37cc195ac57f80187fee12da7bed240c7c04cb7eac170dc19aab4bcf57f830c9",
+      "bytes": 360
+    },
+    {
+      "file": "zoneinfo/America/Argentina/Catamarca.ics",
+      "sha256": "c84cc21278c20590375844d7deebd75bac2ad005639b2a793526589ece4e1173",
+      "bytes": 354
+    },
+    {
+      "file": "zoneinfo/America/Argentina/ComodRivadavia.ics",
+      "sha256": "9125c0a0794a84e1ad7dc3dd9a2dd9115dbf009ad784fa7f5a4587c0d862c552",
+      "bytes": 430
+    },
+    {
+      "file": "zoneinfo/America/Argentina/Cordoba.ics",
+      "sha256": "37a996aefc3719f28dbce289abd2ac36423dc41acbaeef2ccac4b73de0d8ac1e",
+      "bytes": 350
+    },
+    {
+      "file": "zoneinfo/America/Argentina/Jujuy.ics",
+      "sha256": "e53e6617612d63c7084a47e0af41826ef3b3fe8b7890c1a79234bd4641a90d6b",
+      "bytes": 346
+    },
+    {
+      "file": "zoneinfo/America/Argentina/La_Rioja.ics",
+      "sha256": "1224ff1e0cbfde5eb6d2c4f0a9ec0ec20f5a7c01e1f69bd9e90a95b2d4b6b894",
+      "bytes": 352
+    },
+    {
+      "file": "zoneinfo/America/Argentina/Mendoza.ics",
+      "sha256": "604a6587c887b796ae29a161265871582ce1556f40fdcec750145277343ee5e4",
+      "bytes": 350
+    },
+    {
+      "file": "zoneinfo/America/Argentina/Rio_Gallegos.ics",
+      "sha256": "9e2734c0d5f2040c43a46c794993ed5c08f379cbe8d1993b9580a824afd1d911",
+      "bytes": 360
+    },
+    {
+      "file": "zoneinfo/America/Argentina/Salta.ics",
+      "sha256": "0a7fa2708bdde9bab01a249d3e7ad06ed35d1ad5c057bfdb9952ace8c4659200",
+      "bytes": 346
+    },
+    {
+      "file": "zoneinfo/America/Argentina/San_Juan.ics",
+      "sha256": "05dc4eaab75ee9164d67f73c17106a7ade9c2757d3232065060af49a474be595",
+      "bytes": 352
+    },
+    {
+      "file": "zoneinfo/America/Argentina/San_Luis.ics",
+      "sha256": "ec8a7d8fadca55e8c235b5f05fa2304dc0d2d07d54ca8049b9dd115c56ca29ba",
+      "bytes": 352
+    },
+    {
+      "file": "zoneinfo/America/Argentina/Tucuman.ics",
+      "sha256": "527d29cfd7bef20a2d699b18342857347df99c42d804aa7e8944c0dacb383e03",
+      "bytes": 350
+    },
+    {
+      "file": "zoneinfo/America/Argentina/Ushuaia.ics",
+      "sha256": "77411dccabc1f240ae57fb4f1866d4afc76331c68fbf155b0b3ab5edacb6285f",
+      "bytes": 350
+    },
+    {
+      "file": "zoneinfo/America/Aruba.ics",
+      "sha256": "7213cce0759ad20c471fd4460486388ae49dd3c31659726693e003e9374d155e",
+      "bytes": 384
+    },
+    {
+      "file": "zoneinfo/America/Asuncion.ics",
+      "sha256": "57b1105837c182b4e96900dfb12f85793e0d1f5fd82b5543ce2c57911ddbc788",
+      "bytes": 508
+    },
+    {
+      "file": "zoneinfo/America/Atikokan.ics",
+      "sha256": "ea9530d9146f2c1be293279ef1338809b81075a64729dd038608ca0e78e7e022",
+      "bytes": 385
+    },
+    {
+      "file": "zoneinfo/America/Atka.ics",
+      "sha256": "56946810cd7e3708bb64e693122881a1acc9d004344be244b3e386a84e3cb77e",
+      "bytes": 551
+    },
+    {
+      "file": "zoneinfo/America/Bahia.ics",
+      "sha256": "7bf72e694a7aa21a258b953a255a72f47f192cd70f655ee821b75ee145b18758",
+      "bytes": 326
+    },
+    {
+      "file": "zoneinfo/America/Bahia_Banderas.ics",
+      "sha256": "6a66a4b8335650ce5800b4a3a451768fc3ebf52a8ad684dc8b813ba00df31f1f",
+      "bytes": 344
+    },
+    {
+      "file": "zoneinfo/America/Barbados.ics",
+      "sha256": "9ab36a52689d17c4ad755ba987234ba4380d65a9b3bda2223daac4b664a7db53",
+      "bytes": 332
+    },
+    {
+      "file": "zoneinfo/America/Belem.ics",
+      "sha256": "6dd422788ee551fd2f759f3433d22102871cfa9797ec1c960c96e07473c7cb02",
+      "bytes": 326
+    },
+    {
+      "file": "zoneinfo/America/Belize.ics",
+      "sha256": "1ee8c8e702adba284216bfa88704b397fcdb521fe36f271f006313e6cf263359",
+      "bytes": 328
+    },
+    {
+      "file": "zoneinfo/America/Blanc-Sablon.ics",
+      "sha256": "9a03f2cb490421864a03c1c8d0998cf573a035254e00ee10e1fd08007c627d72",
+      "bytes": 398
+    },
+    {
+      "file": "zoneinfo/America/Boa_Vista.ics",
+      "sha256": "c37cdea92eac7c816e3fe0a1c48ca6e917ea4f1ff5e9d22a667fe67a36e8c329",
+      "bytes": 334
+    },
+    {
+      "file": "zoneinfo/America/Bogota.ics",
+      "sha256": "374fd25e0418607a304ab7b02b3e210340920f7641d96dbaa7d5231357f15244",
+      "bytes": 328
+    },
+    {
+      "file": "zoneinfo/America/Boise.ics",
+      "sha256": "caff16582a42e7a1ac1814221423c187d5c5514e7ed33a61808d506580958270",
+      "bytes": 502
+    },
+    {
+      "file": "zoneinfo/America/Buenos_Aires.ics",
+      "sha256": "514ab8abb249aa302ccbd2c784a4e87b947966011b760c4e7b8bb7e7337ec8ec",
+      "bytes": 409
+    },
+    {
+      "file": "zoneinfo/America/Cambridge_Bay.ics",
+      "sha256": "15fe63da248dfba4c374b6d75e4659497d56fc50e9237dfd5e7bd66fc9e40449",
+      "bytes": 518
+    },
+    {
+      "file": "zoneinfo/America/Campo_Grande.ics",
+      "sha256": "be71c7175a51b36f068f17fc2d18b511327fa4156b0f90ea5f0109291bd803e8",
+      "bytes": 340
+    },
+    {
+      "file": "zoneinfo/America/Cancun.ics",
+      "sha256": "890d40ad7d28dbfb9753b1fe30e5c1b1f46e4ab4c890977df41e776e48a9e920",
+      "bytes": 328
+    },
+    {
+      "file": "zoneinfo/America/Caracas.ics",
+      "sha256": "54d81fa71508e400961e3ce2eb4a385410f6bbf1a9602965996d888117ba6cc7",
+      "bytes": 330
+    },
+    {
+      "file": "zoneinfo/America/Catamarca.ics",
+      "sha256": "b5a397938a4f31f9570dfd4eb77146427a0366c85b141b0c152fdf6c5b2853ae",
+      "bytes": 400
+    },
+    {
+      "file": "zoneinfo/America/Cayenne.ics",
+      "sha256": "f8bc23c6d8edee009ea2a12713b4322ab8f34cebaf2e2541e3198eedf7eac321",
+      "bytes": 330
+    },
+    {
+      "file": "zoneinfo/America/Cayman.ics",
+      "sha256": "3d54b1316c9792aecabc52c462c059a11ce8b8c0856b6358ad181c23206dc842",
+      "bytes": 381
+    },
+    {
+      "file": "zoneinfo/America/Chicago.ics",
+      "sha256": "1ffc39b7ca033022fafd9969699ab20c2d96927938ffc4618013f6ca7c3215cd",
+      "bytes": 506
+    },
+    {
+      "file": "zoneinfo/America/Chihuahua.ics",
+      "sha256": "83fec307dbe532161186ff9c0700e12cea684b3226895645aedd32682b50d6e9",
+      "bytes": 334
+    },
+    {
+      "file": "zoneinfo/America/Ciudad_Juarez.ics",
+      "sha256": "a35a532eb90b70527e79a87ba98071135c55655892332b0f711dfbc017a88a57",
+      "bytes": 518
+    },
+    {
+      "file": "zoneinfo/America/Coral_Harbour.ics",
+      "sha256": "baa923e5cbc2a13e4c869f4a905379b21a82d95ef595df43ff049d0297664551",
+      "bytes": 395
+    },
+    {
+      "file": "zoneinfo/America/Cordoba.ics",
+      "sha256": "cace562414ec36a264eaed1327690af0db5131873059c5cfe28519a61178906f",
+      "bytes": 394
+    },
+    {
+      "file": "zoneinfo/America/Costa_Rica.ics",
+      "sha256": "024d46859c0b37a79c803e184b981399cdb601c9f7d2fb3739d4c9518a71a731",
+      "bytes": 336
+    },
+    {
+      "file": "zoneinfo/America/Creston.ics",
+      "sha256": "c54297fefe9b745a8066ee4640f5236071d70fbee237172070ad8cfbbd59c4fb",
+      "bytes": 384
+    },
+    {
+      "file": "zoneinfo/America/Cuiaba.ics",
+      "sha256": "28e0dce0318916f081b9364e1fcbed297b74365cfc905c21da8d59b395fb557e",
+      "bytes": 328
+    },
+    {
+      "file": "zoneinfo/America/Curacao.ics",
+      "sha256": "1ef1565e482a32c904b98b10c81d48db6776e01ac428949b72283daa78982611",
+      "bytes": 388
+    },
+    {
+      "file": "zoneinfo/America/Danmarkshavn.ics",
+      "sha256": "e5ee54e2ca208bfb0a5e6ac805f7e94b8925b0343d7869ecdca1a6e4e50e00ad",
+      "bytes": 340
+    },
+    {
+      "file": "zoneinfo/America/Dawson.ics",
+      "sha256": "13bf6ce52ee95bb0fd4832bc3f6feb2a99b77769d2c27b82c11aca41c24ff427",
+      "bytes": 328
+    },
+    {
+      "file": "zoneinfo/America/Dawson_Creek.ics",
+      "sha256": "d74a348a8330ed9063c92d198e252ccdd190d01a33b5ee85b44d5b6f0ea78d7e",
+      "bytes": 340
+    },
+    {
+      "file": "zoneinfo/America/Denver.ics",
+      "sha256": "15e4b47ad39a94ea0ae531f79e5f473eb622fd8b8698b7a1f870216ef4f41d79",
+      "bytes": 504
+    },
+    {
+      "file": "zoneinfo/America/Detroit.ics",
+      "sha256": "d7451d2c8c619302e4ef38f1d0f2e9132212fdaf14c7359fc2d9e33a0953dc2b",
+      "bytes": 506
+    },
+    {
+      "file": "zoneinfo/America/Dominica.ics",
+      "sha256": "0ed01d6172687c8995bbf62098200fff6dd56ccdd4f9aecd6c89221727c14674",
+      "bytes": 390
+    },
+    {
+      "file": "zoneinfo/America/Edmonton.ics",
+      "sha256": "6e04eb034e4a522d0b3e68f34b12eba74f177ecae26207f0dc82129ef8363acd",
+      "bytes": 508
+    },
+    {
+      "file": "zoneinfo/America/Eirunepe.ics",
+      "sha256": "9f02fc4bab723e1c4d4d703658f874c2ae7320838b3359764375b4a34f09aab5",
+      "bytes": 332
+    },
+    {
+      "file": "zoneinfo/America/El_Salvador.ics",
+      "sha256": "9905ea4d74b55657c3afdb0dfd83ab2b9875fc085e3e46df53cebdccb0a02d3e",
+      "bytes": 338
+    },
+    {
+      "file": "zoneinfo/America/Ensenada.ics",
+      "sha256": "20e6b5290b6b7507af0042ec3a62ac65e6cab54fbca65e76859dafd75130790d",
+      "bytes": 562
+    },
+    {
+      "file": "zoneinfo/America/Fort_Nelson.ics",
+      "sha256": "f8a06895d0a2ead22efc7e44689341265e1bc876d68bf00ac6bbd6028a867a3e",
+      "bytes": 338
+    },
+    {
+      "file": "zoneinfo/America/Fort_Wayne.ics",
+      "sha256": "a875451f14b3eb78d0657915ac403278fd402dd7425aabecd4f0db7040f6a7e8",
+      "bytes": 579
+    },
+    {
+      "file": "zoneinfo/America/Fortaleza.ics",
+      "sha256": "40ceb488c9ef49eee53408d726fa22e620fa76269e598979e06d8be8e6ca0528",
+      "bytes": 334
+    },
+    {
+      "file": "zoneinfo/America/Glace_Bay.ics",
+      "sha256": "cd96d6479c209bd62c9f718ebd3f5f96dce15684e1c8d592e293cb3ea2e449a9",
+      "bytes": 510
+    },
+    {
+      "file": "zoneinfo/America/Godthab.ics",
+      "sha256": "f2c0e2fa4c00d87709e8e52aee55e2852bf09ebd0c0ffe1aedcb2f93c64b0999",
+      "bytes": 559
+    },
+    {
+      "file": "zoneinfo/America/Goose_Bay.ics",
+      "sha256": "6120f6b2e7b9cc30f1f703a323366dea6e7fd1dde08207f676e7284ffc6393fc",
+      "bytes": 510
+    },
+    {
+      "file": "zoneinfo/America/Grand_Turk.ics",
+      "sha256": "932e8f8231175f7560f13dbbd5f21f2b559686d462caa83e66b329d1146a4792",
+      "bytes": 512
+    },
+    {
+      "file": "zoneinfo/America/Grenada.ics",
+      "sha256": "d6884790791ad829b3f16faf734360d7b5c0921484bdf93fa4b3ca302791e57e",
+      "bytes": 388
+    },
+    {
+      "file": "zoneinfo/America/Guadeloupe.ics",
+      "sha256": "bec295f19e8bb44754495e11912dca63147828a7ceb29035ddfb9ec8c271ca75",
+      "bytes": 394
+    },
+    {
+      "file": "zoneinfo/America/Guatemala.ics",
+      "sha256": "ec8ab7ad23c0ea605566661e4792b7e32276742100a5eeac9469b76051dfb615",
+      "bytes": 334
+    },
+    {
+      "file": "zoneinfo/America/Guayaquil.ics",
+      "sha256": "9dfc2ad1a1667f5d51910153e14d44f10f56ec6131c0a8855d6acb79128dbf63",
+      "bytes": 334
+    },
+    {
+      "file": "zoneinfo/America/Guyana.ics",
+      "sha256": "12dc0142163ea0da0a8bfdb65270417b6a2f1323986142909ced2253278bfd0c",
+      "bytes": 328
+    },
+    {
+      "file": "zoneinfo/America/Halifax.ics",
+      "sha256": "62e22858334de079214c388f30a8a196d25f15a22d42d05164602d21a49a180a",
+      "bytes": 506
+    },
+    {
+      "file": "zoneinfo/America/Havana.ics",
+      "sha256": "984cfa427f19c62751f4256ea06759bddacb58c9ba27e1f3e1dc19e9a065f318",
+      "bytes": 504
+    },
+    {
+      "file": "zoneinfo/America/Hermosillo.ics",
+      "sha256": "bbea0b4e9a0d971fb2eee866b533e69e9dcdb7bc3b348e157cbca3706be2b94e",
+      "bytes": 336
+    },
+    {
+      "file": "zoneinfo/America/Indiana/Indianapolis.ics",
+      "sha256": "024003e5373ea6b7be0e202457775e346805300dbb9b6edabebcef3c632a26fd",
+      "bytes": 532
+    },
+    {
+      "file": "zoneinfo/America/Indiana/Knox.ics",
+      "sha256": "169a9828078a962766e75386dba2c291598a783802c4ff2ef608d3a875a88d70",
+      "bytes": 516
+    },
+    {
+      "file": "zoneinfo/America/Indiana/Marengo.ics",
+      "sha256": "3b524c6b7c91f9dfac77ea5e075fa3ca3371f2dbb904486006667271d3d4c705",
+      "bytes": 522
+    },
+    {
+      "file": "zoneinfo/America/Indiana/Petersburg.ics",
+      "sha256": "c80b0ec3abf6d3a7c909650ad8a0133a3d1be930eec76a7fa68857082af6e756",
+      "bytes": 528
+    },
+    {
+      "file": "zoneinfo/America/Indiana/Tell_City.ics",
+      "sha256": "b30364ca19e961578255da52a61660bb8406e28556a4f0f5f484138b14dfa6a8",
+      "bytes": 526
+    },
+    {
+      "file": "zoneinfo/America/Indiana/Vevay.ics",
+      "sha256": "d25d621c0837fff49c9e6c2d93608346cb93655356804f10984ceb63e93a86c8",
+      "bytes": 518
+    },
+    {
+      "file": "zoneinfo/America/Indiana/Vincennes.ics",
+      "sha256": "cca30741b0eeb20287d0d85aa0070b9768a2297f1a18baaee3308a6d2e056f5c",
+      "bytes": 526
+    },
+    {
+      "file": "zoneinfo/America/Indiana/Winamac.ics",
+      "sha256": "ad01c848197bf1d3e7cb2cb588c5fdc1e98eefeec8bd52c1eabcdc44deebb69a",
+      "bytes": 522
+    },
+    {
+      "file": "zoneinfo/America/Indianapolis.ics",
+      "sha256": "9cb42e5699958c2b50ec7b7827fbcaf5e69c397daf09b42f882a6e3e7d80f9db",
+      "bytes": 583
+    },
+    {
+      "file": "zoneinfo/America/Inuvik.ics",
+      "sha256": "7dcf17b95daabe34a053f4cb508e47144877010b607bba7cec8020a5fd1c8197",
+      "bytes": 504
+    },
+    {
+      "file": "zoneinfo/America/Iqaluit.ics",
+      "sha256": "faad6963f7c51e92c6f8722c5bfa7c547b78cdae4addc766861893d91f216ab6",
+      "bytes": 506
+    },
+    {
+      "file": "zoneinfo/America/Jamaica.ics",
+      "sha256": "91545b4b34b2f5023c1b5868592a68725d3fd2bc7fe20060a3df240270616c48",
+      "bytes": 330
+    },
+    {
+      "file": "zoneinfo/America/Jujuy.ics",
+      "sha256": "a7fdfb7d8e4c9c576dcd31fee87bf28f0cac2f4859e8c52da356c37d008b31f2",
+      "bytes": 388
+    },
+    {
+      "file": "zoneinfo/America/Juneau.ics",
+      "sha256": "709c982df501378e1a132ad5fdc941e4b7b6db5686db695b2c02ac183ff08f09",
+      "bytes": 506
+    },
+    {
+      "file": "zoneinfo/America/Kentucky/Louisville.ics",
+      "sha256": "0577a18411a68f9904af5ea7d90842a83f43c82fdd53e499fba9604adf09b993",
+      "bytes": 530
+    },
+    {
+      "file": "zoneinfo/America/Kentucky/Monticello.ics",
+      "sha256": "87536c08f327b4afd6c5d74571513a64ae7e736ec4d5f046b2e2a73600aba61f",
+      "bytes": 530
+    },
+    {
+      "file": "zoneinfo/America/Knox_IN.ics",
+      "sha256": "f4c404079da89699207dbb79e62fd43a082c4d60a8526ed27a0ba21bf80a41b3",
+      "bytes": 565
+    },
+    {
+      "file": "zoneinfo/America/Kralendijk.ics",
+      "sha256": "c8f14072f82beb95e99e56eaba68acc7d1ef11d202ca2a043a816d74e295d0d2",
+      "bytes": 394
+    },
+    {
+      "file": "zoneinfo/America/La_Paz.ics",
+      "sha256": "b6e0ddbd59794efd15306750e8e9a21ae7b26b6909e1380344fe5eeb32cfb77c",
+      "bytes": 328
+    },
+    {
+      "file": "zoneinfo/America/Lima.ics",
+      "sha256": "c2b1b40a299613bb0287f62638cb400e0f54238ac0f6a0111c3228f0bc9a12b2",
+      "bytes": 324
+    },
+    {
+      "file": "zoneinfo/America/Los_Angeles.ics",
+      "sha256": "230363b65683247b9a6d7d32243aa014a9211849239168553b6a912576ab5742",
+      "bytes": 514
+    },
+    {
+      "file": "zoneinfo/America/Louisville.ics",
+      "sha256": "9f88adc1c0a9cfd94eb6d6259725c41fe476faff761ca0c937f961fffbaa87ac",
+      "bytes": 578
+    },
+    {
+      "file": "zoneinfo/America/Lower_Princes.ics",
+      "sha256": "595f226ea5faef3826934431ee071245614d116f5bf5168e6324c40ea537d3f7",
+      "bytes": 400
+    },
+    {
+      "file": "zoneinfo/America/Maceio.ics",
+      "sha256": "f05db99daa54d62ec3bee92b72b790dcda28239a60e75e8eeb882d5b16646a88",
+      "bytes": 328
+    },
+    {
+      "file": "zoneinfo/America/Managua.ics",
+      "sha256": "0f6ebd14da5e39a665ed54aa7c022c70bfee3b78f85b58a9f05e249e69403bec",
+      "bytes": 330
+    },
+    {
+      "file": "zoneinfo/America/Manaus.ics",
+      "sha256": "81c320b9f875f850f992884859db709c67f6b5c0893e89024b26107116b5255c",
+      "bytes": 328
+    },
+    {
+      "file": "zoneinfo/America/Marigot.ics",
+      "sha256": "faf9a6b72ef4268bee8013a0dad1e7b1143bea8f28e0da7220ada3733daefb95",
+      "bytes": 388
+    },
+    {
+      "file": "zoneinfo/America/Martinique.ics",
+      "sha256": "4538843cf6b3ce65b77fe9ca0aa73c4e8f5dd262f1ae03cfc453a6e94b35d35a",
+      "bytes": 336
+    },
+    {
+      "file": "zoneinfo/America/Matamoros.ics",
+      "sha256": "e5a44fe373585f3c19d43ec89eeda112dfe864b250faa4aaa9bff5d82e1c7194",
+      "bytes": 510
+    },
+    {
+      "file": "zoneinfo/America/Mazatlan.ics",
+      "sha256": "302feb889fa18582e3244e10fb024c3b3e495b5f330bf1025b44c871ea3e9545",
+      "bytes": 332
+    },
+    {
+      "file": "zoneinfo/America/Mendoza.ics",
+      "sha256": "6ee250e6d391cc6e99596742dec60212ccb307a458e033586ae912721d0a0aa9",
+      "bytes": 394
+    },
+    {
+      "file": "zoneinfo/America/Menominee.ics",
+      "sha256": "0eb65c17c26a9b01742735cd515d8f1e0bfa8017b2907261355295d80f71de02",
+      "bytes": 510
+    },
+    {
+      "file": "zoneinfo/America/Merida.ics",
+      "sha256": "0ae68cf0661058ef1ad3af6291267992396883a2e78112ecb86f14aa70aa08ae",
+      "bytes": 328
+    },
+    {
+      "file": "zoneinfo/America/Metlakatla.ics",
+      "sha256": "e37d979bd9ba40251c0d438a9906c37814aa29a7772d4c5aa65e7a2b926de53f",
+      "bytes": 514
+    },
+    {
+      "file": "zoneinfo/America/Mexico_City.ics",
+      "sha256": "425c3228a8b73da79a7ca5a0c9f2f6b2744ba950cbe0fd5634d6f698042b2f1c",
+      "bytes": 338
+    },
+    {
+      "file": "zoneinfo/America/Miquelon.ics",
+      "sha256": "dccc43707e4bb892d5bcfbbbfc76eca33462455dcb38c38279b5cbced44d7860",
+      "bytes": 508
+    },
+    {
+      "file": "zoneinfo/America/Moncton.ics",
+      "sha256": "7d13610bd0dc0dd56e971249d3bcc5f4389f68d8f6365c0412294f3b4ba6acfa",
+      "bytes": 506
+    },
+    {
+      "file": "zoneinfo/America/Monterrey.ics",
+      "sha256": "a9c4b8f2c7552104f1c028b5e710ef3f8c81ce944cae9b43d92c96f9ed97eff3",
+      "bytes": 334
+    },
+    {
+      "file": "zoneinfo/America/Montevideo.ics",
+      "sha256": "3b63a04363ab92f814026a758d01bed47ebbe86016d50b2b77823e96dcc1e00b",
+      "bytes": 336
+    },
+    {
+      "file": "zoneinfo/America/Montreal.ics",
+      "sha256": "5f27f7e27915cb5ae88cca778c62ff6ea2b8f538975856d491e1f70fcf6bc3ae",
+      "bytes": 562
+    },
+    {
+      "file": "zoneinfo/America/Montserrat.ics",
+      "sha256": "bd3f849b09a339a3dbf4ba626cd87fc34f07450473bde95cf0c674ff145720d3",
+      "bytes": 394
+    },
+    {
+      "file": "zoneinfo/America/Nassau.ics",
+      "sha256": "6b1b21fe433ee07b73355ad2681a739903407ad6481325d1e072939e0efab8ac",
+      "bytes": 558
+    },
+    {
+      "file": "zoneinfo/America/New_York.ics",
+      "sha256": "2d39394e57cbf31628f4b9dc56a25c1da8ee8b0bd018685378857a464425bb9a",
+      "bytes": 508
+    },
+    {
+      "file": "zoneinfo/America/Nipigon.ics",
+      "sha256": "6f4411c0c08ce66b8426b08ed99b042d9cf1b713d7b52659021f647fb4bbba20",
+      "bytes": 560
+    },
+    {
+      "file": "zoneinfo/America/Nome.ics",
+      "sha256": "937259bd8a8e8faaeb913d914b504633e1476e524745c9ba8ca1247c1df5b408",
+      "bytes": 502
+    },
+    {
+      "file": "zoneinfo/America/Noronha.ics",
+      "sha256": "dcab264675d9a7263d618f1385c96cccc8a6b5e95ebbdcaa056aa40e3436aa5f",
+      "bytes": 330
+    },
+    {
+      "file": "zoneinfo/America/North_Dakota/Beulah.ics",
+      "sha256": "112d2e8822ffc74489f58fb606c4ee8647bff5aca82cbdde06668599190bfaad",
+      "bytes": 530
+    },
+    {
+      "file": "zoneinfo/America/North_Dakota/Center.ics",
+      "sha256": "8344f2ae90074441e08d8ed47e49c8294a30d436c75c454f555b7509a8b6675d",
+      "bytes": 530
+    },
+    {
+      "file": "zoneinfo/America/North_Dakota/New_Salem.ics",
+      "sha256": "58679d9159c3dd984937175da189bce9b65e1a4e848bb11c04aa07621a397efe",
+      "bytes": 536
+    },
+    {
+      "file": "zoneinfo/America/Nuuk.ics",
+      "sha256": "11b9da4fa268e79a8303af07c26ac2c116d18379a880d8ddd77970be29b8e646",
+      "bytes": 502
+    },
+    {
+      "file": "zoneinfo/America/Ojinaga.ics",
+      "sha256": "92cf47a210c55d3be56383a34d7ad4f822b9f5adabd87cc7faa29e266143d8de",
+      "bytes": 506
+    },
+    {
+      "file": "zoneinfo/America/Panama.ics",
+      "sha256": "1fb43980bf6523b426a8efca76b2745e1ada886e0a5d260b11d0b5b543985bae",
+      "bytes": 328
+    },
+    {
+      "file": "zoneinfo/America/Pangnirtung.ics",
+      "sha256": "9a28b4af7e24e4c219df59a2110414d92fc8c89dfe8b926444ad638b5b6a555f",
+      "bytes": 568
+    },
+    {
+      "file": "zoneinfo/America/Paramaribo.ics",
+      "sha256": "6f0d93c26a417c8254787667b46231e01dab3ea555b4998f2a3ac777d36a71aa",
+      "bytes": 336
+    },
+    {
+      "file": "zoneinfo/America/Phoenix.ics",
+      "sha256": "338eb8bf8ee5d8407f91801080ca5aa0189bec1bd159208d00258b09bf79907f",
+      "bytes": 330
+    },
+    {
+      "file": "zoneinfo/America/Port-au-Prince.ics",
+      "sha256": "4aedf7099b01a18bdd097fbe983accc3ba19fe3c3960df2179b73231ccf4ee6a",
+      "bytes": 520
+    },
+    {
+      "file": "zoneinfo/America/Port_of_Spain.ics",
+      "sha256": "650f76e5bd4d3a7618fdea7b8e4793fe08f069072262328dd65ef0728a1869cf",
+      "bytes": 400
+    },
+    {
+      "file": "zoneinfo/America/Porto_Acre.ics",
+      "sha256": "fcd17b15e0347665d6e057a4dd1ae7cb9a4751cb83520fdaca6e91405f562346",
+      "bytes": 393
+    },
+    {
+      "file": "zoneinfo/America/Porto_Velho.ics",
+      "sha256": "0607c53c43aec69e47de1afa524c8409299d5cfd54b58b4d3fe2fd9247f62048",
+      "bytes": 338
+    },
+    {
+      "file": "zoneinfo/America/Puerto_Rico.ics",
+      "sha256": "98376eff12647b95636eb5259f17f2f7cde8fdede10303c757f9f754b61bb66c",
+      "bytes": 338
+    },
+    {
+      "file": "zoneinfo/America/Punta_Arenas.ics",
+      "sha256": "a1b1cb43895a2c8f2a2efbf65d7780b343fa84a9aa3e915e916cb2159d6c9e6f",
+      "bytes": 340
+    },
+    {
+      "file": "zoneinfo/America/Rainy_River.ics",
+      "sha256": "da2bd6940a7275ca35c9ad054b712c995180263a0be1332c00c1d07f8e724b60",
+      "bytes": 569
+    },
+    {
+      "file": "zoneinfo/America/Rankin_Inlet.ics",
+      "sha256": "8519a3d4936c9ec87ba1c1dd17734a47dcca6e5c076c35ee204717aee6e5af16",
+      "bytes": 516
+    },
+    {
+      "file": "zoneinfo/America/Recife.ics",
+      "sha256": "ae46cfa890b868bcff74b9b5f7c3a2e47578dba09c5ede7ec1c26ee8fb5daf4c",
+      "bytes": 328
+    },
+    {
+      "file": "zoneinfo/America/Regina.ics",
+      "sha256": "1b654ebb60e3c9737c14649a408e47e1ae634678dd30c266502e404e4410236f",
+      "bytes": 328
+    },
+    {
+      "file": "zoneinfo/America/Resolute.ics",
+      "sha256": "96bd0b54ece8627e1b99c7f129ae80b24a4835ef00407e36e334c1d40d117040",
+      "bytes": 508
+    },
+    {
+      "file": "zoneinfo/America/Rio_Branco.ics",
+      "sha256": "f2e13199b120cda2bed3f36c9fd8b3647fa278832640d0e2dd088b2412d5c66b",
+      "bytes": 336
+    },
+    {
+      "file": "zoneinfo/America/Rosario.ics",
+      "sha256": "1df006fa89f4f8ef7a3ecef172a3830c89c87416bad84959aa447b8d7cb1a5c5",
+      "bytes": 394
+    },
+    {
+      "file": "zoneinfo/America/Santa_Isabel.ics",
+      "sha256": "a9c05cf768a43ca367775cfc9e08077619a3eb7e2a20958834129ed780c02430",
+      "bytes": 570
+    },
+    {
+      "file": "zoneinfo/America/Santarem.ics",
+      "sha256": "1d535cbd256dee57c7ee755643ed9d8399665d026b858f1e8314cc07e2d35e58",
+      "bytes": 332
+    },
+    {
+      "file": "zoneinfo/America/Santiago.ics",
+      "sha256": "7f068d60afddbf11205752b1f5ed07be2d097b00e4b2eee5f17e817ff42b7cab",
+      "bytes": 507
+    },
+    {
+      "file": "zoneinfo/America/Santo_Domingo.ics",
+      "sha256": "19eb0fbfd62fedf5df8bd7a2f903d7f7f50b6dfd42748027bd464bca0bd158b0",
+      "bytes": 342
+    },
+    {
+      "file": "zoneinfo/America/Sao_Paulo.ics",
+      "sha256": "775371b51eb049e72e2a1830224eef445fdd863be5889c89cdae4d7c5038073c",
+      "bytes": 334
+    },
+    {
+      "file": "zoneinfo/America/Scoresbysund.ics",
+      "sha256": "0106a0a773ef0dac9d9b791de060b4c89711ac209a578487c9862443063db40d",
+      "bytes": 518
+    },
+    {
+      "file": "zoneinfo/America/Shiprock.ics",
+      "sha256": "433115f549349021f1c61c58469e3e9188c0ef2997de69b8d4eb15a7fbe143c0",
+      "bytes": 561
+    },
+    {
+      "file": "zoneinfo/America/Sitka.ics",
+      "sha256": "ac78c7481c57853e0be599607168b6d19aafa76ac6f160de10df14a61fec55e0",
+      "bytes": 504
+    },
+    {
+      "file": "zoneinfo/America/St_Barthelemy.ics",
+      "sha256": "5da9b71778dd8e5f368cbfbe863df8b15fbf6019c515ae4b0a708ae654a648c5",
+      "bytes": 400
+    },
+    {
+      "file": "zoneinfo/America/St_Johns.ics",
+      "sha256": "b08cd0479a9fd8cca0a64eb63b4005813355d34b2eec5239610b44db4beaa791",
+      "bytes": 508
+    },
+    {
+      "file": "zoneinfo/America/St_Kitts.ics",
+      "sha256": "57b7bbedf6b273a573d1ba9e81a8d4ccc33c8fa7184de5f9fbd0f2ddabcbe179",
+      "bytes": 390
+    },
+    {
+      "file": "zoneinfo/America/St_Lucia.ics",
+      "sha256": "bf440808d3069e7761d54ed2047c89d37346edbb5a68b5798684c1d6ae633604",
+      "bytes": 390
+    },
+    {
+      "file": "zoneinfo/America/St_Thomas.ics",
+      "sha256": "ef737e78d08f8aa3f90587f7e21f36b52929f24f7142aa51f4c3699930a0de27",
+      "bytes": 392
+    },
+    {
+      "file": "zoneinfo/America/St_Vincent.ics",
+      "sha256": "eef0c6c2d05ae8497e6933dcf804a09a9983fbd20343efe694f2bc5f967532fe",
+      "bytes": 394
+    },
+    {
+      "file": "zoneinfo/America/Swift_Current.ics",
+      "sha256": "0e06d1f7337b2347a212cb295a1bee833d0ccfb5b381c822d81775ff0b290965",
+      "bytes": 342
+    },
+    {
+      "file": "zoneinfo/America/Tegucigalpa.ics",
+      "sha256": "52a873db45c1f1eae56b9a8d7a371b7a86907aade37cba875ef3208abf12ed3d",
+      "bytes": 338
+    },
+    {
+      "file": "zoneinfo/America/Thule.ics",
+      "sha256": "0bc3c667e8ef14a57cc93df132a44b67f1406ead42c39ddd27ce7b9723aebb28",
+      "bytes": 502
+    },
+    {
+      "file": "zoneinfo/America/Thunder_Bay.ics",
+      "sha256": "353dd34e7713cd4d1a62445697370d206ed828867f62e3f5812237912cbd1e9a",
+      "bytes": 568
+    },
+    {
+      "file": "zoneinfo/America/Tijuana.ics",
+      "sha256": "f94127ec9a077b4941e51c43bf5d0fba23232058306e43940694df39ce1eb6cf",
+      "bytes": 506
+    },
+    {
+      "file": "zoneinfo/America/Toronto.ics",
+      "sha256": "1d5c41b5785ab95dced93a74a16c9d08026e7bf8bcb0bb44609dce50626f5339",
+      "bytes": 506
+    },
+    {
+      "file": "zoneinfo/America/Tortola.ics",
+      "sha256": "f64fea1af46334250cac29a7002354d7f7d8ad2b4e3808b94c3809c961a57663",
+      "bytes": 388
+    },
+    {
+      "file": "zoneinfo/America/Vancouver.ics",
+      "sha256": "c7b3ab5957e398260b5718ae94bcca2af7f055463da07b2b7d883d927fc4f648",
+      "bytes": 510
+    },
+    {
+      "file": "zoneinfo/America/Virgin.ics",
+      "sha256": "2f54d8398f18c59797d29aaea67e460351a25b0561d457a218bbf3aa0fded275",
+      "bytes": 386
+    },
+    {
+      "file": "zoneinfo/America/Whitehorse.ics",
+      "sha256": "d3c925257167bc24d1da83e69591a4b79e522aeff89eebef1f3c3b67d9dd6b96",
+      "bytes": 336
+    },
+    {
+      "file": "zoneinfo/America/Winnipeg.ics",
+      "sha256": "092961af2b959770e0bac09eca709972079021f21975745da5578d1ebb172b0c",
+      "bytes": 508
+    },
+    {
+      "file": "zoneinfo/America/Yakutat.ics",
+      "sha256": "6a54b5abeda895a0832426afe6363296d9153059a0885293e3e48ff274a043f3",
+      "bytes": 508
+    },
+    {
+      "file": "zoneinfo/America/Yellowknife.ics",
+      "sha256": "2d978e85493f7ee225c315acac7268a1791325cecbdf781dff714fed56252491",
+      "bytes": 569
+    },
+    {
+      "file": "zoneinfo/Antarctica/Casey.ics",
+      "sha256": "061947d1170aa91ebc1f6d3250ed580849d4a4c27f1f8df2053165f3d1134c40",
+      "bytes": 332
+    },
+    {
+      "file": "zoneinfo/Antarctica/Davis.ics",
+      "sha256": "5449e4455682d4be6ada3c7fd3a95a322c3af1d4355035760cf4e60c7ffda83c",
+      "bytes": 332
+    },
+    {
+      "file": "zoneinfo/Antarctica/DumontDUrville.ics",
+      "sha256": "2f50a17b5ce20ee022526601323932a5a7b54cd56158f590f00cc3817724bdd6",
+      "bytes": 409
+    },
+    {
+      "file": "zoneinfo/Antarctica/Macquarie.ics",
+      "sha256": "de6eadba10fc60622c59e296d83b84bfcdf94b3d5cb33d0355d251e11bf385e3",
+      "bytes": 518
+    },
+    {
+      "file": "zoneinfo/Antarctica/Mawson.ics",
+      "sha256": "e97552e6040e7afde7f20bb2e2e103054294159ce53661bc04bf5f8e54014d55",
+      "bytes": 334
+    },
+    {
+      "file": "zoneinfo/Antarctica/McMurdo.ics",
+      "sha256": "c997a5396466df2b58acd42d3b00c16776c6f544928c53b283e078904c6d4a96",
+      "bytes": 569
+    },
+    {
+      "file": "zoneinfo/Antarctica/Palmer.ics",
+      "sha256": "edac83f91d9dde3349d8a04769635bdb278384e548725d7a711ef2ec6fdad50b",
+      "bytes": 334
+    },
+    {
+      "file": "zoneinfo/Antarctica/Rothera.ics",
+      "sha256": "ef522981e50dada5672a77b1b3bcb6d0e5679375e34c64382d3fc3fe02f6e4de",
+      "bytes": 336
+    },
+    {
+      "file": "zoneinfo/Antarctica/South_Pole.ics",
+      "sha256": "1c3c3f28589a50bf161c9281771b62a0576195cc1cd130358d685d7521def22c",
+      "bytes": 575
+    },
+    {
+      "file": "zoneinfo/Antarctica/Syowa.ics",
+      "sha256": "33eef4e5e82ffab2aa0b63a7082e7e95191e04f35b3a17eaf8b69dd915f8113c",
+      "bytes": 382
+    },
+    {
+      "file": "zoneinfo/Antarctica/Troll.ics",
+      "sha256": "9046835f0b5b4958c5f2d2aeb49751fd069f6265d278a7895072132955fb548c",
+      "bytes": 510
+    },
+    {
+      "file": "zoneinfo/Antarctica/Vostok.ics",
+      "sha256": "cb125d8fd50acd5e7d3cbe370f03c5d18beab31603b3c92a08be668f5813876a",
+      "bytes": 334
+    },
+    {
+      "file": "zoneinfo/Arctic/Longyearbyen.ics",
+      "sha256": "98140d9ec8a46d4815bf218c39f995a0b8d8ccb2ce5a71df25c5b3cffe55f74d",
+      "bytes": 569
+    },
+    {
+      "file": "zoneinfo/Asia/Aden.ics",
+      "sha256": "c92ac61c0c9ab5ca9089c20ce5ee1b664a1bd325e68aa7089407bd0f7e6276bd",
+      "bytes": 368
+    },
+    {
+      "file": "zoneinfo/Asia/Almaty.ics",
+      "sha256": "bf3bc8ef2f620fadc6e8ae55a3d844be7348635a33d7986b6a03f331c0e471ab",
+      "bytes": 322
+    },
+    {
+      "file": "zoneinfo/Asia/Amman.ics",
+      "sha256": "ca53cfa4f1422d3406ca996a1ecf09792113b56238f432a723750e92089b8758",
+      "bytes": 320
+    },
+    {
+      "file": "zoneinfo/Asia/Anadyr.ics",
+      "sha256": "284e9f946858b8c0e3e04b2a1ae316195988482b356cb42374e7ff9d2abaa326",
+      "bytes": 322
+    },
+    {
+      "file": "zoneinfo/Asia/Aqtau.ics",
+      "sha256": "c70edefa494792c4fd29ad14a7cae32263ea107f135cd5c39e167e620abb6dc5",
+      "bytes": 320
+    },
+    {
+      "file": "zoneinfo/Asia/Aqtobe.ics",
+      "sha256": "1c44789bf4aa4376877fb907a7ce618ac87574d39d6ae2920383b8ed0e79bcb8",
+      "bytes": 322
+    },
+    {
+      "file": "zoneinfo/Asia/Ashgabat.ics",
+      "sha256": "52b15e753a7af16b16b9adc6c1861b4ea1b1a4fbd0f405d1f53d26539918ec53",
+      "bytes": 326
+    },
+    {
+      "file": "zoneinfo/Asia/Ashkhabad.ics",
+      "sha256": "6140fea1e41451c64a8f04c1620c2c563f6bb5f4e6595c161d546c7abb6a70a4",
+      "bytes": 380
+    },
+    {
+      "file": "zoneinfo/Asia/Atyrau.ics",
+      "sha256": "572ed772d9fcbdd5a4bcda9200d3045fe415cb14c6a604df2a4be621578a0b68",
+      "bytes": 322
+    },
+    {
+      "file": "zoneinfo/Asia/Baghdad.ics",
+      "sha256": "ffb774a24d07e38fcc63c20f90eb1805d068a574d9b13d6007b8e147d113ebf6",
+      "bytes": 324
+    },
+    {
+      "file": "zoneinfo/Asia/Bahrain.ics",
+      "sha256": "7f7f11ef3b057d0a670ff86aa2f1ef78d110864f5ef5fe6c470ce05faee87c72",
+      "bytes": 373
+    },
+    {
+      "file": "zoneinfo/Asia/Baku.ics",
+      "sha256": "52352943e9fb6aef41f68dfabdbb3563127f3b19beb347c45c644410024a591d",
+      "bytes": 318
+    },
+    {
+      "file": "zoneinfo/Asia/Bangkok.ics",
+      "sha256": "c1dc49312d097d4652936da6a2cc45b89b6501fd39f2111297f4c7981943bbec",
+      "bytes": 324
+    },
+    {
+      "file": "zoneinfo/Asia/Barnaul.ics",
+      "sha256": "4497164f892b814750c866a49fcf53f1f8107e5dc4654b6f28974b0df25edf7d",
+      "bytes": 324
+    },
+    {
+      "file": "zoneinfo/Asia/Beirut.ics",
+      "sha256": "e8514a8f929c758e0273d335123e1f4f83fc4deeae7b3b023e93e7ebefc1c948",
+      "bytes": 501
+    },
+    {
+      "file": "zoneinfo/Asia/Bishkek.ics",
+      "sha256": "5cb1370277cba9244795bd6bdd8aedb46caac2ef37bca18e6755d060d90aed8c",
+      "bytes": 324
+    },
+    {
+      "file": "zoneinfo/Asia/Brunei.ics",
+      "sha256": "313249e949efe1f735521e709f2b34477a49577992dbe71f61a0d8d0b23a924b",
+      "bytes": 373
+    },
+    {
+      "file": "zoneinfo/Asia/Calcutta.ics",
+      "sha256": "73762d63f60b60f2a58e50015a3b0a2990412dc23e220612c878036a16f3b4b8",
+      "bytes": 377
+    },
+    {
+      "file": "zoneinfo/Asia/Chita.ics",
+      "sha256": "d53114465c76d220337dcbcf214f5ad3ea9a9c4ed2e0ac2bf0007a7e3fa9aeed",
+      "bytes": 320
+    },
+    {
+      "file": "zoneinfo/Asia/Choibalsan.ics",
+      "sha256": "277751c6d293da0d174b3ebb14e52c2a1fb58aa5859b1cb54ec1946c429d9d0a",
+      "bytes": 330
+    },
+    {
+      "file": "zoneinfo/Asia/Chongqing.ics",
+      "sha256": "6c6584959c2152787524be8c468ee9ff37c5689988248649b7d8fa69437c41c9",
+      "bytes": 380
+    },
+    {
+      "file": "zoneinfo/Asia/Chungking.ics",
+      "sha256": "d629e315cb21a4cda81b830b262490186a5c6838504f757c031af201c77bd23b",
+      "bytes": 380
+    },
+    {
+      "file": "zoneinfo/Asia/Colombo.ics",
+      "sha256": "76ef4948374b77e08bd6e633e9a03bf43d542badbdc9600560f8c2ab7dfc175c",
+      "bytes": 326
+    },
+    {
+      "file": "zoneinfo/Asia/Dacca.ics",
+      "sha256": "3ca7d6ed83225a8b7986f3efa9383e8788de66d599cda96ca14baf36a43c5ec4",
+      "bytes": 369
+    },
+    {
+      "file": "zoneinfo/Asia/Damascus.ics",
+      "sha256": "59ad4c5803920e57d3bd81c54b4a4bbe08bca5451a372af0fbac3c43fa44e73f",
+      "bytes": 326
+    },
+    {
+      "file": "zoneinfo/Asia/Dhaka.ics",
+      "sha256": "3927e41fe12a6a815a972a11ff6e37036aa84d4720e7e7e9fef8dc87b43bc1cf",
+      "bytes": 320
+    },
+    {
+      "file": "zoneinfo/Asia/Dili.ics",
+      "sha256": "d6c3aa1d605662c525c515f3b5bccfe674ca43e283b7a53a1ea6a0dff6bfeff1",
+      "bytes": 318
+    },
+    {
+      "file": "zoneinfo/Asia/Dubai.ics",
+      "sha256": "04f77e52df7987168de7382bc325213ab39f063d64cddacb0d22e549d047affb",
+      "bytes": 320
+    },
+    {
+      "file": "zoneinfo/Asia/Dushanbe.ics",
+      "sha256": "9dfe3a14caee4c9142c17fd51d16b125b24518a53417346f803766e64fd4b17d",
+      "bytes": 326
+    },
+    {
+      "file": "zoneinfo/Asia/Famagusta.ics",
+      "sha256": "c751900537f70ed698d9f27214f882827226fa0c1babe5c001a43211712ff170",
+      "bytes": 507
+    },
+    {
+      "file": "zoneinfo/Asia/Gaza.ics",
+      "sha256": "2209361fb4af26e0cf4e0bd214ce06664fa73eeadb487ff0852e3ecb4a044836",
+      "bytes": 497
+    },
+    {
+      "file": "zoneinfo/Asia/Harbin.ics",
+      "sha256": "e3f81da7bc1d99bdad41e3a196643d721607dfeac3a8ad7c1ec2b09addd694ca",
+      "bytes": 374
+    },
+    {
+      "file": "zoneinfo/Asia/Hebron.ics",
+      "sha256": "8f690756165842617425da53b895912a47ae84b7356368ce31ce4f97975ea370",
+      "bytes": 501
+    },
+    {
+      "file": "zoneinfo/Asia/Ho_Chi_Minh.ics",
+      "sha256": "f9e5aef3caf21a1a00f27a7a6bf8e159a8cd22d787ce11ac2daf4b401e0ae661",
+      "bytes": 332
+    },
+    {
+      "file": "zoneinfo/Asia/Hong_Kong.ics",
+      "sha256": "d18435b27c87ce716e49481f570a180b27ac21f07949ae815bec12edd6a2a280",
+      "bytes": 328
+    },
+    {
+      "file": "zoneinfo/Asia/Hovd.ics",
+      "sha256": "8ccf6647c8204fa742e456f77ca8ce3809cba975e182da2f34a350aff1d86801",
+      "bytes": 318
+    },
+    {
+      "file": "zoneinfo/Asia/Irkutsk.ics",
+      "sha256": "5bade82a5b11fc0c3bacfac7e3974365e6e8e03147a8263930ae7ffa5dcd25f3",
+      "bytes": 324
+    },
+    {
+      "file": "zoneinfo/Asia/Istanbul.ics",
+      "sha256": "b7ff663fbd751d16ba7584d46fd0e8220dc0786c50247d68db82f57d1a917756",
+      "bytes": 380
+    },
+    {
+      "file": "zoneinfo/Asia/Jakarta.ics",
+      "sha256": "159fa77bada0f48622b4c4a7362e4c432b14e40e52472ef1fe37e55b2e82fc6e",
+      "bytes": 324
+    },
+    {
+      "file": "zoneinfo/Asia/Jayapura.ics",
+      "sha256": "44d2a448d9d0244562e9fee83d8dc50b47265aa42305781726de8673bfb4cadd",
+      "bytes": 326
+    },
+    {
+      "file": "zoneinfo/Asia/Jerusalem.ics",
+      "sha256": "c63f8a2cf8d3389060c1a4cdd327b47a538f03eeb94b9e4f8c0c5fcf8ccc3908",
+      "bytes": 506
+    },
+    {
+      "file": "zoneinfo/Asia/Kabul.ics",
+      "sha256": "79dd290a6859e2da5811d9892afbcaba95a8445550421d234feed7199ddb349c",
+      "bytes": 322
+    },
+    {
+      "file": "zoneinfo/Asia/Kamchatka.ics",
+      "sha256": "ab62c361fe8eedfb35243f07deacc85fc97b3ff8061748e9657fd477e4ad50de",
+      "bytes": 328
+    },
+    {
+      "file": "zoneinfo/Asia/Karachi.ics",
+      "sha256": "86751868f2fb48bc8ac3685160aabc7c7e8d35fbc47728a8e8b3d98d45bedd95",
+      "bytes": 324
+    },
+    {
+      "file": "zoneinfo/Asia/Kashgar.ics",
+      "sha256": "8a3131f6b38bf6c84d4ee7d0cc4440f6fbf5637eb0b40a04a42eef2de2a6fab7",
+      "bytes": 374
+    },
+    {
+      "file": "zoneinfo/Asia/Kathmandu.ics",
+      "sha256": "75e16f7257efb298296b890408368561a505f8c22beab70afac1d8f5eff34d95",
+      "bytes": 330
+    },
+    {
+      "file": "zoneinfo/Asia/Katmandu.ics",
+      "sha256": "a57a670553ed2a6e73783e157f9b7a8e6e4e8a07aaec7475566657e6d08ff829",
+      "bytes": 381
+    },
+    {
+      "file": "zoneinfo/Asia/Khandyga.ics",
+      "sha256": "48cf8c83b47165d07f8c7257ca10b0c6bd2ff94adf18bf6b5bd44baffb298ce8",
+      "bytes": 326
+    },
+    {
+      "file": "zoneinfo/Asia/Kolkata.ics",
+      "sha256": "0bde49338c70e0be01ab5549b0652b61b6ccfa7714718b33f0343d6a6108c54c",
+      "bytes": 324
+    },
+    {
+      "file": "zoneinfo/Asia/Krasnoyarsk.ics",
+      "sha256": "0ff2eb35e4f12287951d57c93e98747aa975ee0e3b197d3eccd11bb3127b74c3",
+      "bytes": 332
+    },
+    {
+      "file": "zoneinfo/Asia/Kuala_Lumpur.ics",
+      "sha256": "ad80b3a64d21ee58dac74067872b4c4f7a89abe12e430732a691d577c1c39225",
+      "bytes": 387
+    },
+    {
+      "file": "zoneinfo/Asia/Kuching.ics",
+      "sha256": "df321f314cf4022b01ad3d2216df37e99b81905131e12aca2afd19aa18e2fbf8",
+      "bytes": 324
+    },
+    {
+      "file": "zoneinfo/Asia/Kuwait.ics",
+      "sha256": "ab7d91f586a724098e774e3d87f7e6227ce391fc2e8292bb6cf44a83de674480",
+      "bytes": 372
+    },
+    {
+      "file": "zoneinfo/Asia/Macao.ics",
+      "sha256": "15e6b70115d8fc0d0aa61a1354dc8f7754abc8736443194695e45fd9c61733af",
+      "bytes": 369
+    },
+    {
+      "file": "zoneinfo/Asia/Macau.ics",
+      "sha256": "a6c0a69a563eb0768d908a3b6bb43bbf26ba8bf15b96d83a0274690f62b905cd",
+      "bytes": 320
+    },
+    {
+      "file": "zoneinfo/Asia/Magadan.ics",
+      "sha256": "0d88a853758c86c36c4cecc65c20458b86cb6ecd073732ec56e9f9061f45cd44",
+      "bytes": 324
+    },
+    {
+      "file": "zoneinfo/Asia/Makassar.ics",
+      "sha256": "f70c9b10288ef188c20c4b08467a66d5ba0da88530ccf0b36c2ef2330b18e979",
+      "bytes": 327
+    },
+    {
+      "file": "zoneinfo/Asia/Manila.ics",
+      "sha256": "5233ef67cb0cec77f8bee81f4dc5b8064f628766942bf9870ce1083f8160d4cd",
+      "bytes": 322
+    },
+    {
+      "file": "zoneinfo/Asia/Muscat.ics",
+      "sha256": "241a8f674b011b7d31bc093c3602fdfa2e440a1499e3a9e13565110494422b12",
+      "bytes": 371
+    },
+    {
+      "file": "zoneinfo/Asia/Nicosia.ics",
+      "sha256": "e144b96efa21b826f67fed170635a1de9f2ee2ef03a34fb51e5cfb97ff1bc1dd",
+      "bytes": 503
+    },
+    {
+      "file": "zoneinfo/Asia/Novokuznetsk.ics",
+      "sha256": "6da4a52bd66a1ca46d2592f013efb42d753bedfbd4cca5bd0ef8132c8b580f83",
+      "bytes": 334
+    },
+    {
+      "file": "zoneinfo/Asia/Novosibirsk.ics",
+      "sha256": "2f257c0770990c473b19eca345f8d147dea812ff4b1985153e802063609329dd",
+      "bytes": 332
+    },
+    {
+      "file": "zoneinfo/Asia/Omsk.ics",
+      "sha256": "69feda66f3335f404d4dfd11ac57b14ff423bf2194a368017c1f34387367a6d2",
+      "bytes": 318
+    },
+    {
+      "file": "zoneinfo/Asia/Oral.ics",
+      "sha256": "8a8888f78db49b95505583addb00da55d163ba9b68ffb4d24706ec6158cb2e6b",
+      "bytes": 318
+    },
+    {
+      "file": "zoneinfo/Asia/Phnom_Penh.ics",
+      "sha256": "ac962da17336eb1dee59103cdbd00b149136f5f1606d2ee7254e1eb5c808482a",
+      "bytes": 381
+    },
+    {
+      "file": "zoneinfo/Asia/Pontianak.ics",
+      "sha256": "e81200bcf4441789533b3e0b9b2c137c6e34066fef5bd0e5bb762677a78953ed",
+      "bytes": 328
+    },
+    {
+      "file": "zoneinfo/Asia/Pyongyang.ics",
+      "sha256": "b082c08b95a391215fff9e0d85dd35fb464d44013f5ab007c4c1c6ba7e1311fc",
+      "bytes": 328
+    },
+    {
+      "file": "zoneinfo/Asia/Qatar.ics",
+      "sha256": "7be9f4c66f7a456b5336d7076bcc6064ed81674ca16499a0ad8994a0eba2eeed",
+      "bytes": 320
+    },
+    {
+      "file": "zoneinfo/Asia/Qostanay.ics",
+      "sha256": "737b861098896f4fe9c102bab16d0fc11e88cd5bee7a6f43880d6c1f10a487cc",
+      "bytes": 326
+    },
+    {
+      "file": "zoneinfo/Asia/Qyzylorda.ics",
+      "sha256": "8319f6cb231e856d7026230486696b4efa81889aa416b65f0a8d04d4e9f11e86",
+      "bytes": 328
+    },
+    {
+      "file": "zoneinfo/Asia/Rangoon.ics",
+      "sha256": "8e9cd92a753d413df3ce22918522e02bd28002afc42c6ee3a647b0df39908d24",
+      "bytes": 376
+    },
+    {
+      "file": "zoneinfo/Asia/Riyadh.ics",
+      "sha256": "972b4952d76161722a50f6945d61d62977941399b98fb044dfc675159250eac0",
+      "bytes": 322
+    },
+    {
+      "file": "zoneinfo/Asia/Saigon.ics",
+      "sha256": "12399b83eb3f3639ed232e48711b0605f69e2dd6b0b14daee776339f2187aacc",
+      "bytes": 377
+    },
+    {
+      "file": "zoneinfo/Asia/Sakhalin.ics",
+      "sha256": "7a9de7b0b728d4275be5904fdc35ba581e71c60b8d377cdebe59bdf0e16439e2",
+      "bytes": 326
+    },
+    {
+      "file": "zoneinfo/Asia/Samarkand.ics",
+      "sha256": "0edffefcc1e12a8c81ac2c73f76482ecfec95a39e3aa8555dfa7f6e1c9c82aa4",
+      "bytes": 328
+    },
+    {
+      "file": "zoneinfo/Asia/Seoul.ics",
+      "sha256": "b15de42cf615bbf3a17340d270b8493b4073eecb4aa1df5b75bdb0a5708dc4bb",
+      "bytes": 320
+    },
+    {
+      "file": "zoneinfo/Asia/Shanghai.ics",
+      "sha256": "b9a30fa8d650bf1189a69998a850f2b6db45d6558516e99095680ac1218adf78",
+      "bytes": 326
+    },
+    {
+      "file": "zoneinfo/Asia/Singapore.ics",
+      "sha256": "53cf355d75b7f53e255f51736bd1104dfd818884a97d724b26441a693a664807",
+      "bytes": 328
+    },
+    {
+      "file": "zoneinfo/Asia/Srednekolymsk.ics",
+      "sha256": "de651909c0bf53f53341a01284cf9b2288b52683e5c04d13c1755cf5523f9009",
+      "bytes": 336
+    },
+    {
+      "file": "zoneinfo/Asia/Taipei.ics",
+      "sha256": "ea63da693f6d3fcd9240e237d55261e3a6f1a1ca48ccafcda94f9b66a79b0e85",
+      "bytes": 322
+    },
+    {
+      "file": "zoneinfo/Asia/Tashkent.ics",
+      "sha256": "04288fbfa1979f26268dfe083e8b8e63bf8936a27d4049c3714a54bdc1c0cb9e",
+      "bytes": 326
+    },
+    {
+      "file": "zoneinfo/Asia/Tbilisi.ics",
+      "sha256": "e575c2b7c993ee6461efaa18be6db9ad81b91993f8cb3b6e9b367271adb9d058",
+      "bytes": 324
+    },
+    {
+      "file": "zoneinfo/Asia/Tehran.ics",
+      "sha256": "2ef0483fe987e63480c68146a800b752beb57c4c9d781415b85351a8fc5457d0",
+      "bytes": 324
+    },
+    {
+      "file": "zoneinfo/Asia/Tel_Aviv.ics",
+      "sha256": "bd5418cfd21e0370861730a9f8b3346ee41093f11548e677e43c455a394e1c9b",
+      "bytes": 557
+    },
+    {
+      "file": "zoneinfo/Asia/Thimbu.ics",
+      "sha256": "0b6660b9f5668ecfcbebc5acde12a02409394015eccfd135efc38d65fd9fbfc6",
+      "bytes": 373
+    },
+    {
+      "file": "zoneinfo/Asia/Thimphu.ics",
+      "sha256": "1f1237861aebcd1bd2d00be19adb42c7980410fa8486a1ffec4dc0d61a060883",
+      "bytes": 324
+    },
+    {
+      "file": "zoneinfo/Asia/Tokyo.ics",
+      "sha256": "ddcc753ebf28cb532877205bb45e977abae9f88b841d2cdd6953f969d8881192",
+      "bytes": 320
+    },
+    {
+      "file": "zoneinfo/Asia/Tomsk.ics",
+      "sha256": "8aa1dea04d0013e9bcedf9e662bb80c714909c82499b4dccad190b9683e5bd58",
+      "bytes": 320
+    },
+    {
+      "file": "zoneinfo/Asia/Ujung_Pandang.ics",
+      "sha256": "bedda316b2c7596c97b2bcc381e750eb0ce44d3dda169eec68c917e71d5d8f02",
+      "bytes": 389
+    },
+    {
+      "file": "zoneinfo/Asia/Ulaanbaatar.ics",
+      "sha256": "bccd1751dedd92554bd9ff34b42fc0b52d1e039e8c08f2a861902bf6a82fbb84",
+      "bytes": 332
+    },
+    {
+      "file": "zoneinfo/Asia/Ulan_Bator.ics",
+      "sha256": "785d90764ab79ac55e9d3b46dc3786951d338988c960f5a347b72b30a83154b0",
+      "bytes": 385
+    },
+    {
+      "file": "zoneinfo/Asia/Urumqi.ics",
+      "sha256": "6099d214500593e867bf161f5d2e4789ca373f7a5f3bd3305865c5f7c64863c1",
+      "bytes": 322
+    },
+    {
+      "file": "zoneinfo/Asia/Ust-Nera.ics",
+      "sha256": "e6c066483fcda7c77d8f5fddb93021ff06678332631d9bd1611c078e7cef7cc1",
+      "bytes": 326
+    },
+    {
+      "file": "zoneinfo/Asia/Vientiane.ics",
+      "sha256": "8440ba9bd00f93e6985287d8995dcdc595492990dca8f98db6d4108b8e3e19e7",
+      "bytes": 379
+    },
+    {
+      "file": "zoneinfo/Asia/Vladivostok.ics",
+      "sha256": "8fd1620831625eb5098fce664abd0de147744fec6e4c1daea9611e269edfd609",
+      "bytes": 332
+    },
+    {
+      "file": "zoneinfo/Asia/Yakutsk.ics",
+      "sha256": "df535e64cd64fd0f1055ef335d0be5261182df260236635fb7527ff7d1ca454b",
+      "bytes": 324
+    },
+    {
+      "file": "zoneinfo/Asia/Yangon.ics",
+      "sha256": "6d1b2831f68cda6f92b649e4c8437365b6303acbf3fabfea487a0a3105ed7be7",
+      "bytes": 324
+    },
+    {
+      "file": "zoneinfo/Asia/Yekaterinburg.ics",
+      "sha256": "6a1ccb785ac837636147d0695197f56c30149448413790ce4cdaef46c374ca24",
+      "bytes": 336
+    },
+    {
+      "file": "zoneinfo/Asia/Yerevan.ics",
+      "sha256": "be0b2d12c8aff51ddf0d511ffbe1bcb1563d3857a7e5193373f01e49794cc557",
+      "bytes": 324
+    },
+    {
+      "file": "zoneinfo/Atlantic/Azores.ics",
+      "sha256": "5903759568afbe32f8c5ebd2f59442e375c1c5a9fecc161e9fa56384f3aadf13",
+      "bytes": 508
+    },
+    {
+      "file": "zoneinfo/Atlantic/Bermuda.ics",
+      "sha256": "be53e7bd0ab8e6164bf77f21be40957d0eceefbc02839cc6883b4a1052731122",
+      "bytes": 508
+    },
+    {
+      "file": "zoneinfo/Atlantic/Canary.ics",
+      "sha256": "d3769c33bebbf5ea3f6be6c63ffee0a3145a22a34a25b014d1b4b56155a35114",
+      "bytes": 509
+    },
+    {
+      "file": "zoneinfo/Atlantic/Cape_Verde.ics",
+      "sha256": "008b0e5865f16df7abc5c8906c911d363d3fe1bd7c089114d3e150154c938a02",
+      "bytes": 338
+    },
+    {
+      "file": "zoneinfo/Atlantic/Faeroe.ics",
+      "sha256": "7ac91626d29ad2f773b8bd0f33ef6651511355c52b4dccd11c7bc63c75f1faf7",
+      "bytes": 562
+    },
+    {
+      "file": "zoneinfo/Atlantic/Faroe.ics",
+      "sha256": "ae1170cc45f44537dff43ff0b68b319ebb094ed33c55f56b80817f272dbbf56c",
+      "bytes": 507
+    },
+    {
+      "file": "zoneinfo/Atlantic/Jan_Mayen.ics",
+      "sha256": "3284465913496b2fd67eafd222edb0050f8238970cbbd676f781cd4bc5d187e9",
+      "bytes": 567
+    },
+    {
+      "file": "zoneinfo/Atlantic/Madeira.ics",
+      "sha256": "2b86cb20072273430f013ac76e0dfaf8cc4bf0a02365de1aba3e118e72260ccd",
+      "bytes": 511
+    },
+    {
+      "file": "zoneinfo/Atlantic/Reykjavik.ics",
+      "sha256": "c621ccc9c84df7157e3a5df5809cac6356de8490149eb8c8327bff976908f777",
+      "bytes": 389
+    },
+    {
+      "file": "zoneinfo/Atlantic/South_Georgia.ics",
+      "sha256": "b4bd44c5196c6089441a3018896998bb7b0ec67a484294f0e3e9b685b150d1d0",
+      "bytes": 344
+    },
+    {
+      "file": "zoneinfo/Atlantic/St_Helena.ics",
+      "sha256": "bef7b13ac4ff72e6154295fe731428eb7f5c7e7428bf0f520395977450f233e2",
+      "bytes": 389
+    },
+    {
+      "file": "zoneinfo/Atlantic/Stanley.ics",
+      "sha256": "894cb081a739fc4c9dc290f41d494bcbcf8d47a91ec326eb0595ce0f47b5afdf",
+      "bytes": 332
+    },
+    {
+      "file": "zoneinfo/Australia/ACT.ics",
+      "sha256": "b52ba1b21935c9b21fc5d1dcda7a31e97af1cb1b8ee46d41b8fcf74d61eb0e8d",
+      "bytes": 559
+    },
+    {
+      "file": "zoneinfo/Australia/Adelaide.ics",
+      "sha256": "df5b87f8f9573179adac001b69cfb39ace6793a5ed030ccfa4064ad826a6d903",
+      "bytes": 514
+    },
+    {
+      "file": "zoneinfo/Australia/Brisbane.ics",
+      "sha256": "001507cb209df856600895f2778680425b7f08fbabbf08962662f756ed8c0664",
+      "bytes": 337
+    },
+    {
+      "file": "zoneinfo/Australia/Broken_Hill.ics",
+      "sha256": "557ac44abf90a80457502999308a65cefd3f9422cd24e19db2df6acc16e3b1e9",
+      "bytes": 520
+    },
+    {
+      "file": "zoneinfo/Australia/Canberra.ics",
+      "sha256": "0b3e9131f62f555913e0dc1af27037abf94122b1ba5d6745dce588f3c82c15e5",
+      "bytes": 569
+    },
+    {
+      "file": "zoneinfo/Australia/Currie.ics",
+      "sha256": "d98aa850eea2988b708892e15c3a73667c98e24dce34665192b2c07736873197",
+      "bytes": 565
+    },
+    {
+      "file": "zoneinfo/Australia/Darwin.ics",
+      "sha256": "a0fb74bba650ea929c19f1ccfa008106708946b2460fb7d31b0dd4bdbf038917",
+      "bytes": 333
+    },
+    {
+      "file": "zoneinfo/Australia/Eucla.ics",
+      "sha256": "0d3b4cc3358c0014bcda5640dfa51ee642c363d0e33785d3531d6bf864b0c4cb",
+      "bytes": 332
+    },
+    {
+      "file": "zoneinfo/Australia/Hobart.ics",
+      "sha256": "b90eaff8462517bb8ef37f94768006c03a9ad97391eb1b0c7813b3eb27268042",
+      "bytes": 510
+    },
+    {
+      "file": "zoneinfo/Australia/LHI.ics",
+      "sha256": "5d7ffa910fa7b80bd71c81b02746dfd7ba368ca5e04edae2d77d5a3d71b54aee",
+      "bytes": 562
+    },
+    {
+      "file": "zoneinfo/Australia/Lindeman.ics",
+      "sha256": "bd0ab493c903208b52d06d2d19fb43c2b7c01b42a40cf444562b64ecc5de7893",
+      "bytes": 337
+    },
+    {
+      "file": "zoneinfo/Australia/Lord_Howe.ics",
+      "sha256": "0178250437a96119a58829e7ba12254f738f0c2b6a83e93c96cafeccef91bad3",
+      "bytes": 516
+    },
+    {
+      "file": "zoneinfo/Australia/Melbourne.ics",
+      "sha256": "207146ef76015adb8eeb2191a0af8f102aa43d8d9d12e475653d642183a21f49",
+      "bytes": 516
+    },
+    {
+      "file": "zoneinfo/Australia/NSW.ics",
+      "sha256": "82272c984d1cb978a4bbb20fdc4f9107440b07f684ee0993d48a2561f114e22f",
+      "bytes": 559
+    },
+    {
+      "file": "zoneinfo/Australia/North.ics",
+      "sha256": "59562708529b730212d7baf1e4bcf5488461f7aa52406461012e9212640735ac",
+      "bytes": 386
+    },
+    {
+      "file": "zoneinfo/Australia/Perth.ics",
+      "sha256": "53debd4ffd8812cc561f4e298314fcc7421dad0a21311f9cb95c8b817727e7e2",
+      "bytes": 331
+    },
+    {
+      "file": "zoneinfo/Australia/Queensland.ics",
+      "sha256": "e097692f688f1fbb1397b729d2aec981d2b7bc94fa831e4891f58d3348d5c431",
+      "bytes": 398
+    },
+    {
+      "file": "zoneinfo/Australia/South.ics",
+      "sha256": "b590d097bec5b870df472ef9b96e3da4d66ec8ce7fadd5e0cedc091b3daa21c9",
+      "bytes": 565
+    },
+    {
+      "file": "zoneinfo/Australia/Sydney.ics",
+      "sha256": "25d70877580266ca5b3f0c3aa5a6da357f34986e1bcac7ede62d90e20a185e58",
+      "bytes": 510
+    },
+    {
+      "file": "zoneinfo/Australia/Tasmania.ics",
+      "sha256": "15fc9e4d858f15f702eb0baf1f11b1dbedd13a5d3a3af670c63b2421b9781752",
+      "bytes": 569
+    },
+    {
+      "file": "zoneinfo/Australia/Victoria.ics",
+      "sha256": "e5f8520caa8818f0b173b1468431d070c3a4db53b9e067873226a09c4d8d5c74",
+      "bytes": 572
+    },
+    {
+      "file": "zoneinfo/Australia/West.ics",
+      "sha256": "8ca6bac3692380a032ec5a3689f05b771e40dc876c48b7ea8f4cb928b87def71",
+      "bytes": 383
+    },
+    {
+      "file": "zoneinfo/Australia/Yancowinna.ics",
+      "sha256": "512e72eebd8dcfad39835199045db71fc8334191bbb87b545584c6024399b9e3",
+      "bytes": 578
+    },
+    {
+      "file": "zoneinfo/Brazil/Acre.ics",
+      "sha256": "a64fa8e523f04d14d08f3d5c2ef73d9863bd9f635acb89cee778d2b7c82d1438",
+      "bytes": 379
+    },
+    {
+      "file": "zoneinfo/Brazil/DeNoronha.ics",
+      "sha256": "3f53779ac21a6a171b299cac0adc6711cae80dff1c73269c3291e7e687615038",
+      "bytes": 386
+    },
+    {
+      "file": "zoneinfo/Brazil/East.ics",
+      "sha256": "41d7f4fde45ed65240ee8612d720fa8394e16c288c22f1b995ff28896f46d207",
+      "bytes": 378
+    },
+    {
+      "file": "zoneinfo/Brazil/West.ics",
+      "sha256": "410dc94f4857b4354ddd420df720b421d2085f285c613293e388090390fdff23",
+      "bytes": 375
+    },
+    {
+      "file": "zoneinfo/CET.ics",
+      "sha256": "dc4eca9f90830673565e131d14e18d15cac4f6d56ded50161ab15dc9b1a4e790",
+      "bytes": 485
+    },
+    {
+      "file": "zoneinfo/CMakeLists.txt",
+      "sha256": "842a6cce8e3fd00c70b780050322fbe8245e21a17777caf9991c67508ef966ac",
+      "bytes": 543
+    },
+    {
+      "file": "zoneinfo/CST6CDT.ics",
+      "sha256": "35b291acfacec8f413135ca24569302d25756f1f109653ff0c4bd304c32d5f36",
+      "bytes": 490
+    },
+    {
+      "file": "zoneinfo/Canada/Atlantic.ics",
+      "sha256": "7849344826d7409758b332b3f862cf4573cff2fe0ab9986437022fd70f6338b4",
+      "bytes": 560
+    },
+    {
+      "file": "zoneinfo/Canada/Central.ics",
+      "sha256": "81351c05d902cb6e6f611be106f096a3d2d2e13cd2f6b02ecfbece12d0a40389",
+      "bytes": 559
+    },
+    {
+      "file": "zoneinfo/Canada/Eastern.ics",
+      "sha256": "16fa1b5f5838cacb2fa7b54eb6d0bdd1252f5101393d294ad602c0c85849506f",
+      "bytes": 558
+    },
+    {
+      "file": "zoneinfo/Canada/Mountain.ics",
+      "sha256": "95f52a37dd09179af77f29ff53217080bb7e48aba8cd69c10aff6596b3220a46",
+      "bytes": 561
+    },
+    {
+      "file": "zoneinfo/Canada/Newfoundland.ics",
+      "sha256": "0f7bb862c22ed64b1b8ebd2d278746965d410148e7b67f119d2e06dd119a2520",
+      "bytes": 569
+    },
+    {
+      "file": "zoneinfo/Canada/Pacific.ics",
+      "sha256": "3b5d2229cc6d705d942efdcd3497494c22b1bcce254f6d46c76bdbeb9cba9ae7",
+      "bytes": 560
+    },
+    {
+      "file": "zoneinfo/Canada/Saskatchewan.ics",
+      "sha256": "463be6fd502f7d29eeef2773e225ef68d7282f6f0b3e4a2676d3f4851f968a63",
+      "bytes": 391
+    },
+    {
+      "file": "zoneinfo/Canada/Yukon.ics",
+      "sha256": "c98878dff725d8d958b336e5a5a5a5e50002cfaf33168d68f2ba9534616aa3dc",
+      "bytes": 381
+    },
+    {
+      "file": "zoneinfo/Chile/Continental.ics",
+      "sha256": "0e9b4cacb3189ede8de2dc281ee5d7dbf50921a24fdabc25815c5e15d7cdfef6",
+      "bytes": 564
+    },
+    {
+      "file": "zoneinfo/Chile/EasterIsland.ics",
+      "sha256": "407d4275f3d3ed26f0da1b30f8ebd062b41f1556f3e4df1d9e9fc28476d160e7",
+      "bytes": 564
+    },
+    {
+      "file": "zoneinfo/Cuba.ics",
+      "sha256": "fbb61e632879c0440d5a7c644019f00d1976e20c00cf1a6abe1a402f24538793",
+      "bytes": 537
+    },
+    {
+      "file": "zoneinfo/EET.ics",
+      "sha256": "b68ff142a32447c21347b908cb2f6379338adcb07d63ebea0be57d72bb4ae7cb",
+      "bytes": 485
+    },
+    {
+      "file": "zoneinfo/EST.ics",
+      "sha256": "6920962e94778c9e512bc35683a248e76ce71c6ee6575ffd800d898593e24484",
+      "bytes": 306
+    },
+    {
+      "file": "zoneinfo/EST5EDT.ics",
+      "sha256": "292c52373615d3c6d64111a1309cef8cee62c4d2bfbe12f3a6b7aa32c91341fb",
+      "bytes": 490
+    },
+    {
+      "file": "zoneinfo/Egypt.ics",
+      "sha256": "ecc3cab86bc58654a3d7eb66d671c87cdecd730c920a5e093bcb4e1c6190ef48",
+      "bytes": 540
+    },
+    {
+      "file": "zoneinfo/Eire.ics",
+      "sha256": "e4b6dc4a1b10800c35dc3524b9e899aa6a9c34b4e918a6c85e0264947e75cd34",
+      "bytes": 538
+    },
+    {
+      "file": "zoneinfo/Etc/GMT+0.ics",
+      "sha256": "c917babc1fbd4e841c2f5230f4dce714d223e596e2ba36394ffc6b91c7b49a67",
+      "bytes": 364
+    },
+    {
+      "file": "zoneinfo/Etc/GMT+1.ics",
+      "sha256": "084b70b60777b51f754c18b83ab4bbeb510f09009f7a8cf99ab1d4fdc37d3e62",
+      "bytes": 318
+    },
+    {
+      "file": "zoneinfo/Etc/GMT+10.ics",
+      "sha256": "061887bcc5f11ac8b747ffe44992411a3473b2dc9e0193e5c6155fb3e98232e1",
+      "bytes": 320
+    },
+    {
+      "file": "zoneinfo/Etc/GMT+11.ics",
+      "sha256": "b43a947f67880fa5b03a2b9d1ceff19f76c89ab7f15ade05a960edcc00aed0ff",
+      "bytes": 320
+    },
+    {
+      "file": "zoneinfo/Etc/GMT+12.ics",
+      "sha256": "d2e5d8d424577bd6a0249c711007d9366cb594e0939bcffba77a1a9f9d38adc4",
+      "bytes": 320
+    },
+    {
+      "file": "zoneinfo/Etc/GMT+2.ics",
+      "sha256": "ea2660ad4e8f7d51a2608f37d631db6f2a9aa9cb1d662bbe37afb38093696832",
+      "bytes": 318
+    },
+    {
+      "file": "zoneinfo/Etc/GMT+3.ics",
+      "sha256": "739a5dad5874f5ed817fb019d14fe307a6a84361252084e7ce2ba6754239c575",
+      "bytes": 318
+    },
+    {
+      "file": "zoneinfo/Etc/GMT+4.ics",
+      "sha256": "0ad927ace728a71fa8c1956efef67f264cfea1088edb6f94497b50bfc6fac174",
+      "bytes": 318
+    },
+    {
+      "file": "zoneinfo/Etc/GMT+5.ics",
+      "sha256": "d2e48cc798f670ab98bd774fbc599dd5801067382f591d05b21507cccecb7e10",
+      "bytes": 318
+    },
+    {
+      "file": "zoneinfo/Etc/GMT+6.ics",
+      "sha256": "35cdb1274297c67142cd239338ea17efa1fab06f9d4e2c2d78e6b688bd5ece33",
+      "bytes": 318
+    },
+    {
+      "file": "zoneinfo/Etc/GMT+7.ics",
+      "sha256": "68922978c22aef9fc4ae56eb8253cc509fc6ae66823449f29a70c11b50f4225b",
+      "bytes": 318
+    },
+    {
+      "file": "zoneinfo/Etc/GMT+8.ics",
+      "sha256": "121e69ab985f6ba27cf9375af0ba1f228725f345bbfd9c6cbc94b6c92647159b",
+      "bytes": 318
+    },
+    {
+      "file": "zoneinfo/Etc/GMT+9.ics",
+      "sha256": "589bd5052c9720d1dbacb1e3295164b66c957a837f1b23677a5ca5b0eeca035d",
+      "bytes": 318
+    },
+    {
+      "file": "zoneinfo/Etc/GMT-0.ics",
+      "sha256": "32b970547bcce37c488ed40a9cabe45f68c540200ed89b5124f8d92c5a19e2b3",
+      "bytes": 364
+    },
+    {
+      "file": "zoneinfo/Etc/GMT-1.ics",
+      "sha256": "2a5de09a74696694339c13791820cdbea120b0106a5ca46937f0ec945bd52708",
+      "bytes": 318
+    },
+    {
+      "file": "zoneinfo/Etc/GMT-10.ics",
+      "sha256": "768c11013b467bc9500ffb49c4a5cf289b61f28b5a715ef1a98f88dac246fc09",
+      "bytes": 320
+    },
+    {
+      "file": "zoneinfo/Etc/GMT-11.ics",
+      "sha256": "bd426f08d4a7f5d03ea7848fc80f6e110435c558a4868271b8afe0c5863955c6",
+      "bytes": 320
+    },
+    {
+      "file": "zoneinfo/Etc/GMT-12.ics",
+      "sha256": "1ba45d144e549f87ba84b7d57a8462d3fd518676e110dc7be4f9549873b5f231",
+      "bytes": 320
+    },
+    {
+      "file": "zoneinfo/Etc/GMT-13.ics",
+      "sha256": "1e4b17ca370f46fb5ce16ed536a5f25efd4ad66e49c199bffe83c3dc0e2b9fdd",
+      "bytes": 320
+    },
+    {
+      "file": "zoneinfo/Etc/GMT-14.ics",
+      "sha256": "59f105c830dd23f526404dab8dd1856c5d8480920c7c4ba22a7b8b003431b595",
+      "bytes": 320
+    },
+    {
+      "file": "zoneinfo/Etc/GMT-2.ics",
+      "sha256": "d6c02fc2c929ccae573980b2c41fed6501193b0011fa5d791a73ad83d3a4ddaf",
+      "bytes": 318
+    },
+    {
+      "file": "zoneinfo/Etc/GMT-3.ics",
+      "sha256": "e73c6bfd599830955d87e76aa6fe261b2cf4264f0e28a054a4f2502f72488788",
+      "bytes": 318
+    },
+    {
+      "file": "zoneinfo/Etc/GMT-4.ics",
+      "sha256": "6413558f5f7a476bc49a4912b731f4865b7b4348e28939daf505273802dd6b3d",
+      "bytes": 318
+    },
+    {
+      "file": "zoneinfo/Etc/GMT-5.ics",
+      "sha256": "b4fe4d723bbf8a7c5632198a341058fa70a31c215445f7026e3bfa83f68888a1",
+      "bytes": 318
+    },
+    {
+      "file": "zoneinfo/Etc/GMT-6.ics",
+      "sha256": "91feefb26324befc4cb983841659fc026881c6ecc50666ee8aed4bfe54124c8e",
+      "bytes": 318
+    },
+    {
+      "file": "zoneinfo/Etc/GMT-7.ics",
+      "sha256": "1dc23a3eae26cfe0ad6a7bb378eb275e21b4fd478dba40de4bd4b08a4a9fd5e8",
+      "bytes": 318
+    },
+    {
+      "file": "zoneinfo/Etc/GMT-8.ics",
+      "sha256": "ad1f5abc2ca0984c654ac837a21d3ee1ebfbd61fdab0fe6bafdf0c0dcb84e93f",
+      "bytes": 318
+    },
+    {
+      "file": "zoneinfo/Etc/GMT-9.ics",
+      "sha256": "6320c62a9156d1e4337a5beb6f356ce26d14018e939c629e5cbec16b66c2407e",
+      "bytes": 318
+    },
+    {
+      "file": "zoneinfo/Etc/GMT.ics",
+      "sha256": "961fe3bc04efc5263675e2b1ed191c779405f90275d419d92beefcd6f270dd96",
+      "bytes": 314
+    },
+    {
+      "file": "zoneinfo/Etc/GMT0.ics",
+      "sha256": "41d44329b44ca690864dfe20a5ea4a72c93c8003723fe879b6d36439dd60e064",
+      "bytes": 362
+    },
+    {
+      "file": "zoneinfo/Etc/Greenwich.ics",
+      "sha256": "0191b68fc1779756393f50f013e49ce01c69ec6db8737bd2bc9f3b692ca17d26",
+      "bytes": 372
+    },
+    {
+      "file": "zoneinfo/Etc/UCT.ics",
+      "sha256": "c8b8a0ce9d75e14e3b54e6392756bfe4d95573a524dd8f5dc157548454e11b78",
+      "bytes": 360
+    },
+    {
+      "file": "zoneinfo/Etc/UTC.ics",
+      "sha256": "e5905df88b175fd7b33841688795e140ed13cdfcefdc005acd37303ff7041edb",
+      "bytes": 314
+    },
+    {
+      "file": "zoneinfo/Etc/Universal.ics",
+      "sha256": "ce053d4cddd99dfc4b8a4f4ea0e12cfc405402e766bcc6ffe0a2b2eb6a579fce",
+      "bytes": 372
+    },
+    {
+      "file": "zoneinfo/Etc/Zulu.ics",
+      "sha256": "07f3184b4fb67b79b4692d6f64c1800802235d4cce96bd7702f6be358eaa4e9b",
+      "bytes": 362
+    },
+    {
+      "file": "zoneinfo/Europe/Amsterdam.ics",
+      "sha256": "ef2a8b2ba1c7bd69cdd727331133522ad6640ee70d9cf3ebcade545364a240d2",
+      "bytes": 565
+    },
+    {
+      "file": "zoneinfo/Europe/Andorra.ics",
+      "sha256": "fcb22371fcbb5622f2c1ed4a9d9108b4621ae748f1b69bfcee0f200cd9636300",
+      "bytes": 507
+    },
+    {
+      "file": "zoneinfo/Europe/Astrakhan.ics",
+      "sha256": "38dc0ab8760ecddbb210f1ffb2a7b62ede34474893f7985cca1a025e72b070ad",
+      "bytes": 332
+    },
+    {
+      "file": "zoneinfo/Europe/Athens.ics",
+      "sha256": "434623d6753c790a17b256eb04d6383fc868f8c63ee76b5f8a0f15e41102daa7",
+      "bytes": 505
+    },
+    {
+      "file": "zoneinfo/Europe/Belfast.ics",
+      "sha256": "ebb1ca8af2f9cf691c5ceea5efcdb9cbeac6f3355415be22a035006e8dfddc0a",
+      "bytes": 558
+    },
+    {
+      "file": "zoneinfo/Europe/Belgrade.ics",
+      "sha256": "3015e8c5ea405d3b4c0e59a171abdc2c7476c77dd11268fd1d7b4a584a214434",
+      "bytes": 509
+    },
+    {
+      "file": "zoneinfo/Europe/Berlin.ics",
+      "sha256": "12fe1a3a545fc4ea0efcf79761e99456b477cb397195d1392f259ff81a84884f",
+      "bytes": 505
+    },
+    {
+      "file": "zoneinfo/Europe/Bratislava.ics",
+      "sha256": "e2207830e2eae751fc3de80986757b62f2fe19cea31c7255f05258050f87c6e8",
+      "bytes": 565
+    },
+    {
+      "file": "zoneinfo/Europe/Brussels.ics",
+      "sha256": "2f0072a58c0bcf21dc2fe367485e63d7fc6fa863427f7c3e5b1fb084288a3271",
+      "bytes": 509
+    },
+    {
+      "file": "zoneinfo/Europe/Bucharest.ics",
+      "sha256": "5dfeb8c7f4065df6be760c81f1e8a9355098c1078374adb1c56909d25b6fa642",
+      "bytes": 511
+    },
+    {
+      "file": "zoneinfo/Europe/Budapest.ics",
+      "sha256": "e06665701e690e359eb2e7e9e50c2d1da457c39c9cc735b51851ca7472d32677",
+      "bytes": 509
+    },
+    {
+      "file": "zoneinfo/Europe/Busingen.ics",
+      "sha256": "79d87cb76fbfc2766553e4d99402bca13de26764baf5cbadd12a7c83c024a9f0",
+      "bytes": 561
+    },
+    {
+      "file": "zoneinfo/Europe/Chisinau.ics",
+      "sha256": "290ff22a59fbb15fbc55cd75db515e03badfe4688dee6b5a2a97e356f4a37d6d",
+      "bytes": 509
+    },
+    {
+      "file": "zoneinfo/Europe/Copenhagen.ics",
+      "sha256": "e3dcaa2e3fac78d71fa35c89124d49671212edde37254f3a6a6d900de04ce1f5",
+      "bytes": 565
+    },
+    {
+      "file": "zoneinfo/Europe/Dublin.ics",
+      "sha256": "f32957a4ccd48a14ec54822b6c9d8cdce63c5e97e857a7b3917c03f47759aa74",
+      "bytes": 504
+    },
+    {
+      "file": "zoneinfo/Europe/Gibraltar.ics",
+      "sha256": "e3f8a236eadf363b90dbd435cea086585690d72995e45768fb47249c465eedb4",
+      "bytes": 511
+    },
+    {
+      "file": "zoneinfo/Europe/Guernsey.ics",
+      "sha256": "b72d3e3a6b3257cc60959b062e6c02667abd1ad1e286b06ce99e84746d0c93cd",
+      "bytes": 560
+    },
+    {
+      "file": "zoneinfo/Europe/Helsinki.ics",
+      "sha256": "3befa17cdb0c3d9e06d6406596a7a06a73be8bc8294a454ec180306a5a2216cc",
+      "bytes": 509
+    },
+    {
+      "file": "zoneinfo/Europe/Isle_of_Man.ics",
+      "sha256": "e50cb930c81038b247f8984456f3a3250f4a0c85657ce476743b97c2e711365f",
+      "bytes": 566
+    },
+    {
+      "file": "zoneinfo/Europe/Istanbul.ics",
+      "sha256": "0364782588dc795a5b41dce5554e56c76d624382b0404b554baa83bec9b9caf2",
+      "bytes": 330
+    },
+    {
+      "file": "zoneinfo/Europe/Jersey.ics",
+      "sha256": "227b2f3d9ddbe67854ff332bbc2bdbca66b4a11ada067d44207ded39269800ff",
+      "bytes": 556
+    },
+    {
+      "file": "zoneinfo/Europe/Kaliningrad.ics",
+      "sha256": "b3a9c15451c87c4747f872729051bccc42af5d71b01a017fb3a16ceb32fa8938",
+      "bytes": 336
+    },
+    {
+      "file": "zoneinfo/Europe/Kiev.ics",
+      "sha256": "c8abc14a589f1705aea7b0daf58cc6ecf020499a05fb11dedc01fa7e8cd52fca",
+      "bytes": 551
+    },
+    {
+      "file": "zoneinfo/Europe/Kirov.ics",
+      "sha256": "e00f712f3977ff9465e3ed497e7b1acc52fee1ed9d6a615052fcef4ffea03ec3",
+      "bytes": 324
+    },
+    {
+      "file": "zoneinfo/Europe/Kyiv.ics",
+      "sha256": "fb05bb0d4b2243f3c615c17af3816305884d022d92a23ab2a6bb4167119c727b",
+      "bytes": 501
+    },
+    {
+      "file": "zoneinfo/Europe/Lisbon.ics",
+      "sha256": "58904149c19a7e780fca11dd78becb37bb94bf643dfb8c3925e7d5ce3351db20",
+      "bytes": 505
+    },
+    {
+      "file": "zoneinfo/Europe/Ljubljana.ics",
+      "sha256": "3151b396bb43520366832c2d0c2a0a90c2fef8c831e1eca81fbae47b080c17dd",
+      "bytes": 565
+    },
+    {
+      "file": "zoneinfo/Europe/London.ics",
+      "sha256": "d27efd62136896c486f04ce980b08141cdedd5ce60f341b7c2da1568f4b11e17",
+      "bytes": 504
+    },
+    {
+      "file": "zoneinfo/Europe/Luxembourg.ics",
+      "sha256": "92af99ffb0faa32ad5d167c98b04dd553e19555f4eed4bdf91512b1fe84c4f8f",
+      "bytes": 567
+    },
+    {
+      "file": "zoneinfo/Europe/Madrid.ics",
+      "sha256": "545b7c9202b717c779fcf86403b3884869b3e04765966e98aa179ef71c9396ea",
+      "bytes": 505
+    },
+    {
+      "file": "zoneinfo/Europe/Malta.ics",
+      "sha256": "ee34a3c371e99097e20f0b4f3a7da51207d0fb5c06b8a58894d1d384bc4e524d",
+      "bytes": 503
+    },
+    {
+      "file": "zoneinfo/Europe/Mariehamn.ics",
+      "sha256": "38453d78643c2971a4109b71753d7b5e9d7eb480437e3899320db24ef39ea0f3",
+      "bytes": 565
+    },
+    {
+      "file": "zoneinfo/Europe/Minsk.ics",
+      "sha256": "64e192048d594aa4e8c2194a59650e1d37c2390d62dea3782dddbfde18871ae2",
+      "bytes": 324
+    },
+    {
+      "file": "zoneinfo/Europe/Monaco.ics",
+      "sha256": "896af51de4348c3d981e72ca4da4d8e864c9a04becde6ee561c924adb75908a6",
+      "bytes": 556
+    },
+    {
+      "file": "zoneinfo/Europe/Moscow.ics",
+      "sha256": "eb2c1359c706004c19ad013e07b346e1f6d8f9a2c89fadefdbb69c776795de57",
+      "bytes": 326
+    },
+    {
+      "file": "zoneinfo/Europe/Nicosia.ics",
+      "sha256": "bd8e9de78d6ef14caed6e0b132c5757d71f4337cb237d520fd1d5d3a1caca388",
+      "bytes": 558
+    },
+    {
+      "file": "zoneinfo/Europe/Oslo.ics",
+      "sha256": "b5f8746227a60f493be5eee7ece3d35ed6f07fbdfe6cb52ca64e83b698ed7700",
+      "bytes": 553
+    },
+    {
+      "file": "zoneinfo/Europe/Paris.ics",
+      "sha256": "513542dcf4f7698196d80f45fde49c909a85dd46239fac03aee115508d91c87b",
+      "bytes": 503
+    },
+    {
+      "file": "zoneinfo/Europe/Podgorica.ics",
+      "sha256": "8c75880bdee99dd54b293b02294fbf76cd9c807d74077ad6f46e698a943cc7e2",
+      "bytes": 565
+    },
+    {
+      "file": "zoneinfo/Europe/Prague.ics",
+      "sha256": "de446741b077b9abc39b5b08f94528500e59075c22827f53fa9dff9f391365cc",
+      "bytes": 505
+    },
+    {
+      "file": "zoneinfo/Europe/Riga.ics",
+      "sha256": "7250be2b864ef75766f8ac233d57910b9158831359657518d70ffe8ac774fd6e",
+      "bytes": 501
+    },
+    {
+      "file": "zoneinfo/Europe/Rome.ics",
+      "sha256": "f5ee2a4c3bb6e42b1ec7b903a5c5ce37e15aafe364eb958c698d2b276de65d17",
+      "bytes": 501
+    },
+    {
+      "file": "zoneinfo/Europe/Samara.ics",
+      "sha256": "f3a109fcf0ae1b8664e8f084fe9d6fad648a465d229849d83a7fd159963e8622",
+      "bytes": 326
+    },
+    {
+      "file": "zoneinfo/Europe/San_Marino.ics",
+      "sha256": "115712a8b3da4026c43dff5a6fb06b3b65f631c28d39ec092ee10f59b09311ed",
+      "bytes": 563
+    },
+    {
+      "file": "zoneinfo/Europe/Sarajevo.ics",
+      "sha256": "a49a9a4e331877b8fc21a7743323c9fe76c5d8edb801438b026b5fd67f91b25a",
+      "bytes": 563
+    },
+    {
+      "file": "zoneinfo/Europe/Saratov.ics",
+      "sha256": "92df21197e7da7cc75be5259eb7df981a38b74a35dd05d5652d747e2fc88c347",
+      "bytes": 328
+    },
+    {
+      "file": "zoneinfo/Europe/Simferopol.ics",
+      "sha256": "85c564fdc6963e537a2c9fda7d62c5d900cc5689dce364743cbc5d379a0ae4e3",
+      "bytes": 334
+    },
+    {
+      "file": "zoneinfo/Europe/Skopje.ics",
+      "sha256": "1c7447f31f8a7275827f04fc2d88e6f4ee4965d922a736f3380439adc9b9683a",
+      "bytes": 559
+    },
+    {
+      "file": "zoneinfo/Europe/Sofia.ics",
+      "sha256": "34fc0252c93a135ba7fc255ef5954d30f9be38a06acc92eca277eaed15fdfa66",
+      "bytes": 503
+    },
+    {
+      "file": "zoneinfo/Europe/Stockholm.ics",
+      "sha256": "26900c554b52a4c4589cc3844766d2a40236cecec16124eb6b7eb83ff7409587",
+      "bytes": 563
+    },
+    {
+      "file": "zoneinfo/Europe/Tallinn.ics",
+      "sha256": "c84d82894d78c728acd19980570d0c17a70cd0ecb79778fb849f4efa9231165f",
+      "bytes": 507
+    },
+    {
+      "file": "zoneinfo/Europe/Tirane.ics",
+      "sha256": "8271941c9665101d82b76ee0655a88112f54ed66c2e9356ea596f059000f7c52",
+      "bytes": 505
+    },
+    {
+      "file": "zoneinfo/Europe/Tiraspol.ics",
+      "sha256": "b39f348d4bc2e2bafee4819fb4e2a994d099c820fba9a6216f5d51832a24dbb3",
+      "bytes": 563
+    },
+    {
+      "file": "zoneinfo/Europe/Ulyanovsk.ics",
+      "sha256": "1af2bdbf18c2ba7219d14f57c3a42bb684339ed2fa1645665c13fdfb37075434",
+      "bytes": 332
+    },
+    {
+      "file": "zoneinfo/Europe/Uzhgorod.ics",
+      "sha256": "ac0a08b28673f6aa896e7a7132f8b468ce18cb400ed2b4a78be44d5090a78c7a",
+      "bytes": 559
+    },
+    {
+      "file": "zoneinfo/Europe/Vaduz.ics",
+      "sha256": "671462aab424a2091b493525273696fd1356100cc08f8cec942ffb5f9a487a6b",
+      "bytes": 555
+    },
+    {
+      "file": "zoneinfo/Europe/Vatican.ics",
+      "sha256": "87dd5cb15b3b8bdd1233dde9a9ab59650585ae9ecb912fc51aed616c0af27c53",
+      "bytes": 557
+    },
+    {
+      "file": "zoneinfo/Europe/Vienna.ics",
+      "sha256": "3867ec4afa0372a8619af0cc271bfeaa5af4cca66b8e20d99dbb6f9f29e74077",
+      "bytes": 505
+    },
+    {
+      "file": "zoneinfo/Europe/Vilnius.ics",
+      "sha256": "f20509c5ff52591cd0e72d407084292ea4491ed164e6fef91f0287936fd7c771",
+      "bytes": 507
+    },
+    {
+      "file": "zoneinfo/Europe/Volgograd.ics",
+      "sha256": "ef5d5a963d0dea03296893c31b0e75a10d27984f06f66b7935c895817055da50",
+      "bytes": 332
+    },
+    {
+      "file": "zoneinfo/Europe/Warsaw.ics",
+      "sha256": "2576a6079a64fa58aa4b59ec355ece10145300d243b1b2c5965802766dc549de",
+      "bytes": 505
+    },
+    {
+      "file": "zoneinfo/Europe/Zagreb.ics",
+      "sha256": "e1bc801bb134199464e03109bcecebf6bf8f12718ed3189679aa51449f0e3445",
+      "bytes": 559
+    },
+    {
+      "file": "zoneinfo/Europe/Zaporozhye.ics",
+      "sha256": "2c679d00248e00e378e50b5ff2e5c059cd9dbf1e1d82353329921fa02da69c41",
+      "bytes": 563
+    },
+    {
+      "file": "zoneinfo/Europe/Zurich.ics",
+      "sha256": "d09f9a85b0670c3c82de36c817a6161daab3193ae6273c19cfecbd6d195d80a2",
+      "bytes": 505
+    },
+    {
+      "file": "zoneinfo/GB-Eire.ics",
+      "sha256": "f67f0719c1bcb3caa103bfad89828065b1babf8b89b76694353f58c2cf44db66",
+      "bytes": 544
+    },
+    {
+      "file": "zoneinfo/GB.ics",
+      "sha256": "fde89bbc4d59e951944b4bd1d787fb042c6fc79c7cfa1e9b506a6343938f43fe",
+      "bytes": 534
+    },
+    {
+      "file": "zoneinfo/GMT+0.ics",
+      "sha256": "6f5052d496be9f2634ffd2ecf5b102702175650100b2f89274827a7ccaccfe95",
+      "bytes": 356
+    },
+    {
+      "file": "zoneinfo/GMT-0.ics",
+      "sha256": "6b1fa349d873bb24073a8f64df366b696c7cc3eb56efa48cfc6d5becbaf5ed01",
+      "bytes": 356
+    },
+    {
+      "file": "zoneinfo/GMT.ics",
+      "sha256": "86d0698737d4378ca322bc9034bbdd44defab3059bb0571c8378c85b7f3a7936",
+      "bytes": 352
+    },
+    {
+      "file": "zoneinfo/GMT0.ics",
+      "sha256": "e3c1e7ea551a45a6d59b0821f1d9aefdc305583e241d9ad09db99c457d5c7a10",
+      "bytes": 354
+    },
+    {
+      "file": "zoneinfo/Greenwich.ics",
+      "sha256": "3db0924d2c4833ecbed25883f93c050b66089f86d80d4a90ffeb28a6ff204908",
+      "bytes": 364
+    },
+    {
+      "file": "zoneinfo/HST.ics",
+      "sha256": "a878d7e279655ac930285866905fec89d81449ee99995b2763530dd127abb6b7",
+      "bytes": 306
+    },
+    {
+      "file": "zoneinfo/Hongkong.ics",
+      "sha256": "fe37ceec5e0d2cd0819866a47d4ac0b5a0d6108a5e486141378f8e9d4c65fbb4",
+      "bytes": 369
+    },
+    {
+      "file": "zoneinfo/Iceland.ics",
+      "sha256": "e26a0dde0157c814f1804a54a1f7112847df3106a8956d82a2fb170ee5b2e8c7",
+      "bytes": 367
+    },
+    {
+      "file": "zoneinfo/Indian/Antananarivo.ics",
+      "sha256": "da0e9828e6fcfea38aabb816f9608764cc61d7bacdba38bb5c584eb275455c66",
+      "bytes": 391
+    },
+    {
+      "file": "zoneinfo/Indian/Chagos.ics",
+      "sha256": "42768411ee6e89ccb6431e5e96650b65d0417382af09ffbfa6cf6dc2fa68d66e",
+      "bytes": 326
+    },
+    {
+      "file": "zoneinfo/Indian/Christmas.ics",
+      "sha256": "b8968cf768b4fe8b25b9e00576f0639e2a65fd7dcd293f3c4ceea24d04f6b4ab",
+      "bytes": 383
+    },
+    {
+      "file": "zoneinfo/Indian/Cocos.ics",
+      "sha256": "951c9967633ef65b2533f55b65d2328db16c517d99a5479341dc46ed591756c7",
+      "bytes": 376
+    },
+    {
+      "file": "zoneinfo/Indian/Comoro.ics",
+      "sha256": "f18fd8ac428304ccbe6c1ee55094115cbae2d05188c8a56ea6405792c9efa733",
+      "bytes": 379
+    },
+    {
+      "file": "zoneinfo/Indian/Kerguelen.ics",
+      "sha256": "9eae0d05f6ea0eab4e363872dd8cfcc3a1745225abe1f0cbfc75f167aa8ce23a",
+      "bytes": 386
+    },
+    {
+      "file": "zoneinfo/Indian/Mahe.ics",
+      "sha256": "44b3037c8977495b3b936e84fabf3dfca59095b0c112c3cfe5219df5a39f8782",
+      "bytes": 371
+    },
+    {
+      "file": "zoneinfo/Indian/Maldives.ics",
+      "sha256": "a5f02f8fd3d1afd0b44eb0de8ac53341b68f5a5b0cb2570dbf9dfc10effc062b",
+      "bytes": 330
+    },
+    {
+      "file": "zoneinfo/Indian/Mauritius.ics",
+      "sha256": "f63c0ae1b76f052aaa4d028d158b87713ecf975d3d6e451455f8c07f67f5be33",
+      "bytes": 332
+    },
+    {
+      "file": "zoneinfo/Indian/Mayotte.ics",
+      "sha256": "cddb3c90da90387966da1811319e1b1dee45d0e5266187ca7a9cf9797ec383f9",
+      "bytes": 381
+    },
+    {
+      "file": "zoneinfo/Indian/Reunion.ics",
+      "sha256": "95e4ef682a22dcdae38c28df07f2c6c8d623946f6a79ff97bff4532843634d0b",
+      "bytes": 377
+    },
+    {
+      "file": "zoneinfo/Iran.ics",
+      "sha256": "5fc34b8e54f33ddf0fdb1d4b3699d820eae10086d64ac7884c3c0ccc17755a49",
+      "bytes": 360
+    },
+    {
+      "file": "zoneinfo/Israel.ics",
+      "sha256": "ae257053cbfb5edbf5e6b6788b7d0103d3d966f4f9c0881190bdddb82118c971",
+      "bytes": 543
+    },
+    {
+      "file": "zoneinfo/Jamaica.ics",
+      "sha256": "8263c99728fe524358df385de481bbe6f0e32cc37c8ca28cb4bd70722c24e376",
+      "bytes": 368
+    },
+    {
+      "file": "zoneinfo/Japan.ics",
+      "sha256": "bb4b53743ac54323578973a9fd3c43afca6717f20c459bb0bae9a2753c339e29",
+      "bytes": 359
+    },
+    {
+      "file": "zoneinfo/Kwajalein.ics",
+      "sha256": "1c6075e0e8d602e530928073777cc0b66bb14c07850224dbdd6f07912f92b313",
+      "bytes": 374
+    },
+    {
+      "file": "zoneinfo/Libya.ics",
+      "sha256": "66c4ca2c5c1ee454bd3d438f47d97ae4c1a5339d1ffe82ef7b1e2ae2b9d90e87",
+      "bytes": 363
+    },
+    {
+      "file": "zoneinfo/MET.ics",
+      "sha256": "53e9100ef359948af3010767297fdbdca0adb65f6571badb4782d6ab6ed693e4",
+      "bytes": 485
+    },
+    {
+      "file": "zoneinfo/MST.ics",
+      "sha256": "49af06bca19c3597dedd1f60ba5cc0b2d16ffbcf8314557774bdd0a59172e81b",
+      "bytes": 306
+    },
+    {
+      "file": "zoneinfo/MST7MDT.ics",
+      "sha256": "d50f7b47bf46a029cabd39bdc8ba6664e3f884aaebcc90ec9d69276fae56eff2",
+      "bytes": 490
+    },
+    {
+      "file": "zoneinfo/Mexico/BajaNorte.ics",
+      "sha256": "3d7f5aa3ba53de0a186da9d85ddd114528b125dab439cc7fcad438e668fa61ba",
+      "bytes": 562
+    },
+    {
+      "file": "zoneinfo/Mexico/BajaSur.ics",
+      "sha256": "1f0c9b985e952c4ff02c1199c558115298303c83187132f9a91cc40457b55788",
+      "bytes": 383
+    },
+    {
+      "file": "zoneinfo/Mexico/General.ics",
+      "sha256": "7b5fd51b22fedad2be8775c08aea8c1863527c7bfe95023c41f0129dfdc0cf13",
+      "bytes": 386
+    },
+    {
+      "file": "zoneinfo/NZ-CHAT.ics",
+      "sha256": "bbc2e0fabcd3ff1ab1872e1e97ef8cda1fca747813119cc3b90bab3c52091ad9",
+      "bytes": 548
+    },
+    {
+      "file": "zoneinfo/NZ.ics",
+      "sha256": "69be26f3d85df405bbf92c4920138a228f7d9c2e52120fa2c7b48d91e248361f",
+      "bytes": 537
+    },
+    {
+      "file": "zoneinfo/Navajo.ics",
+      "sha256": "c502f7e6108d333216bdca8357c2138f9853bf2ec4ef27f6a5e8522ef198dd05",
+      "bytes": 541
+    },
+    {
+      "file": "zoneinfo/PRC.ics",
+      "sha256": "44920362f80ecbc88f8cae1484247d7048830314d8e6989ac0c90f195a2c70d2",
+      "bytes": 358
+    },
+    {
+      "file": "zoneinfo/PST8PDT.ics",
+      "sha256": "c7e2916e3cd81bd2dd5af3fa1af161eebca6a1ec453fb9a0a8c96f3d83ada45f",
+      "bytes": 490
+    },
+    {
+      "file": "zoneinfo/Pacific/Apia.ics",
+      "sha256": "311ed2cecfa702f46d7f569dd49cc4bc391b1ab888b4c54f6a044233b69e4ed4",
+      "bytes": 324
+    },
+    {
+      "file": "zoneinfo/Pacific/Auckland.ics",
+      "sha256": "a9c071d16c43596844a4c62b0debc4963cea742f76e3932537b99bf4efc1ce36",
+      "bytes": 510
+    },
+    {
+      "file": "zoneinfo/Pacific/Bougainville.ics",
+      "sha256": "ed19395088c4d374bcdbe16f4bcce40ec71a8768cd5fe914771faf17d45612c9",
+      "bytes": 340
+    },
+    {
+      "file": "zoneinfo/Pacific/Chatham.ics",
+      "sha256": "c78af87d67636a2dfc4cfc31687f1e3044d71175255e2f61858a0101421fa926",
+      "bytes": 510
+    },
+    {
+      "file": "zoneinfo/Pacific/Chuuk.ics",
+      "sha256": "0147cde393636c981d154b74b842ff57f3aee359222268f91b7ca42aa064d23e",
+      "bytes": 385
+    },
+    {
+      "file": "zoneinfo/Pacific/Easter.ics",
+      "sha256": "2008e1d484fffd8e899aec6f32aeb9a29af51e288ba94e16d7b3e1544e20b6b1",
+      "bytes": 503
+    },
+    {
+      "file": "zoneinfo/Pacific/Efate.ics",
+      "sha256": "7561aee1637892aee916b70dea3aba34d1f4f634a0b46514ddf90506968eab3e",
+      "bytes": 326
+    },
+    {
+      "file": "zoneinfo/Pacific/Enderbury.ics",
+      "sha256": "abf184ec3fa75eedb0bc8810e666fb51ca4c78601c7edff5382747c024b77d26",
+      "bytes": 387
+    },
+    {
+      "file": "zoneinfo/Pacific/Fakaofo.ics",
+      "sha256": "c1bf7827980d62ea2fc521dde607bd6d8b834b7813f2dc89183b563874dc78d6",
+      "bytes": 330
+    },
+    {
+      "file": "zoneinfo/Pacific/Fiji.ics",
+      "sha256": "846e70c7a1778564d3f9c22d9a989e0818c046e2c375314ee57f5dd152379771",
+      "bytes": 324
+    },
+    {
+      "file": "zoneinfo/Pacific/Funafuti.ics",
+      "sha256": "719daa664615dfb416790e26278181f013a328bd864cc2a1368a58d750b915e2",
+      "bytes": 385
+    },
+    {
+      "file": "zoneinfo/Pacific/Galapagos.ics",
+      "sha256": "3c85e723ad3e36b5c0511d4cc132aa5afbd1a28f333c9fb5db9e3758f7bf17f4",
+      "bytes": 334
+    },
+    {
+      "file": "zoneinfo/Pacific/Gambier.ics",
+      "sha256": "1c4d537fca276cb3cc09d6a17eac613050302e6b1eab219726658345b20d3d16",
+      "bytes": 330
+    },
+    {
+      "file": "zoneinfo/Pacific/Guadalcanal.ics",
+      "sha256": "d07404ae7ec26ea5e7f5e8ea8a47dbbd25d6c05ef3758e372de74d0990539215",
+      "bytes": 338
+    },
+    {
+      "file": "zoneinfo/Pacific/Guam.ics",
+      "sha256": "9cb5f1d6694abc0d8028cde99595b0636043cd3cd303aad51f4488762920959e",
+      "bytes": 325
+    },
+    {
+      "file": "zoneinfo/Pacific/Honolulu.ics",
+      "sha256": "ca14aa8672131064a8fa49024a6e55cf3ddd27a6e45c4a9baf87515fe162290f",
+      "bytes": 332
+    },
+    {
+      "file": "zoneinfo/Pacific/Johnston.ics",
+      "sha256": "1719c907160c1af9d118fe051ec1d0d91e1fb9e073a8c830708dc4bded35158c",
+      "bytes": 387
+    },
+    {
+      "file": "zoneinfo/Pacific/Kanton.ics",
+      "sha256": "aa0386a2ab4e9a0dd4ff8c181f700e53775351ba542f98085fa5867f5639320d",
+      "bytes": 328
+    },
+    {
+      "file": "zoneinfo/Pacific/Kiritimati.ics",
+      "sha256": "8ec1b4c4688e7d359024aadc46ad6e9d488a0efd895e0a6705c24b04fe304075",
+      "bytes": 336
+    },
+    {
+      "file": "zoneinfo/Pacific/Kosrae.ics",
+      "sha256": "8a43882a97df897b589eb875b2815442117ff428f74bc308709b676b08a14b87",
+      "bytes": 328
+    },
+    {
+      "file": "zoneinfo/Pacific/Kwajalein.ics",
+      "sha256": "6529d7a9afdf01097f6b14587ca8b0a171865493fe36fcda9a6c94adecedd003",
+      "bytes": 334
+    },
+    {
+      "file": "zoneinfo/Pacific/Majuro.ics",
+      "sha256": "745a8f48c152d506f44a57ce6bf2ec096bb1c2197c62a9b34941e1700db37ef8",
+      "bytes": 381
+    },
+    {
+      "file": "zoneinfo/Pacific/Marquesas.ics",
+      "sha256": "38d2805b671c122066eb55143fb3c3c5bf07f82089e0c88a0f0b52064408996f",
+      "bytes": 336
+    },
+    {
+      "file": "zoneinfo/Pacific/Midway.ics",
+      "sha256": "d479c44880a77cfb1e41e03f1aea043b63d76d970014c07a5375ed243275ec67",
+      "bytes": 384
+    },
+    {
+      "file": "zoneinfo/Pacific/Nauru.ics",
+      "sha256": "309feaeb3d951543eef1400d8163a38711ba6fc48efbad59d1b96b6b284962f1",
+      "bytes": 326
+    },
+    {
+      "file": "zoneinfo/Pacific/Niue.ics",
+      "sha256": "08aae72cf275e5153b1bdb7c9fb0b7b67bb5177f403d6d7b608a68ba00737fa3",
+      "bytes": 324
+    },
+    {
+      "file": "zoneinfo/Pacific/Norfolk.ics",
+      "sha256": "9db152bb8a2a5633927b3db6510e71b3a02f84b6123dc681bf07dad2cf82b673",
+      "bytes": 506
+    },
+    {
+      "file": "zoneinfo/Pacific/Noumea.ics",
+      "sha256": "52c8839948a1064269ba100c0cbda98de71f310994eab57e6f8cc68bed39219e",
+      "bytes": 328
+    },
+    {
+      "file": "zoneinfo/Pacific/Pago_Pago.ics",
+      "sha256": "853d41bea1c89aeb8960ae392d3188193b5b5e8e42a0e05cd5bbd1c617f62794",
+      "bytes": 334
+    },
+    {
+      "file": "zoneinfo/Pacific/Palau.ics",
+      "sha256": "67f1ddff731d2d27451e2afff10fb073cc22c5d2c46e2c6fdae2cb7d48a3ef74",
+      "bytes": 326
+    },
+    {
+      "file": "zoneinfo/Pacific/Pitcairn.ics",
+      "sha256": "8276ab4a9d5f01cd07b1bcdcd6e5c2ab5991be5d1463a90402b2188adb177798",
+      "bytes": 332
+    },
+    {
+      "file": "zoneinfo/Pacific/Pohnpei.ics",
+      "sha256": "62c41a32240f65cc2ec9bdd0a650f07998178e651468b2edd88d36b18f3bd3ef",
+      "bytes": 388
+    },
+    {
+      "file": "zoneinfo/Pacific/Ponape.ics",
+      "sha256": "f3e785acfcd79654ca88df778579822f00bf7914f62eabd0475fb5826419e290",
+      "bytes": 386
+    },
+    {
+      "file": "zoneinfo/Pacific/Port_Moresby.ics",
+      "sha256": "1e7f8fc91f616099d3c5cff4d4ff4746f7f98c606a33090c49636cd200667c6f",
+      "bytes": 340
+    },
+    {
+      "file": "zoneinfo/Pacific/Rarotonga.ics",
+      "sha256": "ca6ce9fb86268573ea777aaafd06344ed5b01ea0d15b0d374835841ec5083e79",
+      "bytes": 334
+    },
+    {
+      "file": "zoneinfo/Pacific/Saipan.ics",
+      "sha256": "9648f40966bb76c135ea2a1e4c6afe3d739bc8d46e3b880b21975a329fc7a51b",
+      "bytes": 380
+    },
+    {
+      "file": "zoneinfo/Pacific/Samoa.ics",
+      "sha256": "3fe6fc114cacf1f06a2c9f24f63f09a4a14e48bf1d36b4194fd7390122a47812",
+      "bytes": 382
+    },
+    {
+      "file": "zoneinfo/Pacific/Tahiti.ics",
+      "sha256": "3f91045dffbf6a5eca2040b542b4fa707ff44bde291bdd9347cdd41fda62f159",
+      "bytes": 328
+    },
+    {
+      "file": "zoneinfo/Pacific/Tarawa.ics",
+      "sha256": "8dbdb87bb12293a9c88789921e210cf54f1a1f06b769dcf400f0f5f984dd4b7f",
+      "bytes": 328
+    },
+    {
+      "file": "zoneinfo/Pacific/Tongatapu.ics",
+      "sha256": "d2805bbe9f246ff87dc4a33e01c81267be07e6c7c990fe9b58288605c46a3853",
+      "bytes": 334
+    },
+    {
+      "file": "zoneinfo/Pacific/Truk.ics",
+      "sha256": "5323dfd252fd4af30c9920b5e5e73834ad6a0a4c3917142152c625b2766ffaa5",
+      "bytes": 383
+    },
+    {
+      "file": "zoneinfo/Pacific/Wake.ics",
+      "sha256": "eb2d4d2a3a7facafafa6d9440c40f5918b2b6f128abcd7024ee6ac076d6f3884",
+      "bytes": 377
+    },
+    {
+      "file": "zoneinfo/Pacific/Wallis.ics",
+      "sha256": "95d2d26bf859a2968d1778d2a67682108f069937076fc781be77110e3252724d",
+      "bytes": 381
+    },
+    {
+      "file": "zoneinfo/Pacific/Yap.ics",
+      "sha256": "75d01bca8bbbb5fe55a19fdb5a4734b6be449ee4353a1b801da8856ff748bfc1",
+      "bytes": 381
+    },
+    {
+      "file": "zoneinfo/Poland.ics",
+      "sha256": "57dc9cb159e947a8671a92c4419fd69fe908aec4db056512672776655f9ded54",
+      "bytes": 543
+    },
+    {
+      "file": "zoneinfo/Portugal.ics",
+      "sha256": "327f1299bc0a861d345cd3bf5ba5cd3c8a0b0254808d116fd527630953dc81bc",
+      "bytes": 547
+    },
+    {
+      "file": "zoneinfo/ROC.ics",
+      "sha256": "9bf67367f6a3405a06a134de4e81f79c1405e4c403deca22700017f6903bc0ed",
+      "bytes": 356
+    },
+    {
+      "file": "zoneinfo/ROK.ics",
+      "sha256": "a18c6eac31b929da20404f99b97e5307ee14fbef88492eb7cda10b074120333e",
+      "bytes": 355
+    },
+    {
+      "file": "zoneinfo/Singapore.ics",
+      "sha256": "75fd7c15b6bf4e650a8098a1231d568c65087702d0f24342feeaf01303570353",
+      "bytes": 371
+    },
+    {
+      "file": "zoneinfo/Turkey.ics",
+      "sha256": "a04436a0053c98322014a07c25a9d21e4d4f5f39fd77c28cbacfed9934d8dfed",
+      "bytes": 366
+    },
+    {
+      "file": "zoneinfo/UCT.ics",
+      "sha256": "216a4326dbea9474f72f0c29b92be5ef8718fccec79dfa6f52fecddaea70e6d5",
+      "bytes": 352
+    },
+    {
+      "file": "zoneinfo/US/Alaska.ics",
+      "sha256": "0b6c9ac00f7fc12ad7ad44b08ada6db4f96feab109e3ddc2263cfcaaf70e1a72",
+      "bytes": 552
+    },
+    {
+      "file": "zoneinfo/US/Aleutian.ics",
+      "sha256": "a4d9ac4392656f2c92245e9a379af90922ba4f6917e8c9a02ea9e8dd707e248f",
+      "bytes": 549
+    },
+    {
+      "file": "zoneinfo/US/Arizona.ics",
+      "sha256": "4f099f874b19fd8b1fc2d6e216e858786bc207edd039d3363cae692dd71608e4",
+      "bytes": 374
+    },
+    {
+      "file": "zoneinfo/US/Central.ics",
+      "sha256": "ccce01f34bfd8e1249443db17e5ed54408bd7c1e275e29339a5336d68b134abb",
+      "bytes": 550
+    },
+    {
+      "file": "zoneinfo/US/East-Indiana.ics",
+      "sha256": "28236c134c33bbc367880f8abce74323895762d158a3a55321c9f8e7bf21635d",
+      "bytes": 573
+    },
+    {
+      "file": "zoneinfo/US/Eastern.ics",
+      "sha256": "f25a9936beaddf7ae146d692bc7bd78fa1170303dd095c567fe10a3426bf498a",
+      "bytes": 551
+    },
+    {
+      "file": "zoneinfo/US/Hawaii.ics",
+      "sha256": "664c0e0cbd79895228ea3c4537c7a3b66befc3bcd17661c24873c81baea3e603",
+      "bytes": 373
+    },
+    {
+      "file": "zoneinfo/US/Indiana-Starke.ics",
+      "sha256": "cafc09fa9f353c521ed4ec611ceeff8aa62d8fa0a50323aa882fd79a5ff576de",
+      "bytes": 569
+    },
+    {
+      "file": "zoneinfo/US/Michigan.ics",
+      "sha256": "902114b4018f2cb9e81501268a76e853100303417969e98406d77db560e07952",
+      "bytes": 552
+    },
+    {
+      "file": "zoneinfo/US/Mountain.ics",
+      "sha256": "102715fded6ec7625cc96f09b0788994b331b2506caa66e8b87d00e2d35982cc",
+      "bytes": 551
+    },
+    {
+      "file": "zoneinfo/US/Pacific.ics",
+      "sha256": "87e5fa3dfad05813e5ca31dfa99a02972f8398196f3f58d2e32eb1a7472007e4",
+      "bytes": 554
+    },
+    {
+      "file": "zoneinfo/US/Samoa.ics",
+      "sha256": "719dfc04b4c6f426355af522b5ceb3dba997b83ab8889397552e65f88c1083ed",
+      "bytes": 372
+    },
+    {
+      "file": "zoneinfo/UTC.ics",
+      "sha256": "7607cf9bdb962a8d94b887443d72f8ff525b47ebac3c55bdd88f386c7ddcc1fe",
+      "bytes": 352
+    },
+    {
+      "file": "zoneinfo/Universal.ics",
+      "sha256": "03760e0fc052fdd932e365f64504a89ea112bd9e0808c844172e0dc288a22fa2",
+      "bytes": 364
+    },
+    {
+      "file": "zoneinfo/W-SU.ics",
+      "sha256": "e808fe5a493edbade0bed286de65d55c506ac9907105731f5acec5768529fe0d",
+      "bytes": 360
+    },
+    {
+      "file": "zoneinfo/WET.ics",
+      "sha256": "0c7dcc541f2eefc2b0df3fb80d6c38076517bd95b95e8fb9b609012b1820b042",
+      "bytes": 485
+    },
+    {
+      "file": "zoneinfo/Zulu.ics",
+      "sha256": "ba660a446abb80cbb4177335535228c87057c242d7e60134afce8f256902c88c",
+      "bytes": 354
+    },
+    {
+      "file": "zoneinfo/zones.h",
+      "sha256": "68574e7bf5d31064ae28c1c41662b775da08506ab07ab2c102ced3fc4f43940d",
+      "bytes": 9743
+    },
+    {
+      "file": "zoneinfo/zones.tab",
+      "sha256": "be3e983c7161821b806941827c343e5e0e4f07ef55ec99e8a29436615086456b",
+      "bytes": 19804
+    }
+  ],
+  "unmaterializedSymlinks": [
+    {
+      "file": "docs/3RDPARTY.md",
+      "target": "../3RDPARTY.md",
+      "extracted": false
+    },
+    {
+      "file": "docs/CHANGELOG.md",
+      "target": "../CHANGELOG.md",
+      "extracted": false
+    },
+    {
+      "file": "docs/CONTRIBUTORS.md",
+      "target": "../CONTRIBUTORS.md",
+      "extracted": false
+    },
+    {
+      "file": "docs/INSTALL.md",
+      "target": "../INSTALL.md",
+      "extracted": false
+    },
+    {
+      "file": "docs/README.md",
+      "target": "../README.md",
+      "extracted": false
+    }
+  ],
+  "buildExecuted": false
+}

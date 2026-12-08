@@ -1,0 +1,1871 @@
+{
+  "id": "wabt-indent-vulnerable-cmake-release",
+  "sourceFile": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+  "sourceSha256": "d4782b7cf4cbfeb49dae1a331dccdc0cda451c3ade8ba45b67fa6526d46b1596",
+  "modulePins": [
+    {
+      "file": "C:/Users/sfaiq/.codex/worktrees/recall-coverage-sol/FYP/vulsdetector-extension/vulsdetector/out/buildConfiguration.js",
+      "sha256": "266c08b66157a5bba55f5f3854836184320de542cecda426052a4367da50c4c1"
+    },
+    {
+      "file": "C:/Users/sfaiq/.codex/worktrees/recall-coverage-sol/FYP/vulsdetector-extension/vulsdetector/out/compilerFacts.js",
+      "sha256": "f07d0c0e0696f1e78347113e1d4f007b08e326ca01fd8b3b5c892f704bee88dc"
+    },
+    {
+      "file": "C:/Users/sfaiq/.codex/worktrees/recall-coverage-sol/FYP/vulsdetector-extension/vulsdetector/out/compilerStructure.js",
+      "sha256": "e241e08aa44eb9f617028f40bde6c59047fe842c8f1c1144f819c87831e113d8"
+    },
+    {
+      "file": "C:/Users/sfaiq/.codex/worktrees/recall-coverage-sol/FYP/vulsdetector-extension/vulsdetector/out/filteredCompilerAst.js",
+      "sha256": "80e762340ab0787c0409a738d71449b8c6d3fba1ed8cc38989aaef8464cdc88e"
+    },
+    {
+      "file": "C:/Users/sfaiq/.codex/worktrees/recall-coverage-sol/FYP/vulsdetector-extension/vulsdetector/out/scanSnapshot.js",
+      "sha256": "a0997f4a12cfd6b5c6af5a32229ace6b2703d3b5eba9a2e63f6f4bdd6248c1ca"
+    },
+    {
+      "file": "C:/Users/sfaiq/.codex/worktrees/recall-coverage-sol/FYP/vulsdetector-extension/vulsdetector/out/scanOutcome.js",
+      "sha256": "628ba6e80886ea0aa42db211af265cd96b29fa7570d7438b7b347184d665ce9e"
+    },
+    {
+      "file": "C:/Users/sfaiq/.codex/worktrees/recall-coverage-sol/FYP/vulsdetector-extension/vulsdetector/out/explainDeadline.js",
+      "sha256": "de6281ffa9d9e909ea5a45c68b75eed67ea58aa3d4cbc52852b023a069ba3321"
+    },
+    {
+      "file": "C:/Users/sfaiq/.codex/worktrees/recall-coverage-sol/FYP/vulsdetector-extension/vulsdetector/resources/semgrepJobRunner.ps1",
+      "sha256": "cf7e9cef1143de899c0fe88aef472900fe48e267f35b054bdf3bb7fd89b96c59"
+    }
+  ],
+  "selectedProfile": {
+    "id": "wabt-indent-vulnerable-cmake-release",
+    "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+    "compiler": "C:\\msys64\\ucrt64\\bin\\clang++.exe",
+    "driver": "clang",
+    "cwd": "D:\\FYP\\task-evidence\\recall-coverage-v3\\priority-build-2026-10-06\\builds\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9",
+    "analysisArgs": [
+      "-D_POSIX_C_SOURCE=200809L",
+      "-D__STDC_FORMAT_MACROS=1",
+      "-D__STDC_LIMIT_MACROS=1",
+      "-IC:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\include",
+      "-ID:\\FYP\\task-evidence\\recall-coverage-v3\\priority-build-2026-10-06\\builds\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\include",
+      "-Wold-style-cast",
+      "-fno-exceptions",
+      "-O3",
+      "-DNDEBUG",
+      "-std=c++20",
+      "-Wall",
+      "-Wextra",
+      "-Wno-unused-parameter",
+      "-Wpointer-arith",
+      "-Wuninitialized",
+      "-Wimplicit-fallthrough"
+    ],
+    "origin": "explicit",
+    "dependencyState": "partial",
+    "dependencies": [
+      {
+        "file": "D:\\FYP\\task-evidence\\recall-coverage-v3\\priority-build-2026-10-06\\builds\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\include\\wabt\\config.h",
+        "kind": "generated-header",
+        "sha256": "086f77dea6d88c632a46680e4f81a66c7b1b04f388e1df166858a32f360ec601"
+      }
+    ],
+    "dependencySha256": "8356f1728f23d9b34dcbf2351621b6e0924d527072a923094e248f9bfb79eba0",
+    "issues": [
+      {
+        "code": "dependency-closure-unknown",
+        "message": "Response and declared header hashes are recorded; transitive compiler include dependencies are not yet captured.",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc"
+      }
+    ],
+    "selected": true,
+    "workspaceTrusted": true,
+    "language": "c++"
+  },
+  "preparedAstInvocation": {
+    "executable": "C:\\msys64\\ucrt64\\bin\\clang++.exe",
+    "args": [
+      "-D_POSIX_C_SOURCE=200809L",
+      "-D__STDC_FORMAT_MACROS=1",
+      "-D__STDC_LIMIT_MACROS=1",
+      "-IC:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\include",
+      "-ID:\\FYP\\task-evidence\\recall-coverage-v3\\priority-build-2026-10-06\\builds\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\include",
+      "-Wold-style-cast",
+      "-fno-exceptions",
+      "-O3",
+      "-DNDEBUG",
+      "-std=c++20",
+      "-Wall",
+      "-Wextra",
+      "-Wno-unused-parameter",
+      "-Wpointer-arith",
+      "-Wuninitialized",
+      "-Wimplicit-fallthrough",
+      "-x",
+      "c++",
+      "-fsyntax-only",
+      "-Xclang",
+      "-ast-dump=json",
+      "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc"
+    ],
+    "cwd": "D:\\FYP\\task-evidence\\recall-coverage-v3\\priority-build-2026-10-06\\builds\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9",
+    "profileId": "wabt-indent-vulnerable-cmake-release"
+  },
+  "sourceNamespaceFilter": "wabt::",
+  "inputsBefore": {
+    "files": 245,
+    "sha256": "62b2b1d01ffec17ed283947f4cdb33245c4d677536a042c87d8bfd8b3d536ed3",
+    "verified": true
+  },
+  "inputsAfter": {
+    "files": 245,
+    "sha256": "62b2b1d01ffec17ed283947f4cdb33245c4d677536a042c87d8bfd8b3d536ed3",
+    "verified": true
+  },
+  "inputsUnchanged": true,
+  "status": "verified",
+  "frontend": "clang",
+  "provenance": "clang-ast",
+  "diagnostics": [],
+  "analysisIssues": [
+    {
+      "code": "dependency-closure-unknown",
+      "message": "Response and declared header hashes are recorded; transitive compiler include dependencies are not yet captured.",
+      "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc"
+    }
+  ],
+  "structuralCoverage": {
+    "mode": "filtered",
+    "filters": [
+      "wabt::"
+    ],
+    "complete": false,
+    "retainedRoots": 92,
+    "discardedRoots": 106,
+    "unmappedRoots": 150,
+    "outputBytes": 27413229
+  },
+  "structuralDefinitionsSkipped": 0,
+  "mapping": {
+    "counts": {
+      "function": 1,
+      "method": 90,
+      "constructor": 1,
+      "destructor": 0
+    },
+    "total": 92,
+    "nodes": 3540,
+    "mappedNodes": 1718,
+    "unmappedNodes": 1822,
+    "exactSpanValidationPassed": true,
+    "failures": [],
+    "functions": [
+      {
+        "name": "SPrintLimits",
+        "symbol": "_ZN4wabt12_GLOBAL__N_112SPrintLimitsEPcyPKNS_6LimitsE",
+        "kind": "function",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "internal",
+        "span": {
+          "startLine": 37,
+          "endLine": 47,
+          "startColumn": 65,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "1ec73d6d43acdb95b051dd85fd3eba1501f1af69e2a0430532f12f8d5bc1e40d"
+      },
+      {
+        "name": "BinaryReaderLogging",
+        "symbol": "_ZN4wabt19BinaryReaderLoggingC1EPNS_6StreamEPNS_20BinaryReaderDelegateE",
+        "kind": "constructor",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 53,
+          "endLine": 53,
+          "startColumn": 53,
+          "endColumn": 55
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      },
+      {
+        "name": "Indent",
+        "symbol": "_ZN4wabt19BinaryReaderLogging6IndentEv",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 55,
+          "endLine": 57,
+          "startColumn": 36,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "f8b6573eb823c44be8f8f7c6f713de1079ad15d911a35a101d6308476872999e"
+      },
+      {
+        "name": "Dedent",
+        "symbol": "_ZN4wabt19BinaryReaderLogging6DedentEv",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 59,
+          "endLine": 62,
+          "startColumn": 36,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "256b20c5ceecc26f6084baf7e0cd01bedbb6658c892ce361e4566e2b82f4fd78"
+      },
+      {
+        "name": "WriteIndent",
+        "symbol": "_ZN4wabt19BinaryReaderLogging11WriteIndentEv",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 64,
+          "endLine": 77,
+          "startColumn": 41,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "10f4cdc9410af39cf74b0b9c2cc31c8235d8c2e8677ab83da05ff4bf9a7026bf"
+      },
+      {
+        "name": "LogType",
+        "symbol": "_ZN4wabt19BinaryReaderLogging7LogTypeENS_4TypeE",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 79,
+          "endLine": 85,
+          "startColumn": 46,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "6d002bb24737defc78dff4c9dd2eb4503ef93d782829112a4752baec0bb4947f"
+      },
+      {
+        "name": "LogTypes",
+        "symbol": "_ZN4wabt19BinaryReaderLogging8LogTypesEjPNS_4TypeE",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 87,
+          "endLine": 96,
+          "startColumn": 67,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "6c909723bcfbab5c53a402695cc2fa6ae1d95e105768fc00a999bffacf5ca20d"
+      },
+      {
+        "name": "LogTypes",
+        "symbol": "_ZN4wabt19BinaryReaderLogging8LogTypesERSt6vectorINS_4TypeESaIS2_EE",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 98,
+          "endLine": 100,
+          "startColumn": 55,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "b4cac7086de157d8f82e4c7dfdc33e83090a0d393c9966ed97d4385b128a8d1e"
+      },
+      {
+        "name": "LogField",
+        "symbol": "_ZN4wabt19BinaryReaderLogging8LogFieldENS_7TypeMutE",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 102,
+          "endLine": 110,
+          "startColumn": 51,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "d58c6fe1e1f7119485e6d0c71de79d48930c9215b186d6e8a9e49015864011b0"
+      },
+      {
+        "name": "OnError",
+        "symbol": "_ZN4wabt19BinaryReaderLogging7OnErrorERKNS_5ErrorE",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 112,
+          "endLine": 114,
+          "startColumn": 55,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "c5451919604fe6a69a299d2e2e9fe18cf532e305a2ae0cd4549be2556c5dd28a"
+      },
+      {
+        "name": "OnSetState",
+        "symbol": "_ZN4wabt19BinaryReaderLogging10OnSetStateEPKNS_20BinaryReaderDelegate5StateE",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 116,
+          "endLine": 119,
+          "startColumn": 54,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "c908d5b0ef8225d1cf52d42e2986d630a41df6b299a8a3043376a1078d622a8b"
+      },
+      {
+        "name": "BeginModule",
+        "symbol": "_ZN4wabt19BinaryReaderLogging11BeginModuleEj",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 121,
+          "endLine": 125,
+          "startColumn": 59,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "5d9efdcfacf1de56cc7ad81ead1214acdc42ef8c7d3cddc76b4bb6a33fab2c09"
+      },
+      {
+        "name": "BeginSection",
+        "symbol": "_ZN4wabt19BinaryReaderLogging12BeginSectionEjNS_13BinarySectionEy",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 129,
+          "endLine": 131,
+          "startColumn": 55,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "be3d775e35b73c6ef8863a35a42cfe39f6ef25bf70f1bf3fa3f8d279cd084511"
+      },
+      {
+        "name": "BeginCustomSection",
+        "symbol": "_ZN4wabt19BinaryReaderLogging18BeginCustomSectionEjySt17basic_string_viewIcSt11char_traitsIcEE",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 135,
+          "endLine": 140,
+          "startColumn": 79,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "3d52406f519dbb5346e584005ea140a16464b4b3867efc30f83c8d396450e339"
+      },
+      {
+        "name": "OnFuncType",
+        "symbol": "_ZN4wabt19BinaryReaderLogging10OnFuncTypeEjjPNS_4TypeEjS2_",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 146,
+          "endLine": 154,
+          "startColumn": 60,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "82160fb9336fccd97fa3d2d9874e1162bce29f1f4230aa626cc52e06a54b2e6e"
+      },
+      {
+        "name": "OnStructType",
+        "symbol": "_ZN4wabt19BinaryReaderLogging12OnStructTypeEjjPNS_7TypeMutE",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 158,
+          "endLine": 169,
+          "startColumn": 59,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "9ce90b6f0ecd17efecb030de6e539244d6f8f904e8e996a228d7b37c1a790f3f"
+      },
+      {
+        "name": "OnArrayType",
+        "symbol": "_ZN4wabt19BinaryReaderLogging11OnArrayTypeEjNS_7TypeMutE",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 171,
+          "endLine": 176,
+          "startColumn": 69,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "d112991930a0e43a6bbfc22b71ee56e8f43aa5e5989740f900dd170ec6265f72"
+      },
+      {
+        "name": "OnImport",
+        "symbol": "_ZN4wabt19BinaryReaderLogging8OnImportEjNS_12ExternalKindESt17basic_string_viewIcSt11char_traitsIcEES5_",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 181,
+          "endLine": 187,
+          "startColumn": 67,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "aa2dd7c2bf3fadd3f64112f08d727eed9b5b76ef7fe00de248e9c749d2eb8271"
+      },
+      {
+        "name": "OnImportFunc",
+        "symbol": "_ZN4wabt19BinaryReaderLogging12OnImportFuncEjSt17basic_string_viewIcSt11char_traitsIcEES4_jj",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 193,
+          "endLine": 199,
+          "startColumn": 59,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "b656413bb13ce9cbdd7c8877d0672069fe2cb402be4233e300e381e1bd6d98ff"
+      },
+      {
+        "name": "OnImportTable",
+        "symbol": "_ZN4wabt19BinaryReaderLogging13OnImportTableEjSt17basic_string_viewIcSt11char_traitsIcEES4_jNS_4TypeEPKNS_6LimitsE",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 206,
+          "endLine": 214,
+          "startColumn": 70,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "c1e60641d80618e47bc98ece4ef5b2526d0a6cb7f5fb3b5afead0bc85805b6e8"
+      },
+      {
+        "name": "OnImportMemory",
+        "symbol": "_ZN4wabt19BinaryReaderLogging14OnImportMemoryEjSt17basic_string_viewIcSt11char_traitsIcEES4_jPKNS_6LimitsEj",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 221,
+          "endLine": 229,
+          "startColumn": 64,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "84b932d694a9892b87ab34067d2ceaac20f4ff57c82e76fc0d17828729d87f90"
+      },
+      {
+        "name": "OnImportGlobal",
+        "symbol": "_ZN4wabt19BinaryReaderLogging14OnImportGlobalEjSt17basic_string_viewIcSt11char_traitsIcEES4_jNS_4TypeEb",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 236,
+          "endLine": 244,
+          "startColumn": 59,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "f8ef9e753814eb960bb7d1a6c9639c6cb9df607de959e5affa6bfcca286aa882"
+      },
+      {
+        "name": "OnImportTag",
+        "symbol": "_ZN4wabt19BinaryReaderLogging11OnImportTagEjSt17basic_string_viewIcSt11char_traitsIcEES4_jj",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 250,
+          "endLine": 256,
+          "startColumn": 58,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "d8ad9aab4695454540c65bc68fb237b07e754fc0f4f183361087a5c4e1e9632a"
+      },
+      {
+        "name": "BeginTable",
+        "symbol": "_ZN4wabt19BinaryReaderLogging10BeginTableEjNS_4TypeEPKNS_6LimitsENS_19TableInitExprStatusE",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 261,
+          "endLine": 267,
+          "startColumn": 75,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "eded6bafc3a168f852b15f6bf3e149d76b047e32d2fa9ecb87b0680cc021ce89"
+      },
+      {
+        "name": "OnMemory",
+        "symbol": "_ZN4wabt19BinaryReaderLogging8OnMemoryEjPKNS_6LimitsEj",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 271,
+          "endLine": 276,
+          "startColumn": 58,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "9d0f08d44ee6d59be84c2e27b7e65f0669a6439c9eb2d1c916ef02e81e42605e"
+      },
+      {
+        "name": "BeginGlobal",
+        "symbol": "_ZN4wabt19BinaryReaderLogging11BeginGlobalEjNS_4TypeEb",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 278,
+          "endLine": 282,
+          "startColumn": 80,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "02f7a005e4834599032a486bad9278d99fd0b0153bb4f3b6e9ecf2de7cbc9df3"
+      },
+      {
+        "name": "OnExport",
+        "symbol": "_ZN4wabt19BinaryReaderLogging8OnExportEjNS_12ExternalKindEjSt17basic_string_viewIcSt11char_traitsIcEE",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 287,
+          "endLine": 292,
+          "startColumn": 61,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "ddbefa7019cbc49b955769e8e628125a1e2ba6863c9b1330d6097fa371776048"
+      },
+      {
+        "name": "BeginFunctionBody",
+        "symbol": "_ZN4wabt19BinaryReaderLogging17BeginFunctionBodyEjy",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 294,
+          "endLine": 297,
+          "startColumn": 73,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "436ad55e8ff2d61dc6ecc052f2496549565ea79264e26205fa710f5029fb5735"
+      },
+      {
+        "name": "OnLocalDecl",
+        "symbol": "_ZN4wabt19BinaryReaderLogging11OnLocalDeclEjjNS_4TypeE",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 301,
+          "endLine": 305,
+          "startColumn": 52,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "433303b57105be458b14657f760c648e5810d62a587fd12e4c2004148ff7af8d"
+      },
+      {
+        "name": "OnBlockExpr",
+        "symbol": "_ZN4wabt19BinaryReaderLogging11OnBlockExprENS_4TypeE",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 307,
+          "endLine": 312,
+          "startColumn": 56,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "a446efed40118f20cd8eb91889adfa561ac74a1c70973df6a08334b84e08c7e5"
+      },
+      {
+        "name": "OnBrExpr",
+        "symbol": "_ZN4wabt19BinaryReaderLogging8OnBrExprEj",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 314,
+          "endLine": 317,
+          "startColumn": 51,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "28cb864ef3062e2bf31a441b3bc4d3dbbbc4dc3209d51c03429e50d0880e47f5"
+      },
+      {
+        "name": "OnBrIfExpr",
+        "symbol": "_ZN4wabt19BinaryReaderLogging10OnBrIfExprEj",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 319,
+          "endLine": 322,
+          "startColumn": 53,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "cfaaf5cccc455e842411df1c84748d92816536c413828517df19ca5459a9bed9"
+      },
+      {
+        "name": "OnBrOnNonNullExpr",
+        "symbol": "_ZN4wabt19BinaryReaderLogging17OnBrOnNonNullExprEj",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 324,
+          "endLine": 327,
+          "startColumn": 60,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "345bc4e77de502663ff8e35b36f3fa877a0fdb3d1fb424d4a86bf65b5882033e"
+      },
+      {
+        "name": "OnBrOnNullExpr",
+        "symbol": "_ZN4wabt19BinaryReaderLogging14OnBrOnNullExprEj",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 329,
+          "endLine": 332,
+          "startColumn": 57,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "85c31c9df07d5aafb5a8f21ffcbdd25484e65c56467385a8718f80fa5e595c00"
+      },
+      {
+        "name": "OnBrTableExpr",
+        "symbol": "_ZN4wabt19BinaryReaderLogging13OnBrTableExprEjPjj",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 336,
+          "endLine": 347,
+          "startColumn": 71,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "793d0816e98c7df6e2a60d81f1935adaafacec25bf2b023afb49cb02c56d35d3"
+      },
+      {
+        "name": "OnF32ConstExpr",
+        "symbol": "_ZN4wabt19BinaryReaderLogging14OnF32ConstExprEj",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 349,
+          "endLine": 354,
+          "startColumn": 65,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "b19ef339d2f6568093b414f5f0edc313fc15d67e38d732380d7e01747e931353"
+      },
+      {
+        "name": "OnF64ConstExpr",
+        "symbol": "_ZN4wabt19BinaryReaderLogging14OnF64ConstExprEy",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 356,
+          "endLine": 361,
+          "startColumn": 65,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "2c829b48d100c4410d56f79ab35f446bca373c10373ab6a31ba73e27ab0b0d06"
+      },
+      {
+        "name": "OnV128ConstExpr",
+        "symbol": "_ZN4wabt19BinaryReaderLogging15OnV128ConstExprE4v128",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 363,
+          "endLine": 367,
+          "startColumn": 62,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "cd22e39a699a93c85196fa3d15674073e0fb6ac1f5505d7c1f04c1714c2128ea"
+      },
+      {
+        "name": "OnI32ConstExpr",
+        "symbol": "_ZN4wabt19BinaryReaderLogging14OnI32ConstExprEj",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 369,
+          "endLine": 372,
+          "startColumn": 60,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "10174dda2a113e0a675087adf6c9c151da8fe73381c14614b7d0bf4a35ba546c"
+      },
+      {
+        "name": "OnI64ConstExpr",
+        "symbol": "_ZN4wabt19BinaryReaderLogging14OnI64ConstExprEy",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 374,
+          "endLine": 377,
+          "startColumn": 60,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "d069d53e4e30ca861b06ab638c7d2c357e820f930190c3d9d40a0a2d87ac25a8"
+      },
+      {
+        "name": "OnIfExpr",
+        "symbol": "_ZN4wabt19BinaryReaderLogging8OnIfExprENS_4TypeE",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 379,
+          "endLine": 384,
+          "startColumn": 53,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "23dc30d7d79998b4012dc4e0534dd6d48a2cd25fd622d764e29bd15272419ad5"
+      },
+      {
+        "name": "OnLoopExpr",
+        "symbol": "_ZN4wabt19BinaryReaderLogging10OnLoopExprENS_4TypeE",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 386,
+          "endLine": 391,
+          "startColumn": 55,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "ed73af13790ffe7a4d5611441e4e6c65c62387925e9424e019c8605fc51fa1a6"
+      },
+      {
+        "name": "OnSelectExpr",
+        "symbol": "_ZN4wabt19BinaryReaderLogging12OnSelectExprEjPNS_4TypeE",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 394,
+          "endLine": 399,
+          "startColumn": 62,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "7ae00fe6fa789c3abef441bd2afa6a22d46257cd27afb038aa3c88abc308391b"
+      },
+      {
+        "name": "OnTryExpr",
+        "symbol": "_ZN4wabt19BinaryReaderLogging9OnTryExprENS_4TypeE",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 401,
+          "endLine": 406,
+          "startColumn": 54,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "f058090df869641e48c5bd5e852c43c2cdc10462f03411b381747f504fc749e4"
+      },
+      {
+        "name": "OnTryTableExpr",
+        "symbol": "_ZN4wabt19BinaryReaderLogging14OnTryTableExprENS_4TypeERKSt6vectorINS_11CatchClauseESaIS3_EE",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 409,
+          "endLine": 439,
+          "startColumn": 78,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "e64097df4ccd73689fd85a75256b41fa9ae1a677856a13d5b9dc5987897746c9"
+      },
+      {
+        "name": "OnSimdLaneOpExpr",
+        "symbol": "_ZN4wabt19BinaryReaderLogging16OnSimdLaneOpExprENS_6OpcodeEy",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 441,
+          "endLine": 444,
+          "startColumn": 77,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "66910543f7dd4cdca84fd51934156544bb0762638ecb3ed678ba1c450ab60049"
+      },
+      {
+        "name": "OnSimdShuffleOpExpr",
+        "symbol": "_ZN4wabt19BinaryReaderLogging19OnSimdShuffleOpExprENS_6OpcodeE4v128",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 446,
+          "endLine": 450,
+          "startColumn": 76,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "63464f558eaed289ada0ead378e305b69d2632f8490c7424b122f71e4574a5c1"
+      },
+      {
+        "name": "BeginElemSegment",
+        "symbol": "_ZN4wabt19BinaryReaderLogging16BeginElemSegmentEjjh",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 454,
+          "endLine": 459,
+          "startColumn": 61,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "818a887609ad099c99ca978a124034586d87c6f8d19c6d7572eb7655e5ae142e"
+      },
+      {
+        "name": "OnElemSegmentElemType",
+        "symbol": "_ZN4wabt19BinaryReaderLogging21OnElemSegmentElemTypeEjNS_4TypeE",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 461,
+          "endLine": 465,
+          "startColumn": 80,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "dddc52cf3c03b2294c0360f82b1c6d4c04658a4144d617d51fecf339cadc6278"
+      },
+      {
+        "name": "OnDataSegmentData",
+        "symbol": "_ZN4wabt19BinaryReaderLogging17OnDataSegmentDataEjSt4spanIKhLy18446744073709551615EE",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 467,
+          "endLine": 471,
+          "startColumn": 75,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "e2d00c7b2543fa02e76f4af6a97dd41ca4203cd713ef9fc93e02d9f7d6adb50b"
+      },
+      {
+        "name": "OnModuleNameSubsection",
+        "symbol": "_ZN4wabt19BinaryReaderLogging22OnModuleNameSubsectionEjjy",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 475,
+          "endLine": 480,
+          "startColumn": 76,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "d2639c21de1c32a9cdd1ac956ecc57d5e49fb9d0708da36bde634cf5aec14453"
+      },
+      {
+        "name": "OnModuleName",
+        "symbol": "_ZN4wabt19BinaryReaderLogging12OnModuleNameESt17basic_string_viewIcSt11char_traitsIcEE",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 482,
+          "endLine": 486,
+          "startColumn": 65,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "4d641327c2c6ce7442afba82e375c6043ff52c88ef064c6c8eb35feff9814a72"
+      },
+      {
+        "name": "OnFunctionNameSubsection",
+        "symbol": "_ZN4wabt19BinaryReaderLogging24OnFunctionNameSubsectionEjjy",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 490,
+          "endLine": 495,
+          "startColumn": 78,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "5286f1e811dcd9f4119262e33ad27927c832d9b21c8505569dc8e397b6809efa"
+      },
+      {
+        "name": "OnFunctionName",
+        "symbol": "_ZN4wabt19BinaryReaderLogging14OnFunctionNameEjSt17basic_string_viewIcSt11char_traitsIcEE",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 497,
+          "endLine": 501,
+          "startColumn": 80,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "a13e5561a56f4a217326386c30948c52542dc9f560be6aa1eaf745c1df378d18"
+      },
+      {
+        "name": "OnLocalNameSubsection",
+        "symbol": "_ZN4wabt19BinaryReaderLogging21OnLocalNameSubsectionEjjy",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 505,
+          "endLine": 510,
+          "startColumn": 75,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "be4dbe10c4a31d5c6963ac8413262afe0117a7aca1ca89603b4420f7dd4d8b19"
+      },
+      {
+        "name": "OnLocalName",
+        "symbol": "_ZN4wabt19BinaryReaderLogging11OnLocalNameEjjSt17basic_string_viewIcSt11char_traitsIcEE",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 514,
+          "endLine": 519,
+          "startColumn": 64,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "75373389c9c6fa2cc6f39f56cfc68ba6e148c7d4bc6ed6f1e10e167b1395485f"
+      },
+      {
+        "name": "OnNameSubsection",
+        "symbol": "_ZN4wabt19BinaryReaderLogging16OnNameSubsectionEjNS_21NameSectionSubsectionEy",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 524,
+          "endLine": 528,
+          "startColumn": 29,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "52c594f73b2952e0b7e755cb5f34661bb4560a1eb87a5caed40a62363075286d"
+      },
+      {
+        "name": "OnNameEntry",
+        "symbol": "_ZN4wabt19BinaryReaderLogging11OnNameEntryENS_21NameSectionSubsectionEjSt17basic_string_viewIcSt11char_traitsIcEE",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 532,
+          "endLine": 538,
+          "startColumn": 64,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "5b7cfb884229daf0071673bf55a9d2ddc13dba2ad03a28d16b4c54f85465ebc6"
+      },
+      {
+        "name": "OnDylinkInfo",
+        "symbol": "_ZN4wabt19BinaryReaderLogging12OnDylinkInfoEjjjj",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 543,
+          "endLine": 549,
+          "startColumn": 64,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "47bc3f7754d693c2181d9e02073187eb86400d8dff1384c9dc80e58bf7f03945"
+      },
+      {
+        "name": "OnDylinkNeeded",
+        "symbol": "_ZN4wabt19BinaryReaderLogging14OnDylinkNeededESt17basic_string_viewIcSt11char_traitsIcEE",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 551,
+          "endLine": 555,
+          "startColumn": 70,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "0140b7b65f22c3692a747e9f4e1fbb736bb273b54e446b9cc5255fba986c769c"
+      },
+      {
+        "name": "OnDylinkExport",
+        "symbol": "_ZN4wabt19BinaryReaderLogging14OnDylinkExportESt17basic_string_viewIcSt11char_traitsIcEEj",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 558,
+          "endLine": 562,
+          "startColumn": 60,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "0bf7d357b5bc1e10e3ce6ff31e8ffe5a6ea711cf156aa0800ff4e793ca636ce3"
+      },
+      {
+        "name": "OnDylinkImport",
+        "symbol": "_ZN4wabt19BinaryReaderLogging14OnDylinkImportESt17basic_string_viewIcSt11char_traitsIcEES4_j",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 566,
+          "endLine": 572,
+          "startColumn": 60,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "d581b405a11b5b51460ab785826739851dc9dc3e54f9693d7ee07d56c713f358"
+      },
+      {
+        "name": "OnRelocCount",
+        "symbol": "_ZN4wabt19BinaryReaderLogging12OnRelocCountEjj",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 574,
+          "endLine": 578,
+          "startColumn": 76,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "5beae9ad4c96427d1f16ae3d0661995e0ff1cee95246e46c0dd0e6ea80cd7e7c"
+      },
+      {
+        "name": "OnReloc",
+        "symbol": "_ZN4wabt19BinaryReaderLogging7OnRelocENS_9RelocTypeEyjj",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 583,
+          "endLine": 589,
+          "startColumn": 54,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "26f3639b4abd88c16a8e966fd0cc055a3f8be47767010f127d5d4dcd481a662e"
+      },
+      {
+        "name": "OnFeature",
+        "symbol": "_ZN4wabt19BinaryReaderLogging9OnFeatureEhSt17basic_string_viewIcSt11char_traitsIcEE",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 591,
+          "endLine": 595,
+          "startColumn": 78,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "152fddd5be5d5e72f90c89c84f397d087fa21d7b6c66ff9af089eecf58dc3eb2"
+      },
+      {
+        "name": "OnDataSymbol",
+        "symbol": "_ZN4wabt19BinaryReaderLogging12OnDataSymbolEjjSt17basic_string_viewIcSt11char_traitsIcEEjjj",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 602,
+          "endLine": 606,
+          "startColumn": 57,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "f11a640a2a38eb5f3a47aebf3b4308969958c889e85f46ff2648fc0358708d2d"
+      },
+      {
+        "name": "OnFunctionSymbol",
+        "symbol": "_ZN4wabt19BinaryReaderLogging16OnFunctionSymbolEjjSt17basic_string_viewIcSt11char_traitsIcEEj",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 611,
+          "endLine": 616,
+          "startColumn": 64,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "eb2f3505337b596bd6199b1d8d27ac46e0435093239395669f380ea4f09871b2"
+      },
+      {
+        "name": "OnGlobalSymbol",
+        "symbol": "_ZN4wabt19BinaryReaderLogging14OnGlobalSymbolEjjSt17basic_string_viewIcSt11char_traitsIcEEj",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 621,
+          "endLine": 626,
+          "startColumn": 64,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "2141da61ed7c605e019265eb9cec9e977a3d24778dc10c7785ac6cb525b4b06e"
+      },
+      {
+        "name": "OnSectionSymbol",
+        "symbol": "_ZN4wabt19BinaryReaderLogging15OnSectionSymbolEjjj",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 630,
+          "endLine": 634,
+          "startColumn": 66,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "c432cf42f16c28137c00acc950687959b039954f1b397e6c29db26a50e9e63e0"
+      },
+      {
+        "name": "OnTagSymbol",
+        "symbol": "_ZN4wabt19BinaryReaderLogging11OnTagSymbolEjjSt17basic_string_viewIcSt11char_traitsIcEEj",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 639,
+          "endLine": 644,
+          "startColumn": 58,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "d53385adec967d9fd49102964f633f9d91ee8208d702c9e3cfcdb9adfe9e9862"
+      },
+      {
+        "name": "OnTableSymbol",
+        "symbol": "_ZN4wabt19BinaryReaderLogging13OnTableSymbolEjjSt17basic_string_viewIcSt11char_traitsIcEEj",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 649,
+          "endLine": 654,
+          "startColumn": 62,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "600337ed5f896f5e2cad851d9ceb2fda4b15f882d2c5c192da65646502c4b119"
+      },
+      {
+        "name": "OnSegmentInfo",
+        "symbol": "_ZN4wabt19BinaryReaderLogging13OnSegmentInfoEjSt17basic_string_viewIcSt11char_traitsIcEEyj",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 659,
+          "endLine": 664,
+          "startColumn": 59,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "07ff92e0a4d719387b909198b4ce1a2586e9010769773ac41dc050218005cd7c"
+      },
+      {
+        "name": "OnInitFunction",
+        "symbol": "_ZN4wabt19BinaryReaderLogging14OnInitFunctionEjj",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 667,
+          "endLine": 670,
+          "startColumn": 64,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "5ab02f47ad99390c427043c926d7c6ac147e220cd950f7d0ef4f39d605fc7b71"
+      },
+      {
+        "name": "OnComdatBegin",
+        "symbol": "_ZN4wabt19BinaryReaderLogging13OnComdatBeginESt17basic_string_viewIcSt11char_traitsIcEEjj",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 674,
+          "endLine": 678,
+          "startColumn": 56,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "9c12f46ef369767df7657b175fed5ec9f719e440a9c2d16258c33549bbc6f7ed"
+      },
+      {
+        "name": "OnComdatEntry",
+        "symbol": "_ZN4wabt19BinaryReaderLogging13OnComdatEntryENS_10ComdatTypeEj",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 680,
+          "endLine": 684,
+          "startColumn": 73,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "9859e0891018fdc0bc87c44f0b879b2e260427ac82e16bb01330199d67fe2cba"
+      },
+      {
+        "name": "BeginCodeMetadataSection",
+        "symbol": "_ZN4wabt19BinaryReaderLogging24BeginCodeMetadataSectionESt17basic_string_viewIcSt11char_traitsIcEEy",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 687,
+          "endLine": 692,
+          "startColumn": 67,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "8d261558bd375f248ef233b5d5bea02dfa9ca845242956d06c1ba71529712244"
+      },
+      {
+        "name": "OnCodeMetadata",
+        "symbol": "_ZN4wabt19BinaryReaderLogging14OnCodeMetadataEySt4spanIKhLy18446744073709551615EE",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 693,
+          "endLine": 699,
+          "startColumn": 79,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "96f22e6d45fc7857a50e79796d1561134658251cfce69e969e4e6a25bf7b0692"
+      },
+      {
+        "name": "OnGenericCustomSection",
+        "symbol": "_ZN4wabt19BinaryReaderLogging22OnGenericCustomSectionESt17basic_string_viewIcSt11char_traitsIcEESt4spanIKhLy18446744073709551615EE",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 702,
+          "endLine": 707,
+          "startColumn": 67,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "efb4b67a83eb53a51612ef96036ad5eed07b7e553fef2299f9c3cd4524613ed6"
+      },
+      {
+        "name": "OnOpcode",
+        "symbol": "_ZN4wabt19BinaryReaderLogging8OnOpcodeENS_6OpcodeE",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 973,
+          "endLine": 975,
+          "startColumn": 53,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "3f6b7f3e3aab0848cff1769a01d93bdf98923e4b78cd2a59307dad9eb90efe53"
+      },
+      {
+        "name": "OnOpcodeBare",
+        "symbol": "_ZN4wabt19BinaryReaderLogging12OnOpcodeBareEv",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 977,
+          "endLine": 979,
+          "startColumn": 44,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "c422cfe92a23aed335e5db3826f59aa13ad6058b8325317e67170ef1e3935f50"
+      },
+      {
+        "name": "OnOpcodeIndex",
+        "symbol": "_ZN4wabt19BinaryReaderLogging13OnOpcodeIndexEj",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 981,
+          "endLine": 983,
+          "startColumn": 56,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "448906d91fd172256e3451f0d8e246359bde0b1ed4abeb8fcb115b46d349f6ba"
+      },
+      {
+        "name": "OnOpcodeIndexIndex",
+        "symbol": "_ZN4wabt19BinaryReaderLogging18OnOpcodeIndexIndexEjj",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 985,
+          "endLine": 987,
+          "startColumn": 75,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "2ab4cf80eb82e9301c156d5999dbae6162e4f58a206f6109385a65b194e89b60"
+      },
+      {
+        "name": "OnOpcodeUint32",
+        "symbol": "_ZN4wabt19BinaryReaderLogging14OnOpcodeUint32Ej",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 989,
+          "endLine": 991,
+          "startColumn": 60,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "762139582e36ecf9f4c40dc94c0188d0149a9fc556d930e725e69910d50ec9e3"
+      },
+      {
+        "name": "OnOpcodeUint32Uint32",
+        "symbol": "_ZN4wabt19BinaryReaderLogging20OnOpcodeUint32Uint32Ejj",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 994,
+          "endLine": 996,
+          "startColumn": 67,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "1e04643ee7797feb3c83555445237fbefa9c8158981dd93d7c71827e680609a2"
+      },
+      {
+        "name": "OnOpcodeUint32Uint32Uint32",
+        "symbol": "_ZN4wabt19BinaryReaderLogging26OnOpcodeUint32Uint32Uint32Ejjj",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 1000,
+          "endLine": 1002,
+          "startColumn": 73,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "cfe3d3772748d907068c39d1ec31d07f256a995645fc779abd7806f94dccbafa"
+      },
+      {
+        "name": "OnOpcodeUint32Uint32Uint32Uint32",
+        "symbol": "_ZN4wabt19BinaryReaderLogging32OnOpcodeUint32Uint32Uint32Uint32Ejjjj",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 1007,
+          "endLine": 1010,
+          "startColumn": 79,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "761bd4c0c7ccfed2f5d2e801665fe213eac98c97334485f56f236ee725187433"
+      },
+      {
+        "name": "OnOpcodeUint64",
+        "symbol": "_ZN4wabt19BinaryReaderLogging14OnOpcodeUint64Ey",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 1012,
+          "endLine": 1014,
+          "startColumn": 60,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "1f913cb052d09d07b4e627204763b14f3bbbbed806b5cabc28b4633449b47b64"
+      },
+      {
+        "name": "OnOpcodeF32",
+        "symbol": "_ZN4wabt19BinaryReaderLogging11OnOpcodeF32Ej",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 1016,
+          "endLine": 1018,
+          "startColumn": 57,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "7792b977f931e83ca75b1684d43df47119d9997ab9b37bf6942b53b5f6bc7a46"
+      },
+      {
+        "name": "OnOpcodeF64",
+        "symbol": "_ZN4wabt19BinaryReaderLogging11OnOpcodeF64Ey",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 1020,
+          "endLine": 1022,
+          "startColumn": 57,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "f174039d67b5c1c2fb938706c71ee7dc7ed68ba37485f6178bbbcd285962f259"
+      },
+      {
+        "name": "OnOpcodeV128",
+        "symbol": "_ZN4wabt19BinaryReaderLogging12OnOpcodeV128E4v128",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 1024,
+          "endLine": 1026,
+          "startColumn": 54,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "751bc237a5355117fee02666f9d5af4cb0a46300b73d21867693666e5a4a9cbb"
+      },
+      {
+        "name": "OnOpcodeBlockSig",
+        "symbol": "_ZN4wabt19BinaryReaderLogging16OnOpcodeBlockSigENS_4TypeE",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 1028,
+          "endLine": 1030,
+          "startColumn": 61,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "a8354c3dd8c4fab1a8c1a6d7e7feb105ef6f776052f5cb643ffcc32b88e69b4a"
+      },
+      {
+        "name": "OnOpcodeType",
+        "symbol": "_ZN4wabt19BinaryReaderLogging12OnOpcodeTypeENS_4TypeE",
+        "kind": "method",
+        "file": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+        "configurationId": "wabt-indent-vulnerable-cmake-release",
+        "linkage": "external",
+        "span": {
+          "startLine": 1032,
+          "endLine": 1034,
+          "startColumn": 53,
+          "endColumn": 2
+        },
+        "exactOriginalFile": true,
+        "exactConfiguration": true,
+        "braceDelimited": true,
+        "sourceRegionSha256": "d4ffa667f65716bdf31c8ecc51d04f1c776ace9ab2c1556af1d097171914128e"
+      }
+    ]
+  },
+  "legacyFactCounts": {
+    "arrays": 0,
+    "recordLayouts": 0,
+    "declarations": 0,
+    "aliases": 0,
+    "calls": 0,
+    "casts": 0,
+    "guards": 0
+  },
+  "targetLayout": {
+    "pointerBytes": 8,
+    "intBytes": 4,
+    "longBytes": 4,
+    "longLongBytes": 8,
+    "shortBytes": 2,
+    "charBits": 8,
+    "sizeTBytes": 8,
+    "charUnsigned": false
+  },
+  "scanReceipt": {
+    "id": "29ff3625-d9c7-49d1-aba4-4a671b5c50a4",
+    "sourceUri": "C:\\Users\\sfaiq\\.codex\\worktrees\\recall-coverage-sol\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\recall-coverage-v3\\corpus-completion\\snapshots\\wabt\\f93b9215d74627b4e8ae8bf94e804438c6fff2d9\\src\\binary-reader-logging.cc",
+    "sourceSha256": "d4782b7cf4cbfeb49dae1a331dccdc0cda451c3ade8ba45b67fa6526d46b1596",
+    "configurationId": "wabt-indent-vulnerable-cmake-release",
+    "rulesSha256": "62a9bbf5c4ce05d1ed3f076eac33cdd4d1beaad1e14eb6a38cab4204c7dfd267",
+    "toolIdentity": "C:\\msys64\\ucrt64\\bin\\clang++.exe@clang version 22.1.8 (https://github.com/msys2/MINGW-packages 6e4e79c2f86eeb534e324e583f2057dc9fd5ecab)\nTarget: x86_64-w64-windows-gnu\nThread model: posix\nInstalledDir: C:/msys64/ucrt64/bin",
+    "dependencyState": "complete",
+    "dependencySha256": "174c6dbf0d1aac460ca70623f28abc39c75216b7c1a20f79d21fc25bdafbd422",
+    "profileSha256": "ce7d38929da216c5ac9489e14d5d7cc3ad9a1f13b21dcc52bf937171f4f17262",
+    "analysisVersion": "cxx-owned-development-2026-10-06"
+  },
+  "dependenciesBefore": {
+    "state": "complete",
+    "count": 235,
+    "sha256": "01daa3e5336d927f16ddf1cdff96c5809c3d75284c651fc4d1361c400a110937",
+    "issues": []
+  },
+  "dependenciesAfter": {
+    "state": "complete",
+    "count": 235,
+    "sha256": "01daa3e5336d927f16ddf1cdff96c5809c3d75284c651fc4d1361c400a110937",
+    "issues": []
+  },
+  "dependenciesUnchanged": true,
+  "internalDependencies": {
+    "count": 235,
+    "sha256": "85d5dfa5a023c9d0e476f6ba963aad744dd362563b24c3c7fcf91cb1d9ccba42",
+    "matchesIndependentBefore": true
+  },
+  "factsElapsedMs": 5037.536899999999,
+  "totalElapsedMs": 6667.510699999999
+}

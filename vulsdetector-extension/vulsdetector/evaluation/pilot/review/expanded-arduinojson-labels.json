@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "project": "arduinojson",
+  "commit": "7823e4a62b17ea0ee81bdd4e79911c94e637f964",
+  "split": "expanded",
+  "review_status": "complete_before_ranking",
+  "reviewer": "codex-primary-2026-07-27",
+  "records": [
+    {
+      "anonymous_review_id": "ARDUINOJSON-001-c6f5135f5df5f4c7",
+      "label": "false_positive",
+      "confidence": "high",
+      "rationale": "len is initialized to destination capacity N - 1 and then reduced to the source string size; the copy is bounded on both sides and dst[len] remains in bounds.",
+      "evidence_checked": ["src/ArduinoJson/Array/Utilities.hpp:90-100"]
+    },
+    {
+      "anonymous_review_id": "ARDUINOJSON-002-3d15baa1a67966e2",
+      "label": "false_positive",
+      "confidence": "high",
+      "rationale": "When the string node is full it is resized before writing; resize failure clears node_ and the second node_ guard prevents the indexed write.",
+      "evidence_checked": ["src/ArduinoJson/Memory/StringBuilder.hpp:61-69"]
+    },
+    {
+      "anonymous_review_id": "ARDUINOJSON-003-4231a3fe65f26207",
+      "label": "false_positive",
+      "confidence": "high",
+      "rationale": "The destination string is allocated for src.size() + headerSize and memcpy writes exactly src.size() bytes after the header; src.data() and allocation failure are checked.",
+      "evidence_checked": ["src/ArduinoJson/MsgPack/MsgPackBinary.hpp:33-69"]
+    },
+    {
+      "anonymous_review_id": "ARDUINOJSON-004-d13d9ffb9f992c4b",
+      "label": "false_positive",
+      "confidence": "high",
+      "rationale": "The writer flushes whenever size_ + 1 reaches bufferCapacity and aborts the write if flushing fails, so the incrementing write occurs only with space available.",
+      "evidence_checked": ["src/ArduinoJson/Serialization/Writers/ArduinoStringWriter.hpp:25-34"]
+    },
+    {
+      "anonymous_review_id": "ARDUINOJSON-005-75d5c77de98ecd40",
+      "label": "false_positive",
+      "confidence": "high",
+      "rationale": "UTF-8 encoding writes a terminator plus at most four encoded bytes into the five-byte local buffer.",
+      "evidence_checked": ["src/ArduinoJson/Json/Utf8.hpp:14-45"]
+    },
+    {
+      "anonymous_review_id": "ARDUINOJSON-006-5dfb51935619be6b",
+      "label": "false_positive",
+      "confidence": "high",
+      "rationale": "This is another write in the same five-byte UTF-8 staging buffer whose control flow permits no more than five total writes.",
+      "evidence_checked": ["src/ArduinoJson/Json/Utf8.hpp:14-45"]
+    },
+    {
+      "anonymous_review_id": "ARDUINOJSON-007-84cdc02a96334ec9",
+      "label": "false_positive",
+      "confidence": "high",
+      "rationale": "The destination capacity is src.size() + headerSize and the copy begins after headerSize, leaving exactly src.size() bytes.",
+      "evidence_checked": ["src/ArduinoJson/MsgPack/MsgPackBinary.hpp:33-69"]
+    },
+    {
+      "anonymous_review_id": "ARDUINOJSON-008-dc0db14b09992b07",
+      "label": "false_positive",
+      "confidence": "high",
+      "rationale": "totalSize is overflow-checked and reserved before copying headerSize bytes from the fixed header object, followed by n bytes into the remaining reserved space.",
+      "evidence_checked": ["src/ArduinoJson/MsgPack/MsgPackDeserializer.hpp:320-342"]
+    },
+    {
+      "anonymous_review_id": "ARDUINOJSON-009-af52c986e6f5f1b9",
+      "label": "false_positive",
+      "confidence": "high",
+      "rationale": "On the preallocated branch the new allocation is larger than the fixed preallocatedPools_ array and memcpy copies exactly sizeof(preallocatedPools_).",
+      "evidence_checked": ["src/ArduinoJson/Memory/MemoryPoolList.hpp:181-205"]
+    },
+    {
+      "anonymous_review_id": "ARDUINOJSON-010-18170cd46e7b3d0a",
+      "label": "false_positive",
+      "confidence": "high",
+      "rationale": "The template destination capacity N and source size jointly bound len before memcpy.",
+      "evidence_checked": ["src/ArduinoJson/Array/Utilities.hpp:90-100"]
+    }
+  ]
+}

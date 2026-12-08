@@ -1,0 +1,46 @@
+
+> vulsdetector@0.1.0 setup-analysis:test
+> npm run compile-tests && node scripts/analysis_settings_test.cjs && node scripts/setup_analysis_guidance_test.cjs && node scripts/setup_analysis_guidance_regression_test.cjs && node scripts/analysis_setup_host_test.cjs
+
+
+> vulsdetector@0.1.0 compile-tests
+> tsc -p . --outDir out && node scripts/abstention_guard.cjs
+
+abstention guard: ok
+Test 1: Default values on empty configuration
+Test 2: Valid overrides
+Test 3: Empty arrays are valid and preserved
+Test 4: Boundaries and range clamping
+Test 5: Malformed types and values trigger analysis-setting-invalid
+Test 6: Total timeout below per-file timeout (analysis-settings-inconsistent)
+Test 7: Independent workspace roots do not mutate or leak
+Test 8: Manifest package.json parity with adapter definitions
+ALL ANALYSIS SETTINGS TESTS PASSED
+Test 1: All 27 frozen build issue codes produce valid guidance
+Test 2: All 3 G2 analysis settings issue codes produce valid guidance
+Test 3: Unfamiliar / future issue code produces safe conservative fallback
+Test 4: Input immutability with frozen objects
+Test 5: Duplicate and simultaneous issues are handled cleanly
+Test 6: Empty inputs return empty guidance array
+ALL SETUP ANALYSIS GUIDANCE TESTS PASSED
+PASS future code constructor
+PASS future code toString
+PASS future code __proto__
+PASS future code hasOwnProperty
+PASS pipe characters preserve distinct diagnostics
+PASS different source locations preserve both occurrences
+PASS multiple profiles do not invent a default (selected=true)
+PASS multiple profiles do not invent a default (selected=false)
+PASS scanner readiness is not inferred from a compiler issue
+PASS actions use existing controls and preserve the project compiler
+PASS guide states actual integration, header and generator boundaries
+PASS every guidance link targets an existing installed guide section
+12 passed, 0 failed
+PASS real resolver uses the owning root and explicit release selection without execution
+PASS malformed settings and absent file produce guidance without a fictitious build profile
+PASS virtual documents never masquerade as local files
+PASS untrusted ambiguous headers remain blocked and dirty state is disclosed
+PASS missing selected ID and malformed database remain visible
+PASS registered Check Setup command shows scoped guidance, counts failures and opens the installed guide
+6 setup/host scenarios passed
+[rtk] /!\ No hook installed — run `rtk init -g` for automatic token savings

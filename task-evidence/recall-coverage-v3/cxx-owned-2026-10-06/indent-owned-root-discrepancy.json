@@ -1,0 +1,114 @@
+{
+  "earlierOwnershipRule": "First bare offset+col leaf location in serialized metadata order; ignores includedFrom and presumedFile. Includes root.loc.spellingLoc and range.begin, not only direct root.loc.file.",
+  "earlierOwnedRoots": 242,
+  "strictDirectRootLocMissing": 150,
+  "categories": {
+    "empty-loc": 1,
+    "macro-location-wrapper": 149
+  },
+  "kinds": {
+    "UsingDirectiveDecl": 1,
+    "CXXMethodDecl": 149
+  },
+  "samples": [
+    {
+      "index": 107,
+      "kind": "UsingDirectiveDecl",
+      "loc": {},
+      "rangeBegin": {
+        "offset": 1208,
+        "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-compiler-1iG6kW\\binary-reader-logging.cc",
+        "line": 36,
+        "presumedFile": "C:/Users/sfaiq/.codex/worktrees/recall-coverage-sol/FYP/vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/snapshots/wabt/f93b9215d74627b4e8ae8bf94e804438c6fff2d9/src/binary-reader-logging.cc",
+        "presumedLine": 35,
+        "col": 11,
+        "tokLen": 1
+      },
+      "firstBareLocationTrace": "root.range.begin"
+    },
+    {
+      "index": 185,
+      "kind": "CXXMethodDecl",
+      "name": "EndModule",
+      "loc": {
+        "spellingLoc": {
+          "offset": 32100,
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-compiler-1iG6kW\\binary-reader-logging.cc",
+          "line": 798,
+          "presumedFile": "C:/Users/sfaiq/.codex/worktrees/recall-coverage-sol/FYP/vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/snapshots/wabt/f93b9215d74627b4e8ae8bf94e804438c6fff2d9/src/binary-reader-logging.cc",
+          "presumedLine": 797,
+          "col": 12,
+          "tokLen": 9
+        },
+        "expansionLoc": {
+          "offset": 32089,
+          "col": 1,
+          "tokLen": 10,
+          "isMacroArgExpansion": true
+        }
+      },
+      "rangeBegin": {
+        "spellingLoc": {
+          "offset": 28183,
+          "line": 718,
+          "presumedLine": 717,
+          "col": 3,
+          "tokLen": 6
+        },
+        "expansionLoc": {
+          "offset": 32089,
+          "line": 798,
+          "presumedLine": 797,
+          "col": 1,
+          "tokLen": 10
+        }
+      },
+      "firstBareLocationTrace": "root.loc.spellingLoc"
+    },
+    {
+      "index": 187,
+      "kind": "CXXMethodDecl",
+      "name": "BeginTypeSection",
+      "loc": {
+        "spellingLoc": {
+          "offset": 32155,
+          "file": "C:\\Users\\sfaiq\\AppData\\Local\\Temp\\vulsdetector-compiler-1iG6kW\\binary-reader-logging.cc",
+          "line": 802,
+          "presumedFile": "C:/Users/sfaiq/.codex/worktrees/recall-coverage-sol/FYP/vulsdetector-extension/vulsdetector/evaluation/recall-coverage-v3/corpus-completion/snapshots/wabt/f93b9215d74627b4e8ae8bf94e804438c6fff2d9/src/binary-reader-logging.cc",
+          "presumedLine": 801,
+          "col": 14,
+          "tokLen": 16
+        },
+        "expansionLoc": {
+          "offset": 32142,
+          "col": 1,
+          "tokLen": 12,
+          "isMacroArgExpansion": true
+        }
+      },
+      "rangeBegin": {
+        "spellingLoc": {
+          "offset": 27929,
+          "line": 711,
+          "presumedLine": 710,
+          "col": 3,
+          "tokLen": 6
+        },
+        "expansionLoc": {
+          "offset": 32142,
+          "line": 802,
+          "presumedLine": 801,
+          "col": 1,
+          "tokLen": 12
+        }
+      },
+      "firstBareLocationTrace": "root.loc.spellingLoc"
+    }
+  ],
+  "productMapped": {
+    "function": 1,
+    "method": 90,
+    "constructor": 1,
+    "destructor": 0
+  }
+}

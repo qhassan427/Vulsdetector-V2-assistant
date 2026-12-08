@@ -1,0 +1,2166 @@
+{
+  "evaluatedAt": "2026-09-07T04:15:02.084Z",
+  "sourceFiles": [
+    "D:\\FYP\\archive\\experiments\\alert_calibration_round2\\promoted_v2\\gold_double_reviewed.jsonl",
+    "D:\\FYP\\archive\\experiments\\alert_calibration_round3\\promoted\\gold_double_reviewed.jsonl",
+    "D:\\FYP\\archive\\experiments\\counterexample_calibration_round1\\promoted\\gold_double_reviewed.jsonl",
+    "D:\\FYP\\archive\\experiments\\counterexample_calibration_round2\\promoted\\gold_double_reviewed.jsonl",
+    "D:\\FYP\\archive\\experiments\\counterexample_calibration_round3\\promoted\\gold_double_reviewed.jsonl"
+  ],
+  "contextResolution": {
+    "enabled": true,
+    "recordsWithCheckout": 91,
+    "recordsWithoutCheckout": 9,
+    "recordsWithResolvedCapacity": 7,
+    "resolvedCapacityFacts": 7,
+    "indexedCheckouts": 63
+  },
+  "dataModel": "unknown",
+  "decisiveDoubleReviewedRecords": 100,
+  "latency": {
+    "evaluationDurationMs": 151750.4228,
+    "meanEvidenceContractMs": 1.903548
+  },
+  "summary": {
+    "cppcheck:true_positive": {
+      "records": 38,
+      "averageScore": 0.488,
+      "tiers": {
+        "uncertain": 25,
+        "likely": 13
+      }
+    },
+    "semgrep:false_positive": {
+      "records": 45,
+      "averageScore": 0.453,
+      "tiers": {
+        "likely_false_positive": 2,
+        "uncertain": 30,
+        "likely": 13
+      }
+    },
+    "semgrep:true_positive": {
+      "records": 10,
+      "averageScore": 0.476,
+      "tiers": {
+        "uncertain": 7,
+        "likely": 3
+      }
+    },
+    "cppcheck:false_positive": {
+      "records": 7,
+      "averageScore": 0.357,
+      "tiers": {
+        "uncertain": 7
+      }
+    }
+  },
+  "contractMetrics": {
+    "decisiveCoverage": 0.36,
+    "decisiveRecords": 36,
+    "supportedRecords": 17,
+    "supportedPrecision": 1,
+    "safetyEvidenceRecords": 19,
+    "safetyEvidencePrecision": 1,
+    "unsafeRefutations": 0,
+    "unresolvedRecords": 64,
+    "conditionalRecords": 7,
+    "conditionalCoverage": 0.07,
+    "unavailableRecords": 0,
+    "byPropertyPack": {
+      "null-dereference:true_positive:unresolved": 6,
+      "extent-range:false_positive:bounded-safety-evidenced": 8,
+      "extent-range:false_positive:unresolved": 16,
+      "null-dereference:false_positive:unresolved": 8,
+      "null-dereference:false_positive:bounded-safety-evidenced": 7,
+      "allocation-arithmetic:false_positive:bounded-safety-evidenced": 4,
+      "unsupported:true_positive:unresolved": 16,
+      "null-dereference:true_positive:violation-supported": 12,
+      "extent-range:true_positive:unresolved": 5,
+      "allocation-arithmetic:true_positive:unresolved": 3,
+      "unsupported:false_positive:unresolved": 7,
+      "format-argument-type:true_positive:violation-supported": 5,
+      "allocation-arithmetic:false_positive:unresolved": 2,
+      "format-argument-type:true_positive:unresolved": 1
+    }
+  },
+  "rows": [
+    {
+      "id": "alert-01c014e3ec4e",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "cppcheck",
+      "ruleId": "nullPointerOutOfResources",
+      "cwe": "CWE-476",
+      "label": "true_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "null-dereference",
+      "evidenceContractId": "vec-f9145ea207d07f1d4596",
+      "evidenceSha256": "b97efb9a9643464a4f4c65425e3125ef07dd8992bc67e6f0f53ebfc6d0c1cbdd",
+      "missingEvidence": [
+        "exact scanner sink in the supplied function"
+      ],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-7fdc181d1a48",
+      "contextIndexed": false,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-787-memset-overflow",
+      "cwe": "CWE-787",
+      "label": "false_positive",
+      "tier": "likely_false_positive",
+      "score": 0,
+      "evidenceOutcome": "bounded-safety-evidenced",
+      "propertyPack": "extent-range",
+      "evidenceContractId": "vec-150c9233034c0d4c0af7",
+      "evidenceSha256": "318850df84d396d413bc701aa3a205dc5ea636b175fe3b5465761cfe734909ff",
+      "missingEvidence": [],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-83d5cc272fcb",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-125-memmove-unbounded",
+      "cwe": "CWE-125",
+      "label": "false_positive",
+      "tier": "uncertain",
+      "score": 0.39999999999999997,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "extent-range",
+      "evidenceContractId": "vec-cfd72270cfba101195fa",
+      "evidenceSha256": "645b5ce0f630cfaaa35072e88a16dc0326e9318d2c6d89db51c0edb0ef368640",
+      "missingEvidence": [
+        "'PossibleIdNSize' is not declared in the indexed workspace"
+      ],
+      "condition": {
+        "premise": "'0' plus the bytes it writes stays within the extent of 'PossibleIdNSize'",
+        "ifTrue": "bounded-safety-evidenced",
+        "observed": "the write starts at 'PossibleIdNSize' displaced by '0'; the extent of 'PossibleIdNSize' is not established here"
+      },
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-7e4b884aa177",
+      "contextIndexed": false,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-476-malloc-no-null-check",
+      "cwe": "CWE-476",
+      "label": "false_positive",
+      "tier": "likely",
+      "score": 0.7196,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "null-dereference",
+      "evidenceContractId": "vec-d83e4ac9eae975c97dae",
+      "evidenceSha256": "d6e10232b40cf519394b6c512ce4648c53135b0d9632ff9f12b3baa272fb0379",
+      "missingEvidence": [
+        "a proof span free of unbalanced conditional/preprocessor structure"
+      ],
+      "unsupportedConstructs": [
+        "unbalanced conditional/preprocessor structure"
+      ]
+    },
+    {
+      "id": "alert-adc4737c0317",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-476-malloc-no-null-check",
+      "cwe": "CWE-476",
+      "label": "false_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "bounded-safety-evidenced",
+      "propertyPack": "null-dereference",
+      "evidenceContractId": "vec-18f12b8a51c6ec3b2ff8",
+      "evidenceSha256": "b67df1594d34d13a37d4a6071e39c0266294ef6cc329eeb38226188abba3c0c5",
+      "missingEvidence": [],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-8870376c37bc",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 1,
+      "resolvedCapacityCitations": [
+        "ext/iconv/iconv.c:1602"
+      ],
+      "engine": "semgrep",
+      "ruleId": "cwe-119-memcpy-no-bounds",
+      "cwe": "CWE-119",
+      "label": "false_positive",
+      "tier": "likely",
+      "score": 0.7196,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "extent-range",
+      "evidenceContractId": "vec-818afccc231ddc850ec6",
+      "evidenceSha256": "b9e258381da51f496bf1bc65dc018b0512150254d8c442c4121ace2ca4668d34",
+      "missingEvidence": [
+        "a concrete counterexample or proven capacity/extent contradiction",
+        "structured control-flow coverage up to the sink (preprocessor-controlled path)",
+        "structured control-flow coverage up to the sink (non-structured control flow)"
+      ],
+      "condition": {
+        "premise": "an input exists that drives this write past the 80 bytes 'tmpbuf' holds",
+        "ifTrue": "violation-supported",
+        "observed": "memory copy writes variable length csname_len into fixed destination tmpbuf without a preceding bounds guard"
+      },
+      "unsupportedConstructs": [
+        "preprocessor-controlled path",
+        "non-structured control flow"
+      ]
+    },
+    {
+      "id": "alert-de6cbb46f71a",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-476-calloc-no-null-check",
+      "cwe": "CWE-476",
+      "label": "false_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "bounded-safety-evidenced",
+      "propertyPack": "null-dereference",
+      "evidenceContractId": "vec-e1b03d84e97972b6f7a9",
+      "evidenceSha256": "cc19161eb9fec1d115c4ec3596f3077bec6cb55c75064d13304a212880db41ac",
+      "missingEvidence": [],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-9005362293a8",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-787-pointer-increment-write",
+      "cwe": "CWE-787",
+      "label": "false_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "extent-range",
+      "evidenceContractId": "vec-6891478201a558dc1eed",
+      "evidenceSha256": "52ca146e85b4be622db05a74e22db761a716266134731519fbd17fb75f0e8904",
+      "missingEvidence": [
+        "decisive extent-range facts for the reported sink"
+      ],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-2b42d19f582b",
+      "contextIndexed": false,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-191-length-subtraction-as-size",
+      "cwe": "CWE-191",
+      "label": "false_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "bounded-safety-evidenced",
+      "propertyPack": "allocation-arithmetic",
+      "evidenceContractId": "vec-4e2d6d42bdffed77a796",
+      "evidenceSha256": "f5453faf45c86f65439c1b5844b6ec436e89283382cbe95e4f3b202dcd226cbf",
+      "missingEvidence": [],
+      "unsupportedConstructs": [
+        "unbalanced conditional/preprocessor structure"
+      ]
+    },
+    {
+      "id": "alert-957b600c968e",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-476-malloc-no-null-check",
+      "cwe": "CWE-476",
+      "label": "false_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "bounded-safety-evidenced",
+      "propertyPack": "null-dereference",
+      "evidenceContractId": "vec-2ad22d2c0b6234d49fb6",
+      "evidenceSha256": "4599b2c96f1d695199921337b1b2dc190c037e16a6d85164ed755ed24d58b9f8",
+      "missingEvidence": [],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-4c82e9bce278",
+      "contextIndexed": false,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-190-malloc-multiplication",
+      "cwe": "CWE-190",
+      "label": "false_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "bounded-safety-evidenced",
+      "propertyPack": "allocation-arithmetic",
+      "evidenceContractId": "vec-c03cc499fff0faeae82f",
+      "evidenceSha256": "42f203dda80dfa0a7b8d69377b8731308bd3e9c9c5cca054cc54b242be145ade",
+      "missingEvidence": [],
+      "unsupportedConstructs": [
+        "unbalanced conditional/preprocessor structure"
+      ]
+    },
+    {
+      "id": "alert-75b93e56758c",
+      "contextIndexed": false,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-191-length-subtraction-as-size",
+      "cwe": "CWE-191",
+      "label": "false_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "bounded-safety-evidenced",
+      "propertyPack": "allocation-arithmetic",
+      "evidenceContractId": "vec-68be3893652eb67abc85",
+      "evidenceSha256": "024d5dc9d3081e5777a3850c8db32af507e5382242be124abd2f21cbfca3b24c",
+      "missingEvidence": [],
+      "unsupportedConstructs": [
+        "unbalanced conditional/preprocessor structure"
+      ]
+    },
+    {
+      "id": "alert-722b36e1182a",
+      "contextIndexed": false,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-476-malloc-no-null-check",
+      "cwe": "CWE-476",
+      "label": "false_positive",
+      "tier": "likely",
+      "score": 0.7196,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "null-dereference",
+      "evidenceContractId": "vec-664e8be1147fc773a867",
+      "evidenceSha256": "75bd9f6b939532e86ff138ce9e770f10f5b9197490f42946c9e151791442abef",
+      "missingEvidence": [
+        "a proof span free of preprocessor-controlled path"
+      ],
+      "unsupportedConstructs": [
+        "preprocessor-controlled path"
+      ]
+    },
+    {
+      "id": "alert-6b70584244a1",
+      "contextIndexed": false,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "cppcheck",
+      "ruleId": "bitwiseOnBoolean",
+      "cwe": "CWE-398",
+      "label": "true_positive",
+      "tier": "likely",
+      "score": 0.7489999999999999,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "unsupported",
+      "evidenceContractId": "vec-2fa5ed7ef5b48d78dde9",
+      "evidenceSha256": "68ed0577aa8975a7526ee9c18e7604f4beae2495eae2387476d5c913dcf9595c",
+      "missingEvidence": [
+        "a supported extent/range, allocation-arithmetic, null-dereference, format, or format-argument property pack"
+      ],
+      "unsupportedConstructs": [
+        "unbalanced conditional/preprocessor structure",
+        "preprocessor-controlled path"
+      ]
+    },
+    {
+      "id": "alert-4b3377dc46c2",
+      "contextIndexed": false,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-190-malloc-multiplication",
+      "cwe": "CWE-190",
+      "label": "false_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "bounded-safety-evidenced",
+      "propertyPack": "allocation-arithmetic",
+      "evidenceContractId": "vec-b7f980881d3cebb25426",
+      "evidenceSha256": "41fe28068ee6897a1a8bde180a041f756a95f714062fc697a2e073a730d30419",
+      "missingEvidence": [],
+      "unsupportedConstructs": [
+        "unbalanced conditional/preprocessor structure"
+      ]
+    },
+    {
+      "id": "alert-24a14b3816c4",
+      "contextIndexed": false,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-476-malloc-no-null-check",
+      "cwe": "CWE-476",
+      "label": "false_positive",
+      "tier": "likely",
+      "score": 0.7196,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "null-dereference",
+      "evidenceContractId": "vec-d45ab5b5f0acedbdce9a",
+      "evidenceSha256": "f43b8737c9d5dbbf21b3ce3e55d9f886c3ae44e04dbd499dec7268dfc0f3c6c6",
+      "missingEvidence": [
+        "a proof span free of unbalanced conditional/preprocessor structure"
+      ],
+      "unsupportedConstructs": [
+        "unbalanced conditional/preprocessor structure",
+        "preprocessor-controlled path"
+      ]
+    },
+    {
+      "id": "alert-2b66e58c4dd8",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-476-calloc-no-null-check",
+      "cwe": "CWE-476",
+      "label": "false_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "null-dereference",
+      "evidenceContractId": "vec-247be0bcab01079c6f05",
+      "evidenceSha256": "2327b2de7baf3faed573a0771769d57261a5271decdf53b1f20ab273dcfddf46",
+      "missingEvidence": [
+        "'opf->metadata' is allocated at 4 sites, none before the reported sink",
+        "decisive null-dereference facts for the reported sink"
+      ],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-938b05a2fc23",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-787-memset-overflow",
+      "cwe": "CWE-787",
+      "label": "false_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "extent-range",
+      "evidenceContractId": "vec-b5c041c8f4653b1560ee",
+      "evidenceSha256": "0f595b61f903cfce57a500ada038395a6d3e2d5e81bc43fdb1cf3c10248de73e",
+      "missingEvidence": [
+        "base object 'instance' is not declared"
+      ],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-6e9e031f8ca7",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-476-calloc-no-null-check",
+      "cwe": "CWE-476",
+      "label": "false_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "bounded-safety-evidenced",
+      "propertyPack": "null-dereference",
+      "evidenceContractId": "vec-970d2b36569ec52919ef",
+      "evidenceSha256": "6a9fe07c65b12025e9aa256e938e5366c539f2c1e57f089dd9eacca1abc9a8dd",
+      "missingEvidence": [],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-20e334aea6b4",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-119-memcpy-no-bounds",
+      "cwe": "CWE-119",
+      "label": "false_positive",
+      "tier": "likely",
+      "score": 0.6524,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "extent-range",
+      "evidenceContractId": "vec-557126512b1d74fc7697",
+      "evidenceSha256": "da3f00eb046fe54b6afa5c168b85d9c8ba61407977b388b1285cf82088953dd9",
+      "missingEvidence": [
+        "'sig8' has 3 declarations in the indexed workspace that disagree about extent or pointer depth",
+        "a concrete counterexample or proven capacity/extent contradiction"
+      ],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-4a11843e2d74",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-125-memmove-unbounded",
+      "cwe": "CWE-125",
+      "label": "false_positive",
+      "tier": "uncertain",
+      "score": 0.39999999999999997,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "extent-range",
+      "evidenceContractId": "vec-f97ba1746c8d677ee450",
+      "evidenceSha256": "7d016ebc0deb9c5c0aa08890907551851ef0347e1a70a12a4b7224ffaec0c45b",
+      "missingEvidence": [
+        "'PossibleIdNSize' is not declared in the indexed workspace"
+      ],
+      "condition": {
+        "premise": "'0' plus the bytes it writes stays within the extent of 'PossibleIdNSize'",
+        "ifTrue": "bounded-safety-evidenced",
+        "observed": "the write starts at 'PossibleIdNSize' displaced by '0'; the extent of 'PossibleIdNSize' is not established here"
+      },
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-24e9f92a2fe3",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-125-memmove-unbounded",
+      "cwe": "CWE-125",
+      "label": "false_positive",
+      "tier": "uncertain",
+      "score": 0.39999999999999997,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "extent-range",
+      "evidenceContractId": "vec-678e5932d690eab778ef",
+      "evidenceSha256": "2850ad39db84ba3c75745ab60d30da8bb71d04f3bd7a9ce8431f08e517f61e12",
+      "missingEvidence": [
+        "'MOVDref.path' is a pointer, so it has no intrinsic capacity"
+      ],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-02fd0885e49c",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "cppcheck",
+      "ruleId": "nullPointerOutOfMemory",
+      "cwe": "CWE-476",
+      "label": "true_positive",
+      "tier": "likely",
+      "score": 0.728,
+      "evidenceOutcome": "violation-supported",
+      "propertyPack": "null-dereference",
+      "evidenceContractId": "vec-56d53532d9021fb03590",
+      "evidenceSha256": "3a33baeb76a2a2a8bdad0b1e8fbe1ec76632895d918411f7b60705379a9e475d",
+      "missingEvidence": [],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-5765b5e0c059",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "cppcheck",
+      "ruleId": "nullPointerOutOfMemory",
+      "cwe": "CWE-476",
+      "label": "true_positive",
+      "tier": "likely",
+      "score": 0.728,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "null-dereference",
+      "evidenceContractId": "vec-392665523aeb32a63bb4",
+      "evidenceSha256": "8952142115c53e9397c12d84bda4a52c0ce6b0ccb679d09f44a4fe1a8f03a900",
+      "missingEvidence": [
+        "no dereference of 'copyentry' after its allocation in the enclosing function",
+        "decisive null-dereference facts for the reported sink"
+      ],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-a199df32aa53",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-125-memcpy-src-unbounded",
+      "cwe": "CWE-125",
+      "label": "true_positive",
+      "tier": "uncertain",
+      "score": 0.39999999999999997,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "extent-range",
+      "evidenceContractId": "vec-372817f396747613a486",
+      "evidenceSha256": "aae68fe6b5cb5aadbbdd6b46a3157c02e023435f7b514d00b20dbaa60cdaa031",
+      "missingEvidence": [
+        "'bp' is a pointer, so it has no intrinsic capacity"
+      ],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-cbea76b3e960",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-125-memcpy-src-unbounded",
+      "cwe": "CWE-125",
+      "label": "false_positive",
+      "tier": "uncertain",
+      "score": 0.39999999999999997,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "extent-range",
+      "evidenceContractId": "vec-b96f120be6c49e9c7c7d",
+      "evidenceSha256": "0db2971fcffc868d0083d69162e3bf890eb2c149781e6ace5a5258ec003b5863",
+      "missingEvidence": [
+        "'v4_prefix' is not declared in the indexed workspace",
+        "structured control-flow coverage up to the sink (non-structured control flow)"
+      ],
+      "unsupportedConstructs": [
+        "non-structured control flow"
+      ]
+    },
+    {
+      "id": "alert-78e312350b05",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-190-malloc-multiplication",
+      "cwe": "CWE-190",
+      "label": "true_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "allocation-arithmetic",
+      "evidenceContractId": "vec-a9bbe53f46986cab2511",
+      "evidenceSha256": "8bff7388897603db28f79cad17b93b889a3060168be99873f6b5917f0877a770",
+      "missingEvidence": [
+        "'mo' is not a literal",
+        "decisive allocation-arithmetic facts for the reported sink"
+      ],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-29720b6bc5d9",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-476-malloc-no-null-check",
+      "cwe": "CWE-476",
+      "label": "false_positive",
+      "tier": "uncertain",
+      "score": 0.39999999999999997,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "null-dereference",
+      "evidenceContractId": "vec-e2079f34decee56d201e",
+      "evidenceSha256": "3e6330d0ca0472e975eabae33ae7802338b96d319735931da12a5d3164e4cfdd",
+      "missingEvidence": [
+        "a proof span free of preprocessor-controlled path",
+        "a proof span free of non-structured control flow"
+      ],
+      "unsupportedConstructs": [
+        "preprocessor-controlled path",
+        "non-structured control flow"
+      ]
+    },
+    {
+      "id": "alert-95c0af062529",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "cppcheck",
+      "ruleId": "dangerousTypeCast",
+      "cwe": "CWE-398",
+      "label": "false_positive",
+      "tier": "uncertain",
+      "score": 0.39999999999999997,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "unsupported",
+      "evidenceContractId": "vec-adf30a9274990acedd6e",
+      "evidenceSha256": "41828c50b6485454e823fcb481116b34f1cc151b59d9cca1aa63d7b97d1961e3",
+      "missingEvidence": [
+        "a supported extent/range, allocation-arithmetic, null-dereference, format, or format-argument property pack"
+      ],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-2e6c084887ad",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "cppcheck",
+      "ruleId": "nullPointerOutOfMemory",
+      "cwe": "CWE-476",
+      "label": "true_positive",
+      "tier": "likely",
+      "score": 0.728,
+      "evidenceOutcome": "violation-supported",
+      "propertyPack": "null-dereference",
+      "evidenceContractId": "vec-b1ee52a60fa3f12b8b45",
+      "evidenceSha256": "8f33ebcd65216fd9b7ef9664020aa5dca8e1987812b49553075578cd03af9ac7",
+      "missingEvidence": [],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-dbe810d6268b",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-476-malloc-no-null-check",
+      "cwe": "CWE-476",
+      "label": "true_positive",
+      "tier": "likely",
+      "score": 0.7196,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "null-dereference",
+      "evidenceContractId": "vec-4d576022574b20695e66",
+      "evidenceSha256": "f15697eae165eb64ffcdc20e4d1772082f83323a1e19e8fc9c010a7f093333d2",
+      "missingEvidence": [
+        "exact scanner sink in the supplied function"
+      ],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-32c55c2aeca1",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 1,
+      "resolvedCapacityCitations": [
+        "memcached.c:3462"
+      ],
+      "engine": "semgrep",
+      "ruleId": "cwe-120-strcat-unsafe",
+      "cwe": "CWE-120",
+      "label": "false_positive",
+      "tier": "likely",
+      "score": 0.7363999999999999,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "extent-range",
+      "evidenceContractId": "vec-10c648f6cdb64acbb91e",
+      "evidenceSha256": "d73be3a5800df26fc002db357a75f009ad954dc33463a58e27186e5c89fca4df",
+      "missingEvidence": [
+        "a concrete counterexample or proven capacity/extent contradiction"
+      ],
+      "condition": {
+        "premise": "an input exists that drives this write past the 4096 bytes 'addr_text' holds",
+        "ifTrue": "violation-supported",
+        "observed": "strcat performs an unbounded write into a fixed or externally influenced destination"
+      },
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-7a2aa1b0b69d",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "cppcheck",
+      "ruleId": "memleakOnRealloc",
+      "cwe": "CWE-401",
+      "label": "true_positive",
+      "tier": "likely",
+      "score": 0.7489999999999999,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "unsupported",
+      "evidenceContractId": "vec-29153e28b39988535483",
+      "evidenceSha256": "195c55266d25a31bb6a6fda99de20ca39569661f6be9b4a4ed3a6f8e8b3bd17a",
+      "missingEvidence": [
+        "a supported extent/range, allocation-arithmetic, null-dereference, format, or format-argument property pack"
+      ],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-56eb13e30899",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "cppcheck",
+      "ruleId": "nullPointerOutOfMemory",
+      "cwe": "CWE-476",
+      "label": "true_positive",
+      "tier": "likely",
+      "score": 0.728,
+      "evidenceOutcome": "violation-supported",
+      "propertyPack": "null-dereference",
+      "evidenceContractId": "vec-d531c9aaa59503e9ef54",
+      "evidenceSha256": "c60fb32037f6d32d27f68626912778ac5b36f606019fc1e272a51f046cab8c39",
+      "missingEvidence": [],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-a0ce720b257f",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "cppcheck",
+      "ruleId": "dangerousTypeCast",
+      "cwe": "CWE-398",
+      "label": "false_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "unsupported",
+      "evidenceContractId": "vec-1fc8e7435f0cda2fd5be",
+      "evidenceSha256": "a41633abe34e68b10ec4b313f72552b5ae1005faf9bca755c5b36b30840c865b",
+      "missingEvidence": [
+        "a supported extent/range, allocation-arithmetic, null-dereference, format, or format-argument property pack"
+      ],
+      "unsupportedConstructs": [
+        "non-structured control flow"
+      ]
+    },
+    {
+      "id": "alert-39f5f0825a99",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-476-malloc-no-null-check",
+      "cwe": "CWE-476",
+      "label": "true_positive",
+      "tier": "likely",
+      "score": 0.7196,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "null-dereference",
+      "evidenceContractId": "vec-abb1bbbf0032392927dd",
+      "evidenceSha256": "375feb2b7620f48b06529922899d170071d3e56739ae95a50c4967bf2b94bae6",
+      "missingEvidence": [
+        "exact scanner sink in the supplied function"
+      ],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-6caf5427ef5e",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "cppcheck",
+      "ruleId": "memleak",
+      "cwe": "CWE-401",
+      "label": "true_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "unsupported",
+      "evidenceContractId": "vec-d0f86608c5e4a8b01631",
+      "evidenceSha256": "ee054570787811c9c95a5ac2bc1ee1f077f92176237660bda71f430e3b7040cd",
+      "missingEvidence": [
+        "a supported extent/range, allocation-arithmetic, null-dereference, format, or format-argument property pack"
+      ],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-70f04d6c6ca4",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-125-memcpy-src-unbounded",
+      "cwe": "CWE-125",
+      "label": "true_positive",
+      "tier": "uncertain",
+      "score": 0.39999999999999997,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "extent-range",
+      "evidenceContractId": "vec-031264056558cd2d5562",
+      "evidenceSha256": "15bd74920a06b26b02054978b5656c0910d7a0cf5c4a93822f808afdd5997867",
+      "missingEvidence": [
+        "'bp' is a pointer, so it has no intrinsic capacity"
+      ],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-854f9a07822e",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 1,
+      "resolvedCapacityCitations": [
+        "print-babel.c:348"
+      ],
+      "engine": "semgrep",
+      "ruleId": "cwe-125-memcpy-src-unbounded",
+      "cwe": "CWE-125",
+      "label": "false_positive",
+      "tier": "uncertain",
+      "score": 0.39999999999999997,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "extent-range",
+      "evidenceContractId": "vec-2f3de258ba579a5efda8",
+      "evidenceSha256": "d87a8703de877364a32621af135aa6f65c6addb5ce411aee94073666f3807ba6",
+      "missingEvidence": [
+        "the reported claim is about reading past the end of 'prefix', which the destination's capacity does not establish",
+        "a concrete write length for the reported sink",
+        "structured control-flow coverage up to the sink (non-structured control flow)"
+      ],
+      "condition": {
+        "premise": "a write of more than 16 bytes reaches 'prefix'",
+        "ifTrue": "violation-supported",
+        "observed": "'prefix' holds 16 bytes (print-babel.c:177)"
+      },
+      "unsupportedConstructs": [
+        "non-structured control flow"
+      ]
+    },
+    {
+      "id": "alert-8056e0e0ac6f",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 1,
+      "resolvedCapacityCitations": [
+        "util.c:1722"
+      ],
+      "engine": "semgrep",
+      "ruleId": "cwe-787-memset-overflow",
+      "cwe": "CWE-787",
+      "label": "false_positive",
+      "tier": "likely_false_positive",
+      "score": 0,
+      "evidenceOutcome": "bounded-safety-evidenced",
+      "propertyPack": "extent-range",
+      "evidenceContractId": "vec-09bb53fa7cd15bdad15a",
+      "evidenceSha256": "c9da1ec17c393b6435ff0d5a52550bccab6539e94ec0c0628c77ce0d930af881",
+      "missingEvidence": [],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-a7d57755039f",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-119-memcpy-no-bounds",
+      "cwe": "CWE-119",
+      "label": "false_positive",
+      "tier": "likely",
+      "score": 0.6524,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "extent-range",
+      "evidenceContractId": "vec-20db9f4a22c31517472e",
+      "evidenceSha256": "25151a451427f4b28643b9cabe04abb320fae8a43f3cb7b21bf92e308add3785",
+      "missingEvidence": [
+        "'sizeof (arch->arhdr.ar_name) + 1' depends on a type's layout, which this analysis cannot determine",
+        "a concrete counterexample or proven capacity/extent contradiction"
+      ],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-add38e2a6b4c",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "cppcheck",
+      "ruleId": "nullPointerOutOfMemory",
+      "cwe": "CWE-476",
+      "label": "true_positive",
+      "tier": "likely",
+      "score": 0.778,
+      "evidenceOutcome": "violation-supported",
+      "propertyPack": "null-dereference",
+      "evidenceContractId": "vec-5ac7969fa60614cf5a46",
+      "evidenceSha256": "9e6787944835bdcff8caf24091c7fd3d17e974a6aa5104a9fe57a7573d5b3307",
+      "missingEvidence": [],
+      "unsupportedConstructs": [
+        "non-structured control flow"
+      ]
+    },
+    {
+      "id": "alert-ec18bc5976a9",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "cppcheck",
+      "ruleId": "dangerousTypeCast",
+      "cwe": "CWE-398",
+      "label": "false_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "unsupported",
+      "evidenceContractId": "vec-fe5564f0ce835f7b0fdf",
+      "evidenceSha256": "4e2b7740e74073809728af14bc473e70fae0387147e50a9b66314ef9afcee16c",
+      "missingEvidence": [
+        "a supported extent/range, allocation-arithmetic, null-dereference, format, or format-argument property pack"
+      ],
+      "unsupportedConstructs": [
+        "non-structured control flow"
+      ]
+    },
+    {
+      "id": "alert-d1a14cb81d12",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-476-malloc-no-null-check",
+      "cwe": "CWE-476",
+      "label": "false_positive",
+      "tier": "uncertain",
+      "score": 0.39999999999999997,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "null-dereference",
+      "evidenceContractId": "vec-0aa627944234c7ef8e4a",
+      "evidenceSha256": "2ff1f0c8472dafc651ac35067a9431bd8da05fd6ce556f59ebfedc3ed490b5f4",
+      "missingEvidence": [
+        "a proof span free of preprocessor-controlled path",
+        "a proof span free of non-structured control flow"
+      ],
+      "unsupportedConstructs": [
+        "preprocessor-controlled path",
+        "non-structured control flow"
+      ]
+    },
+    {
+      "id": "alert-3ce7520d6e90",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 1,
+      "resolvedCapacityCitations": [
+        "das_watchdog.c:309"
+      ],
+      "engine": "semgrep",
+      "ruleId": "cwe-119-sprintf-unsafe",
+      "cwe": "CWE-119",
+      "label": "false_positive",
+      "tier": "likely",
+      "score": 0.7363999999999999,
+      "evidenceOutcome": "bounded-safety-evidenced",
+      "propertyPack": "extent-range",
+      "evidenceContractId": "vec-9385549edcfa04a05324",
+      "evidenceSha256": "c0cdcd30c7417d464b4194faab90ce87c6a34d766669fabb10d96651afdfdc0e",
+      "missingEvidence": [],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-2826fb426f37",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "cppcheck",
+      "ruleId": "dangerousTypeCast",
+      "cwe": "CWE-398",
+      "label": "false_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "unsupported",
+      "evidenceContractId": "vec-277f81e0b298eb2efec2",
+      "evidenceSha256": "e821bd585ea99c077d2234a0fa3b8c8f7faadd2b7a1180490e0677af7637974b",
+      "missingEvidence": [
+        "a supported extent/range, allocation-arithmetic, null-dereference, format, or format-argument property pack"
+      ],
+      "unsupportedConstructs": [
+        "preprocessor-controlled path"
+      ]
+    },
+    {
+      "id": "alert-ebe4e6af07dc",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-125-memmove-unbounded",
+      "cwe": "CWE-125",
+      "label": "false_positive",
+      "tier": "uncertain",
+      "score": 0.39999999999999997,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "extent-range",
+      "evidenceContractId": "vec-c48887b7cb4fe903eec5",
+      "evidenceSha256": "5906fb83829c26f3c040cc1c1e3343b60a4d17f024beeb2e1a77d53b84ccf6e2",
+      "missingEvidence": [
+        "'PossibleIdNSize' is not declared in the indexed workspace"
+      ],
+      "condition": {
+        "premise": "'0' plus the bytes it writes stays within the extent of 'PossibleIdNSize'",
+        "ifTrue": "bounded-safety-evidenced",
+        "observed": "the write starts at 'PossibleIdNSize' displaced by '0'; the extent of 'PossibleIdNSize' is not established here"
+      },
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-48b87ee41349",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-125-memcpy-src-unbounded",
+      "cwe": "CWE-125",
+      "label": "false_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "extent-range",
+      "evidenceContractId": "vec-e0f8104c7b3c9230b257",
+      "evidenceSha256": "7b6f81bb5f16e818662575313abdbf197389f24c3cfc149b0fb414a6d9701618",
+      "missingEvidence": [
+        "'res_dp' is a pointer, so it has no intrinsic capacity",
+        "structured control-flow coverage up to the sink (non-structured control flow)"
+      ],
+      "unsupportedConstructs": [
+        "non-structured control flow"
+      ]
+    },
+    {
+      "id": "alert-26ccc0ccbca9",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-125-memmove-unbounded",
+      "cwe": "CWE-125",
+      "label": "false_positive",
+      "tier": "uncertain",
+      "score": 0.39999999999999997,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "extent-range",
+      "evidenceContractId": "vec-c48887b7cb4fe903eec5",
+      "evidenceSha256": "87418586fd45d6ebd1be2bd4cbb7d5681aa03c2411459421767a0f2bf88dd872",
+      "missingEvidence": [
+        "'PossibleIdNSize' is not declared in the indexed workspace"
+      ],
+      "condition": {
+        "premise": "'0' plus the bytes it writes stays within the extent of 'PossibleIdNSize'",
+        "ifTrue": "bounded-safety-evidenced",
+        "observed": "the write starts at 'PossibleIdNSize' displaced by '0'; the extent of 'PossibleIdNSize' is not established here"
+      },
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-405c0143d476",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-125-memmove-unbounded",
+      "cwe": "CWE-125",
+      "label": "true_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "extent-range",
+      "evidenceContractId": "vec-643cd7acd7d3ff12c6ef",
+      "evidenceSha256": "2c0882905e6daa722284d2e7633bb93ba0ca8a288c02b6bdf49fa8cf2f34a255",
+      "missingEvidence": [
+        "'s' has 7 declarations in the indexed workspace that disagree about extent or pointer depth"
+      ],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-97127da3ef18",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-120-strcpy-unsafe",
+      "cwe": "CWE-120",
+      "label": "false_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "extent-range",
+      "evidenceContractId": "vec-cdc4e0238e6a4721a94a",
+      "evidenceSha256": "52e3b18b57b9ceb4fe4e261149b1a84a56a4533004303b2e84dee8dfa1f4cc73",
+      "missingEvidence": [
+        "'p' has 7 declarations in the indexed workspace that disagree about extent or pointer depth"
+      ],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-aae45307725e",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "cppcheck",
+      "ruleId": "uninitvar",
+      "cwe": "CWE-457",
+      "label": "true_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "unsupported",
+      "evidenceContractId": "vec-91e35e50fbba8cd9c810",
+      "evidenceSha256": "8234924a51c12bec60be9f079b7f521f8bfab05a204fb63975ba70dcf0f62fca",
+      "missingEvidence": [
+        "a supported extent/range, allocation-arithmetic, null-dereference, format, or format-argument property pack"
+      ],
+      "unsupportedConstructs": [
+        "preprocessor-controlled path"
+      ]
+    },
+    {
+      "id": "alert-5997ada211ad",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-476-malloc-no-null-check",
+      "cwe": "CWE-476",
+      "label": "false_positive",
+      "tier": "likely",
+      "score": 0.7696000000000001,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "null-dereference",
+      "evidenceContractId": "vec-2c491596b1936594b094",
+      "evidenceSha256": "b6e461f3506fafb01325fbf11d5c4793856d1dfb97a704df21106bc04003bc44",
+      "missingEvidence": [
+        "'dirptr' is allocated at 2 sites, none before the reported sink",
+        "decisive null-dereference facts for the reported sink",
+        "structured control-flow coverage up to the sink (non-structured control flow)"
+      ],
+      "unsupportedConstructs": [
+        "preprocessor-controlled path",
+        "non-structured control flow"
+      ]
+    },
+    {
+      "id": "alert-6a21830ae3c4",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-476-calloc-no-null-check",
+      "cwe": "CWE-476",
+      "label": "true_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "violation-supported",
+      "propertyPack": "null-dereference",
+      "evidenceContractId": "vec-ba977a05b1a74a97609a",
+      "evidenceSha256": "0f7e173679f337cc3bf34861b747cd7773989d22b0b1765e95b40712fca03729",
+      "missingEvidence": [],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-efb6d29fa40f",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "cppcheck",
+      "ruleId": "nullPointerOutOfMemory",
+      "cwe": "CWE-476",
+      "label": "true_positive",
+      "tier": "likely",
+      "score": 0.728,
+      "evidenceOutcome": "violation-supported",
+      "propertyPack": "null-dereference",
+      "evidenceContractId": "vec-9af19223e8dead353c45",
+      "evidenceSha256": "1e67c2163d23389debbb28ce982e026289b92d10472af2ac2b1bd4b19525248e",
+      "missingEvidence": [],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-930a1114ad9c",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-125-memcpy-src-unbounded",
+      "cwe": "CWE-125",
+      "label": "false_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "extent-range",
+      "evidenceContractId": "vec-cb18fdb0e72f0d7e8474",
+      "evidenceSha256": "a0acafecd85e64b4c0841f6619ee3d1758973afa3e09022203307f4e758e933f",
+      "missingEvidence": [
+        "'ecma_typedarray_get_buffer' is not declared in the indexed workspace",
+        "structured control-flow coverage up to the sink (non-structured control flow)"
+      ],
+      "unsupportedConstructs": [
+        "non-structured control flow"
+      ]
+    },
+    {
+      "id": "alert-c558c2a97196",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-787-memset-overflow",
+      "cwe": "CWE-787",
+      "label": "false_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "bounded-safety-evidenced",
+      "propertyPack": "extent-range",
+      "evidenceContractId": "vec-e1380e030430a461c502",
+      "evidenceSha256": "bfe107e71ac92767fc9ca4381c49acfed265fa62fc79bdd278c62bf9322b2154",
+      "missingEvidence": [],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-67d68c431058",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-787-memset-overflow",
+      "cwe": "CWE-787",
+      "label": "false_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "bounded-safety-evidenced",
+      "propertyPack": "extent-range",
+      "evidenceContractId": "vec-0aca4c41b063fd974ddd",
+      "evidenceSha256": "4c02fe64fd191bbd438009fb05d4291acc636985349f150e2a517fb406837dc5",
+      "missingEvidence": [],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-0ae76911482d",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "cppcheck",
+      "ruleId": "invalidPrintfArgType_uint",
+      "cwe": "CWE-686",
+      "label": "true_positive",
+      "tier": "uncertain",
+      "score": 0.39999999999999997,
+      "evidenceOutcome": "violation-supported",
+      "propertyPack": "format-argument-type",
+      "evidenceContractId": "vec-adbf36479c172eae4307",
+      "evidenceSha256": "824313dc56c32498b685a67d3ed7038d174743944f067e7aa94cb952394403a9",
+      "missingEvidence": [],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-8ff35a1bd09c",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "cppcheck",
+      "ruleId": "autoVariables",
+      "cwe": "CWE-562",
+      "label": "true_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "unsupported",
+      "evidenceContractId": "vec-0d9f3f738889db9d0d90",
+      "evidenceSha256": "d6df4ad39e92f688d40cd2e56167df4933173c78e55f3f61d9593df442d510cb",
+      "missingEvidence": [
+        "a supported extent/range, allocation-arithmetic, null-dereference, format, or format-argument property pack"
+      ],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-1c9ff06bbdff",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "cppcheck",
+      "ruleId": "shiftTooManyBitsSigned",
+      "cwe": "CWE-758",
+      "label": "true_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "unsupported",
+      "evidenceContractId": "vec-a826a05a50f82331dfc2",
+      "evidenceSha256": "d1100ef80ba18c228545d5e6417828389a3d80caedbbaf02674975dc4f6fcddd",
+      "missingEvidence": [
+        "a supported extent/range, allocation-arithmetic, null-dereference, format, or format-argument property pack"
+      ],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-53248a9c9c90",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-476-calloc-no-null-check",
+      "cwe": "CWE-476",
+      "label": "false_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "bounded-safety-evidenced",
+      "propertyPack": "null-dereference",
+      "evidenceContractId": "vec-de7ba355acdc351b799b",
+      "evidenceSha256": "a9ae8c49632907a189ab805ec823d33dea8d6040b2db4a34e5f0aa11e4827d1d",
+      "missingEvidence": [],
+      "unsupportedConstructs": [
+        "non-structured control flow"
+      ]
+    },
+    {
+      "id": "alert-7041d057ae80",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "cppcheck",
+      "ruleId": "invalidPrintfArgType_sint",
+      "cwe": "CWE-686",
+      "label": "true_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "violation-supported",
+      "propertyPack": "format-argument-type",
+      "evidenceContractId": "vec-e09430c93332bd748aa3",
+      "evidenceSha256": "60815cabdaebee99064556b5439a91356ede80b29f7a82832f3859e4c6484142",
+      "missingEvidence": [],
+      "unsupportedConstructs": [
+        "non-structured control flow"
+      ]
+    },
+    {
+      "id": "alert-744263334e1a",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-476-calloc-no-null-check",
+      "cwe": "CWE-476",
+      "label": "false_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "bounded-safety-evidenced",
+      "propertyPack": "null-dereference",
+      "evidenceContractId": "vec-8b312f52e4822deafeeb",
+      "evidenceSha256": "5c461ee2adbc49ad1780e8524f82145adda7e0510c8048755b4c3fce33226859",
+      "missingEvidence": [],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-1a533b17d7a4",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-125-memmove-unbounded",
+      "cwe": "CWE-125",
+      "label": "true_positive",
+      "tier": "uncertain",
+      "score": 0.39999999999999997,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "extent-range",
+      "evidenceContractId": "vec-e30edce1d28ce188f93f",
+      "evidenceSha256": "a76c6749deaaa7dc85682a179d51910d76d22bbda42d313ac1a718415e5be4b3",
+      "missingEvidence": [
+        "exact scanner sink in the supplied function"
+      ],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-e30cfa882fb4",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-190-malloc-multiplication",
+      "cwe": "CWE-190",
+      "label": "true_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "allocation-arithmetic",
+      "evidenceContractId": "vec-a09a126f9b9ce489e4ef",
+      "evidenceSha256": "c4447d0cf8d36006e7556812e6df2baddabf9b4baebb2c6e56be48a0455fd677",
+      "missingEvidence": [
+        "'sizeof (Renode)' depends on a type's layout, which this analysis cannot determine",
+        "decisive allocation-arithmetic facts for the reported sink",
+        "structured control-flow coverage up to the sink (non-structured control flow)"
+      ],
+      "unsupportedConstructs": [
+        "preprocessor-controlled path",
+        "non-structured control flow"
+      ]
+    },
+    {
+      "id": "alert-023c7b0a9671",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "cppcheck",
+      "ruleId": "nullPointerOutOfResources",
+      "cwe": "CWE-476",
+      "label": "true_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "null-dereference",
+      "evidenceContractId": "vec-f9145ea207d07f1d4596",
+      "evidenceSha256": "b97efb9a9643464a4f4c65425e3125ef07dd8992bc67e6f0f53ebfc6d0c1cbdd",
+      "missingEvidence": [
+        "exact scanner sink in the supplied function"
+      ],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-170dd2641704",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-191-length-subtraction-as-size",
+      "cwe": "CWE-191",
+      "label": "false_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "allocation-arithmetic",
+      "evidenceContractId": "vec-5502b81dfaee570f85ff",
+      "evidenceSha256": "a0d7526a4474d0b3430b5544adea20f6192167a350b6be27c7fd66e943c2168b",
+      "missingEvidence": [
+        "'pass_value_p' is not a literal",
+        "decisive allocation-arithmetic facts for the reported sink",
+        "structured control-flow coverage up to the sink (non-structured control flow)"
+      ],
+      "unsupportedConstructs": [
+        "non-structured control flow"
+      ]
+    },
+    {
+      "id": "alert-a58ffa5a39a4",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "cppcheck",
+      "ruleId": "nullPointerOutOfMemory",
+      "cwe": "CWE-476",
+      "label": "true_positive",
+      "tier": "uncertain",
+      "score": 0.39999999999999997,
+      "evidenceOutcome": "violation-supported",
+      "propertyPack": "null-dereference",
+      "evidenceContractId": "vec-496cae2c3d97eadc9b8b",
+      "evidenceSha256": "91a3042bb3c90709cec1bb554a84fdf6fc11957cfac2fbb1b1697b3b690508a5",
+      "missingEvidence": [],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-5ee0b51972a7",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-190-malloc-addition",
+      "cwe": "CWE-190",
+      "label": "false_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "allocation-arithmetic",
+      "evidenceContractId": "vec-f7c11287f3fb926848b5",
+      "evidenceSha256": "aaa6136f6de5285c5a768571bb7d9dfbebece0fe697b41ca3b3dfecf68d25534",
+      "missingEvidence": [
+        "'length' is not a literal",
+        "decisive allocation-arithmetic facts for the reported sink"
+      ],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-9a9175c0e063",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "cppcheck",
+      "ruleId": "resourceLeak",
+      "cwe": "CWE-775",
+      "label": "true_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "unsupported",
+      "evidenceContractId": "vec-e75b7980a2d5bc1a0eb1",
+      "evidenceSha256": "289e062513ad39dfc48b88d0a6c167d90ff496c04eeb14f44e65d2daf52b556a",
+      "missingEvidence": [
+        "a supported extent/range, allocation-arithmetic, null-dereference, format, or format-argument property pack"
+      ],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-8d73a2466b82",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 1,
+      "resolvedCapacityCitations": [
+        "mapogcfiltercommon.c:44"
+      ],
+      "engine": "semgrep",
+      "ruleId": "cwe-119-sprintf-unsafe",
+      "cwe": "CWE-119",
+      "label": "false_positive",
+      "tier": "likely",
+      "score": 0.7363999999999999,
+      "evidenceOutcome": "bounded-safety-evidenced",
+      "propertyPack": "extent-range",
+      "evidenceContractId": "vec-ac8ddfe4d83b3421efb8",
+      "evidenceSha256": "be049a82f4df214510a979e21dd3f6ccb9928a8674bf248d893194e29df7dfb8",
+      "missingEvidence": [],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-289895402616",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "cppcheck",
+      "ruleId": "nullPointerOutOfMemory",
+      "cwe": "CWE-476",
+      "label": "true_positive",
+      "tier": "likely",
+      "score": 0.728,
+      "evidenceOutcome": "violation-supported",
+      "propertyPack": "null-dereference",
+      "evidenceContractId": "vec-6577289c86d4d791c5be",
+      "evidenceSha256": "bb64fdc26b12f2ac5beadbc9ee5be13c6782ae321057e1a91cc07ca2c78944e1",
+      "missingEvidence": [],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-b474de0eb007",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-476-malloc-no-null-check",
+      "cwe": "CWE-476",
+      "label": "false_positive",
+      "tier": "likely",
+      "score": 0.7489999999999999,
+      "evidenceOutcome": "bounded-safety-evidenced",
+      "propertyPack": "null-dereference",
+      "evidenceContractId": "vec-5f91dc614d6ff39cc190",
+      "evidenceSha256": "47aef9f2f806e430b3573d0c0eea5cea6326518318e040b9b5ff7f7ffbca8511",
+      "missingEvidence": [],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-e6fb0a5bf645",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "cppcheck",
+      "ruleId": "invalidPrintfArgType_sint",
+      "cwe": "CWE-686",
+      "label": "true_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "violation-supported",
+      "propertyPack": "format-argument-type",
+      "evidenceContractId": "vec-9d35b9fa7a9360bcd6a8",
+      "evidenceSha256": "22a1d58e6131f571cff49a4138b7f0750a01ec552048947d1713cd917b4d2783",
+      "missingEvidence": [],
+      "unsupportedConstructs": [
+        "non-structured control flow"
+      ]
+    },
+    {
+      "id": "alert-332929d64b29",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-787-memset-overflow",
+      "cwe": "CWE-787",
+      "label": "false_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "bounded-safety-evidenced",
+      "propertyPack": "extent-range",
+      "evidenceContractId": "vec-93c9ab5b41e3cdffe5c4",
+      "evidenceSha256": "654338b25671500d2433062b3b205df0a04e60e1573db2fb4b3f4ef3395d8614",
+      "missingEvidence": [],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-7d311a77a29d",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "cppcheck",
+      "ruleId": "dangerousTypeCast",
+      "cwe": "CWE-398",
+      "label": "true_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "unsupported",
+      "evidenceContractId": "vec-6e35973de13059606c9d",
+      "evidenceSha256": "f57c7eb3d95766e66956e2713d30973d3f82360e443f7d1f903f0259c7162906",
+      "missingEvidence": [
+        "a supported extent/range, allocation-arithmetic, null-dereference, format, or format-argument property pack"
+      ],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-781d8be39e40",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "cppcheck",
+      "ruleId": "nullPointerArithmeticRedundantCheck",
+      "cwe": "CWE-682",
+      "label": "true_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "unsupported",
+      "evidenceContractId": "vec-3dc8726e12e342e0a7d5",
+      "evidenceSha256": "c0b94c820fd32393329f4f5a87ad12fb9404fd8fbd80a1af678557042d0b2c8e",
+      "missingEvidence": [
+        "a supported extent/range, allocation-arithmetic, null-dereference, format, or format-argument property pack"
+      ],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-f242993cddd7",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-476-malloc-no-null-check",
+      "cwe": "CWE-476",
+      "label": "false_positive",
+      "tier": "likely",
+      "score": 0.7696000000000001,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "null-dereference",
+      "evidenceContractId": "vec-0921e14e953696a07919",
+      "evidenceSha256": "ff4709d655ba5d9753e6374e79a1033c348aace3251e1af551a987e805b6e20e",
+      "missingEvidence": [
+        "'dirptr' is allocated at 3 sites, none before the reported sink",
+        "decisive null-dereference facts for the reported sink",
+        "structured control-flow coverage up to the sink (non-structured control flow)"
+      ],
+      "unsupportedConstructs": [
+        "preprocessor-controlled path",
+        "non-structured control flow"
+      ]
+    },
+    {
+      "id": "alert-f90a1a90573f",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "semgrep",
+      "ruleId": "cwe-190-malloc-addition",
+      "cwe": "CWE-190",
+      "label": "true_positive",
+      "tier": "likely",
+      "score": 0.7196,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "allocation-arithmetic",
+      "evidenceContractId": "vec-ff2833d3c72fb81be33f",
+      "evidenceSha256": "4b22d2a6b9da6b14d4861aadf8de56fa4dc5e4a900d18d3431b67d5d12ba36a0",
+      "missingEvidence": [
+        "'sizeof (XcursorImage)' depends on a type's layout, which this analysis cannot determine",
+        "a concrete counterexample or proven capacity/extent contradiction"
+      ],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-6fd9e8580b2f",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "cppcheck",
+      "ruleId": "invalidscanf",
+      "cwe": "CWE-119",
+      "label": "true_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "extent-range",
+      "evidenceContractId": "vec-87e05d9f9bba02dc4989",
+      "evidenceSha256": "2f07e4d0c307447f0ad22d5c4b71b35bd1f17aa7cdc8e82b364e7f750812207c",
+      "missingEvidence": [
+        "decisive extent-range facts for the reported sink"
+      ],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-de3af0078a86",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 1,
+      "resolvedCapacityCitations": [
+        "mapogcfilter.c:2954"
+      ],
+      "engine": "semgrep",
+      "ruleId": "cwe-119-sprintf-unsafe",
+      "cwe": "CWE-119",
+      "label": "false_positive",
+      "tier": "likely",
+      "score": 0.7363999999999999,
+      "evidenceOutcome": "bounded-safety-evidenced",
+      "propertyPack": "extent-range",
+      "evidenceContractId": "vec-daf2901d43288545b91d",
+      "evidenceSha256": "5c58b4dde77357bf662929277481877bf3351c2d3b44dde8d1246a793e907fce",
+      "missingEvidence": [],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "alert-1d98357c234a",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "cppcheck",
+      "ruleId": "nullPointerOutOfMemory",
+      "cwe": "CWE-476",
+      "label": "true_positive",
+      "tier": "likely",
+      "score": 0.728,
+      "evidenceOutcome": "violation-supported",
+      "propertyPack": "null-dereference",
+      "evidenceContractId": "vec-95484387c94979c833d1",
+      "evidenceSha256": "0e3839bbe865d347ae28955692e71c96da31599af19d9fa1813e33c325ad61fe",
+      "missingEvidence": [],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "fixed-alert-03e182fd017f",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "cppcheck",
+      "ruleId": "uninitvar",
+      "cwe": "CWE-457",
+      "label": "true_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "unsupported",
+      "evidenceContractId": "vec-dd6bfc55a787ed8d812c",
+      "evidenceSha256": "8e1870d0d8145e8c269202d9b345cdfdfa0fd0137b08893f7e48dd1659b5e27a",
+      "missingEvidence": [
+        "a supported extent/range, allocation-arithmetic, null-dereference, format, or format-argument property pack"
+      ],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "fixed-alert-3f322e16899a",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "cppcheck",
+      "ruleId": "nullPointerOutOfMemory",
+      "cwe": "CWE-476",
+      "label": "true_positive",
+      "tier": "likely",
+      "score": 0.728,
+      "evidenceOutcome": "violation-supported",
+      "propertyPack": "null-dereference",
+      "evidenceContractId": "vec-c663a68fcd0a9987b05c",
+      "evidenceSha256": "adb26e256517e0c7d08b79b9ea9ea95abd9a97f2b68835e3c4b2da4a160cc0b4",
+      "missingEvidence": [],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "fixed-alert-142344a9aec7",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "cppcheck",
+      "ruleId": "resourceLeak",
+      "cwe": "CWE-775",
+      "label": "true_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "unsupported",
+      "evidenceContractId": "vec-4f253f17c4064a355539",
+      "evidenceSha256": "054498e11b4b77c955f96663c47427782b7e5a5e128b73407705dee9c7844853",
+      "missingEvidence": [
+        "a supported extent/range, allocation-arithmetic, null-dereference, format, or format-argument property pack"
+      ],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "fixed-alert-abec63943f09",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "cppcheck",
+      "ruleId": "uninitvar",
+      "cwe": "CWE-457",
+      "label": "false_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "unsupported",
+      "evidenceContractId": "vec-da4ff10679e2c1f5033a",
+      "evidenceSha256": "9cec917f236bcec0178f0c8043b687edd0529de7c44c3ac704b20ff69b4b6e40",
+      "missingEvidence": [
+        "a supported extent/range, allocation-arithmetic, null-dereference, format, or format-argument property pack"
+      ],
+      "unsupportedConstructs": [
+        "preprocessor-controlled path",
+        "non-structured control flow"
+      ]
+    },
+    {
+      "id": "fixed-alert-ad8c41a9fbb4",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "cppcheck",
+      "ruleId": "resourceLeak",
+      "cwe": "CWE-775",
+      "label": "true_positive",
+      "tier": "uncertain",
+      "score": 0.39999999999999997,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "unsupported",
+      "evidenceContractId": "vec-dce52e8d61583f208457",
+      "evidenceSha256": "836ed3c5dbfc9db592f325626b15565a586f5d97f38fd422719042157393c293",
+      "missingEvidence": [
+        "a supported extent/range, allocation-arithmetic, null-dereference, format, or format-argument property pack"
+      ],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "fixed-alert-cdd4b6c42e82",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "cppcheck",
+      "ruleId": "memleak",
+      "cwe": "CWE-401",
+      "label": "true_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "unsupported",
+      "evidenceContractId": "vec-d0f86608c5e4a8b01631",
+      "evidenceSha256": "71bbf5efd435798d0ff8494d0e12ded1bc5e21c05f3e38d63e3d9bfe9124d9c9",
+      "missingEvidence": [
+        "a supported extent/range, allocation-arithmetic, null-dereference, format, or format-argument property pack"
+      ],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "fixed-alert-9d7c458496ce",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "cppcheck",
+      "ruleId": "invalidPrintfArgType_sint",
+      "cwe": "CWE-686",
+      "label": "true_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "violation-supported",
+      "propertyPack": "format-argument-type",
+      "evidenceContractId": "vec-e09430c93332bd748aa3",
+      "evidenceSha256": "2c5a58f90f0de899e0dd10cdcda5de7274b99764e7b67ee760bc25276cdb00a0",
+      "missingEvidence": [],
+      "unsupportedConstructs": [
+        "non-structured control flow"
+      ]
+    },
+    {
+      "id": "fixed-alert-0d9d37fcb830",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "cppcheck",
+      "ruleId": "invalidPrintfArgType_sint",
+      "cwe": "CWE-686",
+      "label": "true_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "violation-supported",
+      "propertyPack": "format-argument-type",
+      "evidenceContractId": "vec-9d35b9fa7a9360bcd6a8",
+      "evidenceSha256": "4eb01dc34777f87611113b31daf987127b5136a54f60b587beaca074181980e8",
+      "missingEvidence": [],
+      "unsupportedConstructs": [
+        "non-structured control flow"
+      ]
+    },
+    {
+      "id": "fixed-alert-10be310e5542",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "cppcheck",
+      "ruleId": "nullPointerOutOfMemory",
+      "cwe": "CWE-476",
+      "label": "true_positive",
+      "tier": "uncertain",
+      "score": 0.39999999999999997,
+      "evidenceOutcome": "violation-supported",
+      "propertyPack": "null-dereference",
+      "evidenceContractId": "vec-aea76422d02f9691f1b8",
+      "evidenceSha256": "38fa801923b3f3f9a8bd25e15224969aa64b322fedde9e226a8ffebef41ab191",
+      "missingEvidence": [],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "fixed-alert-5ffb0c54f929",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "cppcheck",
+      "ruleId": "shiftTooManyBitsSigned",
+      "cwe": "CWE-758",
+      "label": "true_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "unsupported",
+      "evidenceContractId": "vec-a826a05a50f82331dfc2",
+      "evidenceSha256": "ebf81f16c1f699a01424e1c99d5d2fffbe92b68d296f2a05635919c621b1cc35",
+      "missingEvidence": [
+        "a supported extent/range, allocation-arithmetic, null-dereference, format, or format-argument property pack"
+      ],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "fixed-alert-7d9dd47ca902",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "cppcheck",
+      "ruleId": "uninitvar",
+      "cwe": "CWE-457",
+      "label": "false_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "unsupported",
+      "evidenceContractId": "vec-66173fd1e01f1775a0eb",
+      "evidenceSha256": "ed6c2980e36f9d04294bb8bf7e260f7eb8eda133255c1ba6dfe94dbbc3890598",
+      "missingEvidence": [
+        "a supported extent/range, allocation-arithmetic, null-dereference, format, or format-argument property pack"
+      ],
+      "unsupportedConstructs": [
+        "preprocessor-controlled path",
+        "non-structured control flow"
+      ]
+    },
+    {
+      "id": "fixed-alert-1e7c779fb9c7",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "cppcheck",
+      "ruleId": "nullPointerOutOfMemory",
+      "cwe": "CWE-476",
+      "label": "true_positive",
+      "tier": "likely",
+      "score": 0.728,
+      "evidenceOutcome": "violation-supported",
+      "propertyPack": "null-dereference",
+      "evidenceContractId": "vec-9af19223e8dead353c45",
+      "evidenceSha256": "a7bf4d0d02fbab99d81be445b44a21c2dca355f321edfbec64e5cdd7614d3040",
+      "missingEvidence": [],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "fixed-alert-b8f6ac851275",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "cppcheck",
+      "ruleId": "nullPointerArithmeticRedundantCheck",
+      "cwe": "CWE-682",
+      "label": "true_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "unsupported",
+      "evidenceContractId": "vec-3dc8726e12e342e0a7d5",
+      "evidenceSha256": "f2703091281c0870447624dbf980921cfa103136065e8e88ebb8e450b3e66730",
+      "missingEvidence": [
+        "a supported extent/range, allocation-arithmetic, null-dereference, format, or format-argument property pack"
+      ],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "fixed-alert-8ee945b8d42a",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "cppcheck",
+      "ruleId": "dangerousTypeCast",
+      "cwe": "CWE-398",
+      "label": "false_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "unsupported",
+      "evidenceContractId": "vec-277f81e0b298eb2efec2",
+      "evidenceSha256": "4020b4593ea1e7d7abc73c19bfb926dda3d8cccb8f8f6467f12e2fc56360cc19",
+      "missingEvidence": [
+        "a supported extent/range, allocation-arithmetic, null-dereference, format, or format-argument property pack"
+      ],
+      "unsupportedConstructs": [
+        "preprocessor-controlled path"
+      ]
+    },
+    {
+      "id": "fixed-alert-e32ebddb80cc",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "cppcheck",
+      "ruleId": "invalidPrintfArgType_sint",
+      "cwe": "CWE-686",
+      "label": "true_positive",
+      "tier": "uncertain",
+      "score": 0.39999999999999997,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "format-argument-type",
+      "evidenceContractId": "vec-240e48a7f874c7753388",
+      "evidenceSha256": "ad4395e6836a1d39289876101fca88d770d03d3bc760182ab47b9a64698a6195",
+      "missingEvidence": [
+        "exact scanner sink in the supplied function"
+      ],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "fixed-alert-db51853e62a9",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "cppcheck",
+      "ruleId": "nullPointerOutOfMemory",
+      "cwe": "CWE-476",
+      "label": "true_positive",
+      "tier": "likely",
+      "score": 0.728,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "null-dereference",
+      "evidenceContractId": "vec-9af19223e8dead353c45",
+      "evidenceSha256": "4004b10042853927732d2fcc38be2733b08cef068e9c34d1964a75475e61b497",
+      "missingEvidence": [
+        "exact scanner sink in the supplied function"
+      ],
+      "unsupportedConstructs": []
+    },
+    {
+      "id": "fixed-alert-73602654f8f8",
+      "contextIndexed": true,
+      "resolvedCapacityCount": 0,
+      "resolvedCapacityCitations": [],
+      "engine": "cppcheck",
+      "ruleId": "uninitvar",
+      "cwe": "CWE-457",
+      "label": "true_positive",
+      "tier": "uncertain",
+      "score": 0.35,
+      "evidenceOutcome": "unresolved",
+      "propertyPack": "unsupported",
+      "evidenceContractId": "vec-24e06a02fc0c9295e4cd",
+      "evidenceSha256": "e3223e45d25da244b0deec2a271fa28b0f40fff115b34ac9ddaeddf465b31f8e",
+      "missingEvidence": [
+        "a supported extent/range, allocation-arithmetic, null-dereference, format, or format-argument property pack"
+      ],
+      "unsupportedConstructs": [
+        "preprocessor-controlled path"
+      ]
+    }
+  ]
+}

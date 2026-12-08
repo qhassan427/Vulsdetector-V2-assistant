@@ -1,0 +1,57 @@
+{
+  "overlap": 35,
+  "agreements": 30,
+  "raw_agreement": 0.8571428571428571,
+  "expected_agreement": 0.39591836734693875,
+  "cohens_kappa": 0.7635135135135135,
+  "primary_counts": {
+    "true_positive": 17,
+    "uncertain": 14,
+    "false_positive": 4
+  },
+  "audit_counts": {
+    "true_positive": 15,
+    "uncertain": 15,
+    "false_positive": 5
+  },
+  "passes_raw_80_percent": true,
+  "passes_kappa_0_60": true,
+  "calibration_gate_passed": true,
+  "disagreements": [
+    {
+      "review_id": "counter-r3-002",
+      "primary": "true_positive",
+      "audit": "uncertain",
+      "primary_reason": "The outer loop condition requires length to be nonzero on entry to the body, and the flagged inner test occurs before the loop body changes length. Therefore the inner condition is necessarily true whenever reached.",
+      "audit_reason": "Whether the inner length test is identical to the loop condition depends on the unavailable PEEK macro expansions, which may consume bytes and change length before the flagged test."
+    },
+    {
+      "review_id": "counter-r3-004",
+      "primary": "true_positive",
+      "audit": "false_positive",
+      "primary_reason": "The address of the local capitem is stored in caller-owned compile_data. Although the normal completion path pops the link, compile_branch failure returns directly without restoring cd->open_caps, leaving it pointing at capitem after compile_regex returns.",
+      "audit_reason": "The local node is installed only while this invocation is active and is explicitly removed from the chain before the function can finish, so its address does not escape its lifetime in the shown flow."
+    },
+    {
+      "review_id": "counter-r3-010",
+      "primary": "true_positive",
+      "audit": "uncertain",
+      "primary_reason": "The code uses an old-style cast to reinterpret std::string character storage as Elf_Dyn objects and dereferences it. The packet provides no alignment guarantee for that storage as Elf_Dyn, so the flagged potentially invalid conversion is present.",
+      "audit_reason": "The cast may create alignment or object-lifetime problems, but the packet does not establish the string storage alignment or the construction contract of replaceSection/setSubstr needed to decide validity."
+    },
+    {
+      "review_id": "counter-r3-014",
+      "primary": "false_positive",
+      "audit": "true_positive",
+      "primary_reason": "Although assigning s does not update the caller's pointer, the returned pointer is intentionally consumed inside this function for subsequent parsing. The assignment therefore has a clear local effect and no evidence suggests the caller expects s itself to be updated.",
+      "audit_reason": "The return cursor is assigned to the by-value parameter s and s is never read afterward; only hm and len are used, making this assignment useless."
+    },
+    {
+      "review_id": "counter-r3-026",
+      "primary": "uncertain",
+      "audit": "false_positive",
+      "primary_reason": "cigar is declared without an initializer, but its address is passed to the unavailable _get_mem macro immediately before use. Without that macro expansion, the packet cannot establish whether cigar is assigned or remains uninitialized.",
+      "audit_reason": "The supplied macro expansion explicitly assigns the address into cigar before its subsequent use."
+    }
+  ]
+}

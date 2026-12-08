@@ -1,0 +1,186 @@
+[
+  {
+    "name": "negated_constant_safe",
+    "state": "complete",
+    "issues": [],
+    "findings": [
+      {
+        "cwe": "CWE-416",
+        "line": 2,
+        "entry": "Entry negated_constant_safe",
+        "message": "Possible use after free on a modeled path from negated_constant_safe; review the path and build configuration.",
+        "path": [
+          "Entry negated_constant_safe",
+          "Condition true",
+          "Free allocation",
+          "use after free"
+        ]
+      },
+      {
+        "cwe": "CWE-415",
+        "line": 2,
+        "entry": "Entry negated_constant_safe",
+        "message": "Possible double free on a modeled path from negated_constant_safe; review the path and build configuration.",
+        "path": [
+          "Entry negated_constant_safe",
+          "Condition true",
+          "Free allocation",
+          "double free"
+        ]
+      }
+    ],
+    "target": {
+      "pointerBytes": 8,
+      "intBytes": 4,
+      "longBytes": 4,
+      "longLongBytes": 8,
+      "shortBytes": 2,
+      "charBits": 8,
+      "sizeTBytes": 8
+    }
+  },
+  {
+    "name": "complementary_guard_safe",
+    "state": "complete",
+    "issues": [],
+    "findings": [
+      {
+        "cwe": "CWE-416",
+        "line": 2,
+        "entry": "Entry complementary_guard_safe",
+        "message": "Possible use after free on a modeled path from complementary_guard_safe; review the path and build configuration.",
+        "path": [
+          "Entry complementary_guard_safe",
+          "Condition true",
+          "Free allocation",
+          "Condition true",
+          "use after free"
+        ]
+      },
+      {
+        "cwe": "CWE-415",
+        "line": 2,
+        "entry": "Entry complementary_guard_safe",
+        "message": "Possible double free on a modeled path from complementary_guard_safe; review the path and build configuration.",
+        "path": [
+          "Entry complementary_guard_safe",
+          "Condition true",
+          "Free allocation",
+          "Condition true",
+          "double free"
+        ]
+      }
+    ],
+    "target": {
+      "pointerBytes": 8,
+      "intBytes": 4,
+      "longBytes": 4,
+      "longLongBytes": 8,
+      "shortBytes": 2,
+      "charBits": 8,
+      "sizeTBytes": 8
+    }
+  },
+  {
+    "name": "indirect_reassignment_safe",
+    "state": "partial",
+    "issues": [
+      "structural-unknown-alias",
+      "structural-unknown-extent",
+      "structural-unknown-alias"
+    ],
+    "findings": [
+      {
+        "cwe": "CWE-416",
+        "line": 3,
+        "entry": "Entry indirect_reassignment_safe",
+        "message": "Possible use after free on a modeled path from indirect_reassignment_safe; review the path and build configuration.",
+        "path": [
+          "Entry indirect_reassignment_safe",
+          "Free allocation",
+          "Call renew",
+          "use after free"
+        ]
+      },
+      {
+        "cwe": "CWE-415",
+        "line": 3,
+        "entry": "Entry indirect_reassignment_safe",
+        "message": "Possible double free on a modeled path from indirect_reassignment_safe; review the path and build configuration.",
+        "path": [
+          "Entry indirect_reassignment_safe",
+          "Free allocation",
+          "Call renew",
+          "double free"
+        ]
+      }
+    ],
+    "target": {
+      "pointerBytes": 8,
+      "intBytes": 4,
+      "longBytes": 4,
+      "longLongBytes": 8,
+      "shortBytes": 2,
+      "charBits": 8,
+      "sizeTBytes": 8
+    }
+  },
+  {
+    "name": "multidimensional_overflow",
+    "state": "complete",
+    "issues": [],
+    "findings": [
+      {
+        "cwe": "CWE-787",
+        "line": 2,
+        "entry": "Entry multidimensional_overflow",
+        "message": "Possible destination overflow on a modeled path from multidimensional_overflow; review the path and build configuration.",
+        "path": [
+          "Entry multidimensional_overflow",
+          "destination overflow"
+        ]
+      }
+    ],
+    "target": {
+      "pointerBytes": 8,
+      "intBytes": 4,
+      "longBytes": 4,
+      "longLongBytes": 8,
+      "shortBytes": 2,
+      "charBits": 8,
+      "sizeTBytes": 8
+    }
+  },
+  {
+    "name": "lhs_call_lifetime",
+    "state": "partial",
+    "issues": [
+      "structural-unknown-alias"
+    ],
+    "findings": [],
+    "target": {
+      "pointerBytes": 8,
+      "intBytes": 4,
+      "longBytes": 4,
+      "longLongBytes": 8,
+      "shortBytes": 2,
+      "charBits": 8,
+      "sizeTBytes": 8
+    }
+  },
+  {
+    "name": "member_lifetime",
+    "state": "complete",
+    "issues": [],
+    "findings": [],
+    "target": {
+      "pointerBytes": 8,
+      "intBytes": 4,
+      "longBytes": 4,
+      "longLongBytes": 8,
+      "shortBytes": 2,
+      "charBits": 8,
+      "sizeTBytes": 8
+    }
+  }
+]

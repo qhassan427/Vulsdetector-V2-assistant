@@ -1,0 +1,252 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-08-28T06:47:46.693Z",
+  "evidenceSource": ".vulsdetector-tmp\\codeql-path-coverage-spike-chunks\\evidence-chunk-4.json",
+  "corpusRoot": "..\\..\\..\\..\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\juliet-cpp-1.3",
+  "querySuite": "codeql/cpp-queries:codeql-suites/cpp-security-extended.qls",
+  "lineTolerance": 3,
+  "groupsTotal": 4,
+  "groupsProcessed": 4,
+  "alertsTotal": 19,
+  "counts": {
+    "no-codeql-result": 17,
+    "path-found": 2
+  },
+  "byFamily": {
+    "CWE476_NULL_Pointer_Dereference": {
+      "total": 19,
+      "pathFound": 2
+    }
+  },
+  "failures": [],
+  "alerts": [
+    {
+      "family": "CWE476_NULL_Pointer_Dereference",
+      "file": "testcases/CWE476_NULL_Pointer_Dereference/CWE476_NULL_Pointer_Dereference__deref_after_check_12.c",
+      "function": "CWE476_NULL_Pointer_Dereference__deref_after_check_12_bad",
+      "line": 29,
+      "cwe": "CWE-476",
+      "ruleId": "nullPointer",
+      "engine": "cppcheck",
+      "absFile": "D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\juliet-cpp-1.3\\testcases\\CWE476_NULL_Pointer_Dereference\\CWE476_NULL_Pointer_Dereference__deref_after_check_12.c",
+      "outcome": "no-codeql-result",
+      "pathLength": null
+    },
+    {
+      "family": "CWE476_NULL_Pointer_Dereference",
+      "file": "testcases/CWE476_NULL_Pointer_Dereference/CWE476_NULL_Pointer_Dereference__null_check_after_deref_11.c",
+      "function": "CWE476_NULL_Pointer_Dereference__null_check_after_deref_11_bad",
+      "line": 26,
+      "cwe": "CWE-476",
+      "ruleId": "rules.cwe-476-malloc-deref-star",
+      "engine": "semgrep",
+      "absFile": "D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\juliet-cpp-1.3\\testcases\\CWE476_NULL_Pointer_Dereference\\CWE476_NULL_Pointer_Dereference__null_check_after_deref_11.c",
+      "outcome": "no-codeql-result",
+      "pathLength": null
+    },
+    {
+      "family": "CWE476_NULL_Pointer_Dereference",
+      "file": "testcases/CWE476_NULL_Pointer_Dereference/CWE476_NULL_Pointer_Dereference__null_check_after_deref_11.c",
+      "function": "CWE476_NULL_Pointer_Dereference__null_check_after_deref_11_bad",
+      "line": 27,
+      "cwe": "CWE-476",
+      "ruleId": "nullPointerOutOfMemory",
+      "engine": "cppcheck",
+      "absFile": "D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\juliet-cpp-1.3\\testcases\\CWE476_NULL_Pointer_Dereference\\CWE476_NULL_Pointer_Dereference__null_check_after_deref_11.c",
+      "outcome": "path-found",
+      "pathLength": 2
+    },
+    {
+      "family": "CWE476_NULL_Pointer_Dereference",
+      "file": "testcases/CWE476_NULL_Pointer_Dereference/CWE476_NULL_Pointer_Dereference__null_check_after_deref_11.c",
+      "function": "CWE476_NULL_Pointer_Dereference__null_check_after_deref_11_bad",
+      "line": 28,
+      "cwe": "CWE-476",
+      "ruleId": "nullPointerOutOfMemory",
+      "engine": "cppcheck",
+      "absFile": "D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\juliet-cpp-1.3\\testcases\\CWE476_NULL_Pointer_Dereference\\CWE476_NULL_Pointer_Dereference__null_check_after_deref_11.c",
+      "outcome": "path-found",
+      "pathLength": 2
+    },
+    {
+      "family": "CWE476_NULL_Pointer_Dereference",
+      "file": "testcases/CWE476_NULL_Pointer_Dereference/CWE476_NULL_Pointer_Dereference__null_check_after_deref_11.c",
+      "function": "CWE476_NULL_Pointer_Dereference__null_check_after_deref_11_bad",
+      "line": 34,
+      "cwe": "CWE-476",
+      "ruleId": "nullPointerOutOfMemory",
+      "engine": "cppcheck",
+      "absFile": "D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\juliet-cpp-1.3\\testcases\\CWE476_NULL_Pointer_Dereference\\CWE476_NULL_Pointer_Dereference__null_check_after_deref_11.c",
+      "outcome": "no-codeql-result",
+      "pathLength": null
+    },
+    {
+      "family": "CWE476_NULL_Pointer_Dereference",
+      "file": "testcases/CWE476_NULL_Pointer_Dereference/CWE476_NULL_Pointer_Dereference__null_check_after_deref_11.c",
+      "function": "good1",
+      "line": 55,
+      "cwe": "CWE-476",
+      "ruleId": "rules.cwe-476-malloc-deref-star",
+      "engine": "semgrep",
+      "absFile": "D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\juliet-cpp-1.3\\testcases\\CWE476_NULL_Pointer_Dereference\\CWE476_NULL_Pointer_Dereference__null_check_after_deref_11.c",
+      "outcome": "no-codeql-result",
+      "pathLength": null
+    },
+    {
+      "family": "CWE476_NULL_Pointer_Dereference",
+      "file": "testcases/CWE476_NULL_Pointer_Dereference/CWE476_NULL_Pointer_Dereference__null_check_after_deref_11.c",
+      "function": "good1",
+      "line": 55,
+      "cwe": "CWE-476",
+      "ruleId": "rules.cwe-476-malloc-deref-star",
+      "engine": "semgrep",
+      "absFile": "D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\juliet-cpp-1.3\\testcases\\CWE476_NULL_Pointer_Dereference\\CWE476_NULL_Pointer_Dereference__null_check_after_deref_11.c",
+      "outcome": "no-codeql-result",
+      "pathLength": null
+    },
+    {
+      "family": "CWE476_NULL_Pointer_Dereference",
+      "file": "testcases/CWE476_NULL_Pointer_Dereference/CWE476_NULL_Pointer_Dereference__null_check_after_deref_11.c",
+      "function": "good1",
+      "line": 56,
+      "cwe": "CWE-476",
+      "ruleId": "nullPointerOutOfMemory",
+      "engine": "cppcheck",
+      "absFile": "D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\juliet-cpp-1.3\\testcases\\CWE476_NULL_Pointer_Dereference\\CWE476_NULL_Pointer_Dereference__null_check_after_deref_11.c",
+      "outcome": "no-codeql-result",
+      "pathLength": null
+    },
+    {
+      "family": "CWE476_NULL_Pointer_Dereference",
+      "file": "testcases/CWE476_NULL_Pointer_Dereference/CWE476_NULL_Pointer_Dereference__null_check_after_deref_11.c",
+      "function": "good1",
+      "line": 57,
+      "cwe": "CWE-476",
+      "ruleId": "nullPointerOutOfMemory",
+      "engine": "cppcheck",
+      "absFile": "D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\juliet-cpp-1.3\\testcases\\CWE476_NULL_Pointer_Dereference\\CWE476_NULL_Pointer_Dereference__null_check_after_deref_11.c",
+      "outcome": "no-codeql-result",
+      "pathLength": null
+    },
+    {
+      "family": "CWE476_NULL_Pointer_Dereference",
+      "file": "testcases/CWE476_NULL_Pointer_Dereference/CWE476_NULL_Pointer_Dereference__null_check_after_deref_11.c",
+      "function": "good1",
+      "line": 59,
+      "cwe": "CWE-476",
+      "ruleId": "nullPointerOutOfMemory",
+      "engine": "cppcheck",
+      "absFile": "D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\juliet-cpp-1.3\\testcases\\CWE476_NULL_Pointer_Dereference\\CWE476_NULL_Pointer_Dereference__null_check_after_deref_11.c",
+      "outcome": "no-codeql-result",
+      "pathLength": null
+    },
+    {
+      "family": "CWE476_NULL_Pointer_Dereference",
+      "file": "testcases/CWE476_NULL_Pointer_Dereference/CWE476_NULL_Pointer_Dereference__null_check_after_deref_11.c",
+      "function": "good1",
+      "line": 60,
+      "cwe": "CWE-476",
+      "ruleId": "nullPointerOutOfMemory",
+      "engine": "cppcheck",
+      "absFile": "D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\juliet-cpp-1.3\\testcases\\CWE476_NULL_Pointer_Dereference\\CWE476_NULL_Pointer_Dereference__null_check_after_deref_11.c",
+      "outcome": "no-codeql-result",
+      "pathLength": null
+    },
+    {
+      "family": "CWE476_NULL_Pointer_Dereference",
+      "file": "testcases/CWE476_NULL_Pointer_Dereference/CWE476_NULL_Pointer_Dereference__null_check_after_deref_11.c",
+      "function": "good2",
+      "line": 72,
+      "cwe": "CWE-476",
+      "ruleId": "rules.cwe-476-malloc-deref-star",
+      "engine": "semgrep",
+      "absFile": "D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\juliet-cpp-1.3\\testcases\\CWE476_NULL_Pointer_Dereference\\CWE476_NULL_Pointer_Dereference__null_check_after_deref_11.c",
+      "outcome": "no-codeql-result",
+      "pathLength": null
+    },
+    {
+      "family": "CWE476_NULL_Pointer_Dereference",
+      "file": "testcases/CWE476_NULL_Pointer_Dereference/CWE476_NULL_Pointer_Dereference__null_check_after_deref_11.c",
+      "function": "good2",
+      "line": 72,
+      "cwe": "CWE-476",
+      "ruleId": "rules.cwe-476-malloc-deref-star",
+      "engine": "semgrep",
+      "absFile": "D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\juliet-cpp-1.3\\testcases\\CWE476_NULL_Pointer_Dereference\\CWE476_NULL_Pointer_Dereference__null_check_after_deref_11.c",
+      "outcome": "no-codeql-result",
+      "pathLength": null
+    },
+    {
+      "family": "CWE476_NULL_Pointer_Dereference",
+      "file": "testcases/CWE476_NULL_Pointer_Dereference/CWE476_NULL_Pointer_Dereference__null_check_after_deref_11.c",
+      "function": "good2",
+      "line": 73,
+      "cwe": "CWE-476",
+      "ruleId": "nullPointerOutOfMemory",
+      "engine": "cppcheck",
+      "absFile": "D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\juliet-cpp-1.3\\testcases\\CWE476_NULL_Pointer_Dereference\\CWE476_NULL_Pointer_Dereference__null_check_after_deref_11.c",
+      "outcome": "no-codeql-result",
+      "pathLength": null
+    },
+    {
+      "family": "CWE476_NULL_Pointer_Dereference",
+      "file": "testcases/CWE476_NULL_Pointer_Dereference/CWE476_NULL_Pointer_Dereference__null_check_after_deref_11.c",
+      "function": "good2",
+      "line": 74,
+      "cwe": "CWE-476",
+      "ruleId": "nullPointerOutOfMemory",
+      "engine": "cppcheck",
+      "absFile": "D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\juliet-cpp-1.3\\testcases\\CWE476_NULL_Pointer_Dereference\\CWE476_NULL_Pointer_Dereference__null_check_after_deref_11.c",
+      "outcome": "no-codeql-result",
+      "pathLength": null
+    },
+    {
+      "family": "CWE476_NULL_Pointer_Dereference",
+      "file": "testcases/CWE476_NULL_Pointer_Dereference/CWE476_NULL_Pointer_Dereference__null_check_after_deref_11.c",
+      "function": "good2",
+      "line": 76,
+      "cwe": "CWE-476",
+      "ruleId": "nullPointerOutOfMemory",
+      "engine": "cppcheck",
+      "absFile": "D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\juliet-cpp-1.3\\testcases\\CWE476_NULL_Pointer_Dereference\\CWE476_NULL_Pointer_Dereference__null_check_after_deref_11.c",
+      "outcome": "no-codeql-result",
+      "pathLength": null
+    },
+    {
+      "family": "CWE476_NULL_Pointer_Dereference",
+      "file": "testcases/CWE476_NULL_Pointer_Dereference/CWE476_NULL_Pointer_Dereference__null_check_after_deref_11.c",
+      "function": "good2",
+      "line": 77,
+      "cwe": "CWE-476",
+      "ruleId": "nullPointerOutOfMemory",
+      "engine": "cppcheck",
+      "absFile": "D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\juliet-cpp-1.3\\testcases\\CWE476_NULL_Pointer_Dereference\\CWE476_NULL_Pointer_Dereference__null_check_after_deref_11.c",
+      "outcome": "no-codeql-result",
+      "pathLength": null
+    },
+    {
+      "family": "CWE476_NULL_Pointer_Dereference",
+      "file": "testcases/CWE476_NULL_Pointer_Dereference/CWE476_NULL_Pointer_Dereference__int64_t_03.c",
+      "function": "CWE476_NULL_Pointer_Dereference__int64_t_03_bad",
+      "line": 35,
+      "cwe": "CWE-476",
+      "ruleId": "nullPointer",
+      "engine": "cppcheck",
+      "absFile": "D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\juliet-cpp-1.3\\testcases\\CWE476_NULL_Pointer_Dereference\\CWE476_NULL_Pointer_Dereference__int64_t_03.c",
+      "outcome": "no-codeql-result",
+      "pathLength": null
+    },
+    {
+      "family": "CWE476_NULL_Pointer_Dereference",
+      "file": "testcases/CWE476_NULL_Pointer_Dereference/CWE476_NULL_Pointer_Dereference__int64_t_12.c",
+      "function": "CWE476_NULL_Pointer_Dereference__int64_t_12_bad",
+      "line": 43,
+      "cwe": "CWE-476",
+      "ruleId": "nullPointer",
+      "engine": "cppcheck",
+      "absFile": "D:\\FYP\\vulsdetector-extension\\vulsdetector\\.vulsdetector-tmp\\juliet-cpp-1.3\\testcases\\CWE476_NULL_Pointer_Dereference\\CWE476_NULL_Pointer_Dereference__int64_t_12.c",
+      "outcome": "no-codeql-result",
+      "pathLength": null
+    }
+  ]
+}

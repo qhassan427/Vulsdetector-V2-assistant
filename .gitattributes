@@ -1,0 +1,22 @@
+scripts/codex/*.sh text eol=lf
+
+# Preserve document and image bytes; these are not text diffs.
+*.pdf binary
+*.docx binary
+*.pptx binary
+*.vsix binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+
+# Preserve original fixture formatting and historical evidence hashes.
+Test/nist-juliet-good-small/** -whitespace
+task-evidence/** -whitespace
+
+# Panel evaluation packets are hashed byte-for-byte by panel_evaluation_test/panel_rehearsal_test;
+# keep LF in the working tree regardless of core.autocrlf.
+vulsdetector-extension/vulsdetector/evaluation/panel-evaluation/** -text
+
+# Repair-verification fixtures are hashed by scripts/golden/verification.golden.json;
+# keep LF in the working tree regardless of core.autocrlf.
+vulsdetector-extension/vulsdetector/scripts/fixtures/verification/** text eol=lf

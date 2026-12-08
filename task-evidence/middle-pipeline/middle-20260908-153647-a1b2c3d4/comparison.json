@@ -1,0 +1,1052 @@
+{
+  "rankingComparison": {
+    "timestamp": "2026-09-08T10:56:48.221Z",
+    "totalFindings": 1862,
+    "totalGroups": 1839,
+    "eligibleUnresolvedGroups": 1583,
+    "metrics": {
+      "top_5": {
+        "k": 5,
+        "overlap": 0,
+        "overlapPercent": 0,
+        "r0DistinctSites": 5,
+        "r1DistinctSites": 5,
+        "r0PrecisionAtK": "unlabelled",
+        "r1PrecisionAtK": "unlabelled"
+      },
+      "top_10": {
+        "k": 10,
+        "overlap": 3,
+        "overlapPercent": 30,
+        "r0DistinctSites": 10,
+        "r1DistinctSites": 10,
+        "r0PrecisionAtK": "unlabelled",
+        "r1PrecisionAtK": "unlabelled"
+      },
+      "top_20": {
+        "k": 20,
+        "overlap": 7,
+        "overlapPercent": 35,
+        "r0DistinctSites": 20,
+        "r1DistinctSites": 20,
+        "r0PrecisionAtK": "unlabelled",
+        "r1PrecisionAtK": "unlabelled"
+      }
+    },
+    "r0Top20Groups": [
+      {
+        "rank": 1,
+        "groupKey": "toys/pending/crontab.c:205:CWE-415",
+        "size": 2,
+        "leadFile": "toys/pending/crontab.c",
+        "leadLine": 205,
+        "leadCwe": "CWE-415",
+        "leadRuleId": "rules.cwe-415-double-free",
+        "leadStatus": "undecided",
+        "leadPriorityScore": 0.8158000000000001,
+        "leadLadderTier": "likely",
+        "leadHasCondition": false,
+        "allUnresolved": true
+      },
+      {
+        "rank": 2,
+        "groupKey": "toys/pending/modprobe.c:162:CWE-415",
+        "size": 1,
+        "leadFile": "toys/pending/modprobe.c",
+        "leadLine": 162,
+        "leadCwe": "CWE-415",
+        "leadRuleId": "rules.cwe-415-double-free-alias",
+        "leadStatus": "undecided",
+        "leadPriorityScore": 0.8158000000000001,
+        "leadLadderTier": "likely",
+        "leadHasCondition": false,
+        "allUnresolved": true
+      },
+      {
+        "rank": 3,
+        "groupKey": "toys/pending/modprobe.c:167:CWE-415",
+        "size": 1,
+        "leadFile": "toys/pending/modprobe.c",
+        "leadLine": 167,
+        "leadCwe": "CWE-415",
+        "leadRuleId": "rules.cwe-415-double-free-alias",
+        "leadStatus": "undecided",
+        "leadPriorityScore": 0.8158000000000001,
+        "leadLadderTier": "likely",
+        "leadHasCondition": false,
+        "allUnresolved": true
+      },
+      {
+        "rank": 4,
+        "groupKey": "toys/pending/sh.c:4001:CWE-416",
+        "size": 1,
+        "leadFile": "toys/pending/sh.c",
+        "leadLine": 4001,
+        "leadCwe": "CWE-416",
+        "leadRuleId": "rules.cwe-416-use-after-free-call-arg",
+        "leadStatus": "undecided",
+        "leadPriorityScore": 0.8158000000000001,
+        "leadLadderTier": "likely",
+        "leadHasCondition": false,
+        "allUnresolved": true
+      },
+      {
+        "rank": 5,
+        "groupKey": "toys/pending/sh.c:4088:CWE-416",
+        "size": 3,
+        "leadFile": "toys/pending/sh.c",
+        "leadLine": 4088,
+        "leadCwe": "CWE-416",
+        "leadRuleId": "rules.cwe-416-use-after-free-call-arg",
+        "leadStatus": "undecided",
+        "leadPriorityScore": 0.8158000000000001,
+        "leadLadderTier": "likely",
+        "leadHasCondition": false,
+        "allUnresolved": true
+      },
+      {
+        "rank": 6,
+        "groupKey": "toys/other/pmap.c:46:CWE-416",
+        "size": 1,
+        "leadFile": "toys/other/pmap.c",
+        "leadLine": 46,
+        "leadCwe": "CWE-416",
+        "leadRuleId": "rules.cwe-416-use-after-free-call-arg",
+        "leadStatus": "undecided",
+        "leadPriorityScore": 0.8116,
+        "leadLadderTier": "likely",
+        "leadHasCondition": false,
+        "allUnresolved": true
+      },
+      {
+        "rank": 7,
+        "groupKey": "toys/pending/sh.c:4489:CWE-416",
+        "size": 2,
+        "leadFile": "toys/pending/sh.c",
+        "leadLine": 4489,
+        "leadCwe": "CWE-416",
+        "leadRuleId": "rules.cwe-416-use-after-free-call-arg",
+        "leadStatus": "undecided",
+        "leadPriorityScore": 0.8116,
+        "leadLadderTier": "likely",
+        "leadHasCondition": false,
+        "allUnresolved": true
+      },
+      {
+        "rank": 8,
+        "groupKey": "scripts/mkflags.c:107:CWE-476",
+        "size": 2,
+        "leadFile": "scripts/mkflags.c",
+        "leadLine": 107,
+        "leadCwe": "CWE-476",
+        "leadRuleId": "rules.cwe-476-calloc-no-null-check",
+        "leadStatus": "proved-unsafe",
+        "leadPriorityScore": 0.7989999999999999,
+        "leadLadderTier": "likely",
+        "leadHasCondition": false,
+        "allUnresolved": false
+      },
+      {
+        "rank": 9,
+        "groupKey": "lib/lib.c:1145:CWE-119",
+        "size": 1,
+        "leadFile": "lib/lib.c",
+        "leadLine": 1145,
+        "leadCwe": "CWE-119",
+        "leadRuleId": "rules.cwe-119-sprintf-unsafe",
+        "leadStatus": "proved-safe",
+        "leadPriorityScore": 0.7864,
+        "leadLadderTier": "likely",
+        "leadHasCondition": false,
+        "allUnresolved": false
+      },
+      {
+        "rank": 10,
+        "groupKey": "lib/lib.c:1166:CWE-119",
+        "size": 1,
+        "leadFile": "lib/lib.c",
+        "leadLine": 1166,
+        "leadCwe": "CWE-119",
+        "leadRuleId": "rules.cwe-119-sprintf-unsafe",
+        "leadStatus": "proved-safe",
+        "leadPriorityScore": 0.7864,
+        "leadLadderTier": "likely",
+        "leadHasCondition": false,
+        "allUnresolved": false
+      },
+      {
+        "rank": 11,
+        "groupKey": "lib/lib.c:268:CWE-119",
+        "size": 1,
+        "leadFile": "lib/lib.c",
+        "leadLine": 268,
+        "leadCwe": "CWE-119",
+        "leadRuleId": "rules.cwe-119-sprintf-unsafe",
+        "leadStatus": "undecided",
+        "leadPriorityScore": 0.7864,
+        "leadLadderTier": "likely",
+        "leadHasCondition": false,
+        "allUnresolved": true
+      },
+      {
+        "rank": 12,
+        "groupKey": "lib/lib.c:273:CWE-120",
+        "size": 1,
+        "leadFile": "lib/lib.c",
+        "leadLine": 273,
+        "leadCwe": "CWE-120",
+        "leadRuleId": "rules.cwe-120-strcpy-unsafe",
+        "leadStatus": "undecided",
+        "leadPriorityScore": 0.7864,
+        "leadLadderTier": "likely",
+        "leadHasCondition": false,
+        "allUnresolved": true
+      },
+      {
+        "rank": 13,
+        "groupKey": "scripts/mkflags.c:220:CWE-119",
+        "size": 1,
+        "leadFile": "scripts/mkflags.c",
+        "leadLine": 220,
+        "leadCwe": "CWE-119",
+        "leadRuleId": "rules.cwe-119-sprintf-unsafe",
+        "leadStatus": "undecided",
+        "leadPriorityScore": 0.7864,
+        "leadLadderTier": "likely",
+        "leadHasCondition": false,
+        "allUnresolved": true
+      },
+      {
+        "rank": 14,
+        "groupKey": "scripts/mkflags.c:227:CWE-119",
+        "size": 1,
+        "leadFile": "scripts/mkflags.c",
+        "leadLine": 227,
+        "leadCwe": "CWE-119",
+        "leadRuleId": "rules.cwe-119-sprintf-unsafe",
+        "leadStatus": "undecided",
+        "leadPriorityScore": 0.7864,
+        "leadLadderTier": "likely",
+        "leadHasCondition": false,
+        "allUnresolved": true
+      },
+      {
+        "rank": 15,
+        "groupKey": "scripts/mkflags.c:243:CWE-119",
+        "size": 1,
+        "leadFile": "scripts/mkflags.c",
+        "leadLine": 243,
+        "leadCwe": "CWE-119",
+        "leadRuleId": "rules.cwe-119-sprintf-unsafe",
+        "leadStatus": "undecided",
+        "leadPriorityScore": 0.7864,
+        "leadLadderTier": "likely",
+        "leadHasCondition": false,
+        "allUnresolved": true
+      },
+      {
+        "rank": 16,
+        "groupKey": "scripts/mkflags.c:247:CWE-119",
+        "size": 1,
+        "leadFile": "scripts/mkflags.c",
+        "leadLine": 247,
+        "leadCwe": "CWE-119",
+        "leadRuleId": "rules.cwe-119-sprintf-unsafe",
+        "leadStatus": "undecided",
+        "leadPriorityScore": 0.7864,
+        "leadLadderTier": "likely",
+        "leadHasCondition": false,
+        "allUnresolved": true
+      },
+      {
+        "rank": 17,
+        "groupKey": "toys/net/ifconfig.c:465:CWE-119",
+        "size": 1,
+        "leadFile": "toys/net/ifconfig.c",
+        "leadLine": 465,
+        "leadCwe": "CWE-119",
+        "leadRuleId": "rules.cwe-119-sprintf-unsafe",
+        "leadStatus": "undecided",
+        "leadPriorityScore": 0.7864,
+        "leadLadderTier": "likely",
+        "leadHasCondition": true,
+        "allUnresolved": true
+      },
+      {
+        "rank": 18,
+        "groupKey": "toys/net/netstat.c:226:CWE-119",
+        "size": 1,
+        "leadFile": "toys/net/netstat.c",
+        "leadLine": 226,
+        "leadCwe": "CWE-119",
+        "leadRuleId": "rules.cwe-119-sprintf-unsafe",
+        "leadStatus": "undecided",
+        "leadPriorityScore": 0.7864,
+        "leadLadderTier": "likely",
+        "leadHasCondition": true,
+        "allUnresolved": true
+      },
+      {
+        "rank": 19,
+        "groupKey": "toys/net/rfkill.c:85:CWE-119",
+        "size": 1,
+        "leadFile": "toys/net/rfkill.c",
+        "leadLine": 85,
+        "leadCwe": "CWE-119",
+        "leadRuleId": "rules.cwe-119-sprintf-unsafe",
+        "leadStatus": "proved-safe",
+        "leadPriorityScore": 0.7864,
+        "leadLadderTier": "likely",
+        "leadHasCondition": false,
+        "allUnresolved": false
+      },
+      {
+        "rank": 20,
+        "groupKey": "toys/other/help.c:68:CWE-119",
+        "size": 1,
+        "leadFile": "toys/other/help.c",
+        "leadLine": 68,
+        "leadCwe": "CWE-119",
+        "leadRuleId": "rules.cwe-119-sprintf-unsafe",
+        "leadStatus": "undecided",
+        "leadPriorityScore": 0.7864,
+        "leadLadderTier": "likely",
+        "leadHasCondition": true,
+        "allUnresolved": true
+      }
+    ],
+    "r1Top20Groups": [
+      {
+        "rank": 1,
+        "groupKey": "toys/net/ifconfig.c:465:CWE-119",
+        "size": 1,
+        "leadFile": "toys/net/ifconfig.c",
+        "leadLine": 465,
+        "leadCwe": "CWE-119",
+        "leadRuleId": "rules.cwe-119-sprintf-unsafe",
+        "leadStatus": "undecided",
+        "leadPriorityScore": 0.7864,
+        "leadLadderTier": "likely",
+        "leadHasCondition": true,
+        "allUnresolved": true
+      },
+      {
+        "rank": 2,
+        "groupKey": "toys/net/netstat.c:226:CWE-119",
+        "size": 1,
+        "leadFile": "toys/net/netstat.c",
+        "leadLine": 226,
+        "leadCwe": "CWE-119",
+        "leadRuleId": "rules.cwe-119-sprintf-unsafe",
+        "leadStatus": "undecided",
+        "leadPriorityScore": 0.7864,
+        "leadLadderTier": "likely",
+        "leadHasCondition": true,
+        "allUnresolved": true
+      },
+      {
+        "rank": 3,
+        "groupKey": "toys/other/help.c:68:CWE-119",
+        "size": 1,
+        "leadFile": "toys/other/help.c",
+        "leadLine": 68,
+        "leadCwe": "CWE-119",
+        "leadRuleId": "rules.cwe-119-sprintf-unsafe",
+        "leadStatus": "undecided",
+        "leadPriorityScore": 0.7864,
+        "leadLadderTier": "likely",
+        "leadHasCondition": true,
+        "allUnresolved": true
+      },
+      {
+        "rank": 4,
+        "groupKey": "toys/other/modinfo.c:67:CWE-119",
+        "size": 1,
+        "leadFile": "toys/other/modinfo.c",
+        "leadLine": 67,
+        "leadCwe": "CWE-119",
+        "leadRuleId": "rules.cwe-119-sprintf-unsafe",
+        "leadStatus": "undecided",
+        "leadPriorityScore": 0.7864,
+        "leadLadderTier": "likely",
+        "leadHasCondition": true,
+        "allUnresolved": true
+      },
+      {
+        "rank": 5,
+        "groupKey": "toys/other/pmap.c:49:CWE-119",
+        "size": 1,
+        "leadFile": "toys/other/pmap.c",
+        "leadLine": 49,
+        "leadCwe": "CWE-119",
+        "leadRuleId": "rules.cwe-119-sprintf-unsafe",
+        "leadStatus": "undecided",
+        "leadPriorityScore": 0.7864,
+        "leadLadderTier": "likely",
+        "leadHasCondition": true,
+        "allUnresolved": true
+      },
+      {
+        "rank": 6,
+        "groupKey": "toys/other/pmap.c:69:CWE-120",
+        "size": 1,
+        "leadFile": "toys/other/pmap.c",
+        "leadLine": 69,
+        "leadCwe": "CWE-120",
+        "leadRuleId": "rules.cwe-120-strcpy-unsafe",
+        "leadStatus": "undecided",
+        "leadPriorityScore": 0.7864,
+        "leadLadderTier": "likely",
+        "leadHasCondition": true,
+        "allUnresolved": true
+      },
+      {
+        "rank": 7,
+        "groupKey": "toys/other/watch.c:77:CWE-119",
+        "size": 1,
+        "leadFile": "toys/other/watch.c",
+        "leadLine": 77,
+        "leadCwe": "CWE-119",
+        "leadRuleId": "rules.cwe-119-sprintf-unsafe",
+        "leadStatus": "undecided",
+        "leadPriorityScore": 0.7864,
+        "leadLadderTier": "likely",
+        "leadHasCondition": true,
+        "allUnresolved": true
+      },
+      {
+        "rank": 8,
+        "groupKey": "scripts/mkflags.c:107:CWE-476",
+        "size": 2,
+        "leadFile": "scripts/mkflags.c",
+        "leadLine": 107,
+        "leadCwe": "CWE-476",
+        "leadRuleId": "rules.cwe-476-calloc-no-null-check",
+        "leadStatus": "proved-unsafe",
+        "leadPriorityScore": 0.7989999999999999,
+        "leadLadderTier": "likely",
+        "leadHasCondition": false,
+        "allUnresolved": false
+      },
+      {
+        "rank": 9,
+        "groupKey": "lib/lib.c:1145:CWE-119",
+        "size": 1,
+        "leadFile": "lib/lib.c",
+        "leadLine": 1145,
+        "leadCwe": "CWE-119",
+        "leadRuleId": "rules.cwe-119-sprintf-unsafe",
+        "leadStatus": "proved-safe",
+        "leadPriorityScore": 0.7864,
+        "leadLadderTier": "likely",
+        "leadHasCondition": false,
+        "allUnresolved": false
+      },
+      {
+        "rank": 10,
+        "groupKey": "lib/lib.c:1166:CWE-119",
+        "size": 1,
+        "leadFile": "lib/lib.c",
+        "leadLine": 1166,
+        "leadCwe": "CWE-119",
+        "leadRuleId": "rules.cwe-119-sprintf-unsafe",
+        "leadStatus": "proved-safe",
+        "leadPriorityScore": 0.7864,
+        "leadLadderTier": "likely",
+        "leadHasCondition": false,
+        "allUnresolved": false
+      },
+      {
+        "rank": 11,
+        "groupKey": "toys/pending/mdev.c:226:CWE-119",
+        "size": 1,
+        "leadFile": "toys/pending/mdev.c",
+        "leadLine": 226,
+        "leadCwe": "CWE-119",
+        "leadRuleId": "rules.cwe-119-sprintf-unsafe",
+        "leadStatus": "undecided",
+        "leadPriorityScore": 0.7864,
+        "leadLadderTier": "likely",
+        "leadHasCondition": true,
+        "allUnresolved": true
+      },
+      {
+        "rank": 12,
+        "groupKey": "toys/pending/mdev.c:235:CWE-119",
+        "size": 1,
+        "leadFile": "toys/pending/mdev.c",
+        "leadLine": 235,
+        "leadCwe": "CWE-119",
+        "leadRuleId": "rules.cwe-119-sprintf-unsafe",
+        "leadStatus": "undecided",
+        "leadPriorityScore": 0.7864,
+        "leadLadderTier": "likely",
+        "leadHasCondition": true,
+        "allUnresolved": true
+      },
+      {
+        "rank": 13,
+        "groupKey": "toys/pending/sh.c:2165:CWE-119",
+        "size": 1,
+        "leadFile": "toys/pending/sh.c",
+        "leadLine": 2165,
+        "leadCwe": "CWE-119",
+        "leadRuleId": "rules.cwe-119-sprintf-unsafe",
+        "leadStatus": "undecided",
+        "leadPriorityScore": 0.7864,
+        "leadLadderTier": "likely",
+        "leadHasCondition": true,
+        "allUnresolved": true
+      },
+      {
+        "rank": 14,
+        "groupKey": "toys/pending/stty.c:442:CWE-120",
+        "size": 1,
+        "leadFile": "toys/pending/stty.c",
+        "leadLine": 442,
+        "leadCwe": "CWE-120",
+        "leadRuleId": "rules.cwe-120-strcat-unsafe",
+        "leadStatus": "undecided",
+        "leadPriorityScore": 0.7864,
+        "leadLadderTier": "likely",
+        "leadHasCondition": true,
+        "allUnresolved": true
+      },
+      {
+        "rank": 15,
+        "groupKey": "toys/pending/syslogd.c:355:CWE-119",
+        "size": 1,
+        "leadFile": "toys/pending/syslogd.c",
+        "leadLine": 355,
+        "leadCwe": "CWE-119",
+        "leadRuleId": "rules.cwe-119-sprintf-unsafe",
+        "leadStatus": "undecided",
+        "leadPriorityScore": 0.7864,
+        "leadLadderTier": "likely",
+        "leadHasCondition": true,
+        "allUnresolved": true
+      },
+      {
+        "rank": 16,
+        "groupKey": "toys/pending/userdel.c:54:CWE-119",
+        "size": 1,
+        "leadFile": "toys/pending/userdel.c",
+        "leadLine": 54,
+        "leadCwe": "CWE-119",
+        "leadRuleId": "rules.cwe-119-sprintf-unsafe",
+        "leadStatus": "undecided",
+        "leadPriorityScore": 0.7864,
+        "leadLadderTier": "likely",
+        "leadHasCondition": true,
+        "allUnresolved": true
+      },
+      {
+        "rank": 17,
+        "groupKey": "toys/pending/vi.c:627:CWE-119",
+        "size": 1,
+        "leadFile": "toys/pending/vi.c",
+        "leadLine": 627,
+        "leadCwe": "CWE-119",
+        "leadRuleId": "rules.cwe-119-sprintf-unsafe",
+        "leadStatus": "undecided",
+        "leadPriorityScore": 0.7864,
+        "leadLadderTier": "likely",
+        "leadHasCondition": true,
+        "allUnresolved": true
+      },
+      {
+        "rank": 18,
+        "groupKey": "toys/pending/xzcat.c:1672:CWE-119",
+        "size": 1,
+        "leadFile": "toys/pending/xzcat.c",
+        "leadLine": 1672,
+        "leadCwe": "CWE-119",
+        "leadRuleId": "rules.cwe-119-memcpy-no-bounds",
+        "leadStatus": "undecided",
+        "leadPriorityScore": 0.7447999999999999,
+        "leadLadderTier": "likely",
+        "leadHasCondition": true,
+        "allUnresolved": true
+      },
+      {
+        "rank": 19,
+        "groupKey": "toys/net/rfkill.c:85:CWE-119",
+        "size": 1,
+        "leadFile": "toys/net/rfkill.c",
+        "leadLine": 85,
+        "leadCwe": "CWE-119",
+        "leadRuleId": "rules.cwe-119-sprintf-unsafe",
+        "leadStatus": "proved-safe",
+        "leadPriorityScore": 0.7864,
+        "leadLadderTier": "likely",
+        "leadHasCondition": false,
+        "allUnresolved": false
+      },
+      {
+        "rank": 20,
+        "groupKey": "kconfig/confdata.c:416:CWE-120",
+        "size": 1,
+        "leadFile": "kconfig/confdata.c",
+        "leadLine": 416,
+        "leadCwe": "CWE-120",
+        "leadRuleId": "rules.cwe-120-strcpy-unsafe",
+        "leadStatus": "undecided",
+        "leadPriorityScore": 0.7363999999999999,
+        "leadLadderTier": "likely",
+        "leadHasCondition": true,
+        "allUnresolved": true
+      }
+    ],
+    "recommendation": {
+      "policyRecommendation": "RETAIN_CURRENT_UI_RISK_POLICY",
+      "rationale": "R0 (current UI risk policy) prioritizes proven violations and risk-weighted severity while preserving cluster accordions. R1 (unresolved ladder) reorders eligible unresolved clusters by proximity to proof, but in the absence of external exploitation labels, proximity to proof is not automatically risk. Both arm snapshots are frozen for future empirical evaluation."
+    }
+  },
+  "lastUpdated": "2026-09-08T10:56:48.223Z",
+  "profiling": {
+    "inputFile": "D:\\FYP\\vulsdetector-extension\\vulsdetector\\evaluation\\results\\external-repository-scan-unseen-c-v53.json",
+    "timestamp": "2026-09-08T10:56:48.116Z",
+    "totalRepositories": 3,
+    "totalFindings": 1862,
+    "unresolvedFindings": 1605,
+    "distinctSitesCount": 1593,
+    "propertyPacks": {
+      "extent-range": 1338,
+      "null-dereference": 11,
+      "format-provenance": 54,
+      "unsupported": 122,
+      "allocation-arithmetic": 43,
+      "pointer-lifetime": 34,
+      "format-argument-type": 3
+    },
+    "typedAbstentionBands": {
+      "distinctFindingsByBand": {
+        "not-read": 524,
+        "no-static-bound": 719,
+        "nothing-established": 601,
+        "out-of-scope": 122
+      },
+      "totalReasonsByBand": {
+        "not-read": 617,
+        "no-static-bound": 809,
+        "nothing-established": 623,
+        "out-of-scope": 122
+      }
+    },
+    "presentationFacets": {
+      "question": 275,
+      "not-read": 454,
+      "nothing-established": 410,
+      "collapsed": 466
+    },
+    "conditionDistribution": {
+      "withCondition": 275,
+      "withoutCondition": 1330
+    },
+    "topNormalizedPremises": [
+      {
+        "premise": "'<symbol>' plus the bytes it writes stays within the extent of '<symbol>'",
+        "count": 103
+      },
+      {
+        "premise": "an input exists that drives this write past the <N> bytes '<symbol>' holds",
+        "count": 77
+      },
+      {
+        "premise": "a write of more than <N> bytes reaches '<symbol>'",
+        "count": 59
+      },
+      {
+        "premise": "'<symbol>' plus <N> bytes stays within the extent of '<symbol>'",
+        "count": 15
+      },
+      {
+        "premise": "every caller passes '<symbol>' at least <N> bytes",
+        "count": 6
+      },
+      {
+        "premise": "'<symbol>' plus the bytes it writes stays within <N>",
+        "count": 6
+      },
+      {
+        "premise": "'<symbol>' plus <N> byte stays within the extent of '<symbol>'",
+        "count": 4
+      },
+      {
+        "premise": "'<symbol>' plus at most <N> bytes stays within <N>",
+        "count": 3
+      },
+      {
+        "premise": "'<symbol>' plus at most <N> bytes stays within the extent of '<symbol>'",
+        "count": 2
+      }
+    ],
+    "recoverabilityBreakdown": {
+      "missing_source": 0,
+      "unsupported_analysis": 122,
+      "unavailable_build_facts": 136,
+      "truly_unbounded_values": 494,
+      "unsupported_control_flow": 213,
+      "potentially_recoverable_from_source": 356,
+      "unclassified": 284
+    },
+    "topRawAbstentionReasons": [
+      {
+        "reason": "[nothing-established] decisive extent-range facts for the reported sink",
+        "count": 461
+      },
+      {
+        "reason": "[no-static-bound] '…' is a pointer, so it has no intrinsic capacity",
+        "count": 251
+      },
+      {
+        "reason": "[no-static-bound] a concrete counterexample or proven capacity/extent contradiction",
+        "count": 188
+      },
+      {
+        "reason": "[not-read] structured control-flow coverage up to the sink (non-structured control flow)",
+        "count": 180
+      },
+      {
+        "reason": "[not-read] structured control-flow coverage up to the sink (preprocessor-controlled path)",
+        "count": 132
+      },
+      {
+        "reason": "[out-of-scope] a supported extent/range, allocation-arithmetic, null-dereference, format, or format-argument property pack",
+        "count": 122
+      },
+      {
+        "reason": "[no-static-bound] no array extent on the declaration of '…'",
+        "count": 104
+      },
+      {
+        "reason": "[not-read] type '…' is not defined in the indexed workspace",
+        "count": 78
+      },
+      {
+        "reason": "[not-read] base object '…' is not declared",
+        "count": 58
+      },
+      {
+        "reason": "[nothing-established] decisive format-provenance facts for the reported sink",
+        "count": 48
+      },
+      {
+        "reason": "[nothing-established] decisive allocation-arithmetic facts for the reported sink",
+        "count": 40
+      },
+      {
+        "reason": "[no-static-bound] the reported claim is about reading past the end of '…', which the destination's capacity does not establish",
+        "count": 38
+      },
+      {
+        "reason": "[not-read] structured control-flow coverage up to the sink (unbalanced conditional/preprocessor structure)",
+        "count": 35
+      },
+      {
+        "reason": "[nothing-established] decisive pointer-lifetime facts for the reported sink",
+        "count": 34
+      },
+      {
+        "reason": "[no-static-bound] '…' is not a literal",
+        "count": 28
+      },
+      {
+        "reason": "[no-static-bound] a concrete write length for the reported sink",
+        "count": 25
+      },
+      {
+        "reason": "[no-static-bound] '…' is not a compile-time constant",
+        "count": 24
+      },
+      {
+        "reason": "[no-static-bound] '…' is not a macro that expands to a string literal",
+        "count": 24
+      },
+      {
+        "reason": "[not-read] '…' is not declared in the indexed workspace",
+        "count": 16
+      },
+      {
+        "reason": "[no-static-bound] none of the 2 call sites of '…' pass an argument of known capacity",
+        "count": 16
+      },
+      {
+        "reason": "[not-read] '…' has 6 declarations in the indexed workspace that disagree about extent or pointer depth",
+        "count": 15
+      },
+      {
+        "reason": "[no-static-bound] none of the 1 call sites of '…' pass an argument of known capacity",
+        "count": 15
+      },
+      {
+        "reason": "[no-static-bound] the allocation size '…' does not fold to a constant",
+        "count": 14
+      },
+      {
+        "reason": "[not-read] not a simple field access",
+        "count": 14
+      },
+      {
+        "reason": "[nothing-established] no allocation or length computation in the reported sink",
+        "count": 13
+      }
+    ],
+    "candidateExamples": [
+      {
+        "repo": "unknown_repo",
+        "file": "doc/github_commits.c",
+        "startLine": 122,
+        "endLine": 122,
+        "functionName": "main",
+        "rootBuffer": "url",
+        "cwe": "CWE-134",
+        "ruleId": "rules.cwe-134-printf-non-literal-format",
+        "propertyPack": "format-provenance",
+        "putativeMissingFact": "'\"https:' is not a compile-time constant",
+        "remainingBlockers": [
+          "[nothing-established] decisive format-provenance facts for the reported sink"
+        ],
+        "existingConsumer": "formatProvenanceProperty"
+      },
+      {
+        "repo": "unknown_repo",
+        "file": "src/dump.c",
+        "startLine": 241,
+        "endLine": 242,
+        "functionName": "do_dump",
+        "rootBuffer": "size",
+        "cwe": "CWE-134",
+        "ruleId": "rules.cwe-134-printf-non-literal-format",
+        "propertyPack": "format-provenance",
+        "putativeMissingFact": "'JSON_INTEGER_FORMAT' is not a macro that expands to a string literal",
+        "remainingBlockers": [
+          "[nothing-established] decisive format-provenance facts for the reported sink"
+        ],
+        "existingConsumer": "formatProvenanceProperty"
+      },
+      {
+        "repo": "unknown_repo",
+        "file": "src/strconv.c",
+        "startLine": 116,
+        "endLine": 116,
+        "functionName": "jsonp_dtostr",
+        "rootBuffer": "p",
+        "cwe": "CWE-787",
+        "ruleId": "rules.cwe-787-pointer-increment-write",
+        "propertyPack": "extent-range",
+        "putativeMissingFact": "decisive extent-range facts for the reported sink",
+        "remainingBlockers": [],
+        "existingConsumer": "extentRangeProperty"
+      },
+      {
+        "repo": "unknown_repo",
+        "file": "src/strconv.c",
+        "startLine": 125,
+        "endLine": 125,
+        "functionName": "jsonp_dtostr",
+        "rootBuffer": "p",
+        "cwe": "CWE-787",
+        "ruleId": "rules.cwe-787-pointer-increment-write",
+        "propertyPack": "extent-range",
+        "putativeMissingFact": "decisive extent-range facts for the reported sink",
+        "remainingBlockers": [],
+        "existingConsumer": "extentRangeProperty"
+      },
+      {
+        "repo": "unknown_repo",
+        "file": "src/strconv.c",
+        "startLine": 137,
+        "endLine": 137,
+        "functionName": "jsonp_dtostr",
+        "rootBuffer": "p",
+        "cwe": "CWE-787",
+        "ruleId": "rules.cwe-787-pointer-increment-write",
+        "propertyPack": "extent-range",
+        "putativeMissingFact": "decisive extent-range facts for the reported sink",
+        "remainingBlockers": [],
+        "existingConsumer": "extentRangeProperty"
+      },
+      {
+        "repo": "unknown_repo",
+        "file": "src/strconv.c",
+        "startLine": 149,
+        "endLine": 149,
+        "functionName": "jsonp_dtostr",
+        "rootBuffer": "p",
+        "cwe": "CWE-787",
+        "ruleId": "rules.cwe-787-pointer-increment-write",
+        "propertyPack": "extent-range",
+        "putativeMissingFact": "decisive extent-range facts for the reported sink",
+        "remainingBlockers": [],
+        "existingConsumer": "extentRangeProperty"
+      },
+      {
+        "repo": "unknown_repo",
+        "file": "src/strconv.c",
+        "startLine": 161,
+        "endLine": 161,
+        "functionName": "jsonp_dtostr",
+        "rootBuffer": "p",
+        "cwe": "CWE-787",
+        "ruleId": "rules.cwe-787-pointer-increment-write",
+        "propertyPack": "extent-range",
+        "putativeMissingFact": "decisive extent-range facts for the reported sink",
+        "remainingBlockers": [],
+        "existingConsumer": "extentRangeProperty"
+      },
+      {
+        "repo": "unknown_repo",
+        "file": "src/dtoa.c",
+        "startLine": 2654,
+        "endLine": 2654,
+        "functionName": "increment",
+        "rootBuffer": "x",
+        "cwe": "CWE-787",
+        "ruleId": "rules.cwe-787-pointer-increment-write",
+        "propertyPack": "extent-range",
+        "putativeMissingFact": "decisive extent-range facts for the reported sink",
+        "remainingBlockers": [],
+        "existingConsumer": "extentRangeProperty"
+      },
+      {
+        "repo": "unknown_repo",
+        "file": "src/dtoa.c",
+        "startLine": 2659,
+        "endLine": 2659,
+        "functionName": "increment",
+        "rootBuffer": "b1",
+        "cwe": "CWE-119",
+        "ruleId": "rules.cwe-119-memcpy-no-bounds",
+        "propertyPack": "extent-range",
+        "putativeMissingFact": "decisive extent-range facts for the reported sink",
+        "remainingBlockers": [],
+        "existingConsumer": "extentRangeProperty"
+      },
+      {
+        "repo": "unknown_repo",
+        "file": "src/dtoa.c",
+        "startLine": 2659,
+        "endLine": 2659,
+        "functionName": "increment",
+        "rootBuffer": "b1",
+        "cwe": "CWE-125",
+        "ruleId": "rules.cwe-125-memcpy-src-unbounded",
+        "propertyPack": "extent-range",
+        "putativeMissingFact": "decisive extent-range facts for the reported sink",
+        "remainingBlockers": [],
+        "existingConsumer": "extentRangeProperty"
+      },
+      {
+        "repo": "unknown_repo",
+        "file": "src/dtoa.c",
+        "startLine": 2663,
+        "endLine": 2663,
+        "functionName": "increment",
+        "rootBuffer": "b",
+        "cwe": "CWE-787",
+        "ruleId": "rules.cwe-787-unbounded-indexed-write-increment",
+        "propertyPack": "extent-range",
+        "putativeMissingFact": "decisive extent-range facts for the reported sink",
+        "remainingBlockers": [],
+        "existingConsumer": "extentRangeProperty"
+      },
+      {
+        "repo": "unknown_repo",
+        "file": "src/dtoa.c",
+        "startLine": 2687,
+        "endLine": 2687,
+        "functionName": "rshift",
+        "rootBuffer": "x1",
+        "cwe": "CWE-787",
+        "ruleId": "rules.cwe-787-pointer-increment-write",
+        "propertyPack": "extent-range",
+        "putativeMissingFact": "decisive extent-range facts for the reported sink",
+        "remainingBlockers": [],
+        "existingConsumer": "extentRangeProperty"
+      },
+      {
+        "repo": "unknown_repo",
+        "file": "src/dtoa.c",
+        "startLine": 2695,
+        "endLine": 2695,
+        "functionName": "rshift",
+        "rootBuffer": "x1",
+        "cwe": "CWE-787",
+        "ruleId": "rules.cwe-787-pointer-increment-write",
+        "propertyPack": "extent-range",
+        "putativeMissingFact": "decisive extent-range facts for the reported sink",
+        "remainingBlockers": [],
+        "existingConsumer": "extentRangeProperty"
+      },
+      {
+        "repo": "unknown_repo",
+        "file": "pngtrans.c",
+        "startLine": 553,
+        "endLine": 553,
+        "functionName": "png_do_strip_channel",
+        "rootBuffer": "dp",
+        "cwe": "CWE-787",
+        "ruleId": "rules.cwe-787-pointer-increment-write",
+        "propertyPack": "extent-range",
+        "putativeMissingFact": "decisive extent-range facts for the reported sink",
+        "remainingBlockers": [],
+        "existingConsumer": "extentRangeProperty"
+      },
+      {
+        "repo": "unknown_repo",
+        "file": "pngtrans.c",
+        "startLine": 570,
+        "endLine": 570,
+        "functionName": "png_do_strip_channel",
+        "rootBuffer": "dp",
+        "cwe": "CWE-787",
+        "ruleId": "rules.cwe-787-pointer-increment-write",
+        "propertyPack": "extent-range",
+        "putativeMissingFact": "decisive extent-range facts for the reported sink",
+        "remainingBlockers": [],
+        "existingConsumer": "extentRangeProperty"
+      }
+    ]
+  },
+  "runId": "middle-20260908-153647-a1b2c3d4",
+  "phase1_baseline": {
+    "status": "COMPLETED",
+    "description": "E0 baseline: complete assessment refresh helper extracted and verified without field dropping or UI policy changes",
+    "tests": "scripts/finding_assessment_test.cjs (9 checks passed)",
+    "orderPreserved": true
+  },
+  "phase2_decision": {
+    "status": "COMPLETED",
+    "decision": "NO_ELIGIBLE_RESOLVER",
+    "rationale": "Empirical profiling of all 1,605 unresolved alerts across 1,593 sites in external-repository-scan-unseen-c-v53.json shows no reproducible, recoverable sole blocker with >20 occurrences in available source. Top sole blockers are truly unbounded C pointers (193), missing external build/system types (61), declarations without extent (73), or solver counterexamples (106). Consistent with FINDINGS.md:1687, heuristic resolver additions yield ~0 marginal coverage and risk unsoundness. Therefore, no speculative Plan B resolver is added.",
+    "profileSummary": {
+      "totalUnresolved": 1605,
+      "distinctSites": 1593,
+      "extentRangePacks": 1338,
+      "unsupportedPacks": 122,
+      "formatProvenancePacks": 54,
+      "allocationArithmeticPacks": 43,
+      "pointerLifetimePacks": 34,
+      "nullDereferencePacks": 11,
+      "formatArgumentTypePacks": 3,
+      "soleBlockerFindings": 1114,
+      "multiBlockerFindings": 491
+    }
+  },
+  "phase3_offline": {
+    "status": "COMPLETED",
+    "description": "Plan D offline context lookup architecture implemented and verified",
+    "modules": [
+      "src/contextLookup.ts",
+      "src/contextLookupCache.ts"
+    ],
+    "tests": "scripts/context_lookup_test.cjs (10 checks passed)",
+    "livePrerequisites": {
+      "offlineRejectionTests": "PASSED",
+      "cloudAllowedGuards": "VERIFIED",
+      "keyConfiguredInShell": false,
+      "liveCallsBlockedUntilAuthorized": true
+    }
+  }
+}

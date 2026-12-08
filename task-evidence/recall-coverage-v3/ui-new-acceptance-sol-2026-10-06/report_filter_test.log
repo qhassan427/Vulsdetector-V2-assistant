@@ -1,0 +1,15 @@
+applyTriage
+  ok   all filter returns every row
+  ok   status filter selects only that status
+  ok   changed filter selects rows on changed lines
+  ok   search matches file, cwe, rule, and headline
+  ok   search is case-insensitive
+  ok   priority sort is descending by score
+  ok   file sort is alphabetical
+  ok   filtering never mutates the input array
+  ok   facet predicate replaces the reason predicate
+  ok   a cluster sits at its most-reviewable member and stays whole
+  ok   priority sort is score-first across evidence outcomes
+
+11 passed
+[rtk] /!\ No hook installed — run `rtk init -g` for automatic token savings

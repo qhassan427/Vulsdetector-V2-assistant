@@ -1,0 +1,43 @@
+format argument types
+  ok   conversion specifications are parsed in order
+  ok   %% consumes no argument
+  ok   runtime width and %n are untracked
+  ok   signedness comes from the written type
+  ok   a parameter type is recovered from the signature
+  ok   an unsigned argument under %d is a proven mismatch
+  ok   a matching signedness evidences consistency
+  ok   %lu against a signed long is a mismatch
+  ok   a call spanning several lines is delimited from the source
+
+abstentions (each must name its reason)
+  ok   a non-literal format abstains
+  ok   an abstention names its band
+  ok   a cast states the type outright
+  ok   a shift takes the type of its left operand
+  ok   a struct member type comes from the workspace lookup
+  ok   a member under %d whose type is unsigned is a proven mismatch
+  ok   without a workspace lookup a member still abstains
+  ok   a shift inside parentheses is not read as the top-level operator
+  ok   an expression argument abstains rather than guessing its type
+  ok   an undeclared argument abstains
+  ok   plain char abstains, since its signedness is not written down
+  ok   an argument-count disagreement abstains
+  ok   a va_list forwarder abstains
+  ok   a format with no integer conversion abstains
+  ok   empty source abstains
+
+contract integration
+  ok   CWE-686 routes to the format-argument-type pack
+  ok   a proven mismatch reaches violation-supported
+  ok   an abstention stays unresolved with a named reason
+  ok   a scanf arg-type rule is not claimed by this pack
+  ok   the rule id alone routes to the pack
+
+width, under a declared data model
+  ok   a width mismatch is invisible without a model and decided with one
+  ok   default argument promotion is applied before widths are compared
+  ok   a matching length modifier is consistent under the model
+  ok   a signedness mismatch still needs no model and records none
+  ok   a width violation records the model in the contract
+
+all format argument type tests passed

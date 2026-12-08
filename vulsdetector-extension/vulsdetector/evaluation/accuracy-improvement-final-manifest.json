@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "finalizedAt": "2026-07-28T12:38:04.959Z",
+  "implementationLockSha256": "20a79c60adae14b3ced778177716a0a9d5a7fb9cdd7f9b6e822d1d0a4a092525",
+  "frozenPolicy": {
+    "openedOnceAfterImplementationLock": true,
+    "tuningAfterFrozen": false,
+    "claimPolicy": "Missed targets narrow claims; alerts and labels are not suppressed or changed."
+  },
+  "auditedStrictBaseline": {
+    "source": "pre-improvement strict manifest-line audit recorded during this campaign",
+    "development": {
+      "candidateDiscovery": {
+        "tp": 10,
+        "fp": 36,
+        "tn": 407,
+        "fn": 138,
+        "precision": 0.21739130434782608,
+        "recall": 0.06756756756756757,
+        "f1": 0.10309278350515463
+      },
+      "evidence": {
+        "decisiveCoverage": 0,
+        "decisiveFindings": 0
+      }
+    }
+  },
+  "finalMetrics": {
+    "development": {
+      "combined": {
+        "tp": 16,
+        "fp": 36,
+        "tn": 407,
+        "fn": 132,
+        "precision": 0.3076923076923077,
+        "recall": 0.10810810810810811,
+        "specificity": 0.9187358916478555,
+        "f1": 0.16
+      },
+      "interval": {
+        "tp": 6,
+        "fp": 0,
+        "tn": 443,
+        "fn": 142,
+        "precision": 1,
+        "recall": 0.04054054054054054,
+        "specificity": 1,
+        "f1": 0.07792207792207792
+      },
+      "evidence": {
+        "evaluatedFindings": 53,
+        "decisiveFindings": 28,
+        "decisiveCoverage": 0.5283018867924528,
+        "violationSupported": 6,
+        "violationSupportedPrecision": 1,
+        "safetyEvidenced": 22,
+        "safetyEvidencePrecision": 1,
+        "unresolved": 25,
+        "unavailable": 0
+      }
+    },
+    "validation": {
+      "combined": {
+        "tp": 13,
+        "fp": 23,
+        "tn": 100,
+        "fn": 29,
+        "precision": 0.3611111111111111,
+        "recall": 0.30952380952380953,
+        "specificity": 0.8130081300813008,
+        "f1": 0.3333333333333333
+      },
+      "interval": {
+        "tp": 3,
+        "fp": 0,
+        "tn": 123,
+        "fn": 39,
+        "precision": 1,
+        "recall": 0.07142857142857142,
+        "specificity": 1,
+        "f1": 0.13333333333333333
+      },
+      "evidence": {
+        "evaluatedFindings": 37,
+        "decisiveFindings": 9,
+        "decisiveCoverage": 0.24324324324324326,
+        "violationSupported": 3,
+        "violationSupportedPrecision": 1,
+        "safetyEvidenced": 6,
+        "safetyEvidencePrecision": 1,
+        "unresolved": 28,
+        "unavailable": 0
+      }
+    },
+    "frozenTest": {
+      "combined": {
+        "tp": 13,
+        "fp": 15,
+        "tn": 133,
+        "fn": 43,
+        "precision": 0.4642857142857143,
+        "recall": 0.23214285714285715,
+        "specificity": 0.8986486486486487,
+        "f1": 0.30952380952380953
+      },
+      "interval": {
+        "tp": 4,
+        "fp": 0,
+        "tn": 148,
+        "fn": 52,
+        "precision": 1,
+        "recall": 0.07142857142857142,
+        "specificity": 1,
+        "f1": 0.13333333333333333
+      },
+      "evidence": {
+        "evaluatedFindings": 31,
+        "decisiveFindings": 8,
+        "decisiveCoverage": 0.25806451612903225,
+        "violationSupported": 2,
+        "violationSupportedPrecision": 1,
+        "safetyEvidenced": 6,
+        "safetyEvidencePrecision": 1,
+        "unresolved": 23,
+        "unavailable": 0
+      }
+    },
+    "externalRepositories": {
+      "repositories": 7,
+      "sourceFiles": 504,
+      "findings": 881,
+      "findingsByEngine": {
+        "semgrep": 832,
+        "cppcheck": 49
+      },
+      "evidenceOutcomes": {
+        "unresolved": 875,
+        "bounded-safety-evidenced": 6
+      },
+      "propertyPacks": {
+        "extent-range": 668,
+        "unsupported": 178,
+        "allocation-arithmetic": 35
+      },
+      "decisiveEvidenceCoverage": 0.00681044267877412,
+      "scannerErrors": 174
+    }
+  },
+  "targets": {
+    "rawCandidatePrecisionAtLeast75Percent": false,
+    "rawCandidateRecallAtLeast50Percent": false,
+    "decisiveEvidencePrecisionAtLeast90Percent": true,
+    "decisiveEvidenceCoverageAtLeast15Percent": true,
+    "zeroKnownIncorrectSafetyVerdicts": true,
+    "repairSafetyUnchanged": true
+  },
+  "verifiedGates": [
+    "compile and lint",
+    "controlled corpus 114/114 expectations",
+    "adjudication 78 checks",
+    "evidence contract 29 checks",
+    "interval analyzer 6 checks",
+    "compiler facts 5 checks",
+    "Juliet scoring 4 checks",
+    "ranking semantics",
+    "CodeQL allocation dominance 4 cases",
+    "smoke",
+    "integration-fast",
+    "full integration with CodeQL",
+    "VSIX package smoke"
+  ],
+  "artifacts": {
+    "evaluation/accuracy-improvement-baseline-lock.json": "a604937fc1e51481eebab3de984847c449ff310650b36f770ec62990d8d45c62",
+    "evaluation/accuracy-improvement-implementation-lock.json": "1807e361ac050920ed255dd958b7446e54616c7f976e92aa93edb7cb15525fa5",
+    "evaluation/juliet-accuracy-partitions.json": "fd489d8c43711a7f8a7086d60861324db9f947d6435fa465cfeaeb63845a3006",
+    "evaluation/results/juliet-development.json": "8e5312404f5ff9ed7a3e551751ba5a49d05f28e780170e257da93d1c3e66c6f7",
+    "evaluation/results/juliet-validation.json": "c16b2dab7a4057d7cee22ad10281b4389f750c242e84f4ba582bc3dc1d985445",
+    "evaluation/results/juliet-frozen-test.json": "dafa381154866516de15bf0a948c1f36029c119f5ba7752897e632f6f1c1474c",
+    "evaluation/results/external-repository-scan-post-interval-evidence.json": "f0d461fcfd5cd435c84e5cb8ed4c5275994ed7ecf3cc63b151993bd19b50ca6f",
+    "vulsdetector-0.1.0.vsix": "127b5319a5653b6c12ce691df45b04f3bc7e4a1d92fea78e7e1e1f460bad02da"
+  },
+  "manifestSha256": "1874eb2e3c592433fee30a39715ad6193ed7e0f7e2679da0c8b7f1e04fc01e8c"
+}
